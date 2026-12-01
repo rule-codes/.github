@@ -43,7 +43,7 @@ jobs:
         with:
           egress-policy: audit
       - id: institute-ci
-        uses: rule-codes/.github/.github/actions/institute-ci@05319747c976eb2baac89294a9e8c42fa5fd80b4
+        uses: rule-codes/.github/.github/actions/institute-ci@7d6505000f01784c63c94f48dc2538f2c87d0a28
       - id: list
         shell: bash
         env:
