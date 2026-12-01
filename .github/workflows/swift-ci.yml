@@ -148,7 +148,7 @@ jobs:
           echo "requested=$REQUESTED" >> "$GITHUB_OUTPUT"
           echo "Resolved reusable workflow: ${REQUESTED} -> ${SHA}"
 
-      - uses: rule-codes/.github/.github/actions/ci-subject@7d6505000f01784c63c94f48dc2538f2c87d0a28
+      - uses: rule-codes/.github/.github/actions/ci-subject@d3b2a3d461bae2067d3a74c489860ca1e4079f96
         with:
           repository: ${{ steps.subject.outputs.repository }}
           sha: ${{ steps.subject.outputs.sha }}
@@ -257,7 +257,7 @@ jobs:
       - uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
         with:
           egress-policy: audit
-      - uses: rule-codes/.github/.github/actions/ci-subject@7d6505000f01784c63c94f48dc2538f2c87d0a28
+      - uses: rule-codes/.github/.github/actions/ci-subject@d3b2a3d461bae2067d3a74c489860ca1e4079f96
         with:
           repository: ${{ needs.plan.outputs.subject-repository }}
           sha: ${{ needs.plan.outputs.subject-sha }}
@@ -306,7 +306,7 @@ jobs:
       - uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
         with:
           egress-policy: audit
-      - uses: rule-codes/.github/.github/actions/ci-subject@7d6505000f01784c63c94f48dc2538f2c87d0a28
+      - uses: rule-codes/.github/.github/actions/ci-subject@d3b2a3d461bae2067d3a74c489860ca1e4079f96
         with:
           repository: ${{ needs.plan.outputs.subject-repository }}
           sha: ${{ needs.plan.outputs.subject-sha }}
@@ -333,7 +333,7 @@ jobs:
       - uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
         with:
           egress-policy: audit
-      - uses: rule-codes/.github/.github/actions/ci-subject@7d6505000f01784c63c94f48dc2538f2c87d0a28
+      - uses: rule-codes/.github/.github/actions/ci-subject@d3b2a3d461bae2067d3a74c489860ca1e4079f96
         with:
           repository: ${{ needs.plan.outputs.subject-repository }}
           sha: ${{ needs.plan.outputs.subject-sha }}
@@ -354,7 +354,7 @@ jobs:
       - uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
         with:
           egress-policy: audit
-      - uses: rule-codes/.github/.github/actions/ci-subject@7d6505000f01784c63c94f48dc2538f2c87d0a28
+      - uses: rule-codes/.github/.github/actions/ci-subject@d3b2a3d461bae2067d3a74c489860ca1e4079f96
         with:
           repository: ${{ needs.plan.outputs.subject-repository }}
           sha: ${{ needs.plan.outputs.subject-sha }}
@@ -421,7 +421,7 @@ jobs:
       - uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
         with:
           egress-policy: audit
-      - uses: rule-codes/.github/.github/actions/ci-subject@7d6505000f01784c63c94f48dc2538f2c87d0a28
+      - uses: rule-codes/.github/.github/actions/ci-subject@d3b2a3d461bae2067d3a74c489860ca1e4079f96
         with:
           repository: ${{ needs.plan.outputs.subject-repository }}
           sha: ${{ needs.plan.outputs.subject-sha }}
@@ -468,7 +468,7 @@ jobs:
       - uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
         with:
           egress-policy: audit
-      - uses: rule-codes/.github/.github/actions/ci-subject@7d6505000f01784c63c94f48dc2538f2c87d0a28
+      - uses: rule-codes/.github/.github/actions/ci-subject@d3b2a3d461bae2067d3a74c489860ca1e4079f96
         with:
           repository: ${{ needs.plan.outputs.subject-repository }}
           sha: ${{ needs.plan.outputs.subject-sha }}
@@ -512,7 +512,7 @@ jobs:
       - uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
         with:
           egress-policy: audit
-      - uses: rule-codes/.github/.github/actions/ci-subject@7d6505000f01784c63c94f48dc2538f2c87d0a28
+      - uses: rule-codes/.github/.github/actions/ci-subject@d3b2a3d461bae2067d3a74c489860ca1e4079f96
         with:
           repository: ${{ needs.plan.outputs.subject-repository }}
           sha: ${{ needs.plan.outputs.subject-sha }}
@@ -545,7 +545,7 @@ jobs:
       - uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
         with:
           egress-policy: audit
-      - uses: rule-codes/.github/.github/actions/ci-subject@7d6505000f01784c63c94f48dc2538f2c87d0a28
+      - uses: rule-codes/.github/.github/actions/ci-subject@d3b2a3d461bae2067d3a74c489860ca1e4079f96
         with:
           repository: ${{ needs.plan.outputs.subject-repository }}
           sha: ${{ needs.plan.outputs.subject-sha }}
@@ -570,7 +570,7 @@ jobs:
       - uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
         with:
           egress-policy: audit
-      - uses: rule-codes/.github/.github/actions/ci-subject@7d6505000f01784c63c94f48dc2538f2c87d0a28
+      - uses: rule-codes/.github/.github/actions/ci-subject@d3b2a3d461bae2067d3a74c489860ca1e4079f96
         with:
           repository: ${{ needs.plan.outputs.subject-repository }}
           sha: ${{ needs.plan.outputs.subject-sha }}
@@ -595,7 +595,7 @@ jobs:
       - uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
         with:
           egress-policy: audit
-      - uses: rule-codes/.github/.github/actions/ci-subject@7d6505000f01784c63c94f48dc2538f2c87d0a28
+      - uses: rule-codes/.github/.github/actions/ci-subject@d3b2a3d461bae2067d3a74c489860ca1e4079f96
         with:
           repository: ${{ needs.plan.outputs.subject-repository }}
           sha: ${{ needs.plan.outputs.subject-sha }}
@@ -628,7 +628,7 @@ jobs:
       - uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
         with:
           egress-policy: audit
-      - uses: rule-codes/.github/.github/actions/ci-subject@7d6505000f01784c63c94f48dc2538f2c87d0a28
+      - uses: rule-codes/.github/.github/actions/ci-subject@d3b2a3d461bae2067d3a74c489860ca1e4079f96
         with:
           repository: ${{ needs.plan.outputs.subject-repository }}
           sha: ${{ needs.plan.outputs.subject-sha }}
@@ -660,7 +660,7 @@ jobs:
       - uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
         with:
           egress-policy: audit
-      - uses: rule-codes/.github/.github/actions/ci-subject@7d6505000f01784c63c94f48dc2538f2c87d0a28
+      - uses: rule-codes/.github/.github/actions/ci-subject@d3b2a3d461bae2067d3a74c489860ca1e4079f96
         with:
           repository: ${{ needs.plan.outputs.subject-repository }}
           sha: ${{ needs.plan.outputs.subject-sha }}
