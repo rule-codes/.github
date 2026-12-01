@@ -21,7 +21,7 @@ jobs:
         with:
           egress-policy: audit
       - id: institute-ci
-        uses: rule-codes/.github/.github/actions/institute-ci@9277b6d2474d35a7866ed1575912c66f57070381
+        uses: rule-codes/.github/.github/actions/institute-ci@05319747c976eb2baac89294a9e8c42fa5fd80b4
       - name: Check profiles
         shell: bash
         env:

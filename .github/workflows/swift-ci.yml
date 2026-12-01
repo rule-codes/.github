@@ -148,13 +148,13 @@ jobs:
           echo "requested=$REQUESTED" >> "$GITHUB_OUTPUT"
           echo "Resolved reusable workflow: ${REQUESTED} -> ${SHA}"
 
-      - uses: rule-codes/.github/.github/actions/ci-subject@ffe641da803a23bdfb4e3bb889edff9c43c41198
+      - uses: rule-codes/.github/.github/actions/ci-subject@05319747c976eb2baac89294a9e8c42fa5fd80b4
         with:
           repository: ${{ steps.subject.outputs.repository }}
           sha: ${{ steps.subject.outputs.sha }}
 
       - id: institute-ci
-        uses: rule-codes/.github/.github/actions/institute-ci@255dd9b55d9eef5b8cc1c9c2058e347fec0dd57f
+        uses: rule-codes/.github/.github/actions/institute-ci@05319747c976eb2baac89294a9e8c42fa5fd80b4
 
       - name: Materialize the institute-ci action at the workflow revision
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -257,11 +257,11 @@ jobs:
       - uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
         with:
           egress-policy: audit
-      - uses: rule-codes/.github/.github/actions/ci-subject@ffe641da803a23bdfb4e3bb889edff9c43c41198
+      - uses: rule-codes/.github/.github/actions/ci-subject@05319747c976eb2baac89294a9e8c42fa5fd80b4
         with:
           repository: ${{ needs.plan.outputs.subject-repository }}
           sha: ${{ needs.plan.outputs.subject-sha }}
-      - uses: rule-codes/.github/.github/actions/install-system-deps@a1f6ff4b74c91168642a0ab025e086269ba6b9db
+      - uses: rule-codes/.github/.github/actions/install-system-deps@05319747c976eb2baac89294a9e8c42fa5fd80b4
       - name: Build or test
         env:
           CI_TIER: ${{ needs.plan.outputs.tier }}
@@ -306,11 +306,11 @@ jobs:
       - uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
         with:
           egress-policy: audit
-      - uses: rule-codes/.github/.github/actions/ci-subject@ffe641da803a23bdfb4e3bb889edff9c43c41198
+      - uses: rule-codes/.github/.github/actions/ci-subject@05319747c976eb2baac89294a9e8c42fa5fd80b4
         with:
           repository: ${{ needs.plan.outputs.subject-repository }}
           sha: ${{ needs.plan.outputs.subject-sha }}
-      - uses: rule-codes/.github/.github/actions/install-system-deps@a1f6ff4b74c91168642a0ab025e086269ba6b9db
+      - uses: rule-codes/.github/.github/actions/install-system-deps@05319747c976eb2baac89294a9e8c42fa5fd80b4
       - name: Build
         run: |
           swift --version
@@ -333,11 +333,11 @@ jobs:
       - uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
         with:
           egress-policy: audit
-      - uses: rule-codes/.github/.github/actions/ci-subject@ffe641da803a23bdfb4e3bb889edff9c43c41198
+      - uses: rule-codes/.github/.github/actions/ci-subject@05319747c976eb2baac89294a9e8c42fa5fd80b4
         with:
           repository: ${{ needs.plan.outputs.subject-repository }}
           sha: ${{ needs.plan.outputs.subject-sha }}
-      - uses: rule-codes/.github/.github/actions/install-system-deps@a1f6ff4b74c91168642a0ab025e086269ba6b9db
+      - uses: rule-codes/.github/.github/actions/install-system-deps@05319747c976eb2baac89294a9e8c42fa5fd80b4
       - name: Build
         run: |
           swift --version
@@ -354,7 +354,7 @@ jobs:
       - uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
         with:
           egress-policy: audit
-      - uses: rule-codes/.github/.github/actions/ci-subject@ffe641da803a23bdfb4e3bb889edff9c43c41198
+      - uses: rule-codes/.github/.github/actions/ci-subject@05319747c976eb2baac89294a9e8c42fa5fd80b4
         with:
           repository: ${{ needs.plan.outputs.subject-repository }}
           sha: ${{ needs.plan.outputs.subject-sha }}
@@ -421,7 +421,7 @@ jobs:
       - uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
         with:
           egress-policy: audit
-      - uses: rule-codes/.github/.github/actions/ci-subject@ffe641da803a23bdfb4e3bb889edff9c43c41198
+      - uses: rule-codes/.github/.github/actions/ci-subject@05319747c976eb2baac89294a9e8c42fa5fd80b4
         with:
           repository: ${{ needs.plan.outputs.subject-repository }}
           sha: ${{ needs.plan.outputs.subject-sha }}
@@ -468,7 +468,7 @@ jobs:
       - uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
         with:
           egress-policy: audit
-      - uses: rule-codes/.github/.github/actions/ci-subject@ffe641da803a23bdfb4e3bb889edff9c43c41198
+      - uses: rule-codes/.github/.github/actions/ci-subject@05319747c976eb2baac89294a9e8c42fa5fd80b4
         with:
           repository: ${{ needs.plan.outputs.subject-repository }}
           sha: ${{ needs.plan.outputs.subject-sha }}
@@ -512,7 +512,7 @@ jobs:
       - uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
         with:
           egress-policy: audit
-      - uses: rule-codes/.github/.github/actions/ci-subject@ffe641da803a23bdfb4e3bb889edff9c43c41198
+      - uses: rule-codes/.github/.github/actions/ci-subject@05319747c976eb2baac89294a9e8c42fa5fd80b4
         with:
           repository: ${{ needs.plan.outputs.subject-repository }}
           sha: ${{ needs.plan.outputs.subject-sha }}
@@ -545,11 +545,11 @@ jobs:
       - uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
         with:
           egress-policy: audit
-      - uses: rule-codes/.github/.github/actions/ci-subject@ffe641da803a23bdfb4e3bb889edff9c43c41198
+      - uses: rule-codes/.github/.github/actions/ci-subject@05319747c976eb2baac89294a9e8c42fa5fd80b4
         with:
           repository: ${{ needs.plan.outputs.subject-repository }}
           sha: ${{ needs.plan.outputs.subject-sha }}
-      - uses: rule-codes/.github/.github/actions/install-swift-sdk@ffe641da803a23bdfb4e3bb889edff9c43c41198
+      - uses: rule-codes/.github/.github/actions/install-swift-sdk@05319747c976eb2baac89294a9e8c42fa5fd80b4
         with:
           platform: wasm-sdk
           bundle-suffix: wasm
@@ -570,11 +570,11 @@ jobs:
       - uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
         with:
           egress-policy: audit
-      - uses: rule-codes/.github/.github/actions/ci-subject@ffe641da803a23bdfb4e3bb889edff9c43c41198
+      - uses: rule-codes/.github/.github/actions/ci-subject@05319747c976eb2baac89294a9e8c42fa5fd80b4
         with:
           repository: ${{ needs.plan.outputs.subject-repository }}
           sha: ${{ needs.plan.outputs.subject-sha }}
-      - uses: rule-codes/.github/.github/actions/install-swift-sdk@ffe641da803a23bdfb4e3bb889edff9c43c41198
+      - uses: rule-codes/.github/.github/actions/install-swift-sdk@05319747c976eb2baac89294a9e8c42fa5fd80b4
         with:
           platform: android-sdk
           bundle-suffix: android
@@ -595,11 +595,11 @@ jobs:
       - uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
         with:
           egress-policy: audit
-      - uses: rule-codes/.github/.github/actions/ci-subject@ffe641da803a23bdfb4e3bb889edff9c43c41198
+      - uses: rule-codes/.github/.github/actions/ci-subject@05319747c976eb2baac89294a9e8c42fa5fd80b4
         with:
           repository: ${{ needs.plan.outputs.subject-repository }}
           sha: ${{ needs.plan.outputs.subject-sha }}
-      - uses: rule-codes/.github/.github/actions/install-swift-sdk@ffe641da803a23bdfb4e3bb889edff9c43c41198
+      - uses: rule-codes/.github/.github/actions/install-swift-sdk@05319747c976eb2baac89294a9e8c42fa5fd80b4
         with:
           platform: static-sdk
           bundle-suffix: static-linux
@@ -628,7 +628,7 @@ jobs:
       - uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
         with:
           egress-policy: audit
-      - uses: rule-codes/.github/.github/actions/ci-subject@ffe641da803a23bdfb4e3bb889edff9c43c41198
+      - uses: rule-codes/.github/.github/actions/ci-subject@05319747c976eb2baac89294a9e8c42fa5fd80b4
         with:
           repository: ${{ needs.plan.outputs.subject-repository }}
           sha: ${{ needs.plan.outputs.subject-sha }}
@@ -660,7 +660,7 @@ jobs:
       - uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
         with:
           egress-policy: audit
-      - uses: rule-codes/.github/.github/actions/ci-subject@ffe641da803a23bdfb4e3bb889edff9c43c41198
+      - uses: rule-codes/.github/.github/actions/ci-subject@05319747c976eb2baac89294a9e8c42fa5fd80b4
         with:
           repository: ${{ needs.plan.outputs.subject-repository }}
           sha: ${{ needs.plan.outputs.subject-sha }}
@@ -670,7 +670,7 @@ jobs:
       # swift-format, and its runtime on the loader path. When the policy's
       # pin moves to another release, this line moves with it.
       - id: institute-ci
-        uses: rule-codes/.github/.github/actions/institute-ci@255dd9b55d9eef5b8cc1c9c2058e347fec0dd57f
+        uses: rule-codes/.github/.github/actions/institute-ci@05319747c976eb2baac89294a9e8c42fa5fd80b4
         with:
           swift-version: '6.4.2'
       - name: Measure source
