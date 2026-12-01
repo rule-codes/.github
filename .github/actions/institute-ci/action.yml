@@ -1,0 +1,361 @@
+name: 'Institute CI planner'
+description: >-
+  Build the `institute` executable from rule-codes/rule
+  at the pinned revision and hand its path to the caller. The planner now
+  ships as source: the typed `institute ci` verbs replaced the retired
+  `institute-continuous-integration` binary.
+
+# Built from source, at an exact pinned revision.
+#
+# The previous mechanism installed a prebuilt binary from the rolling
+# `ci-binaries` release on swift-institute/institute-continuous-integration
+# and verified its checksum and recorded source revision. That repository
+# was archived on 2026-08-23 with the release asset missing, which took the
+# whole fleet's Plan step down (rule-codes/.github#632): an archived
+# repository's releases are read-only, so the transport could not be
+# repaired in place. The planner logic itself had already been reabsorbed
+# into the institute package family as the typed `institute ci` verbs, so
+# this action now builds that executable directly from source.
+#
+# Identity: `.institute-ci-pin` on the default branch of
+# rule-codes/.github names the exact rule-codes/rule
+# commit. The pin and `.institute-ci-planner` are read from one resolved
+# rule-codes/.github commit so an edge-cache race cannot pair a new pin
+# with an older planner manifest.
+#
+# Published binaries (Coen, 13 Oct 2026): rule-codes/rule's
+# publish-planner workflow uploads planner binaries named by their own digests
+# to its `ci-binaries` release, never replaced. `.institute-ci-planner` on the default
+# branch of rule-codes/.github pins them by digest per revision and
+# platform; a pinned binary is downloaded and verified instead of compiled.
+# A supported platform without a published entry refuses to continue: a local
+# build is intentionally unpublished and the freshness guard must reject it.
+
+inputs:
+  sources-revision:
+    description: >-
+      The exact commit of rule-codes/rule to build the
+      planner from. Empty — the default — reads the single authority,
+      `.institute-ci-pin` on the default branch of rule-codes/.github,
+      live at run time. A value that is not a full 40-hex SHA refuses here.
+    required: false
+    default: ''
+  swift-version:
+    description: 'Swift toolchain used to build the planner.'
+    required: false
+    default: '6.4'
+
+outputs:
+  binary:
+    description: 'Absolute path to the smoke-launched `institute` executable.'
+    value: ${{ steps.transport.outputs.binary }}
+  runtime-library-path:
+    description: >-
+      Darwin deployment-runtime directory required to launch the executable;
+      empty on platforms whose native runtime launches it directly.
+    value: ${{ steps.transport.outputs.runtime-library-path }}
+  sources-revision:
+    description: 'Commit the planner was built from, as verified.'
+    value: ${{ steps.identity.outputs.sources-revision }}
+
+runs:
+  using: composite
+  steps:
+    - name: Institute CI source identity
+      id: identity
+      shell: bash
+      env:
+        SOURCES_REVISION: ${{ inputs.sources-revision }}
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        set -euo pipefail
+        # Reads rule-codes/.github at a commit: authenticated through `gh`
+        # when the runner has it (8 Nov 2026: GitHub's timeouts hit
+        # unauthenticated traffic while ~300 repositories started CI at
+        # once), else unauthenticated curl. Both retry for up to 10 minutes.
+        read_authority() {
+          if command -v gh >/dev/null; then
+            for delay in 0 5 20; do
+              sleep "$delay"
+              gh api -H 'Accept: application/vnd.github.raw' \
+                "repos/swift-institute/.github/contents/$1?ref=$AUTHORITY_REVISION" && return 0
+            done
+          fi
+          curl --fail --silent --show-error --location --retry 10 --retry-max-time 600 "$AUTHORITY_BASE/$1"
+        }
+        # One authority. `.institute-ci-pin` on the default branch of the
+        # central repository, read live at run time. Reading it through
+        # GITHUB_ACTION_PATH was a frozen copy: callers self-pin this
+        # action's revision, so the vendored file lagged the branch and a
+        # pin advance split the fleet until every internal ref was also
+        # advanced (incident 2026-08-18, #626/#628). The branch file is
+        # the pin's entire job; ref lag must not shadow it.
+        #
+        # The file may carry `#` comment lines; the pin is the single
+        # 40-hex line that remains after dropping them.
+        command -v curl >/dev/null || { apt-get update -qq && apt-get install -qq -y curl; }
+        AUTHORITY_REVISION="$(git ls-remote \
+          https://github.com/rule-codes/.github refs/heads/main \
+          | awk 'NR == 1 {print $1}')"
+        [[ "$AUTHORITY_REVISION" =~ ^[0-9a-f]{40}$ ]] \
+          || { echo "::error::could not resolve rule-codes/.github@main"; exit 1; }
+        AUTHORITY_BASE="https://raw.githubusercontent.com/rule-codes/.github/$AUTHORITY_REVISION"
+        if [ -z "$SOURCES_REVISION" ]; then
+          SOURCES_REVISION="$(read_authority .institute-ci-pin \
+            | grep -v '^[[:space:]]*#' | tr -d '[:space:]')" \
+            || { echo "::error::could not read .institute-ci-pin from rule-codes/.github@main"; exit 1; }
+        fi
+        [[ "$SOURCES_REVISION" =~ ^[0-9a-f]{40}$ ]] \
+          || { echo "::error::refusing malformed Institute CI source revision: '$SOURCES_REVISION'"; exit 1; }
+        echo "sources-revision=$SOURCES_REVISION" >> "$GITHUB_OUTPUT"
+
+        # `.institute-ci-planner`, read live like the pin, names published
+        # planner binaries: `<revision> <platform> <binary-sha256>
+        # <graph-sha256>` per line, the last line for a revision and
+        # platform winning. When it names this revision and platform, the
+        # binary is downloaded and verified instead of built.
+        case "$RUNNER_OS/$RUNNER_ARCH" in
+          Linux/X64) PLATFORM=linux-x86_64 ;;
+          macOS/ARM64) PLATFORM=macos-arm64 ;;
+          *) PLATFORM="" ;;
+        esac
+        PUBLISHED=""
+        if [ -n "$PLATFORM" ]; then
+          PUBLISHED="$(read_authority .institute-ci-planner \
+            | { grep -v '^[[:space:]]*#' || true; } \
+            | awk -v r="$SOURCES_REVISION" -v p="$PLATFORM" '$1 == r && $2 == p {v = $3 " " $4} END {print v}')" \
+            || { echo "::error::could not read .institute-ci-planner from rule-codes/.github@main"; exit 1; }
+        fi
+        read -r BINARY_DIGEST GRAPH_DIGEST <<< "${PUBLISHED:-} " || true
+        if [ -n "${BINARY_DIGEST:-}" ]; then
+          [[ "$BINARY_DIGEST" =~ ^[0-9a-f]{64}$ && "${GRAPH_DIGEST:-}" =~ ^[0-9a-f]{64}$ ]] \
+            || { echo "::error::malformed .institute-ci-planner entry for $SOURCES_REVISION $PLATFORM"; exit 1; }
+          echo "platform=$PLATFORM" >> "$GITHUB_OUTPUT"
+          echo "binary-digest=$BINARY_DIGEST" >> "$GITHUB_OUTPUT"
+          echo "graph-digest=$GRAPH_DIGEST" >> "$GITHUB_OUTPUT"
+        elif [ -n "$PLATFORM" ]; then
+          echo "::error::no published planner for $SOURCES_REVISION $PLATFORM in rule-codes/.github@$AUTHORITY_REVISION"
+          exit 1
+        fi
+
+    - name: Fetch the published planner
+      id: published
+      if: steps.identity.outputs.binary-digest != ''
+      shell: bash
+      env:
+        SOURCES_REVISION: ${{ steps.identity.outputs.sources-revision }}
+        PLATFORM: ${{ steps.identity.outputs.platform }}
+        BINARY_DIGEST: ${{ steps.identity.outputs.binary-digest }}
+        GRAPH_DIGEST: ${{ steps.identity.outputs.graph-digest }}
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        set -euo pipefail
+        DIR="$RUNNER_TEMP/institute-ci-sources"
+        rm -rf "$DIR"
+        mkdir -p "$DIR/.build/release"
+        BASE=https://github.com/rule-codes/rule/releases/download/ci-binaries
+        # Authenticated through `gh` when the runner has it, else unauthenticated
+        # curl; both retry for up to 10 minutes. The digests below verify
+        # whichever path delivered the file.
+        fetch_asset() {
+          if command -v gh >/dev/null; then
+            for delay in 0 5 20; do
+              sleep "$delay"
+              gh release download ci-binaries -R rule-codes/rule -p "$1" -O "$2" --clobber && return 0
+            done
+          fi
+          curl --fail --silent --show-error --location --retry 10 --retry-max-time 600 -o "$2" "$BASE/$1"
+        }
+        fetch_asset "institute-$PLATFORM-$BINARY_DIGEST" "$DIR/.build/release/institute"
+        fetch_asset "Package.resolved-$PLATFORM-$GRAPH_DIGEST" "$DIR/Package.resolved"
+        sha() { (sha256sum "$1" 2>/dev/null || shasum -a 256 "$1") | cut -d' ' -f1; }
+        [ "$(sha "$DIR/.build/release/institute")" = "$BINARY_DIGEST" ] \
+          || { echo "::error::published planner for $SOURCES_REVISION $PLATFORM does not match its pinned digest"; exit 1; }
+        [ "$(sha "$DIR/Package.resolved")" = "$GRAPH_DIGEST" ] \
+          || { echo "::error::published planner graph for $SOURCES_REVISION $PLATFORM does not match its pinned digest"; exit 1; }
+        chmod +x "$DIR/.build/release/institute"
+        echo "directory=$DIR" >> "$GITHUB_OUTPUT"
+        echo "Downloaded the published planner for \`$SOURCES_REVISION\` on $PLATFORM (\`institute-$PLATFORM-$BINARY_DIGEST\`)." >> "$GITHUB_STEP_SUMMARY"
+
+    # A plain fetch into RUNNER_TEMP, not actions/checkout: the sources
+    # must live OUTSIDE the subject workspace. `institute ci package
+    # validate` walks the subject root recursively (broken-symlink scan),
+    # and a SwiftPM checkout tree parked inside the workspace would feed
+    # the planner's own dependency fixtures into every repository's
+    # verdict.
+    - name: Fetch planner sources at the pinned revision
+      id: sources
+      if: steps.identity.outputs.binary-digest == ''
+      shell: bash
+      env:
+        SOURCES_REVISION: ${{ steps.identity.outputs.sources-revision }}
+      run: |
+        set -euo pipefail
+        DIR="$RUNNER_TEMP/institute-ci-sources"
+        rm -rf "$DIR"
+        git init --quiet "$DIR"
+        git -C "$DIR" remote add origin https://github.com/rule-codes/rule
+        git -C "$DIR" fetch --quiet --depth 1 origin "$SOURCES_REVISION"
+        git -C "$DIR" checkout --quiet --detach FETCH_HEAD
+        HEAD="$(git -C "$DIR" rev-parse HEAD)"
+        if [ "$HEAD" != "$SOURCES_REVISION" ]; then
+          echo "::error::planner checkout is at '$HEAD', not the pinned '$SOURCES_REVISION'."
+          exit 1
+        fi
+        echo "directory=$DIR" >> "$GITHUB_OUTPUT"
+
+    # Linux installs through the Institute's own action, which asks no
+    # keyserver (rule-codes/.github#659). Windows keeps setup-swift.
+    - name: Install Swift
+      if: runner.os == 'Linux'
+      uses: rule-codes/.github/.github/actions/install-swift@5129ee2ec62209a99b6475885a5a0691f9a1f85e
+      with:
+        swift-version: ${{ inputs.swift-version }}
+
+    - name: Install Swift on Windows
+      if: runner.os == 'Windows'
+      uses: SwiftyLab/setup-swift@38f54a76b70d989321de9dc7c840618c08cf56e9 # v1.14.0
+      with:
+        swift-version: ${{ inputs.swift-version }}
+
+    - name: Build the planner
+      id: build
+      if: steps.identity.outputs.binary-digest == ''
+      shell: bash
+      env:
+        DIR: ${{ steps.sources.outputs.directory }}
+        SOURCES_REVISION: ${{ steps.identity.outputs.sources-revision }}
+      run: |
+        set -euo pipefail
+        START="$(date +%s)"
+
+        # Same class of problem install-system-deps solves for the matrix
+        # legs: C-shim targets `#include` system headers whose `-dev`
+        # packages the environment does not ship (canary evidence: the
+        # planner graph pulls swift-linux-standard, whose Linux Kernel
+        # Shims need uuid-dev). Derive the packages from the resolved
+        # graph's `.linkedLibrary` declarations. The mapping mirrors
+        # .github/actions/install-system-deps — that action targets root
+        # container jobs and the current workspace, this build runs
+        # unprivileged on the runner host against RUNNER_TEMP; keep the
+        # two maps in step until they are unified.
+        if command -v apt-get >/dev/null 2>&1; then
+          SUDO=""; [ "$(id -u)" -eq 0 ] || SUDO="sudo"
+          swift package --package-path "$DIR" resolve
+          shopt -s nullglob
+          manifests=("$DIR"/Package.swift "$DIR"/Package@swift-*.swift \
+            "$DIR"/.build/checkouts/*/Package.swift "$DIR"/.build/checkouts/*/Package@swift-*.swift)
+          libs=$(grep -hroE '\.linkedLibrary\("[^"]+"' "${manifests[@]}" 2>/dev/null \
+                 | sed -E 's/.*"([^"]+)".*/\1/' | sort -u || true)
+          map_lib() {
+            case "$1" in
+              uuid)     echo uuid-dev ;;
+              uring)    echo liburing-dev ;;
+              z)        echo zlib1g-dev ;;
+              ssl|crypto) echo libssl-dev ;;
+              curl)     echo libcurl4-openssl-dev ;;
+              sqlite3)  echo libsqlite3-dev ;;
+              xml2)     echo libxml2-dev ;;
+              c|dl|m|pthread|rt|util|resolv) echo "" ;;
+              *)        echo __UNMAPPED__ ;;
+            esac
+          }
+          pkgs=""
+          for lib in $libs; do
+            p=$(map_lib "$lib")
+            if [ "$p" = "__UNMAPPED__" ]; then
+              echo "::warning::No apt mapping for linked library '$lib' in the planner graph."
+            elif [ -n "$p" ]; then
+              pkgs="$pkgs $p"
+            fi
+          done
+          pkgs=$(printf '%s\n' $pkgs | sort -u | tr '\n' ' ')
+          if [ -n "${pkgs// }" ]; then
+            echo "Installing system dev-packages for the planner build: $pkgs"
+            $SUDO apt-get update -qq
+            $SUDO apt-get install -qq -y $pkgs
+          fi
+        fi
+
+        if command -v timeout >/dev/null; then
+          attempt=1
+          until timeout --kill-after=30 1200 swift build --package-path "$DIR" -c release --product institute; do
+            status=$?
+            if [ "$status" -ne 124 ] || [ "$attempt" -ge 2 ]; then exit "$status"; fi
+            echo "::warning::planner build made no progress for 20 minutes (attempt $attempt); retrying once."
+            attempt=$((attempt + 1))
+          done
+        else
+          swift build --package-path "$DIR" -c release --product institute
+        fi
+        WALL="$(( $(date +%s) - START ))"
+        {
+          echo "### Institute CI planner"
+          echo
+          echo "Built \`institute\` from rule-codes/rule@\`${SOURCES_REVISION}\`."
+          echo
+          echo "Build wall clock: ${WALL}s."
+        } >> "$GITHUB_STEP_SUMMARY"
+
+    # A successful link is not sufficient transport evidence on Darwin.
+    # The xcode-27 image currently runs macOS 26 while Institute requires
+    # macOS 27; directly launching a package-built executable therefore
+    # resolves against an older system Swift runtime and aborts before main.
+    # Locate only deployment runtimes owned by the selected Swift/Xcode
+    # toolchains, smoke-launch the exact bytes, and expose outputs afterwards.
+    - name: Verify planner transport
+      id: transport
+      shell: bash
+      env:
+        DIR: ${{ steps.sources.outputs.directory || steps.published.outputs.directory }}
+      run: |
+        set -euo pipefail
+        BINARY="$DIR/.build/release/institute"
+        [ -x "$BINARY" ] \
+          || { echo "::error::planner build produced no executable at $BINARY"; exit 1; }
+
+        RUNTIME_LIBRARY_PATH=""
+        if [ "$(uname -s)" = Darwin ]; then
+          diagnostics="$RUNNER_TEMP/institute-ci-smoke.stderr"
+          : > "$diagnostics"
+          if ! "$BINARY" --help >/dev/null 2>"$diagnostics"; then
+            SWIFT_EXECUTABLE="$(xcrun ${TOOLCHAINS:+--toolchain "$TOOLCHAINS"} --find swift)"
+            SWIFT_USR="$(cd "$(dirname "$SWIFT_EXECUTABLE")/.." && pwd -P)"
+            DEVELOPER="$(xcode-select -p)"
+            candidates=(
+              "$SWIFT_USR/lib/swift-5.0/macosx"
+              "$SWIFT_USR/lib/swift/macosx"
+              "$DEVELOPER/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-5.0/macosx"
+            )
+            for candidate in "${candidates[@]}"; do
+              [ -f "$candidate/libswiftCore.dylib" ] || continue
+              if DYLD_LIBRARY_PATH="$candidate" "$BINARY" --help \
+                >/dev/null 2>"$diagnostics"
+              then
+                RUNTIME_LIBRARY_PATH="$candidate"
+                break
+              fi
+            done
+            if [ -z "$RUNTIME_LIBRARY_PATH" ]; then
+              echo "::error::neither the native runtime nor a selected Swift/Xcode deployment runtime could launch $BINARY on $(sw_vers -productVersion)."
+              printf 'Tried runtime: %s\n' "${candidates[@]}" >&2
+              [ ! -s "$diagnostics" ] || cat "$diagnostics" >&2
+              exit 1
+            fi
+          fi
+        else
+          # The planner links the Swift runtime dynamically. Runner images
+          # differ in whether they provide one (ubuntu-24.04 does, ubuntu-26.04
+          # does not), so the selected toolchain's runtime goes on the loader
+          # path for the rest of the job: the seal, ci-ok's reuse check and
+          # every later planner launch resolve the same libraries.
+          if [ "$(uname -s)" = Linux ]; then
+            RUNTIME_DIR="$("$GITHUB_ACTION_PATH/linux-runtime.sh")"
+            echo "LD_LIBRARY_PATH=$RUNTIME_DIR${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" >> "$GITHUB_ENV"
+            export LD_LIBRARY_PATH="$RUNTIME_DIR${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+          fi
+          "$BINARY" --help >/dev/null
+        fi
+
+        echo "binary=$BINARY" >> "$GITHUB_OUTPUT"
+        echo "runtime-library-path=$RUNTIME_LIBRARY_PATH" >> "$GITHUB_OUTPUT"

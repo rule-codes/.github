@@ -1,0 +1,886 @@
+name: Swift CI (reusable)
+
+# The universal reusable. Every package repository in the fleet calls it
+# directly, in one hop, with no caller-selected behavior.
+#
+# Toolchain versions, runner images and the matrix shape are fixed here
+# for the whole ecosystem. A package that needs a different shape forks
+# this file; it does not parameterise it. The lint bundle follows the
+# repository's organization, and a repository's platform or Embedded-target
+# deviation is declared in its own .github/metadata.yaml, read by the planner.
+#
+# Scheduling is decided by the typed `institute ci` verbs, not here:
+# `plan` emits the leg list and every job binds it. There is exactly one
+# list of what is expected to run, which is what lets `ci-ok` fail a
+# gating leg that skipped without the plan having excluded it.
+
+on:
+  workflow_call:
+
+env:
+  SWIFT_VERSION: "6.4"
+
+  # The sole main-nightly exception. Advisory class: past the recheck date
+  # the planner deschedules the leg fleet-wide with a typed record rather
+  # than failing every consumer's required check, and only this repository
+  # fails closed. Malformed fields fail closed everywhere.
+  SWIFT_MAIN_NIGHTLY_IMAGE: "swiftlang/swift@sha256:f577f95edfb85cf3bdc45eb0badaab09239de5c86c69b3b6d594cc62916c0a7d"
+  SWIFT_MAIN_NIGHTLY_UPSTREAM_ISSUE: "https://github.com/swiftlang/swift/issues/90275"
+  SWIFT_MAIN_NIGHTLY_RECHECK: "2026-10-13"
+
+  # The fleet's only Xcode pin. A caller's workflow-level `env:` does not
+  # cross into a called reusable, so a layer-side pin would be inert.
+  XCODE_VERSION: "27.2"
+
+# Every build and test command passes --enable-all-traits (Coen, 20 Oct
+# 2026). Packages declare no default traits, so without the flag code behind
+# `#if <Trait>` and trait-conditional dependencies is never compiled here,
+# while consumers that enable the trait compile it. The flag is a no-op for
+# a package without traits. The one exception is the advisory
+# `linux-traits-off` job, which builds what a consumer asking for no traits
+# gets.
+#
+# Every build and test job binds the plan's `timeout-minutes`: 40 minutes,
+# or what the repository's .github/metadata.yaml sets (Institute.CI.Timeout
+# in institute). ci-ok names a job the limit
+# stopped.
+jobs:
+# Top-level job names are intentionally static. GitHub may render
+# unresolved input or matrix expressions literally when a job is skipped
+# before those contexts are expanded; dynamic detail belongs in steps
+# and summaries instead.
+  plan:
+    name: Plan
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    # Builds the planner from source at the pinned revision (#632). The
+    # ordinary SwiftPM build directory is deliberately uncached because
+    # branch dependencies make its resolved graph a per-run fact.
+    timeout-minutes: 45
+    # The generated caller grants `actions: read` and `contents: read`, and a
+    # called workflow cannot exceed that intersection — asking for anything
+    # more fails the run at startup, before a single job is scheduled. The
+    # plan reads the event's changed files and the run's resolved reusable
+    # workflow identity through `gh`; the caller grants both `actions: read`
+    # and `contents: read` for those public-repository reads.
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      tier: ${{ steps.classify.outputs.tier }}
+      legs: ${{ steps.classify.outputs.legs }}
+      gating: ${{ steps.classify.outputs.gating }}
+      descheduled: ${{ steps.classify.outputs.descheduled }}
+      package-content-changed: ${{ steps.classify.outputs.package-content-changed }}
+      linux-image: ${{ steps.classify.outputs.linux-image }}
+      lint-bundle: ${{ steps.classify.outputs.lint-bundle }}
+      embedded-target: ${{ steps.classify.outputs.embedded-target }}
+      timeout-minutes: ${{ steps.classify.outputs.timeout-minutes }}
+      subject-repository: ${{ steps.subject.outputs.repository }}
+      subject-sha: ${{ steps.subject.outputs.sha }}
+      workflow-sha: ${{ steps.workflow.outputs.sha }}
+      planner-digest: ${{ steps.seal.outputs.digest }}
+      planner-manifest-digest: ${{ steps.seal.outputs.manifest-digest }}
+      planner-attempt: ${{ github.run_attempt }}
+      planner-sources: ${{ steps.institute-ci.outputs.sources-revision }}
+    steps:
+      - uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
+        with:
+          egress-policy: audit
+
+      # Resolved once, here, and consumed by every other job. Ten sites
+      # once carried their own copy of this fallback and one of them
+      # resolved the target repository independently of the ref, so a
+      # dispatch checked out one repository at another's SHA.
+      - name: Resolve CI subject
+        id: subject
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name }}
+          PR_SHA: ${{ github.event.pull_request.head.sha }}
+          MERGE_GROUP_SHA: ${{ github.event.merge_group.head_sha }}
+          TRIGGER_REPOSITORY: ${{ github.repository }}
+          TRIGGER_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            REPOSITORY="$PR_REPOSITORY"; SHA="$PR_SHA"
+          elif [ "$EVENT_NAME" = "merge_group" ]; then
+            # The subject of a merge-group run is the candidate merge
+            # result the queue asks about — the event's own head_sha,
+            # named explicitly rather than inherited from the trigger
+            # context, for the same reason the pull_request branch names
+            # its head rather than trusting a fallback.
+            REPOSITORY="$TRIGGER_REPOSITORY"; SHA="$MERGE_GROUP_SHA"
+          else
+            REPOSITORY="$TRIGGER_REPOSITORY"; SHA="$TRIGGER_SHA"
+          fi
+          [[ "$SHA" =~ ^[0-9a-f]{40}$ ]] || {
+            echo "::error::resolved subject SHA '$SHA' is not a commit SHA; refusing to attest an unspecified revision."
+            exit 1
+          }
+          echo "repository=$REPOSITORY" >> "$GITHUB_OUTPUT"
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+
+      - name: Resolve exact reusable workflow revision
+        id: workflow
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.run_id }}
+          TRIGGER_REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          matches="$(gh api "repos/${TRIGGER_REPOSITORY}/actions/runs/${RUN_ID}" | jq -c '
+            [
+              .referenced_workflows[]?
+              | select(.path | startswith("rule-codes/.github/.github/workflows/swift-ci.yml@"))
+            ]
+          ')"
+          if [ "$(jq 'length' <<< "$matches")" -ne 1 ]; then
+            echo "::error::expected one resolved swift-ci.yml reference, found $(jq 'length' <<< "$matches")."
+            exit 1
+          fi
+          SHA="$(jq -er '.[0].sha | select(test("^[0-9a-f]{40}$"))' <<< "$matches")"
+          REQUESTED="$(jq -er '.[0].path' <<< "$matches")"
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+          echo "requested=$REQUESTED" >> "$GITHUB_OUTPUT"
+          echo "Resolved reusable workflow: ${REQUESTED} -> ${SHA}"
+
+      - uses: rule-codes/.github/.github/actions/ci-subject@ffe641da803a23bdfb4e3bb889edff9c43c41198
+        with:
+          repository: ${{ steps.subject.outputs.repository }}
+          sha: ${{ steps.subject.outputs.sha }}
+
+      - id: institute-ci
+        uses: rule-codes/.github/.github/actions/institute-ci@255dd9b55d9eef5b8cc1c9c2058e347fec0dd57f
+
+      - name: Materialize the institute-ci action at the workflow revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: rule-codes/.github
+          ref: ${{ steps.workflow.outputs.sha }}
+          path: .ci-policy
+          sparse-checkout: |
+            .github/actions/institute-ci
+          persist-credentials: false
+
+      # ci-ok reuses this planner instead of building it a second time. The
+      # seal binds the binary and its resolved graph to this run, attempt,
+      # platform, full toolchain and Swift runtime identity, planner sources,
+      # workflow revision and subject. Plan publishes the binary and manifest
+      # digests as outputs; ci-ok verifies both before executing anything.
+      - name: Seal the planner for ci-ok
+        id: seal
+        shell: bash
+        env:
+          BINARY: ${{ steps.institute-ci.outputs.binary }}
+          SOURCES: ${{ steps.institute-ci.outputs.sources-revision }}
+          WORKFLOW_SHA: ${{ steps.workflow.outputs.sha }}
+          SUBJECT_SHA: ${{ steps.subject.outputs.sha }}
+        run: |
+          set -euo pipefail
+          bash .ci-policy/.github/actions/institute-ci/seal-planner.sh \
+            "$BINARY" "$RUNNER_TEMP/institute-planner" "$SOURCES" "$WORKFLOW_SHA" "$SUBJECT_SHA" \
+            | tee -a "$GITHUB_OUTPUT"
+          cat "$RUNNER_TEMP/institute-planner/manifest.json"
+
+      - name: Keep the sealed planner for ci-ok
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: institute-planner-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/institute-planner
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Validate package
+        shell: bash
+        env:
+          BINARY: ${{ steps.institute-ci.outputs.binary }}
+        run: |
+          "$BINARY" ci -- package validate \
+            --repository "${{ steps.subject.outputs.repository }}" \
+            --root "$GITHUB_WORKSPACE"
+
+      - name: Classify
+        id: classify
+        shell: bash
+        env:
+          BINARY: ${{ steps.institute-ci.outputs.binary }}
+          # The package-content predicate reads the event's file list
+          # through `gh`, which authenticates from the environment only.
+          GH_TOKEN: ${{ github.token }}
+          HEAD_MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          set -euo pipefail
+          PLAN="$("$BINARY" ci -- package plan \
+            --ref "$GITHUB_REF" \
+            --head-message "$HEAD_MESSAGE" \
+            --event "${{ github.event_name }}" --event-path "$GITHUB_EVENT_PATH" \
+            --workflow-repository "${{ github.repository }}" --workspace "$GITHUB_WORKSPACE" \
+            --subject-repository "${{ steps.subject.outputs.repository }}" \
+            --swift-version "$SWIFT_VERSION" \
+            --nightly-main-image "$SWIFT_MAIN_NIGHTLY_IMAGE" \
+            --nightly-main-upstream-issue "$SWIFT_MAIN_NIGHTLY_UPSTREAM_ISSUE" \
+            --nightly-main-recheck "$SWIFT_MAIN_NIGHTLY_RECHECK" \
+            --today "$(date -u +%F)")"
+          for key in tier legs gating linux-image lint-bundle embedded-target timeout-minutes descheduled package-content-changed; do
+            echo "$key=$(jq -r --arg k "$key" '.[$k]' <<< "$PLAN")" >> "$GITHUB_OUTPUT"
+          done
+          {
+            echo "## Tier \`$(jq -r .tier <<< "$PLAN")\`"
+            echo "Legs: \`$(jq -r .legs <<< "$PLAN")\`"
+            echo "Gating: \`$(jq -r .gating <<< "$PLAN")\`"
+            echo "Time limit per build and test job: $(jq -r '.["timeout-minutes"]' <<< "$PLAN") minutes"
+            D="$(jq -r .descheduled <<< "$PLAN")"
+            # An `if`, not `[ -n "$D" ] && …`: the test is the last command in
+            # this group, so on the ordinary empty case the && chain returns 1,
+            # the group returns 1, and `set -e` fails the step after every
+            # output has already been written — a silent failure with a clean
+            # log above it.
+            if [ -n "$D" ]; then
+              echo "> [!WARNING]"
+              echo "> Descheduled: \`$D\` — an exception has expired."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+  linux-release:
+    name: Build · Linux · release
+    needs: plan
+    if: ${{ !github.event.repository.private && !cancelled() && contains(format(',{0},', needs.plan.outputs.legs), ',linux-release,') }}
+    runs-on: ubuntu-latest
+    container: ${{ needs.plan.outputs.linux-image }}
+    timeout-minutes: ${{ fromJSON(needs.plan.outputs.timeout-minutes) }}
+    permissions:
+      contents: read
+    steps:
+      - uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
+        with:
+          egress-policy: audit
+      - uses: rule-codes/.github/.github/actions/ci-subject@ffe641da803a23bdfb4e3bb889edff9c43c41198
+        with:
+          repository: ${{ needs.plan.outputs.subject-repository }}
+          sha: ${{ needs.plan.outputs.subject-sha }}
+      - uses: rule-codes/.github/.github/actions/install-system-deps@a1f6ff4b74c91168642a0ab025e086269ba6b9db
+      - name: Build or test
+        env:
+          CI_TIER: ${{ needs.plan.outputs.tier }}
+        run: |
+          swift --version
+          if [ "$CI_TIER" = "build" ]; then swift build -c release --enable-all-traits; exit 0; fi
+          # swift test passes the test process's output on with print(), and
+          # C stdio holds what print() writes until its buffer fills or the
+          # process ends when stdout is a pipe, as it is here: a hung test
+          # left no line naming it. stdbuf
+          # makes that stdout line-buffered, so each line reaches the log
+          # as it is written.
+          test_package() {
+            stdbuf -oL swift test -c release --enable-all-traits
+          }
+          # A package may declare no root test targets (nested-layout or
+          # content-only repositories). Root `swift test` exits nonzero on
+          # "no tests found", which is an identity fact, not a failure — the
+          # build above already gates compilation.
+          if grep -q 'testTarget' Package.swift; then
+            test_package
+          else
+            echo "no root test targets declared; skipping root swift test"
+          fi
+          if [ -f Tests/Package.swift ]; then (cd Tests && test_package); fi
+  # The one build without --enable-all-traits: the configuration a consumer
+  # that asks for no traits gets. A trait gate that leaks into ungated code
+  # fails here instead of in a consumer. Advisory, Linux only, and only for a
+  # package that declares traits; for any other package it would repeat the
+  # release build.
+  linux-traits-off:
+    name: Build · Linux · traits off
+    needs: plan
+    if: ${{ !github.event.repository.private && !cancelled() && contains(format(',{0},', needs.plan.outputs.legs), ',linux-release,') }}
+    runs-on: ubuntu-latest
+    container: ${{ needs.plan.outputs.linux-image }}
+    continue-on-error: true
+    timeout-minutes: ${{ fromJSON(needs.plan.outputs.timeout-minutes) }}
+    permissions:
+      contents: read
+    steps:
+      - uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
+        with:
+          egress-policy: audit
+      - uses: rule-codes/.github/.github/actions/ci-subject@ffe641da803a23bdfb4e3bb889edff9c43c41198
+        with:
+          repository: ${{ needs.plan.outputs.subject-repository }}
+          sha: ${{ needs.plan.outputs.subject-sha }}
+      - uses: rule-codes/.github/.github/actions/install-system-deps@a1f6ff4b74c91168642a0ab025e086269ba6b9db
+      - name: Build
+        run: |
+          swift --version
+          if ! grep -q '\.trait(' Package.swift; then
+            echo "no traits declared; the release build already covers this configuration"
+            exit 0
+          fi
+          swift build -c release
+  linux-nightly:
+    name: Build · Linux · nightly
+    needs: plan
+    if: ${{ !github.event.repository.private && !cancelled() && contains(format(',{0},', needs.plan.outputs.legs), ',linux-nightly,') }}
+    runs-on: ubuntu-latest
+    container: swiftlang/swift@sha256:f577f95edfb85cf3bdc45eb0badaab09239de5c86c69b3b6d594cc62916c0a7d
+    continue-on-error: true
+    timeout-minutes: ${{ fromJSON(needs.plan.outputs.timeout-minutes) }}
+    permissions:
+      contents: read
+    steps:
+      - uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
+        with:
+          egress-policy: audit
+      - uses: rule-codes/.github/.github/actions/ci-subject@ffe641da803a23bdfb4e3bb889edff9c43c41198
+        with:
+          repository: ${{ needs.plan.outputs.subject-repository }}
+          sha: ${{ needs.plan.outputs.subject-sha }}
+      - uses: rule-codes/.github/.github/actions/install-system-deps@a1f6ff4b74c91168642a0ab025e086269ba6b9db
+      - name: Build
+        run: |
+          swift --version
+          swift build -c release --enable-all-traits
+  windows-release:
+    name: Build · Windows · release
+    needs: plan
+    if: ${{ !github.event.repository.private && !cancelled() && contains(format(',{0},', needs.plan.outputs.legs), ',windows-release,') }}
+    runs-on: windows-latest
+    timeout-minutes: ${{ fromJSON(needs.plan.outputs.timeout-minutes) }}
+    permissions:
+      contents: read
+    steps:
+      - uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
+        with:
+          egress-policy: audit
+      - uses: rule-codes/.github/.github/actions/ci-subject@ffe641da803a23bdfb4e3bb889edff9c43c41198
+        with:
+          repository: ${{ needs.plan.outputs.subject-repository }}
+          sha: ${{ needs.plan.outputs.subject-sha }}
+      - uses: SwiftyLab/setup-swift@38f54a76b70d989321de9dc7c840618c08cf56e9 # v1.14.0
+        with:
+          swift-version: ${{ env.SWIFT_VERSION }}
+          # setup-swift does not support snapshot caching for current Swift
+          # on Windows. Reusing the restored 1.7 GB installation produced
+          # process-level crashes during dependency resolution across
+          # unrelated repositories (segmentation fault and illegal
+          # instruction). Install and verify the exact assertions snapshot
+          # afresh instead of trusting that unsupported cache path.
+          cache-snapshot: false
+      # Never relaxed and never continue-on-error: this is the fleet's only
+      # assertions-enabled compiler, and therefore its only SIL-validity gate.
+      - name: Test
+        shell: bash
+        run: |
+          swift --version
+          # SwiftPM itself intermittently dies on the Windows runner right
+          # after resolution (exit 139 segmentation fault, 132 illegal
+          # instruction) before compiling anything; a rerun passes. A crash
+          # of the compiler or of a test is reported by SwiftPM as an
+          # ordinary failure (exit 1), so retrying only these two codes once
+          # keeps the assertions gate intact.
+          test_package() {
+            scratch="$1"
+            status=0
+            swift test -c debug --enable-all-traits --build-system native --scratch-path "$scratch" || status=$?
+            if [ "$status" -eq 139 ] || [ "$status" -eq 132 ]; then
+              echo "::warning::swift test itself crashed (exit $status); retrying once."
+              status=0
+              swift test -c debug --enable-all-traits --build-system native --scratch-path "$scratch" || status=$?
+            fi
+            return "$status"
+          }
+          # Test output here still arrives when swift test's stdout buffer
+          # fills or it exits, not line by line: Git Bash has neither stdbuf
+          # nor a pseudo-terminal, and the cause is SwiftPM's print() without
+          # a flush (rule-codes/Issues#269). The time limit still ends
+          # a hung run; the hung test's name waits for that SwiftPM fix.
+          # [rule-codes/.github#498] Swift Build expands every linked module
+          # into a separate response-file argument and can exceed Windows'
+          # process command-length boundary.
+          # The native build system preserves the assertions compiler and complete
+          # test surface without that whole-closure Libtool invocation. The short
+          # absolute build prefix independently bounds intermediate paths.
+          # Same zero-root-test-targets guard as the POSIX legs.
+          if grep -q 'testTarget' Package.swift; then
+            test_package C:/b
+          else
+            echo "no root test targets declared; skipping root swift test"
+          fi
+          if [ -f Tests/Package.swift ]; then (cd Tests && test_package C:/t); fi
+  macos-release:
+    name: Build · Apple · macOS
+    needs: plan
+    if: ${{ !github.event.repository.private && !cancelled() && contains(format(',{0},', needs.plan.outputs.legs), ',macos-release,') }}
+    runs-on: xcode-27
+    timeout-minutes: ${{ fromJSON(needs.plan.outputs.timeout-minutes) }}
+    permissions:
+      contents: read
+    steps:
+      - uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
+        with:
+          egress-policy: audit
+      - uses: rule-codes/.github/.github/actions/ci-subject@ffe641da803a23bdfb4e3bb889edff9c43c41198
+        with:
+          repository: ${{ needs.plan.outputs.subject-repository }}
+          sha: ${{ needs.plan.outputs.subject-sha }}
+      # This leg's Swift version comes from the Xcode pin, not from
+      # SWIFT_VERSION — which reaches it only through the job name. Move
+      # the two together or the name overstates the toolchain.
+      - run: sudo xcode-select -s "/Applications/Xcode_${XCODE_VERSION}.app"
+      - name: Test
+        run: |
+          swift --version
+          # swift test passes the test process's output on with print(), which
+          # C stdio holds until its buffer fills or the process ends when
+          # stdout is a pipe: a hung test left no line naming it.
+          # macOS has no stdbuf, and the
+          # system swift is a protected shim that drops DYLD variables, so
+          # swift test runs on a pseudo-terminal, where stdout is
+          # line-buffered. script returns swift test's exit status.
+          # TERM=dumb keeps SwiftPM's progress and the test output plain
+          # lines, NO_COLOR keeps colour codes out of the log.
+          test_package() {
+            TERM=dumb NO_COLOR=1 script -q /dev/null swift test -c debug --enable-all-traits < /dev/null
+          }
+          # Same zero-root-test-targets guard as the Linux legs.
+          if grep -q 'testTarget' Package.swift; then
+            test_package
+          else
+            echo "no root test targets declared; skipping root swift test"
+          fi
+          if [ -f Tests/Package.swift ]; then (cd Tests && test_package); fi
+  # Pilot (Coen, 20 Oct 2026): run the CloudKit tests on the iOS simulator
+  # too. swift test cannot target a simulator, and xcodebuild has no trait
+  # option, so this leg adds a default trait set to the throwaway checkout's
+  # manifest (every declared trait) before xcodebuild reads it. Gating:
+  # inside ci-ok, and limited to the listed repositories.
+  ios-simulator-tests:
+    name: Extended · iOS Simulator · tests
+    needs: plan
+    if: ${{ !github.event.repository.private && !cancelled() && contains(fromJSON('["rule-codes/sqlite"]'), needs.plan.outputs.subject-repository) }}
+    runs-on: xcode-27
+    timeout-minutes: ${{ fromJSON(needs.plan.outputs.timeout-minutes) }}
+    permissions:
+      contents: read
+    steps:
+      - uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
+        with:
+          egress-policy: audit
+      - uses: rule-codes/.github/.github/actions/ci-subject@ffe641da803a23bdfb4e3bb889edff9c43c41198
+        with:
+          repository: ${{ needs.plan.outputs.subject-repository }}
+          sha: ${{ needs.plan.outputs.subject-sha }}
+      - run: sudo xcode-select -s "/Applications/Xcode_${XCODE_VERSION}.app"
+      - name: Enable every declared trait in this checkout's manifest
+        run: |
+          python3 - <<'PY'
+          import re
+          text = open("Package.swift").read()
+          names = re.findall(r'\.trait\(name: "([^"]+)"', text)
+          assert names, "no traits declared"
+          default = ", ".join('"%s"' % name for name in names)
+          marker = "traits: ["
+          assert marker in text, "no traits array"
+          text = text.replace(marker, marker + "\n        .default(enabledTraits: [%s])," % default, 1)
+          open("Package.swift", "w").write(text)
+          PY
+      - name: Test (iOS Simulator)
+        run: |
+          swift --version
+          UDID="$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries[] | select(.key | test("iOS")) | .value[] | select(.name | test("iPhone"))][0].udid')"
+          echo "Simulator: $UDID"
+          SCHEME="$(xcodebuild -list -json | jq -r '[(.workspace.schemes // [])[] | select(endswith("-Package"))][0] // empty')"
+          echo "Scheme: $SCHEME"
+          xcodebuild test \
+            -scheme "$SCHEME" \
+            -destination "id=$UDID" \
+            -only-testing:"SQLite CloudKit Tests" \
+            -skipMacroValidation -skipPackagePluginValidation
+  embedded:
+    name: Extended · Embedded
+    needs: plan
+    if: ${{ !github.event.repository.private && !cancelled() && contains(format(',{0},', needs.plan.outputs.legs), ',embedded,') }}
+    runs-on: ubuntu-latest
+    container: swiftlang/swift@sha256:f577f95edfb85cf3bdc45eb0badaab09239de5c86c69b3b6d594cc62916c0a7d
+    continue-on-error: true
+    timeout-minutes: ${{ fromJSON(needs.plan.outputs.timeout-minutes) }}
+    permissions:
+      contents: read
+    steps:
+      - uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
+        with:
+          egress-policy: audit
+      - uses: rule-codes/.github/.github/actions/ci-subject@ffe641da803a23bdfb4e3bb889edff9c43c41198
+        with:
+          repository: ${{ needs.plan.outputs.subject-repository }}
+          sha: ${{ needs.plan.outputs.subject-sha }}
+      # No `.build` cache here, ever. The key can only hash manifests, so
+      # it is blind to the nightly toolchain and to branch-pinned
+      # dependency contents; a restored entry once turned this leg green
+      # in ten seconds with zero compilation, fleet-wide.
+      - name: Build (Embedded)
+        env:
+          TARGET: ${{ needs.plan.outputs.embedded-target }}
+        run: |
+          swift --version
+          if [ -n "$TARGET" ]; then
+            swift build --target "$TARGET" \
+              -Xswiftc -enable-experimental-feature -Xswiftc Embedded
+          else
+            swift build -Xswiftc -enable-experimental-feature -Xswiftc Embedded
+          fi
+  embedded-wasm-sdk:
+    name: Extended · Wasm
+    needs: plan
+    if: ${{ !github.event.repository.private && !cancelled() && contains(format(',{0},', needs.plan.outputs.legs), ',embedded-wasm-sdk,') }}
+    runs-on: ubuntu-latest
+    container: ${{ needs.plan.outputs.linux-image }}
+    continue-on-error: true
+    timeout-minutes: ${{ fromJSON(needs.plan.outputs.timeout-minutes) }}
+    permissions:
+      contents: read
+    steps:
+      - uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
+        with:
+          egress-policy: audit
+      - uses: rule-codes/.github/.github/actions/ci-subject@ffe641da803a23bdfb4e3bb889edff9c43c41198
+        with:
+          repository: ${{ needs.plan.outputs.subject-repository }}
+          sha: ${{ needs.plan.outputs.subject-sha }}
+      - uses: rule-codes/.github/.github/actions/install-swift-sdk@ffe641da803a23bdfb4e3bb889edff9c43c41198
+        with:
+          platform: wasm-sdk
+          bundle-suffix: wasm
+          sdk-id: ${TAG}_wasm-embedded
+          output-env-var: WASM_SDK_ID
+      - run: swift build --swift-sdk "${WASM_SDK_ID}"
+  android-build:
+    name: Extended · Android
+    needs: plan
+    if: ${{ !github.event.repository.private && !cancelled() && contains(format(',{0},', needs.plan.outputs.legs), ',android-build,') }}
+    runs-on: ubuntu-latest
+    container: ${{ needs.plan.outputs.linux-image }}
+    continue-on-error: true
+    timeout-minutes: ${{ fromJSON(needs.plan.outputs.timeout-minutes) }}
+    permissions:
+      contents: read
+    steps:
+      - uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
+        with:
+          egress-policy: audit
+      - uses: rule-codes/.github/.github/actions/ci-subject@ffe641da803a23bdfb4e3bb889edff9c43c41198
+        with:
+          repository: ${{ needs.plan.outputs.subject-repository }}
+          sha: ${{ needs.plan.outputs.subject-sha }}
+      - uses: rule-codes/.github/.github/actions/install-swift-sdk@ffe641da803a23bdfb4e3bb889edff9c43c41198
+        with:
+          platform: android-sdk
+          bundle-suffix: android
+          sdk-id: ${TAG}_android
+          output-env-var: ANDROID_SDK_ID
+      - run: swift build --swift-sdk "${ANDROID_SDK_ID}"
+  static-linux-musl-build:
+    name: Extended · static musl
+    needs: plan
+    if: ${{ !github.event.repository.private && !cancelled() && contains(format(',{0},', needs.plan.outputs.legs), ',static-linux-musl-build,') }}
+    runs-on: ubuntu-latest
+    container: ${{ needs.plan.outputs.linux-image }}
+    continue-on-error: true
+    timeout-minutes: ${{ fromJSON(needs.plan.outputs.timeout-minutes) }}
+    permissions:
+      contents: read
+    steps:
+      - uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
+        with:
+          egress-policy: audit
+      - uses: rule-codes/.github/.github/actions/ci-subject@ffe641da803a23bdfb4e3bb889edff9c43c41198
+        with:
+          repository: ${{ needs.plan.outputs.subject-repository }}
+          sha: ${{ needs.plan.outputs.subject-sha }}
+      - uses: rule-codes/.github/.github/actions/install-swift-sdk@ffe641da803a23bdfb4e3bb889edff9c43c41198
+        with:
+          platform: static-sdk
+          bundle-suffix: static-linux
+          use-platform-version: 'true'
+          sdk-id: x86_64-swift-linux-musl
+      - run: swift build --swift-sdk x86_64-swift-linux-musl
+  apple-simulator-build:
+    # Deliberately free of `matrix.platform`. A skipped matrix job never
+    # expands, so a name referring to the matrix has nothing to substitute
+    # and GitHub renders the template literally. This leg is exhaustive-tier
+    # only and therefore skipped in almost every run, so the unexpanded
+    # state is the one that is actually read.
+    name: Extended · Apple Simulator
+    needs: plan
+    if: ${{ !github.event.repository.private && !cancelled() && contains(format(',{0},', needs.plan.outputs.legs), ',apple-simulator-build,') }}
+    runs-on: xcode-27
+    continue-on-error: true
+    timeout-minutes: ${{ fromJSON(needs.plan.outputs.timeout-minutes) }}
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [iOS, tvOS, watchOS, visionOS]
+    steps:
+      - uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
+        with:
+          egress-policy: audit
+      - uses: rule-codes/.github/.github/actions/ci-subject@ffe641da803a23bdfb4e3bb889edff9c43c41198
+        with:
+          repository: ${{ needs.plan.outputs.subject-repository }}
+          sha: ${{ needs.plan.outputs.subject-sha }}
+      - run: sudo xcode-select -s "/Applications/Xcode_${XCODE_VERSION}.app"
+      - name: Build (${{ matrix.platform }} Simulator)
+        run: |
+          swift --version
+          xcodebuild build -scheme "$(xcodebuild -list -json | jq -r '.workspace.schemes[0] // .project.targets[0]')" \
+            -destination "generic/platform=${{ matrix.platform }} Simulator"
+  source:
+    name: Quality · source
+    needs: plan
+    if: ${{ !github.event.repository.private && !cancelled() && contains(format(',{0},', needs.plan.outputs.legs), ',source,') }}
+    # Linux: the lint reads source text
+    # and its three tools are pinned by digest for linux-x86_64 as they are
+    # for macOS, so it needs no macOS runner. The image is named exactly,
+    # not ubuntu-latest: Institute.Source.Policy pins the swift-format of
+    # swift.org's ubuntu24.04 toolchain, and another image would install
+    # another build of it, which the planner refuses.
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ fromJSON(needs.plan.outputs.timeout-minutes) }}
+    # actions: read for the ratchet: the planner compares the subject with
+    # the newest commit of main whose Quality · source job passed, and finds
+    # that commit in this repository's workflow runs.
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
+        with:
+          egress-policy: audit
+      - uses: rule-codes/.github/.github/actions/ci-subject@ffe641da803a23bdfb4e3bb889edff9c43c41198
+        with:
+          repository: ${{ needs.plan.outputs.subject-repository }}
+          sha: ${{ needs.plan.outputs.subject-sha }}
+      # The exact release, not the 6.4 line: this toolchain's swift-format is
+      # the lint's engine, pinned by digest in Institute.Source.Policy. The
+      # action puts the toolchain first on PATH, where the planner looks for
+      # swift-format, and its runtime on the loader path. When the policy's
+      # pin moves to another release, this line moves with it.
+      - id: institute-ci
+        uses: rule-codes/.github/.github/actions/institute-ci@255dd9b55d9eef5b8cc1c9c2058e347fec0dd57f
+        with:
+          swift-version: '6.4.2'
+      - name: Measure source
+        shell: bash
+        env:
+          BINARY: ${{ steps.institute-ci.outputs.binary }}
+          GH_TOKEN: ${{ github.token }}
+        # The JSON report on stdout is also kept as the `quality-report`
+        # artifact: the log copy is subject to GitHub's secret masking, which
+        # rewrites substrings to `***` and leaves the JSON unparsable.
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/quality"
+          "$BINARY" ci -- source \
+            --exit-policy strict \
+            --repository "${{ needs.plan.outputs.subject-repository }}" \
+            --revision "${{ needs.plan.outputs.subject-sha }}" \
+            --root "$GITHUB_WORKSPACE" \
+            | tee "$RUNNER_TEMP/quality/report.json"
+      - name: Keep the Quality report
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: quality-report
+          path: ${{ runner.temp }}/quality/report.json
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Keep the source preparation receipt
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: source-preparation-receipt
+          path: .source/receipt.json
+          if-no-files-found: warn
+          retention-days: 14
+          include-hidden-files: true
+  advisory-summary:
+    name: Advisory results
+    needs:
+      - plan
+      - linux-traits-off
+      - linux-nightly
+      - apple-simulator-build
+      - embedded
+      - embedded-wasm-sdk
+      - android-build
+      - static-linux-musl-build
+    if: ${{ !github.event.repository.private && !cancelled() && contains(format(',{0},', needs.plan.outputs.legs), ',advisory-summary,') }}
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
+        with:
+          egress-policy: audit
+      - name: Render advisory results
+        env:
+          NEEDS_JSON: ${{ toJson(needs) }}
+          DESCHEDULED: ${{ needs.plan.outputs.descheduled }}
+        run: |
+          set -euo pipefail
+          {
+            echo "## Advisory legs"
+            echo "Informational only — these never gate the merge."
+            echo ""
+            echo "| Leg | Result |"
+            echo "| --- | --- |"
+            jq -r 'to_entries | sort_by(.key)[] | select(.key != "plan") | "| \(.key) | \(.value.result) |"' <<< "$NEEDS_JSON"
+            # `if`, not `&&`: this is the group's last command and the group
+            # is the script's last, so on the ordinary empty case the chain's
+            # status becomes the step's and set -e fails it. The two other
+            # `&&` chains in this file are safe — one is followed by further
+            # commands, the other by an explicit `exit`.
+            if [ -n "$DESCHEDULED" ]; then
+              echo ""
+              echo "> [!WARNING]"
+              echo "> Descheduled: \`$DESCHEDULED\`."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # The single required status check. It attests that the SELECTED tier
+  # passed and that the selected tier compiled the package — a gating leg
+  # that skipped without the plan excluding it fails the run, because
+  # scanned-nothing must never be reportable as found-nothing.
+  ci-ok:
+    name: ci-ok
+    needs:
+      - plan
+      - linux-release
+      - macos-release
+      - windows-release
+      - source
+      - ios-simulator-tests
+    if: ${{ always() && !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    # actions: read for the run's job list, which says how long a cancelled
+    # job ran (the generated caller grants it).
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: rule-codes/.github
+          ref: ${{ needs.plan.outputs.workflow-sha }}
+      # Reuse the planner Plan built and sealed in this run instead of
+      # building it again. A re-run of failed jobs keeps Plan's attempt, so
+      # the artifact and seal are the ones from the attempt Plan ran in. A
+      # missing or mismatched seal (a Plan or artifact failure, another run,
+      # attempt, platform or toolchain, a replaced binary or graph) fails
+      # here, so ci-ok stays non-success.
+      - name: Install Swift for the restored planner
+        uses: ./.github/actions/install-swift
+        with:
+          swift-version: ${{ env.SWIFT_VERSION }}
+      - name: Put the Swift runtime on the loader path
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          RUNTIME_DIR="$(bash .github/actions/institute-ci/linux-runtime.sh)"
+          echo "LD_LIBRARY_PATH=$RUNTIME_DIR${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" >> "$GITHUB_ENV"
+      - name: Restore the planner Plan sealed
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: institute-planner-${{ github.run_id }}-${{ needs.plan.outputs.planner-attempt }}
+          path: ${{ runner.temp }}/institute-planner
+      - name: Verify the restored planner
+        id: institute-ci
+        shell: bash
+        env:
+          DIGEST: ${{ needs.plan.outputs.planner-digest }}
+          MANIFEST_DIGEST: ${{ needs.plan.outputs.planner-manifest-digest }}
+          WORKFLOW_SHA: ${{ needs.plan.outputs.workflow-sha }}
+          SOURCES: ${{ needs.plan.outputs.planner-sources }}
+          SUBJECT_SHA: ${{ needs.plan.outputs.subject-sha }}
+          PLAN_ATTEMPT: ${{ needs.plan.outputs.planner-attempt }}
+        run: |
+          set -euo pipefail
+          bash .github/actions/institute-ci/verify-planner.sh \
+            "$RUNNER_TEMP/institute-planner" "$DIGEST" "$MANIFEST_DIGEST" "$WORKFLOW_SHA" "$SOURCES" "$SUBJECT_SHA" "$PLAN_ATTEMPT"
+          echo "binary=$RUNNER_TEMP/institute-planner/institute" >> "$GITHUB_OUTPUT"
+      # The planner refuses a job it did not select, so the iOS leg is checked here
+      # and kept out of what the planner aggregates. It runs for a listed repository
+      # only; a skipped job is fine, a failed or cancelled one is not.
+      - name: iOS simulator tests
+        shell: bash
+        env:
+          RESULT: ${{ needs.ios-simulator-tests.result }}
+        run: |
+          case "$RESULT" in
+            success|skipped) ;;
+            *) echo "::error::iOS simulator tests: $RESULT"; exit 1 ;;
+          esac
+      # GitHub ends a job at its timeout-minutes and reports it as
+      # `cancelled`, the same word as a run someone cancelled, so the
+      # verdict below cannot tell the two apart. A cancelled job that ran
+      # to the plan's limit was ended by it; say so in plain words.
+      - name: Jobs ended by the time limit
+        if: ${{ always() && needs.plan.outputs.timeout-minutes != '' }}
+        # Only explains; the verdict is Aggregate's, which must still run.
+        continue-on-error: true
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LIMIT: ${{ needs.plan.outputs.timeout-minutes }}
+        run: |
+          set -euo pipefail
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" \
+            --jq '.jobs[] | select(.conclusion == "cancelled" and .started_at != null and .completed_at != null)
+                  | [.name, ((.completed_at | fromdate) - (.started_at | fromdate))] | @tsv' \
+          | while IFS=$'\t' read -r name seconds; do
+              [ "$seconds" -ge $(( LIMIT * 60 - 30 )) ] || continue
+              message="$name was stopped after $(( seconds / 60 )) minutes by the $LIMIT-minute time limit. It did not finish, so it neither passed nor failed: the last line of its log is where it was when it was stopped. A repository whose healthy jobs need longer sets timeout-minutes: in its .github/metadata.yaml."
+              echo "::error title=Time limit::$message"
+              echo "- $message" >> "$GITHUB_STEP_SUMMARY"
+            done
+      # Runs on always(), so it must reach a verdict when plan itself
+      # failed — which is exactly when its outputs are empty.
+      - name: Aggregate
+        shell: bash
+        env:
+          BINARY: ${{ steps.institute-ci.outputs.binary }}
+          NEEDS_JSON: ${{ toJson(needs) }}
+          # The integration ref and the merge group are both merge
+          # verification: the aggregate refuses any plan that classified
+          # below the full tier there.
+          REQUIRE_FULL_TIER: ${{ github.ref == 'refs/heads/main' || github.event_name == 'merge_group' }}
+        run: |
+          set -euo pipefail
+          FLAGS=()
+          [ "$REQUIRE_FULL_TIER" = "true" ] && FLAGS+=(--require-full-tier)
+          RC=0
+          VERDICT="$("$BINARY" ci -- package aggregate \
+            --needs-json "$(jq -c 'del(.["ios-simulator-tests"])' <<< "$NEEDS_JSON")" \
+            --gating "${{ needs.plan.outputs.gating }}" \
+            --subject-repository "${{ needs.plan.outputs.subject-repository }}" \
+            --subject-sha "${{ needs.plan.outputs.subject-sha }}" \
+            --tier "${{ needs.plan.outputs.tier }}" \
+            --package-content-changed "${{ needs.plan.outputs.package-content-changed }}" \
+            --descheduled "${{ needs.plan.outputs.descheduled }}" \
+            "${FLAGS[@]}" 2> >(tee /tmp/findings >&2))" || RC=$?
+          {
+            echo "## ci-ok: ${VERDICT:-fail}"
+            echo "Tier \`${{ needs.plan.outputs.tier }}\`, gating \`${{ needs.plan.outputs.gating }}\`."
+            [ -s /tmp/findings ] && { echo '```'; cat /tmp/findings; echo '```'; }
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$RC"
