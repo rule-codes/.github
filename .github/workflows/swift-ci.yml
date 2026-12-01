@@ -154,7 +154,7 @@ jobs:
           sha: ${{ steps.subject.outputs.sha }}
 
       - id: institute-ci
-        uses: rule-codes/.github/.github/actions/institute-ci@7d6505000f01784c63c94f48dc2538f2c87d0a28
+        uses: rule-codes/.github/.github/actions/institute-ci@bf18f54bb5da60f1854fcac9643108dac5560ef8
 
       - name: Materialize the institute-ci action at the workflow revision
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -670,7 +670,7 @@ jobs:
       # swift-format, and its runtime on the loader path. When the policy's
       # pin moves to another release, this line moves with it.
       - id: institute-ci
-        uses: rule-codes/.github/.github/actions/institute-ci@7d6505000f01784c63c94f48dc2538f2c87d0a28
+        uses: rule-codes/.github/.github/actions/institute-ci@bf18f54bb5da60f1854fcac9643108dac5560ef8
         with:
           swift-version: '6.4.2'
       - name: Measure source

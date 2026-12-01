@@ -40,7 +40,7 @@ jobs:
 
       - name: Build planner at the requested revision
         id: institute-ci
-        uses: rule-codes/.github/.github/actions/institute-ci@7d6505000f01784c63c94f48dc2538f2c87d0a28
+        uses: rule-codes/.github/.github/actions/institute-ci@bf18f54bb5da60f1854fcac9643108dac5560ef8
         with:
           sources-revision: ${{ steps.request.outputs.revision }}
 

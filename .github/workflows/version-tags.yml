@@ -58,7 +58,7 @@ jobs:
           egress-policy: audit
 
       - id: institute-ci
-        uses: rule-codes/.github/.github/actions/institute-ci@7d6505000f01784c63c94f48dc2538f2c87d0a28
+        uses: rule-codes/.github/.github/actions/institute-ci@bf18f54bb5da60f1854fcac9643108dac5560ef8
 
       # The roster is Institute.Organization, read from the pinned planner;
       # this file keeps no list of its own.
@@ -88,7 +88,7 @@ jobs:
           egress-policy: audit
 
       - id: institute-ci
-        uses: rule-codes/.github/.github/actions/institute-ci@7d6505000f01784c63c94f48dc2538f2c87d0a28
+        uses: rule-codes/.github/.github/actions/institute-ci@bf18f54bb5da60f1854fcac9643108dac5560ef8
 
       - name: Mint installation token (swift-institute-bot)
         id: token
