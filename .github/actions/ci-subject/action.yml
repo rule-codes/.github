@@ -64,7 +64,7 @@ runs:
 
     - name: Configure private dependency credentials
       if: ${{ inputs.app-private-key != '' }}
-      uses: rule-codes/.github/.github/actions/configure-private-repos@05319747c976eb2baac89294a9e8c42fa5fd80b4
+      uses: rule-codes/.github/.github/actions/configure-private-repos@c356254bea54692bbce2e37aa1b5665081acab25
       with:
         app-id: ${{ inputs.app-id }}
         app-private-key: ${{ inputs.app-private-key }}
