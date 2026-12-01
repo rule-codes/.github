@@ -78,7 +78,7 @@ runs:
             for delay in 0 5 20; do
               sleep "$delay"
               gh api -H 'Accept: application/vnd.github.raw' \
-                "repos/swift-institute/.github/contents/$1?ref=$AUTHORITY_REVISION" && return 0
+                "repos/rule-codes/.github/contents/$1?ref=$AUTHORITY_REVISION" && return 0
             done
           fi
           curl --fail --silent --show-error --location --retry 10 --retry-max-time 600 "$AUTHORITY_BASE/$1"
