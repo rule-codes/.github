@@ -1,0 +1,41 @@
+name: sweep-embedded
+
+# The fleet at its newest heads on Embedded, once a day. sweep-daily.yml says what a daily sweep does. One sweep at a
+# time: a sweep that starts while one runs waits, and a newer one replaces it while it waits.
+
+on:
+  schedule:
+    - cron: "11 1 * * *"
+  workflow_dispatch:
+    inputs:
+      only:
+        description: Build only these repositories (separated by spaces); empty is the whole fleet.
+        type: string
+        default: ""
+      record:
+        description: Open and close issues. The record file is written in every case.
+        type: boolean
+        default: true
+      force:
+        description: Sweep even when no head moved since the last sweep.
+        type: boolean
+        default: false
+
+concurrency:
+  group: sweep-embedded
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  sweep:
+    uses: ./.github/workflows/sweep-daily.yml
+    with:
+      platform: embedded
+      budget: 30000
+      most: 20
+      only: ${{ inputs.only || '' }}
+      record: ${{ inputs.record != false }}
+      force: ${{ inputs.force || false }}

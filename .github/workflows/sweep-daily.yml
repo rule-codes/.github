@@ -1,0 +1,281 @@
+name: sweep-daily
+
+# The daily sweep of one platform the composed sweep (sweep.yml) does not cover: windows or embedded. Every public
+# repository of rule-codes at the head of its main, read once at the start, each package built on its own from
+# nothing, in groups. A composed build on these platforms is not proven, so each package resolves its own graph;
+# mirrors hold every repository of rule-codes at the head read at the start.
+#
+# Windows: every package, every trait on, build and tests, on hosted windows-latest. Embedded: the atoms and
+# molecules, built in Embedded Swift on the toolchain the old Embedded job used. A package whose
+# .github/metadata.yaml names `platforms:` without this platform is excepted.
+#
+# The jobs: `heads` reads every head and plans the groups (groups.jq); `windows` or `embedded` builds one group
+# (package.sh); `record` writes the record to the branch `sweeps` and keeps one issue for each red repository
+# (record.sh). The callers (sweep-windows.yml, sweep-embedded.yml) hold the schedule and the one-at-a-time group.
+
+on:
+  workflow_call:
+    inputs:
+      platform:
+        description: windows or embedded.
+        type: string
+        required: true
+      budget:
+        description: The Swift files one group may build, each package counted with everything it depends on.
+        type: number
+        required: true
+      most:
+        description: The most groups.
+        type: number
+        required: true
+      only:
+        description: Build only these repositories (separated by spaces); empty is the whole fleet.
+        type: string
+        default: ""
+      record:
+        description: Open and close issues. The record file is written in every case.
+        type: boolean
+        default: true
+      force:
+        description: Sweep even when no head moved since the last sweep.
+        type: boolean
+        default: false
+
+defaults:
+  run:
+    shell: bash -euo pipefail {0}
+
+permissions:
+  contents: read
+
+env:
+  # The toolchain of the old Embedded job (swift-ci.yml before 0abd787): the Swift main nightly of that time.
+  EMBEDDED_IMAGE: swiftlang/swift@sha256:f577f95edfb85cf3bdc45eb0badaab09239de5c86c69b3b6d594cc62916c0a7d
+
+jobs:
+  heads:
+    name: Heads and groups
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      skip: ${{ steps.skip.outputs.skip }}
+      parts: ${{ steps.plan.outputs.parts }}
+      started: ${{ steps.heads.outputs.started }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Read every head
+        id: heads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "started=$(date -u +%FT%TZ)" >> "$GITHUB_OUTPUT"
+          mkdir -p work
+          gh api graphql --paginate -f query='
+            query($endCursor: String) {
+              organization(login: "rule-codes") {
+                repositories(first: 100, after: $endCursor, privacy: PUBLIC, isArchived: false) {
+                  pageInfo { hasNextPage endCursor }
+                  nodes { name defaultBranchRef { target { oid } } }
+                }
+              }
+            }' --jq '.data.organization.repositories.nodes[] | select(.defaultBranchRef != null)
+                     | {name, sha: .defaultBranchRef.target.oid}' | jq -s 'sort_by(.name)' > work/heads.json
+          echo "$(jq length work/heads.json) public repositories"
+          total=$(gh api graphql -f query='{ organization(login: "rule-codes") { repositories(privacy: PUBLIC, isArchived: false) { totalCount } } }' --jq .data.organization.repositories.totalCount)
+          [ "$(jq length work/heads.json)" -ge $((total - 5)) ] || { echo "::error::read $(jq length work/heads.json) of $total repositories"; exit 1; }
+      - name: Skip when no head moved
+        id: skip
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${{ github.repository }}/contents/state/${{ inputs.platform }}.json?ref=sweeps" \
+            --jq .content 2>/dev/null | base64 -d > work/last.json || echo '{}' > work/last.json
+          skip=false
+          if [ "${{ inputs.force }}" != "true" ] && [ -z "${{ inputs.only }}" ] \
+            && [ "$(jq -S '.heads // {}' work/last.json)" = "$(jq -S 'map({key: .name, value: .sha}) | from_entries' work/heads.json)" ]; then
+            skip=true
+            echo "No head moved since the last sweep ($(jq -r .record work/last.json))."
+          fi
+          echo "skip=$skip" >> "$GITHUB_OUTPUT"
+      - name: Fetch every repository and read the graph
+        if: steps.skip.outputs.skip != 'true'
+        run: |
+          jq -r '.[] | "\(.name) \(.sha)"' work/heads.json | xargs -P 24 -n 2 .github/sweep/fetch.sh fleet
+          .github/sweep/graph.sh fleet work/heads.json > work/graph.json
+          # Each repository's platforms and Embedded target, from its .github/metadata.yaml.
+          for dir in fleet/*/; do
+            file="$dir.github/metadata.yaml"
+            [ -f "$file" ] || continue
+            value() { sed -n "s/^$1:[[:space:]]*//p" "$file" | sed 's/[[:space:]]#.*//; s/^["'"'"']//; s/["'"'"'][[:space:]]*$//' | head -1; }
+            jq -n -c --arg n "$(basename "$dir")" --arg p "$(value platforms)" --arg t "$(value embedded-target)" \
+              '{key: $n, value: {platforms: $p, target: $t}}'
+          done | jq -s 'from_entries' > work/meta.json
+          echo "$(jq length work/graph.json) repositories with a Package.swift"
+      - name: Plan the groups
+        id: plan
+        if: steps.skip.outputs.skip != 'true'
+        run: |
+          only=$(printf '%s\n' ${{ inputs.only }} | jq -R . | jq -s -c 'map(select(length > 0))')
+          jq --arg platform ${{ inputs.platform }} --argjson meta "$(cat work/meta.json)" --argjson only "$only" \
+            --argjson budget ${{ inputs.budget }} --argjson most ${{ inputs.most }} \
+            -f .github/sweep/groups.jq work/graph.json > work/plan.json
+          jq -r '.parts[] | "\(.id): builds \(.tested | length), fetches \(.members | length), \(.files) files"' work/plan.json
+          # The excepted packages are recorded as such.
+          jq -c --slurpfile heads work/heads.json --arg platform ${{ inputs.platform }} '.excepted[]
+            | .name as $n | {name: $n, sha: ($heads[0][] | select(.name == $n) | .sha), state: "excepted", detail,
+              part: "excepted", platform: $platform, tests: null}' work/plan.json > work/results-excepted.jsonl
+          echo "parts=$(jq -c '[.parts[].id | select(. != "excepted")]' work/plan.json)" >> "$GITHUB_OUTPUT"
+      - if: steps.skip.outputs.skip != 'true'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: plan
+          path: |
+            work/heads.json
+            work/graph.json
+            work/meta.json
+            work/plan.json
+      - if: steps.skip.outputs.skip != 'true'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: results-excepted
+          path: work/results-excepted.jsonl
+
+  windows:
+    name: Group
+    needs: heads
+    if: needs.heads.outputs.skip != 'true' && inputs.platform == 'windows'
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        part: ${{ fromJSON(needs.heads.outputs.parts) }}
+    runs-on: windows-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: plan
+          path: work
+      - uses: SwiftyLab/setup-swift@38f54a76b70d989321de9dc7c840618c08cf56e9 # v1.14.0
+        with:
+          swift-version: "6.4"
+          # A restored snapshot crashed SwiftPM during resolution in unrelated repositories (the old Windows job).
+          cache-snapshot: false
+      - name: Build and test
+        env:
+          # Short folders: Windows paths stay under their limit. The native build system: Swift Build passes every
+          # linked module as its own argument and can exceed Windows' command length (rule-codes/.github#498).
+          SWEEP_SCRATCH: C:/b
+          SWEEP_BUILD_FLAGS: --build-system native
+          SWEEP_DEADLINE: "18600"
+        run: |
+          git config --global core.longpaths true
+          swift --version
+          mkdir -p C:/w && cp work/*.json C:/w/
+          .github/sweep/package.sh windows "${{ matrix.part }}" C:/w
+          mkdir -p out && cp C:/w/results.jsonl "out/results-${{ matrix.part }}.jsonl" && cp C:/w/timing.json "out/timing-${{ matrix.part }}.json"
+          mkdir -p logs && cp C:/w/logs/*.log logs/
+      - if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: results-${{ matrix.part }}
+          path: out
+          if-no-files-found: ignore
+      - if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: logs-${{ matrix.part }}
+          path: logs
+          if-no-files-found: ignore
+          retention-days: 14
+
+  embedded:
+    name: Group
+    needs: heads
+    if: needs.heads.outputs.skip != 'true' && inputs.platform == 'embedded'
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.heads.outputs.parts) }}
+    runs-on: ubuntu-latest
+    container: swiftlang/swift@sha256:f577f95edfb85cf3bdc45eb0badaab09239de5c86c69b3b6d594cc62916c0a7d
+    timeout-minutes: 350
+    steps:
+      - name: Tools
+        run: apt-get update -qq && apt-get install -y -qq jq git > /dev/null && git config --global --add safe.directory "*"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: plan
+          path: work
+      - name: Build
+        env:
+          SWEEP_DEADLINE: "19200"
+        run: |
+          swift --version
+          .github/sweep/package.sh embedded "${{ matrix.part }}" work
+          mkdir -p out && cp work/results.jsonl "out/results-${{ matrix.part }}.jsonl" && cp work/timing.json "out/timing-${{ matrix.part }}.json"
+      - if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: results-${{ matrix.part }}
+          path: out
+          if-no-files-found: ignore
+      - if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: logs-${{ matrix.part }}
+          path: work/logs/*.log
+          if-no-files-found: ignore
+          retention-days: 14
+
+  record:
+    name: Record
+    needs: [heads, windows, embedded]
+    if: always() && needs.heads.result == 'success' && needs.heads.outputs.skip != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check out the branch sweeps
+        run: |
+          if git ls-remote --exit-code origin refs/heads/sweeps > /dev/null; then
+            git fetch -q origin sweeps && git worktree add -q work/sweeps origin/sweeps && git -C work/sweeps switch -q -C sweeps
+          else
+            git worktree add -q --orphan -b sweeps work/sweeps
+          fi
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: plan
+          path: work
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          pattern: results-*
+          path: work
+          merge-multiple: true
+      - name: Write the record and the issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STARTED: ${{ needs.heads.outputs.started }}
+          SWEEP_RECORD: ${{ inputs.record && inputs.only == '' }}
+          SWEEP_PROBE: ${{ inputs.only != '' }}
+          SWEEP_PARTIAL: ${{ needs.windows.result == 'cancelled' || needs.embedded.result == 'cancelled' }}
+          SWIFT_VERSION_LINE: ${{ inputs.platform == 'embedded' && env.EMBEDDED_IMAGE || 'Swift 6.4 (SwiftyLab/setup-swift)' }}
+        run: .github/sweep/record.sh "${{ inputs.platform }}" work
+      - name: Push the record
+        run: |
+          cd work/sweeps
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "The ${{ inputs.platform }} sweep of ${{ needs.heads.outputs.started }}" -m "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          for attempt in 1 2 3 4 5; do
+            git push -q origin sweeps && exit 0
+            git pull -q --rebase origin sweeps || true
+            sleep $((attempt * 3))
+          done
+          exit 1
