@@ -22,6 +22,8 @@ cd "$work"
 Platform=$platform
 [ "$platform" = linux ] && Platform=Linux
 [ "$platform" = macos ] && Platform=macOS
+[ "$platform" = linux-release ] && Platform="Linux (release)"
+[ "$platform" = linux-default ] && Platform="Linux (default traits)"
 repo=$GITHUB_REPOSITORY
 run_url="$GITHUB_SERVER_URL/$repo/actions/runs/$GITHUB_RUN_ID"
 stamp=$(date -u +%Y-%m-%dT%H%M%SZ)
@@ -60,13 +62,22 @@ jq --slurpfile timing <(cat timing-*.json 2>/dev/null || true) \
   '.parts |= map(.id as $id | (. + (($timing | map(select(.part == $id)) | .[0]) // {})) | del(.part))' \
   "sweeps/$file" > record.tmp && mv record.tmp "sweeps/$file"
 
+# The lint of the repositories whose head moved: each one's counts. A finding never makes a repository red.
+cat lint-*.jsonl 2>/dev/null | jq -s 'sort_by(.name)' > lint-results.json || echo '[]' > lint-results.json
+jq --slurpfile lint lint-results.json '
+  .lint = {repositories: ($lint[0] | length), measured: ([$lint[0][] | select(.measured)] | length),
+    findings: ([$lint[0][] | .findings // {} | to_entries[] | .value] | add // 0),
+    package_failed: ([$lint[0][] | select(.package_status != 0)] | length), results: $lint[0]}' \
+  "sweeps/$file" > record.tmp && mv record.tmp "sweeps/$file"
+
 if [ "${SWEEP_PROBE:-false}" = "true" ]; then cp "$state" previous-state.json; else
 # The state: the heads of this sweep, and each green repository's commit.
-jq --slurpfile results final.json --slurpfile heads heads.json --arg run "$run_url" --arg file "$file" '
+jq --slurpfile results final.json --slurpfile heads heads.json --slurpfile lint lint-results.json --arg run "$run_url" --arg file "$file" '
   .heads = ($heads[0] | map({key: .name, value: .sha}) | from_entries)
   | .record = $file
   | reduce ($results[0][] | select(.state == "green")) as $r (.;
-      .green[$r.name] = {sha: $r.sha, run: $run})' "$state" > state.tmp
+      .green[$r.name] = {sha: $r.sha, run: $run})
+  | reduce ($lint[0][] | select(.measured)) as $l (.; .lint[$l.name] = $l.sha)' "$state" > state.tmp
 cp "$state" previous-state.json
 mv state.tmp "$state"
 fi

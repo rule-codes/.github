@@ -29,6 +29,7 @@ mkdir -p fleet logs state
 
 rounds=${SWEEP_ROUNDS:-16}
 platform=${SWEEP_PLATFORM:-unknown}
+configuration=${SWEEP_CONFIGURATION:-debug}
 
 jq -r --arg p "$part" '.parts[] | select(.id == $p) | .members[]' plan.json > state/members
 jq -r --arg p "$part" '.parts[] | select(.id == $p) | .tested[]' plan.json > state/tested
@@ -102,6 +103,8 @@ while [ $round -lt $rounds ]; do
   done < state/members
   for n in ${SWEEP_UNTESTED:-}; do has members "$n" && args+=(--without-tests "$n"); done
   for n in ${SWEEP_UNTRAITED:-}; do has members "$n" && args+=(--without-traits "$n"); done
+  # The daily build with default traits gives each repository the traits a consumer that asks for none gets.
+  [ "${SWEEP_TRAITS:-declared}" = default ] && args+=(--default-traits)
 
   echo "::group::round $round: compose"
   if ! "$rule" codes compose "${args[@]}" --into composed > "logs/compose-$round.log" 2>&1; then
@@ -145,7 +148,7 @@ while [ $round -lt $rounds ]; do
 
   echo "::group::round $round: build"
   round_started=$(date +%s)
-  (cd composed && swift build --build-tests ${SWEEP_JOBS:+-j $SWEEP_JOBS}) > "logs/build-$round.log" 2>&1
+  (cd composed && swift build --build-tests -c "$configuration" ${SWEEP_JOBS:+-j $SWEEP_JOBS}) > "logs/build-$round.log" 2>&1
   status=$?
   echo "round $round: exit $status after $(( $(date +%s) - round_started )) s"
   tail -5 "logs/build-$round.log"
@@ -192,7 +195,7 @@ fi
 
 c99() { echo "$1" | sed 's/[^A-Za-z0-9_]/_/g'; }
 
-(cd composed && swift test --skip-build --list-tests) > logs/list.txt 2> logs/list.err
+(cd composed && swift test --skip-build -c "$configuration" --list-tests) > logs/list.txt 2> logs/list.err
 sed -E -n 's/^([A-Za-z0-9_]+)\..*/\1/p' logs/list.txt | sort -u > state/modules
 
 tests_started=$(date +%s)
@@ -215,7 +218,7 @@ while read -r n; do
   log="logs/test-$n.log"
   t0=$(date +%s)
   (cd composed && perl -e 'alarm shift; exec @ARGV' "${SWEEP_TEST_TIMEOUT:-1800}" \
-    swift test --skip-build --filter "^($modules)\\.") > "$log" 2>&1
+    swift test --skip-build -c "$configuration" --filter "^($modules)\\.") > "$log" 2>&1
   status=$?
   count=$( (grep -E -o 'Test run with [0-9]+ tests?' "$log" | grep -E -o '[0-9]+' | tail -1; \
     grep -E -o 'Executed [0-9]+ tests?' "$log" | grep -E -o '[0-9]+' | tail -1) | awk '{s += $1} END {print s + 0}')

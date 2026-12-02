@@ -1,0 +1,35 @@
+name: sweep-linux-default
+
+# Once a day, the fleet at its newest heads on Linux, with each repository's default traits only: the configuration
+# a consumer that asks for no traits gets.
+# sweep.yml says what a sweep does; its record and issues are those of the platform linux-default.
+
+on:
+  schedule:
+    - cron: "35 3 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Sweep even when no head moved since the last sweep.
+        type: boolean
+        default: false
+
+concurrency:
+  group: sweep-linux-default
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  sweep:
+    uses: ./.github/workflows/sweep.yml
+    with:
+      platform: linux-default
+      os: linux
+      budget: 12000
+      traits: default
+      untested: space numeric sqlite
+      untraited: numeric
+      force: ${{ inputs.force || false }}

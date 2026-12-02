@@ -1,0 +1,34 @@
+name: sweep-linux-release
+
+# Once a day, the fleet at its newest heads on Linux, in the release configuration.
+# sweep.yml says what a sweep does; its record and issues are those of the platform linux-release.
+
+on:
+  schedule:
+    - cron: "5 2 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Sweep even when no head moved since the last sweep.
+        type: boolean
+        default: false
+
+concurrency:
+  group: sweep-linux-release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  sweep:
+    uses: ./.github/workflows/sweep.yml
+    with:
+      platform: linux-release
+      os: linux
+      budget: 12000
+      configuration: release
+      untested: space numeric sqlite
+      untraited: numeric
+      force: ${{ inputs.force || false }}

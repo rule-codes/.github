@@ -4,9 +4,12 @@ name: sweep-linux
 #
 # One sweep at a time: a sweep that starts while one runs waits, and a newer one replaces it while it waits, so
 # many pushes in a short time make one sweep over the newest heads. A sweep whose heads equal the last sweep's
-# ends after reading them.
+# ends after reading them. The schedule is the automatic start: within about an hour of a push, a sweep covers it.
+# The lint runs here, for every repository whose head moved since its last lint.
 
 on:
+  schedule:
+    - cron: "17 * * * *"
   workflow_dispatch:
     inputs:
       only:
@@ -31,6 +34,8 @@ jobs:
     uses: ./.github/workflows/sweep.yml
     with:
       platform: linux
+      os: linux
+      lint: true
       budget: 12000
       # The exceptions of rule-codes/rule#3 that are limits of the composition, not faults of a package: space
       # and magnitude declare one path; numeric's traits change an overload in galerkin; sqlite's test sees
