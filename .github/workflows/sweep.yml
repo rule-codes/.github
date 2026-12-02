@@ -253,6 +253,8 @@ jobs:
           STARTED: ${{ needs.heads.outputs.started }}
           SWEEP_RECORD: ${{ inputs.record && inputs.only == '' }}
           SWEEP_PROBE: ${{ inputs.only != '' }}
+          # A sweep whose parts were cancelled is recorded apart and opens or closes no issue.
+          SWEEP_PARTIAL: ${{ needs.part.result == 'cancelled' || needs.tool.result != 'success' }}
         run: .github/sweep/record.sh "${{ inputs.platform }}" work
       - name: Push the record
         run: |

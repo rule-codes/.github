@@ -19,13 +19,17 @@ set -euo pipefail
 platform=$1
 work=$(cd "$2" && pwd)
 cd "$work"
-Platform=$(case "$platform" in linux) echo Linux;; macos) echo macOS;; *) echo "$platform";; esac)
+Platform=$platform
+[ "$platform" = linux ] && Platform=Linux
+[ "$platform" = macos ] && Platform=macOS
 repo=$GITHUB_REPOSITORY
 run_url="$GITHUB_SERVER_URL/$repo/actions/runs/$GITHUB_RUN_ID"
 stamp=$(date -u +%Y-%m-%dT%H%M%SZ)
 # A sweep of some repositories only (SWEEP_PROBE=true) is recorded apart and does not change the state.
 kind=$platform
 [ "${SWEEP_PROBE:-false}" = "true" ] && kind="$platform-probe"
+# A sweep whose parts were cancelled, or whose tool did not build, is recorded apart in the same way.
+[ "${SWEEP_PARTIAL:-false}" = "true" ] && kind="$platform-partial" && SWEEP_PROBE=true && SWEEP_RECORD=false
 file="records/$kind/$stamp-$GITHUB_RUN_ID.json"
 
 cat results-*.jsonl 2>/dev/null | jq -s '.' > results.json || echo '[]' > results.json
