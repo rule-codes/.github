@@ -33,6 +33,10 @@ on:
         description: Lint every repository whose head moved since its last lint.
         type: boolean
         default: false
+      relint:
+        description: Lint every repository, also one whose head was linted (after a change to the linter).
+        type: boolean
+        default: false
       budget:
         description: The Swift files one part may hold, dependencies included.
         type: number
@@ -57,6 +61,10 @@ on:
         description: Sweep even when no head moved since the last sweep.
         type: boolean
         default: false
+      every:
+        description: When started after a push, sweep only if the last sweep started at least this many hours ago; 0 is always.
+        type: number
+        default: 0
 
 # Every step stops on the first command that fails, also inside a pipeline.
 defaults:
@@ -111,10 +119,23 @@ jobs:
           gh api "repos/${{ github.repository }}/contents/state/${{ inputs.platform }}.json?ref=sweeps" \
             --jq .content 2>/dev/null | base64 -d > work/last.json || echo '{}' > work/last.json
           skip=false
-          if [ "${{ inputs.force }}" != "true" ] && [ -z "${{ inputs.only }}" ] \
+          # A lint is owed for a repository whose head is not the commit its last lint read.
+          owed=0
+          if [ "${{ inputs.lint }}" = "true" ]; then
+            owed=$(jq --slurpfile last work/last.json '($last[0].lint // {}) as $l | [.[] | select($l[.name] != .sha)] | length' work/heads.json)
+          fi
+          if [ "${{ inputs.force }}" != "true" ] && [ "${{ inputs.relint }}" != "true" ] && [ -z "${{ inputs.only }}" ] && [ "$owed" = 0 ] \
             && [ "$(jq -S '.heads // {}' work/last.json)" = "$(jq -S 'map({key: .name, value: .sha}) | from_entries' work/heads.json)" ]; then
             skip=true
             echo "No head moved since the last sweep ($(jq -r .record work/last.json))."
+          fi
+          # A daily platform, started after a push (by census's run, which rule.codes starts), waits for its day.
+          if [ "$skip" = false ] && [ "${{ inputs.every }}" != 0 ] && [ "${{ github.event_name }}" = workflow_run ]; then
+            last=$(jq -r '.started // empty' work/last.json)
+            if [ -n "$last" ] && [ $(( $(date +%s) - $(date -u -d "$last" +%s) )) -lt $(( ${{ inputs.every }} * 3600 )) ]; then
+              skip=true
+              echo "The last sweep started at $last, less than ${{ inputs.every }} hours ago."
+            fi
           fi
           echo "skip=$skip" >> "$GITHUB_OUTPUT"
       - name: Fetch every repository and read the graph
@@ -127,11 +148,14 @@ jobs:
         id: lint
         if: steps.skip.outputs.skip != 'true'
         run: |
-          # Every repository whose head is not the commit its last lint measured, in shards of about 40.
-          if [ "${{ inputs.lint }}" = "true" ] && [ -z "${{ inputs.only }}" ]; then
-            jq --slurpfile last work/last.json '
-              ($last[0].lint // {}) as $linted
-              | [.[] | select($linted[.name] != .sha) | .name]
+          # Every repository whose head is not the commit its last lint read, in shards of about 40. With `relint`,
+          # every repository; with `only`, those repositories.
+          if [ "${{ inputs.lint }}" = "true" ]; then
+            only=$(printf '%s\n' ${{ inputs.only }} | jq -R . | jq -s -c 'map(select(length > 0))')
+            jq --slurpfile last work/last.json --argjson only "$only" --arg relint "${{ inputs.relint }}" '
+              (if $relint == "true" or ($only | length) > 0 then {} else ($last[0].lint // {}) end) as $linted
+              | [.[] | select(($only | length) == 0 or (.name as $n | $only | index($n)))
+                     | select($linted[.name] != .sha) | .name]
               | . as $names | (((length + 39) / 40) | floor | if . > 12 then 12 else . end) as $n
               | {shards: (if $n == 0 then [] else [range(0; $n) as $s | [$names | to_entries[] | select(.key % $n == $s) | .value]] end)}' \
               work/graph.json > work/lint.json
@@ -157,6 +181,8 @@ jobs:
 
   tool:
     name: rule
+    needs: heads
+    if: needs.heads.outputs.skip != 'true'
     runs-on: ${{ inputs.os == 'linux' && 'ubuntu-latest' || 'xcode-27' }}
     timeout-minutes: 60
     outputs:
@@ -171,7 +197,7 @@ jobs:
           if [ "${{ inputs.os }}" = linux ]; then
             docker run --rm -v "$PWD:/w" -w /w/rule "$SWIFT_IMAGE" bash -c '
               apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
-              swift --version && swift build --product rule && cp "$(swift build --show-bin-path)/rule" /w/out/rule'
+              swift --version && swift build --product rule --static-swift-stdlib && cp "$(swift build --show-bin-path)/rule" /w/out/rule'
           else
             sudo xcode-select -s "/Applications/Xcode_${XCODE_VERSION}.app"
             cd rule && swift --version && swift build --product rule && cp "$(swift build --show-bin-path)/rule" ../out/rule
@@ -262,11 +288,18 @@ jobs:
       matrix:
         shard: ${{ fromJSON(needs.heads.outputs.lint || '[]') }}
     runs-on: ubuntu-latest
-    container: swift:6.4
+    # The toolchain whose swift-format rule's source policy pins by hash: swift-6.4.2-RELEASE for ubuntu24.04.
+    container: swift:6.4.2-noble
     timeout-minutes: 300
+    env:
+      # rule reads each commit's parent through `gh api`, and fetches SwiftLint with curl and unzip.
+      GH_TOKEN: ${{ github.token }}
     steps:
       - name: Tools
-        run: apt-get update -qq && apt-get install -y -qq jq libsqlite3-dev > /dev/null && git config --global --add safe.directory "*"
+        run: |
+          apt-get update -qq && apt-get install -y -qq jq libsqlite3-dev curl unzip gh > /dev/null
+          git config --global --add safe.directory "*"
+          swift --version
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:

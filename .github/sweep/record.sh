@@ -74,12 +74,15 @@ jq --slurpfile lint lint-results.json '
 
 if [ "${SWEEP_PROBE:-false}" = "true" ]; then cp "$state" previous-state.json; else
 # The state: the heads of this sweep, and each green repository's commit.
-jq --slurpfile results final.json --slurpfile heads heads.json --slurpfile lint lint-results.json --arg run "$run_url" --arg file "$file" '
+jq --slurpfile results final.json --slurpfile heads heads.json --slurpfile lint lint-results.json --arg run "$run_url" --arg file "$file" \
+  --arg started "$STARTED" '
   .heads = ($heads[0] | map({key: .name, value: .sha}) | from_entries)
   | .record = $file
+  | .started = $started
   | reduce ($results[0][] | select(.state == "green")) as $r (.;
       .green[$r.name] = {sha: $r.sha, run: $run})
-  | reduce ($lint[0][] | select(.measured)) as $l (.; .lint[$l.name] = $l.sha)' "$state" > state.tmp
+  # Every repository the lint read, measured or not: it is owed again when its head moves, or with `relint`.
+  | reduce ($lint[0][]) as $l (.; .lint[$l.name] = $l.sha)' "$state" > state.tmp
 cp "$state" previous-state.json
 mv state.tmp "$state"
 fi

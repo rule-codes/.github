@@ -46,7 +46,7 @@ while read -r name; do
     --argjson findings "$findings" --argjson unmeasured "$unmeasured" --argjson seconds "$seconds" \
     --arg first_unmeasured "$(grep -m1 -E '^UNMEASURED ' "lintlogs/$name.source.txt" | cut -c1-300)" \
     --arg package_first "$(grep -m1 . "lintlogs/$name.package.txt" | cut -c1-300)" \
-    '{name: $name, sha: $sha, measured: ($source != 2), source_status: $source, findings: $findings,
+    '{name: $name, sha: $sha, measured: ($source != 2 and $unmeasured == 0), source_status: $source, findings: $findings,
       unmeasured: $unmeasured, first_unmeasured: $first_unmeasured,
       package_status: $package, package_first: $package_first, seconds: $seconds}' >> "$out"
   echo "$name: source $source_status, package $package_status, $(jq -c . <<<"$findings"), unmeasured $unmeasured, $seconds s"
