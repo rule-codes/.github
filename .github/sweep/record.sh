@@ -13,7 +13,7 @@
 # Environment: GH_TOKEN, GITHUB_REPOSITORY, GITHUB_SERVER_URL, GITHUB_RUN_ID, TOOL_SHA, SWIFT_VERSION_LINE,
 # STARTED (the sweep's start, UTC), SWEEP_RECORD ("false" writes the record file but touches no issue).
 #
-# GAP(rule-codes/rule): the engine does not yet write a record per member; this script does.
+# GAP(rule-codes/rule#11): the engine does not yet write a record per member; this script does.
 set -euo pipefail
 
 platform=$1

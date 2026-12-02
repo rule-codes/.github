@@ -12,7 +12,7 @@
 # test fails), excepted (an exception of the platform leaves its tests out), notbuilt (a repository it depends
 # on does not compile), notrun (the part ended before its tests ran).
 #
-# GAP(rule-codes/rule): the engine does not yet leave out a member that does not compile, or write a record per
+# GAP(rule-codes/rule#11): the engine does not yet leave out a member that does not compile, or write a record per
 # member; the rounds below do both from the compiler's messages.
 set -uo pipefail
 
