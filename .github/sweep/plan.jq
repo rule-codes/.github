@@ -5,7 +5,8 @@
 # A part tests some repositories of one layer group and holds every repository they depend on as members with
 # their tests off, because a repository that is not a member comes by address and SwiftPM's planning does not
 # end. Parts are filled greedily: the heaviest repository left starts a part, and the repository that adds the
-# fewest new files joins it while the part stays within the budget.
+# fewest new files joins it while the part stays within the budget, or within its first repository's closure
+# when that alone is larger.
 (map({key: .name, value: .}) | from_entries) as $by
 | def closure($n):
     {seen: {($n): true}, queue: [$n]}
@@ -30,11 +31,12 @@
         | .rest -= [$seed]
         | .part = {tested: [$seed], set: ($closure[$seed] | map({key: ., value: true}) | from_entries)}
         | .total = ([$closure[$seed][] | weight(.)] | add)
+        | .cap = ([$budget, .total] | max)
         | .open = true
         | until((.open | not) or (.rest | length == 0);
             . as $state
             | ($state.rest | map({name: ., cost: added($state.part.set; .)}) | min_by(.cost)) as $next
-            | if $state.total + $next.cost <= $budget then
+            | if $state.total + $next.cost <= $state.cap then
                 .rest -= [$next.name]
                 | .part.tested += [$next.name]
                 | .part.set += ($closure[$next.name] | map({key: ., value: true}) | from_entries)
