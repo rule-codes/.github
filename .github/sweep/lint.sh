@@ -42,11 +42,13 @@ while read -r name; do
                    | group_by(.key) | map({key: .[0].key, value: (map(.value) | add)}) | from_entries')
   [ -n "$findings" ] || findings='{}'
   unmeasured=$(grep -c -E '^UNMEASURED ' "lintlogs/$name.source.txt")
+  # Measured: every engine gave its summary line (CLEAN or FINDINGS), and none said UNMEASURED.
+  summaries=$(grep -c -E '^(CLEAN|FINDINGS)( |$)' "lintlogs/$name.source.txt")
   jq -n -c --arg name "$name" --arg sha "$sha" --argjson source "$source_status" --argjson package "$package_status" \
-    --argjson findings "$findings" --argjson unmeasured "$unmeasured" --argjson seconds "$seconds" \
-    --arg first_unmeasured "$(grep -m1 -E '^UNMEASURED ' "lintlogs/$name.source.txt" | cut -c1-300)" \
+    --argjson findings "$findings" --argjson unmeasured "$unmeasured" --argjson summaries "$summaries" --argjson seconds "$seconds" \
+    --arg first_unmeasured "$({ grep -m1 -E '^UNMEASURED ' || grep -m1 .; } < "lintlogs/$name.source.txt" | cut -c1-300)" \
     --arg package_first "$(grep -m1 . "lintlogs/$name.package.txt" | cut -c1-300)" \
-    '{name: $name, sha: $sha, measured: ($source != 2 and $unmeasured == 0), source_status: $source, findings: $findings,
+    '{name: $name, sha: $sha, measured: ($summaries > 0 and $unmeasured == 0), source_status: $source, findings: $findings,
       unmeasured: $unmeasured, first_unmeasured: $first_unmeasured,
       package_status: $package, package_first: $package_first, seconds: $seconds}' >> "$out"
   echo "$name: source $source_status, package $package_status, $(jq -c . <<<"$findings"), unmeasured $unmeasured, $seconds s"

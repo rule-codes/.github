@@ -205,7 +205,8 @@ jobs:
           git -C rule checkout -q FETCH_HEAD
           mkdir -p out
           if [ "${{ inputs.os }}" = linux ]; then
-            docker run --rm -v "$PWD:/w" -w /w/rule "$SWIFT_IMAGE" bash -c '
+            # On the oldest image a Linux job runs it in (noble, the lint's), with the standard library inside it.
+            docker run --rm -v "$PWD:/w" -w /w/rule swift:6.4-noble bash -c '
               apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
               swift --version && swift build --product rule --static-swift-stdlib && cp "$(swift build --show-bin-path)/rule" /w/out/rule'
           else
