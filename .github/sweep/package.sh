@@ -82,14 +82,15 @@ swiftpm() {
   return "$status"
 }
 
-# The first error in the log, without its path, and the repository whose files it names, if any.
+# The log without colours and CR.
+plain() { sed -E "s/$(printf '\033')\[[0-9;]*m//g; s/$(printf '\033')\]8;;[^$(printf '\033')]*$(printf '\033')\\\\//g" "$log" | tr -d '\r'; }
+# The first error in the log, the compiler's own first, and the repository whose files it names, if any.
 first_error() {
-  sed -E "s/$(printf '\033')\[[0-9;]*m//g" "$log" | tr -d '\r' \
-    | grep -m1 -E ': error: |recorded an issue|✘|Fatal error|Assertion failed|Precondition failed|exited with signal|^error: ' \
-    | cut -c1-400
+  plain | { grep -m1 -E '^.+:[0-9]+:[0-9]+: error: ' || plain | grep -m1 -E ': error: |recorded an issue|✘|Fatal error|Assertion failed|Precondition failed|exited with signal|^error: '; } \
+    | sed -E 's#^.*[/\\](fleet|checkouts)[/\\]#\1/#' | cut -c1-400
 }
 error_owner() {
-  sed -n -E 's#.*[/\\]checkouts[/\\]([^/\\]+)[/\\].*: error: .*#\1#p' "$log" | head -1
+  plain | grep -m1 -E '^.+:[0-9]+:[0-9]+: error: ' | sed -n -E 's#.*[/\\]checkouts[/\\]([^/\\]+)[/\\].*#\1#p'
 }
 
 # judge <name> <step> <status>: the state of a step that failed.
