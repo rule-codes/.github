@@ -117,10 +117,15 @@ while [ $round -lt $rounds ]; do
       [ $folds -le 20 ] && round=$((round - 1))
       echo "$conflicts" | while read -r a _ b _ _ _ _ target; do
         slug=$(echo "$target" | tr -d '"' | tr 'A-Z ' 'a-z-')
+        # One name the other's plus a suffix (`bit`, `bit-pattern`): the longer one folds into the shorter.
         best=""
-        for n in "$a" "$b"; do
-          case "$slug" in "$n"|"$n"-*) [ ${#n} -gt ${#best} ] && best=$n;; esac
-        done
+        case "$b" in "$a"-*) best=$b;; esac
+        case "$a" in "$b"-*) best=$a;; esac
+        if [ -z "$best" ]; then
+          for n in "$a" "$b"; do
+            case "$slug" in "$n"|"$n"-*) [ ${#n} -gt ${#best} ] && best=$n;; esac
+          done
+        fi
         folded=${best:-$b}
         kept=$a; [ "$folded" = "$a" ] && kept=$b
         echo "$folded $kept $target"
@@ -149,8 +154,11 @@ while [ $round -lt $rounds ]; do
 
   # Each repository whose files the compiler names in an error: its first error, and whether it is in its
   # sources or its tests. The paths run through the composition's packages or the checkouts.
-  grep -E '^/[^ ]+:[0-9]+:[0-9]+: error: ' "logs/build-$round.log" \
-    | sed -E -n 's#^.*/(packages|fleet)/([^/]+)/([^/]+)/[^:]*(:.*)$#\2 \3 &#p' > "logs/errors-$round.txt"
+  # The compiler colours its messages and links its diagnostic groups; both are taken out first. A path may hold
+  # spaces.
+  perl -pe 's/\e\[[0-9;]*m//g; s/\e\]8;;.*?\e\\//g' "logs/build-$round.log" \
+    | grep -E '^/.+:[0-9]+:[0-9]+: error: ' \
+    | sed -E -n 's#^/[^:]*/(packages|fleet)/([^/]+)/([^/]+)/[^:]*(:.*)$#\2 \3 &#p' > "logs/errors-$round.txt"
   if [ ! -s "logs/errors-$round.txt" ]; then
     if [ $status -eq 137 ] || grep -q -i -E 'killed|out of memory|signal 9' "logs/build-$round.log"; then
       notrun "the build ran out of memory (round $round)"
@@ -162,7 +170,7 @@ while [ $round -lt $rounds ]; do
   for n in $(awk '{print $1}' "logs/errors-$round.txt" | sort -u); do
     where=$(awk -v n="$n" '$1 == n {print $2; exit}' "logs/errors-$round.txt")
     first=$(awk -v n="$n" '$1 == n {$1 = ""; $2 = ""; sub(/^  /, ""); print; exit}' "logs/errors-$round.txt" \
-      | sed -E 's#^.*/(packages|fleet)/##')
+      | sed -E 's#^/[^:]*/(packages|fleet)/##')
     if [ "$where" = "Tests" ] && ! has untested "$n"; then
       echo "$n" >> state/untested
       say "$n" red "its tests do not compile: $first"
@@ -219,7 +227,7 @@ while read -r n; do
       first="its tests did not end within ${SWEEP_TEST_TIMEOUT:-1800} s"
     else
       first=$(grep -m1 -E '✘|: error: |Fatal error|Assertion failed|Precondition failed|exited with signal|signal [0-9]+|crashed' "$log" \
-        | sed -E 's#^.*/(packages|fleet)/##' | cut -c1-600)
+        | sed -E 's#^/[^:]*/(packages|fleet)/##' | cut -c1-600)
       [ -n "$first" ] || first="swift test ended with exit status $status: $(tail -1 "$log" | cut -c1-400)"
     fi
     say "$n" red "a test fails: $first" "$count"
