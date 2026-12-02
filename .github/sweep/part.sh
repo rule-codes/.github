@@ -61,12 +61,12 @@ dependents() {
     | .found | keys[]' graph.json
 }
 
-# remove <name> <reason>: the repository leaves the part, with every repository that depends on it.
+# remove <name> <why>: the repository leaves the part, with every repository that depends on it.
 remove() {
   has removed "$1" || echo "$1" >> state/removed
   for d in $(dependents "$1"); do
     has removed "$d" || echo "$d" >> state/removed
-    say "$d" notbuilt "it depends on $1, which does not compile here: $2"
+    say "$d" notbuilt "it depends on $1: $2"
   done
 }
 
@@ -91,6 +91,7 @@ fi
 started=$(date +%s)
 built=no
 round=0
+folds=0
 while [ $round -lt $rounds ]; do
   round=$((round + 1))
   args=()
@@ -106,12 +107,29 @@ while [ $round -lt $rounds ]; do
   if ! "$rule" codes compose "${args[@]}" --into composed > "logs/compose-$round.log" 2>&1; then
     cat "logs/compose-$round.log"
     echo "::endgroup::"
-    # Two repositories that declare one target: the later name leaves, with its dependents.
-    conflict=$(grep -o '[a-z0-9._-]* and [a-z0-9._-]* both declare the target "[^"]*"' "logs/compose-$round.log" | head -1)
-    if [ -n "$conflict" ]; then
-      second=$(echo "$conflict" | awk '{print $3}')
-      say "$second" red "rule codes compose: $conflict"
-      remove "$second" "$conflict"
+    # Two repositories that declare one target: while the overhaul folds a package into another, both are public
+    # for a while. The folded one leaves, with every repository that still depends on it; it is the one whose
+    # name begins the target's name (`predecessor` for "Predecessor Test Support"), or else the later name. All
+    # conflicts of one compose leave together, and this costs no round.
+    conflicts=$(grep -o '[a-z0-9._-]* and [a-z0-9._-]* both declare the target "[^"]*"' "logs/compose-$round.log")
+    if [ -n "$conflicts" ]; then
+      folds=$((folds + 1))
+      [ $folds -le 20 ] && round=$((round - 1))
+      echo "$conflicts" | while read -r a _ b _ _ _ _ target; do
+        slug=$(echo "$target" | tr -d '"' | tr 'A-Z ' 'a-z-')
+        best=""
+        for n in "$a" "$b"; do
+          case "$slug" in "$n"|"$n"-*) [ ${#n} -gt ${#best} ] && best=$n;; esac
+        done
+        folded=${best:-$b}
+        kept=$a; [ "$folded" = "$a" ] && kept=$b
+        echo "$folded $kept $target"
+      done | sort -u -k1,1 > "logs/folds-$round.txt"
+      while read -r folded kept target; do
+        has removed "$folded" && continue
+        say "$folded" excepted "$kept also declares its target $target: a fold in progress; $folded is left out"
+        remove "$folded" "$folded is folded into $kept"
+      done < "logs/folds-$round.txt"
       continue
     fi
     notrun "rule codes compose failed: $(grep -m1 . "logs/compose-$round.log")"
@@ -150,7 +168,7 @@ while [ $round -lt $rounds ]; do
       say "$n" red "its tests do not compile: $first"
     else
       say "$n" red "its sources do not compile: $first"
-      remove "$n" "$first"
+      remove "$n" "its sources do not compile here: $first"
     fi
   done
 done
