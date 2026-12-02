@@ -158,7 +158,8 @@ jobs:
     if: needs.heads.outputs.skip != 'true' && inputs.platform == 'windows'
     strategy:
       fail-fast: false
-      max-parallel: 20
+      # 8 of the organization's 20 hosted jobs: the Linux sweep, the records and each repository's own run keep room.
+      max-parallel: 8
       matrix:
         part: ${{ fromJSON(needs.heads.outputs.parts) }}
     runs-on: windows-latest
@@ -208,6 +209,7 @@ jobs:
     if: needs.heads.outputs.skip != 'true' && inputs.platform == 'embedded'
     strategy:
       fail-fast: false
+      max-parallel: 8
       matrix:
         part: ${{ fromJSON(needs.heads.outputs.parts) }}
     runs-on: ubuntu-latest
