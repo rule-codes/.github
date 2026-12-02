@@ -5,17 +5,17 @@ on:
     - cron: '17 3 * * *'
   workflow_dispatch:
     inputs:
-      organizations:
-        description: Space-separated organizations to certify; empty means every layer organization.
+      layers:
+        description: Space-separated layers to certify (atoms molecules standards compositions); empty means all four.
         required: false
         type: string
       limit:
-        description: Maximum repositories per organization; 0 means all.
+        description: Maximum repositories per layer; 0 means all.
         required: false
         type: string
         default: '0'
       repositories:
-        description: Space-separated owner/name repositories to certify instead of the organizations.
+        description: Space-separated owner/name repositories to certify instead of the layers.
         required: false
         type: string
 
@@ -42,40 +42,38 @@ jobs:
       - uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
         with:
           egress-policy: audit
-      - id: institute-ci
-        uses: rule-codes/.github/.github/actions/institute-ci@bf18f54bb5da60f1854fcac9643108dac5560ef8
       - id: list
         shell: bash
         env:
-          BINARY: ${{ steps.institute-ci.outputs.binary }}
           GH_TOKEN: ${{ github.token }}
-          ORGANIZATIONS: ${{ inputs.organizations }}
+          LAYERS: ${{ inputs.layers }}
           LIMIT: ${{ inputs.limit || '0' }}
           REPOSITORIES: ${{ inputs.repositories }}
         run: |
           set -euo pipefail
-          # The layers' organizations are Institute.Organization, read from the
-          # pinned planner; this file keeps no list of its own.
-          layers="$(for pair in L1:atoms L2:molecules L3:standards L4:compositions; do
-            "$BINARY" organizations --layer "${pair#*:}" | jq -c --arg layer "${pair%%:*}" '{layer: $layer, organizations: .}'
-          done | jq -sc .)"
           : > repositories.jsonl
           if [ -n "$REPOSITORIES" ]; then
             tr ' ' '\n' <<< "$REPOSITORIES" | grep . > selected.txt
             if grep -qvE '^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$' selected.txt; then echo "::error::repositories must be owner/name"; exit 1; fi
             jq -Rc '{layer: "selected", repository: .}' selected.txt >> repositories.jsonl
-            layers='[]'
+          else
+            # Each repository of rule-codes states its layer with `layer:` in its own
+            # .github/metadata.yaml; this file keeps no list of its own.
+            gh api graphql --paginate -f query='query($endCursor: String) { organization(login: "rule-codes") {
+                repositories(first: 100, after: $endCursor, privacy: PUBLIC, orderBy: {field: NAME, direction: ASC}) {
+                  pageInfo { hasNextPage endCursor }
+                  nodes { nameWithOwner isArchived metadata: object(expression: "HEAD:.github/metadata.yaml") { ... on Blob { text } } }
+                } } }' \
+              --jq '.data.organization.repositories.nodes[] | select(.isArchived | not)
+                | {repository: .nameWithOwner, layer: ((.metadata.text // "") | split("\n") | map(select(startswith("layer:"))) | (.[0] // "") | sub("^layer: *"; "") | sub(" *$"; ""))}
+                | @json' > listed.jsonl
+            jq -sc --arg layers "${LAYERS:-atoms molecules standards compositions}" --argjson limit "$LIMIT" '
+              {atoms: "L1", molecules: "L2", standards: "L3", compositions: "L4"} as $label
+              | ($layers | split(" ") | map(select(length > 0))) as $wanted
+              | map(select(.layer as $l | $wanted | index($l)))
+              | group_by(.layer) | map(sort_by(.repository) | if $limit > 0 then .[:$limit] else . end) | flatten
+              | .[] | {layer: $label[.layer], repository}' listed.jsonl | jq -c . >> repositories.jsonl
           fi
-          for row in $(jq -c '.[] | .layer as $l | .organizations[] | {layer: $l, organization: .}' <<< "$layers"); do
-            layer="$(jq -r .layer <<< "$row")"
-            organization="$(jq -r .organization <<< "$row")"
-            if [ -n "$ORGANIZATIONS" ] && ! grep -qw -- "$organization" <<< "$ORGANIZATIONS"; then continue; fi
-            gh api --paginate "orgs/$organization/repos?type=public&per_page=100" \
-              --jq '.[] | select(.archived | not) | .full_name' \
-              | jq -Rsc --arg layer "$layer" --argjson limit "$LIMIT" \
-                'split("\n") | map(select(length > 0)) | sort | (if $limit > 0 then .[:$limit] else . end) | .[] | {layer: $layer, repository: .}' \
-              >> repositories.jsonl
-          done
           shards="$(jq -sc --argjson size "$SHARD_SIZE" '
             group_by(.layer) | map(. as $g | [range(0; $g | length; $size)] | map({
               layer: $g[0].layer,
@@ -207,7 +205,7 @@ jobs:
         id: assemble
         shell: bash
         env:
-          PARTIAL: ${{ inputs.organizations != '' || inputs.repositories != '' || (inputs.limit != '' && inputs.limit != '0') }}
+          PARTIAL: ${{ inputs.layers != '' || inputs.repositories != '' || (inputs.limit != '' && inputs.limit != '0') }}
           SHARDS: ${{ needs.enumerate.outputs.shards }}
         run: |
           set -euo pipefail

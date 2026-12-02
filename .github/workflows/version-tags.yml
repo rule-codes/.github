@@ -5,7 +5,7 @@ name: version-tags
 # that exact commit's `ci / matrix / ci-ok` passed on a `main` run of its
 # generated CI. The rule and every check live in `institute version tag`
 # (rule-codes/rule, target Institute Version); this file only
-# schedules it and mints one installation token per organization.
+# schedules it and mints one installation token for rule-codes.
 #
 # Why here and not in swift-ci.yml: the generated caller grants the reusable
 # only `actions: read` and `contents: read` and passes no secrets, so no job
@@ -45,43 +45,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  organizations:
-    name: Organizations
-    if: ${{ github.event_name == 'workflow_dispatch' || vars.VERSION_TAGS == 'enabled' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    outputs:
-      matrix: ${{ steps.roster.outputs.matrix }}
-    steps:
-      - uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
-        with:
-          egress-policy: audit
-
-      - id: institute-ci
-        uses: rule-codes/.github/.github/actions/institute-ci@bf18f54bb5da60f1854fcac9643108dac5560ef8
-
-      # The roster is Institute.Organization, read from the pinned planner;
-      # this file keeps no list of its own.
-      - name: Read the organizations
-        id: roster
-        shell: bash
-        env:
-          BINARY: ${{ steps.institute-ci.outputs.binary }}
-        run: |
-          set -euo pipefail
-          MATRIX="$("$BINARY" organizations)"
-          jq -e 'type == "array" and length > 0' <<< "$MATRIX" > /dev/null
-          echo "matrix=$MATRIX" >> "$GITHUB_OUTPUT"
-
   tag:
     name: Tag
-    needs: organizations
+    if: ${{ github.event_name == 'workflow_dispatch' || vars.VERSION_TAGS == 'enabled' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        organization: ${{ fromJson(needs.organizations.outputs.matrix) }}
     steps:
       - uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
         with:
@@ -96,7 +64,7 @@ jobs:
         with:
           client-id: ${{ vars.SWIFT_INSTITUTE_BOT_APP_ID }}
           private-key: ${{ secrets.SWIFT_INSTITUTE_BOT_APP_PRIVATE_KEY }}
-          owner: ${{ matrix.organization }}
+          owner: ${{ github.repository_owner }}
           permission-contents: write
           permission-actions: read
           permission-checks: read
@@ -106,7 +74,6 @@ jobs:
         env:
           BINARY: ${{ steps.institute-ci.outputs.binary }}
           GH_TOKEN: ${{ steps.token.outputs.token }}
-          ORGANIZATION: ${{ matrix.organization }}
           MODE: ${{ inputs.mode || 'continuous' }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry-run }}
         run: |
@@ -115,10 +82,10 @@ jobs:
           [ "$MODE" = backfill ] && FLAGS+=(--backfill)
           [ "$DRY_RUN" = true ] && FLAGS+=(--dry-run)
           RC=0
-          "$BINARY" version tag --org "$ORGANIZATION" "${FLAGS[@]}" > report.txt || RC=$?
+          "$BINARY" version tag "${FLAGS[@]}" > report.txt || RC=$?
           cat report.txt
           {
-            echo "## $ORGANIZATION"
+            echo "## ${GITHUB_REPOSITORY_OWNER}"
             echo '```'
             grep -vE ' (current|skipped|versioned) ' report.txt || true
             echo '```'
