@@ -1,0 +1,5329 @@
+{
+  "platform": "linux",
+  "run": "https://github.com/rule-codes/.github/actions/runs/46858622558",
+  "started": "2026-12-02T10:12:48Z",
+  "finished": "2026-12-02T10:34:03Z",
+  "rule": "bb883456bb94d37889a3fddcd9a79c14dcf8dcb1",
+  "swift": "",
+  "counts": {
+    "green": 1,
+    "notbuilt": 221,
+    "notrun": 372,
+    "red": 17
+  },
+  "heads": {
+    ".github": "47e541b70bbea4c23e6af55a046c2812d12c49c6",
+    "Issues": "ecc50d11a0149676cefd98049a16dbe631d5e852",
+    "absorption": "28f63989072252e5dcf3d8fb3b526238a970a847",
+    "acceleration": "812834834caa7f5f92418734325728fe2141b113",
+    "acoustics": "a47212aeea36885daee977bfe4d8020c3b931e6d",
+    "acoustics-cavity": "07e06df3710fb3e91a5f543d26926c3c092123ad",
+    "acoustics-fracture": "9060c781945eb4ee5c025aee8e28ef8a1b9f5d9b",
+    "acoustics-membrane": "b4dbfa93af7a807681a1889f93a62816c6a9cb47",
+    "acoustics-plate": "c83ddbaf5ce20daf575961bbd2f4dd099e64e047",
+    "acoustics-radiation": "42df101f19d42f5bec0176d4abb4193437b1a25f",
+    "acoustics-resonator": "74aab3e45929e01ca1ee7e54a71dfee33b773d3a",
+    "acoustics-room": "2cda50aaa88ca0242747661e89afb38f0d4591ed",
+    "acoustics-shell": "ed09eb5cc2bf3e47137672915e26d07286872a04",
+    "acoustics-striker": "d24b26ed9872a8fa39eb2b62ef1a358284900ec5",
+    "acoustics-string": "b3453ff4d23373580f18c1b198a5dca1386f27a8",
+    "acoustics-turbulence": "6b2e950ea1ebafc642829a721f43ebfc44ea7730",
+    "acoustics-voice": "66facd95d6c55ead9cafa0ab3cb83a99b0394743",
+    "addition": "5e43ceff7a408c37946f23a6f54f7e6c46a5bb16",
+    "admittance": "8dd3e78cd338ee47df174d5ae328348312bc8ec6",
+    "advancement": "ac7730ba2e3f6fe894e82d5b76e24d4b74436398",
+    "affine": "efddbd3166b21acfa6be41dfbda6dc57d58237f3",
+    "agent-skills": "80afc5b199487774ce368866311f5463aad62046",
+    "algebra": "7f4fe48c677e54e3db66d4bd23c0d68fc360afcc",
+    "algebra-modular": "4dce9f377ffb30a724e4538ffe559fc229daf433",
+    "always": "432ca01d40cae4a2f6f7230eb0dd8a899db0acb8",
+    "anamorphism": "7bea7bb3d55cadeaa4ec7258537daad3afd2efdb",
+    "angle": "e105516b68a1c5569cfd350f5fdf64a3efb52d9b",
+    "apomorphism": "de0977262eb6eeccc7d2df8ff8534ff57b420bce",
+    "append": "2bfe6a9b5c4edd206c9f3c9c295cef81987fc678",
+    "apple-darwin": "10ffe375590d50329516bd013d101e272f88328d",
+    "application": "eb458bf14cc41d9707a4876ad438cae4da83dd41",
+    "arc": "43a7b1e2179039810b7bf20de65e15c7b114b78f",
+    "argument": "eabf8a01ca6a501e8d50412c9e840bc17382a8b1",
+    "arguments": "f9ef4a9d8dc572bea58371ccb18d69ef9f8ddc3a",
+    "arm-a-profile": "089787b33820b92a334ad7d407be1788de3f13c5",
+    "array": "c64463ab93761774d7ceaf07efad16a6de99b5b0",
+    "ascii": "6917c7ea63f29f4e30ba4618fccf6a6e98aa291c",
+    "async": "a72901ef40282376c75f5768fa27674751340243",
+    "async-barrier": "9899f9ea0ea3ece2d5e2b82bba3894aca57af20f",
+    "async-bridge": "0b14b459e2fb5a82eecb640bab5f9d795c2d5143",
+    "async-broadcast": "ec6c7bb2909b1476bf85b33608d3e8c700de0a72",
+    "async-channel": "abaf1e4e26fdbab32e40fcb09fda75c92ef31c41",
+    "async-fanout": "59154460bbe08ae17bed8a0ad1ec77f1f71f5e36",
+    "async-semaphore": "b0fb1162c531b9a9e6a2174d93308d8cbaa22df5",
+    "async-sequence": "e696e0bbed21af0064895122b734c4de04b2fdbd",
+    "async-stream": "973b00a099c6286422ab09226c06bb28bc64840e",
+    "async-waiter": "f827ab55fba2aaa2fddd92bd6280c8d5bdd45005",
+    "attenuation": "7040ac9022d83e19afd8506746a5730082dd4153",
+    "authentication": "fce9800ef1af1c0ce564de86131c7a05e2f738dc",
+    "axis": "580806e3d80268367a59aa27ca81b23b3366b25a",
+    "ball": "6a054ff6d8c4bb943ffcacb5da04cc5da1cc34d9",
+    "ballistics": "851262b74af4d345b20dc43f88155934231c0d65",
+    "benchmark": "65af5a14ab3ecef9f48600207956b46158b4799e",
+    "benchmark-clock": "56326a65298dfd7a1a9e4e3bae71f7ba2a5b3fe6",
+    "bessel": "b425e4bf3870ab08280a6112c850f9770f1c25dd",
+    "bezier": "70b2a62f108574ec44befdf01f4cf4f43ae976b0",
+    "bifunctor": "4b61292143ea2f763a1c43727c1f61dff62608a0",
+    "binary": "a89ba10e85424f0a2481eea74fc6f9057e8e3f7e",
+    "binary-parser": "bd661b82da5e58d7b6d072b5497a21f65a575624",
+    "bipm": "293c5d1aacc13111b5d5909d488923e24623d9c5",
+    "bipm-international-system-of-units": "6b06ef1327a6119394add821af3af4f980e16c08",
+    "birecursive": "9d5c1465327c3cdaf86d838c2011f1131cc22900",
+    "bit": "720ca0e3e86d637742cf81b0846495610984b072",
+    "bit-pattern": "fa21dca7ab18d8a43f3ea0f395fbe9b5c7ca5f8e",
+    "bit-vector": "787ec8566c2dde4101a1798aa34662049917bd59",
+    "bitset": "e188b597b5fa32229cd1097b6b1b599cdf4df312",
+    "boundary": "8f9126c58d516b407363f250f4f04ffadad2320e",
+    "bounding": "69b229d2bd304edd7046367398a8d7aa8a09bf76",
+    "buffer": "a9778944f897616f54fdfe5724e0238a9aa944d8",
+    "buffer-linear": "92c5692b84172e9c8d17be508129a8c71876489a",
+    "buffer-linked": "0c7f58b3161040690ed6d8ea2e6a2fe0f7709939",
+    "buffer-ring": "5ce5bb17bbe33bad7a8665ea139e7610650f4625",
+    "buffer-slab": "cfca8ed5fc3b23c29f3e79f4988043bde54680f7",
+    "buffer-slots": "ea7adf09034f13a47dfb1350bb4282aae558188c",
+    "builder": "1008c1a3fc2511fafd9b73c09d26320dc1b9ed25",
+    "byte": "f8034a7355271eaec25b50a9370595f297f5f267",
+    "byte-channel": "b0de432c16fc1bce2f6f64b4313d486d68a731a8",
+    "cache": "e5a0fc6539024e06115091327519a174286c1271",
+    "calendar": "2adc1090f6fdc94a3cc905200d336fce6878bed6",
+    "calendar-gregorian": "afd43d13a8e8ce47909458fb94cdeced51555fe6",
+    "cardinal": "b8ceb8c21e5e52ebbdaa19aaa41b8a40d9467e33",
+    "carrier": "a8d3be7a731620e296af3f3934427e805b2d41f2",
+    "catamorphism": "02ce8ecc4f8adecf58611dae581d3ff715e885cd",
+    "checkpoint": "3454767c1e1ad8a43049df61c90dbb964ae6e839",
+    "chronomorphism": "476b2b6a561c493c8d90b9eb25a1a3a524496794",
+    "clock": "b029faf5cb6aa11f6f9b9c52c324a9462d65f7ce",
+    "clock-interposed": "95a72cf4ae81e826521e7ee7ddfef42919d82eae",
+    "coder": "5ad68c6c880f06bfecbdb7a85d726649e41373db",
+    "cofree": "9d08542aab547727fb97269316c2b8bc9bd6a440",
+    "collection": "48197bf74a1c370e3e2690ea22a9b8c82670b442",
+    "color-standard": "b11c09f1db99d969782673e7e2ad06f979449fb0",
+    "compass": "7e0daac6658dcdc410344f250fb582270a7f3c63",
+    "complex": "db60710011169003f514c3915f8cdfa58035d2b3",
+    "console": "90c28bce6d8d39c854b5242ccf9c0a014d38dcb5",
+    "contact": "9a3062c0eee6bf25732d9637f76f3de151ac42c5",
+    "contramap": "f6daee742751e8f0df04d3bd91eb4aa93b69ff18",
+    "contravariant": "68ff3b2f6563240b66b4c3f0b86fffc7c8358da9",
+    "coordinate": "f084401700b14c1fd93c17dbb626372edf26589d",
+    "coproduct": "5f05a3c4515c096adc96bd0b3887579cc8e330a1",
+    "copy-on-write": "abc590289a6ca87a87f70c26208d717e712b6ad2",
+    "corecursive": "7b9afe8082aebc6af1838ef3bc5513a66ce6bea7",
+    "cpu": "70bc0b733893ba509303dc70ce866b5a6e30a1cf",
+    "css": "b3d9bb90f1a66ec9c94bd11731f4490b3452f809",
+    "css-html-layout-render": "a279c34f26d67c4aaedb31f32c4c4c02e7c27f23",
+    "css-html-render": "4c552a9cad0ecf2a206f71da622778740fd0791c",
+    "css-standard": "ff25a1ba0c3c4510afa43f4c1d6feb55e6616d59",
+    "cursor": "3313821beffbe6255b7f7adceeabcfe618bec2f8",
+    "cyclic": "351e985439ac75ae1f7c5e38ada11c4b91a0b93c",
+    "darwin": "7afd90c06e75e060bf37fa49f809d4bf2bd5f4c2",
+    "decay": "74359e516676d06f0b31d7a3aaa2567c10163ebd",
+    "decimal": "3b12bbb9f31a4d5de39fd309a3b66b75bd01ae0a",
+    "density": "d62d3b8e83607ebc2d09cd0ff85b41feb8a2f48a",
+    "dependencies": "15f9844d01e850943f68e6bad84eda6c75523493",
+    "dependency": "cb1efc6010b4932a76e9ee061cd5ab7af04a247b",
+    "deque": "d82a7f18dac8ee4c8120f12135d2fcde9d1441e4",
+    "diagnostic": "788b415d10c332d9d2c23d94d2ca20b568ed6a96",
+    "dictionary": "9dd9b551bff7785adcffdc6fe2df789480fb14be",
+    "dictionary-ordered": "81ae2d6f16ad9ea67b62127eb948f02059aa0ce8",
+    "difference": "6f7c4cf7e3b788016c9a1a2324675a8e62eb45bd",
+    "direction": "49f19ac55d3a009464352c1328bbfd0bd644fd0c",
+    "displacement": "19cd66ad5e031be2a2dd34fe437903a5177f87b1",
+    "distribution": "6af9c3b2597189f4622dd7cf08fd977ab8542a99",
+    "division": "bbb18ea0cde8de41c3d92dc8698ce296bc0bef57",
+    "documentation": "1d2e7442a27290a18b520307e39b0829ae9d631c",
+    "domain-name-system": "67253b0f2c81e81d1a1bc50ccccbc0e32ae8ffbb",
+    "domain-standard": "4ac6f16444be2e7eeb0397b0cf774031dca1baf2",
+    "easing": "c1178cbfe91ac78c3c419d8e36c86548eab4ea1d",
+    "ecma": "9d505176bf286e7c2ff871217efc2ff83f4b1bf9",
+    "ecma-262": "6f040e6d37b3e25a4f489d21bbc78b2c561fdfb3",
+    "ecma-376": "2b980bb3456d4ee105575728bbac7aa14f7f7d63",
+    "ecma-424": "a9a763444111d0605797914c0bf25a5433f525ea",
+    "ecma-427": "c9e5ead362820410e96df89f64610bc78369bfef",
+    "ecma-48": "b5573349251845b3fb7d87944c275f469018f2c2",
+    "effect": "53c6d66976c51a779d261d8b4062f30b3f789aa0",
+    "effects": "bb68f15c9400275a54b70e01c74282df8e4f5717",
+    "eigen": "b8a99582cc36921d5530531f85a57ee2116a6cca",
+    "either": "0e71adbcad3fea5e5e2c349af8aea58b9edf1883",
+    "ellipse": "84663b4793e520df37dfbd1704052f7b990f70ec",
+    "email": "07bd10db1c4cb60af1ad0ddaa13c25691f34441a",
+    "email-html": "98963d099e27a1ba1f16e541c165af903ec55848",
+    "email-standard": "bd07595d9999008de3a6b4545445e49bd8a5cff2",
+    "emailaddress-standard": "43d37cdd68ce3893a539c894252c65e776259900",
+    "empty": "7a9b620d0d1d6b5e6fde29beee2474ebe80dcc47",
+    "energy": "d5bf23cec5e418d2ccfb2e02af5d8f92e167d155",
+    "entitlement": "942aef42c9d1e8202a8d2f6820b3088e2ae77d10",
+    "environment": "3384b16ca6faed91f605d79343629a773f082764",
+    "epub-render": "02b90bac48c173e6d53970f34873571ac6f2143f",
+    "epub-standard": "b1ae357e8d35b081125506871e6157c53af2cf0f",
+    "error": "ddda71d5628b474ff7d42fce5a67e477a79ee5ce",
+    "eu": "e526539fc9e19bccdb2d1bae3924b05a66059284",
+    "eu-2016-679": "6bce5e20b31b827dbd976f78437c57260970d0fa",
+    "eu-celex": "a8f9b298bc934fc59a7e473cf604f10fa3f9f1e1",
+    "eu-ecli": "60c8195ab32d94fc04692da32524cf59d4fe7907",
+    "eu-eli": "5a3f6f7a3836b7252786ab55390047b6f5596d94",
+    "eu-vat": "5a264f06db62a87b7242a1dd15ddf05226ab0f80",
+    "executor": "449a2a01d3bdb44b8cca663618ef50243f959456",
+    "executors": "0f6d5ef94b2dc908f272a4ef722b8a87d90bdc3a",
+    "exponential": "78260464bd165292a01fd85fd1b8026bde921a71",
+    "facet": "a924a1dd9d59e3868bbf7bba9868c6287dcbeec7",
+    "file-cache": "7476ae44155a24f32693fe121bfe16ad8c952b11",
+    "file-system": "50acc350dd43a7669d6a4830e6eba8f76a36ff3a",
+    "film": "e88b782660dd594671ad171d90f729b62a21a029",
+    "finite": "487243625201a972b001d1931ee19fbf7e1add1e",
+    "fips-180-4": "9ec7d7e6898fca72d01019aae68d7d6511ef0aa4",
+    "fips-186-5": "c6ff85aba1f61b3dc69f444ef8c228b63235ba09",
+    "fixed": "5d2ba833963c5e634832d9758822a7aedd43cca1",
+    "flatmap": "a24b8127f3bc06829bc3f36882329dd881703c99",
+    "flow": "4e1b3d5ea7f329e2707d795015589b80f967f881",
+    "foldable": "bd72060502827db5963528be87a2187323ed0f9f",
+    "foley": "02ea647d5d9fab2c052d25efd2450ea59022ca2c",
+    "force": "71f30b091ac050b464a355c0feb50c19627461f0",
+    "formatter": "8f1c3ba4a7ae2af7f44577e55b300efe0ae49b68",
+    "foundation-extensions": "774d54db693ac2de2e88ab4c8b4b0b6172f969ac",
+    "fourier": "acbaae04d2dfc3306051a13f1da27fe85c6dce17",
+    "free": "0ce746434a15bed64827fe54a3d9bb323eaee9c5",
+    "freeverb": "3a97392e9ec9e81846a4c25a3f60d087e440d328",
+    "frequency": "bba43769b9c3d8333de5941eea81d9cd4d38996c",
+    "friction": "9c2a0cf906f9c6894789ff94dca72a27a7925ff9",
+    "functor": "cbaa2073bb6602dc0d3fa07f5b518e9fdd20f3e6",
+    "futumorphism": "5e3d7d5d6dbfdfdf2d4e7a56bd58c76e00952dfa",
+    "galerkin": "8293da846136332b9c9b836e89021cdeee3e483a",
+    "geometry": "22f40065a55ece2afca99ee77b4a402fe0d2a8b3",
+    "git": "8af1d639e34626bc4585c9b56c2016bd3381505b",
+    "git-standard": "eee7498793eaecd672e95e24d61e941aa1e29640",
+    "github": "4bac0bdbd682bcd863f118b6d81481503f5e8b11",
+    "github-standard": "33d08483a82d51de3e3620980727a030f2bde472",
+    "glob": "70914ab605982c4e997b8c48f4f5c1d1652a0eab",
+    "google-robots-meta-tag": "83ee134032396f36687c73c7712b901abb529e18",
+    "graph": "c28a5d6750c7c5a32c86222b9daeeaed161b1017",
+    "growth": "23f1167fa87daf283b9cba522ba0ae970bbaa3ad",
+    "hash-table": "8edc1b0578aa9b1e9e09987f07b0540b4c738dd3",
+    "heap": "2a0450dab0a37a2dd4e28fcd0c17e3edab86e182",
+    "highlighting": "1f65e5faa619d179caf0c2a7cbb17f7725861ede",
+    "histomorphism": "acc5e2daa06ddeb9626cd374356d15b9cea0aa2f",
+    "html": "6bb133ee54e2c0f1096d06dedee6c833caafa5a1",
+    "html-render": "4946a952b7dfa993eaec3802010052cfbdb1697f",
+    "html-standard": "5689b8842ce7a368a25d94c342876e842a82d8ee",
+    "http-client": "5158884b89dd49951f03d482d5ea9230ed0ddbf2",
+    "http-router": "f578b0b3c1e51dc2dd0acf7569bbf030ddd600f5",
+    "http-server": "b988ed3f4c12fcb30645010e699cf538f2ce6408",
+    "humidity": "5140dcad957499057c19b12092a52653fc31e9f0",
+    "hylomorphism": "e05cc6769232ec55fb42805734d8cd0939c51ead",
+    "iana": "3dad76fae5f67bbd60f35d64a81196772555213b",
+    "iana-media-types": "e36610a552a2141cf8d62bebf8f7d07db5fe92e0",
+    "iana-tz": "984530f2aedd7862c9611d424ee0e54275b6225b",
+    "identity": "13f20222cfec1877332758747af54a716023d508",
+    "iec": "64ee06a80f58cf80e2c66ac349b9fb85d9106567",
+    "iec-61966": "345d0a429f97d69d26781959cafb11b786a0a6aa",
+    "iec-80000-13": "8da09de28d89136fdb24c0001a91a06d4a18673f",
+    "ieee": "abbeb141be8e34dc5264b684115732fb1ae86ef4",
+    "ieee-1003": "a66eac6230b578b8f598b63838cd714e022be7fc",
+    "ieee-754": "eb0683eb7adc3f9aacea8b9e6266fdf7cbdb7bb8",
+    "ietf": "31fd873d2afa7ab5bd2d3a86d8941a0e29f77180",
+    "ietf-bcp": "b614da22ce6130d2598b4137d49c2dfea033f700",
+    "ietf-bcp-47": "19bcd882bd57642da0257bee1091e0f3cebee7cb",
+    "ietf-rfc": "34ccf2d6a4e861eb07708c84444332cda1256c23",
+    "ietf-rfc-1034": "05001f0c1ebc32c4a1de3058ec23b17f4e757589",
+    "ietf-rfc-1035": "3dbbc80b29910e040392693189d63cd04c0cb2b3",
+    "ietf-rfc-1123": "54acd3ef1fd0ddd382034b96b31b54dbbd72a821",
+    "ietf-rfc-1950": "5ec318bf2769b7fb295ea22063c01013e834f578",
+    "ietf-rfc-1951": "b35ba365f7b10cf2a91354c7b59a550f14826017",
+    "ietf-rfc-2045": "5dda88c0198cd935f6433b1da4dbbd88270cdffa",
+    "ietf-rfc-2046": "4867907cf3654f0235baefbc23305048a584ca12",
+    "ietf-rfc-2047": "8384f357e85041ee128632b07297759d4deee5c3",
+    "ietf-rfc-2104": "dd1dee072914445ab777a3d298ecc3a396fb27c8",
+    "ietf-rfc-2183": "df7f3c66afcd387e02e3a71eb81915d3746a4f4d",
+    "ietf-rfc-2231": "adf7cee7b3bd599dd811123a3629806e26e19e01",
+    "ietf-rfc-2369": "3832c764002f7904d83f954c7444e96962ffe85e",
+    "ietf-rfc-2387": "c568d06d2942e77db46b29591842888d5d601a56",
+    "ietf-rfc-2822": "92e7a46f2ad8d2e0d873eeddf597eb14a794610c",
+    "ietf-rfc-3339": "4854763372a5c5a0bc366ce663c77dfaf2dcb513",
+    "ietf-rfc-3492": "88527e3f2f401ab90747937386e7b7294898432a",
+    "ietf-rfc-3501": "6f3c854ef6daec4967d34ec696a587bb2e00eff5",
+    "ietf-rfc-3596": "3e13fae82ade91d19de182ddb56339241910d24c",
+    "ietf-rfc-3966": "7aa923d251f60054d17c5f46cc0f3ecfbff82d5b",
+    "ietf-rfc-3986": "4b90f363e3b5bdc5229dc181c0d0874e460d8b6d",
+    "ietf-rfc-3987": "32c3e2a92137b3074c8d510ddd6eb58528064924",
+    "ietf-rfc-4007": "f8a03ae38d3eec98dd288d14f6a3b068ff43e008",
+    "ietf-rfc-4122": "5658b9ea454cac17e8fc163e45163a753dc890f0",
+    "ietf-rfc-4226": "3db803db75b319f1e4c45bd7bdde113397d01ef5",
+    "ietf-rfc-4287": "191b217badd40736061bba37f1f3a9245ef24208",
+    "ietf-rfc-4291": "ea2ec71b2966605aebf327c6e8e08fcf9185e454",
+    "ietf-rfc-4648": "0d53841ed91f0b5b5135e0dd21b935cef402002f",
+    "ietf-rfc-5234": "694aaaad78201d9d21e2b4e6b53e13d672e9caa9",
+    "ietf-rfc-5280": "6162c54e6be9b380a699cff39b3556200f9808ea",
+    "ietf-rfc-5321": "6af7f4ba8e5555045163c11f8b1662b60b839827",
+    "ietf-rfc-5322": "86767af4a1ec39f487fab7d5e770843411cb788a",
+    "ietf-rfc-5646": "9681663fef7ccb8901340c187c8d5d7d0cd45eb3",
+    "ietf-rfc-5890": "84f6952e2893684178391bfd2d16907bc130d4d6",
+    "ietf-rfc-5952": "71697a515e84765bef1841bd08df980f723b7f79",
+    "ietf-rfc-6066": "840ac38ed38f24204a7cb4021584b47a06dd83d3",
+    "ietf-rfc-6068": "d67eec9275bc2fe2fd1267ab16c2e25690b36b60",
+    "ietf-rfc-6238": "adba2f788e890b9a1f0c994e5560bf490d723cfb",
+    "ietf-rfc-6265": "d5d4460f926f6ab913c729c7a0fb66b53ee29c10",
+    "ietf-rfc-6454": "369078bb90981973e256e53fee7e0aabc19eb49f",
+    "ietf-rfc-6455": "8f31e771ebb18649a999ccf4d5f9b70341db23ac",
+    "ietf-rfc-6531": "fe13ecea3d98873f8b5149548ebf5dda2566098d",
+    "ietf-rfc-6570": "032416625c086cd333eb064c5fafc34b7f98d7b8",
+    "ietf-rfc-6585": "b718ee51e116444c38e883228eb38f1314c27771",
+    "ietf-rfc-6749": "554597c7d641deecdf45009baadf39986391a6e5",
+    "ietf-rfc-6750": "1fa5c00b6123bfb7fecceda3288fafc861f7d81a",
+    "ietf-rfc-6797": "40f01b7fe5401a3584d17dee47cc41a4034bf97a",
+    "ietf-rfc-6890": "de8644513f607b8e78876a5f4042f7d2f9f1521c",
+    "ietf-rfc-6891": "bf0ae0e9c3c8b76ac7c7c2670bc70ce71ea9ac59",
+    "ietf-rfc-7034": "bfa489d715da0571fbcc20d73804ac85f1f1fd54",
+    "ietf-rfc-7301": "71b18bb20fae05ed98a37d5657af5f9d7fe7a1c2",
+    "ietf-rfc-7405": "0f6b502eaaca9305a3a4991d3296cad42735c20e",
+    "ietf-rfc-7519": "991f0f6565b565d52a30ce83e55b78a902ceddb3",
+    "ietf-rfc-7578": "4a799758711d34fd92bd5a57329b4db774afa4ed",
+    "ietf-rfc-7617": "2da1450d476cebd9d091348a5558c747800c23c0",
+    "ietf-rfc-7636": "778d3fdeaa8986e5dbb9cdb45b175c81b0cff1aa",
+    "ietf-rfc-768": "ad22f40eb17090241bfb5feb8e4aa443bcd5c305",
+    "ietf-rfc-791": "1d928baba0fd615e9c464422d9395cbad09a8c16",
+    "ietf-rfc-8058": "963079fd96f33bb7657dbd8540907705d80c6626",
+    "ietf-rfc-8200": "785e653a0f87bc6a84caf15f1ab248443e8af614",
+    "ietf-rfc-8259": "f7e57e3f75c44d3e730ea058469311457abba82c",
+    "ietf-rfc-8288": "4f1bf7daec0d91ff755ba1ee19099f145d0f96b0",
+    "ietf-rfc-8446": "a727e636249df514918787da41bd3baf80d40f86",
+    "ietf-rfc-8949": "07ce3191b02e4709c19672c72e0d70f442bead79",
+    "ietf-rfc-9052": "23e56f8919c6ecb11ffea0fce3fec95fcb1f7fbc",
+    "ietf-rfc-9053": "14cd23a6b37c77d431da9c0c7ce93209b94b5ec5",
+    "ietf-rfc-9110": "f9045615fffaaa38cd58c15fd26bd5ba3c86133f",
+    "ietf-rfc-9111": "53052a065a4301c1a0fc47c7ae826ceff2abe4a6",
+    "ietf-rfc-9112": "7fafc31cc522d7b2b2f7558d0eae91c5a68cf313",
+    "ietf-rfc-9116": "91f79ca69fcb08de12cfc7fbc96ebca1fa35245e",
+    "ietf-rfc-9293": "e5d8f93f0bc3818595a5d1bba0a34a8d50043e0d",
+    "ietf-rfc-9309": "5692d3151363d6c2eb7f4818e49bcdcdaf6d6e01",
+    "ietf-rfc-9557": "7bfb9cd0ef8c8f5648d0bb1c752df5c0f718d2b7",
+    "ietf-rfc-9562": "09ce2f306a9e0499986d85692ba0b260e8b7f10c",
+    "ietf-rfc-9649": "1cf0bb97dcdfaa061c9ef12f15a1ede083a42f9a",
+    "ietf-rfc-9923": "a02335bc2145ffc2650d37bc41f04c8df14fec5c",
+    "imap": "79b55c552a206e8c5d3dd1a3e24788e3210e2bee",
+    "impedance": "50cbdce89ec24f79db146413bda93f22ef2b78f9",
+    "incits": "b8e65aeb429db994afedc9f54146bafce98faa2e",
+    "incits-4-1986": "35703e7691ff5b7c33a92f8403a9b762fb75d879",
+    "index": "bdb392936cff9c90f7120478d076051f1910b264",
+    "indexed": "8cc61aff2c01289ccf9cc312f41011148c9f6116",
+    "infinite": "174497cbefa33a3f0660eeef313de4e973c20e98",
+    "initialization": "31bd66a7fbdb4e173e3fe2cff1f3cae2cd052b08",
+    "inset": "4f11c812a9cc05e8639a73cb8d130532b77ecd2e",
+    "instrument": "61f1dd31f24fccd2d15342f26d18697b7c74108e",
+    "integer": "6e47b0beac3ea98724ce1933bb56149cc2c8dff3",
+    "intel-sdm": "9da17116eda81b2b06bc018231c5550890dd73e6",
+    "intensity": "6bd534a911ddc1b63d4212d58bb3072edd410f51",
+    "interface": "2f3ee4f0ab41cd6e43a2b3a868e37b5a943d9c80",
+    "interval": "632e8e61a2614df562ac52667786eb32a8f5433d",
+    "io": "fc9f7d168d890e7438324374e1c3994026716018",
+    "io-kernel": "7dde27ea8eca3cbc4f107d40c7e627165c27af2f",
+    "ip-address": "a7cab8293d63f85afc8a6e9691a0f526bc614875",
+    "ipv4-standard": "faae5afad0a4ea9d1b291c8dc4415f97a7a3524a",
+    "ipv6-standard": "a1da77dc38e97c2dc5cc783439b365d2df2d9885",
+    "iso": "4f4cd0713d3149cc4d101f286becbb895a155943",
+    "iso-11664": "351cacd416c844ce97a852071212d31472bb0b41",
+    "iso-13616": "020ec1be9cd938d700f7bc52aa35e0f64c34dcfc",
+    "iso-14496-22": "40033f300542a345b6f9abb55e164faa57344c87",
+    "iso-15924": "185272cb9d962c2e44d07a17944024c6fa25f48a",
+    "iso-18004": "f5ab8ca5865b175b97e2c4e770c5750a64ac1779",
+    "iso-21320": "07a1d0676d2709f6aaf3191e3ca59927b3c7f845",
+    "iso-3166": "0a160dd3dd9522bd9742e964b1fd57cffb314b24",
+    "iso-32000": "b10d084a17359275f38e570b21082a35d379e9af",
+    "iso-4217": "b36074651ee5c2ddc5d8432f1c0c5cb3a22d834d",
+    "iso-5962": "766a61ce12c0782342b02a70e14328607b2a701c",
+    "iso-639": "b93fd56ac49e6edde8a4cc8be529b7bb4a93d518",
+    "iso-7064": "1e70e2f0556ed6d217c4b8d5b13c6a8a1179d295",
+    "iso-80000-1": "89aa808a21268a50f01b6f7190ba58becbdaa970",
+    "iso-8601": "73f4ad3d8bd869ea943a515e3c80eb29fdb7f1c0",
+    "iso-8824": "bd95338be4dca45fcb5f9c58299ba671c216831d",
+    "iso-8825": "0df097aa72d93b12a51b611f3505356d41297cfa",
+    "iso-9075": "07282925d24d125e54da245222cfbedd123a5d36",
+    "iso-9613-1": "250304ac88e6993d8e21a42c151a2b79cbadd0e5",
+    "iso-9899": "201618402af3b2d5acff33fcc8d1e652eeba5487",
+    "iso-9945": "1a4bde5ddf9d1086e570aee469c409a783b021a7",
+    "issue-reporting": "e9ffec136c1871fe4b20223b1c7c6f129933144d",
+    "iterator": "a7c159dbd064773533b60b3b475ac130ff0d31a4",
+    "itu": "78533beca8281e5b1cd86deb5eb5325c974c92c6",
+    "itu-r-bs-1770": "c6a15782e176aafacc3989cefbc22ac1d0b13e2f",
+    "itu-r-bt-709": "729d1e55ffbab477007ecbff77836df4a8959ecf",
+    "itu-t-e-164": "0ab8c42225d534eaca26c933b5b9c99e11a2f45d",
+    "itu-t-h-273": "0d6b3c245e46e2d0966e74e6ad3038ec6bd0b1f4",
+    "itu-t-t-81": "56644e228e38b6920c466799889cc6d90d640448",
+    "json": "abe4b18222c3a6cd8e35e3b429e3efee55df62bd",
+    "jsonfeed-org-json-feed": "e6c225969a7de7c595869f82b7743b0cf7de7193",
+    "jsonrpc-org-json-rpc": "421603a8d1206f7a6ee04dac2fdb1da5b0393894",
+    "kernel": "c7691de953f6fe840be794c6473a4aa251f92244",
+    "keychain": "6002a87db2cbf0696b69d949fa864012a375a8ca",
+    "language-model": "507d3a730883d9f51610487cd0518e36fcb7adb4",
+    "layout": "2547f2b47c0e650b5274214b9f0c5d792125d573",
+    "lazy": "8515b89fa17e9f720fa1126de88b7b9e10056486",
+    "lettermint": "e12c28175f13bb52d1c014ad5814f03f737dc502",
+    "lettermint-co-api": "a8c016b765969f0dd5ad18898be81894a9c2bc3a",
+    "level": "7190c66a27e879079067a2adebd845684379474c",
+    "lexer": "b4c2f4f565d84d041942026f1605d3aeca205c26",
+    "line": "f669de38f65416dcee80897989ac417af35d10be",
+    "linear": "5e75731657c1d5301da7ebc843a8e8229fe6e67b",
+    "link": "f3193babc9fc2e8b4449e9d834393e548d956a9b",
+    "lint": "9248f858c87b1827a1e1eaed6388e5b86c1f280a",
+    "linter": "30196ab206fea32e6e567fdf4b2faac398ed256c",
+    "linter-rule": "0be7c4977bfa5338956dea80bea7283120d7693f",
+    "linux": "74f5d6914a6303d82629a212b901a0d4b6ada1f3",
+    "linux-foundation-model-context-protocol": "7b85d8be95beaee4ce17b9094258745334ad8578",
+    "linux-standard": "9df6a4ac26b18e04ffdc18d6bcdb2c35fd287fa3",
+    "list": "016228e0421f88e4d018b1e539e63cbee0e30ed8",
+    "list-linked": "9514a9cea19e55ca8b7a8da82be8599f6b3bdd5d",
+    "llmstxt-org-llms-txt": "2d01850f6528b77393abf203f08d6d31b6e38e82",
+    "loader": "3f3ca24e3cfd37594e8179043537244239b21e1f",
+    "loader-vocabulary": "12de055e3494320ff7e915465f08fcaa30b8b854",
+    "locale-standard": "c1006f799c8a003d8a95faa7ecdd19709867c0af",
+    "lock": "ce396febdddfab35606174fbc6537e12e6245cf0",
+    "logic": "94ac33e33db69fe0389e051d6a49aa88984489b9",
+    "loss": "4e0998c1de60109a2daef12ae0cc8c4f30753807",
+    "machine": "91092eca6a6dcafdb122a510ca6194defe846106",
+    "magnitude": "720287864efd19902b8a4b52df55304260aaffd7",
+    "manifest": "acde55a3abb791d828c1f51720330edb6e2bb66e",
+    "manifests": "06bc1a9dfe22126d1b8abb355bcbe3cd880a75d8",
+    "map": "db9150a36ef973751d3a937b7991c973c2f579b6",
+    "markdown-html-render": "a9a988f0340a87d7076c363040f958a7a330b1f6",
+    "mass": "3347fec952c82cf3fa618898fc2f1e00d482d781",
+    "matrix": "cd3aef5fb6b02f4859bfb3ff43e45432bd27fc08",
+    "mcp": "4daf657631818a8c7cbc75ad646625f91d6aad4e",
+    "media-type-standard": "b29baedfc1b6be6f54923ed45376d6cbc091beb1",
+    "memory": "d0a649dc72d751d2de3161e8d3513df2aebb429d",
+    "memory-allocation": "58920f966792e22f35e3cf10e67822e9d04da5f2",
+    "memory-mapping": "45983daec28dd7860f17b60acb72a892904e3055",
+    "mesh": "5d9bd62b36c29029c20aa4fafa0213cdfdb56cc0",
+    "metal-standard": "17b25ae3f07c7ec45bbce8607b3a65c70c61db35",
+    "microsoft-ico": "70f4e79641dfea9c196cd0a9fd0eb05e80806531",
+    "microsoft-riff": "ef1bae279b5b7edb480189a30eb0d4923c430171",
+    "microsoft-windows-32": "6a41e1c93088e89fbdcb1a70e5162414cece3afd",
+    "mockup": "065e28d37ca32a20c511d5cfce856487520ff805",
+    "modulus": "e8f6edeb5681cd4a4264c2391e79cfa00d7778c3",
+    "moment": "69c9010e49ed2dd985fe991b297c53c5fa74ae06",
+    "montage": "1a3ebd865a7ea22580fa76df978014490a4b19f1",
+    "motion": "8cda776ea769204a58a6bb542c4894c20d81430c",
+    "motion-reel": "a5550aac1e6a093233f789af02834c23897bc8ee",
+    "msgpack-org-messagepack": "e1668cc5b78c6775c307da7aae23f3d3275d6cc3",
+    "multiplication": "f7e4c7d2e3dd4b4283a0f85e7eef2ad9378ac486",
+    "navigation": "a97bd24808b9404f05f18572cacf7fdd279711bf",
+    "netherlands-standard": "dfec307f81f195b709f0d1f951017e29ed80c52b",
+    "nist": "7090bcdb404115a19dc3b461e068b942b1d0e863",
+    "noise": "70c76962081f345fe94f795c5af7a98ee39f5a62",
+    "numeric": "88ad550d28e12e59f8a73e3ebf2e95ccf70b9eb0",
+    "oasis-xliff": "ce4974c5b4bcca587ca703209945ef93a171015c",
+    "observations": "99ff06c0d5db3c8566a55c6fb699a62200659392",
+    "observer": "0fee16c85f8785ceacabac798fe91af57e80b57d",
+    "ogp-me-open-graph": "81f369cde5440a1b5f029d0efd6d172a165b156f",
+    "openai-com-chat-completions": "9829de55ad16c8a2b1c05eb4c3b6a1dffa6ec147",
+    "operation": "30d162eabe608988e93302a78d19f1b575788dce",
+    "optic": "5f4ab8dc79a8812c8b0c5eb3349b888802a02b13",
+    "order": "de9ed7c655f24347dcc741b9d09dd9e8026f0358",
+    "ordinal": "46d6da88d124fb0ba2bf9ee62284899aeee0546c",
+    "orthant": "8d61654744e5883da487166d80dd901358a416cb",
+    "orthotope": "cd5cf0d09130feff00011da8e9ad3e25b5496ce9",
+    "ownership": "dc077d3c9020531754bcd9fe6fe6f0d73b16ef0a",
+    "ownership-shared": "8ffbe3df3da318d9ba0cfb890162b1749721c820",
+    "package": "5f75158d44156734f7708b16f07cdedc016372e8",
+    "package-graph": "a0e26a4b13f47e83bfaa74813f18b567d89ae25e",
+    "package-manager": "5b77950ac6d15739843c928a6d74aa47ac177f0a",
+    "pair": "f350fd6fe4e4489efa43173a09a4c9c713336f29",
+    "paramorphism": "6e29e8a851d5a50a34352cee781a61b58785f8a8",
+    "parity": "165b5a732d5f544bd94b59c1976c2e699862fe82",
+    "parser": "6944253f8f984d0567e591ef82f6c4a2b14bc1c2",
+    "parser-machine": "285ccdb5396294cbd87ba5d9382bec61ba4cceb5",
+    "parsers": "e7910c855f2716a333730bfa8f6d33a83014ce2f",
+    "particles": "f7d0073558d2805e0423f3f6ab66e6b79c47aa98",
+    "path": "b1c97e96694ea748b63e33d692375ad6d122b0a9",
+    "pdf": "c066fcb8ef285e21174186abac27fe67b1a11675",
+    "pdf-html-render": "2360ee77bd93b9cb4d20b76ae0a63badbb8bfadd",
+    "pdf-render": "62efba1f24525592a05e9d04cc59ea162c9cd782",
+    "pdf-standard": "fac6ea1ca2aaf4436a02b3b44d5049bade601011",
+    "percent": "302067aaf8ef6b7d26e8ad65839b156c561677bc",
+    "performer": "b4e8a5a51b69ad84d57da3695d76bb6d8d0443c9",
+    "picture": "47b3e283e1a9854c68be2a0ff5942fc15685e1da",
+    "pitch": "e9977bab9303b5eb57d62f51cc9e38a26b20d40b",
+    "pixel": "32b664df766c558b44126cf19e83ca1fe7c9e5c9",
+    "plist": "66790c06f818146ac7c9b584ce305767643db617",
+    "point": "3cf6bed99a1dc193bedadd3dc3bf999c551877c4",
+    "polarity": "6c21744e462cf92d4563630f320c8882d8c049de",
+    "polygon": "e317c74de99edb0d9d7bba214c1f3f6acb8e3206",
+    "pool": "c0af65da397d54837ed7da074e42df1dda999b91",
+    "posix": "11d24283b13cbaa56326b52d53011316ade3d74c",
+    "postgresql": "74a71f7c20efe241e6edc3d6c3e254052d292bfa",
+    "power": "0f070a3d78428d91982d64b7d6f57e2f6d898a3e",
+    "predecessor": "36e74136e131026d1ee83ca14ed458026e88c358",
+    "predicate": "dd322501b069671731e66d35025a3ea73955725a",
+    "pressure": "ed09a3f1404b03e2d9a974a4346f3ee0dc127472",
+    "process": "55f8c76f706b88ffa697b062d48650eef10b572d",
+    "product": "2110e18700c0cfaf18da7f7da14e2103f35072a0",
+    "profunctor": "191c9fdb79af55b4fcf42b003a2e0639dc02088b",
+    "projection": "5f2e2e29936de843e43e60cec95176de9bc51ed8",
+    "property": "f34ff1cbcfa861c148de93e9deb1e1917c6bddbc",
+    "quantity": "18931ed6ff618a89dcdad78d680949949a2675d1",
+    "quantizer": "547d78b729765cced71031f7d6970b8ebe95e801",
+    "quaternion": "f35a1ee740292a68342126d826e84cb7d6265d72",
+    "queue": "5158cca4a38fcce2c65fe7f8d69f4338a88d2df7",
+    "queue-linked": "0093f49d19d7ce91635248e5b8853cb28a64a374",
+    "radical": "ff3c91cb8c5447dcab9532e58d6e7881399ee904",
+    "radix": "1a5fb242fb3d23358a2eac3b41822afcb634e3ad",
+    "random": "522bdea5c6a457812b2f15b876bebfd4a949dfc9",
+    "range": "88d508ef794b4e5d92b16becb1f79934860ffa0b",
+    "raster": "9221309a06e595e71766ab61ea14ad269ea75a07",
+    "rate": "9293b7d916dadf65a827e09e7c7a73f8aae53521",
+    "ratio": "47a79b01c067ae5b5c943dff687ed051dd471880",
+    "rational": "9d5e883babc83c59f149df447ab50e4261b148aa",
+    "ray": "4cc24174e8178eb31717a02ae46c6847c72c2ebf",
+    "recursion": "14e7b2d717fbf27af1299c18e356e76529bcecb3",
+    "recursive": "daeaa2c3cc92109b5006a45aa59ef678ca0ad49a",
+    "reference": "4b75cc201245c343e77ab957518fd6ecf2970c40",
+    "refraction": "b066e445600073902d3f915c4984326afdc5832b",
+    "renderer": "914b80638d3c0147b4d4ed8c9944ee464e522dc8",
+    "renderer-document": "9902d0a4111bfe89cf510c171499f12ae1e5af7e",
+    "repetition": "948b924cef6afeac3b62e0854f0d4958b4243599",
+    "resequencer": "b1f021f8872d6612a1a8f3cff2e43dcf82894de2",
+    "retreat": "999ce22de4f1e7483dd2831924ad3368efa0e27e",
+    "rigidity": "e473de481c01fb5ffe79faaa5085d2d1367f0825",
+    "rotation": "81f6dd396c27d991086d635ef23d0d8a2dc9b85f",
+    "rounding": "304cc0e502e4ba6bf83304a6a6ed06db5beb832d",
+    "rss-standard": "266b357776efad348e90bc8cf07663dcef342547",
+    "rule": "bb883456bb94d37889a3fddcd9a79c14dcf8dcb1",
+    "sample": "af54736d6d228f7006835c7d03568e5e4fdb10d0",
+    "scale": "cb831131355f2741713ba92d3026d32b3638406b",
+    "schema-org-vocabulary": "2c46b1c8f6dc55b577b44fee309bbf5cc9981b37",
+    "search": "6fce683290ff48f00ca7060a0355da0a2ca21907",
+    "sector": "d3aa6de5f6d57f3e099b55f4a18093d4c6bda28e",
+    "segment": "92bcb93130828e56cfb939e493b851d65cd4f41e",
+    "sequence": "12a030b4a2aa1d6bd8cdfa73fcc3d6d81bfe2a49",
+    "serializer": "ada428aa0c976678b68ae9ad76d59f23e11e4dbf",
+    "set": "93fd7fbab795e883b10948447aefdbcfb73d7099",
+    "set-algebra": "3a37e4eec093aebb7a0bfc5c62a1be5cf45e8516",
+    "set-ordered": "cb3f81910b3756f8bc2b37c0ed1dca89e337839d",
+    "shader": "2fd96de699d502b099bb1c698f0d77ec6823b598",
+    "shader-compiler": "165962bf09e4959dbfb0cce9c1d88a5176e88fc7",
+    "shear": "4e989d1c2d3c4feeba9cff4fc784d8d8e2a38a17",
+    "signal": "566faf4889353967de0096f9da5a5c6edb1bc0c2",
+    "signature": "fe4da81b0c59e4ed863a2d4e9231ed0192d6fe41",
+    "single": "5ccc16c417c2af9e71cfe4083527f1fe41152a4b",
+    "sitemaps-org-sitemap": "4a2559e61d769ce35cabec1fdb9dc5494ce434bd",
+    "size": "cbe78dd8672294bbd342889a4a3404df8fa1af1e",
+    "skip": "456ce0e1f6b41f13fee3ebe023aad8b7358ad5f0",
+    "slab": "ecf768f15e166b5f708b08cb1868da2f0420edf5",
+    "slot-map": "91c68661c3fd13d798481c7791f52a53f94cde32",
+    "slowness": "b35c3c3dd4a350737250805c575b35bc1378983b",
+    "slug": "eef7e4558dd12e25293f1d4328ab8a920859195c",
+    "smpte-st-12": "29244fcd9b869bdd35d5464921000a5003a447e7",
+    "snapshot": "fa683f6f03178d22a0e7c35067950c9947d69d45",
+    "sockets": "d91d4fe56a053bacf7647ec055759a8be00a1b39",
+    "sockets-ip-address": "45bb82a7de57a45c47d033ce540c1f18671e984d",
+    "sockets-standard": "d3eb61d86642774c29ef4c3e45dc86d664ae3e30",
+    "sound": "653ac3074a463af80fb00fefe608798a80674e5c",
+    "source": "3e01224bb41a2b12ef5bfd6278365c9590a50d88",
+    "space": "bdf1c6e29bb427cedb981da558bdffca94d2e578",
+    "span": "eb44195a22042bfba4073cfa08bcd167f2edfede",
+    "sparse": "45e4acab86744e6d7babbbc64de7e04fe34fdc4c",
+    "splat": "94efae3990cab8a55949e72513e646696f4be052",
+    "spm-standard": "c4ffe6696942f1b58b104cea7e960ec28e94729d",
+    "spring": "abb9b9e0bf16fe5fc455c03b26be0a8cc74a4e38",
+    "sql": "3dd3f07ad422245d5643862b1a0c15d1ca307f5e",
+    "sqlite": "54d705764ae9b9246eda5d274ce0c0f7993a1c60",
+    "stack": "c22de932cbdb6d4f8025efb757f36d4400f2c677",
+    "standard-library-extensions": "235840851c48ff4a29bead0f183077760a947ed2",
+    "stiffness": "81640c2ccc835d1d8e4dd012f9b622f7446a46d2",
+    "storage": "b9211a599acc74deefb48904630bdde2a689d908",
+    "store": "f402512b16186c6b1e704450f5e39946af4f3567",
+    "story": "67eb86f4f0347e7c9a4227b002d15b1aa8eb73dd",
+    "strain": "84a10b0a8e5a77e9473aa3bba3c2c0efa590166c",
+    "stress": "608832b3f8c1ca5541adf364454b0fbd448863ae",
+    "string": "1a851da939ccb46eeaff1ad39d87b8d0a5ec33b7",
+    "strings": "582882032e684c6d9ac6b2932b19bcab1c8a17e2",
+    "studio": "ea537b3c650a78c04b44f06a6d2acb73408df8c6",
+    "subtraction": "3c6a8b06665df5692b8ba63549f4c8325887ecc1",
+    "successor": "e3ce180efddf5f49017e7621aa9668cd18af31eb",
+    "svg": "404fd695a035754d4327723f2cb2330b4089fbb8",
+    "svg-render": "a265c6851ab44b2e9e70d5d2f733521ae8198693",
+    "svg-standard": "5e7e30645c86168f43ea5cad5e9f165a39e6512e",
+    "swiftui-extensions": "759bd1d692fe729fdc6fe7ba1bccf01054f4ab77",
+    "symmetry": "426a81610636e2cbc2549bfcc2e1e5c4a767a4d3",
+    "symmetry-dimension": "c527b90ed7ad9cfefd6b0c8a52d2dbb9a6ebeb41",
+    "synchronizer": "42d39811cd162d65240f7ed3687012f6aea4104f",
+    "tagged": "199216f86e60855dd90c14f7bcdf72f222bf54a6",
+    "temperature": "4e04ee7bcd55ed3e27eb70c3aa91654069b8c889",
+    "tempo": "cc2d7e76ae5234690f7a8ae246b7c108ea9c7214",
+    "tension": "523b4f1c2812117eb8664a645e81c1f7774bb7d3",
+    "tensor": "f45d7508a685dd87d9ff5d279698af710418806f",
+    "terminal": "551a9b5ab6b28f7280dab610ec29e63f848579c1",
+    "test": "f8cba623f946bef7222ec549ceeffe55969e0cfb",
+    "test-apple": "d84786ac4f57607750ff644149042e87eddc0ee7",
+    "tests": "b729eb09e5f117c1ce3b6955b96167884e735ddd",
+    "text": "90c2a5819309e2c05ae7e565df323b505c365b65",
+    "theme": "1c60a77f6b8e3be88ae8db8eb3d1a966699df9c2",
+    "thread": "3b33793a1330048db382242f9a50012cb42121e4",
+    "threefry": "d5a9ec007dbd810a71a5b98115effcd4538d7d9e",
+    "time": "c73ec6d9484d36c4e991f817141209753fb0ac37",
+    "time-standard": "6c62148006275e21720f44c6230cb132b58db580",
+    "time-to-live": "9bda00b18c70166d3e8ff72c5266d239d26eaceb",
+    "timeline": "a2a78895898ef8157113b737e821568956223d08",
+    "titling": "a76150d6a461a134e05986bf71370916ab586206",
+    "token": "1fcbf1649de4388410e3027d98d66ba14be05a37",
+    "tolerance": "b0e7bb7dedd183a567eb85c00b15de6c463c8752",
+    "toolchain-reduction": "60181ca85e8b89b5eac269242b1745f3dd38ef1d",
+    "transcript": "7fd829806342d7ace60183c1173c17f4eaef69b3",
+    "transcript-dictation": "083cabc33fe93cd3d43444922286248494448f34",
+    "transcript-heard": "b766ea7cac88e63b76d49846d536f20444f33f1d",
+    "translating": "c16824ab587e8444bab42c0869eb36027be40a51",
+    "translation": "375856139cb736d13da6ff5762db30b999af1095",
+    "tree": "73da3044d14a6930149ebbe43d23303765798c93",
+    "tree-column": "fbf6a69d3f4c1fe4dcee3f08c3dad91f704d3d3b",
+    "tree-keyed": "da3ed21b5f1d6a595718f4bfe5a03fd867a85990",
+    "tree-n": "84ee60c349b5950f01130303f4c730e12ee35ddd",
+    "trigonometry": "f6e800522abe820c76c7e84f561f4ef03d373c07",
+    "typesetting": "a322d728541eb49d9be635ddf08d004f050d64ea",
+    "unicode-cldr": "c23968595cc947079992e1905bf4278f734b4cae",
+    "unicode-messageformat": "684605b67c0dc3ec6b321ece343abb05e3a13623",
+    "uri": "bf4a2f120c91710676fc10a7719180a8371d5b77",
+    "uri-standard": "e1c7765dee638434619d731adb1a12902a181354",
+    "uuids": "3c113a239dcc2663aae01b2f919cc8337eb95c32",
+    "vector": "c502db78cf8449e4acfac9bbd675d011454f665c",
+    "velocity": "a62642567c441d311f3d7a71d8c5479bd402000f",
+    "version": "74468953366f0be339bb6d91ccab77c8be073607",
+    "viscosity": "4455fab03d11d732b8357258dcbad641e1f29de9",
+    "w3c": "9be4a3f7266ac998d6eb148fceba0037c4666b3b",
+    "w3c-appmanifest": "dd13a29f2093e0367f3348b419ab95d61693aca3",
+    "w3c-compositing": "5296c04d6cae171ee7b6d31e35c00820a60f28cf",
+    "w3c-csp3": "25c55810d49120ac982f062cdbcc9de601ee39a0",
+    "w3c-css": "951b9aed5521ca4154c0b6c74838469c6cc86a96",
+    "w3c-cssom": "100ba3b5b2e1dae4a3700f2dabfdda79e5fea1fe",
+    "w3c-epub": "a19ecaf43873ce97ccf0823707047f9c11ac5fd5",
+    "w3c-json-ld": "692f642da0735667ba6cd53bf4dc2b5ad6b42390",
+    "w3c-png": "e7b78816b999034f960a30901126877bc4059e17",
+    "w3c-referrer-policy": "7250a7c678193e58f4f506fd5f087e6458d85611",
+    "w3c-svg": "72d44c52a286015587267301435af4ee5550ffc1",
+    "w3c-wai-aria": "74b7f38a7ae7051ba7af3cd39763f839777243b8",
+    "w3c-webassembly": "322b252f831045d7bff7ee9f16746a6efc005368",
+    "w3c-webauthn": "282305813df4626c89cfb0904659d06030c4adfa",
+    "w3c-wgsl": "88b820ffb0447ad05c2666de4b9e3c2a40941513",
+    "w3c-xml": "4d86657a39e85db68d56429ac60e54d530011a99",
+    "watercolor": "e1735fda1f8acbb76ba5e74e017e07015230f8a9",
+    "waveform": "84a6cd3cdabdf6777333c6587b74296680d8d3a3",
+    "wavenumber": "91f596889d41c881a905a596cdb3e319e519f7fd",
+    "whatwg": "5e12a4c3b54d0ca630083f3d1681d6d6e8d4a406",
+    "whatwg-dom": "dfb935d4271f1ab8fbeab6ab2f39a951bd446d5d",
+    "whatwg-encoding": "36427766d224cc8d8fd428c122e127fcc0809d55",
+    "whatwg-fetch": "a38a9f70b9ee2e633255f91ba720218a48d58486",
+    "whatwg-html": "0fb29e90781794f83203a08a4cc1fce8fe09ab17",
+    "whatwg-url": "30ac981978434eda5f648c5f8d3993d237e896e4",
+    "windows": "ce7934992d50b098b83fc549d49e1c63dce97ada",
+    "witness": "7486502c1f9470be003023ac51f32b86ca858944",
+    "witness-context": "b6947b09d30aa7806fc39d7951ee66307fdd7ad2",
+    "witness-observation": "43377428d7d2f595adefa6b3471e5614a7db2c17",
+    "witnesses": "10d44605b07ebef0ff79dbd0046c902bdd9824d9",
+    "xcode": "59177e99a3143c053b09b19dcdd0a1d1c9edcf87",
+    "xcode-standard": "9f8d58f4bcffba22f1d7c487645621abcd3a8822",
+    "xml": "7fdc3ea9a316f80cbcc232b8c7d53190ecf0a8e9",
+    "yaml": "d6d0d45857315a7f46398bcb69c43f666e68400b",
+    "yaml-standard": "ca0d16da3984a961ed65260ffd03c93b8fad799c",
+    "zygomorphism": "3bbfc3a7f153baa5818d140bbb5dc3eae084eb56"
+  },
+  "parts": [
+    {
+      "id": "linux-1",
+      "tested": 302,
+      "members": 318,
+      "files": 9983
+    },
+    {
+      "id": "linux-2",
+      "tested": 192,
+      "members": 331,
+      "files": 11950
+    },
+    {
+      "id": "linux-3",
+      "tested": 9,
+      "members": 192,
+      "files": 7689
+    },
+    {
+      "id": "linux-4",
+      "tested": 1,
+      "members": 261,
+      "files": 12674
+    },
+    {
+      "id": "linux-5",
+      "tested": 1,
+      "members": 243,
+      "files": 12297,
+      "build_seconds": 482,
+      "rounds": 1,
+      "test_seconds": 30
+    },
+    {
+      "id": "linux-6",
+      "tested": 34,
+      "members": 251,
+      "files": 11993
+    },
+    {
+      "id": "linux-7",
+      "tested": 16,
+      "members": 238,
+      "files": 11995
+    },
+    {
+      "id": "linux-8",
+      "tested": 9,
+      "members": 239,
+      "files": 11976
+    },
+    {
+      "id": "linux-9",
+      "tested": 8,
+      "members": 252,
+      "files": 11927
+    },
+    {
+      "id": "linux-10",
+      "tested": 5,
+      "members": 253,
+      "files": 11925
+    },
+    {
+      "id": "linux-11",
+      "tested": 17,
+      "members": 274,
+      "files": 11888
+    },
+    {
+      "id": "linux-12",
+      "tested": 6,
+      "members": 292,
+      "files": 11323
+    },
+    {
+      "id": "linux-13",
+      "tested": 10,
+      "members": 239,
+      "files": 9673,
+      "build_seconds": 354,
+      "rounds": 3,
+      "test_seconds": 0
+    },
+    {
+      "id": "linux-14",
+      "tested": 1,
+      "members": 198,
+      "files": 9251
+    }
+  ],
+  "results": [
+    {
+      "name": "Issues",
+      "state": "notrun",
+      "detail": "its part (linux-6) ended without a result",
+      "part": "linux-6"
+    },
+    {
+      "name": "absorption",
+      "sha": "28f63989072252e5dcf3d8fb3b526238a970a847",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "acceleration",
+      "sha": "812834834caa7f5f92418734325728fe2141b113",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "acoustics",
+      "sha": "a47212aeea36885daee977bfe4d8020c3b931e6d",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "acoustics-cavity",
+      "sha": "07e06df3710fb3e91a5f543d26926c3c092123ad",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "acoustics-fracture",
+      "sha": "9060c781945eb4ee5c025aee8e28ef8a1b9f5d9b",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "acoustics-membrane",
+      "sha": "b4dbfa93af7a807681a1889f93a62816c6a9cb47",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "acoustics-plate",
+      "sha": "c83ddbaf5ce20daf575961bbd2f4dd099e64e047",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "acoustics-radiation",
+      "sha": "42df101f19d42f5bec0176d4abb4193437b1a25f",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "acoustics-resonator",
+      "sha": "74aab3e45929e01ca1ee7e54a71dfee33b773d3a",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "acoustics-room",
+      "state": "notrun",
+      "detail": "its part (linux-9) ended without a result",
+      "part": "linux-9"
+    },
+    {
+      "name": "acoustics-shell",
+      "sha": "ed09eb5cc2bf3e47137672915e26d07286872a04",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "acoustics-striker",
+      "sha": "d24b26ed9872a8fa39eb2b62ef1a358284900ec5",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "acoustics-string",
+      "sha": "b3453ff4d23373580f18c1b198a5dca1386f27a8",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "acoustics-turbulence",
+      "sha": "6b2e950ea1ebafc642829a721f43ebfc44ea7730",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "acoustics-voice",
+      "sha": "66facd95d6c55ead9cafa0ab3cb83a99b0394743",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "addition",
+      "sha": "5e43ceff7a408c37946f23a6f54f7e6c46a5bb16",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "admittance",
+      "sha": "8dd3e78cd338ee47df174d5ae328348312bc8ec6",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "advancement",
+      "sha": "ac7730ba2e3f6fe894e82d5b76e24d4b74436398",
+      "state": "red",
+      "detail": "rule codes compose: addition and advancement both declare the target \"Advancement\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "affine",
+      "sha": "efddbd3166b21acfa6be41dfbda6dc57d58237f3",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "agent-skills",
+      "state": "notrun",
+      "detail": "its part (linux-6) ended without a result",
+      "part": "linux-6"
+    },
+    {
+      "name": "algebra",
+      "sha": "7f4fe48c677e54e3db66d4bd23c0d68fc360afcc",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "algebra-modular",
+      "sha": "4dce9f377ffb30a724e4538ffe559fc229daf433",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "always",
+      "sha": "432ca01d40cae4a2f6f7230eb0dd8a899db0acb8",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "anamorphism",
+      "sha": "7bea7bb3d55cadeaa4ec7258537daad3afd2efdb",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "angle",
+      "sha": "e105516b68a1c5569cfd350f5fdf64a3efb52d9b",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "apomorphism",
+      "sha": "de0977262eb6eeccc7d2df8ff8534ff57b420bce",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "append",
+      "sha": "2bfe6a9b5c4edd206c9f3c9c295cef81987fc678",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "apple-darwin",
+      "state": "notrun",
+      "detail": "its part (linux-3) ended without a result",
+      "part": "linux-3"
+    },
+    {
+      "name": "application",
+      "sha": "eb458bf14cc41d9707a4876ad438cae4da83dd41",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "arc",
+      "sha": "43a7b1e2179039810b7bf20de65e15c7b114b78f",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "argument",
+      "sha": "eabf8a01ca6a501e8d50412c9e840bc17382a8b1",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "arguments",
+      "state": "notrun",
+      "detail": "its part (linux-11) ended without a result",
+      "part": "linux-11"
+    },
+    {
+      "name": "arm-a-profile",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "array",
+      "sha": "c64463ab93761774d7ceaf07efad16a6de99b5b0",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "ascii",
+      "sha": "6917c7ea63f29f4e30ba4618fccf6a6e98aa291c",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "async",
+      "sha": "a72901ef40282376c75f5768fa27674751340243",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "async-barrier",
+      "sha": "9899f9ea0ea3ece2d5e2b82bba3894aca57af20f",
+      "state": "red",
+      "detail": "rule codes compose: async and async-barrier both declare the target \"Async Barrier\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "async-bridge",
+      "sha": "0b14b459e2fb5a82eecb640bab5f9d795c2d5143",
+      "state": "red",
+      "detail": "rule codes compose: async and async-bridge both declare the target \"Async Bridge\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "async-broadcast",
+      "sha": "ec6c7bb2909b1476bf85b33608d3e8c700de0a72",
+      "state": "notbuilt",
+      "detail": "it depends on async-barrier, which does not compile here: async and async-barrier both declare the target \"Async Barrier\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "async-channel",
+      "sha": "abaf1e4e26fdbab32e40fcb09fda75c92ef31c41",
+      "state": "notbuilt",
+      "detail": "it depends on async-barrier, which does not compile here: async and async-barrier both declare the target \"Async Barrier\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "async-fanout",
+      "sha": "59154460bbe08ae17bed8a0ad1ec77f1f71f5e36",
+      "state": "red",
+      "detail": "rule codes compose: async and async-fanout both declare the target \"Async Fanout\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "async-semaphore",
+      "sha": "b0fb1162c531b9a9e6a2174d93308d8cbaa22df5",
+      "state": "red",
+      "detail": "rule codes compose: async and async-semaphore both declare the target \"Async Semaphore\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "async-sequence",
+      "sha": "e696e0bbed21af0064895122b734c4de04b2fdbd",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "async-stream",
+      "sha": "973b00a099c6286422ab09226c06bb28bc64840e",
+      "state": "notbuilt",
+      "detail": "it depends on async-barrier, which does not compile here: async and async-barrier both declare the target \"Async Barrier\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "async-waiter",
+      "sha": "f827ab55fba2aaa2fddd92bd6280c8d5bdd45005",
+      "state": "red",
+      "detail": "rule codes compose: async and async-waiter both declare the target \"Async Waiter\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "attenuation",
+      "sha": "7040ac9022d83e19afd8506746a5730082dd4153",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "authentication",
+      "state": "notrun",
+      "detail": "its part (linux-10) ended without a result",
+      "part": "linux-10"
+    },
+    {
+      "name": "axis",
+      "sha": "580806e3d80268367a59aa27ca81b23b3366b25a",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "ball",
+      "sha": "6a054ff6d8c4bb943ffcacb5da04cc5da1cc34d9",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "ballistics",
+      "sha": "851262b74af4d345b20dc43f88155934231c0d65",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "benchmark",
+      "sha": "65af5a14ab3ecef9f48600207956b46158b4799e",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "benchmark-clock",
+      "state": "notrun",
+      "detail": "its part (linux-7) ended without a result",
+      "part": "linux-7"
+    },
+    {
+      "name": "bessel",
+      "sha": "b425e4bf3870ab08280a6112c850f9770f1c25dd",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "bezier",
+      "sha": "70b2a62f108574ec44befdf01f4cf4f43ae976b0",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "bifunctor",
+      "sha": "4b61292143ea2f763a1c43727c1f61dff62608a0",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "binary",
+      "sha": "a89ba10e85424f0a2481eea74fc6f9057e8e3f7e",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "binary-parser",
+      "sha": "bd661b82da5e58d7b6d072b5497a21f65a575624",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "bipm",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "bipm-international-system-of-units",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "birecursive",
+      "sha": "9d5c1465327c3cdaf86d838c2011f1131cc22900",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "bit",
+      "sha": "720ca0e3e86d637742cf81b0846495610984b072",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "bit-pattern",
+      "sha": "fa21dca7ab18d8a43f3ea0f395fbe9b5c7ca5f8e",
+      "state": "red",
+      "detail": "rule codes compose: bit and bit-pattern both declare the target \"Bit Finite Test Support\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "bit-vector",
+      "sha": "787ec8566c2dde4101a1798aa34662049917bd59",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "bitset",
+      "sha": "e188b597b5fa32229cd1097b6b1b599cdf4df312",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "boundary",
+      "sha": "8f9126c58d516b407363f250f4f04ffadad2320e",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "bounding",
+      "sha": "69b229d2bd304edd7046367398a8d7aa8a09bf76",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "buffer",
+      "sha": "a9778944f897616f54fdfe5724e0238a9aa944d8",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "buffer-linear",
+      "sha": "92c5692b84172e9c8d17be508129a8c71876489a",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "buffer-linked",
+      "sha": "0c7f58b3161040690ed6d8ea2e6a2fe0f7709939",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "buffer-ring",
+      "sha": "5ce5bb17bbe33bad7a8665ea139e7610650f4625",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "buffer-slab",
+      "sha": "cfca8ed5fc3b23c29f3e79f4988043bde54680f7",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "buffer-slots",
+      "sha": "ea7adf09034f13a47dfb1350bb4282aae558188c",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "builder",
+      "sha": "1008c1a3fc2511fafd9b73c09d26320dc1b9ed25",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "byte",
+      "sha": "f8034a7355271eaec25b50a9370595f297f5f267",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "byte-channel",
+      "state": "notrun",
+      "detail": "its part (linux-7) ended without a result",
+      "part": "linux-7"
+    },
+    {
+      "name": "cache",
+      "sha": "e5a0fc6539024e06115091327519a174286c1271",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "calendar",
+      "sha": "2adc1090f6fdc94a3cc905200d336fce6878bed6",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "calendar-gregorian",
+      "sha": "afd43d13a8e8ce47909458fb94cdeced51555fe6",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "cardinal",
+      "sha": "b8ceb8c21e5e52ebbdaa19aaa41b8a40d9467e33",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "carrier",
+      "sha": "a8d3be7a731620e296af3f3934427e805b2d41f2",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "catamorphism",
+      "sha": "02ce8ecc4f8adecf58611dae581d3ff715e885cd",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "checkpoint",
+      "sha": "3454767c1e1ad8a43049df61c90dbb964ae6e839",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "chronomorphism",
+      "sha": "476b2b6a561c493c8d90b9eb25a1a3a524496794",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "clock",
+      "sha": "b029faf5cb6aa11f6f9b9c52c324a9462d65f7ce",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "clock-interposed",
+      "state": "notrun",
+      "detail": "its part (linux-8) ended without a result",
+      "part": "linux-8"
+    },
+    {
+      "name": "coder",
+      "sha": "5ad68c6c880f06bfecbdb7a85d726649e41373db",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "cofree",
+      "sha": "9d08542aab547727fb97269316c2b8bc9bd6a440",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "collection",
+      "sha": "48197bf74a1c370e3e2690ea22a9b8c82670b442",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "color-standard",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "compass",
+      "sha": "7e0daac6658dcdc410344f250fb582270a7f3c63",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "complex",
+      "sha": "db60710011169003f514c3915f8cdfa58035d2b3",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "console",
+      "state": "notrun",
+      "detail": "its part (linux-7) ended without a result",
+      "part": "linux-7"
+    },
+    {
+      "name": "contact",
+      "sha": "9a3062c0eee6bf25732d9637f76f3de151ac42c5",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "contramap",
+      "sha": "f6daee742751e8f0df04d3bd91eb4aa93b69ff18",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "contravariant",
+      "sha": "68ff3b2f6563240b66b4c3f0b86fffc7c8358da9",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "coordinate",
+      "sha": "f084401700b14c1fd93c17dbb626372edf26589d",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "coproduct",
+      "sha": "5f05a3c4515c096adc96bd0b3887579cc8e330a1",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "copy-on-write",
+      "sha": "abc590289a6ca87a87f70c26208d717e712b6ad2",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "corecursive",
+      "sha": "7b9afe8082aebc6af1838ef3bc5513a66ce6bea7",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "cpu",
+      "sha": "70bc0b733893ba509303dc70ce866b5a6e30a1cf",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "css",
+      "state": "notrun",
+      "detail": "its part (linux-6) ended without a result",
+      "part": "linux-6"
+    },
+    {
+      "name": "css-html-layout-render",
+      "state": "notrun",
+      "detail": "its part (linux-6) ended without a result",
+      "part": "linux-6"
+    },
+    {
+      "name": "css-html-render",
+      "state": "notrun",
+      "detail": "its part (linux-6) ended without a result",
+      "part": "linux-6"
+    },
+    {
+      "name": "css-standard",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "cursor",
+      "sha": "3313821beffbe6255b7f7adceeabcfe618bec2f8",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "cyclic",
+      "sha": "351e985439ac75ae1f7c5e38ada11c4b91a0b93c",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "darwin",
+      "state": "notrun",
+      "detail": "its part (linux-6) ended without a result",
+      "part": "linux-6"
+    },
+    {
+      "name": "decay",
+      "sha": "74359e516676d06f0b31d7a3aaa2567c10163ebd",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "decimal",
+      "sha": "3b12bbb9f31a4d5de39fd309a3b66b75bd01ae0a",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "density",
+      "sha": "d62d3b8e83607ebc2d09cd0ff85b41feb8a2f48a",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "dependencies",
+      "state": "notrun",
+      "detail": "its part (linux-6) ended without a result",
+      "part": "linux-6"
+    },
+    {
+      "name": "dependency",
+      "sha": "cb1efc6010b4932a76e9ee061cd5ab7af04a247b",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "deque",
+      "sha": "d82a7f18dac8ee4c8120f12135d2fcde9d1441e4",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "diagnostic",
+      "sha": "788b415d10c332d9d2c23d94d2ca20b568ed6a96",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "dictionary",
+      "sha": "9dd9b551bff7785adcffdc6fe2df789480fb14be",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "dictionary-ordered",
+      "sha": "81ae2d6f16ad9ea67b62127eb948f02059aa0ce8",
+      "state": "red",
+      "detail": "rule codes compose: dictionary and dictionary-ordered both declare the target \"Dictionary Ordered\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "difference",
+      "sha": "6f7c4cf7e3b788016c9a1a2324675a8e62eb45bd",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "direction",
+      "sha": "49f19ac55d3a009464352c1328bbfd0bd644fd0c",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "displacement",
+      "sha": "19cd66ad5e031be2a2dd34fe437903a5177f87b1",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "distribution",
+      "sha": "6af9c3b2597189f4622dd7cf08fd977ab8542a99",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "division",
+      "sha": "bbb18ea0cde8de41c3d92dc8698ce296bc0bef57",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "documentation",
+      "state": "notrun",
+      "detail": "its part (linux-6) ended without a result",
+      "part": "linux-6"
+    },
+    {
+      "name": "domain-name-system",
+      "state": "notrun",
+      "detail": "its part (linux-7) ended without a result",
+      "part": "linux-7"
+    },
+    {
+      "name": "domain-standard",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "easing",
+      "sha": "c1178cbfe91ac78c3c419d8e36c86548eab4ea1d",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "ecma",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ecma-262",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ecma-376",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ecma-424",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ecma-427",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ecma-48",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "effect",
+      "sha": "53c6d66976c51a779d261d8b4062f30b3f789aa0",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "effects",
+      "state": "notrun",
+      "detail": "its part (linux-8) ended without a result",
+      "part": "linux-8"
+    },
+    {
+      "name": "eigen",
+      "sha": "b8a99582cc36921d5530531f85a57ee2116a6cca",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "either",
+      "sha": "0e71adbcad3fea5e5e2c349af8aea58b9edf1883",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "ellipse",
+      "sha": "84663b4793e520df37dfbd1704052f7b990f70ec",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "email",
+      "state": "notrun",
+      "detail": "its part (linux-6) ended without a result",
+      "part": "linux-6"
+    },
+    {
+      "name": "email-html",
+      "state": "notrun",
+      "detail": "its part (linux-10) ended without a result",
+      "part": "linux-10"
+    },
+    {
+      "name": "email-standard",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "emailaddress-standard",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "empty",
+      "sha": "7a9b620d0d1d6b5e6fde29beee2474ebe80dcc47",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "energy",
+      "sha": "d5bf23cec5e418d2ccfb2e02af5d8f92e167d155",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "entitlement",
+      "state": "notrun",
+      "detail": "its part (linux-6) ended without a result",
+      "part": "linux-6"
+    },
+    {
+      "name": "environment",
+      "state": "notrun",
+      "detail": "its part (linux-6) ended without a result",
+      "part": "linux-6"
+    },
+    {
+      "name": "epub-render",
+      "state": "notrun",
+      "detail": "its part (linux-9) ended without a result",
+      "part": "linux-9"
+    },
+    {
+      "name": "epub-standard",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "error",
+      "sha": "ddda71d5628b474ff7d42fce5a67e477a79ee5ce",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "eu",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "eu-2016-679",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "eu-celex",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "eu-ecli",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "eu-eli",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "eu-vat",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "executor",
+      "sha": "449a2a01d3bdb44b8cca663618ef50243f959456",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "executors",
+      "state": "notrun",
+      "detail": "its part (linux-6) ended without a result",
+      "part": "linux-6"
+    },
+    {
+      "name": "exponential",
+      "sha": "78260464bd165292a01fd85fd1b8026bde921a71",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "facet",
+      "sha": "a924a1dd9d59e3868bbf7bba9868c6287dcbeec7",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "file-cache",
+      "state": "notrun",
+      "detail": "its part (linux-11) ended without a result",
+      "part": "linux-11"
+    },
+    {
+      "name": "file-system",
+      "state": "notrun",
+      "detail": "its part (linux-6) ended without a result",
+      "part": "linux-6"
+    },
+    {
+      "name": "film",
+      "sha": "e88b782660dd594671ad171d90f729b62a21a029",
+      "state": "notbuilt",
+      "detail": "it depends on test, which does not compile here: issue-reporting and test both declare the target \"Issue Reporting\"",
+      "part": "linux-13",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "finite",
+      "sha": "487243625201a972b001d1931ee19fbf7e1add1e",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "fips-180-4",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "fips-186-5",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "fixed",
+      "sha": "5d2ba833963c5e634832d9758822a7aedd43cca1",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "flatmap",
+      "sha": "a24b8127f3bc06829bc3f36882329dd881703c99",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "flow",
+      "sha": "4e1b3d5ea7f329e2707d795015589b80f967f881",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "foldable",
+      "sha": "bd72060502827db5963528be87a2187323ed0f9f",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "foley",
+      "state": "notrun",
+      "detail": "its part (linux-12) ended without a result",
+      "part": "linux-12"
+    },
+    {
+      "name": "force",
+      "sha": "71f30b091ac050b464a355c0feb50c19627461f0",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "formatter",
+      "sha": "8f1c3ba4a7ae2af7f44577e55b300efe0ae49b68",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "foundation-extensions",
+      "sha": "774d54db693ac2de2e88ab4c8b4b0b6172f969ac",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "fourier",
+      "sha": "acbaae04d2dfc3306051a13f1da27fe85c6dce17",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "free",
+      "sha": "0ce746434a15bed64827fe54a3d9bb323eaee9c5",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "freeverb",
+      "sha": "3a97392e9ec9e81846a4c25a3f60d087e440d328",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "frequency",
+      "sha": "bba43769b9c3d8333de5941eea81d9cd4d38996c",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "friction",
+      "sha": "9c2a0cf906f9c6894789ff94dca72a27a7925ff9",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "functor",
+      "sha": "cbaa2073bb6602dc0d3fa07f5b518e9fdd20f3e6",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "futumorphism",
+      "sha": "5e3d7d5d6dbfdfdf2d4e7a56bd58c76e00952dfa",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "galerkin",
+      "sha": "8293da846136332b9c9b836e89021cdeee3e483a",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "geometry",
+      "sha": "22f40065a55ece2afca99ee77b4a402fe0d2a8b3",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "git",
+      "state": "notrun",
+      "detail": "its part (linux-8) ended without a result",
+      "part": "linux-8"
+    },
+    {
+      "name": "git-standard",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "github",
+      "state": "notrun",
+      "detail": "its part (linux-11) ended without a result",
+      "part": "linux-11"
+    },
+    {
+      "name": "github-standard",
+      "state": "notrun",
+      "detail": "its part (linux-3) ended without a result",
+      "part": "linux-3"
+    },
+    {
+      "name": "glob",
+      "sha": "70914ab605982c4e997b8c48f4f5c1d1652a0eab",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "google-robots-meta-tag",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "graph",
+      "sha": "c28a5d6750c7c5a32c86222b9daeeaed161b1017",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "growth",
+      "sha": "23f1167fa87daf283b9cba522ba0ae970bbaa3ad",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "hash-table",
+      "sha": "8edc1b0578aa9b1e9e09987f07b0540b4c738dd3",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "heap",
+      "sha": "2a0450dab0a37a2dd4e28fcd0c17e3edab86e182",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "highlighting",
+      "state": "notrun",
+      "detail": "its part (linux-8) ended without a result",
+      "part": "linux-8"
+    },
+    {
+      "name": "histomorphism",
+      "sha": "acc5e2daa06ddeb9626cd374356d15b9cea0aa2f",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "html",
+      "state": "notrun",
+      "detail": "its part (linux-6) ended without a result",
+      "part": "linux-6"
+    },
+    {
+      "name": "html-render",
+      "state": "notrun",
+      "detail": "its part (linux-6) ended without a result",
+      "part": "linux-6"
+    },
+    {
+      "name": "html-standard",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "http-client",
+      "state": "notrun",
+      "detail": "its part (linux-11) ended without a result",
+      "part": "linux-11"
+    },
+    {
+      "name": "http-router",
+      "state": "notrun",
+      "detail": "its part (linux-11) ended without a result",
+      "part": "linux-11"
+    },
+    {
+      "name": "http-server",
+      "state": "notrun",
+      "detail": "its part (linux-12) ended without a result",
+      "part": "linux-12"
+    },
+    {
+      "name": "humidity",
+      "sha": "5140dcad957499057c19b12092a52653fc31e9f0",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "hylomorphism",
+      "sha": "e05cc6769232ec55fb42805734d8cd0939c51ead",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "iana",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "iana-media-types",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "iana-tz",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "identity",
+      "state": "notrun",
+      "detail": "its part (linux-6) ended without a result",
+      "part": "linux-6"
+    },
+    {
+      "name": "iec",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "iec-61966",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "iec-80000-13",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ieee",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ieee-1003",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ieee-754",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-bcp",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-bcp-47",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-1034",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-1035",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-1123",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-1950",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-1951",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-2045",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-2046",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-2047",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-2104",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-2183",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-2231",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-2369",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-2387",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-2822",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-3339",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-3492",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-3501",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-3596",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-3966",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-3986",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-3987",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-4007",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-4122",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-4226",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-4287",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-4291",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-4648",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-5234",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-5280",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-5321",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-5322",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-5646",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-5890",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-5952",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-6066",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-6068",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-6238",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-6265",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-6454",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-6455",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-6531",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-6570",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-6585",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-6749",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-6750",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-6797",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-6890",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-6891",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-7034",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-7301",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-7405",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-7519",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-7578",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-7617",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-7636",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-768",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-791",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-8058",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-8200",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-8259",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-8288",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-8446",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-8949",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-9052",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-9053",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-9110",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-9111",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-9112",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-9293",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-9309",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-9557",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-9562",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-9649",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ietf-rfc-9923",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "imap",
+      "state": "notrun",
+      "detail": "its part (linux-9) ended without a result",
+      "part": "linux-9"
+    },
+    {
+      "name": "impedance",
+      "sha": "50cbdce89ec24f79db146413bda93f22ef2b78f9",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "incits",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "incits-4-1986",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "index",
+      "sha": "bdb392936cff9c90f7120478d076051f1910b264",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "indexed",
+      "sha": "8cc61aff2c01289ccf9cc312f41011148c9f6116",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "infinite",
+      "sha": "174497cbefa33a3f0660eeef313de4e973c20e98",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "initialization",
+      "sha": "31bd66a7fbdb4e173e3fe2cff1f3cae2cd052b08",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "inset",
+      "sha": "4f11c812a9cc05e8639a73cb8d130532b77ecd2e",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "instrument",
+      "state": "notrun",
+      "detail": "its part (linux-12) ended without a result",
+      "part": "linux-12"
+    },
+    {
+      "name": "integer",
+      "sha": "6e47b0beac3ea98724ce1933bb56149cc2c8dff3",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "intel-sdm",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "intensity",
+      "sha": "6bd534a911ddc1b63d4212d58bb3072edd410f51",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "interface",
+      "state": "notrun",
+      "detail": "its part (linux-11) ended without a result",
+      "part": "linux-11"
+    },
+    {
+      "name": "interval",
+      "sha": "632e8e61a2614df562ac52667786eb32a8f5433d",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "io",
+      "sha": "fc9f7d168d890e7438324374e1c3994026716018",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "io-kernel",
+      "state": "notrun",
+      "detail": "its part (linux-6) ended without a result",
+      "part": "linux-6"
+    },
+    {
+      "name": "ip-address",
+      "state": "notrun",
+      "detail": "its part (linux-7) ended without a result",
+      "part": "linux-7"
+    },
+    {
+      "name": "ipv4-standard",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "ipv6-standard",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "iso",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "iso-11664",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "iso-13616",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "iso-14496-22",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "iso-15924",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "iso-18004",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "iso-21320",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "iso-3166",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "iso-32000",
+      "state": "notrun",
+      "detail": "its part (linux-3) ended without a result",
+      "part": "linux-3"
+    },
+    {
+      "name": "iso-4217",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "iso-5962",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "iso-639",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "iso-7064",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "iso-80000-1",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "iso-8601",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "iso-8824",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "iso-8825",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "iso-9075",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "iso-9613-1",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "iso-9899",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "iso-9945",
+      "state": "notrun",
+      "detail": "its part (linux-3) ended without a result",
+      "part": "linux-3"
+    },
+    {
+      "name": "issue-reporting",
+      "state": "notrun",
+      "detail": "its part (linux-7) ended without a result",
+      "part": "linux-7"
+    },
+    {
+      "name": "iterator",
+      "sha": "a7c159dbd064773533b60b3b475ac130ff0d31a4",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "itu",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "itu-r-bs-1770",
+      "state": "notrun",
+      "detail": "its part (linux-3) ended without a result",
+      "part": "linux-3"
+    },
+    {
+      "name": "itu-r-bt-709",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "itu-t-e-164",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "itu-t-h-273",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "itu-t-t-81",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "json",
+      "state": "notrun",
+      "detail": "its part (linux-7) ended without a result",
+      "part": "linux-7"
+    },
+    {
+      "name": "jsonfeed-org-json-feed",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "jsonrpc-org-json-rpc",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "kernel",
+      "state": "notrun",
+      "detail": "its part (linux-6) ended without a result",
+      "part": "linux-6"
+    },
+    {
+      "name": "keychain",
+      "state": "notrun",
+      "detail": "its part (linux-6) ended without a result",
+      "part": "linux-6"
+    },
+    {
+      "name": "language-model",
+      "state": "notrun",
+      "detail": "its part (linux-12) ended without a result",
+      "part": "linux-12"
+    },
+    {
+      "name": "layout",
+      "sha": "2547f2b47c0e650b5274214b9f0c5d792125d573",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "lazy",
+      "sha": "8515b89fa17e9f720fa1126de88b7b9e10056486",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "lettermint",
+      "state": "notrun",
+      "detail": "its part (linux-4) ended without a result",
+      "part": "linux-4"
+    },
+    {
+      "name": "lettermint-co-api",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "level",
+      "sha": "7190c66a27e879079067a2adebd845684379474c",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "lexer",
+      "sha": "b4c2f4f565d84d041942026f1605d3aeca205c26",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "line",
+      "sha": "f669de38f65416dcee80897989ac417af35d10be",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "linear",
+      "sha": "5e75731657c1d5301da7ebc843a8e8229fe6e67b",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "link",
+      "sha": "f3193babc9fc2e8b4449e9d834393e548d956a9b",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "lint",
+      "sha": "9248f858c87b1827a1e1eaed6388e5b86c1f280a",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "linter",
+      "state": "notrun",
+      "detail": "its part (linux-11) ended without a result",
+      "part": "linux-11"
+    },
+    {
+      "name": "linter-rule",
+      "state": "notrun",
+      "detail": "its part (linux-11) ended without a result",
+      "part": "linux-11"
+    },
+    {
+      "name": "linux",
+      "state": "notrun",
+      "detail": "its part (linux-6) ended without a result",
+      "part": "linux-6"
+    },
+    {
+      "name": "linux-foundation-model-context-protocol",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "linux-standard",
+      "state": "notrun",
+      "detail": "its part (linux-3) ended without a result",
+      "part": "linux-3"
+    },
+    {
+      "name": "list",
+      "sha": "016228e0421f88e4d018b1e539e63cbee0e30ed8",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "list-linked",
+      "sha": "9514a9cea19e55ca8b7a8da82be8599f6b3bdd5d",
+      "state": "red",
+      "detail": "rule codes compose: list and list-linked both declare the target \"List Linked Primitive\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "llmstxt-org-llms-txt",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "loader",
+      "state": "notrun",
+      "detail": "its part (linux-7) ended without a result",
+      "part": "linux-7"
+    },
+    {
+      "name": "loader-vocabulary",
+      "sha": "12de055e3494320ff7e915465f08fcaa30b8b854",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "locale-standard",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "lock",
+      "sha": "ce396febdddfab35606174fbc6537e12e6245cf0",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "logic",
+      "sha": "94ac33e33db69fe0389e051d6a49aa88984489b9",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "loss",
+      "sha": "4e0998c1de60109a2daef12ae0cc8c4f30753807",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "machine",
+      "sha": "91092eca6a6dcafdb122a510ca6194defe846106",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "magnitude",
+      "sha": "720287864efd19902b8a4b52df55304260aaffd7",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "manifest",
+      "sha": "acde55a3abb791d828c1f51720330edb6e2bb66e",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "manifests",
+      "state": "notrun",
+      "detail": "its part (linux-11) ended without a result",
+      "part": "linux-11"
+    },
+    {
+      "name": "map",
+      "sha": "db9150a36ef973751d3a937b7991c973c2f579b6",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "markdown-html-render",
+      "state": "notrun",
+      "detail": "its part (linux-6) ended without a result",
+      "part": "linux-6"
+    },
+    {
+      "name": "mass",
+      "sha": "3347fec952c82cf3fa618898fc2f1e00d482d781",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "matrix",
+      "sha": "cd3aef5fb6b02f4859bfb3ff43e45432bd27fc08",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "mcp",
+      "state": "notrun",
+      "detail": "its part (linux-11) ended without a result",
+      "part": "linux-11"
+    },
+    {
+      "name": "media-type-standard",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "memory",
+      "sha": "d0a649dc72d751d2de3161e8d3513df2aebb429d",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "memory-allocation",
+      "sha": "58920f966792e22f35e3cf10e67822e9d04da5f2",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "memory-mapping",
+      "state": "notrun",
+      "detail": "its part (linux-7) ended without a result",
+      "part": "linux-7"
+    },
+    {
+      "name": "mesh",
+      "sha": "5d9bd62b36c29029c20aa4fafa0213cdfdb56cc0",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "metal-standard",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "microsoft-ico",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "microsoft-riff",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "microsoft-windows-32",
+      "state": "notrun",
+      "detail": "its part (linux-3) ended without a result",
+      "part": "linux-3"
+    },
+    {
+      "name": "mockup",
+      "sha": "065e28d37ca32a20c511d5cfce856487520ff805",
+      "state": "notbuilt",
+      "detail": "it depends on test, which does not compile here: issue-reporting and test both declare the target \"Issue Reporting\"",
+      "part": "linux-13",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "modulus",
+      "sha": "e8f6edeb5681cd4a4264c2391e79cfa00d7778c3",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "moment",
+      "sha": "69c9010e49ed2dd985fe991b297c53c5fa74ae06",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "montage",
+      "sha": "1a3ebd865a7ea22580fa76df978014490a4b19f1",
+      "state": "notbuilt",
+      "detail": "it depends on test, which does not compile here: issue-reporting and test both declare the target \"Issue Reporting\"",
+      "part": "linux-13",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "motion",
+      "sha": "8cda776ea769204a58a6bb542c4894c20d81430c",
+      "state": "notbuilt",
+      "detail": "it depends on test, which does not compile here: issue-reporting and test both declare the target \"Issue Reporting\"",
+      "part": "linux-13",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "motion-reel",
+      "sha": "a5550aac1e6a093233f789af02834c23897bc8ee",
+      "state": "red",
+      "detail": "rule codes compose: motion and motion-reel both declare the target \"Motion Reel\"",
+      "part": "linux-13",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "msgpack-org-messagepack",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "multiplication",
+      "sha": "f7e4c7d2e3dd4b4283a0f85e7eef2ad9378ac486",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "navigation",
+      "sha": "a97bd24808b9404f05f18572cacf7fdd279711bf",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "netherlands-standard",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "nist",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "noise",
+      "sha": "70c76962081f345fe94f795c5af7a98ee39f5a62",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "numeric",
+      "sha": "88ad550d28e12e59f8a73e3ebf2e95ccf70b9eb0",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "oasis-xliff",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "observations",
+      "state": "notrun",
+      "detail": "its part (linux-6) ended without a result",
+      "part": "linux-6"
+    },
+    {
+      "name": "observer",
+      "sha": "0fee16c85f8785ceacabac798fe91af57e80b57d",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "ogp-me-open-graph",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "openai-com-chat-completions",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "operation",
+      "sha": "30d162eabe608988e93302a78d19f1b575788dce",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "optic",
+      "sha": "5f4ab8dc79a8812c8b0c5eb3349b888802a02b13",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "order",
+      "sha": "de9ed7c655f24347dcc741b9d09dd9e8026f0358",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "ordinal",
+      "sha": "46d6da88d124fb0ba2bf9ee62284899aeee0546c",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "orthant",
+      "sha": "8d61654744e5883da487166d80dd901358a416cb",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "orthotope",
+      "sha": "cd5cf0d09130feff00011da8e9ad3e25b5496ce9",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "ownership",
+      "sha": "dc077d3c9020531754bcd9fe6fe6f0d73b16ef0a",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "ownership-shared",
+      "sha": "8ffbe3df3da318d9ba0cfb890162b1749721c820",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "package",
+      "sha": "5f75158d44156734f7708b16f07cdedc016372e8",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "package-graph",
+      "state": "notrun",
+      "detail": "its part (linux-11) ended without a result",
+      "part": "linux-11"
+    },
+    {
+      "name": "package-manager",
+      "state": "notrun",
+      "detail": "its part (linux-11) ended without a result",
+      "part": "linux-11"
+    },
+    {
+      "name": "pair",
+      "sha": "f350fd6fe4e4489efa43173a09a4c9c713336f29",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "paramorphism",
+      "sha": "6e29e8a851d5a50a34352cee781a61b58785f8a8",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "parity",
+      "sha": "165b5a732d5f544bd94b59c1976c2e699862fe82",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "parser",
+      "sha": "6944253f8f984d0567e591ef82f6c4a2b14bc1c2",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "parser-machine",
+      "sha": "285ccdb5396294cbd87ba5d9382bec61ba4cceb5",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "parsers",
+      "state": "notrun",
+      "detail": "its part (linux-9) ended without a result",
+      "part": "linux-9"
+    },
+    {
+      "name": "particles",
+      "sha": "f7d0073558d2805e0423f3f6ab66e6b79c47aa98",
+      "state": "notbuilt",
+      "detail": "it depends on test, which does not compile here: issue-reporting and test both declare the target \"Issue Reporting\"",
+      "part": "linux-13",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "path",
+      "sha": "b1c97e96694ea748b63e33d692375ad6d122b0a9",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "pdf",
+      "sha": "c066fcb8ef285e21174186abac27fe67b1a11675",
+      "state": "green",
+      "detail": "its tests pass",
+      "part": "linux-5",
+      "platform": "linux",
+      "tests": 4
+    },
+    {
+      "name": "pdf-html-render",
+      "state": "notrun",
+      "detail": "its part (linux-14) ended without a result",
+      "part": "linux-14"
+    },
+    {
+      "name": "pdf-render",
+      "state": "notrun",
+      "detail": "its part (linux-12) ended without a result",
+      "part": "linux-12"
+    },
+    {
+      "name": "pdf-standard",
+      "state": "notrun",
+      "detail": "its part (linux-3) ended without a result",
+      "part": "linux-3"
+    },
+    {
+      "name": "percent",
+      "sha": "302067aaf8ef6b7d26e8ad65839b156c561677bc",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "performer",
+      "state": "notrun",
+      "detail": "its part (linux-12) ended without a result",
+      "part": "linux-12"
+    },
+    {
+      "name": "picture",
+      "sha": "47b3e283e1a9854c68be2a0ff5942fc15685e1da",
+      "state": "notbuilt",
+      "detail": "it depends on test, which does not compile here: issue-reporting and test both declare the target \"Issue Reporting\"",
+      "part": "linux-13",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "pitch",
+      "sha": "e9977bab9303b5eb57d62f51cc9e38a26b20d40b",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "pixel",
+      "sha": "32b664df766c558b44126cf19e83ca1fe7c9e5c9",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "plist",
+      "state": "notrun",
+      "detail": "its part (linux-9) ended without a result",
+      "part": "linux-9"
+    },
+    {
+      "name": "point",
+      "sha": "3cf6bed99a1dc193bedadd3dc3bf999c551877c4",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "polarity",
+      "sha": "6c21744e462cf92d4563630f320c8882d8c049de",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "polygon",
+      "sha": "e317c74de99edb0d9d7bba214c1f3f6acb8e3206",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "pool",
+      "sha": "c0af65da397d54837ed7da074e42df1dda999b91",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "posix",
+      "state": "notrun",
+      "detail": "its part (linux-6) ended without a result",
+      "part": "linux-6"
+    },
+    {
+      "name": "postgresql",
+      "state": "notrun",
+      "detail": "its part (linux-8) ended without a result",
+      "part": "linux-8"
+    },
+    {
+      "name": "power",
+      "sha": "0f070a3d78428d91982d64b7d6f57e2f6d898a3e",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "predecessor",
+      "sha": "36e74136e131026d1ee83ca14ed458026e88c358",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "predicate",
+      "sha": "dd322501b069671731e66d35025a3ea73955725a",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "pressure",
+      "sha": "ed09a3f1404b03e2d9a974a4346f3ee0dc127472",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "process",
+      "state": "notrun",
+      "detail": "its part (linux-8) ended without a result",
+      "part": "linux-8"
+    },
+    {
+      "name": "product",
+      "sha": "2110e18700c0cfaf18da7f7da14e2103f35072a0",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "profunctor",
+      "sha": "191c9fdb79af55b4fcf42b003a2e0639dc02088b",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "projection",
+      "sha": "5f2e2e29936de843e43e60cec95176de9bc51ed8",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "property",
+      "sha": "f34ff1cbcfa861c148de93e9deb1e1917c6bddbc",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "quantity",
+      "sha": "18931ed6ff618a89dcdad78d680949949a2675d1",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "quantizer",
+      "sha": "547d78b729765cced71031f7d6970b8ebe95e801",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "quaternion",
+      "sha": "f35a1ee740292a68342126d826e84cb7d6265d72",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "queue",
+      "sha": "5158cca4a38fcce2c65fe7f8d69f4338a88d2df7",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "queue-linked",
+      "sha": "0093f49d19d7ce91635248e5b8853cb28a64a374",
+      "state": "red",
+      "detail": "rule codes compose: queue and queue-linked both declare the target \"Queue Linked Primitive\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "radical",
+      "sha": "ff3c91cb8c5447dcab9532e58d6e7881399ee904",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "radix",
+      "sha": "1a5fb242fb3d23358a2eac3b41822afcb634e3ad",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "random",
+      "sha": "522bdea5c6a457812b2f15b876bebfd4a949dfc9",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "range",
+      "sha": "88d508ef794b4e5d92b16becb1f79934860ffa0b",
+      "state": "red",
+      "detail": "rule codes compose: property and range both declare the target \"Range\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "raster",
+      "sha": "9221309a06e595e71766ab61ea14ad269ea75a07",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "rate",
+      "sha": "9293b7d916dadf65a827e09e7c7a73f8aae53521",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "ratio",
+      "sha": "47a79b01c067ae5b5c943dff687ed051dd471880",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "rational",
+      "sha": "9d5e883babc83c59f149df447ab50e4261b148aa",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "ray",
+      "sha": "4cc24174e8178eb31717a02ae46c6847c72c2ebf",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "recursion",
+      "sha": "14e7b2d717fbf27af1299c18e356e76529bcecb3",
+      "state": "red",
+      "detail": "rule codes compose: anamorphism and recursion both declare the target \"Anamorphism Macro Core\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "recursive",
+      "sha": "daeaa2c3cc92109b5006a45aa59ef678ca0ad49a",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "reference",
+      "sha": "4b75cc201245c343e77ab957518fd6ecf2970c40",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "refraction",
+      "sha": "b066e445600073902d3f915c4984326afdc5832b",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "renderer",
+      "sha": "914b80638d3c0147b4d4ed8c9944ee464e522dc8",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "renderer-document",
+      "sha": "9902d0a4111bfe89cf510c171499f12ae1e5af7e",
+      "state": "red",
+      "detail": "rule codes compose: renderer and renderer-document both declare the target \"Renderer Document\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "repetition",
+      "sha": "948b924cef6afeac3b62e0854f0d4958b4243599",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "resequencer",
+      "sha": "b1f021f8872d6612a1a8f3cff2e43dcf82894de2",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "retreat",
+      "sha": "999ce22de4f1e7483dd2831924ad3368efa0e27e",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "rigidity",
+      "sha": "e473de481c01fb5ffe79faaa5085d2d1367f0825",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "rotation",
+      "sha": "81f6dd396c27d991086d635ef23d0d8a2dc9b85f",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "rounding",
+      "sha": "304cc0e502e4ba6bf83304a6a6ed06db5beb832d",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "rss-standard",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "rule",
+      "state": "notrun",
+      "detail": "its part (linux-11) ended without a result",
+      "part": "linux-11"
+    },
+    {
+      "name": "sample",
+      "sha": "af54736d6d228f7006835c7d03568e5e4fdb10d0",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "scale",
+      "sha": "cb831131355f2741713ba92d3026d32b3638406b",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "schema-org-vocabulary",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "search",
+      "sha": "6fce683290ff48f00ca7060a0355da0a2ca21907",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "sector",
+      "sha": "d3aa6de5f6d57f3e099b55f4a18093d4c6bda28e",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "segment",
+      "sha": "92bcb93130828e56cfb939e493b851d65cd4f41e",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "sequence",
+      "sha": "12a030b4a2aa1d6bd8cdfa73fcc3d6d81bfe2a49",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "serializer",
+      "sha": "ada428aa0c976678b68ae9ad76d59f23e11e4dbf",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "set",
+      "sha": "93fd7fbab795e883b10948447aefdbcfb73d7099",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "set-algebra",
+      "sha": "3a37e4eec093aebb7a0bfc5c62a1be5cf45e8516",
+      "state": "red",
+      "detail": "rule codes compose: set and set-algebra both declare the target \"Set Algebra\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "set-ordered",
+      "sha": "cb3f81910b3756f8bc2b37c0ed1dca89e337839d",
+      "state": "red",
+      "detail": "rule codes compose: set and set-ordered both declare the target \"Set Ordered Primitive\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "shader",
+      "sha": "2fd96de699d502b099bb1c698f0d77ec6823b598",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "shader-compiler",
+      "state": "notrun",
+      "detail": "its part (linux-10) ended without a result",
+      "part": "linux-10"
+    },
+    {
+      "name": "shear",
+      "sha": "4e989d1c2d3c4feeba9cff4fc784d8d8e2a38a17",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "signal",
+      "sha": "566faf4889353967de0096f9da5a5c6edb1bc0c2",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "signature",
+      "state": "notrun",
+      "detail": "its part (linux-7) ended without a result",
+      "part": "linux-7"
+    },
+    {
+      "name": "single",
+      "sha": "5ccc16c417c2af9e71cfe4083527f1fe41152a4b",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "sitemaps-org-sitemap",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "size",
+      "sha": "cbe78dd8672294bbd342889a4a3404df8fa1af1e",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "skip",
+      "sha": "456ce0e1f6b41f13fee3ebe023aad8b7358ad5f0",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "slab",
+      "sha": "ecf768f15e166b5f708b08cb1868da2f0420edf5",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "slot-map",
+      "sha": "91c68661c3fd13d798481c7791f52a53f94cde32",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "slowness",
+      "sha": "b35c3c3dd4a350737250805c575b35bc1378983b",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "slug",
+      "state": "notrun",
+      "detail": "its part (linux-6) ended without a result",
+      "part": "linux-6"
+    },
+    {
+      "name": "smpte-st-12",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "snapshot",
+      "sha": "fa683f6f03178d22a0e7c35067950c9947d69d45",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "sockets",
+      "state": "notrun",
+      "detail": "its part (linux-10) ended without a result",
+      "part": "linux-10"
+    },
+    {
+      "name": "sockets-ip-address",
+      "state": "notrun",
+      "detail": "its part (linux-10) ended without a result",
+      "part": "linux-10"
+    },
+    {
+      "name": "sockets-standard",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "sound",
+      "state": "notrun",
+      "detail": "its part (linux-11) ended without a result",
+      "part": "linux-11"
+    },
+    {
+      "name": "source",
+      "sha": "3e01224bb41a2b12ef5bfd6278365c9590a50d88",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "space",
+      "sha": "bdf1c6e29bb427cedb981da558bdffca94d2e578",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "span",
+      "sha": "eb44195a22042bfba4073cfa08bcd167f2edfede",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "sparse",
+      "sha": "45e4acab86744e6d7babbbc64de7e04fe34fdc4c",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "splat",
+      "state": "notrun",
+      "detail": "its part (linux-7) ended without a result",
+      "part": "linux-7"
+    },
+    {
+      "name": "spm-standard",
+      "state": "notrun",
+      "detail": "its part (linux-3) ended without a result",
+      "part": "linux-3"
+    },
+    {
+      "name": "spring",
+      "sha": "abb9b9e0bf16fe5fc455c03b26be0a8cc74a4e38",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "sql",
+      "state": "notrun",
+      "detail": "its part (linux-7) ended without a result",
+      "part": "linux-7"
+    },
+    {
+      "name": "sqlite",
+      "state": "notrun",
+      "detail": "its part (linux-7) ended without a result",
+      "part": "linux-7"
+    },
+    {
+      "name": "stack",
+      "sha": "c22de932cbdb6d4f8025efb757f36d4400f2c677",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "standard-library-extensions",
+      "sha": "235840851c48ff4a29bead0f183077760a947ed2",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "stiffness",
+      "sha": "81640c2ccc835d1d8e4dd012f9b622f7446a46d2",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "storage",
+      "sha": "b9211a599acc74deefb48904630bdde2a689d908",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "store",
+      "sha": "f402512b16186c6b1e704450f5e39946af4f3567",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "story",
+      "sha": "67eb86f4f0347e7c9a4227b002d15b1aa8eb73dd",
+      "state": "notbuilt",
+      "detail": "it depends on test, which does not compile here: issue-reporting and test both declare the target \"Issue Reporting\"",
+      "part": "linux-13",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "strain",
+      "sha": "84a10b0a8e5a77e9473aa3bba3c2c0efa590166c",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "stress",
+      "sha": "608832b3f8c1ca5541adf364454b0fbd448863ae",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "string",
+      "sha": "1a851da939ccb46eeaff1ad39d87b8d0a5ec33b7",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "strings",
+      "state": "notrun",
+      "detail": "its part (linux-8) ended without a result",
+      "part": "linux-8"
+    },
+    {
+      "name": "studio",
+      "sha": "ea537b3c650a78c04b44f06a6d2acb73408df8c6",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "subtraction",
+      "sha": "3c6a8b06665df5692b8ba63549f4c8325887ecc1",
+      "state": "red",
+      "detail": "rule codes compose: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "successor",
+      "sha": "e3ce180efddf5f49017e7621aa9668cd18af31eb",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "svg",
+      "state": "notrun",
+      "detail": "its part (linux-6) ended without a result",
+      "part": "linux-6"
+    },
+    {
+      "name": "svg-render",
+      "state": "notrun",
+      "detail": "its part (linux-6) ended without a result",
+      "part": "linux-6"
+    },
+    {
+      "name": "svg-standard",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "swiftui-extensions",
+      "state": "notrun",
+      "detail": "its part (linux-8) ended without a result",
+      "part": "linux-8"
+    },
+    {
+      "name": "symmetry",
+      "sha": "426a81610636e2cbc2549bfcc2e1e5c4a767a4d3",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "symmetry-dimension",
+      "sha": "c527b90ed7ad9cfefd6b0c8a52d2dbb9a6ebeb41",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "synchronizer",
+      "state": "notrun",
+      "detail": "its part (linux-6) ended without a result",
+      "part": "linux-6"
+    },
+    {
+      "name": "tagged",
+      "sha": "199216f86e60855dd90c14f7bcdf72f222bf54a6",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "temperature",
+      "sha": "4e04ee7bcd55ed3e27eb70c3aa91654069b8c889",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "tempo",
+      "sha": "cc2d7e76ae5234690f7a8ae246b7c108ea9c7214",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "tension",
+      "sha": "523b4f1c2812117eb8664a645e81c1f7774bb7d3",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "tensor",
+      "sha": "f45d7508a685dd87d9ff5d279698af710418806f",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "terminal",
+      "sha": "551a9b5ab6b28f7280dab610ec29e63f848579c1",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "test",
+      "sha": "f8cba623f946bef7222ec549ceeffe55969e0cfb",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "test-apple",
+      "state": "notrun",
+      "detail": "its part (linux-7) ended without a result",
+      "part": "linux-7"
+    },
+    {
+      "name": "tests",
+      "state": "notrun",
+      "detail": "its part (linux-7) ended without a result",
+      "part": "linux-7"
+    },
+    {
+      "name": "text",
+      "sha": "90c2a5819309e2c05ae7e565df323b505c365b65",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "theme",
+      "sha": "1c60a77f6b8e3be88ae8db8eb3d1a966699df9c2",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "thread",
+      "state": "notrun",
+      "detail": "its part (linux-6) ended without a result",
+      "part": "linux-6"
+    },
+    {
+      "name": "threefry",
+      "sha": "d5a9ec007dbd810a71a5b98115effcd4538d7d9e",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "time",
+      "sha": "c73ec6d9484d36c4e991f817141209753fb0ac37",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "time-standard",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "time-to-live",
+      "state": "notrun",
+      "detail": "its part (linux-7) ended without a result",
+      "part": "linux-7"
+    },
+    {
+      "name": "timeline",
+      "sha": "a2a78895898ef8157113b737e821568956223d08",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "titling",
+      "sha": "a76150d6a461a134e05986bf71370916ab586206",
+      "state": "notbuilt",
+      "detail": "it depends on test, which does not compile here: issue-reporting and test both declare the target \"Issue Reporting\"",
+      "part": "linux-13",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "token",
+      "sha": "1fcbf1649de4388410e3027d98d66ba14be05a37",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "tolerance",
+      "sha": "b0e7bb7dedd183a567eb85c00b15de6c463c8752",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "transcript",
+      "sha": "7fd829806342d7ace60183c1173c17f4eaef69b3",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "transcript-dictation",
+      "state": "notrun",
+      "detail": "its part (linux-11) ended without a result",
+      "part": "linux-11"
+    },
+    {
+      "name": "transcript-heard",
+      "state": "notrun",
+      "detail": "its part (linux-8) ended without a result",
+      "part": "linux-8"
+    },
+    {
+      "name": "translating",
+      "state": "notrun",
+      "detail": "its part (linux-6) ended without a result",
+      "part": "linux-6"
+    },
+    {
+      "name": "translation",
+      "sha": "375856139cb736d13da6ff5762db30b999af1095",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "tree",
+      "sha": "73da3044d14a6930149ebbe43d23303765798c93",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "tree-column",
+      "sha": "fbf6a69d3f4c1fe4dcee3f08c3dad91f704d3d3b",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "tree-keyed",
+      "sha": "da3ed21b5f1d6a595718f4bfe5a03fd867a85990",
+      "state": "notbuilt",
+      "detail": "it depends on dictionary-ordered, which does not compile here: dictionary and dictionary-ordered both declare the target \"Dictionary Ordered\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "tree-n",
+      "sha": "84ee60c349b5950f01130303f4c730e12ee35ddd",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "trigonometry",
+      "sha": "f6e800522abe820c76c7e84f561f4ef03d373c07",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "typesetting",
+      "state": "notrun",
+      "detail": "its part (linux-11) ended without a result",
+      "part": "linux-11"
+    },
+    {
+      "name": "unicode-cldr",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "unicode-messageformat",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "uri",
+      "state": "notrun",
+      "detail": "its part (linux-9) ended without a result",
+      "part": "linux-9"
+    },
+    {
+      "name": "uri-standard",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "uuids",
+      "state": "notrun",
+      "detail": "its part (linux-6) ended without a result",
+      "part": "linux-6"
+    },
+    {
+      "name": "vector",
+      "sha": "c502db78cf8449e4acfac9bbd675d011454f665c",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "velocity",
+      "sha": "a62642567c441d311f3d7a71d8c5479bd402000f",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "version",
+      "sha": "74468953366f0be339bb6d91ccab77c8be073607",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "viscosity",
+      "sha": "4455fab03d11d732b8357258dcbad641e1f29de9",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "w3c",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "w3c-appmanifest",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "w3c-compositing",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "w3c-csp3",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "w3c-css",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "w3c-cssom",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "w3c-epub",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "w3c-json-ld",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "w3c-png",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "w3c-referrer-policy",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "w3c-svg",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "w3c-wai-aria",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "w3c-webassembly",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "w3c-webauthn",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "w3c-wgsl",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "w3c-xml",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "watercolor",
+      "sha": "e1735fda1f8acbb76ba5e74e017e07015230f8a9",
+      "state": "notbuilt",
+      "detail": "it depends on test, which does not compile here: issue-reporting and test both declare the target \"Issue Reporting\"",
+      "part": "linux-13",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "waveform",
+      "sha": "84a6cd3cdabdf6777333c6587b74296680d8d3a3",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "wavenumber",
+      "sha": "91f596889d41c881a905a596cdb3e319e519f7fd",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "whatwg",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "whatwg-dom",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "whatwg-encoding",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "whatwg-fetch",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "whatwg-html",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "whatwg-url",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "windows",
+      "state": "notrun",
+      "detail": "its part (linux-6) ended without a result",
+      "part": "linux-6"
+    },
+    {
+      "name": "witness",
+      "sha": "7486502c1f9470be003023ac51f32b86ca858944",
+      "state": "notrun",
+      "detail": "the build did not succeed in 16 rounds",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    },
+    {
+      "name": "witness-context",
+      "state": "notrun",
+      "detail": "its part (linux-6) ended without a result",
+      "part": "linux-6"
+    },
+    {
+      "name": "witness-observation",
+      "state": "notrun",
+      "detail": "its part (linux-6) ended without a result",
+      "part": "linux-6"
+    },
+    {
+      "name": "witnesses",
+      "state": "notrun",
+      "detail": "its part (linux-6) ended without a result",
+      "part": "linux-6"
+    },
+    {
+      "name": "xcode",
+      "state": "notrun",
+      "detail": "its part (linux-11) ended without a result",
+      "part": "linux-11"
+    },
+    {
+      "name": "xcode-standard",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "xml",
+      "state": "notrun",
+      "detail": "its part (linux-9) ended without a result",
+      "part": "linux-9"
+    },
+    {
+      "name": "yaml",
+      "state": "notrun",
+      "detail": "its part (linux-9) ended without a result",
+      "part": "linux-9"
+    },
+    {
+      "name": "yaml-standard",
+      "state": "notrun",
+      "detail": "its part (linux-2) ended without a result",
+      "part": "linux-2"
+    },
+    {
+      "name": "zygomorphism",
+      "sha": "3bbfc3a7f153baa5818d140bbb5dc3eae084eb56",
+      "state": "notbuilt",
+      "detail": "it depends on subtraction, which does not compile here: predecessor and subtraction both declare the target \"Predecessor\"",
+      "part": "linux-1",
+      "platform": "linux",
+      "tests": null
+    }
+  ]
+}
