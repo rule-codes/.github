@@ -230,6 +230,9 @@ jobs:
     if: needs.heads.outputs.skip != 'true'
     strategy:
       fail-fast: false
+      # Hosted macOS gave no runner to a fifth part in three sweeps ("not acquired … after multiple attempts") while
+      # four ran; a part held here waits for one of the four instead.
+      max-parallel: ${{ inputs.os == 'linux' && 20 || 4 }}
       matrix:
         part: ${{ fromJSON(needs.heads.outputs.parts) }}
     runs-on: ${{ inputs.os == 'linux' && 'ubuntu-latest' || 'xcode-27' }}
