@@ -1,0 +1,41 @@
+name: sweep-linux
+
+# The fleet at its newest heads on Linux. sweep.yml says what a sweep does.
+#
+# One sweep at a time: a sweep that starts while one runs waits, and a newer one replaces it while it waits, so
+# many pushes in a short time make one sweep over the newest heads. A sweep whose heads equal the last sweep's
+# ends after reading them.
+
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: Test only these repositories (separated by spaces); empty is the whole fleet.
+        type: string
+        default: ""
+      force:
+        description: Sweep even when no head moved since the last sweep.
+        type: boolean
+        default: false
+
+concurrency:
+  group: sweep-linux
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  sweep:
+    uses: ./.github/workflows/sweep.yml
+    with:
+      platform: linux
+      budget: 12000
+      # The exceptions of rule-codes/rule#3 that are limits of the composition, not faults of a package: space
+      # and magnitude declare one path; numeric's traits change an overload in galerkin; sqlite's test sees
+      # another module's Sequence. A package's own fault has no exception here: the sweep finds it.
+      untested: space numeric sqlite
+      untraited: numeric
+      only: ${{ inputs.only || '' }}
+      force: ${{ inputs.force || false }}
