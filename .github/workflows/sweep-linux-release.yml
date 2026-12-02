@@ -26,6 +26,8 @@ permissions:
 
 jobs:
   sweep:
+    # Only after a run of census that succeeded: a run cancelled because a newer one waits starts nothing.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     uses: ./.github/workflows/sweep.yml
     with:
       platform: linux-release
