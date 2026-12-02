@@ -32,8 +32,10 @@ stamp=$(date -u +%Y-%m-%dT%H%M%SZ)
 # A sweep of some repositories only (SWEEP_PROBE=true) is recorded apart and does not change the state.
 kind=$platform
 [ "${SWEEP_PROBE:-false}" = "true" ] && kind="$platform-probe"
-# A sweep whose parts were cancelled, or whose tool did not build, is recorded apart in the same way.
-[ "${SWEEP_PARTIAL:-false}" = "true" ] && kind="$platform-partial" && SWEEP_PROBE=true && SWEEP_RECORD=false
+# A sweep in which a part was cancelled or got no runner keeps what its other parts found: their green and red
+# repositories change the state and the issues. It leaves the heads of the last complete sweep in the state, so the
+# next sweep does not end early, and its record says partial.
+partial=${SWEEP_PARTIAL:-false}
 file="records/$kind/$stamp-$GITHUB_RUN_ID.json"
 
 cat results-*.jsonl 2>/dev/null | jq -s '.' > results.json || echo '[]' > results.json
@@ -53,7 +55,8 @@ jq -n \
   --arg platform "$platform" --arg run "$run_url" --arg started "$STARTED" --arg finished "$(date -u +%FT%TZ)" \
   --arg tool "${TOOL_SHA:-}" --arg swift "${SWIFT_VERSION_LINE:-}" \
   --slurpfile heads heads.json --slurpfile results final.json --slurpfile plan plan.json \
-  '{platform: $platform, run: $run, started: $started, finished: $finished,
+  --argjson partial "$partial" \
+  '{platform: $platform, run: $run, started: $started, finished: $finished, partial: $partial,
     rule: $tool, swift: $swift,
     counts: ($results[0] | group_by(.state) | map({key: .[0].state, value: length}) | from_entries),
     heads: ($heads[0] | map({key: .name, value: .sha}) | from_entries),
@@ -75,10 +78,10 @@ jq --slurpfile lint lint-results.json '
 if [ "${SWEEP_PROBE:-false}" = "true" ]; then cp "$state" previous-state.json; else
 # The state: the heads of this sweep, and each green repository's commit.
 jq --slurpfile results final.json --slurpfile heads heads.json --slurpfile lint lint-results.json --arg run "$run_url" --arg file "$file" \
-  --arg started "$STARTED" '
-  .heads = ($heads[0] | map({key: .name, value: .sha}) | from_entries)
+  --arg started "$STARTED" --argjson partial "$partial" '
+  (if $partial then . else
+    .heads = ($heads[0] | map({key: .name, value: .sha}) | from_entries) | .started = $started end)
   | .record = $file
-  | .started = $started
   | reduce ($results[0][] | select(.state == "green")) as $r (.;
       .green[$r.name] = {sha: $r.sha, run: $run})
   # Every repository the lint read, measured or not: it is owed again when its head moves, or with `relint`.

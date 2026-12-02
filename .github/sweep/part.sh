@@ -28,6 +28,8 @@ mkdir -p fleet logs state
 : > state/done
 
 rounds=${SWEEP_ROUNDS:-16}
+# The part's own deadline, before the job's time limit: a repository whose tests would run alone after it is notrun.
+deadline=$(( $(date +%s) + ${SWEEP_DEADLINE:-18000} ))
 platform=${SWEEP_PLATFORM:-unknown}
 configuration=${SWEEP_CONFIGURATION:-debug}
 
@@ -257,7 +259,10 @@ alone() {
 
 tests_started=$(date +%s)
 if [ -s state/modmap ]; then
-  (cd composed && perl -e 'alarm shift; exec @ARGV' "${SWEEP_PART_TEST_TIMEOUT:-7200}" \
+  limit=$(( deadline - $(date +%s) ))
+  [ "$limit" -gt "${SWEEP_PART_TEST_TIMEOUT:-7200}" ] && limit=${SWEEP_PART_TEST_TIMEOUT:-7200}
+  [ "$limit" -gt 60 ] || limit=60
+  (cd composed && perl -e 'alarm shift; exec @ARGV' "$limit" \
     swift test --skip-build -c "$configuration" --xunit-output "$work/logs/xunit.xml") > logs/test-part.log 2>&1
   status=$?
   echo "the part's test run: exit $status after $(( $(date +%s) - tests_started )) s"
@@ -267,16 +272,39 @@ if [ -s state/modmap ]; then
                   total[m]++; current = m }
     /<failure|<error/ { if (current != "") failed[current]++ }
     END { for (m in total) print m, total[m], failed[m] + 0 }' > state/xunit
+  # Without a report (on macOS SwiftPM fails to write it when a test's name holds a `<`, and then exits 1), the
+  # run's output decides: with no failure in it every test passed; otherwise each repository a failure names, by
+  # its path or its test file, runs alone. A failure the output does not tie to a repository sends every one alone.
+  : > state/failing
+  if [ ! -s state/xunit ] && [ $status -ne 0 ]; then
+    perl -pe 's/\e\[[0-9;]*m//g' logs/test-part.log \
+      | grep -E '✘|: error: |Fatal error|Assertion failed|Precondition failed|exited with signal|crashed' > state/failures || true
+    [ $status -eq 142 ] && echo "the part's run did not end in time" >> state/failures
+    sed -E -n 's#.*/(fleet|packages)/([^/]+)/.*#\2#p' state/failures >> state/failing
+    for file in $(sed -E -n 's#.* at ([^/:]+\.swift):[0-9]+.*#\1#p' state/failures | sort -u); do
+      owner=$(cd fleet && find ./*/Tests -name "$file" 2>/dev/null | cut -d/ -f2 | sort -u)
+      [ -n "$owner" ] && echo "$owner" >> state/failing || echo "*" >> state/failing
+    done
+    [ -s state/failures ] && [ ! -s state/failing ] && echo "*" >> state/failing
+  fi
   while read -r n modules; do
     total=0; failed=0; missing=no
     for m in $(echo "$modules" | tr '|' ' '); do
       line=$(awk -v m="$m" '$1 == m' state/xunit)
-      if [ -z "$line" ]; then missing=yes; continue; fi
+      if [ -z "$line" ]; then
+        missing=yes
+        total=$((total + $(grep -c "^$m\." logs/list.txt)))
+        continue
+      fi
       total=$((total + $(echo "$line" | awk '{print $2}')))
       failed=$((failed + $(echo "$line" | awk '{print $3}')))
     done
     if [ $missing = no ] && [ $failed -eq 0 ]; then
       say "$n" green "its tests pass" "$total"
+    elif [ $missing = yes ] && [ ! -s state/xunit ] && { [ $status -eq 0 ] || ! grep -qxF -e "$n" -e "*" state/failing; }; then
+      say "$n" green "its tests pass (the part's run, without a report)" "$total"
+    elif [ "$(date +%s)" -ge "$deadline" ]; then
+      say "$n" notrun "the part's time ran out before its tests ran alone"
     else
       alone "$n" "$modules"
     fi

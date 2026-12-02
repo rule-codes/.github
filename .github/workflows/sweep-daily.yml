@@ -275,7 +275,7 @@ jobs:
           STARTED: ${{ needs.heads.outputs.started }}
           SWEEP_RECORD: ${{ inputs.record && inputs.only == '' }}
           SWEEP_PROBE: ${{ inputs.only != '' }}
-          SWEEP_PARTIAL: ${{ needs.windows.result == 'cancelled' || needs.embedded.result == 'cancelled' }}
+          SWEEP_PARTIAL: ${{ (inputs.platform == 'windows' && needs.windows.result != 'success') || (inputs.platform == 'embedded' && needs.embedded.result != 'success') }}
           SWIFT_VERSION_LINE: ${{ inputs.platform == 'embedded' && env.EMBEDDED_IMAGE || 'Swift 6.4 (SwiftyLab/setup-swift)' }}
         run: .github/sweep/record.sh "${{ inputs.platform }}" work
       - name: Push the record

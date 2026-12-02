@@ -188,11 +188,21 @@ jobs:
     outputs:
       sha: ${{ steps.build.outputs.sha }}
     steps:
-      - name: Build rule from main
+      - name: Find rule's head
         id: build
+        run: echo "sha=$(git ls-remote https://github.com/rule-codes/rule HEAD | cut -f1)" >> "$GITHUB_OUTPUT"
+      # A build of rule is kept for each commit of it and each runner, so a sweep builds it only after rule moved.
+      - name: Take rule built from that head
+        id: kept
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: out/rule
+          key: rule-${{ inputs.os }}-${{ steps.build.outputs.sha }}
+      - name: Build rule
+        if: steps.kept.outputs.cache-hit != 'true'
         run: |
-          git clone -q --depth 1 https://github.com/rule-codes/rule
-          echo "sha=$(git -C rule rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          git init -q rule && git -C rule fetch -q --depth 1 https://github.com/rule-codes/rule "${{ steps.build.outputs.sha }}"
+          git -C rule checkout -q FETCH_HEAD
           mkdir -p out
           if [ "${{ inputs.os }}" = linux ]; then
             docker run --rm -v "$PWD:/w" -w /w/rule "$SWIFT_IMAGE" bash -c '
@@ -202,6 +212,12 @@ jobs:
             sudo xcode-select -s "/Applications/Xcode_${XCODE_VERSION}.app"
             cd rule && swift --version && swift build --product rule && cp "$(swift build --show-bin-path)/rule" ../out/rule
           fi
+      - name: Keep rule
+        if: steps.kept.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: out/rule
+          key: rule-${{ inputs.os }}-${{ steps.build.outputs.sha }}
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: rule
@@ -366,8 +382,8 @@ jobs:
           STARTED: ${{ needs.heads.outputs.started }}
           SWEEP_RECORD: ${{ inputs.record && inputs.only == '' }}
           SWEEP_PROBE: ${{ inputs.only != '' }}
-          # A sweep whose parts were cancelled is recorded apart and opens or closes no issue.
-          SWEEP_PARTIAL: ${{ needs.part.result == 'cancelled' || needs.tool.result != 'success' }}
+          # A part that was cancelled or got no runner makes the sweep partial: record.sh says what that changes.
+          SWEEP_PARTIAL: ${{ needs.part.result != 'success' || needs.tool.result != 'success' }}
         run: .github/sweep/record.sh "${{ inputs.platform }}" work
       - name: Push the record
         run: |
