@@ -33,6 +33,12 @@ configuration=${SWEEP_CONFIGURATION:-debug}
 
 jq -r --arg p "$part" '.parts[] | select(.id == $p) | .members[]' plan.json > state/members
 jq -r --arg p "$part" '.parts[] | select(.id == $p) | .tested[]' plan.json > state/tested
+# A repository whose .github/metadata.yaml names `platforms:` without this platform is built where others need it,
+# and its tests are left out: the same rule as the daily sweep's.
+os=apple
+case "$platform" in linux*) os=linux;; esac
+jq -r --arg os "$os" '.[] | select(.platforms != "" and ((.platforms | split(",") | index($os)) | not)) | .name' \
+  graph.json > state/offplatform
 
 sha() { jq -r --arg n "$1" '.[] | select(.name == $n) | .sha' heads.json; }
 has() { grep -qxF "$2" "state/$1"; }
@@ -99,7 +105,7 @@ while [ $round -lt $rounds ]; do
   while read -r n; do
     has removed "$n" && continue
     args+=("fleet/$n")
-    if ! has tested "$n" || has untested "$n"; then args+=(--without-tests "$n"); fi
+    if ! has tested "$n" || has untested "$n" || has offplatform "$n"; then args+=(--without-tests "$n"); fi
   done < state/members
   for n in ${SWEEP_UNTESTED:-}; do has members "$n" && args+=(--without-tests "$n"); done
   for n in ${SWEEP_UNTRAITED:-}; do has members "$n" && args+=(--without-traits "$n"); done
@@ -205,6 +211,10 @@ sed -E -n 's/^([A-Za-z0-9_]+)\..*/\1/p' logs/list.txt | sort -u > state/modules
 while read -r n; do
   has done "$n" && continue
   has removed "$n" && continue
+  if has offplatform "$n"; then
+    say "$n" excepted "its .github/metadata.yaml names platforms: $(jq -r --arg n "$n" '.[] | select(.name == $n) | .platforms' graph.json), not $os"
+    continue
+  fi
   case " ${SWEEP_UNTESTED:-} " in *" $n "*)
     say "$n" excepted "an exception of this platform leaves its tests out"; continue;;
   esac
