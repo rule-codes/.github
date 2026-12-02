@@ -38,5 +38,6 @@ jobs:
       untested: space numeric sqlite
       untraited: numeric
       force: ${{ inputs.force || false }}
-      # Once a day: a start after a push sweeps only when the last sweep started 20 hours ago or more.
+      # Once a day, from 03:00 UTC: a start after a push sweeps only then, and 20 hours or more after the last.
       every: 20
+      window: 3

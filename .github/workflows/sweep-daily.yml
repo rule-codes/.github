@@ -44,6 +44,10 @@ on:
         description: When started after a push, sweep only if the last sweep started at least this many hours ago; 0 is always.
         type: number
         default: 0
+      window:
+        description: When started after a push, sweep only from this hour (UTC) to three hours later; -1 is any hour.
+        type: number
+        default: -1
 
 defaults:
   run:
@@ -100,7 +104,14 @@ jobs:
             skip=true
             echo "No head moved since the last sweep ($(jq -r .record work/last.json))."
           fi
-          # A daily platform, started after a push (by census's run, which rule.codes starts), waits for its day.
+          # A daily platform, started after a push (by census's run, which rule.codes starts), waits for its day and
+          # its hours, so the daily sweeps do not take the organization's hosted jobs at once.
+          hour=$((10#$(date -u +%H)))
+          if [ "$skip" = false ] && [ "${{ inputs.window }}" -ge 0 ] && [ "${{ github.event_name }}" = workflow_run ] \
+            && [ $(( (hour - ${{ inputs.window }} + 24) % 24 )) -ge 3 ]; then
+            skip=true
+            echo "It is $hour:00 UTC; this sweep starts from ${{ inputs.window }}:00 to three hours later."
+          fi
           if [ "$skip" = false ] && [ "${{ inputs.every }}" != 0 ] && [ "${{ github.event_name }}" = workflow_run ]; then
             last=$(jq -r '.started // empty' work/last.json)
             if [ -n "$last" ] && [ $(( $(date +%s) - $(date -u -d "$last" +%s) )) -lt $(( ${{ inputs.every }} * 3600 )) ]; then
