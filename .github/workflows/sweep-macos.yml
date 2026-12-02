@@ -4,12 +4,14 @@ name: sweep-macos
 #
 # One sweep at a time: a sweep that starts while one runs waits, and a newer one replaces it while it waits, so
 # many pushes in a short time make one sweep over the newest heads. A sweep whose heads equal the last sweep's
-# ends after reading them. The schedule is the automatic start: every three hours, since the organization has few
-# hosted macOS runners at a time.
+# ends after reading them.
 
 on:
-  schedule:
-    - cron: "47 */3 * * *"
+  # rule.codes starts census's reader after each push and every hour; each run of it that ends starts this sweep
+  # (Coen, 2 December 2026: "The host starts them"). GitHub's schedule never started a run in this repository.
+  workflow_run:
+    workflows: [census]
+    types: [completed]
   workflow_dispatch:
     inputs:
       only:

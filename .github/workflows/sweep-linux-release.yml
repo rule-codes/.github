@@ -4,8 +4,11 @@ name: sweep-linux-release
 # sweep.yml says what a sweep does; its record and issues are those of the platform linux-release.
 
 on:
-  schedule:
-    - cron: "5 2 * * *"
+  # rule.codes starts census's reader after each push and every hour; each run of it that ends starts this sweep
+  # (Coen, 2 December 2026: "The host starts them"). GitHub's schedule never started a run in this repository.
+  workflow_run:
+    workflows: [census]
+    types: [completed]
   workflow_dispatch:
     inputs:
       force:
@@ -32,3 +35,5 @@ jobs:
       untested: space numeric sqlite
       untraited: numeric
       force: ${{ inputs.force || false }}
+      # Once a day: a start after a push sweeps only when the last sweep started 20 hours ago or more.
+      every: 20

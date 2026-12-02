@@ -70,9 +70,11 @@ What no check decides yet, by id; each lint candidate is an issue in [rule-codes
 
 ## CI and evidence
 
-Each package repository carries one generated `ci.yml` that calls the reusable `swift-ci.yml` in [rule-codes/.github](https://github.com/rule-codes/.github). That workflow runs only the `rule` command: `rule codes ci -- package validate|plan|aggregate`, and `rule codes ci -- source` for the lint in the `Quality · source` job.
+Each package repository carries one generated `ci.yml` that calls the reusable `swift-ci.yml` in [rule-codes/.github](https://github.com/rule-codes/.github): the package alone on Linux, every trait on, its build and its tests, on each push and pull request. It catches what only a package built alone shows: a dependency it forgot to declare, a fault of its own set of traits.
 
-Evidence of record is that CI's run at the pushed head of `main`, which plans the full tier; no second run is dispatched for it. A local green, a filtered run or a local `rule codes ci -- source` is iteration evidence. `gh run rerun` replays the old snapshot; where a fresh run is needed, dispatch one.
+The fleet is checked as one by the sweeps in rule-codes/.github. A sweep reads the head of `main` of every public repository once, builds and tests them with `rule codes compose` in parts on GitHub's free hosted runners, and keeps one issue, "<repository> is red on <platform>", for each red repository, closed by the first sweep that finds it green. Linux and macOS sweep after pushes; the Linux sweep also lints every repository whose head moved (`rule codes ci -- source` and `package validate`; a finding never makes a repository red). Windows, Embedded, Linux in the release configuration and Linux with default traits sweep once a day. rule.codes starts census's reader after each push, and each run of it that ends starts the sweeps. A repository whose `.github/metadata.yaml` names `platforms:` is tested only on those.
+
+Evidence of record is the sweep's record on the branch `sweeps` of rule-codes/.github and its issues. A local green or a local `rule codes lint` is iteration evidence.
 
 ## State
 
