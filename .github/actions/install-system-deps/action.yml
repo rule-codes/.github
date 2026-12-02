@@ -34,7 +34,7 @@
 #      is insufficient.
 #   3. Map each linker name to its apt `-dev` package, keep each declared
 #      provider the map already knows, and install the union
-#      (install.sh, shared with the fleet-epoch certification).
+#      (install.sh).
 #      Libraries provided by `libc6-dev` (already in the image) map to nothing;
 #      an unmapped library or unknown provider emits a `::warning::` (one-line
 #      map addition) rather than a silent miss.
