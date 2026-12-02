@@ -42,6 +42,11 @@ on:
         type: boolean
         default: false
 
+# Every step stops on the first command that fails, also inside a pipeline.
+defaults:
+  run:
+    shell: bash -euo pipefail {0}
+
 permissions:
   contents: read
 
@@ -78,6 +83,9 @@ jobs:
             }' --jq '.data.organization.repositories.nodes[] | select(.defaultBranchRef != null)
                      | {name, sha: .defaultBranchRef.target.oid}' | jq -s 'sort_by(.name)' > work/heads.json
           echo "$(jq length work/heads.json) public repositories"
+          # A page that failed would leave repositories out without a sign; the count is checked against the total.
+          total=$(gh api graphql -f query='{ organization(login: "rule-codes") { repositories(privacy: PUBLIC, isArchived: false) { totalCount } } }' --jq .data.organization.repositories.totalCount)
+          [ "$(jq length work/heads.json)" -ge $((total - 5)) ] || { echo "::error::read $(jq length work/heads.json) of $total repositories"; exit 1; }
       - name: Skip when no head moved
         id: skip
         env:
