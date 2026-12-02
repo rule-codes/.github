@@ -1,0 +1,115 @@
+name: census
+
+# census's reader. rule.codes holds a database of facts about every public repository of rule-codes and reads no
+# repository itself. This workflow reads them: it compares the pushed head of every repository with the head
+# rule.codes holds, reads the repositories that differ with `census read` (rule-codes/census, built from its main),
+# and posts each document to rule.codes, which stores it as a run. rule.codes starts it after every push and on a
+# timer. One run at a time: a start that waits is as good as any later one, because each run reads whatever differs
+# when it runs. A run in which nothing differs takes seconds.
+
+on:
+  workflow_dispatch:
+    inputs:
+      all:
+        description: Read every repository, also one rule.codes holds at its pushed head.
+        type: boolean
+        default: false
+
+concurrency:
+  group: census
+  cancel-in-progress: false
+
+# Every step stops on the first command that fails, also inside a pipeline.
+defaults:
+  run:
+    shell: bash -euo pipefail {0}
+
+permissions:
+  contents: read
+
+env:
+  SWIFT_IMAGE: "swift:6.4"
+  CENSUS: https://rule.codes/hooks/census
+
+jobs:
+  read:
+    name: Read what moved
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Read every pushed head
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p work
+          gh api graphql --paginate -f query='
+            query($endCursor: String) {
+              organization(login: "rule-codes") {
+                repositories(first: 100, after: $endCursor, privacy: PUBLIC, isArchived: false) {
+                  pageInfo { hasNextPage endCursor }
+                  nodes { nameWithOwner defaultBranchRef { target { oid } } }
+                }
+              }
+            }' --jq '.data.organization.repositories.nodes[] | select(.defaultBranchRef != null)
+                     | {key: .nameWithOwner, value: .defaultBranchRef.target.oid}' | jq -s 'from_entries' > work/pushed.json
+          echo "$(jq length work/pushed.json) public repositories"
+          # A page that failed would leave repositories out without a sign; the count is checked against the total.
+          total=$(gh api graphql -f query='{ organization(login: "rule-codes") { repositories(privacy: PUBLIC, isArchived: false) { totalCount } } }' --jq .data.organization.repositories.totalCount)
+          [ "$(jq length work/pushed.json)" -ge $((total - 5)) ] || { echo "::error::read $(jq length work/pushed.json) of $total repositories"; exit 1; }
+      - name: Ask rule.codes what it holds
+        id: moved
+        run: |
+          if [ "${{ inputs.all }}" = "true" ]; then
+            echo '{"reader": 0, "heads": {}}' > work/held.json
+          else
+            curl -fsS --retry 5 --retry-all-errors -m 60 "$CENSUS" > work/held.json
+          fi
+          # The same comparison `census read` makes, here only to end a run in which nothing differs before the tool
+          # is fetched. Names are compared as GitHub compares them.
+          moved=$(jq --slurpfile held work/held.json '
+            ($held[0].heads | with_entries(.key |= ascii_downcase)) as $known
+            | [to_entries[] | select($known[.key | ascii_downcase] != .value)] | length' work/pushed.json)
+          echo "$moved repositories differ from what rule.codes holds"
+          echo "count=$moved" >> "$GITHUB_OUTPUT"
+      - name: Find census's head
+        id: census
+        if: steps.moved.outputs.count != '0'
+        run: echo "sha=$(git ls-remote https://github.com/rule-codes/census HEAD | cut -f1)" >> "$GITHUB_OUTPUT"
+      - name: Take the tool built from that head
+        id: tool
+        if: steps.moved.outputs.count != '0'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: out/census
+          key: census-${{ steps.census.outputs.sha }}
+      - name: Build census
+        if: steps.moved.outputs.count != '0' && steps.tool.outputs.cache-hit != 'true'
+        run: |
+          git clone -q --depth 1 https://github.com/rule-codes/census
+          mkdir -p out
+          docker run --rm -v "$PWD:/w" -w /w/census/census-server "$SWIFT_IMAGE" bash -c '
+            apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
+            swift --version && swift build --product census && cp "$(swift build --show-bin-path)/census" /w/out/census'
+      - name: Read what moved
+        if: steps.moved.outputs.count != '0'
+        run: |
+          held=(--held work/held.json)
+          [ "${{ inputs.all }}" != "true" ] || held=()
+          docker run --rm -v "$PWD:/w" -w /w "$SWIFT_IMAGE" bash -c '
+            apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
+            out/census read --cache work/cache --pushed work/pushed.json '"${held[*]}"' --out work/documents --scratch work/scratch --jobs 4'
+      - name: Send the documents
+        if: steps.moved.outputs.count != '0'
+        env:
+          CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
+        run: |
+          [ -n "$CENSUS_READING_SECRET" ] || { echo "::error::the secret CENSUS_READING_SECRET is not set"; exit 1; }
+          shopt -s nullglob
+          for document in work/documents/reading-*.json; do
+            signature=$(openssl dgst -sha256 -hmac "$CENSUS_READING_SECRET" < "$document" | awk '{print $NF}')
+            curl -fsS --retry 5 --retry-all-errors -m 120 -X POST \
+              -H "Content-Type: application/vnd.census.reading+json" \
+              -H "X-Hub-Signature-256: sha256=$signature" \
+              --data-binary @"$document" "$CENSUS"
+            echo
+          done
