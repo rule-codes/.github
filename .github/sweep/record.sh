@@ -22,6 +22,8 @@ cd "$work"
 Platform=$platform
 [ "$platform" = linux ] && Platform=Linux
 [ "$platform" = macos ] && Platform=macOS
+[ "$platform" = windows ] && Platform=Windows
+[ "$platform" = embedded ] && Platform=Embedded
 [ "$platform" = linux-release ] && Platform="Linux (release)"
 [ "$platform" = linux-default ] && Platform="Linux (default traits)"
 repo=$GITHUB_REPOSITORY
