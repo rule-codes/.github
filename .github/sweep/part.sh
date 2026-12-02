@@ -191,14 +191,17 @@ if [ $built != yes ]; then
   exit 0
 fi
 
-# ---- test, one repository at a time, by the modules of its test targets
+# ---- test: one run for the whole part, read per test module from its xUnit reports; a repository whose tests
+# failed there, or gave no result, runs again alone, and that run decides. A start of `swift test` costs about
+# 10 s in a large composition, so one start per repository cost most of a part's test time.
 
 c99() { echo "$1" | sed 's/[^A-Za-z0-9_]/_/g'; }
 
 (cd composed && swift test --skip-build -c "$configuration" --list-tests) > logs/list.txt 2> logs/list.err
 sed -E -n 's/^([A-Za-z0-9_]+)\..*/\1/p' logs/list.txt | sort -u > state/modules
 
-tests_started=$(date +%s)
+# The test modules of each repository still to test, as "<repository> <module>|<module>".
+: > state/modmap
 while read -r n; do
   has done "$n" && continue
   has removed "$n" && continue
@@ -215,27 +218,60 @@ while read -r n; do
     say "$n" green "it builds; no test of it was found"
     continue
   fi
-  log="logs/test-$n.log"
+  echo "$n $modules" >> state/modmap
+done < state/tested
+
+# alone <repository> <modules>: the repository's tests in a run of their own; this run decides its state.
+alone() {
+  local n=$1 modules=$2 log="logs/test-$1.log" t0 status count first
   t0=$(date +%s)
   (cd composed && perl -e 'alarm shift; exec @ARGV' "${SWEEP_TEST_TIMEOUT:-1800}" \
     swift test --skip-build -c "$configuration" --filter "^($modules)\\.") > "$log" 2>&1
   status=$?
   count=$( (grep -E -o 'Test run with [0-9]+ tests?' "$log" | grep -E -o '[0-9]+' | tail -1; \
     grep -E -o 'Executed [0-9]+ tests?' "$log" | grep -E -o '[0-9]+' | tail -1) | awk '{s += $1} END {print s + 0}')
-  echo "$n: exit $status, $count tests, $(( $(date +%s) - t0 )) s"
+  echo "$n alone: exit $status, $count tests, $(( $(date +%s) - t0 )) s"
   if [ $status -eq 0 ]; then
     say "$n" green "its tests pass" "$count"
-  else
-    if [ $status -eq 142 ]; then
-      first="its tests did not end within ${SWEEP_TEST_TIMEOUT:-1800} s"
-    else
-      first=$(grep -m1 -E '✘|: error: |Fatal error|Assertion failed|Precondition failed|exited with signal|signal [0-9]+|crashed' "$log" \
-        | sed -E 's#^/[^:]*/(packages|fleet)/##' | cut -c1-600)
-      [ -n "$first" ] || first="swift test ended with exit status $status: $(tail -1 "$log" | cut -c1-400)"
-    fi
-    say "$n" red "a test fails: $first" "$count"
+    return
   fi
-done < state/tested
+  if [ $status -eq 142 ]; then
+    first="its tests did not end within ${SWEEP_TEST_TIMEOUT:-1800} s"
+  else
+    first=$(grep -m1 -E '✘|: error: |Fatal error|Assertion failed|Precondition failed|exited with signal|signal [0-9]+|crashed' "$log" \
+      | sed -E 's#^/[^:]*/(packages|fleet)/##' | cut -c1-600)
+    [ -n "$first" ] || first="swift test ended with exit status $status: $(tail -1 "$log" | cut -c1-400)"
+  fi
+  say "$n" red "a test fails: $first" "$count"
+}
+
+tests_started=$(date +%s)
+if [ -s state/modmap ]; then
+  (cd composed && perl -e 'alarm shift; exec @ARGV' "${SWEEP_PART_TEST_TIMEOUT:-7200}" \
+    swift test --skip-build -c "$configuration" --xunit-output "$work/logs/xunit.xml") > logs/test-part.log 2>&1
+  status=$?
+  echo "the part's test run: exit $status after $(( $(date +%s) - tests_started )) s"
+  # Each test case of both reports, XCTest and Swift Testing, counted by module, with its failures.
+  cat logs/xunit*.xml 2>/dev/null | awk '
+    /<testcase/ { match($0, /classname="[^"]*"/); c = substr($0, RSTART + 11, RLENGTH - 12); split(c, p, "."); m = p[1];
+                  total[m]++; current = m }
+    /<failure|<error/ { if (current != "") failed[current]++ }
+    END { for (m in total) print m, total[m], failed[m] + 0 }' > state/xunit
+  while read -r n modules; do
+    total=0; failed=0; missing=no
+    for m in $(echo "$modules" | tr '|' ' '); do
+      line=$(awk -v m="$m" '$1 == m' state/xunit)
+      if [ -z "$line" ]; then missing=yes; continue; fi
+      total=$((total + $(echo "$line" | awk '{print $2}')))
+      failed=$((failed + $(echo "$line" | awk '{print $3}')))
+    done
+    if [ $missing = no ] && [ $failed -eq 0 ]; then
+      say "$n" green "its tests pass" "$total"
+    else
+      alone "$n" "$modules"
+    fi
+  done < state/modmap
+fi
 echo "tests: $(( $(date +%s) - tests_started )) s"
 notrun "the part ended before this repository's tests ran"
 

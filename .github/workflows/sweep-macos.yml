@@ -35,7 +35,8 @@ jobs:
     with:
       platform: macos
       os: macos
-      budget: 12000
+      # About five parts: the free plan runs five macOS jobs at a time (Coen, 2 December: "use about 5 parts").
+      budget: 16000
       # The exceptions of rule-codes/rule#3 that are limits of the composition, not faults of a package: space
       # and magnitude declare one path; numeric's traits change an overload in galerkin; sqlite's test sees
       # another module's Sequence. A package's own fault has no exception here: the sweep finds it.
