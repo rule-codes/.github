@@ -28,6 +28,9 @@ started=$(date +%s)
 deadline=$((started + ${SWEEP_DEADLINE:-19200}))
 scratch=${SWEEP_SCRATCH:-$work/scratch}
 
+# jq on Windows ends its lines with CR; every value read from it loses that.
+jq() { command jq "$@" | tr -d '\r'; }
+
 jq -r --arg p "$part" '.parts[] | select(.id == $p) | .members[]' plan.json > state/members
 jq -r --arg p "$part" '.parts[] | select(.id == $p) | .tested[]' plan.json > state/tested
 jq -r '.[].name' heads.json > state/fleet
