@@ -11,7 +11,7 @@
 # the package notrun.
 #
 # States: green, red (it or its tests do not compile, or a test fails), notbuilt (the first error is in a
-# repository it depends on), notrun (the sweep could not measure it: a fetch, a resolve that needs the network, a
+# package it depends on, of rule-codes or not), notrun (the sweep could not measure it: a fetch, a resolve that needs the network, a
 # tool that crashed twice, a time limit, or the part's own deadline).
 #
 # Environment: SWEEP_DEADLINE (seconds this script may run, default 19200), SWEEP_BUILD_FLAGS (more flags for
@@ -105,7 +105,9 @@ judge() {
   fi
   error=$(first_error)
   owner=$(error_owner)
-  if [ -n "$owner" ] && [ "$owner" != "$name" ] && grep -qxF "$owner" state/fleet; then
+  # The first error is in a dependency's files, of rule-codes or not: the dependency has the fault, and its
+  # issue (or, outside rule-codes, an issue filed by hand) names it once for every package that uses it.
+  if [ -n "$owner" ] && [ "$owner" != "$name" ]; then
     say "$name" notbuilt "it depends on $owner: $error" "$(( $(date +%s) - t0 ))"; return
   fi
   if [ -z "$error" ]; then error="$step exited with status $status: $(tail -1 "$log" | cut -c1-300)"; fi
