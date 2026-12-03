@@ -4,6 +4,7 @@
 # Codable (its name ends in "Integration"), not test support (its name ends in "Test Support", or it lives under
 # Tests/), and not one that depends, directly or through targets of its own package, on a macro target or on
 # swift-syntax. Those need what Embedded Swift lacks; swift-syntax itself does not compile in Embedded Swift.
+# package.sh then leaves out a target whose sources import Testing or XCTest, which this file cannot see.
 
 def syntax_product: test("^(SwiftSyntax.*|SwiftCompilerPlugin|SwiftDiagnostics|SwiftParser.*|SwiftOperators|SwiftBasicFormat|SwiftIDEUtils|SwiftRefactor|SwiftLexicalLookup|SwiftIfConfig|SwiftWarningControl)$");
 
