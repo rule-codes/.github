@@ -199,9 +199,10 @@ if [ $built != yes ]; then
   exit 0
 fi
 
-# ---- test: one run for the whole part, read per test module from its xUnit reports; a repository whose tests
-# failed there, or gave no result, runs again alone, and that run decides. A start of `swift test` costs about
-# 10 s in a large composition, so one start per repository cost most of a part's test time.
+# ---- test: one run for each chunk of about 25 repositories, read per test module from its xUnit report; a
+# repository whose tests failed there, or gave no result, runs again alone, and that run decides. A start of `swift
+# test` costs about 10 s in a large composition, so one start per repository cost most of a part's test time; a
+# test that never ends costs only its own chunk.
 
 c99() { echo "$1" | sed 's/[^A-Za-z0-9_]/_/g'; }
 
@@ -259,34 +260,52 @@ alone() {
 
 tests_started=$(date +%s)
 if [ -s state/modmap ]; then
-  limit=$(( deadline - $(date +%s) ))
-  [ "$limit" -gt "${SWEEP_PART_TEST_TIMEOUT:-7200}" ] && limit=${SWEEP_PART_TEST_TIMEOUT:-7200}
-  [ "$limit" -gt 60 ] || limit=60
-  (cd composed && perl -e 'alarm shift; exec @ARGV' "$limit" \
-    swift test --skip-build -c "$configuration" --xunit-output "$work/logs/xunit.xml") > logs/test-part.log 2>&1
-  status=$?
-  echo "the part's test run: exit $status after $(( $(date +%s) - tests_started )) s"
-  # Each test case of both reports, XCTest and Swift Testing, counted by module, with its failures.
-  cat logs/xunit*.xml 2>/dev/null | awk '
+  : > state/failing
+  : > state/reported
+  split -l "${SWEEP_CHUNK:-25}" state/modmap state/chunk-
+  for chunk in state/chunk-*; do
+    k=${chunk##*-}
+    remaining=$(( deadline - $(date +%s) ))
+    [ "$remaining" -gt 60 ] || break
+    limit=${SWEEP_CHUNK_TIMEOUT:-2400}
+    [ "$limit" -gt "$remaining" ] && limit=$remaining
+    filter=$(awk '{print $2}' "$chunk" | paste -s -d '|' -)
+    t0=$(date +%s)
+    (cd composed && perl -e 'alarm shift; exec @ARGV' "$limit" \
+      swift test --skip-build -c "$configuration" --filter "^($filter)\\." --xunit-output "$work/logs/xunit-$k.xml") \
+      > "logs/test-chunk-$k.log" 2>&1
+    status=$?
+    echo "chunk $k: $(wc -l < "$chunk" | tr -d ' ') repositories, exit $status after $(( $(date +%s) - t0 )) s"
+    if [ -s "logs/xunit-$k.xml" ]; then
+      awk '{print $1}' "$chunk" >> state/reported
+      continue
+    fi
+    [ $status -eq 0 ] && continue
+    # No report (on macOS SwiftPM fails to write it when a test's name holds a `<`, and exits 1): the run's
+    # output decides. With no failure in it every test passed; otherwise each repository a failure names, by its
+    # path or its test file, runs alone, and every repository of the chunk when no failure names one.
+    perl -pe 's/\e\[[0-9;]*m//g' "logs/test-chunk-$k.log" \
+      | grep -E '✘|: error: |Fatal error|Assertion failed|Precondition failed|exited with signal|crashed' > state/failures || true
+    [ $status -eq 142 ] && echo "the chunk's run did not end within $limit s" >> state/failures
+    : > state/named
+    sed -E -n 's#.*/(fleet|packages)/([^/]+)/.*#\2#p' state/failures >> state/named
+    for file in $(sed -E -n 's#.* at ([^/:]+\.swift):[0-9]+.*#\1#p' state/failures | sort -u); do
+      (cd fleet && find ./*/Tests -name "$file" 2>/dev/null | cut -d/ -f2) >> state/named
+    done
+    if [ -s state/failures ]; then
+      if grep -qxF -f <(awk '{print $1}' "$chunk") state/named && [ $status -ne 142 ]; then
+        cat state/named >> state/failing
+      else
+        awk '{print $1}' "$chunk" >> state/failing
+      fi
+    fi
+  done
+  # Each test case of the reports, XCTest and Swift Testing, counted by module, with its failures.
+  cat logs/xunit-*.xml 2>/dev/null | awk '
     /<testcase/ { match($0, /classname="[^"]*"/); c = substr($0, RSTART + 11, RLENGTH - 12); split(c, p, "."); m = p[1];
                   total[m]++; current = m }
     /<failure|<error/ { if (current != "") failed[current]++ }
     END { for (m in total) print m, total[m], failed[m] + 0 }' > state/xunit
-  # Without a report (on macOS SwiftPM fails to write it when a test's name holds a `<`, and then exits 1), the
-  # run's output decides: with no failure in it every test passed; otherwise each repository a failure names, by
-  # its path or its test file, runs alone. A failure the output does not tie to a repository sends every one alone.
-  : > state/failing
-  if [ ! -s state/xunit ] && [ $status -ne 0 ]; then
-    perl -pe 's/\e\[[0-9;]*m//g' logs/test-part.log \
-      | grep -E '✘|: error: |Fatal error|Assertion failed|Precondition failed|exited with signal|crashed' > state/failures || true
-    [ $status -eq 142 ] && echo "the part's run did not end in time" >> state/failures
-    sed -E -n 's#.*/(fleet|packages)/([^/]+)/.*#\2#p' state/failures >> state/failing
-    for file in $(sed -E -n 's#.* at ([^/:]+\.swift):[0-9]+.*#\1#p' state/failures | sort -u); do
-      owner=$(cd fleet && find ./*/Tests -name "$file" 2>/dev/null | cut -d/ -f2 | sort -u)
-      [ -n "$owner" ] && echo "$owner" >> state/failing || echo "*" >> state/failing
-    done
-    [ -s state/failures ] && [ ! -s state/failing ] && echo "*" >> state/failing
-  fi
   while read -r n modules; do
     total=0; failed=0; missing=no
     for m in $(echo "$modules" | tr '|' ' '); do
@@ -299,10 +318,12 @@ if [ -s state/modmap ]; then
       total=$((total + $(echo "$line" | awk '{print $2}')))
       failed=$((failed + $(echo "$line" | awk '{print $3}')))
     done
+    chunk=$(grep -l "^$n " state/chunk-* | head -1)
     if [ $missing = no ] && [ $failed -eq 0 ]; then
       say "$n" green "its tests pass" "$total"
-    elif [ $missing = yes ] && [ ! -s state/xunit ] && { [ $status -eq 0 ] || ! grep -qxF -e "$n" -e "*" state/failing; }; then
-      say "$n" green "its tests pass (the part's run, without a report)" "$total"
+    elif [ $missing = yes ] && [ -f "logs/test-chunk-${chunk##*-}.log" ] && ! grep -qxF "$n" state/reported \
+      && ! grep -qxF "$n" state/failing; then
+      say "$n" green "its tests pass (its chunk's run, without a report)" "$total"
     elif [ "$(date +%s)" -ge "$deadline" ]; then
       say "$n" notrun "the part's time ran out before its tests ran alone"
     else
