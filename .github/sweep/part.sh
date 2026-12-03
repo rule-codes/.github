@@ -159,7 +159,10 @@ while [ $round -lt $rounds ]; do
 
   echo "::group::round $round: build"
   round_started=$(date +%s)
-  (cd composed && swift build --build-tests -c "$configuration" ${SWEEP_JOBS:+-j $SWEEP_JOBS}) > "logs/build-$round.log" 2>&1
+  # Tests use `@testable import`, which a release build allows only with -enable-testing.
+  testing=(); [ "$configuration" = release ] && testing=(-Xswiftc -enable-testing)
+  (cd composed && swift build --build-tests -c "$configuration" "${testing[@]+"${testing[@]}"}" ${SWEEP_JOBS:+-j $SWEEP_JOBS}) \
+    > "logs/build-$round.log" 2>&1
   status=$?
   echo "round $round: exit $status after $(( $(date +%s) - round_started )) s"
   tail -5 "logs/build-$round.log"
