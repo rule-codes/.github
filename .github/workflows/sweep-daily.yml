@@ -129,7 +129,7 @@ jobs:
           for dir in fleet/*/; do
             file="$dir.github/metadata.yaml"
             [ -f "$file" ] || continue
-            value() { sed -n "s/^$1:[[:space:]]*//p" "$file" | sed 's/[[:space:]]#.*//; s/^["'"'"']//; s/["'"'"'][[:space:]]*$//' | head -1; }
+            value() { sed -n "s/^$1:[[:space:]]*//p" "$file" | sed 's/[[:space:]]#.*//; s/[[:space:]]*$//; s/^["'"'"']//; s/["'"'"']$//' | head -1; }
             jq -n -c --arg n "$(basename "$dir")" --arg p "$(value platforms)" --arg t "$(value embedded-target)" \
               '{key: $n, value: {platforms: $p, target: $t}}'
           done | jq -s 'from_entries' > work/meta.json

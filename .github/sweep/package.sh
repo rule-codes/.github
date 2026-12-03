@@ -4,7 +4,7 @@
 # Builds the packages of one group of a daily sweep each on its own, from nothing, and writes one line of JSON for
 # each to <work directory>/results.jsonl in the shape part.sh writes. <platform> is windows (every trait on, build
 # and tests) or embedded (a build in Embedded Swift of the target `embedded-target:` names, or else of every
-# library target that is not an integration or test support).
+# library target embedded.jq selects: not an integration, test support, a macro or one that uses swift-syntax).
 #
 # Every repository of rule-codes a package depends on comes from a checkout at the head the sweep read at its
 # start: each root's mirrors point SwiftPM at those checkouts, and a resolved checkout at any other commit makes
@@ -157,9 +157,7 @@ measure() {
       fi
       ;;
     embedded)
-      # The target `embedded-target:` names, or else every library target that can be freestanding: not one that
-      # integrates Foundation or the standard library's Codable (its name ends in "Integration"), and not test
-      # support (its name ends in "Test Support", or it lives under Tests/). Those need what Embedded Swift lacks.
+      # The target `embedded-target:` names, or else every library target that can be freestanding (embedded.jq).
       target=$(jq -r --arg n "$name" '.[$n].target // ""' meta.json)
       flags=(-Xswiftc -enable-experimental-feature -Xswiftc Embedded)
       if [ -n "$target" ]; then
@@ -168,9 +166,11 @@ measure() {
         (cd "$dir" && timeout -k 60 600 swift package dump-package --scratch-path "$scratch" > "$work/state/dump.json" 2>> "$log") \
           || { judge "$name" dump-package $?; return 1; }
         targets=()
-        while IFS= read -r t; do targets+=("$t"); done < <(jq -r '.targets[] | select(.type == "regular")
-          | select((.path // "") | startswith("Tests") | not) | .name
-          | select(test("(Integration|Test Support)$") | not)' "$work/state/dump.json")
+        while IFS= read -r t; do targets+=("$t"); done < <(jq -r -f "$here/embedded.jq" "$work/state/dump.json")
+        if [ "${#targets[@]}" -eq 0 ]; then
+          say "$name" notrun "it has no library target Embedded Swift can build (each is a macro, uses swift-syntax, an integration or test support)" "$(( $(date +%s) - t0 ))"
+          return 1
+        fi
       fi
       for t in "${targets[@]}"; do
         (cd "$dir" && swiftpm 2700 swift build "${flags[@]}" --target "$t" ${SWEEP_BUILD_FLAGS:-} --scratch-path "$scratch") \
