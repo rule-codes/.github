@@ -10,13 +10,13 @@ Least complexity. Every type semantically correct. The fewest types that achieve
 
 ## One organization, two domains
 
-rule.codes holds code that is not law: atoms, molecules, standards, compositions and the tools that govern them, all in the one organization [rule-codes](https://github.com/rule-codes). Law and legal code is at rule.law. The public repositories of rule-codes are the fleet.
+rule.codes holds code that is not law: atoms, standards, compositions and the tools that govern them, all in the one organization [rule-codes](https://github.com/rule-codes). Law and legal code is at rule.law. The public repositories of rule-codes are the fleet.
 
 Each repository states its layer in its own `.github/metadata.yaml` (`layer:`); never infer a layer from a package name. A repository that deviates from the uniform CI says so in the same file (`platforms:`, `embedded-target:`, `ci:`).
 
 | Layer | `layer:` | Holds |
 |---|---|---|
-| 1 Atoms and molecules | `atoms`, `molecules` | What must exist, and what is built from it alone: buffers, memory, async, parsing, trees |
+| 1 Atoms | `atoms` | What must exist, and what is built from it alone: buffers, memory, async, parsing, trees |
 | 2 Standards | `standards` | What is specified externally: RFC, ISO, W3C, WHATWG, and vendors' documents |
 | 3 Compositions | `compositions` | What composes beyond that, and every opinion: I/O, filesystem, HTML, CSS, PDF, networking |
 | Control | `control` | Policy, CI and tooling, and no layer: `rule`, `.github`, `Issues`, `toolchain-issues`, `documentation` |
