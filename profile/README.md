@@ -4,6 +4,10 @@ A layered package ecosystem: specifications become types, conventions become com
 
 Every rule a machine can check lives in that check, not here: the lint rules in [rule](https://github.com/rule-codes/rule), `rule codes ci -- package validate` over the package graph, SwiftPM and the compiler, and GitHub's own settings and rulesets. A finding names its rule. What follows is what no check can say.
 
+## The aim
+
+Least complexity. Every type semantically correct. The fewest types that achieve that, built by composition. A public API that is reduced, decomposed and composed. One deterministic answer to which organization, repository, target and product code goes in. One implementation of everything.
+
 ## One organization, two domains
 
 rule.codes holds code that is not law: atoms, molecules, standards, compositions and the tools that govern them, all in the one organization [rule-codes](https://github.com/rule-codes). Law and legal code is at rule.law. The public repositories of rule-codes are the fleet.
