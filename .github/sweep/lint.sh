@@ -36,17 +36,20 @@ while read -r name; do
     > "lintlogs/$name.package.txt" 2>&1
   package_status=$?
   seconds=$(( $(date +%s) - t0 ))
-  # The summary has one line for each engine: CLEAN, FINDINGS <subject> <engine> <count>, or UNMEASURED.
-  findings=$(grep -E '^FINDINGS ' "lintlogs/$name.source.txt" | awk '{print $3, $NF}' \
-    | jq -R -s -c 'split("\n") | map(select(length > 0) | split(" ") | {key: .[0], value: (.[1] | tonumber)})
-                   | group_by(.key) | map({key: .[0].key, value: (map(.value) | add)}) | from_entries')
-  [ -n "$findings" ] || findings='{}'
-  unmeasured=$(grep -c -E '^UNMEASURED ' "lintlogs/$name.source.txt")
-  # Measured: every engine gave its summary line (CLEAN or FINDINGS), and none said UNMEASURED.
-  summaries=$(grep -c -E '^(CLEAN|FINDINGS)( |$)' "lintlogs/$name.source.txt")
+  # The report on standard output holds one measurement per engine, each with a verdict: {"state": "clean"},
+  # {"findings": [...]} or {"unmeasured": [...]}. Measured: the report has measurements and none is unmeasured.
+  report="lintlogs/$name.source.json"
+  if jq -e '.measurements | length > 0' "$report" > /dev/null 2>&1; then
+    findings=$(jq -c '[.measurements[] | {key: .engine, value: (.verdict.findings // [] | length)}]
+                      | group_by(.key) | map({key: .[0].key, value: (map(.value) | add)}) | from_entries' "$report")
+    unmeasured=$(jq '[.measurements[] | select(.verdict | has("unmeasured"))] | length' "$report")
+    summaries=$(jq '.measurements | length' "$report")
+  else
+    findings='{}'; unmeasured=0; summaries=0
+  fi
   jq -n -c --arg name "$name" --arg sha "$sha" --argjson source "$source_status" --argjson package "$package_status" \
     --argjson findings "$findings" --argjson unmeasured "$unmeasured" --argjson summaries "$summaries" --argjson seconds "$seconds" \
-    --arg first_unmeasured "$({ grep -m1 -E '^UNMEASURED ' || grep -m1 .; } < "lintlogs/$name.source.txt" | cut -c1-300)" \
+    --arg first_unmeasured "$({ jq -r -c 'first(.measurements[] | select(.verdict | has("unmeasured")) | "\(.engine): \(.verdict.unmeasured[0])") // empty' "$report" 2>/dev/null; grep -m1 . "lintlogs/$name.source.txt"; } | head -1 | cut -c1-300)" \
     --arg package_first "$(grep -m1 . "lintlogs/$name.package.txt" | cut -c1-300)" \
     '{name: $name, sha: $sha, measured: ($summaries > 0 and $unmeasured == 0), source_status: $source, findings: $findings,
       unmeasured: $unmeasured, first_unmeasured: $first_unmeasured,
