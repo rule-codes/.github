@@ -6,7 +6,7 @@
 # $only (names; empty is every package).
 #
 # A package whose `platforms:` names other platforms only is left out; a package that depends on it is not, since
-# such a dependency is declared for its platform only. On Embedded only the atoms and molecules are built. The
+# such a dependency is declared for its platform only. On Embedded only the atoms are built. The
 # left-out packages are the part "excepted".
 #
 # Output: {parts: [{id, tested, members, files}]}, the shape record.sh reads. `members` is every repository a
@@ -23,7 +23,7 @@ def wanted($n):
         .queue[0] as $x | .queue |= .[1:]
         | reduce ($by[$x].deps // [])[] as $d (.; if .found[$d] then . else .found[$d] = true | .queue += [$d] end))
     | .found | keys;
-  [ .[] | select($platform != "embedded" or .layer == "atoms" or .layer == "molecules")
+  [ .[] | select($platform != "embedded" or .layer == "atoms")
         | select(($only | length) == 0 or (.name as $n | $only | index($n)) != null)
         | .name ]
   | map({name: ., closure: closure(.)})

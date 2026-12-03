@@ -20,7 +20,7 @@
 | def weight($n): $by[$n].files + 5;
   def added($set; $n): [$closure[$n][] | select($set[.] | not) | weight(.)] | add // 0;
   def group:
-    if .layer == "atoms" or .layer == "molecules" then 0
+    if .layer == "atoms" then 0
     elif .layer == "standards" then 1
     else 2 end;
   def fill($budget):

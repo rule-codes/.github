@@ -5,8 +5,8 @@ name: sweep-daily
 # nothing, in groups. A composed build on these platforms is not proven, so each package resolves its own graph;
 # mirrors hold every repository of rule-codes at the head read at the start.
 #
-# Windows: every package, every trait on, build and tests, on hosted windows-latest. Embedded: the atoms and
-# molecules, built in Embedded Swift on the toolchain the old Embedded job used. A package whose
+# Windows: every package, every trait on, build and tests, on hosted windows-latest. Embedded: the atoms,
+# built in Embedded Swift on the toolchain the old Embedded job used. A package whose
 # .github/metadata.yaml names `platforms:` without this platform is excepted.
 #
 # The jobs: `heads` reads every head and plans the groups (groups.jq); `windows` or `embedded` builds one group
