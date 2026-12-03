@@ -57,8 +57,9 @@ permissions:
   contents: read
 
 env:
-  # The toolchain of the old Embedded job (swift-ci.yml before 0abd787): the Swift main nightly of that time.
-  EMBEDDED_IMAGE: swiftlang/swift@sha256:f577f95edfb85cf3bdc45eb0badaab09239de5c86c69b3b6d594cc62916c0a7d
+  # A Swift main nightly (nightly-main-noble of 3 December 2026). The older pin, the old Embedded job's, asserts in
+  # IRGen on a generic ~Copyable deinit in an enum payload (rule-codes/toolchain-issues), which main has fixed.
+  EMBEDDED_IMAGE: swiftlang/swift@sha256:0b99a1af4bca83951e44c0939e77d3e44d2390177dc950374113fdd9e50707d9
 
 jobs:
   heads:
@@ -224,7 +225,7 @@ jobs:
       matrix:
         part: ${{ fromJSON(needs.heads.outputs.parts) }}
     runs-on: ubuntu-latest
-    container: swiftlang/swift@sha256:f577f95edfb85cf3bdc45eb0badaab09239de5c86c69b3b6d594cc62916c0a7d
+    container: swiftlang/swift@sha256:0b99a1af4bca83951e44c0939e77d3e44d2390177dc950374113fdd9e50707d9
     timeout-minutes: 350
     steps:
       - name: Tools

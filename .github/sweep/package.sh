@@ -4,8 +4,10 @@
 # Builds the packages of one group of a daily sweep each on its own, from nothing, and writes one line of JSON for
 # each to <work directory>/results.jsonl in the shape part.sh writes. <platform> is windows (every trait on, build
 # and tests) or embedded (a build in Embedded Swift of the target `embedded-target:` names, or else of every
-# library target embedded.jq selects: not an integration, test support, a macro or one that uses swift-syntax,
-# and whose sources do not import Testing or XCTest).
+# library target embedded.jq selects: not an integration, test support, a macro or one that links swift-syntax,
+# and whose sources do not import Testing or XCTest). The Embedded flag comes from a toolset on SwiftPM's native
+# build system, which gives it to the package's targets and not to macros, which are built for the host:
+# -Xswiftc, and a toolset on swiftbuild, reach the macros too, and swift-syntax does not compile in Embedded Swift.
 #
 # Every repository of rule-codes a package depends on comes from a checkout at the head the sweep read at its
 # start: each root's mirrors point SwiftPM at those checkouts, and a resolved checkout at any other commit makes
@@ -160,7 +162,9 @@ measure() {
     embedded)
       # The target `embedded-target:` names, or else every library target that can be freestanding (embedded.jq).
       target=$(jq -r --arg n "$name" '.[$n].target // ""' meta.json)
-      flags=(-Xswiftc -enable-experimental-feature -Xswiftc Embedded)
+      jq -n '{schemaVersion: "1.0", swiftCompiler: {extraCLIOptions: ["-enable-experimental-feature", "Embedded"]}}' \
+        > "$work/state/embedded-toolset.json"
+      flags=(--build-system native --toolset "$work/state/embedded-toolset.json")
       if [ -n "$target" ]; then
         targets=("$target")
       else
@@ -176,7 +180,7 @@ measure() {
           targets+=("$t")
         done < <(jq -r -f "$here/embedded.jq" "$work/state/dump.json")
         if [ "${#targets[@]}" -eq 0 ]; then
-          say "$name" notrun "it has no library target Embedded Swift can build (each is a macro, uses swift-syntax or a test framework, an integration or test support)" "$(( $(date +%s) - t0 ))"
+          say "$name" notrun "it has no library target Embedded Swift can build (each is a macro, links swift-syntax or uses a test framework, an integration or test support)" "$(( $(date +%s) - t0 ))"
           return 1
         fi
       fi
