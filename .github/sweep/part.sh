@@ -89,11 +89,14 @@ notrun() {
 jq -r --rawfile members state/members '
   ($members | split("\n")) as $in | .[] | select(.name as $x | $in | index($x)) | "\(.name) \(.sha)"' heads.json \
   | xargs -P 16 -n 2 "$here/fetch.sh" fleet 2> logs/fetch.log
-if [ -s logs/fetch.log ]; then
-  echo "fetch failed:"; cat logs/fetch.log
-  notrun "the checkouts could not be fetched: $(head -1 logs/fetch.log)"
-  exit 0
-fi
+# A repository that cannot be fetched (it left the organization or became private after the heads were read)
+# leaves the part with everything that depends on it; the rest of the part goes on.
+while read -r n; do
+  [ -d "fleet/$n/.git" ] && continue
+  echo "fetch failed: $n"
+  say "$n" notrun "its checkout could not be fetched at the sweep's head"
+  remove "$n" "its checkout could not be fetched"
+done < state/members
 
 # ---- build, in rounds: each round leaves out what did not compile in the round before
 
