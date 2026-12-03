@@ -159,7 +159,7 @@ jobs:
         id: lint
         if: steps.skip.outputs.skip != 'true'
         run: |
-          # Every repository whose head is not the commit its last lint read, in shards of about 40. With `relint`,
+          # Every repository whose head is not the commit its last lint read, in shards of about 25. With `relint`,
           # every repository; with `only`, those repositories.
           if [ "${{ inputs.lint }}" = "true" ]; then
             only=$(printf '%s\n' ${{ inputs.only }} | jq -R . | jq -s -c 'map(select(length > 0))')
@@ -167,7 +167,7 @@ jobs:
               (if $relint == "true" or ($only | length) > 0 then {} else ($last[0].lint // {}) end) as $linted
               | [.[] | select(($only | length) == 0 or (.name as $n | $only | index($n)))
                      | select($linted[.name] != .sha) | .name]
-              | . as $names | (((length + 39) / 40) | floor | if . > 12 then 12 else . end) as $n
+              | . as $names | (((length + 24) / 25) | floor | if . > 24 then 24 else . end) as $n
               | {shards: (if $n == 0 then [] else [range(0; $n) as $s | [$names | to_entries[] | select(.key % $n == $s) | .value]] end)}' \
               work/graph.json > work/lint.json
           else
