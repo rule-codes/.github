@@ -123,10 +123,13 @@ jobs:
           gh api "repos/${{ github.repository }}/contents/state/${{ inputs.platform }}.json?ref=sweeps" \
             --jq .content 2>/dev/null | base64 -d > work/last.json || echo '{}' > work/last.json
           skip=false
-          # A lint is owed for a repository whose head is not the commit its last lint read.
+          # A lint is owed for a repository whose head, or rule's head, is not the commit its last lint read, so a
+          # change to the linter lints the whole fleet again without a manual `relint`.
+          git ls-remote https://github.com/rule-codes/rule HEAD | cut -f1 > work/linter
           owed=0
           if [ "${{ inputs.lint }}" = "true" ]; then
-            owed=$(jq --slurpfile last work/last.json '($last[0].lint // {}) as $l | [.[] | select($l[.name] != .sha)] | length' work/heads.json)
+            owed=$(jq --slurpfile last work/last.json --arg linter "$(cat work/linter)" \
+              '($last[0].lint // {}) as $l | [.[] | select($l[.name] != "\(.sha) \($linter)")] | length' work/heads.json)
           fi
           if [ "${{ inputs.force }}" != "true" ] && [ "${{ inputs.relint }}" != "true" ] && [ -z "${{ inputs.only }}" ] && [ "$owed" = 0 ] \
             && [ "$(jq -S '.heads // {}' work/last.json)" = "$(jq -S 'map({key: .name, value: .sha}) | from_entries' work/heads.json)" ]; then
@@ -163,10 +166,11 @@ jobs:
           # every repository; with `only`, those repositories.
           if [ "${{ inputs.lint }}" = "true" ]; then
             only=$(printf '%s\n' ${{ inputs.only }} | jq -R . | jq -s -c 'map(select(length > 0))')
-            jq --slurpfile last work/last.json --argjson only "$only" --arg relint "${{ inputs.relint }}" '
+            jq --slurpfile last work/last.json --argjson only "$only" --arg relint "${{ inputs.relint }}" \
+              --arg linter "$(cat work/linter)" '
               (if $relint == "true" or ($only | length) > 0 then {} else ($last[0].lint // {}) end) as $linted
               | [.[] | select(($only | length) == 0 or (.name as $n | $only | index($n)))
-                     | select($linted[.name] != .sha) | .name]
+                     | select($linted[.name] != "\(.sha) \($linter)") | .name]
               | . as $names | (((length + 24) / 25) | floor | if . > 24 then 24 else . end) as $n
               | {shards: (if $n == 0 then [] else [range(0; $n) as $s | [$names | to_entries[] | select(.key % $n == $s) | .value]] end)}' \
               work/graph.json > work/lint.json

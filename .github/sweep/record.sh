@@ -78,14 +78,15 @@ jq --slurpfile lint lint-results.json '
 if [ "${SWEEP_PROBE:-false}" = "true" ]; then cp "$state" previous-state.json; else
 # The state: the heads of this sweep, and each green repository's commit.
 jq --slurpfile results final.json --slurpfile heads heads.json --slurpfile lint lint-results.json --arg run "$run_url" --arg file "$file" \
-  --arg started "$STARTED" --argjson partial "$partial" '
+  --arg started "$STARTED" --argjson partial "$partial" --arg linter "${TOOL_SHA:-}" '
   (if $partial then . else
     .heads = ($heads[0] | map({key: .name, value: .sha}) | from_entries) | .started = $started end)
   | .record = $file
   | reduce ($results[0][] | select(.state == "green")) as $r (.;
       .green[$r.name] = {sha: $r.sha, run: $run})
-  # Every repository the lint read, measured or not: it is owed again when its head moves, or with `relint`.
-  | reduce ($lint[0][]) as $l (.; .lint[$l.name] = $l.sha)' "$state" > state.tmp
+  # Every repository the lint read, measured or not, with the commit of rule that linted it: it is owed again when
+  # its head moves, when rule moves, or with `relint`.
+  | reduce ($lint[0][]) as $l (.; .lint[$l.name] = "\($l.sha) \($linter)")' "$state" > state.tmp
 cp "$state" previous-state.json
 mv state.tmp "$state"
 fi
