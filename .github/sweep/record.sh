@@ -153,3 +153,17 @@ EOF
     echo "opened: $title"
   fi
 done
+
+# A repository that left the fleet (archived, renamed, or folded into another) is never swept green again: once
+# a whole sweep's heads no longer name it, its open issue is closed. A probe or partial sweep closes none.
+if [ "${SWEEP_PROBE:-false}" != "true" ] && [ "$partial" = false ]; then
+  jq -r --slurpfile heads heads.json --arg suffix " is red on $Platform" '
+    ($heads[0] | map(.name)) as $fleet
+    | .[] | select(.title | endswith($suffix)) | (.title | rtrimstr($suffix)) as $name
+    | select($fleet | index($name) | not) | "\(.number) \($name)"' open.json |
+  while read -r number name; do
+    gh issue close "$number" -R "$repo" --comment \
+      "\`$name\` is no longer in the fleet: the sweep $run_url ([record]($blob)) no longer finds it in rule-codes." >/dev/null
+    echo "closed #$number ($name: left the fleet)"
+  done
+fi
