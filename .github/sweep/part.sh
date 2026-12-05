@@ -118,13 +118,19 @@ for n in ${SWEEP_UNTRAITED:-}; do has members "$n" && args+=(--without-traits "$
 [ "${SWEEP_TRAITS:-declared}" = default ] && args+=(--default-traits)
 
 echo "::group::build"
-"$rule" codes compose "${args[@]}" --build --platform "$platform" --configuration "$configuration" --rounds "$rounds" \
+# The build ends at the part's deadline, so a build that never ends leaves its logs and names itself.
+perl -e 'alarm shift; exec @ARGV' "$(( deadline - $(date +%s) ))" \
+  "$rule" codes compose "${args[@]}" --build --platform "$platform" --configuration "$configuration" --rounds "$rounds" \
   --into composed > logs/compose.log 2>&1
 status=$?
 grep -E '^(round|layer|built in|added|left out)|repositories build' logs/compose.log || true
 echo "::endgroup::"
 [ -d composed/logs ] && cp -R composed/logs/. logs/
 round=$(ls logs/build-*.log 2>/dev/null | wc -l | tr -d ' ')
+if [ $status -eq 142 ]; then
+  notrun "the build did not end before the part's deadline: $(tail -1 logs/compose.log | cut -c1-400)"
+  exit 0
+fi
 if [ $status -gt 1 ] || [ ! -s composed/results.jsonl ]; then
   notrun "rule codes compose failed: $(grep -m1 . logs/compose.log)"
   exit 0
@@ -157,7 +163,13 @@ fi
 
 c99() { echo "$1" | sed 's/[^A-Za-z0-9_]/_/g'; }
 
-(cd composed && swift test --skip-build -c "$configuration" --list-tests) > logs/list.txt 2> logs/list.err
+# Listing the tests loads every test bundle; a bundle that hangs as it loads ends here, not at the job's limit.
+(cd composed && perl -e 'alarm shift; exec @ARGV' "${SWEEP_LIST_TIMEOUT:-900}" \
+  swift test --skip-build -c "$configuration" --list-tests) > logs/list.txt 2> logs/list.err
+if [ $? -eq 142 ]; then
+  notrun "listing the tests did not end within ${SWEEP_LIST_TIMEOUT:-900} s: $(tail -1 logs/list.err | cut -c1-400)"
+  exit 0
+fi
 sed -E -n 's/^([A-Za-z0-9_]+)\..*/\1/p' logs/list.txt | sort -u > state/modules
 
 # The test modules of each repository still to test, as "<repository> <module>|<module>".
