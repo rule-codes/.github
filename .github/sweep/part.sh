@@ -12,8 +12,6 @@
 # test fails), excepted (an exception of the platform leaves its tests out), notbuilt (a repository it depends
 # on does not compile), notrun (the part ended before its tests ran).
 #
-# GAP(rule-codes/rule#11): the engine does not yet leave out a member that does not compile, or write a record per
-# member; the rounds below do both from the compiler's messages.
 set -uo pipefail
 
 part=$1
@@ -98,110 +96,54 @@ while read -r n; do
   remove "$n" "its checkout could not be fetched"
 done < state/members
 
-# ---- build, in rounds: each round leaves out what did not compile in the round before
+# ---- build: `rule codes compose --build` builds the part; when the whole part does not build, it builds each
+# repository alone, layer by layer, and names every repository that does not build, with those that depend on it.
+# A repository whose tests do not compile stays without them; two repositories that declare one target (a fold in
+# progress) leave the folded one out. The composition it leaves in `composed` is the one that built.
 
 started=$(date +%s)
-built=no
-round=0
-folds=0
-while [ $round -lt $rounds ]; do
-  round=$((round + 1))
-  args=()
-  while read -r n; do
-    has removed "$n" && continue
-    args+=("fleet/$n")
-    if ! has tested "$n" || has untested "$n" || has offplatform "$n"; then args+=(--without-tests "$n"); fi
-  done < state/members
-  for n in ${SWEEP_UNTESTED:-}; do has members "$n" && args+=(--without-tests "$n"); done
-  for n in ${SWEEP_UNTRAITED:-}; do has members "$n" && args+=(--without-traits "$n"); done
-  # The daily build with default traits gives each repository the traits a consumer that asks for none gets.
-  [ "${SWEEP_TRAITS:-declared}" = default ] && args+=(--default-traits)
+built=yes
+args=()
+while read -r n; do
+  has removed "$n" && continue
+  args+=("fleet/$n")
+  if ! has tested "$n" || has offplatform "$n"; then args+=(--without-tests "$n"); fi
+done < state/members
+for n in ${SWEEP_UNTESTED:-}; do has members "$n" && args+=(--without-tests "$n"); done
+for n in ${SWEEP_UNTRAITED:-}; do has members "$n" && args+=(--without-traits "$n"); done
+# The daily build with default traits gives each repository the traits a consumer that asks for none gets.
+[ "${SWEEP_TRAITS:-declared}" = default ] && args+=(--default-traits)
 
-  echo "::group::round $round: compose"
-  if ! "$rule" codes compose "${args[@]}" --into composed > "logs/compose-$round.log" 2>&1; then
-    cat "logs/compose-$round.log"
-    echo "::endgroup::"
-    # Two repositories that declare one target: while the overhaul folds a package into another, both are public
-    # for a while. The folded one leaves, with every repository that still depends on it; it is the one whose
-    # name begins the target's name (`predecessor` for "Predecessor Test Support"), or else the later name. All
-    # conflicts of one compose leave together, and this costs no round.
-    conflicts=$(grep -o '[a-z0-9._-]* and [a-z0-9._-]* both declare the target "[^"]*"' "logs/compose-$round.log")
-    if [ -n "$conflicts" ]; then
-      folds=$((folds + 1))
-      [ $folds -le 20 ] && round=$((round - 1))
-      echo "$conflicts" | while read -r a _ b _ _ _ _ target; do
-        slug=$(echo "$target" | tr -d '"' | tr 'A-Z ' 'a-z-')
-        # One name the other's plus a suffix (`bit`, `bit-pattern`): the longer one folds into the shorter.
-        best=""
-        case "$b" in "$a"-*) best=$b;; esac
-        case "$a" in "$b"-*) best=$a;; esac
-        if [ -z "$best" ]; then
-          for n in "$a" "$b"; do
-            case "$slug" in "$n"|"$n"-*) [ ${#n} -gt ${#best} ] && best=$n;; esac
-          done
-        fi
-        folded=${best:-$b}
-        kept=$a; [ "$folded" = "$a" ] && kept=$b
-        echo "$folded $kept $target"
-      done | sort -u -k1,1 > "logs/folds-$round.txt"
-      while read -r folded kept target; do
-        has removed "$folded" && continue
-        say "$folded" excepted "$kept also declares its target $target: a fold in progress; $folded is left out"
-        remove "$folded" "$folded is folded into $kept"
-      done < "logs/folds-$round.txt"
-      continue
-    fi
-    notrun "rule codes compose failed: $(grep -m1 . "logs/compose-$round.log")"
-    exit 0
-  fi
-  tail -3 "logs/compose-$round.log"
-  echo "::endgroup::"
-
-  echo "::group::round $round: build"
-  round_started=$(date +%s)
-  # Tests use `@testable import`, which a release build allows only with -enable-testing.
-  testing=(); [ "$configuration" = release ] && testing=(-Xswiftc -enable-testing)
-  (cd composed && swift build --build-tests -c "$configuration" "${testing[@]+"${testing[@]}"}" ${SWEEP_JOBS:+-j $SWEEP_JOBS}) \
-    > "logs/build-$round.log" 2>&1
-  status=$?
-  echo "round $round: exit $status after $(( $(date +%s) - round_started )) s"
-  tail -5 "logs/build-$round.log"
-  echo "::endgroup::"
-  if [ $status -eq 0 ]; then built=yes; break; fi
-
-  # Each repository whose files the compiler names in an error: its first error, and whether it is in its
-  # sources or its tests. The paths run through the composition's packages or the checkouts.
-  # The compiler colours its messages and links its diagnostic groups; both are taken out first. A path may hold
-  # spaces.
-  perl -pe 's/\e\[[0-9;]*m//g; s/\e\]8;;.*?\e\\//g' "logs/build-$round.log" \
-    | grep -E '^/.+:[0-9]+:[0-9]+: error: ' \
-    | sed -E -n 's#^/[^:]*/(packages|fleet)/([^/]+)/([^/]+)/[^:]*(:.*)$#\2 \3 &#p' > "logs/errors-$round.txt"
-  if [ ! -s "logs/errors-$round.txt" ]; then
-    if [ $status -eq 137 ] || grep -q -i -E 'killed|out of memory|signal 9' "logs/build-$round.log"; then
-      notrun "the build ran out of memory (round $round)"
-    else
-      notrun "the build failed without an error in a repository's files: $(grep -m1 -E 'error' "logs/build-$round.log")"
-    fi
-    exit 0
-  fi
-  for n in $(awk '{print $1}' "logs/errors-$round.txt" | sort -u); do
-    where=$(awk -v n="$n" '$1 == n {print $2; exit}' "logs/errors-$round.txt")
-    first=$(awk -v n="$n" '$1 == n {$1 = ""; $2 = ""; sub(/^  /, ""); print; exit}' "logs/errors-$round.txt" \
-      | sed -E 's#^/[^:]*/(packages|fleet)/##')
-    if [ "$where" = "Tests" ] && ! has untested "$n"; then
-      echo "$n" >> state/untested
-      say "$n" red "its tests do not compile: $first"
-    else
-      say "$n" red "its sources do not compile: $first"
-      remove "$n" "its sources do not compile here: $first"
-    fi
-  done
-done
+echo "::group::build"
+"$rule" codes compose "${args[@]}" --build --platform "$platform" --configuration "$configuration" --rounds "$rounds" \
+  --into composed > logs/compose.log 2>&1
+status=$?
+grep -E '^(round|layer|built in|added|left out)|repositories build' logs/compose.log || true
+echo "::endgroup::"
+[ -d composed/logs ] && cp -R composed/logs/. logs/
+round=$(ls logs/build-*.log 2>/dev/null | wc -l | tr -d ' ')
+if [ $status -gt 1 ] || [ ! -s composed/results.jsonl ]; then
+  notrun "rule codes compose failed: $(grep -m1 . logs/compose.log)"
+  exit 0
+fi
+while IFS=$'\t' read -r n state detail; do
+  case "$state" in
+    green) ;;
+    red)
+      case "$detail" in
+        "its tests do not "*) echo "$n" >> state/untested ;;
+        *) echo "$n" >> state/removed ;;
+      esac
+      say "$n" red "$detail" ;;
+    notrun) built=no; say "$n" notrun "$detail" ;;
+    *) echo "$n" >> state/removed; say "$n" "$state" "$detail" ;;
+  esac
+done < <(jq -r '[.name, .state, (.detail | sub("/[^ :]*/(packages|fleet)/"; ""))] | @tsv' composed/results.jsonl)
 build_seconds=$(( $(date +%s) - started ))
-echo "build: $built after $round rounds, $build_seconds s"
+echo "build: $built after $round builds, $build_seconds s"
 
 if [ $built != yes ]; then
-  notrun "the build did not succeed in $rounds rounds"
+  notrun "the build did not end"
   exit 0
 fi
 
