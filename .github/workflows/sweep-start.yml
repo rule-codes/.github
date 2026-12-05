@@ -32,10 +32,12 @@ jobs:
           start=true
           if [ "${{ github.event_name }}" = workflow_run ]; then
             # An earlier run that has not completed, whatever it waits for: a runner, its group, or its own start.
-            # Of two runs that start at once, the earlier goes on and the later ends.
-            going=$(gh run list -R "${{ github.repository }}" --workflow "${{ github.workflow }}" --limit 50 \
-              --json databaseId,status,url \
-              --jq '[.[] | select(.databaseId < ${{ github.run_id }} and .status != "completed")] | map(.url) | join(" ")')
+            # Of two runs that start at once, the earlier goes on and the later ends. Asked by status, because the
+            # newest runs of a sweep are mostly starts that ended here, and a long sweep is far behind them.
+            going=$(for state in requested queued pending waiting in_progress; do
+                gh run list -R "${{ github.repository }}" --workflow "${{ github.workflow }}" --status "$state" --limit 100 \
+                  --json databaseId,url --jq '.[] | select(.databaseId < ${{ github.run_id }}) | .url'
+              done | sort -u | tr '\n' ' ')
             if [ -n "$going" ]; then
               start=false
               echo "An earlier ${{ github.workflow }} is still going: $going. The next run of census starts this sweep again."
