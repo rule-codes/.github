@@ -36,22 +36,35 @@ while read -r name; do
     > "lintlogs/$name.package.txt" 2>&1
   package_status=$?
   seconds=$(( $(date +%s) - t0 ))
-  # The report on standard output holds one measurement per engine, each with a verdict: {"state": "clean"},
-  # {"findings": [...]} or {"unmeasured": [...]}. Measured: the report has measurements and none is unmeasured.
+  # The report on standard output holds one measurement per engine, each with a verdict whose state is clean,
+  # findings or unmeasured. A tool is measured when its verdict is not unmeasured; an unmeasured tool has no count,
+  # not 0. The repository is measured when every tool is, and the lint did not end with 2 (an incomplete report).
+  # A tool's count is its errors and warnings; its notes are counted apart, as the ratchet counts them. Each
+  # finding's rule and severity are counted for each tool.
   report="lintlogs/$name.source.json"
   if jq -e '.measurements | length > 0' "$report" > /dev/null 2>&1; then
-    findings=$(jq -c '[.measurements[] | {key: .engine, value: (.verdict.findings // [] | length)}]
-                      | group_by(.key) | map({key: .[0].key, value: (map(.value) | add)}) | from_entries' "$report")
-    unmeasured=$(jq '[.measurements[] | select(.verdict | has("unmeasured"))] | length' "$report")
+    counted=$(jq -c '
+      [.measurements[] | select(.verdict.state != "unmeasured")] as $measured
+      | {findings: ($measured | group_by(.engine) | map({key: .[0].engine,
+           value: ([.[].verdict.findings // [] | .[] | select(.severity != "note")] | length)}) | from_entries),
+         notes: ($measured | group_by(.engine) | map({key: .[0].engine,
+           value: ([.[].verdict.findings // [] | .[] | select(.severity == "note")] | length)}) | from_entries),
+         rules: ([$measured[] | .engine as $tool | .verdict.findings // [] | .[]
+                  | {tool: $tool, rule: (.rule.token // .identifier // "unknown"), severity: (.severity // "warning")}]
+                 | group_by([.tool, .rule, .severity]) | map(.[0] + {findings: length})),
+         unmeasured_tools: ([.measurements[] | select(.verdict.state == "unmeasured") | .engine] | unique)}' "$report")
+    unmeasured=$(jq '.unmeasured_tools | length' <<<"$counted")
     summaries=$(jq '.measurements | length' "$report")
   else
-    findings='{}'; unmeasured=0; summaries=0
+    counted='{"findings": {}, "notes": {}, "rules": [], "unmeasured_tools": []}'; unmeasured=0; summaries=0
   fi
+  findings=$(jq -c '.findings' <<<"$counted")
   jq -n -c --arg name "$name" --arg sha "$sha" --argjson source "$source_status" --argjson package "$package_status" \
-    --argjson findings "$findings" --argjson unmeasured "$unmeasured" --argjson summaries "$summaries" --argjson seconds "$seconds" \
-    --arg first_unmeasured "$({ jq -r -c 'first(.measurements[] | select(.verdict | has("unmeasured")) | "\(.engine): \(.verdict.unmeasured[0])") // empty' "$report" 2>/dev/null; grep -m1 . "lintlogs/$name.source.txt"; } | head -1 | cut -c1-300)" \
+    --argjson counted "$counted" --argjson unmeasured "$unmeasured" --argjson summaries "$summaries" --argjson seconds "$seconds" \
+    --arg first_unmeasured "$({ jq -r -c 'first(.measurements[] | select(.verdict.state == "unmeasured") | "\(.engine): \(.verdict.reasons[0].code // "") \(.verdict.reasons[0].detail // "")") // empty' "$report" 2>/dev/null; grep -m1 . "lintlogs/$name.source.txt"; } | head -1 | cut -c1-300)" \
     --arg package_first "$(grep -m1 . "lintlogs/$name.package.txt" | cut -c1-300)" \
-    '{name: $name, sha: $sha, measured: ($summaries > 0 and $unmeasured == 0), source_status: $source, findings: $findings,
+    '{name: $name, sha: $sha, measured: ($summaries > 0 and $unmeasured == 0 and $source != 2), source_status: $source,
+      findings: $counted.findings, notes: $counted.notes, rules: $counted.rules, unmeasured_tools: $counted.unmeasured_tools,
       unmeasured: $unmeasured, first_unmeasured: $first_unmeasured,
       package_status: $package, package_first: $package_first, seconds: $seconds}' >> "$out"
   echo "$name: source $source_status, package $package_status, $(jq -c . <<<"$findings"), unmeasured $unmeasured, $seconds s"

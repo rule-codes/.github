@@ -8,8 +8,9 @@
 # branch; state/<platform>.json there holds the heads of the last sweep and each repository's last green commit.
 # No issue is kept for a red repository: post.sh posts the record to rule.codes, which answers what is red.
 #
-# Environment: GH_TOKEN, GITHUB_REPOSITORY, GITHUB_SERVER_URL, GITHUB_RUN_ID, TOOL_SHA, SWIFT_VERSION_LINE,
-# STARTED (the sweep's start, UTC).
+# Environment: GH_TOKEN, GITHUB_REPOSITORY, GITHUB_SERVER_URL, GITHUB_RUN_ID, TOOL_SHA, STARTED (the sweep's
+# start, UTC). The toolchain is each part's toolchain-*.json: the line `swift --version` printed, and the image or
+# runner it ran on. The times of the run's jobs are read from GitHub: when each was queued, started and completed.
 #
 # GAP(rule-codes/rule#11): the engine does not yet write a record per member; this script does.
 set -euo pipefail
@@ -49,20 +50,31 @@ mkdir -p "sweeps/records/$kind" sweeps/state
 state="sweeps/state/$platform.json"
 [ -f "$state" ] || echo '{"heads": {}, "green": {}}' > "$state"
 
+# The toolchain: the first part's that names one.
+cat toolchain-*.json 2>/dev/null | jq -s '.' > toolchains.json || echo '[]' > toolchains.json
+swift=$(jq -r 'map(.swift | select(. != null and . != "")) | first // ""' toolchains.json)
+image=$(jq -r 'map(.image | select(. != null and . != "")) | first // ""' toolchains.json)
+# Each job of the run, with its matrix value as `part` when its name ends in one: "sweep / Part (linux-1)".
+gh api "repos/$repo/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" --paginate \
+  --jq '.jobs[] | {name, queued: .created_at, started: .started_at, completed: .completed_at, conclusion, runner: .runner_name}' \
+  2> jobs.err | jq -s '[.[] | . + {part: (.name | capture("\\((?<p>[^(),]+)\\)$").p // null)}]' > jobs.json \
+  || { echo "::warning::the run's jobs could not be read: $(head -c 300 jobs.err)"; echo '[]' > jobs.json; }
+
 jq -n \
   --arg platform "$platform" --arg run "$run_url" --arg started "$STARTED" --arg finished "$(date -u +%FT%TZ)" \
-  --arg tool "${TOOL_SHA:-}" --arg swift "${SWIFT_VERSION_LINE:-}" \
+  --arg tool "${TOOL_SHA:-}" --arg swift "$swift" --arg image "$image" --slurpfile jobs jobs.json \
   --slurpfile heads heads.json --slurpfile results final.json --slurpfile plan plan.json \
   --argjson partial "$partial" \
   '{platform: $platform, run: $run, started: $started, finished: $finished, partial: $partial,
-    rule: $tool, swift: $swift,
+    rule: $tool, swift: $swift, image: $image, jobs: $jobs[0],
     counts: ($results[0] | group_by(.state) | map({key: .[0].state, value: length}) | from_entries),
     heads: ($heads[0] | map({key: .name, value: .sha}) | from_entries),
     parts: [$plan[0].parts[] | {id, tested: (.tested | length), members: (.members | length), files}],
     results: $results[0]}' > "sweeps/$file"
-# The timings are joined by part.
+# The timings, and the times of the part's job, are joined by part.
 jq --slurpfile timing <(cat timing-*.json 2>/dev/null || true) \
-  '.parts |= map(.id as $id | (. + (($timing | map(select(.part == $id)) | .[0]) // {})) | del(.part))' \
+  '.jobs as $jobs | .parts |= map(.id as $id | (. + (($timing | map(select(.part == $id)) | .[0]) // {}))
+    + (($jobs | map(select(.part == $id)) | .[0] // {}) | {queued, started, completed, conclusion}) | del(.part))' \
   "sweeps/$file" > record.tmp && mv record.tmp "sweeps/$file"
 
 # The lint of the repositories whose head moved: each one's counts. A finding never makes a repository red.

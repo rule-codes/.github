@@ -196,6 +196,8 @@ jobs:
           mkdir -p C:/w && cp work/*.json C:/w/
           .github/sweep/package.sh windows "${{ matrix.part }}" C:/w
           mkdir -p out && cp C:/w/results.jsonl "out/results-${{ matrix.part }}.jsonl" && cp C:/w/timing.json "out/timing-${{ matrix.part }}.json"
+          jq -n -c --arg part "${{ matrix.part }}" --arg swift "$(swift --version 2>&1 | grep -m1 -i 'swift version')" \
+            --arg image "${ImageOS:-windows} ${ImageVersion:-}" '{part: $part, swift: $swift, image: $image}' > "out/toolchain-${{ matrix.part }}.json"
           mkdir -p logs && cp C:/w/logs/*.log logs/
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -238,6 +240,8 @@ jobs:
           swift --version
           .github/sweep/package.sh embedded "${{ matrix.part }}" work
           mkdir -p out && cp work/results.jsonl "out/results-${{ matrix.part }}.jsonl" && cp work/timing.json "out/timing-${{ matrix.part }}.json"
+          jq -n -c --arg part "${{ matrix.part }}" --arg swift "$(swift --version 2>&1 | grep -m1 -i 'swift version')" \
+            --arg image "$EMBEDDED_IMAGE" '{part: $part, swift: $swift, image: $image}' > "out/toolchain-${{ matrix.part }}.json"
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
@@ -260,6 +264,8 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: write
+      # record.sh reads the times of the run's jobs.
+      actions: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Check out the branch sweeps
@@ -284,7 +290,6 @@ jobs:
           STARTED: ${{ needs.heads.outputs.started }}
           SWEEP_PROBE: ${{ inputs.only != '' }}
           SWEEP_PARTIAL: ${{ (inputs.platform == 'windows' && needs.windows.result != 'success') || (inputs.platform == 'embedded' && needs.embedded.result != 'success') }}
-          SWIFT_VERSION_LINE: ${{ inputs.platform == 'embedded' && env.EMBEDDED_IMAGE || 'Swift 6.4 (SwiftyLab/setup-swift)' }}
         run: .github/sweep/record.sh "${{ inputs.platform }}" work
       - name: Push the record
         run: |

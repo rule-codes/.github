@@ -43,15 +43,18 @@ jq -r --arg os "$os" '.[] | select(.platforms != "" and ((.platforms | split(","
 sha() { jq -r --arg n "$1" '.[] | select(.name == $n) | .sha' heads.json; }
 has() { grep -qxF "$2" "state/$1"; }
 
-# say <name> <state> <detail> [tests]: one result, once per repository.
+# say <name> <state> <detail> [tests] [seconds]: one result, once per repository. The seconds are those of its
+# tests: the longest test case of its modules in its chunk's report, or the time of its run alone. Tests of one
+# run overlap, so a test case's time is from its start to its end while others run, and times are not added.
 say() {
   has done "$1" && return 0
   has tested "$1" || return 0
   echo "$1" >> state/done
   jq -n -c --arg name "$1" --arg sha "$(sha "$1")" --arg state "$2" --arg detail "$3" \
-    --arg tests "${4:-}" --arg part "$part" --arg platform "$platform" \
+    --arg tests "${4:-}" --arg seconds "${5:-}" --arg part "$part" --arg platform "$platform" \
     '{name: $name, sha: $sha, state: $state, detail: $detail, part: $part, platform: $platform,
-      tests: (if $tests == "" then null else ($tests | tonumber) end)}' >> results.jsonl
+      tests: (if $tests == "" then null else ($tests | tonumber) end),
+      test_seconds: (if $seconds == "" then null else ($seconds | tonumber) end)}' >> results.jsonl
 }
 
 # The repositories of this part that depend on $1, directly or not.
@@ -184,16 +187,17 @@ done < state/tested
 
 # alone <repository> <modules>: the repository's tests in a run of their own; this run decides its state.
 alone() {
-  local n=$1 modules=$2 log="logs/test-$1.log" t0 status count first
+  local n=$1 modules=$2 log="logs/test-$1.log" t0 status count first seconds
   t0=$(date +%s)
   (cd composed && perl -e 'alarm shift; exec @ARGV' "${SWEEP_TEST_TIMEOUT:-1800}" \
     swift test --skip-build -c "$configuration" --filter "^($modules)\\.") > "$log" 2>&1
   status=$?
   count=$( (grep -E -o 'Test run with [0-9]+ tests?' "$log" | grep -E -o '[0-9]+' | tail -1; \
     grep -E -o 'Executed [0-9]+ tests?' "$log" | grep -E -o '[0-9]+' | tail -1) | awk '{s += $1} END {print s + 0}')
-  echo "$n alone: exit $status, $count tests, $(( $(date +%s) - t0 )) s"
+  seconds=$(( $(date +%s) - t0 ))
+  echo "$n alone: exit $status, $count tests, $seconds s"
   if [ $status -eq 0 ]; then
-    say "$n" green "its tests pass" "$count"
+    say "$n" green "its tests pass" "$count" "$seconds"
     return
   fi
   if [ $status -eq 142 ]; then
@@ -203,7 +207,7 @@ alone() {
       | sed -E 's#^/[^:]*/(packages|fleet)/##' | cut -c1-600)
     [ -n "$first" ] || first="swift test ended with exit status $status: $(tail -1 "$log" | cut -c1-400)"
   fi
-  say "$n" red "a test fails: $first" "$count"
+  say "$n" red "a test fails: $first" "$count" "$seconds"
 }
 
 tests_started=$(date +%s)
@@ -248,14 +252,16 @@ if [ -s state/modmap ]; then
       fi
     fi
   done
-  # Each test case of the reports, XCTest and Swift Testing, counted by module, with its failures.
+  # Each test case of the reports, XCTest and Swift Testing, counted by module, with its failures and the time of
+  # its longest test case.
   cat logs/xunit-*.xml 2>/dev/null | awk '
     /<testcase/ { match($0, /classname="[^"]*"/); c = substr($0, RSTART + 11, RLENGTH - 12); split(c, p, "."); m = p[1];
-                  total[m]++; current = m }
+                  total[m]++; current = m
+                  if (match($0, / time="[0-9.]+"/)) { t = substr($0, RSTART + 7, RLENGTH - 8) + 0; if (t > longest[m]) longest[m] = t } }
     /<failure|<error/ { if (current != "") failed[current]++ }
-    END { for (m in total) print m, total[m], failed[m] + 0 }' > state/xunit
+    END { for (m in total) printf "%s %d %d %d\n", m, total[m], failed[m] + 0, longest[m] + 0.5 }' > state/xunit
   while read -r n modules; do
-    total=0; failed=0; missing=no
+    total=0; failed=0; missing=no; seconds=0
     for m in $(echo "$modules" | tr '|' ' '); do
       line=$(awk -v m="$m" '$1 == m' state/xunit)
       if [ -z "$line" ]; then
@@ -265,10 +271,12 @@ if [ -s state/modmap ]; then
       fi
       total=$((total + $(echo "$line" | awk '{print $2}')))
       failed=$((failed + $(echo "$line" | awk '{print $3}')))
+      longest=$(echo "$line" | awk '{print $4}')
+      [ "$longest" -gt "$seconds" ] && seconds=$longest
     done
     chunk=$(grep -l "^$n " state/chunk-* | head -1)
     if [ $missing = no ] && [ $failed -eq 0 ]; then
-      say "$n" green "its tests pass" "$total"
+      say "$n" green "its tests pass" "$total" "$seconds"
     elif [ $missing = yes ] && [ -f "logs/test-chunk-${chunk##*-}.log" ] && ! grep -qxF "$n" state/reported \
       && ! grep -qxF "$n" state/failing; then
       say "$n" green "its tests pass (its chunk's run, without a report)" "$total"

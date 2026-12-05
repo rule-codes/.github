@@ -285,13 +285,20 @@ jobs:
                 apt-get update -qq && apt-get install -y -qq jq libsqlite3-dev > /dev/null
                 git config --global --add safe.directory "*"
                 swift --version
+                swift --version 2>&1 | grep -m1 -i "swift version" > work/swift.txt
                 .github/sweep/part.sh "${{ matrix.part }}" work /w/tool/rule'
             sudo chown -R "$(id -u):$(id -g)" work
+            image=$(docker image inspect --format '{{index .RepoDigests 0}}' "$SWIFT_IMAGE" 2>/dev/null || echo "$SWIFT_IMAGE")
           else
             sudo xcode-select -s "/Applications/Xcode_${XCODE_VERSION}.app"
             swift --version
+            swift --version 2>&1 | grep -m1 -i "swift version" > work/swift.txt
             .github/sweep/part.sh "${{ matrix.part }}" work "$PWD/tool/rule"
+            image="Xcode $XCODE_VERSION on ${ImageOS:-macos} ${ImageVersion:-}"
           fi
+          # The toolchain of the part, apart from its timings: a part whose build fails writes no timings.
+          jq -n -c --arg part "${{ matrix.part }}" --arg swift "$(cat work/swift.txt 2>/dev/null)" --arg image "$image" \
+            '{part: $part, swift: $swift, image: $image}' > "work/toolchain-${{ matrix.part }}.json"
           jq -r '"\(.state)\t\(.name)\t\(.detail[0:200])"' work/results.jsonl | sort
           [ -f work/timing.json ] && cp work/timing.json "work/timing-${{ matrix.part }}.json"
           cp work/results.jsonl "work/results-${{ matrix.part }}.jsonl"
@@ -302,6 +309,7 @@ jobs:
           path: |
             work/results-*.jsonl
             work/timing-*.json
+            work/toolchain-*.json
           if-no-files-found: ignore
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -367,6 +375,8 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: write
+      # record.sh reads the times of the run's jobs.
+      actions: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Check out the branch sweeps
