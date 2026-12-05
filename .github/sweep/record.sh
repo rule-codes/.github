@@ -1,17 +1,15 @@
 #!/usr/bin/env bash
 # record.sh <platform> <work directory>
 #
-# Writes the record of one sweep and keeps one issue for each red repository.
+# Writes the record of one sweep.
 #
 # The work directory holds heads.json, plan.json, the results-*.jsonl and timing-*.json of the parts, and a
 # checkout of the branch `sweeps` in ./sweeps. The record is records/<platform>/<time>-<run>.json on that
 # branch; state/<platform>.json there holds the heads of the last sweep and each repository's last green commit.
-# An issue is titled "<repository> is red on <Platform>" and labelled "sweep: <platform>". A red repository's
-# issue is opened or brought up to date; a green repository's open issue is closed. A repository that was not
-# run, not built or excepted leaves its issue as it is.
+# No issue is kept for a red repository: post.sh posts the record to rule.codes, which answers what is red.
 #
 # Environment: GH_TOKEN, GITHUB_REPOSITORY, GITHUB_SERVER_URL, GITHUB_RUN_ID, TOOL_SHA, SWIFT_VERSION_LINE,
-# STARTED (the sweep's start, UTC), SWEEP_RECORD ("false" writes the record file but touches no issue).
+# STARTED (the sweep's start, UTC).
 #
 # GAP(rule-codes/rule#11): the engine does not yet write a record per member; this script does.
 set -euo pipefail
@@ -33,7 +31,7 @@ stamp=$(date -u +%Y-%m-%dT%H%M%SZ)
 kind=$platform
 [ "${SWEEP_PROBE:-false}" = "true" ] && kind="$platform-probe"
 # A sweep in which a part was cancelled or got no runner keeps what its other parts found: their green and red
-# repositories change the state and the issues. It leaves the heads of the last complete sweep in the state, so the
+# repositories change the state. It leaves the heads of the last complete sweep in the state, so the
 # next sweep does not end early, and its record says partial.
 partial=${SWEEP_PARTIAL:-false}
 file="records/$kind/$stamp-$GITHUB_RUN_ID.json"
@@ -102,55 +100,3 @@ echo "counts: $(jq -c .counts "sweeps/$file")"
   echo "Red:"
   jq -r '.[] | select(.state == "red") | "- `\(.name)`: \(.detail | .[0:300])"' final.json
 } >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
-
-[ "${SWEEP_RECORD:-true}" = "true" ] || exit 0
-
-# ---- issues
-
-label="sweep: $platform"
-gh label create "$label" -R "$repo" --color B60205 --description "Red in the $Platform sweep of the fleet" 2>/dev/null || true
-gh issue list -R "$repo" --label "$label" --state open --limit 1000 --json number,title > open.json
-
-blob="$GITHUB_SERVER_URL/$repo/blob/sweeps/$file"
-jq -c '.[] | select(.state == "red" or .state == "green")' final.json | while read -r r; do
-  name=$(jq -r .name <<<"$r")
-  state=$(jq -r .state <<<"$r")
-  sha=$(jq -r .sha <<<"$r")
-  title="$name is red on $Platform"
-  number=$(jq -r --arg t "$title" '.[] | select(.title == $t) | .number' open.json | head -1)
-  if [ "$state" = green ]; then
-    if [ -n "$number" ]; then
-      gh issue close "$number" -R "$repo" --comment \
-        "Green again on $Platform at [\`${sha:0:7}\`](https://github.com/rule-codes/$name/commit/$sha), in the sweep $run_url ([record]($blob))." >/dev/null
-      echo "closed #$number ($name)"
-    fi
-    continue
-  fi
-  detail=$(jq -r .detail <<<"$r")
-  part=$(jq -r .part <<<"$r")
-  green=$(jq -r --arg n "$name" '.green[$n] // empty | "[`\(.sha[0:7])`](https://github.com/rule-codes/'"$name"'/commit/\(.sha)), in the sweep \(.run)"' previous-state.json)
-  [ -n "$green" ] || green="none is recorded: no earlier $Platform sweep found this repository green"
-  body=$(cat <<EOF
-**\`$name\`** is red on $Platform in the sweep that started at $STARTED, at commit [\`${sha:0:7}\`](https://github.com/rule-codes/$name/commit/$sha).
-
-**First error:**
-
-\`\`\`
-$detail
-\`\`\`
-
-**Last green commit:** $green.
-
-The sweep: $run_url (part \`$part\`; its logs are the artifact \`logs-$part\`). The record: [$file]($blob).
-
-This issue is written by the sweep. It is brought up to date while \`$name\` is red, and closed by the first sweep that finds it green.
-EOF
-)
-  if [ -n "$number" ]; then
-    gh issue edit "$number" -R "$repo" --body "$body" >/dev/null
-    echo "updated #$number ($name)"
-  else
-    gh issue create -R "$repo" --title "$title" --label "$label" --body "$body" >/dev/null
-    echo "opened: $title"
-  fi
-done

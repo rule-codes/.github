@@ -2,7 +2,7 @@ name: sweep-linux-default
 
 # Once a day, the fleet at its newest heads on Linux, with each repository's default traits only: the configuration
 # a consumer that asks for no traits gets.
-# sweep.yml says what a sweep does; its record and issues are those of the platform linux-default.
+# sweep.yml says what a sweep does; its record is that of the platform linux-default.
 
 on:
   # rule.codes starts census's reader after each push and every hour; each run of it that ends starts this sweep
@@ -23,7 +23,6 @@ concurrency:
 
 permissions:
   contents: write
-  issues: write
 
 jobs:
   sweep:

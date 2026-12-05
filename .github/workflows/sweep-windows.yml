@@ -15,10 +15,6 @@ on:
         description: Build only these repositories (separated by spaces); empty is the whole fleet.
         type: string
         default: ""
-      record:
-        description: Open and close issues. The record file is written in every case.
-        type: boolean
-        default: true
       force:
         description: Sweep even when no head moved since the last sweep.
         type: boolean
@@ -30,7 +26,6 @@ concurrency:
 
 permissions:
   contents: write
-  issues: write
 
 jobs:
   sweep:
@@ -43,7 +38,6 @@ jobs:
       budget: 30000
       most: 40
       only: ${{ inputs.only || '' }}
-      record: ${{ inputs.record != false }}
       force: ${{ inputs.force || false }}
       # Once a day, from 01:00 UTC: a start after a push sweeps only then, and 20 hours or more after the last.
       every: 20

@@ -6,15 +6,15 @@ name: sweep
 # part tests some repositories of one layer group and holds everything they depend on, with those tests off.
 #
 # The jobs: `heads` reads every head once and plans the parts; `tool` builds rule; `part` builds and tests one
-# part at exactly those heads; `record` writes the record to the branch `sweeps` and keeps one issue for each red
-# repository. The callers (sweep-linux.yml, sweep-macos.yml) hold the triggers and the one-at-a-time group.
+# part at exactly those heads; `record` writes the record to the branch `sweeps` and posts it to
+# rule.codes. The callers (sweep-linux.yml, sweep-macos.yml) hold the triggers and the one-at-a-time group.
 # The scripts are in .github/sweep.
 
 on:
   workflow_call:
     inputs:
       platform:
-        description: The name of the record and of the issues, such as linux, macos or linux-release.
+        description: The name of the record, such as linux, macos or linux-release.
         type: string
         required: true
       os:
@@ -53,10 +53,6 @@ on:
         description: Test only these repositories (separated by spaces); empty is the whole fleet.
         type: string
         default: ""
-      record:
-        description: Open and close issues. The record file is written in every case.
-        type: boolean
-        default: true
       force:
         description: Sweep even when no head moved since the last sweep.
         type: boolean
@@ -371,7 +367,6 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: write
-      issues: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Check out the branch sweeps
@@ -395,12 +390,11 @@ jobs:
           pattern: lint-*
           path: work
           merge-multiple: true
-      - name: Write the record and the issues
+      - name: Write the record
         env:
           GH_TOKEN: ${{ github.token }}
           TOOL_SHA: ${{ needs.tool.outputs.sha }}
           STARTED: ${{ needs.heads.outputs.started }}
-          SWEEP_RECORD: ${{ inputs.record && inputs.only == '' }}
           SWEEP_PROBE: ${{ inputs.only != '' }}
           # A part that was cancelled or got no runner makes the sweep partial: record.sh says what that changes.
           SWEEP_PARTIAL: ${{ needs.part.result != 'success' || needs.tool.result != 'success' }}

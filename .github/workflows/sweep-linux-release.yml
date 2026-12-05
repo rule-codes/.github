@@ -1,7 +1,7 @@
 name: sweep-linux-release
 
 # Once a day, the fleet at its newest heads on Linux, in the release configuration.
-# sweep.yml says what a sweep does; its record and issues are those of the platform linux-release.
+# sweep.yml says what a sweep does; its record is that of the platform linux-release.
 
 on:
   # rule.codes starts census's reader after each push and every hour; each run of it that ends starts this sweep
@@ -22,7 +22,6 @@ concurrency:
 
 permissions:
   contents: write
-  issues: write
 
 jobs:
   sweep:
