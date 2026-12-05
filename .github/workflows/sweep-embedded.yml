@@ -1,7 +1,7 @@
 name: sweep-embedded
 
 # The fleet at its newest heads on Embedded, once a day. sweep-daily.yml says what a daily sweep does. One sweep at a
-# time: a sweep that starts while one runs waits, and a newer one replaces it while it waits.
+# time: a sweep that census's run starts while an earlier one goes ends at once (sweep-start.yml).
 
 on:
   # rule.codes starts census's reader after each push and every hour; each run of it that ends starts this sweep
@@ -20,18 +20,22 @@ on:
         type: boolean
         default: false
 
-concurrency:
-  group: sweep-embedded
-  cancel-in-progress: false
-
 permissions:
   contents: write
   actions: read
 
 jobs:
-  sweep:
-    # Only after a run of census that succeeded: a run cancelled because a newer one waits starts nothing.
+  start:
+    # Only after a run of census that succeeded, and only when no earlier run of this sweep is still going.
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    uses: ./.github/workflows/sweep-start.yml
+  sweep:
+    needs: start
+    if: needs.start.outputs.start == 'true'
+    # One sweep at a time; a sweep started by hand while one goes waits here.
+    concurrency:
+      group: sweep-embedded
+      cancel-in-progress: false
     uses: ./.github/workflows/sweep-daily.yml
     secrets: inherit
     with:

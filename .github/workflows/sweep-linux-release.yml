@@ -16,18 +16,22 @@ on:
         type: boolean
         default: false
 
-concurrency:
-  group: sweep-linux-release
-  cancel-in-progress: false
-
 permissions:
   contents: write
   actions: read
 
 jobs:
-  sweep:
-    # Only after a run of census that succeeded: a run cancelled because a newer one waits starts nothing.
+  start:
+    # Only after a run of census that succeeded, and only when no earlier run of this sweep is still going.
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    uses: ./.github/workflows/sweep-start.yml
+  sweep:
+    needs: start
+    if: needs.start.outputs.start == 'true'
+    # One sweep at a time; a sweep started by hand while one goes waits here.
+    concurrency:
+      group: sweep-linux-release
+      cancel-in-progress: false
     uses: ./.github/workflows/sweep.yml
     secrets: inherit
     with:

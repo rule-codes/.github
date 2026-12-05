@@ -1,0 +1,44 @@
+name: sweep-start
+
+# Whether a sweep that census's run started goes on: only when no earlier run of the same sweep is still going
+# (Coen, 5 December 2026, rule-codes/census#11: "Sweeps less often"). A start while one goes ends here, and the next
+# run of census, after a push or within the hour, starts the sweep again once that one has ended. So a platform's
+# sweeps never queue behind each other, and each one finishes. A sweep started by hand always goes on: it waits in
+# its caller's one-at-a-time group.
+
+on:
+  workflow_call:
+    outputs:
+      start:
+        description: true when the sweep goes on.
+        value: ${{ jobs.start.outputs.start }}
+
+permissions:
+  actions: read
+
+jobs:
+  start:
+    name: Start
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      start: ${{ steps.start.outputs.start }}
+    steps:
+      - id: start
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash -euo pipefail {0}
+        run: |
+          start=true
+          if [ "${{ github.event_name }}" = workflow_run ]; then
+            # An earlier run that has not completed, whatever it waits for: a runner, its group, or its own start.
+            # Of two runs that start at once, the earlier goes on and the later ends.
+            going=$(gh run list -R "${{ github.repository }}" --workflow "${{ github.workflow }}" --limit 50 \
+              --json databaseId,status,url \
+              --jq '[.[] | select(.databaseId < ${{ github.run_id }} and .status != "completed")] | map(.url) | join(" ")')
+            if [ -n "$going" ]; then
+              start=false
+              echo "An earlier ${{ github.workflow }} is still going: $going. The next run of census starts this sweep again."
+            fi
+          fi
+          echo "start=$start" >> "$GITHUB_OUTPUT"

@@ -2,9 +2,9 @@ name: sweep-macos
 
 # The fleet at its newest heads on macOS. sweep.yml says what a sweep does.
 #
-# One sweep at a time: a sweep that starts while one runs waits, and a newer one replaces it while it waits, so
-# many pushes in a short time make one sweep over the newest heads. A sweep whose heads equal the last sweep's
-# ends after reading them.
+# One sweep at a time: a sweep that census's run starts while an earlier one goes ends at once (sweep-start.yml),
+# and the next run of census starts it again, over the newest heads, once that one has ended. A sweep whose heads
+# equal the last sweep's ends after reading them.
 
 on:
   # rule.codes starts census's reader after each push and every hour; each run of it that ends starts this sweep
@@ -23,18 +23,22 @@ on:
         type: boolean
         default: false
 
-concurrency:
-  group: sweep-macos
-  cancel-in-progress: false
-
 permissions:
   contents: write
   actions: read
 
 jobs:
-  sweep:
-    # Only after a run of census that succeeded: a run cancelled because a newer one waits starts nothing.
+  start:
+    # Only after a run of census that succeeded, and only when no earlier run of this sweep is still going.
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    uses: ./.github/workflows/sweep-start.yml
+  sweep:
+    needs: start
+    if: needs.start.outputs.start == 'true'
+    # One sweep at a time; a sweep started by hand while one goes waits here.
+    concurrency:
+      group: sweep-macos
+      cancel-in-progress: false
     uses: ./.github/workflows/sweep.yml
     secrets: inherit
     with:
@@ -49,3 +53,5 @@ jobs:
       untraited: numeric
       only: ${{ inputs.only || '' }}
       force: ${{ inputs.force || false }}
+      # At most four a day (rule-codes/census#11): a start after a push sweeps only 6 hours or more after the last.
+      every: 6
