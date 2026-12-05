@@ -349,6 +349,14 @@ jobs:
         with:
           name: rule
           path: tool
+      # The tools rule's source lint fetches and builds (rule#31, rule#32), kept across sweeps for each commit of rule.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/rule/source-tools
+          key: rule-source-tools-${{ needs.tool.outputs.sha }}-${{ matrix.shard }}
+          restore-keys: |
+            rule-source-tools-${{ needs.tool.outputs.sha }}-
+            rule-source-tools-
       - name: Lint
         run: |
           chmod +x tool/rule .github/sweep/*.sh
