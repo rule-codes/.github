@@ -13,5 +13,7 @@ for attempt in 1 2 3 4; do
   fi
   sleep $((attempt * 5))
 done
+# A failed last attempt leaves an empty .git, which a caller would take for a checkout.
+rm -rf "$dir"
 echo "cannot fetch rule-codes/$2 at $3" >&2
 exit 1
