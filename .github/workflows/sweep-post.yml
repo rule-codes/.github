@@ -1,0 +1,41 @@
+# Posts sweep records from the branch `sweeps` to rule.codes again, oldest first: after rule.codes missed a post,
+# or to load the records written before it took them. A record posted twice changes nothing there, and an earlier
+# record never replaces a later one. The run prints one line per record and fails when rule.codes did not take one.
+
+name: Post sweep records
+
+on:
+  workflow_dispatch:
+    inputs:
+      records:
+        description: The records to post, as a glob under records/ on the branch sweeps.
+        type: string
+        default: "*/*.json"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sweep-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    name: Post
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check out the branch sweeps
+        run: git fetch -q origin sweeps && git worktree add -q work/sweeps origin/sweeps
+      - name: Post the records
+        env:
+          CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
+          RECORDS: ${{ inputs.records }}
+          POST_STRICT: true
+        run: |
+          shopt -s nullglob
+          # Oldest first by the time in each record's name, whatever its platform.
+          mapfile -t records < <(for record in work/sweeps/records/$RECORDS; do echo "$(basename "$record") $record"; done | sort | cut -d' ' -f2-)
+          echo "${#records[@]} records"
+          .github/sweep/post.sh "${records[@]}"

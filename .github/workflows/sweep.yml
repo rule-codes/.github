@@ -418,3 +418,7 @@ jobs:
             sleep $((attempt * 3))
           done
           exit 1
+      - name: Post the record to rule.codes
+        env:
+          CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
+        run: .github/sweep/post.sh work/sweeps/records/*/*-${{ github.run_id }}.json
