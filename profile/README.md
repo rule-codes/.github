@@ -69,7 +69,7 @@ By id. Where a lint rule states the whole rule, only its name is given.
 | Id | Stated by the lint rule |
 |---|---|
 | I1 targets | `stratum target` (a position in a stack is never a target), `empty target` |
-| I2 platform glue | `platform framework import`. The adapter holds no general logic; whatever is general moves down. A library whose own model is the framework is a composition. |
+| I2 platform glue | `platform framework import`. The adapter holds no general logic; whatever is general moves down. A library whose own model is the framework is a composition. A target whose code needs two platform frameworks at once is named for both (`Motion SwiftUI AppKit`). |
 | I3 Foundation | `foundation import`, `architecture foundation type`, `foundation integration leaf target`. A glue target handed a Foundation type by a framework's API keeps it at that edge. |
 | I4 products | `no primary target`, `product name` |
 | I5 Test Support | `test support dependency`. It holds what other packages' tests need: builders, invented fixtures as values, the package's laws as functions. A helper copied into two packages' tests belongs in the Test Support of the package it exercises. |
