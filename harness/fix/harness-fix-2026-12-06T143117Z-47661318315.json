@@ -1,0 +1,2820 @@
+{
+  "tool": "fix",
+  "started": "2026-12-06T14:31:17Z",
+  "finished": "2026-12-06T17:46:23Z",
+  "rule": "fc0086aa1f39eb4d46e23e8bfd5fba0662e74f4c",
+  "run": "https://github.com/rule-codes/.github/actions/runs/47661318315",
+  "totals": {
+    "repositories": 127,
+    "kept": 43,
+    "discarded": 18,
+    "unchanged": 66,
+    "before": 2176,
+    "after": 1791
+  },
+  "repositories": [
+    {
+      "name": "logic",
+      "sha": "7e2472d1c8a4e1c249c16dbe02a4d0f023677b02",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "loss",
+      "sha": "4e0998c1de60109a2daef12ae0cc8c4f30753807",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "machine",
+      "sha": "a263352443544de4eb18137ab14e1c0b188fd730",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "discarded",
+      "reason": "notbuilt: it depends on store, whose sources do not compile",
+      "before": 18,
+      "after": 18,
+      "tried": 16,
+      "state": "notbuilt",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 7,
+        "swift-linter forwarder": 11
+      },
+      "rules_after": {
+        "swift-format format": 7,
+        "swift-linter forwarder": 11
+      }
+    },
+    {
+      "name": "magnitude",
+      "sha": "7631f6223f05c0dc910a86b3b4438605ff5f7b4e",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 2,
+      "after": 2,
+      "tried": 2,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter forwarder": 2
+      },
+      "rules_after": {
+        "swift-linter forwarder": 2
+      }
+    },
+    {
+      "name": "manifest",
+      "sha": "2d93e781b1e90d6ede8c091503a65d549bdeccfb",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 2,
+      "after": 2,
+      "tried": 2,
+      "state": "notbuilt",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter raw concept": 2
+      },
+      "rules_after": {
+        "swift-linter raw concept": 2
+      }
+    },
+    {
+      "name": "map",
+      "sha": "db9150a36ef973751d3a937b7991c973c2f579b6",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "mass",
+      "sha": "3347fec952c82cf3fa618898fc2f1e00d482d781",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "matrix",
+      "sha": "1872333ec740a646ba725a85786617bda650c508",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 55,
+      "after": 2,
+      "tried": 2,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 55
+      },
+      "rules_after": {
+        "swift-format format": 2
+      }
+    },
+    {
+      "name": "memory",
+      "sha": "d7e68ee1d0e5c46032506040dee386531cd99ebd",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "discarded",
+      "reason": "red: its sources do not compile: memory/Sources/Memory Inline/Absorbed swift-memory-inline/Memory.Inline.swift:11:14: error: the '@_rawLayout' attribute is experimental",
+      "before": 152,
+      "after": 152,
+      "tried": 126,
+      "state": "red",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 13,
+        "swift-linter bitpattern rawvalue chain": 8,
+        "swift-linter canonical settings tail": 1,
+        "swift-linter comment in source": 3,
+        "swift-linter compound suite name": 7,
+        "swift-linter counter loop iteration": 5,
+        "swift-linter do throws for typed catch": 5,
+        "swift-linter extension file naming": 7,
+        "swift-linter file name nested path": 1,
+        "swift-linter forwarder": 33,
+        "swift-linter int public parameter": 3,
+        "swift-linter minimal type body": 3,
+        "swift-linter pointer advanced by": 5,
+        "swift-linter raw value access": 26,
+        "swift-linter single type per file": 1,
+        "swift-linter test support dependency": 1,
+        "swift-linter test target naming": 12,
+        "swift-linter try optional": 2,
+        "swift-linter unchecked sendable categorization": 1,
+        "swift-linter unchecked sendable without reason": 6,
+        "swift-linter unsafe storage visibility": 1,
+        "swiftlint explicit_init": 7,
+        "swiftlint redundant_void_return": 1
+      },
+      "rules_after": {
+        "swift-format format": 13,
+        "swift-linter bitpattern rawvalue chain": 8,
+        "swift-linter canonical settings tail": 1,
+        "swift-linter comment in source": 3,
+        "swift-linter compound suite name": 7,
+        "swift-linter counter loop iteration": 5,
+        "swift-linter do throws for typed catch": 5,
+        "swift-linter extension file naming": 7,
+        "swift-linter file name nested path": 1,
+        "swift-linter forwarder": 33,
+        "swift-linter int public parameter": 3,
+        "swift-linter minimal type body": 3,
+        "swift-linter pointer advanced by": 5,
+        "swift-linter raw value access": 26,
+        "swift-linter single type per file": 1,
+        "swift-linter test support dependency": 1,
+        "swift-linter test target naming": 12,
+        "swift-linter try optional": 2,
+        "swift-linter unchecked sendable categorization": 1,
+        "swift-linter unchecked sendable without reason": 6,
+        "swift-linter unsafe storage visibility": 1,
+        "swiftlint explicit_init": 7,
+        "swiftlint redundant_void_return": 1
+      }
+    },
+    {
+      "name": "mesh",
+      "sha": "c5fb12aa988e72fbcf7d01084eda29a8f21e8207",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 49,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 49
+      },
+      "rules_after": {
+        "swift-format format": 1
+      }
+    },
+    {
+      "name": "modulus",
+      "sha": "e8f6edeb5681cd4a4264c2391e79cfa00d7778c3",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "moment",
+      "sha": "ce0dea87cb094687eaeb3dc9b1c5333488f3159b",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "multiplication",
+      "sha": "bde5c9d9ce9d22705732495501b429808208c333",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 6,
+      "after": 6,
+      "tried": 6,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter counter loop iteration": 4,
+        "swift-linter do throws for typed catch": 2
+      },
+      "rules_after": {
+        "swift-linter counter loop iteration": 4,
+        "swift-linter do throws for typed catch": 2
+      }
+    },
+    {
+      "name": "navigation",
+      "sha": "84816d1c9bcbc699ed22329d5eb406088504ed2c",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "noise",
+      "sha": "076e8cce3227543b5f0e8a25e9349abc154ece4a",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 9,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 8,
+        "swift-linter forwarder": 1
+      },
+      "rules_after": {
+        "swift-linter forwarder": 1
+      }
+    },
+    {
+      "name": "numeric",
+      "sha": "6bf802927c3ad0308520e7e194b65731cb5cbd68",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built; its tests are an exception of the platform",
+      "before": 37,
+      "after": 36,
+      "tried": 36,
+      "state": "excepted",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 17,
+        "swift-linter canonical settings tail": 1,
+        "swift-linter compound suite name": 3,
+        "swift-linter extension file naming": 4,
+        "swift-linter forwarder": 9,
+        "swift-linter path name grammar": 1,
+        "swift-linter test target naming": 2
+      },
+      "rules_after": {
+        "swift-format format": 17,
+        "swift-linter compound suite name": 3,
+        "swift-linter extension file naming": 4,
+        "swift-linter forwarder": 9,
+        "swift-linter path name grammar": 1,
+        "swift-linter test target naming": 2
+      }
+    },
+    {
+      "name": "observer",
+      "sha": "b7805a2e510f26d1c2d8108ed72472fd054079cf",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 1,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-format format": 1
+      },
+      "rules_after": {}
+    },
+    {
+      "name": "operation",
+      "sha": "cc5235ef97b7d94386d5cdc571e2023b3f218169",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 37,
+      "after": 36,
+      "tried": 36,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-linter compound type name": 7,
+        "swift-linter count minus one": 2,
+        "swift-linter file name nested path": 1,
+        "swift-linter forwarder": 13,
+        "swift-linter minimal type body": 10,
+        "swift-linter untyped throws": 4
+      },
+      "rules_after": {
+        "swift-linter compound type name": 7,
+        "swift-linter count minus one": 2,
+        "swift-linter forwarder": 13,
+        "swift-linter minimal type body": 10,
+        "swift-linter untyped throws": 4
+      }
+    },
+    {
+      "name": "optic",
+      "sha": "ae2ffc1b6ed80b1747171da8aea931ff5dc2ed9a",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 139,
+      "after": 113,
+      "tried": 113,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 20,
+        "swift-linter compound suite name": 44,
+        "swift-linter compound type name": 19,
+        "swift-linter do throws for typed catch": 6,
+        "swift-linter extension file naming": 7,
+        "swift-linter extension noncopyable constraint": 4,
+        "swift-linter forwarder": 13,
+        "swift-linter int public parameter": 1,
+        "swift-linter raw value access": 1,
+        "swift-linter test function naming": 5,
+        "swift-linter unification typealias": 6,
+        "swift-linter unlabeled lifecycle closure": 5,
+        "swift-linter untyped throws": 1,
+        "swiftlint explicit_init": 5,
+        "swiftlint modifier_order": 1,
+        "swiftlint syntactic_sugar": 1
+      },
+      "rules_after": {
+        "swift-linter compound suite name": 44,
+        "swift-linter compound type name": 19,
+        "swift-linter do throws for typed catch": 6,
+        "swift-linter extension file naming": 7,
+        "swift-linter extension noncopyable constraint": 4,
+        "swift-linter forwarder": 13,
+        "swift-linter int public parameter": 1,
+        "swift-linter raw value access": 1,
+        "swift-linter test function naming": 5,
+        "swift-linter unification typealias": 6,
+        "swift-linter unlabeled lifecycle closure": 5,
+        "swift-linter untyped throws": 1,
+        "swiftlint syntactic_sugar": 1
+      }
+    },
+    {
+      "name": "order",
+      "sha": "d81d79c41a3dc34593c243ccd914f06a1b80f805",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 8,
+      "after": 8,
+      "tried": 8,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter compound suite name": 4,
+        "swift-linter extension file naming": 3,
+        "swift-linter test target naming": 1
+      },
+      "rules_after": {
+        "swift-linter compound suite name": 4,
+        "swift-linter extension file naming": 3,
+        "swift-linter test target naming": 1
+      }
+    },
+    {
+      "name": "ordinal",
+      "sha": "c650b15721f176d473c3a06539d0e638b2460661",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 27,
+      "after": 24,
+      "tried": 24,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 3,
+        "swift-linter canonical settings tail": 1,
+        "swift-linter compound suite name": 1,
+        "swift-linter count minus one": 1,
+        "swift-linter extension file naming": 8,
+        "swift-linter forwarder": 3,
+        "swift-linter test target naming": 3,
+        "swift-linter try optional": 7
+      },
+      "rules_after": {
+        "swift-linter canonical settings tail": 1,
+        "swift-linter compound suite name": 1,
+        "swift-linter count minus one": 1,
+        "swift-linter extension file naming": 8,
+        "swift-linter forwarder": 3,
+        "swift-linter test target naming": 3,
+        "swift-linter try optional": 7
+      }
+    },
+    {
+      "name": "orthant",
+      "sha": "26b460641a758637c9bed2cb9b628eb04a976d97",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 2,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 2
+      },
+      "rules_after": {}
+    },
+    {
+      "name": "orthotope",
+      "sha": "d42614ad2f411e111adb4d86a2544ec9ce1be20b",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 2,
+      "after": 2,
+      "tried": 2,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter forwarder": 2
+      },
+      "rules_after": {
+        "swift-linter forwarder": 2
+      }
+    },
+    {
+      "name": "ownership",
+      "sha": "e0ad67618b04f014d7fbe3b0539fb3f860452e31",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 40,
+      "after": 39,
+      "tried": 39,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-format format": 27,
+        "swift-linter compound suite name": 1,
+        "swift-linter counter loop iteration": 1,
+        "swift-linter forwarder": 1,
+        "swift-linter hoisted name underscore": 1,
+        "swift-linter unchecked sendable without reason": 7,
+        "swift-linter unconditional unchecked sendable": 2
+      },
+      "rules_after": {
+        "swift-format format": 26,
+        "swift-linter compound suite name": 1,
+        "swift-linter counter loop iteration": 1,
+        "swift-linter forwarder": 1,
+        "swift-linter hoisted name underscore": 1,
+        "swift-linter unchecked sendable without reason": 7,
+        "swift-linter unconditional unchecked sendable": 2
+      }
+    },
+    {
+      "name": "package",
+      "sha": "6cef3adf637d592815ded7ed59d67808f4e7ac0b",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 3,
+      "after": 2,
+      "tried": 2,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 1,
+        "swift-linter forwarder": 2
+      },
+      "rules_after": {
+        "swift-linter forwarder": 2
+      }
+    },
+    {
+      "name": "pair",
+      "sha": "b59c7614b2fb1605085bb095b25689c7565537a2",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 3,
+      "after": 3,
+      "tried": 3,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter extension file naming": 2,
+        "swiftlint swift_error_qualification": 1
+      },
+      "rules_after": {
+        "swift-linter extension file naming": 2,
+        "swiftlint swift_error_qualification": 1
+      }
+    },
+    {
+      "name": "parity",
+      "sha": "8299c5a1865b0cd74cdca43a0e3096a002df2036",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "parser",
+      "sha": "fbad3b4c6f1144f99c12c531bbdbec211b65b3e5",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "discarded",
+      "reason": "red: its sources do not compile: parser/Sources/Parser/Choice/Parser.Optionally.swift:8:35: error: type 'Wrapped.Input' does not conform to protocol 'Copyable'",
+      "before": 297,
+      "after": 297,
+      "tried": 280,
+      "state": "red",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 2,
+        "swift-linter bitpattern rawvalue chain": 6,
+        "swift-linter comment in source": 3,
+        "swift-linter compound identifier": 3,
+        "swift-linter compound suite name": 5,
+        "swift-linter compound type name": 11,
+        "swift-linter do throws for typed catch": 11,
+        "swift-linter extension file naming": 12,
+        "swift-linter forwarder": 59,
+        "swift-linter int public parameter": 1,
+        "swift-linter minimal type body": 75,
+        "swift-linter path name grammar": 6,
+        "swift-linter single type per file": 6,
+        "swift-linter swift protocol qualification": 1,
+        "swift-linter test target naming": 28,
+        "swift-linter try optional": 2,
+        "swift-linter unchecked sendable without reason": 1,
+        "swift-linter unlabeled lifecycle closure": 7,
+        "swift-linter untraited partial dependency": 1,
+        "swift-linter untyped throws": 8,
+        "swift-linter zero or one literal": 2,
+        "swiftlint multiple_closures_with_trailing_closure": 20,
+        "swiftlint swift_error_qualification": 19,
+        "swiftlint syntactic_sugar": 5,
+        "swiftlint unneeded_parentheses_in_closure_argument": 2,
+        "swiftlint unused_closure_parameter": 1
+      },
+      "rules_after": {
+        "swift-format format": 2,
+        "swift-linter bitpattern rawvalue chain": 6,
+        "swift-linter comment in source": 3,
+        "swift-linter compound identifier": 3,
+        "swift-linter compound suite name": 5,
+        "swift-linter compound type name": 11,
+        "swift-linter do throws for typed catch": 11,
+        "swift-linter extension file naming": 12,
+        "swift-linter forwarder": 59,
+        "swift-linter int public parameter": 1,
+        "swift-linter minimal type body": 75,
+        "swift-linter path name grammar": 6,
+        "swift-linter single type per file": 6,
+        "swift-linter swift protocol qualification": 1,
+        "swift-linter test target naming": 28,
+        "swift-linter try optional": 2,
+        "swift-linter unchecked sendable without reason": 1,
+        "swift-linter unlabeled lifecycle closure": 7,
+        "swift-linter untraited partial dependency": 1,
+        "swift-linter untyped throws": 8,
+        "swift-linter zero or one literal": 2,
+        "swiftlint multiple_closures_with_trailing_closure": 20,
+        "swiftlint swift_error_qualification": 19,
+        "swiftlint syntactic_sugar": 5,
+        "swiftlint unneeded_parentheses_in_closure_argument": 2,
+        "swiftlint unused_closure_parameter": 1
+      }
+    },
+    {
+      "name": "parser-machine",
+      "sha": "e1f619035c13515803703cd3564c7e4e0834e618",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "notbuilt",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "path",
+      "sha": "8cad7065734c4ea9e7106053f5c23ec9d991ecf3",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 37,
+      "after": 37,
+      "tried": 37,
+      "state": "notbuilt",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-format format": 26,
+        "swift-linter forwarder": 11
+      },
+      "rules_after": {
+        "swift-format format": 26,
+        "swift-linter forwarder": 11
+      }
+    },
+    {
+      "name": "percent",
+      "sha": "4859df4800108012d8117c9e0b7486fac609d26d",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "pitch",
+      "sha": "925b4d7dae4a8d996bee66a224beef8e2dbf1a84",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 7,
+      "after": 6,
+      "tried": 6,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-format format": 1,
+        "swift-linter forwarder": 6
+      },
+      "rules_after": {
+        "swift-linter forwarder": 6
+      }
+    },
+    {
+      "name": "pixel",
+      "sha": "12e0703b6b6feb9e69f1459ee973dfebc2ce68b6",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "point",
+      "sha": "f650beb2da1c9621ca7d15fe96e2e58c127d801e",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 7,
+      "after": 6,
+      "tried": 6,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-format format": 1,
+        "swift-linter extension file naming": 2,
+        "swift-linter forwarder": 3,
+        "swift-linter test target naming": 1
+      },
+      "rules_after": {
+        "swift-linter extension file naming": 2,
+        "swift-linter forwarder": 3,
+        "swift-linter test target naming": 1
+      }
+    },
+    {
+      "name": "polarity",
+      "sha": "15b0d518537573ecf3bff4b8a8ca09a4857039a3",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 1,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter compound suite name": 1
+      },
+      "rules_after": {
+        "swift-linter compound suite name": 1
+      }
+    },
+    {
+      "name": "polygon",
+      "sha": "d8822b1a1f67debf8bfcf9fdff0876a8c98b79da",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 2,
+      "after": 2,
+      "tried": 2,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter forwarder": 2
+      },
+      "rules_after": {
+        "swift-linter forwarder": 2
+      }
+    },
+    {
+      "name": "pool",
+      "sha": "32cd3ebcecaef7a5913f78c44da0035d0fc7ce35",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "discarded",
+      "reason": "notbuilt: it depends on store, whose sources do not compile",
+      "before": 1,
+      "after": 1,
+      "tried": 0,
+      "state": "notbuilt",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-format format": 1
+      },
+      "rules_after": {
+        "swift-format format": 1
+      }
+    },
+    {
+      "name": "power",
+      "sha": "0f070a3d78428d91982d64b7d6f57e2f6d898a3e",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "predicate",
+      "sha": "1ad79c84a11a7c08e2f10986dbcfdeddfc292b21",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 37,
+      "after": 12,
+      "tried": 12,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-format format": 25,
+        "swift-linter forwarder": 8,
+        "swift-linter test target naming": 4
+      },
+      "rules_after": {
+        "swift-linter forwarder": 8,
+        "swift-linter test target naming": 4
+      }
+    },
+    {
+      "name": "pressure",
+      "sha": "d51019d6c84c9679c675e987a4212bc91495a935",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "product",
+      "sha": "3c083087b3b79c22ff0f17ff0202bd3489842be3",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 39,
+      "after": 34,
+      "tried": 34,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-linter bool public parameter": 1,
+        "swift-linter compound identifier": 4,
+        "swift-linter cross package type splice": 1,
+        "swift-linter minimal type body": 25,
+        "swift-linter single type namespace": 1,
+        "swift-linter untyped throws": 2,
+        "swiftlint unneeded_parentheses_in_closure_argument": 1,
+        "swiftlint unneeded_synthesized_initializer": 1,
+        "swiftlint vertical_whitespace_between_cases": 3
+      },
+      "rules_after": {
+        "swift-linter bool public parameter": 1,
+        "swift-linter compound identifier": 4,
+        "swift-linter cross package type splice": 1,
+        "swift-linter minimal type body": 25,
+        "swift-linter single type namespace": 1,
+        "swift-linter untyped throws": 2
+      }
+    },
+    {
+      "name": "profunctor",
+      "sha": "eef9f36a66ceb4bc51cdb31509fe5b3feac024b1",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 1,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 1
+      },
+      "rules_after": {}
+    },
+    {
+      "name": "projection",
+      "sha": "4d812ce491940d9b875026a1be09c2197464ef0b",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 4,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 4
+      },
+      "rules_after": {
+        "swift-format format": 1
+      }
+    },
+    {
+      "name": "property",
+      "sha": "f82c0f5ae69544166601928af78b10ae2a363666",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "discarded",
+      "reason": "red: its tests do not compile: property/Tests/Property Tests/Property.Consume Tests.swift:145:24: error: for-in loop requires 'Container<Int>' to conform to 'Sequence'",
+      "before": 38,
+      "after": 38,
+      "tried": 32,
+      "state": "red",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-format format": 8,
+        "swift-linter compound identifier": 4,
+        "swift-linter compound suite name": 1,
+        "swift-linter compound type name": 1,
+        "swift-linter int public parameter": 18,
+        "swift-linter minimal type body": 2,
+        "swift-linter test target naming": 2,
+        "swift-linter unchecked sendable without reason": 2
+      },
+      "rules_after": {
+        "swift-format format": 8,
+        "swift-linter compound identifier": 4,
+        "swift-linter compound suite name": 1,
+        "swift-linter compound type name": 1,
+        "swift-linter int public parameter": 18,
+        "swift-linter minimal type body": 2,
+        "swift-linter test target naming": 2,
+        "swift-linter unchecked sendable without reason": 2
+      }
+    },
+    {
+      "name": "quantity",
+      "sha": "18931ed6ff618a89dcdad78d680949949a2675d1",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "quantizer",
+      "sha": "d8dcb02e5ac054f7fd8ec84ee65cb8637e488a63",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 1,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter forwarder": 1
+      },
+      "rules_after": {
+        "swift-linter forwarder": 1
+      }
+    },
+    {
+      "name": "quaternion",
+      "sha": "f35a1ee740292a68342126d826e84cb7d6265d72",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 12,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-format format": 12
+      },
+      "rules_after": {}
+    },
+    {
+      "name": "queue",
+      "sha": "03195d5888e812684ba52021a098d5fec59ab032",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "discarded",
+      "reason": "notbuilt: it depends on store, whose sources do not compile",
+      "before": 9,
+      "after": 9,
+      "tried": 5,
+      "state": "notbuilt",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-format format": 5,
+        "swift-linter forwarder": 4
+      },
+      "rules_after": {
+        "swift-format format": 5,
+        "swift-linter forwarder": 4
+      }
+    },
+    {
+      "name": "radical",
+      "sha": "d0eeaf6f6951975be27594acb7b5f41db0a91648",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "radix",
+      "sha": "4567b09de49db0f6a5e426b28b49d82b7e63c88c",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 2,
+      "after": 2,
+      "tried": 2,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter forwarder": 2
+      },
+      "rules_after": {
+        "swift-linter forwarder": 2
+      }
+    },
+    {
+      "name": "random",
+      "sha": "f350e8d1716b4a202480fe5fb8d4c0bb8c709f3e",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 1,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-format format": 1
+      },
+      "rules_after": {}
+    },
+    {
+      "name": "raster",
+      "sha": "4cecfc5b00e8cbefb2fdad327dc64e1b1a4c9902",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 62,
+      "after": 20,
+      "tried": 20,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 42,
+        "swift-linter forwarder": 2,
+        "swift-linter untraited partial dependency": 1,
+        "swiftlint no_int_bitpattern_arithmetic": 16,
+        "swiftlint reduce_boolean": 1
+      },
+      "rules_after": {
+        "swift-linter forwarder": 2,
+        "swift-linter untraited partial dependency": 1,
+        "swiftlint no_int_bitpattern_arithmetic": 16,
+        "swiftlint reduce_boolean": 1
+      }
+    },
+    {
+      "name": "rate",
+      "sha": "1746452182ace5c2a1dfa3a444f393632d9297ed",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 14,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 7,
+        "swiftlint vertical_whitespace_between_cases": 7
+      },
+      "rules_after": {}
+    },
+    {
+      "name": "ratio",
+      "sha": "de23d81b7c6101814283a9b7f68ede2978fd9ea1",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "discarded",
+      "reason": "red: its tests do not compile: ratio/Tests/Ratio Tests/Difference+Tagged Offset Tests.swift:172:47: error: generic struct 'Ratio' requires the types 'Element' and 'Other' be equivalent",
+      "before": 19,
+      "after": 19,
+      "tried": 15,
+      "state": "red",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-linter do throws for typed catch": 3,
+        "swift-linter extension file naming": 4,
+        "swift-linter forwarder": 1,
+        "swift-linter raw value access": 7,
+        "swift-linter test target naming": 2,
+        "swiftlint explicit_init": 2
+      },
+      "rules_after": {
+        "swift-linter do throws for typed catch": 3,
+        "swift-linter extension file naming": 4,
+        "swift-linter forwarder": 1,
+        "swift-linter raw value access": 7,
+        "swift-linter test target naming": 2,
+        "swiftlint explicit_init": 2
+      }
+    },
+    {
+      "name": "rational",
+      "sha": "e82298d0b84ad39c492c4d2d727ebe757e37b1ae",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 24,
+      "after": 17,
+      "tried": 17,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-format format": 11,
+        "swift-linter closure typed throws annotation": 2,
+        "swift-linter counter loop iteration": 6,
+        "swift-linter extension file naming": 4,
+        "swift-linter forwarder": 1
+      },
+      "rules_after": {
+        "swift-format format": 4,
+        "swift-linter closure typed throws annotation": 2,
+        "swift-linter counter loop iteration": 6,
+        "swift-linter extension file naming": 4,
+        "swift-linter forwarder": 1
+      }
+    },
+    {
+      "name": "ray",
+      "sha": "61888bf8631955fc2e53d7276c035c1830f24c01",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "recursion",
+      "sha": "a98f7026de587db6e25b809c3cc89e1626e92fc9",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 8,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 8
+      },
+      "rules_after": {}
+    },
+    {
+      "name": "recursive",
+      "sha": "a5c845cc5598943cf9c7516c94a6eceaa4ca73a7",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 2,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 2
+      },
+      "rules_after": {}
+    },
+    {
+      "name": "reference",
+      "sha": "41a98d6c78336471309c1238cf9fe5fb86f6586e",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "refraction",
+      "sha": "e9826692e9f233d37982114ecef999e83f248c2c",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "renderer",
+      "sha": "4f506013f1fdddcbe8f322c9312ed565845be360",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 3,
+      "after": 3,
+      "tried": 3,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter forwarder": 3
+      },
+      "rules_after": {
+        "swift-linter forwarder": 3
+      }
+    },
+    {
+      "name": "repetition",
+      "sha": "00eeaadee5c508bc5d736a686dce265750ff82e3",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "resequencer",
+      "sha": "f6e1436561e62dca6c097a6116bf60cbb1d54509",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "notbuilt",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "rigidity",
+      "sha": "e473de481c01fb5ffe79faaa5085d2d1367f0825",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "rotation",
+      "sha": "525654aa379dac3a90368fb30401117c7eac3184",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 5,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swiftlint explicit_init": 5
+      },
+      "rules_after": {}
+    },
+    {
+      "name": "rounding",
+      "sha": "3f437a8483cda94b5f1abeda83bfaef5778e8e08",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 2,
+      "after": 2,
+      "tried": 2,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter counter loop iteration": 1,
+        "swift-linter forwarder": 1
+      },
+      "rules_after": {
+        "swift-linter counter loop iteration": 1,
+        "swift-linter forwarder": 1
+      }
+    },
+    {
+      "name": "sample",
+      "sha": "2430791664cddc2e50f768a712232ef200384534",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 30,
+      "after": 21,
+      "tried": 21,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 9,
+        "swift-linter forwarder": 21
+      },
+      "rules_after": {
+        "swift-linter forwarder": 21
+      }
+    },
+    {
+      "name": "scale",
+      "sha": "02be8563e0a03f5b82be4851aff2315e2b53cce9",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 9,
+      "after": 5,
+      "tried": 5,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 4,
+        "swift-linter counter loop iteration": 2,
+        "swift-linter redundant refinement": 3
+      },
+      "rules_after": {
+        "swift-linter counter loop iteration": 2,
+        "swift-linter redundant refinement": 3
+      }
+    },
+    {
+      "name": "search",
+      "sha": "db0f76270bf6959e23d29388b7f13675edb58b7c",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 1,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter forwarder": 1
+      },
+      "rules_after": {
+        "swift-linter forwarder": 1
+      }
+    },
+    {
+      "name": "sector",
+      "sha": "45f389260cbd523ecfd26bca485a1d4030292999",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "segment",
+      "sha": "32cee0e199887de1a70bf4d20b3b0a3e5ba07a81",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 1,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-format format": 1
+      },
+      "rules_after": {}
+    },
+    {
+      "name": "sequence",
+      "sha": "c3a9de654a11e9b6e67bcd135dab95162f045ac1",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "discarded",
+      "reason": "red: its tests do not compile: sequence/Tests/Consolidated swift-sequence-property/Sequence Property Tests/Sequence.ForEach Tests.swift:16:24: error: for-in loop requires 'Sequence.Fixture.Source<Int>' to conform to 'Sequence'",
+      "before": 113,
+      "after": 113,
+      "tried": 105,
+      "state": "red",
+      "rose": [
+        "swift-linter counter loop iteration"
+      ],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 21,
+        "swift-linter compound suite name": 9,
+        "swift-linter compound type name": 7,
+        "swift-linter extension file naming": 20,
+        "swift-linter forwarder": 1,
+        "swift-linter minimal type body": 8,
+        "swift-linter path name grammar": 2,
+        "swift-linter raw value access": 28,
+        "swift-linter test target naming": 3,
+        "swift-linter zero or one literal": 14
+      },
+      "rules_after": {
+        "swift-format format": 21,
+        "swift-linter compound suite name": 9,
+        "swift-linter compound type name": 7,
+        "swift-linter extension file naming": 20,
+        "swift-linter forwarder": 1,
+        "swift-linter minimal type body": 8,
+        "swift-linter path name grammar": 2,
+        "swift-linter raw value access": 28,
+        "swift-linter test target naming": 3,
+        "swift-linter zero or one literal": 14
+      }
+    },
+    {
+      "name": "serializer",
+      "sha": "c7fa4e611c27b4918d46316e67dd208367f0a8cb",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 58,
+      "after": 49,
+      "tried": 49,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 1,
+        "swift-linter comment in source": 3,
+        "swift-linter do throws for typed catch": 2,
+        "swift-linter forwarder": 2,
+        "swift-linter minimal type body": 36,
+        "swift-linter tag suffix": 1,
+        "swift-linter test target naming": 1,
+        "swift-linter zero or one literal": 2,
+        "swiftlint no_tag_suffix_phantom": 2,
+        "swiftlint syntactic_sugar": 2,
+        "swiftlint vertical_whitespace_between_cases": 6
+      },
+      "rules_after": {
+        "swift-format format": 1,
+        "swift-linter do throws for typed catch": 2,
+        "swift-linter forwarder": 2,
+        "swift-linter minimal type body": 36,
+        "swift-linter tag suffix": 1,
+        "swift-linter test target naming": 1,
+        "swift-linter zero or one literal": 2,
+        "swiftlint no_tag_suffix_phantom": 2,
+        "swiftlint syntactic_sugar": 2
+      }
+    },
+    {
+      "name": "set",
+      "sha": "08376335859ad69ed425b4d3492af7497be7ec11",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "discarded",
+      "reason": "notbuilt: it depends on store, whose sources do not compile",
+      "before": 43,
+      "after": 43,
+      "tried": 30,
+      "state": "notbuilt",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 24,
+        "swift-linter compound suite name": 2,
+        "swift-linter extension file naming": 4,
+        "swift-linter extension noncopyable constraint": 2,
+        "swift-linter forwarder": 5,
+        "swift-linter nonisolated unsafe without invariant": 4,
+        "swift-linter phantom suppression": 1,
+        "swift-linter test target naming": 1
+      },
+      "rules_after": {
+        "swift-format format": 24,
+        "swift-linter compound suite name": 2,
+        "swift-linter extension file naming": 4,
+        "swift-linter extension noncopyable constraint": 2,
+        "swift-linter forwarder": 5,
+        "swift-linter nonisolated unsafe without invariant": 4,
+        "swift-linter phantom suppression": 1,
+        "swift-linter test target naming": 1
+      }
+    },
+    {
+      "name": "shader",
+      "sha": "718fa0bba23118dc66db7e17a400d42305ee130f",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 19,
+      "after": 19,
+      "tried": 19,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-format format": 10,
+        "swift-linter forwarder": 9
+      },
+      "rules_after": {
+        "swift-format format": 10,
+        "swift-linter forwarder": 9
+      }
+    },
+    {
+      "name": "shear",
+      "sha": "863f05683413679f32c5cc48967fce6087a860c8",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 3,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swiftlint explicit_init": 3
+      },
+      "rules_after": {}
+    },
+    {
+      "name": "signal",
+      "sha": "25e56721511aa710661069f1e71e91d1cf5fa3e0",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 3,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 3
+      },
+      "rules_after": {
+        "swift-format format": 1
+      }
+    },
+    {
+      "name": "single",
+      "sha": "e3bf67c1e29208d1fec28af25cd0112204f88936",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "size",
+      "sha": "1ea18bbf52004be0dfe8a3445dbc4a4d38296ba9",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 1,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter forwarder": 1
+      },
+      "rules_after": {
+        "swift-linter forwarder": 1
+      }
+    },
+    {
+      "name": "skip",
+      "sha": "456ce0e1f6b41f13fee3ebe023aad8b7358ad5f0",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "slab",
+      "sha": "7f3207e9942f50e088e6fca4fe60d246bdd99856",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "notbuilt",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "slot-map",
+      "sha": "25e0d39d19348a4fd0621729ef1556b82208f480",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "discarded",
+      "reason": "notbuilt: it depends on store, whose sources do not compile",
+      "before": 4,
+      "after": 4,
+      "tried": 2,
+      "state": "notbuilt",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-format format": 4
+      },
+      "rules_after": {
+        "swift-format format": 4
+      }
+    },
+    {
+      "name": "slowness",
+      "sha": "b35c3c3dd4a350737250805c575b35bc1378983b",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "snapshot",
+      "sha": "a0f821054bd8fbe12875dea74633f1ed7354b002",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "source",
+      "sha": "a4276bdf0b035fb4cdd5d7445804fcfd42c9ade9",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 13,
+      "after": 13,
+      "tried": 13,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter forwarder": 13
+      },
+      "rules_after": {
+        "swift-linter forwarder": 13
+      }
+    },
+    {
+      "name": "space",
+      "sha": "fc87c2041715d24a99d4aee495f592f4b41a289b",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 19,
+      "after": 19,
+      "tried": 19,
+      "state": "excepted",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter compound type name": 7,
+        "swift-linter do throws for typed catch": 3,
+        "swift-linter extension file naming": 6,
+        "swift-linter forwarder": 3
+      },
+      "rules_after": {
+        "swift-linter compound type name": 7,
+        "swift-linter do throws for typed catch": 3,
+        "swift-linter extension file naming": 6,
+        "swift-linter forwarder": 3
+      }
+    },
+    {
+      "name": "span",
+      "sha": "68e96e3bba4c99d7797be57d13c651273317f0e7",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 18,
+      "after": 14,
+      "tried": 14,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 2,
+        "swift-linter canonical settings tail": 1,
+        "swift-linter compound suite name": 4,
+        "swift-linter counter loop iteration": 1,
+        "swift-linter extension file naming": 1,
+        "swift-linter nonisolated unsafe without invariant": 5,
+        "swift-linter swift protocol qualification": 1,
+        "swift-linter test target naming": 2,
+        "swiftlint swift_error_qualification": 1
+      },
+      "rules_after": {
+        "swift-format format": 1,
+        "swift-linter compound suite name": 4,
+        "swift-linter counter loop iteration": 1,
+        "swift-linter extension file naming": 1,
+        "swift-linter nonisolated unsafe without invariant": 5,
+        "swift-linter test target naming": 2
+      }
+    },
+    {
+      "name": "sparse",
+      "sha": "772c1dfea9ac66cfad6480284b6cddf9e0e4ec32",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 9,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 9
+      },
+      "rules_after": {}
+    },
+    {
+      "name": "splat",
+      "sha": "6816747013aa55e830ff86fc11eda23ecbab051d",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "spring",
+      "sha": "abb9b9e0bf16fe5fc455c03b26be0a8cc74a4e38",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 2,
+      "after": 2,
+      "tried": 2,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-format format": 2
+      },
+      "rules_after": {
+        "swift-format format": 2
+      }
+    },
+    {
+      "name": "stack",
+      "sha": "68c3c29de612bfb00cbfe064c344b7e5d704efcb",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "discarded",
+      "reason": "notbuilt: it depends on store, whose sources do not compile",
+      "before": 7,
+      "after": 7,
+      "tried": 6,
+      "state": "notbuilt",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-format format": 1,
+        "swift-linter compound suite name": 2,
+        "swift-linter extension file naming": 1,
+        "swift-linter raw value access": 2,
+        "swift-linter single type per file": 1
+      },
+      "rules_after": {
+        "swift-format format": 1,
+        "swift-linter compound suite name": 2,
+        "swift-linter extension file naming": 1,
+        "swift-linter raw value access": 2,
+        "swift-linter single type per file": 1
+      }
+    },
+    {
+      "name": "standard-library-extensions",
+      "sha": "da74b64f7e780a533f7fe3f6f25fc1cc817e1a0e",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 223,
+      "after": 198,
+      "tried": 198,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 2,
+        "swift-linter associated type shadows namespace": 1,
+        "swift-linter canonical settings tail": 1,
+        "swift-linter compound suite name": 160,
+        "swift-linter compound type name": 3,
+        "swift-linter counter loop iteration": 17,
+        "swift-linter extension file naming": 6,
+        "swift-linter file name nested path": 11,
+        "swift-linter forwarder": 7,
+        "swift-linter single type per file": 1,
+        "swiftlint empty_string": 3,
+        "swiftlint vertical_whitespace_between_cases": 11
+      },
+      "rules_after": {
+        "swift-linter associated type shadows namespace": 1,
+        "swift-linter compound suite name": 160,
+        "swift-linter compound type name": 3,
+        "swift-linter counter loop iteration": 17,
+        "swift-linter extension file naming": 6,
+        "swift-linter forwarder": 7,
+        "swift-linter single type per file": 1,
+        "swiftlint empty_string": 3
+      }
+    },
+    {
+      "name": "stiffness",
+      "sha": "a015b75f6ed7fbaa10b7808bab3786aede6494a1",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "storage",
+      "sha": "6a60050ba3e5cbf7e735ac65c28f8b5c96d193b7",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "discarded",
+      "reason": "notbuilt: it depends on store, whose sources do not compile",
+      "before": 67,
+      "after": 67,
+      "tried": 52,
+      "state": "notbuilt",
+      "rose": [
+        "swift-linter counter loop iteration"
+      ],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 9,
+        "swift-linter bitpattern rawvalue chain": 13,
+        "swift-linter compound suite name": 1,
+        "swift-linter do throws for typed catch": 11,
+        "swift-linter extension file naming": 1,
+        "swift-linter fatal error outside tests": 1,
+        "swift-linter forwarder": 4,
+        "swift-linter hoisted error in public throws": 1,
+        "swift-linter nonisolated unsafe without invariant": 2,
+        "swift-linter raw value access": 12,
+        "swift-linter test target naming": 3,
+        "swift-linter unchecked sendable without reason": 2,
+        "swiftlint duplicate_imports": 2,
+        "swiftlint explicit_init": 5
+      },
+      "rules_after": {
+        "swift-format format": 9,
+        "swift-linter bitpattern rawvalue chain": 13,
+        "swift-linter compound suite name": 1,
+        "swift-linter do throws for typed catch": 11,
+        "swift-linter extension file naming": 1,
+        "swift-linter fatal error outside tests": 1,
+        "swift-linter forwarder": 4,
+        "swift-linter hoisted error in public throws": 1,
+        "swift-linter nonisolated unsafe without invariant": 2,
+        "swift-linter raw value access": 12,
+        "swift-linter test target naming": 3,
+        "swift-linter unchecked sendable without reason": 2,
+        "swiftlint duplicate_imports": 2,
+        "swiftlint explicit_init": 5
+      }
+    },
+    {
+      "name": "store",
+      "sha": "d197fbce83ea61404dcec22a054f3ff20c509e1c",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "discarded",
+      "reason": "the public interface was not compared: error: SwiftCompile normal x86_64 /w/work/fleet/store/Sources/Store/Store.Inline.swift failed with a nonzero exit code. Command line:     cd /w/work/fleet",
+      "before": 40,
+      "after": 40,
+      "tried": 28,
+      "state": "red",
+      "rose": [],
+      "api": "not compared: error: SwiftCompile normal x86_64 /w/work/fleet/store/Sources/Store/Store.Inline.swift failed with a nonzero exit code. Command line:     cd /w/work/fleet",
+      "rules_before": {
+        "swift-format format": 13,
+        "swift-linter canonical settings tail": 1,
+        "swift-linter compound suite name": 4,
+        "swift-linter compound type name": 2,
+        "swift-linter count minus one": 2,
+        "swift-linter do throws for typed catch": 1,
+        "swift-linter extension file naming": 4,
+        "swift-linter forwarder": 1,
+        "swift-linter minimal type body": 1,
+        "swift-linter nonisolated unsafe without invariant": 2,
+        "swift-linter single type per file": 1,
+        "swift-linter sli literal": 6,
+        "swiftlint vertical_whitespace_between_cases": 2
+      },
+      "rules_after": {
+        "swift-format format": 13,
+        "swift-linter canonical settings tail": 1,
+        "swift-linter compound suite name": 4,
+        "swift-linter compound type name": 2,
+        "swift-linter count minus one": 2,
+        "swift-linter do throws for typed catch": 1,
+        "swift-linter extension file naming": 4,
+        "swift-linter forwarder": 1,
+        "swift-linter minimal type body": 1,
+        "swift-linter nonisolated unsafe without invariant": 2,
+        "swift-linter single type per file": 1,
+        "swift-linter sli literal": 6,
+        "swiftlint vertical_whitespace_between_cases": 2
+      }
+    },
+    {
+      "name": "strain",
+      "sha": "84a10b0a8e5a77e9473aa3bba3c2c0efa590166c",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "stress",
+      "sha": "608832b3f8c1ca5541adf364454b0fbd448863ae",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "string",
+      "sha": "867041ce523c6481a5621490c5a6df8d94cf5a02",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "discarded",
+      "reason": "notbuilt: it depends on store, whose sources do not compile",
+      "before": 25,
+      "after": 25,
+      "tried": 21,
+      "state": "notbuilt",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 12,
+        "swift-linter forwarder": 12,
+        "swiftlint empty_string": 1
+      },
+      "rules_after": {
+        "swift-format format": 12,
+        "swift-linter forwarder": 12,
+        "swiftlint empty_string": 1
+      }
+    },
+    {
+      "name": "studio",
+      "sha": "eb1ac6613a42df7deb4c087dae338488a0cf86d2",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "subtraction",
+      "sha": "930c792e5cdf6450335070e95e0530a5780fe7b5",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 8,
+      "after": 8,
+      "tried": 8,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter counter loop iteration": 4,
+        "swift-linter do throws for typed catch": 2,
+        "swift-linter forwarder": 2
+      },
+      "rules_after": {
+        "swift-linter counter loop iteration": 4,
+        "swift-linter do throws for typed catch": 2,
+        "swift-linter forwarder": 2
+      }
+    },
+    {
+      "name": "symmetry",
+      "sha": "1a53c33ad80d33bb3be82a29228b3b32f3ce2d71",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 5,
+      "after": 3,
+      "tried": 3,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 2,
+        "swift-linter forwarder": 3
+      },
+      "rules_after": {
+        "swift-linter forwarder": 3
+      }
+    },
+    {
+      "name": "tagged",
+      "sha": "71bf3fb0292544d29966d69c5f49aaf81523ff15",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 24,
+      "after": 16,
+      "tried": 16,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-format format": 16,
+        "swift-linter canonical settings tail": 1,
+        "swift-linter compound suite name": 1,
+        "swift-linter test target naming": 1,
+        "swift-linter untyped throws": 3,
+        "swiftlint syntactic_sugar": 2
+      },
+      "rules_after": {
+        "swift-format format": 8,
+        "swift-linter canonical settings tail": 1,
+        "swift-linter compound suite name": 1,
+        "swift-linter test target naming": 1,
+        "swift-linter untyped throws": 3,
+        "swiftlint syntactic_sugar": 2
+      }
+    },
+    {
+      "name": "temperature",
+      "sha": "4e04ee7bcd55ed3e27eb70c3aa91654069b8c889",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "tempo",
+      "sha": "cc2d7e76ae5234690f7a8ae246b7c108ea9c7214",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 3,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-format format": 3
+      },
+      "rules_after": {}
+    },
+    {
+      "name": "tension",
+      "sha": "a2057f1e3c1ee1f13e4d68710d7ea88736b58bbc",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "tensor",
+      "sha": "2601c0666fdf0d23fec12b90c82b01a7f9bfc153",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "discarded",
+      "reason": "the public interface was not compared: error: SwiftCompile normal x86_64 failed with a nonzero exit code. Command line:     cd /w/work/fleet",
+      "before": 26,
+      "after": 26,
+      "tried": 2,
+      "state": "notbuilt",
+      "rose": [],
+      "api": "not compared: error: SwiftCompile normal x86_64 failed with a nonzero exit code. Command line:     cd /w/work/fleet",
+      "rules_before": {
+        "swift-format format": 26
+      },
+      "rules_after": {
+        "swift-format format": 26
+      }
+    },
+    {
+      "name": "terminal",
+      "sha": "94feb4049cbc3b78c90b8f61b23b865cb0b71a4d",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "notbuilt",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "test",
+      "sha": "ba154eadbe6d74c024921165d0822e3371561b2b",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "discarded",
+      "reason": "notbuilt: it depends on store, whose sources do not compile",
+      "before": 40,
+      "after": 40,
+      "tried": 36,
+      "state": "notbuilt",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 5,
+        "swift-linter compound identifier": 2,
+        "swift-linter extension file naming": 6,
+        "swift-linter forwarder": 25,
+        "swiftlint compiler_protocol_init": 1,
+        "swiftlint explicit_init": 1
+      },
+      "rules_after": {
+        "swift-format format": 5,
+        "swift-linter compound identifier": 2,
+        "swift-linter extension file naming": 6,
+        "swift-linter forwarder": 25,
+        "swiftlint compiler_protocol_init": 1,
+        "swiftlint explicit_init": 1
+      }
+    },
+    {
+      "name": "text",
+      "sha": "38256e753f7370aedb50d87bb6f2db0e84fa3706",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 7,
+      "after": 7,
+      "tried": 7,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter compound suite name": 1,
+        "swift-linter forwarder": 2,
+        "swift-linter raw value access": 3,
+        "swift-linter test target naming": 1
+      },
+      "rules_after": {
+        "swift-linter compound suite name": 1,
+        "swift-linter forwarder": 2,
+        "swift-linter raw value access": 3,
+        "swift-linter test target naming": 1
+      }
+    },
+    {
+      "name": "theme",
+      "sha": "b52a1fb3e2415672942b1acf0e5f5c16d8a31859",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 3,
+      "after": 3,
+      "tried": 3,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter forwarder": 3
+      },
+      "rules_after": {
+        "swift-linter forwarder": 3
+      }
+    },
+    {
+      "name": "threefry",
+      "sha": "d5a9ec007dbd810a71a5b98115effcd4538d7d9e",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 13,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-format format": 13
+      },
+      "rules_after": {}
+    },
+    {
+      "name": "time",
+      "sha": "91027a69fcf2f892bdea6a6a5f653b30721f7f81",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 28,
+      "after": 25,
+      "tried": 25,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-linter canonical settings tail": 1,
+        "swift-linter extension file naming": 3,
+        "swift-linter forwarder": 15,
+        "swift-linter raw value access": 5,
+        "swift-linter redundant refinement": 1,
+        "swift-linter test target naming": 1,
+        "swiftlint unneeded_parentheses_in_closure_argument": 2
+      },
+      "rules_after": {
+        "swift-linter extension file naming": 3,
+        "swift-linter forwarder": 15,
+        "swift-linter raw value access": 5,
+        "swift-linter redundant refinement": 1,
+        "swift-linter test target naming": 1
+      }
+    },
+    {
+      "name": "timeline",
+      "sha": "b92cb298be7bf11bbcd5d6b4961d7d422fd31ce6",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 11,
+      "after": 2,
+      "tried": 2,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 11
+      },
+      "rules_after": {
+        "swift-format format": 2
+      }
+    },
+    {
+      "name": "token",
+      "sha": "fd112cf9b4581338a07a23921e6caedb7c8465d8",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 1,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-format format": 1
+      },
+      "rules_after": {}
+    },
+    {
+      "name": "tolerance",
+      "sha": "3c4e5b37f7aa38e45f981c1172e636d301aea48d",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "transcript",
+      "sha": "f439c4b05d89033e925af78f8f24c610692ef21d",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 1,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 1
+      },
+      "rules_after": {}
+    },
+    {
+      "name": "translation",
+      "sha": "375856139cb736d13da6ff5762db30b999af1095",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "tree",
+      "sha": "9439020378cc1d8bb59ada8b7b3cb0b9f110b8c6",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "discarded",
+      "reason": "notbuilt: it depends on store, whose sources do not compile",
+      "before": 45,
+      "after": 45,
+      "tried": 11,
+      "state": "notbuilt",
+      "rose": [
+        "swift-linter counter loop iteration"
+      ],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 36,
+        "swiftlint duplicate_imports": 7,
+        "swiftlint explicit_init": 2
+      },
+      "rules_after": {
+        "swift-format format": 36,
+        "swiftlint duplicate_imports": 7,
+        "swiftlint explicit_init": 2
+      }
+    },
+    {
+      "name": "tree-column",
+      "sha": "793802c8a9d82ccc189547d2fbccacfa2f1fced4",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "discarded",
+      "reason": "notbuilt: it depends on store, whose sources do not compile",
+      "before": 3,
+      "after": 3,
+      "tried": 2,
+      "state": "notbuilt",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 1,
+        "swift-linter claimed path owner": 1,
+        "swift-linter top level type owner": 1
+      },
+      "rules_after": {
+        "swift-format format": 1,
+        "swift-linter claimed path owner": 1,
+        "swift-linter top level type owner": 1
+      }
+    },
+    {
+      "name": "trigonometry",
+      "sha": "99aef48e61ac4fc64cede7a1f0540323a5d04dea",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "vector",
+      "sha": "52018186fcf92ba304f472ca8e4cb6d7315f82a7",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 22,
+      "after": 15,
+      "tried": 15,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 7,
+        "swift-linter counter loop iteration": 3,
+        "swift-linter extension file naming": 3,
+        "swift-linter forwarder": 3,
+        "swift-linter single type per file": 1,
+        "swift-linter test target naming": 3,
+        "swift-linter try optional": 2
+      },
+      "rules_after": {
+        "swift-linter counter loop iteration": 3,
+        "swift-linter extension file naming": 3,
+        "swift-linter forwarder": 3,
+        "swift-linter single type per file": 1,
+        "swift-linter test target naming": 3,
+        "swift-linter try optional": 2
+      }
+    },
+    {
+      "name": "velocity",
+      "sha": "0df3860e9c1217bac4058995ab2416a4b07d2846",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "version",
+      "sha": "fcb2debacad2068c00bd1f4135f3b3983efa68ea",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "notbuilt",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "viscosity",
+      "sha": "4455fab03d11d732b8357258dcbad641e1f29de9",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "waveform",
+      "sha": "84a6cd3cdabdf6777333c6587b74296680d8d3a3",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 1,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-format format": 1
+      },
+      "rules_after": {
+        "swift-format format": 1
+      }
+    },
+    {
+      "name": "wavenumber",
+      "sha": "91f596889d41c881a905a596cdb3e319e519f7fd",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "witness",
+      "sha": "62c41c1508a8304fd8089cbe34f007ce8d240cdf",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    }
+  ]
+}
