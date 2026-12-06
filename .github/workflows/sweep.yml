@@ -6,9 +6,9 @@ name: sweep
 # part tests some repositories of one layer group and holds everything they depend on, with those tests off.
 #
 # The jobs: `heads` reads every head once and plans the parts; `tool` builds rule; `part` builds and tests one
-# part at exactly those heads; `record` writes the record to the branch `sweeps` and posts it to
-# rule.codes. The callers (sweep-linux.yml, sweep-macos.yml) hold the triggers and the one-at-a-time group.
-# The scripts are in .github/sweep.
+# part at exactly those heads; `lint` lints one shard; `record` writes the record to the branch `sweeps` and posts
+# it to rule.codes. The callers (sweep-linux.yml, sweep-macos.yml) hold the triggers and the one-at-a-time group.
+# Each step is one command of `rule codes sweep` (fetch, graph, choose, plan, part, lint) or of census.
 
 on:
   workflow_call:
@@ -90,6 +90,13 @@ jobs:
       started: ${{ steps.heads.outputs.started }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # The heads job plans with rule as its last push to main built it (rule's release `build`); the parts and
+      # the lint run rule built from the head the tool job reads.
+      - name: Take rule
+        run: |
+          mkdir -p tool
+          curl -sSfL --retry 3 -o tool/rule https://github.com/rule-codes/rule/releases/download/build/rule-linux-x86_64
+          chmod +x tool/rule
       - name: Read every head
         id: heads
         env:
@@ -122,15 +129,15 @@ jobs:
           # A lint is owed for a repository whose head, or rule's head, is not the commit its last lint read, so a
           # change to the linter lints the whole fleet again without a manual `relint`.
           git ls-remote https://github.com/rule-codes/rule HEAD | cut -f1 > work/linter
-          owed=0
-          if [ "${{ inputs.lint }}" = "true" ]; then
-            owed=$(jq --slurpfile last work/last.json --arg linter "$(cat work/linter)" \
-              '($last[0].lint // {}) as $l | [.[] | select($l[.name] != "\(.sha) \($linter)")] | length' work/heads.json)
-          fi
-          if [ "${{ inputs.force }}" != "true" ] && [ "${{ inputs.relint }}" != "true" ] && [ -z "${{ inputs.only }}" ] && [ "$owed" = 0 ] \
-            && [ "$(jq -S '.heads // {}' work/last.json)" = "$(jq -S 'map({key: .name, value: .sha}) | from_entries' work/heads.json)" ]; then
+          lint=--without-lint
+          [ "${{ inputs.lint }}" = "true" ] && lint=
+          tool/rule codes sweep choose --work work --linter "$(cat work/linter)" $lint > work/choice.txt
+          cat work/choice.txt
+          value() { sed -n "s/^$1=//p" work/choice.txt; }
+          if [ "${{ inputs.force }}" != "true" ] && [ "${{ inputs.relint }}" != "true" ] && [ -z "${{ inputs.only }}" ] \
+            && [ "$(value owed)" = 0 ] && [ "$(value moved)" = false ]; then
             skip=true
-            echo "No head moved since the last sweep ($(jq -r .record work/last.json))."
+            echo "No head moved since the last sweep ($(value record))."
           fi
           # A daily platform, started after a push (by census's run, which rule.codes starts), waits for its day and
           # its hours, so the daily sweeps do not take the organization's hosted jobs at once.
@@ -141,7 +148,7 @@ jobs:
             echo "It is $hour:00 UTC; this sweep starts from ${{ inputs.window }}:00 to three hours later."
           fi
           if [ "$skip" = false ] && [ "${{ inputs.every }}" != 0 ] && [ "${{ github.event_name }}" = workflow_run ]; then
-            last=$(jq -r '.started // empty' work/last.json)
+            last=$(value started)
             if [ -n "$last" ] && [ $(( $(date +%s) - $(date -u -d "$last" +%s) )) -lt $(( ${{ inputs.every }} * 3600 )) ]; then
               skip=true
               echo "The last sweep started at $last, less than ${{ inputs.every }} hours ago."
@@ -151,39 +158,31 @@ jobs:
       - name: Fetch every repository and read the graph
         if: steps.skip.outputs.skip != 'true'
         run: |
-          jq -r '.[] | "\(.name) \(.sha)"' work/heads.json | xargs -P 24 -n 2 .github/sweep/fetch.sh fleet
-          .github/sweep/graph.sh fleet work/heads.json > work/graph.json
-          echo "$(jq length work/graph.json) repositories with a Package.swift"
+          tool/rule codes sweep fetch --heads work/heads.json --into fleet
+          tool/rule codes sweep graph --fleet fleet --heads work/heads.json > work/graph.json
       - name: Choose what to lint
         id: lint
         if: steps.skip.outputs.skip != 'true'
         run: |
           # Every repository whose head is not the commit its last lint read, in shards of about 25. With `relint`,
           # every repository; with `only`, those repositories.
-          if [ "${{ inputs.lint }}" = "true" ]; then
-            only=$(printf '%s\n' ${{ inputs.only }} | jq -R . | jq -s -c 'map(select(length > 0))')
-            jq --slurpfile last work/last.json --argjson only "$only" --arg relint "${{ inputs.relint }}" \
-              --arg linter "$(cat work/linter)" '
-              (if $relint == "true" or ($only | length) > 0 then {} else ($last[0].lint // {}) end) as $linted
-              | [.[] | select(($only | length) == 0 or (.name as $n | $only | index($n)))
-                     | select($linted[.name] != "\(.sha) \($linter)") | .name]
-              | . as $names | (((length + 24) / 25) | floor | if . > 24 then 24 else . end) as $n
-              | {shards: (if $n == 0 then [] else [range(0; $n) as $s | [$names | to_entries[] | select(.key % $n == $s) | .value]] end)}' \
-              work/graph.json > work/lint.json
-          else
-            echo '{"shards": []}' > work/lint.json
-          fi
-          echo "$(jq '[.shards[] | length] | add // 0' work/lint.json) repositories to lint in $(jq '.shards | length' work/lint.json) shards"
-          echo "shards=$(jq -c '[range(1; (.shards | length) + 1)]' work/lint.json)" >> "$GITHUB_OUTPUT"
+          flags=()
+          [ "${{ inputs.lint }}" = "true" ] || flags+=(--without-lint)
+          [ "${{ inputs.relint }}" = "true" ] && flags+=(--relint)
+          for n in ${{ inputs.only }}; do flags+=(--only "$n"); done
+          tool/rule codes sweep choose --work work --linter "$(cat work/linter)" "${flags[@]}" > work/choice.txt
+          echo "$(sed -n 's/^owed=//p' work/choice.txt) repositories to lint"
+          grep '^shards=' work/choice.txt >> "$GITHUB_OUTPUT"
       - name: Plan the parts
         id: plan
         if: steps.skip.outputs.skip != 'true'
         run: |
-          only=$(printf '%s\n' ${{ inputs.only }} | jq -R . | jq -s -c 'map(select(length > 0))')
-          jq --argjson budget ${{ inputs.budget }} --argjson only "$only" --arg platform ${{ inputs.platform }} \
-            -f .github/sweep/plan.jq work/graph.json > work/plan.json
-          jq -r '.parts[] | "\(.id): tests \(.tested | length), members \(.members | length), \(.files) files"' work/plan.json
-          echo "parts=$(jq -c '[.parts[].id]' work/plan.json)" >> "$GITHUB_OUTPUT"
+          only=()
+          for n in ${{ inputs.only }}; do only+=(--only "$n"); done
+          tool/rule codes sweep plan --graph work/graph.json --budget ${{ inputs.budget }} --platform ${{ inputs.platform }} \
+            "${only[@]}" > work/plan.json
+          echo "parts=$(tool/rule codes sweep plan --graph work/graph.json --budget ${{ inputs.budget }} --platform ${{ inputs.platform }} \
+            "${only[@]}" --ids)" >> "$GITHUB_OUTPUT"
       - if: steps.skip.outputs.skip != 'true'
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
@@ -249,12 +248,6 @@ jobs:
         part: ${{ fromJSON(needs.heads.outputs.parts) }}
     runs-on: ${{ inputs.os == 'linux' && 'ubuntu-latest' || 'xcode-27' }}
     timeout-minutes: 340
-    env:
-      SWEEP_PLATFORM: ${{ inputs.platform }}
-      SWEEP_UNTESTED: ${{ inputs.untested }}
-      SWEEP_UNTRAITED: ${{ inputs.untraited }}
-      SWEEP_TRAITS: ${{ inputs.traits }}
-      SWEEP_CONFIGURATION: ${{ inputs.configuration }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
@@ -267,7 +260,7 @@ jobs:
           path: tool
       - name: The machine
         run: |
-          chmod +x tool/rule .github/sweep/*.sh
+          chmod +x tool/rule
           if [ "${{ inputs.os }}" = linux ]; then
             nproc; free -g; df -h /
             # The images carry toolchains that a Swift build does not use; the build folder needs the room.
@@ -278,30 +271,22 @@ jobs:
           fi
       - name: Build and test
         run: |
+          flags=(--platform "${{ inputs.platform }}" --configuration "${{ inputs.configuration }}")
+          for n in ${{ inputs.untested }}; do flags+=(--without-tests "$n"); done
+          for n in ${{ inputs.untraited }}; do flags+=(--without-traits "$n"); done
+          [ "${{ inputs.traits }}" = default ] && flags+=(--default-traits)
           if [ "${{ inputs.os }}" = linux ]; then
-            docker run --rm -v "$PWD:/w" -w /w \
-              -e SWEEP_PLATFORM -e SWEEP_UNTESTED -e SWEEP_UNTRAITED -e SWEEP_TRAITS -e SWEEP_CONFIGURATION -e GITHUB_STEP_SUMMARY=/dev/null \
-              "$SWIFT_IMAGE" bash -c '
-                apt-get update -qq && apt-get install -y -qq jq libsqlite3-dev > /dev/null
-                git config --global --add safe.directory "*"
-                swift --version
-                swift --version 2>&1 | grep -m1 -i "swift version" > work/swift.txt
-                .github/sweep/part.sh "${{ matrix.part }}" work /w/tool/rule'
-            sudo chown -R "$(id -u):$(id -g)" work
             image=$(docker image inspect --format '{{index .RepoDigests 0}}' "$SWIFT_IMAGE" 2>/dev/null || echo "$SWIFT_IMAGE")
+            docker run --rm -v "$PWD:/w" -w /w "$SWIFT_IMAGE" bash -c '
+                apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
+                git config --global --add safe.directory "*"
+                /w/tool/rule codes sweep part "$@"' part "${{ matrix.part }}" --work work --rule /w/tool/rule --image "$image" "${flags[@]}"
+            sudo chown -R "$(id -u):$(id -g)" work
           else
             sudo xcode-select -s "/Applications/Xcode_${XCODE_VERSION}.app"
-            swift --version
-            swift --version 2>&1 | grep -m1 -i "swift version" > work/swift.txt
-            .github/sweep/part.sh "${{ matrix.part }}" work "$PWD/tool/rule"
-            image="Xcode $XCODE_VERSION on ${ImageOS:-macos} ${ImageVersion:-}"
+            tool/rule codes sweep part "${{ matrix.part }}" --work work --rule "$PWD/tool/rule" \
+              --image "Xcode $XCODE_VERSION on ${ImageOS:-macos} ${ImageVersion:-}" "${flags[@]}"
           fi
-          # The toolchain of the part, apart from its timings: a part whose build fails writes no timings.
-          jq -n -c --arg part "${{ matrix.part }}" --arg swift "$(cat work/swift.txt 2>/dev/null)" --arg image "$image" \
-            '{part: $part, swift: $swift, image: $image}' > "work/toolchain-${{ matrix.part }}.json"
-          jq -r '"\(.state)\t\(.name)\t\(.detail[0:200])"' work/results.jsonl | sort
-          [ -f work/timing.json ] && cp work/timing.json "work/timing-${{ matrix.part }}.json"
-          cp work/results.jsonl "work/results-${{ matrix.part }}.jsonl"
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
@@ -315,7 +300,9 @@ jobs:
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: logs-${{ matrix.part }}
-          path: work/logs
+          path: |
+            work/logs
+            work/composed/logs
           if-no-files-found: ignore
           retention-days: 14
 
@@ -337,7 +324,7 @@ jobs:
     steps:
       - name: Tools
         run: |
-          apt-get update -qq && apt-get install -y -qq jq libsqlite3-dev curl unzip gh > /dev/null
+          apt-get update -qq && apt-get install -y -qq libsqlite3-dev curl unzip gh > /dev/null
           git config --global --add safe.directory "*"
           swift --version
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -359,8 +346,8 @@ jobs:
             rule-source-tools-
       - name: Lint
         run: |
-          chmod +x tool/rule .github/sweep/*.sh
-          .github/sweep/lint.sh "${{ matrix.shard }}" work "$PWD/tool/rule"
+          chmod +x tool/rule
+          tool/rule codes sweep lint "${{ matrix.shard }}" --work work --rule "$PWD/tool/rule"
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
