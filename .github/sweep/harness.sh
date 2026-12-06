@@ -6,7 +6,9 @@
 # count of findings fell and no rule's count rose. It writes one line of JSON for each repository to
 # <work directory>/harness-<part>.jsonl, and each kept change as <work directory>/patches/<repository>.patch.
 #
-# Tools: `fix` is `rule codes lint --fix` (step B1). The work directory holds plan.json, heads.json and graph.json
+# Tools: `fix` is `rule codes lint --fix` (step B1). `retire` (step B2) builds the part once with deprecations as
+# warnings, applies the warnings with `rule codes rename`, and deletes with `rule codes retire` each forwarder that
+# no warning still uses; the part's own build, which keeps warnings as errors where a package asks for it, proves it. The work directory holds plan.json, heads.json and graph.json
 # from the heads job. It runs in the lint's container (swift 6.4.2, whose swift-format rule's policy pins by hash).
 # part.sh reuses a checkout that is already in <work directory>/fleet, so it builds the changed ones.
 set -uo pipefail
@@ -46,6 +48,23 @@ lint() {
   (cd "fleet/$1" && "$rule" codes lint --report "$work/$2" > "$work/harnesslogs/$1.$(basename "$2" .json).txt" 2>&1)
 }
 
+if [ "$tool" = retire ]; then
+  # One build of the part that reports every use of an old name: the tested repositories with their tests.
+  args=()
+  while read -r n; do
+    [ -d "fleet/$n/.git" ] || continue
+    args+=("fleet/$n")
+    grep -qxF "$n" harness-tested || args+=(--without-tests "$n")
+  done < harness-members
+  for n in ${SWEEP_UNTESTED:-}; do grep -qxF "$n" harness-members && args+=(--without-tests "$n"); done
+  for n in ${SWEEP_UNTRAITED:-}; do grep -qxF "$n" harness-members && args+=(--without-traits "$n"); done
+  "$rule" codes compose "${args[@]}" --deprecations-as-warnings --build --platform linux --into deprecations \
+    > harnesslogs/deprecations.txt 2>&1 || true
+  { cat harnesslogs/deprecations.txt; cat deprecations/logs/* 2> /dev/null; } > harnesslogs/uses.txt
+  echo "uses of old names: $(grep -c "is deprecated\|has been renamed" harnesslogs/uses.txt || true)"
+  rm -rf deprecations
+fi
+
 while read -r name; do
   dir="fleet/$name"
   [ -d "$dir/.git" ] || continue
@@ -57,6 +76,11 @@ while read -r name; do
   case "$tool" in
     fix)
       (cd "$dir" && "$rule" codes lint --fix > "$work/harnesslogs/$name.fix.txt" 2>&1) ;;
+    retire)
+      "$rule" codes rename --log harnesslogs/uses.txt "$dir" > "harnesslogs/$name.rename.txt" 2>&1
+      "$rule" codes retire --log harnesslogs/uses.txt --renamed "harnesslogs/$name.rename.txt" "$dir" \
+        > "harnesslogs/$name.retire.txt" 2>&1
+      tail -1 "harnesslogs/$name.rename.txt"; tail -1 "harnesslogs/$name.retire.txt" ;;
     *)
       echo "unknown tool $tool" >&2; exit 2 ;;
   esac

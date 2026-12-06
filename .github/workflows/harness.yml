@@ -7,7 +7,8 @@ name: harness
 # rose. Each repository gets one result; the results go to the branch `sweeps` as harness/<tool>/<time>-<run>.json,
 # and each kept change is a patch in the artifact `patches`, which is applied to the repository's main.
 #
-# Tools: fix, `rule codes lint --fix` (step B1). The scripts are .github/sweep/harness.sh and the sweep's own.
+# Tools: fix, `rule codes lint --fix` (step B1); retire, the forwarders' uses renamed and the unused ones
+# deleted (step B2). The scripts are .github/sweep/harness.sh and the sweep's own.
 
 on:
   workflow_dispatch:
@@ -15,7 +16,7 @@ on:
       tool:
         description: The tool to run in each repository.
         type: choice
-        options: [fix]
+        options: [fix, retire]
         default: fix
       only:
         description: These repositories (separated by spaces); empty is the whole fleet.
