@@ -1,0 +1,88 @@
+{
+  "tool": "retire",
+  "started": "2026-12-06T06:04:18Z",
+  "finished": "2026-12-06T06:44:46Z",
+  "rule": "a3bc09721e3686c063e900a9150289f302574f29",
+  "run": "https://github.com/rule-codes/.github/actions/runs/47616065651",
+  "totals": {
+    "repositories": 3,
+    "kept": 3,
+    "discarded": 0,
+    "unchanged": 0,
+    "before": 26,
+    "after": 14
+  },
+  "repositories": [
+    {
+      "name": "email-html",
+      "sha": "f0e692577f55c4b0bbb7a8caf2fa5b2eaca0339c",
+      "tool": "retire",
+      "part": "harness-2",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 14,
+      "after": 5,
+      "tried": 5,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter compound type name": 1,
+        "swift-linter forwarder": 9,
+        "swift-linter path name grammar": 3,
+        "swift-linter top level type owner": 1
+      },
+      "rules_after": {
+        "swift-linter compound type name": 1,
+        "swift-linter path name grammar": 3,
+        "swift-linter top level type owner": 1
+      }
+    },
+    {
+      "name": "pool",
+      "sha": "b893795db764b883e24dad3dccbb31c44ee96674",
+      "tool": "retire",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 2,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-format format": 1,
+        "swift-linter forwarder": 1
+      },
+      "rules_after": {
+        "swift-format format": 1
+      }
+    },
+    {
+      "name": "time-to-live",
+      "sha": "ef10f06f56e9d5c93e7817fd93a097dd6fb4debb",
+      "tool": "retire",
+      "part": "harness-3",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 10,
+      "after": 8,
+      "tried": 8,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-format format": 1,
+        "swift-linter compound type name": 1,
+        "swift-linter forwarder": 2,
+        "swift-linter path name grammar": 6
+      },
+      "rules_after": {
+        "swift-format format": 1,
+        "swift-linter compound type name": 1,
+        "swift-linter path name grammar": 6
+      }
+    }
+  ]
+}
