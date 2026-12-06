@@ -72,6 +72,12 @@ while read -r name; do
   git -C "$dir" remote add origin "https://github.com/rule-codes/$name" 2> /dev/null || true
   git -C "$dir" config user.name "rule-codes harness"
   git -C "$dir" config user.email "harness@rule.codes"
+  # A part builds the repositories it tests and those below them, not those that use them: its warnings show
+  # every use of a forwarder only in a repository that no other repository of the fleet uses.
+  if [ "$tool" = retire ] && jq -e --arg n "$name" 'any(.[]; .deps | index($n))' graph.json > /dev/null; then
+    echo "$name" >> harness-refused
+    continue
+  fi
   lint "$name" "harnesslogs/$name.before.json"; before_status=$?
   case "$tool" in
     fix)
@@ -109,11 +115,13 @@ while read -r name; do
   [ -n "$result" ] || result='{"state": "notrun", "detail": "part.sh gave no result"}'
   [ -f "$counted" ] || counted=/dev/null
   changed=false; [ -f "patches/$name.patch" ] && changed=true
+  refused=false; grep -qxF "$name" harness-refused 2> /dev/null && refused=true
   jq -n -c --arg name "$name" --arg sha "$(sha "$name")" --arg tool "$tool" --arg part "$part" \
-    --argjson changed "$changed" --argjson result "$result" --slurpfile counts "$counted" '
+    --argjson changed "$changed" --argjson refused "$refused" --argjson result "$result" --slurpfile counts "$counted" '
     ($counts[0] // {before: {measured: false, rules: {}, total: 0, status: 2}, after: {measured: false, rules: {}, total: 0, status: 2}}) as $c
     | ([$c.after.rules | to_entries[] | select(.value > ($c.before.rules[.key] // 0)) | .key]) as $rose
-    | (if ($changed | not) then {verdict: "unchanged", reason: "the tool changed nothing"}
+    | (if $refused then {verdict: "unchanged", reason: "other repositories use it; retire needs the uses of the whole fleet"}
+       elif ($changed | not) then {verdict: "unchanged", reason: "the tool changed nothing"}
        elif ($c.before.measured and $c.after.measured | not) then {verdict: "discarded", reason: "a lint was not measured"}
        elif ($result.state != "green" and $result.state != "excepted") then {verdict: "discarded", reason: "\($result.state): \($result.detail[0:300])"}
        elif ($rose | length) > 0 then {verdict: "discarded", reason: "a rule rose: \($rose | join(", "))"}
