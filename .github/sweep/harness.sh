@@ -130,7 +130,9 @@ while read -r name; do
     # below does not show (rule-codes/tagged lost a conformance so). SwiftPM's API digester compares the public
     # interface with the head's; retire is left out, because deleting forwarders changes it on purpose.
     if [ "$tool" != retire ] && git -C "$dir" diff --cached --name-only | grep -qv '^Tests/'; then
-      if (cd "$dir" && swift package diagnose-api-breaking-changes "$(sha "$name")" > "$work/harnesslogs/$name.api.txt" 2>&1); then
+      # The head is read here: inside the subshell below, heads.json is not in the working directory.
+      head=$(sha "$name")
+      if (cd "$dir" && swift package diagnose-api-breaking-changes "$head" > "$work/harnesslogs/$name.api.txt" 2>&1); then
         echo same > "harnesslogs/$name.api"
       elif grep -q "breaking change" "harnesslogs/$name.api.txt"; then
         echo "changed: $(grep -m1 'API breakage:' "harnesslogs/$name.api.txt" | sed 's/.*API breakage: //' | cut -c1-200)" > "harnesslogs/$name.api"
