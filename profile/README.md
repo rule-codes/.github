@@ -34,6 +34,8 @@ All code that is not law is in the one organization [rule-codes](https://github.
 
 **Direction.** Dependencies point down: atoms on atoms; standards on atoms and standards; compositions on anything; products, which live outside rule.codes, on all of it. A same-layer edge must be an essential semantic prerequisite and push no higher-layer policy down; glue behind a trait (I9) is the one optional same-layer edge. A public package never depends on a private one.
 
+**Extensions.** `foundation-extensions`, `swiftui-extensions` and `standard-library-extensions` each extend one framework and depend on no package. An extension of Foundation, SwiftUI or the standard library that needs no rule.codes package goes there; each keeps its module, and `Foundation Extensions` may import Foundation.
+
 **Private before launch.** A repository may be private until its vertical is ready to show. It follows every rule here; hosted CI skips it, so its check of record is a local run at the pushed head.
 
 ## Names
