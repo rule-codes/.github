@@ -149,6 +149,36 @@ done < harness-tested
 # The build and the tests: part.sh with the changed checkouts, one result for each repository the part tests.
 "$here/part.sh" "$part" "$work" "$rule"
 
+# Deleting or renaming a declaration can leave a `public import` that no public declaration uses, which the
+# compiler refuses (#UnusedImportAccess) and no tool sees before it compiles. A changed repository whose only errors
+# are of that kind gets each such import lowered to a plain `import`, and the part is built once more.
+if [ "$tool" != fix ]; then
+  lowered=""
+  while read -r name; do
+    [ -f "patches/$name.patch" ] || continue
+    [ "$(jq -r --arg n "$name" 'select(.name == $n) | .state' results.jsonl | head -1)" = red ] || continue
+    errors=$(cat logs/*.log 2> /dev/null | perl -pe 's/\e\[[0-9;]*m//g' \
+      | grep -oE "/fleet/$name/[^:]+\.swift:[0-9]+:[0-9]+: error: .*" | sort -u)
+    [ -n "$errors" ] && ! grep -qv 'UnusedImportAccess' <<< "$errors" || continue
+    while IFS=: read -r file line _; do
+      sed -i.bak -E "${line}s/^([[:space:]]*)public import /\1import /" "fleet/${file#/fleet/}" && rm -f "fleet/${file#/fleet/}.bak"
+    done <<< "$errors"
+    git -C "fleet/$name" add -A
+    git -C "fleet/$name" diff --cached --binary > "patches/$name.patch"
+    lint "$name" "harnesslogs/$name.after.json"; after_status=$?
+    jq -c --argjson a "$(counts "harnesslogs/$name.after.json")" --argjson as "$after_status" \
+      '.after = ($a + {status: $as})' "harnesslogs/$name.counts.json" > "harnesslogs/$name.counts.tmp" \
+      && mv "harnesslogs/$name.counts.tmp" "harnesslogs/$name.counts.json"
+    lowered="$lowered $name"
+  done < harness-tested
+  if [ -n "$lowered" ]; then
+    echo "imports lowered in:$lowered; the part is built again"
+    # The first build's logs go, so that the second's are read alone; its build products stay, so it builds less.
+    rm -rf logs
+    "$here/part.sh" "$part" "$work" "$rule"
+  fi
+fi
+
 touch harness-unchanged
 while read -r name; do
   counted="harnesslogs/$name.counts.json"
