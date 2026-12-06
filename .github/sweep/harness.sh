@@ -6,11 +6,20 @@
 # count of findings fell and no rule's count rose. It writes one line of JSON for each repository to
 # <work directory>/harness-<part>.jsonl, and each kept change as <work directory>/patches/<repository>.patch.
 #
-# Tools: `fix` is `rule codes lint --fix` (step B1). `retire` (step B2) builds the part once with deprecations as
-# warnings, applies the warnings with `rule codes rename`, and deletes with `rule codes retire` each forwarder that
-# no warning still uses; the part's own build, which keeps warnings as errors where a package asks for it, proves it. The work directory holds plan.json, heads.json and graph.json
-# from the heads job. It runs in the lint's container (swift 6.4.2, whose swift-format rule's policy pins by hash).
-# part.sh reuses a checkout that is already in <work directory>/fleet, so it builds the changed ones.
+# Tools:
+# - `fix` is `rule codes lint --fix` (step B1).
+# - `uses` changes nothing: it builds the part once with deprecations as warnings and keeps every use of an old name
+#   in <work directory>/uses-<platform>-<part>.txt. It is the one tool that also runs on macOS, because a use under a
+#   platform's condition is seen only there.
+# - `rename` applies those uses to the repositories the part tests with `rule codes rename` (step B2). It renames;
+#   the count need not fall, so it is kept when the build and tests pass and no rule's count rose.
+# - `retire` deletes with `rule codes retire` each forwarder that no use still names (step B2). With the uses of a
+#   `uses` run of the whole fleet on every platform in <work directory>/uses, it may delete in any repository;
+#   without them, only in a repository that no other repository uses, whose uses this part's build shows.
+# The part's own build, which keeps warnings as errors where a package asks for it, proves each change. The work
+# directory holds plan.json, heads.json and graph.json from the heads job. On Linux it runs in the lint's container
+# (swift 6.4.2, whose swift-format rule's policy pins by hash). part.sh reuses a checkout that is already in
+# <work directory>/fleet, so it builds the changed ones.
 set -uo pipefail
 
 part=$1
@@ -48,7 +57,11 @@ lint() {
   (cd "fleet/$1" && "$rule" codes lint --report "$work/$2" > "$work/harnesslogs/$1.$(basename "$2" .json).txt" 2>&1)
 }
 
-if [ "$tool" = retire ]; then
+platform=${SWEEP_PLATFORM:-linux}
+fleetwide=false
+[ -d uses ] && ls uses/*.txt > /dev/null 2>&1 && fleetwide=true
+
+if [ "$tool" = retire ] || [ "$tool" = rename ] || [ "$tool" = uses ]; then
   # One build of the part that reports every use of an old name: the tested repositories with their tests.
   args=()
   while read -r n; do
@@ -58,11 +71,22 @@ if [ "$tool" = retire ]; then
   done < harness-members
   for n in ${SWEEP_UNTESTED:-}; do grep -qxF "$n" harness-members && args+=(--without-tests "$n"); done
   for n in ${SWEEP_UNTRAITED:-}; do grep -qxF "$n" harness-members && args+=(--without-traits "$n"); done
-  "$rule" codes compose "${args[@]}" --deprecations-as-warnings --build --platform linux --into deprecations \
+  "$rule" codes compose "${args[@]}" --deprecations-as-warnings --build --platform "$platform" --into deprecations \
     > harnesslogs/deprecations.txt 2>&1 || true
-  { cat harnesslogs/deprecations.txt; cat deprecations/logs/* 2> /dev/null; } > harnesslogs/uses.txt
-  echo "uses of old names: $(grep -c "is deprecated\|has been renamed" harnesslogs/uses.txt || true)"
+  # Only the lines that name a use, with the path from the repository's name on, so that the uses of one platform's
+  # build apply to another's checkouts.
+  { cat harnesslogs/deprecations.txt; cat deprecations/logs/* 2> /dev/null; } \
+    | grep -E "is deprecated|has been renamed|has been replaced" | sed "s#^.*/fleet/#$work/fleet/#" | sort -u > harnesslogs/uses.txt
+  echo "uses of old names: $(wc -l < harnesslogs/uses.txt | tr -d ' ')"
   rm -rf deprecations
+  if [ "$tool" = uses ]; then
+    sed "s#^$work/fleet/##" harnesslogs/uses.txt > "uses-$platform-$part.txt"
+    exit 0
+  fi
+  # The uses of the whole fleet, as `uses` runs recorded them, with paths into this part's checkouts.
+  if [ "$fleetwide" = true ]; then
+    cat uses/*.txt | sed "s#^#$work/fleet/#" >> harnesslogs/uses.txt
+  fi
 fi
 
 while read -r name; do
@@ -74,7 +98,7 @@ while read -r name; do
   git -C "$dir" config user.email "harness@rule.codes"
   # A part builds the repositories it tests and those below them, not those that use them: its warnings show
   # every use of a forwarder only in a repository that no other repository of the fleet uses.
-  if [ "$tool" = retire ] && jq -e --arg n "$name" 'any(.[]; .deps | index($n))' graph.json > /dev/null; then
+  if [ "$tool" = retire ] && [ "$fleetwide" = false ] && jq -e --arg n "$name" 'any(.[]; .deps | index($n))' graph.json > /dev/null; then
     echo "$name" >> harness-refused
     continue
   fi
@@ -82,6 +106,9 @@ while read -r name; do
   case "$tool" in
     fix)
       (cd "$dir" && "$rule" codes lint --fix > "$work/harnesslogs/$name.fix.txt" 2>&1) ;;
+    rename)
+      "$rule" codes rename --log harnesslogs/uses.txt "$dir" > "harnesslogs/$name.rename.txt" 2>&1
+      tail -1 "harnesslogs/$name.rename.txt" ;;
     retire)
       "$rule" codes rename --log harnesslogs/uses.txt "$dir" > "harnesslogs/$name.rename.txt" 2>&1
       "$rule" codes retire --log harnesslogs/uses.txt --renamed "harnesslogs/$name.rename.txt" "$dir" \
@@ -125,7 +152,7 @@ while read -r name; do
        elif ($c.before.measured and $c.after.measured | not) then {verdict: "discarded", reason: "a lint was not measured"}
        elif ($result.state != "green" and $result.state != "excepted") then {verdict: "discarded", reason: "\($result.state): \($result.detail[0:300])"}
        elif ($rose | length) > 0 then {verdict: "discarded", reason: "a rule rose: \($rose | join(", "))"}
-       elif $c.after.total >= $c.before.total then {verdict: "discarded", reason: "the count did not fall"}
+       elif $c.after.total >= $c.before.total and $tool != "rename" then {verdict: "discarded", reason: "the count did not fall"}
        else {verdict: "kept", reason: (if $result.state == "excepted" then "built; its tests are an exception of the platform" else "built and tested" end)} end) as $v
     | {name: $name, sha: $sha, tool: $tool, part: $part, verdict: $v.verdict, reason: $v.reason,
        before: $c.before.total, after: (if $v.verdict == "kept" then $c.after.total else $c.before.total end),

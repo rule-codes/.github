@@ -7,8 +7,8 @@ name: harness
 # rose. Each repository gets one result; the results go to the branch `sweeps` as harness/<tool>/<time>-<run>.json,
 # and each kept change is a patch in the artifact `patches`, which is applied to the repository's main.
 #
-# Tools: fix, `rule codes lint --fix` (step B1); retire, the forwarders' uses renamed and the unused ones
-# deleted (step B2). The scripts are .github/sweep/harness.sh and the sweep's own.
+# Tools (harness.sh says what each does): fix (step B1); uses, rename and retire (step B2). A retire with the
+# runs of uses on Linux and macOS deletes forwarders in any repository; without them, only where nothing uses it. The scripts are .github/sweep/harness.sh and the sweep's own.
 
 on:
   workflow_dispatch:
@@ -16,7 +16,7 @@ on:
       tool:
         description: The tool to run in each repository.
         type: choice
-        options: [fix, retire]
+        options: [fix, uses, rename, retire]
         default: fix
       only:
         description: These repositories (separated by spaces); empty is the whole fleet.
@@ -24,6 +24,15 @@ on:
         default: ""
       rule:
         description: The commit of rule-codes/rule to run; empty is its main.
+        type: string
+        default: ""
+      platform:
+        description: Where the parts run; macos only for the tool uses.
+        type: choice
+        options: [linux, macos]
+        default: linux
+      uses:
+        description: For retire, the runs of the tool uses (ids separated by spaces) whose uses of the whole fleet it reads.
         type: string
         default: ""
 
@@ -123,6 +132,7 @@ jobs:
   part:
     name: Part
     needs: [heads, tool]
+    if: inputs.platform == 'linux'
     strategy:
       fail-fast: false
       max-parallel: 20
@@ -155,6 +165,17 @@ jobs:
           key: harness-source-tools-${{ needs.heads.outputs.rule }}-${{ matrix.part }}
           restore-keys: |
             harness-source-tools-${{ needs.heads.outputs.rule }}-
+      - name: The uses of the whole fleet
+        if: inputs.uses != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p work/uses
+          for run in ${{ inputs.uses }}; do
+            gh run download "$run" -R "${{ github.repository }}" -p 'uses-*' -D "work/uses/$run"
+          done
+          find work/uses -name '*.txt' -exec mv {} work/uses/ \;
+          echo "$(cat work/uses/*.txt | wc -l) uses"
       - name: The machine
         run: |
           chmod +x tool/rule .github/sweep/*.sh
@@ -170,6 +191,11 @@ jobs:
               git config --global --add safe.directory "*"
               .github/sweep/harness.sh "${{ matrix.part }}" work /w/tool/rule "${{ inputs.tool }}"'
           sudo chown -R "$(id -u):$(id -g)" work cache
+      - if: inputs.tool == 'uses'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: uses-linux-${{ matrix.part }}
+          path: work/uses-*.txt
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
@@ -188,10 +214,48 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
+  # The uses of old names on macOS, where code under an Apple platform's condition is compiled.
+  part-macos:
+    name: Part (macOS)
+    needs: [heads]
+    if: inputs.platform == 'macos' && inputs.tool == 'uses'
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        part: ${{ fromJSON(needs.heads.outputs.parts) }}
+    runs-on: xcode-27
+    timeout-minutes: 340
+    env:
+      SWEEP_PLATFORM: macos
+      SWEEP_UNTESTED: space numeric sqlite
+      SWEEP_UNTRAITED: numeric
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: plan
+          path: work
+      - name: Build rule
+        run: |
+          sudo xcode-select -s "/Applications/Xcode_27.2.app"
+          git init -q rule && git -C rule fetch -q --depth 1 https://github.com/rule-codes/rule "${{ needs.heads.outputs.rule }}"
+          git -C rule checkout -q FETCH_HEAD
+          (cd rule && swift build -c release --product rule)
+          mkdir -p tool && cp "$(cd rule && swift build -c release --show-bin-path)/rule" tool/rule
+      - name: Uses
+        run: |
+          chmod +x .github/sweep/*.sh
+          .github/sweep/harness.sh "${{ matrix.part }}" work "$PWD/tool/rule" uses
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: uses-macos-${{ matrix.part }}
+          path: work/uses-*.txt
+
   record:
     name: Record
     needs: [heads, part]
-    if: always() && needs.heads.result == 'success'
+    if: always() && needs.heads.result == 'success' && inputs.tool != 'uses'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
