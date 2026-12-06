@@ -1,0 +1,5975 @@
+{
+  "tool": "fix",
+  "started": "2026-12-06T14:30:57Z",
+  "finished": "2026-12-06T18:18:48Z",
+  "rule": "fc0086aa1f39eb4d46e23e8bfd5fba0662e74f4c",
+  "run": "https://github.com/rule-codes/.github/actions/runs/47661282861",
+  "totals": {
+    "repositories": 287,
+    "kept": 93,
+    "discarded": 19,
+    "unchanged": 175,
+    "before": 6037,
+    "after": 5141
+  },
+  "repositories": [
+    {
+      "name": "acoustics-room",
+      "sha": "97760215ac6be69917468e84db1c65a0d1b65c69",
+      "tool": "fix",
+      "part": "harness-7",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 15,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 15
+      },
+      "rules_after": {}
+    },
+    {
+      "name": "apple-darwin",
+      "sha": "fa175478866bedd0d77a68ce1135c2f4619f7004",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 45,
+      "after": 40,
+      "tried": 40,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 15,
+        "swift-linter bool public parameter": 4,
+        "swift-linter claimed path owner": 1,
+        "swift-linter forwarder": 8,
+        "swift-linter int public parameter": 5,
+        "swift-linter top level type owner": 1,
+        "swift-linter untraited partial dependency": 9,
+        "swiftlint legacy_random": 2
+      },
+      "rules_after": {
+        "swift-format format": 10,
+        "swift-linter bool public parameter": 4,
+        "swift-linter claimed path owner": 1,
+        "swift-linter forwarder": 8,
+        "swift-linter int public parameter": 5,
+        "swift-linter top level type owner": 1,
+        "swift-linter untraited partial dependency": 9,
+        "swiftlint legacy_random": 2
+      }
+    },
+    {
+      "name": "apple-mach-o",
+      "sha": "33535d9a93d111df7100a7f983df834cd14363bf",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 8,
+      "after": 8,
+      "tried": 8,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter minimal type body": 8
+      },
+      "rules_after": {
+        "swift-linter minimal type body": 8
+      }
+    },
+    {
+      "name": "apple-metal-shading-language",
+      "sha": "963cde837f5207c29a42a5bdca3d779b29c78f1f",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 2,
+      "after": 2,
+      "tried": 2,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter forwarder": 2
+      },
+      "rules_after": {
+        "swift-linter forwarder": 2
+      }
+    },
+    {
+      "name": "apple-podcasts-rss",
+      "sha": "4af57b2bc609df4bdffa780835229560680299de",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "arm-a-profile",
+      "sha": "f4496e57fea9d34c66da9921ecb17c31252ab13e",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 1,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter top level type owner": 1
+      },
+      "rules_after": {
+        "swift-linter top level type owner": 1
+      }
+    },
+    {
+      "name": "authentication",
+      "sha": "4f03f41c3a04a19771e9d6b06420e7a8ace268cf",
+      "tool": "fix",
+      "part": "harness-6",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "bipm",
+      "sha": "293c5d1aacc13111b5d5909d488923e24623d9c5",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "bipm-international-system-of-units",
+      "sha": "b7da3d6c831f5fb2ca545b1beca120d8929bc781",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 1,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter claimed path owner": 1
+      },
+      "rules_after": {
+        "swift-linter claimed path owner": 1
+      }
+    },
+    {
+      "name": "bottosson-oklab",
+      "sha": "0364cd816d10c6e43ec3e0d2847918342245fca2",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 1,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter top level type owner": 1
+      },
+      "rules_after": {
+        "swift-linter top level type owner": 1
+      }
+    },
+    {
+      "name": "color",
+      "sha": "10fbbf3cc232a69c2e6b6c9a8abdf5e2ea361c24",
+      "tool": "fix",
+      "part": "harness-3",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 4,
+      "after": 3,
+      "tried": 3,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-format format": 1,
+        "swift-linter forwarder": 3
+      },
+      "rules_after": {
+        "swift-linter forwarder": 3
+      }
+    },
+    {
+      "name": "command",
+      "sha": "07f9b6a0f53b83f2a09a2cf6b0c982adf52bb228",
+      "tool": "fix",
+      "part": "harness-6",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 37,
+      "after": 35,
+      "tried": 35,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 2,
+        "swift-linter existential parameter": 27,
+        "swift-linter forwarder": 8
+      },
+      "rules_after": {
+        "swift-linter existential parameter": 27,
+        "swift-linter forwarder": 8
+      }
+    },
+    {
+      "name": "console",
+      "sha": "90abced2c6cb0fc89da3839c22dfe1db519402fa",
+      "tool": "fix",
+      "part": "harness-3",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 3,
+      "after": 3,
+      "tried": 3,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter forwarder": 3
+      },
+      "rules_after": {
+        "swift-linter forwarder": 3
+      }
+    },
+    {
+      "name": "css",
+      "sha": "3ded90075f49c48c0a5e0fb9ede6e335b6153608",
+      "tool": "fix",
+      "part": "harness-3",
+      "verdict": "discarded",
+      "reason": "notbuilt: it depends on html-render, whose sources do not compile",
+      "before": 69,
+      "after": 69,
+      "tried": 67,
+      "state": "notbuilt",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-format format": 2,
+        "swift-linter compound identifier": 6,
+        "swift-linter compound type name": 4,
+        "swift-linter forwarder": 30,
+        "swift-linter path name grammar": 17,
+        "swift-linter raw value access": 3,
+        "swift-linter top level type owner": 7
+      },
+      "rules_after": {
+        "swift-format format": 2,
+        "swift-linter compound identifier": 6,
+        "swift-linter compound type name": 4,
+        "swift-linter forwarder": 30,
+        "swift-linter path name grammar": 17,
+        "swift-linter raw value access": 3,
+        "swift-linter top level type owner": 7
+      }
+    },
+    {
+      "name": "css-html-layout-render",
+      "sha": "7d8901f704ff068da13209005a0e187dbe46570f",
+      "tool": "fix",
+      "part": "harness-3",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "notbuilt",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "css-html-render",
+      "sha": "12a431f9e34c76cda96bf691f956031538c1f7be",
+      "tool": "fix",
+      "part": "harness-3",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 11,
+      "after": 11,
+      "tried": 11,
+      "state": "notbuilt",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter claimed path owner": 1,
+        "swift-linter compound type name": 3,
+        "swift-linter cross package type splice": 2,
+        "swift-linter no primary target": 1,
+        "swift-linter top level type owner": 4
+      },
+      "rules_after": {
+        "swift-linter claimed path owner": 1,
+        "swift-linter compound type name": 3,
+        "swift-linter cross package type splice": 2,
+        "swift-linter no primary target": 1,
+        "swift-linter top level type owner": 4
+      }
+    },
+    {
+      "name": "darwin",
+      "sha": "3b28444b7e2dd849c98f6a8a3373c470c6adc339",
+      "tool": "fix",
+      "part": "harness-3",
+      "verdict": "kept",
+      "reason": "built; its tests are an exception of the platform",
+      "before": 4,
+      "after": 3,
+      "tried": 3,
+      "state": "excepted",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 1,
+        "swift-linter forwarder": 2,
+        "swift-linter no primary target": 1
+      },
+      "rules_after": {
+        "swift-linter forwarder": 2,
+        "swift-linter no primary target": 1
+      }
+    },
+    {
+      "name": "dependencies",
+      "sha": "5d3e3aa3c03e1638f46c03f1b2d4504025f79e87",
+      "tool": "fix",
+      "part": "harness-3",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 15,
+      "after": 11,
+      "tried": 11,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 4,
+        "swift-linter claimed path owner": 1,
+        "swift-linter compound suite name": 1,
+        "swift-linter compound type name": 1,
+        "swift-linter cross package type splice": 1,
+        "swift-linter forwarder": 4,
+        "swift-linter top level type owner": 1,
+        "swift-linter unification typealias": 1,
+        "swift-linter untraited partial dependency": 1
+      },
+      "rules_after": {
+        "swift-linter claimed path owner": 1,
+        "swift-linter compound suite name": 1,
+        "swift-linter compound type name": 1,
+        "swift-linter cross package type splice": 1,
+        "swift-linter forwarder": 4,
+        "swift-linter top level type owner": 1,
+        "swift-linter unification typealias": 1,
+        "swift-linter untraited partial dependency": 1
+      }
+    },
+    {
+      "name": "documentation",
+      "sha": "12e7632ad6ea7500628ee16a0817850b992abd8b",
+      "tool": "fix",
+      "part": "harness-5",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "domain",
+      "sha": "d58e2d439dac2eb55a1232d08312d62c58aae94e",
+      "tool": "fix",
+      "part": "harness-3",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 1,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter forwarder": 1
+      },
+      "rules_after": {
+        "swift-linter forwarder": 1
+      }
+    },
+    {
+      "name": "domain-name-system",
+      "sha": "92838569d2b502b529d4e2959223a3059e9bc8fb",
+      "tool": "fix",
+      "part": "harness-5",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 2,
+      "after": 2,
+      "tried": 2,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter claimed path owner": 1,
+        "swift-linter top level type owner": 1
+      },
+      "rules_after": {
+        "swift-linter claimed path owner": 1,
+        "swift-linter top level type owner": 1
+      }
+    },
+    {
+      "name": "dublincore-org-dcmi-terms",
+      "sha": "598d1f86a7953ef452544ce01166d719cdd94830",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 1,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter claimed path owner": 1
+      },
+      "rules_after": {
+        "swift-linter claimed path owner": 1
+      }
+    },
+    {
+      "name": "dwarfstd-org-dwarf",
+      "sha": "6dc3ab7960f0236c0415f205d7c649ba30d3e391",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 17,
+      "after": 3,
+      "tried": 3,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-linter claimed path owner": 1,
+        "swift-linter no primary target": 1,
+        "swift-linter top level type owner": 1,
+        "swiftlint vertical_whitespace_between_cases": 14
+      },
+      "rules_after": {
+        "swift-linter claimed path owner": 1,
+        "swift-linter no primary target": 1,
+        "swift-linter top level type owner": 1
+      }
+    },
+    {
+      "name": "ecma",
+      "sha": "9d505176bf286e7c2ff871217efc2ff83f4b1bf9",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "ecma-262",
+      "sha": "6f040e6d37b3e25a4f489d21bbc78b2c561fdfb3",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "ecma-376",
+      "sha": "1d896cc4123657b975ce7ba2b67a3138c8b5b1bc",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "ecma-424",
+      "sha": "3dd87aa00a101a40d1aa6bdaa870c69d0ab8af0c",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 1,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 1
+      },
+      "rules_after": {}
+    },
+    {
+      "name": "ecma-427",
+      "sha": "1734592e10c9e118b5441eb2439515379f1b979e",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "ecma-48",
+      "sha": "5d32063b785cde1a9a16daa2f9833e0992d3f962",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 9,
+      "after": 9,
+      "tried": 9,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter cross package type splice": 1,
+        "swiftlint empty_string": 8
+      },
+      "rules_after": {
+        "swift-linter cross package type splice": 1,
+        "swiftlint empty_string": 8
+      }
+    },
+    {
+      "name": "effect-exit",
+      "sha": "f248cc6d0d67a529c9fe12b769552068a72b11c2",
+      "tool": "fix",
+      "part": "harness-6",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 3,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 3
+      },
+      "rules_after": {}
+    },
+    {
+      "name": "email",
+      "sha": "6e5fffa6aeaa502aaaa472a272cdb7a098613c2e",
+      "tool": "fix",
+      "part": "harness-3",
+      "verdict": "discarded",
+      "reason": "notbuilt: it depends on io-kernel, whose sources do not compile",
+      "before": 8,
+      "after": 8,
+      "tried": 7,
+      "state": "notbuilt",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 1,
+        "swift-linter compound identifier": 1,
+        "swift-linter forwarder": 6
+      },
+      "rules_after": {
+        "swift-format format": 1,
+        "swift-linter compound identifier": 1,
+        "swift-linter forwarder": 6
+      }
+    },
+    {
+      "name": "email-html",
+      "sha": "8a7d1f2f5a11d168054e347d75d429ea865cdd08",
+      "tool": "fix",
+      "part": "harness-3",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 5,
+      "after": 5,
+      "tried": 5,
+      "state": "notbuilt",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter compound type name": 1,
+        "swift-linter path name grammar": 3,
+        "swift-linter top level type owner": 1
+      },
+      "rules_after": {
+        "swift-linter compound type name": 1,
+        "swift-linter path name grammar": 3,
+        "swift-linter top level type owner": 1
+      }
+    },
+    {
+      "name": "environment",
+      "sha": "153b6f0f2a86a36cadaab8416b54e898f2c0b425",
+      "tool": "fix",
+      "part": "harness-3",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 1,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-linter comment in source": 1
+      },
+      "rules_after": {}
+    },
+    {
+      "name": "epub-render",
+      "sha": "012326339e451618c221ab60384b8820f1007a27",
+      "tool": "fix",
+      "part": "harness-4",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 4,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 3,
+        "swift-linter top level type owner": 1
+      },
+      "rules_after": {
+        "swift-linter top level type owner": 1
+      }
+    },
+    {
+      "name": "eu",
+      "sha": "e526539fc9e19bccdb2d1bae3924b05a66059284",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "eu-2016-679",
+      "sha": "6bce5e20b31b827dbd976f78437c57260970d0fa",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "eu-celex",
+      "sha": "e7ed68be0fe2022012d753a27df10a22d4d5963e",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "eu-ecli",
+      "sha": "9f3438387e43951930087489b88d113e73c981e5",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "eu-eli",
+      "sha": "b5ec5b01a4a93c59cebc19a4e2285ab25ff41ab7",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "discarded",
+      "reason": "notbuilt: it depends on ietf-rfc-6570, whose sources do not compile",
+      "before": 3,
+      "after": 3,
+      "tried": 0,
+      "state": "notbuilt",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 3
+      },
+      "rules_after": {
+        "swift-format format": 3
+      }
+    },
+    {
+      "name": "eu-vat",
+      "sha": "31e9a5a2ab8c0e127b9c60ed7925830b512a72d5",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "file-cache",
+      "sha": "89f8ff0eb36ad55295263b8ecd55e3182b362406",
+      "tool": "fix",
+      "part": "harness-6",
+      "verdict": "discarded",
+      "reason": "a rule rose: swift-linter counter loop iteration",
+      "before": 6,
+      "after": 6,
+      "tried": 1,
+      "state": "green",
+      "rose": [
+        "swift-linter counter loop iteration"
+      ],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 6
+      },
+      "rules_after": {
+        "swift-format format": 6
+      }
+    },
+    {
+      "name": "file-system",
+      "sha": "e26910d9d092051f3b95bc5e8ef947fce25aeb78",
+      "tool": "fix",
+      "part": "harness-3",
+      "verdict": "discarded",
+      "reason": "notbuilt: it depends on io-kernel, whose sources do not compile",
+      "before": 143,
+      "after": 143,
+      "tried": 122,
+      "state": "notbuilt",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 18,
+        "swift-linter count minus one": 2,
+        "swift-linter forwarder": 86,
+        "swift-linter string utf8 scanning": 1,
+        "swift-linter top level type owner": 1,
+        "swift-linter try optional": 2,
+        "swift-linter unchecked call site": 6,
+        "swift-linter untyped throws": 24,
+        "swiftlint explicit_init": 3
+      },
+      "rules_after": {
+        "swift-format format": 18,
+        "swift-linter count minus one": 2,
+        "swift-linter forwarder": 86,
+        "swift-linter string utf8 scanning": 1,
+        "swift-linter top level type owner": 1,
+        "swift-linter try optional": 2,
+        "swift-linter unchecked call site": 6,
+        "swift-linter untyped throws": 24,
+        "swiftlint explicit_init": 3
+      }
+    },
+    {
+      "name": "film",
+      "sha": "5ae964b606a6ca8f968cb3a93c864b1f1b2ba089",
+      "tool": "fix",
+      "part": "harness-7",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "excepted",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "fips-180-4",
+      "sha": "1d9af28308c9c51ee571d4defff0550421938d8c",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 1,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter claimed path owner": 1
+      },
+      "rules_after": {
+        "swift-linter claimed path owner": 1
+      }
+    },
+    {
+      "name": "fips-186-5",
+      "sha": "0201fdd766b9bca2971b64799cc4968540471981",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 4,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 3,
+        "swift-linter claimed path owner": 1
+      },
+      "rules_after": {
+        "swift-linter claimed path owner": 1
+      }
+    },
+    {
+      "name": "foley",
+      "sha": "08fc556fb108005b115057d70ee413fc3b0a9ed7",
+      "tool": "fix",
+      "part": "harness-7",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 4,
+      "after": 3,
+      "tried": 3,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-linter unnamed product trait": 3,
+        "swiftlint explicit_init": 1
+      },
+      "rules_after": {
+        "swift-linter unnamed product trait": 3
+      }
+    },
+    {
+      "name": "foundation-extensions",
+      "sha": "de167a8a13b822132a42637a40592ddcc8fcc50b",
+      "tool": "fix",
+      "part": "harness-5",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "git",
+      "sha": "01b99c38bab276d0adea09807b7ec89e2b913207",
+      "tool": "fix",
+      "part": "harness-6",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 5,
+      "after": 5,
+      "tried": 5,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter forwarder": 5
+      },
+      "rules_after": {
+        "swift-linter forwarder": 5
+      }
+    },
+    {
+      "name": "github",
+      "sha": "417fe482900b1edcef9902db31bccafa90282fcd",
+      "tool": "fix",
+      "part": "harness-6",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 1,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter untyped throws": 1
+      },
+      "rules_after": {
+        "swift-linter untyped throws": 1
+      }
+    },
+    {
+      "name": "google-robots-meta-tag",
+      "sha": "83ee134032396f36687c73c7712b901abb529e18",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 1,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter top level type owner": 1
+      },
+      "rules_after": {
+        "swift-linter top level type owner": 1
+      }
+    },
+    {
+      "name": "highlighting",
+      "sha": "bbcb8a28f0aceb9f42c82aea64bb8c771cb32394",
+      "tool": "fix",
+      "part": "harness-6",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "excepted",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "html",
+      "sha": "d1a6663727410635feca97071dfa769cc881583e",
+      "tool": "fix",
+      "part": "harness-3",
+      "verdict": "discarded",
+      "reason": "notbuilt: it depends on io-kernel, whose sources do not compile",
+      "before": 291,
+      "after": 291,
+      "tried": 290,
+      "state": "notbuilt",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 2,
+        "swift-linter cross package type splice": 17,
+        "swift-linter forwarder": 134,
+        "swift-linter test support dependency": 2,
+        "swift-linter unification typealias": 119,
+        "swiftlint duplicate_imports": 1,
+        "swiftlint superfluous_disable_command": 16
+      },
+      "rules_after": {
+        "swift-format format": 2,
+        "swift-linter cross package type splice": 17,
+        "swift-linter forwarder": 134,
+        "swift-linter test support dependency": 2,
+        "swift-linter unification typealias": 119,
+        "swiftlint duplicate_imports": 1,
+        "swiftlint superfluous_disable_command": 16
+      }
+    },
+    {
+      "name": "html-render",
+      "sha": "5da17f34dca2c753c9031fb6558279ab96ccb5c6",
+      "tool": "fix",
+      "part": "harness-3",
+      "verdict": "discarded",
+      "reason": "the public interface was not compared: error: SwiftCompile normal x86_64 /w/work/fleet/html-render/Sources/HTML\\ Rendering\\ Core/HTML.Document.Protocol.swift failed with a nonzero exit code. Command line:     cd /w/work/fleet",
+      "before": 151,
+      "after": 151,
+      "tried": 130,
+      "state": "red",
+      "rose": [],
+      "api": "not compared: error: SwiftCompile normal x86_64 /w/work/fleet/html-render/Sources/HTML\\ Rendering\\ Core/HTML.Document.Protocol.swift failed with a nonzero exit code. Command line:     cd /w/work/fleet",
+      "rules_before": {
+        "swift-format format": 34,
+        "swift-linter architecture foundation type": 2,
+        "swift-linter chained rawvalue access": 7,
+        "swift-linter claimed path owner": 1,
+        "swift-linter compound suite name": 3,
+        "swift-linter compound type name": 3,
+        "swift-linter cross package type splice": 20,
+        "swift-linter detached task": 2,
+        "swift-linter extension noncopyable constraint": 2,
+        "swift-linter forwarder": 47,
+        "swift-linter int public parameter": 1,
+        "swift-linter isolation assumption": 1,
+        "swift-linter minimal type body": 2,
+        "swift-linter path name grammar": 14,
+        "swift-linter platform framework import": 4,
+        "swift-linter try optional": 2,
+        "swift-linter unchecked sendable without reason": 1,
+        "swift-linter undeclared module import": 2,
+        "swiftlint force_try": 1,
+        "swiftlint multiple_closures_with_trailing_closure": 2
+      },
+      "rules_after": {
+        "swift-format format": 34,
+        "swift-linter architecture foundation type": 2,
+        "swift-linter chained rawvalue access": 7,
+        "swift-linter claimed path owner": 1,
+        "swift-linter compound suite name": 3,
+        "swift-linter compound type name": 3,
+        "swift-linter cross package type splice": 20,
+        "swift-linter detached task": 2,
+        "swift-linter extension noncopyable constraint": 2,
+        "swift-linter forwarder": 47,
+        "swift-linter int public parameter": 1,
+        "swift-linter isolation assumption": 1,
+        "swift-linter minimal type body": 2,
+        "swift-linter path name grammar": 14,
+        "swift-linter platform framework import": 4,
+        "swift-linter try optional": 2,
+        "swift-linter unchecked sendable without reason": 1,
+        "swift-linter undeclared module import": 2,
+        "swiftlint force_try": 1,
+        "swiftlint multiple_closures_with_trailing_closure": 2
+      }
+    },
+    {
+      "name": "http-client",
+      "sha": "f0b624544fb1c2c8fd8ef6ecce3501585247b1b5",
+      "tool": "fix",
+      "part": "harness-6",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 2,
+      "after": 2,
+      "tried": 2,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swiftlint static_over_final_class": 2
+      },
+      "rules_after": {
+        "swiftlint static_over_final_class": 2
+      }
+    },
+    {
+      "name": "http-router",
+      "sha": "23551cf4062eb55bf8622d5606c7ec47fbd297f4",
+      "tool": "fix",
+      "part": "harness-6",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 36,
+      "after": 12,
+      "tried": 12,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 29,
+        "swift-linter extension file naming": 3,
+        "swift-linter product name": 1,
+        "swift-linter top level type owner": 1,
+        "swift-linter unification typealias": 1,
+        "swift-linter untraited partial dependency": 1
+      },
+      "rules_after": {
+        "swift-format format": 8,
+        "swift-linter product name": 1,
+        "swift-linter top level type owner": 1,
+        "swift-linter unification typealias": 1,
+        "swift-linter untraited partial dependency": 1
+      }
+    },
+    {
+      "name": "http-server",
+      "sha": "402815d9e2cac32e60982714e3480419d7401db1",
+      "tool": "fix",
+      "part": "harness-9",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 7,
+      "after": 4,
+      "tried": 4,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 2,
+        "swift-linter comment in source": 1,
+        "swift-linter test support dependency": 2,
+        "swift-linter untraited partial dependency": 1,
+        "swiftlint superfluous_disable_command": 1
+      },
+      "rules_after": {
+        "swift-linter test support dependency": 2,
+        "swift-linter untraited partial dependency": 1,
+        "swiftlint superfluous_disable_command": 1
+      }
+    },
+    {
+      "name": "iana",
+      "sha": "3dad76fae5f67bbd60f35d64a81196772555213b",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "iana-media-types",
+      "sha": "ce944f73c660f1fdb65bd78db32b1448f43454d0",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "iana-tz",
+      "sha": "1e65c920f9c1a2bd4ab1106997c960ea816a5e65",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "iec",
+      "sha": "64ee06a80f58cf80e2c66ac349b9fb85d9106567",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "iec-61966",
+      "sha": "7d8c3746f58536f648f93bdb227d8ccb71de9202",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 18,
+      "after": 5,
+      "tried": 5,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 13,
+        "swift-linter forwarder": 5
+      },
+      "rules_after": {
+        "swift-linter forwarder": 5
+      }
+    },
+    {
+      "name": "iec-80000-13",
+      "sha": "d799373076ed31735e9c5f2712b8c7f00589627a",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 2,
+      "after": 2,
+      "tried": 2,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter forwarder": 2
+      },
+      "rules_after": {
+        "swift-linter forwarder": 2
+      }
+    },
+    {
+      "name": "ieee",
+      "sha": "abbeb141be8e34dc5264b684115732fb1ae86ef4",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "ieee-1003",
+      "sha": "103cbb7c3e3f130f907523ba3f10578e566ecb39",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 1,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter test support dependency": 1
+      },
+      "rules_after": {
+        "swift-linter test support dependency": 1
+      }
+    },
+    {
+      "name": "ieee-754",
+      "sha": "1d4ae18c20fba5185fd27188e7d683740ce52b96",
+      "tool": "fix",
+      "part": "harness-2",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 30,
+      "after": 13,
+      "tried": 13,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-format format": 17,
+        "swift-linter cross package type splice": 5,
+        "swift-linter int public parameter": 8
+      },
+      "rules_after": {
+        "swift-linter cross package type splice": 5,
+        "swift-linter int public parameter": 8
+      }
+    },
+    {
+      "name": "ietf",
+      "sha": "31fd873d2afa7ab5bd2d3a86d8941a0e29f77180",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "ietf-bcp",
+      "sha": "b614da22ce6130d2598b4137d49c2dfea033f700",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "ietf-bcp-47",
+      "sha": "1e9b22a7c3f6f44bad78910ef10bba3077d7e17f",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "ietf-rfc",
+      "sha": "34ccf2d6a4e861eb07708c84444332cda1256c23",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "ietf-rfc-1034",
+      "sha": "674362398c37362be05129ab56aaf46e9240f639",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 1,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter unification typealias": 1
+      },
+      "rules_after": {
+        "swift-linter unification typealias": 1
+      }
+    },
+    {
+      "name": "ietf-rfc-1035",
+      "sha": "d4b1c1f742c15e4be3751f0a7745677f5c493b4e",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 2,
+      "after": 2,
+      "tried": 2,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter forwarder": 2
+      },
+      "rules_after": {
+        "swift-linter forwarder": 2
+      }
+    },
+    {
+      "name": "ietf-rfc-1123",
+      "sha": "67e46c1c6ce2054b39d64934cf9fed5b3fef38cc",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "ietf-rfc-1950",
+      "sha": "4da94e91f2a78b0dcad8f4c9c74f15568aceb35d",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "ietf-rfc-1951",
+      "sha": "82c246050f8fb291d2295bbde16e6860b681c969",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 20,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 20
+      },
+      "rules_after": {
+        "swift-format format": 1
+      }
+    },
+    {
+      "name": "ietf-rfc-2045",
+      "sha": "ce4b145692a9edf86e2a1f9f05f34060cc25dd63",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "ietf-rfc-2046",
+      "sha": "398d562467fb197cadbbfee7fe7e402e972121ae",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 10,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 10
+      },
+      "rules_after": {}
+    },
+    {
+      "name": "ietf-rfc-2047",
+      "sha": "5c1c9018213e20328c851298d620ead0756ad6b5",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "ietf-rfc-2104",
+      "sha": "c8050e8f28f9e933b80b7386bb780cfbfe889c76",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 1,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter forwarder": 1
+      },
+      "rules_after": {
+        "swift-linter forwarder": 1
+      }
+    },
+    {
+      "name": "ietf-rfc-2183",
+      "sha": "e4af38da6c7a27b5467b04bf0b6c3fc3f11be470",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 2,
+      "after": 2,
+      "tried": 2,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter forwarder": 1,
+        "swiftlint empty_string": 1
+      },
+      "rules_after": {
+        "swift-linter forwarder": 1,
+        "swiftlint empty_string": 1
+      }
+    },
+    {
+      "name": "ietf-rfc-2231",
+      "sha": "2b9a010db761aa418302b11660f9f224112f188d",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "ietf-rfc-2369",
+      "sha": "53d985fc0d407f6da1c90d434827f2d4832ab963",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 1,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swiftlint swift_error_qualification": 1
+      },
+      "rules_after": {
+        "swiftlint swift_error_qualification": 1
+      }
+    },
+    {
+      "name": "ietf-rfc-2387",
+      "sha": "134948d743d753f22ef7bdf19c482e77abfce8c0",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 3,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 3
+      },
+      "rules_after": {}
+    },
+    {
+      "name": "ietf-rfc-2822",
+      "sha": "48ab914e8f4c45d1cf72c232edbf679452cafc00",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 1,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swiftlint swift_error_qualification": 1
+      },
+      "rules_after": {
+        "swiftlint swift_error_qualification": 1
+      }
+    },
+    {
+      "name": "ietf-rfc-3339",
+      "sha": "2cea2e3a88371f5b5dc2a19b59e562f67432dd62",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 5,
+      "after": 5,
+      "tried": 5,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter forwarder": 2,
+        "swift-linter raw value access": 2,
+        "swift-linter untraited partial dependency": 1
+      },
+      "rules_after": {
+        "swift-linter forwarder": 2,
+        "swift-linter raw value access": 2,
+        "swift-linter untraited partial dependency": 1
+      }
+    },
+    {
+      "name": "ietf-rfc-3492",
+      "sha": "7beb5d75b49d8164e3975408ffcc950845854045",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 2,
+      "after": 2,
+      "tried": 2,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swiftlint empty_string": 2
+      },
+      "rules_after": {
+        "swiftlint empty_string": 2
+      }
+    },
+    {
+      "name": "ietf-rfc-3501",
+      "sha": "f860381267e83c0a90b3e9bc02a642f0f51a9c0e",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 1,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter forwarder": 1
+      },
+      "rules_after": {
+        "swift-linter forwarder": 1
+      }
+    },
+    {
+      "name": "ietf-rfc-3596",
+      "sha": "2d66bb1e0272d0ee05234007b8a5b17ccdca3628",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "ietf-rfc-3966",
+      "sha": "7aa923d251f60054d17c5f46cc0f3ecfbff82d5b",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "ietf-rfc-3986",
+      "sha": "2fa88d3b9459eabaf31932c56cccfb74e38dcf1c",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 3,
+      "after": 2,
+      "tried": 2,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 1,
+        "swift-linter cross package type splice": 1,
+        "swift-linter forwarder": 1
+      },
+      "rules_after": {
+        "swift-linter cross package type splice": 1,
+        "swift-linter forwarder": 1
+      }
+    },
+    {
+      "name": "ietf-rfc-3987",
+      "sha": "f0827e541639951cdc6252a9073f08e2b690ced9",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 2,
+      "after": 2,
+      "tried": 2,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter forwarder": 1,
+        "swiftlint empty_string": 1
+      },
+      "rules_after": {
+        "swift-linter forwarder": 1,
+        "swiftlint empty_string": 1
+      }
+    },
+    {
+      "name": "ietf-rfc-4007",
+      "sha": "945039d5f4ec1ee6f25e25c62240ce06324aab45",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "ietf-rfc-4122",
+      "sha": "170435fc018f27d70fcd8ad3a5ef14b8f5e8026c",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 6,
+      "after": 2,
+      "tried": 2,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 4,
+        "swift-linter forwarder": 2
+      },
+      "rules_after": {
+        "swift-linter forwarder": 2
+      }
+    },
+    {
+      "name": "ietf-rfc-4226",
+      "sha": "dc323022c41aeeda0c2bb511062d216fb7503757",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 5,
+      "after": 2,
+      "tried": 2,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 3,
+        "swift-linter forwarder": 2
+      },
+      "rules_after": {
+        "swift-linter forwarder": 2
+      }
+    },
+    {
+      "name": "ietf-rfc-4287",
+      "sha": "075f95f862964869c8a13dbdb53c1d3b599da3c0",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "ietf-rfc-4291",
+      "sha": "e8ce3ab69b8017cef626fdabac17197619d3e26e",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "ietf-rfc-4648",
+      "sha": "43ca3a2f4c1be555043bb68a361c1d4238d44e7b",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "discarded",
+      "reason": "a rule rose: swift-linter counter loop iteration",
+      "before": 78,
+      "after": 78,
+      "tried": 75,
+      "state": "green",
+      "rose": [
+        "swift-linter counter loop iteration"
+      ],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 4,
+        "swift-linter forwarder": 59,
+        "swift-linter try optional": 15
+      },
+      "rules_after": {
+        "swift-format format": 4,
+        "swift-linter forwarder": 59,
+        "swift-linter try optional": 15
+      }
+    },
+    {
+      "name": "ietf-rfc-5234",
+      "sha": "31d16fda3667d3ca0a6d46c9adb7b91173630156",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "ietf-rfc-5280",
+      "sha": "a180d51058efb9014bc7cebcb599ed46cdc77298",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 5,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 5
+      },
+      "rules_after": {
+        "swift-format format": 1
+      }
+    },
+    {
+      "name": "ietf-rfc-5321",
+      "sha": "3e965835a7e00fe9a14fe0d975859be8ba3e04a4",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 3,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 2,
+        "swift-linter untraited partial dependency": 1
+      },
+      "rules_after": {
+        "swift-linter untraited partial dependency": 1
+      }
+    },
+    {
+      "name": "ietf-rfc-5322",
+      "sha": "43043159f53d65068fb05bc63be4c5cdaad8a818",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 8,
+      "after": 6,
+      "tried": 6,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 3,
+        "swift-linter forwarder": 2,
+        "swiftlint duplicated_key_in_dictionary_literal": 3
+      },
+      "rules_after": {
+        "swift-format format": 1,
+        "swift-linter forwarder": 2,
+        "swiftlint duplicated_key_in_dictionary_literal": 3
+      }
+    },
+    {
+      "name": "ietf-rfc-5646",
+      "sha": "d8a0029c80b8837843cc179af400f5c9ec6f50c1",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 1,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 1
+      },
+      "rules_after": {}
+    },
+    {
+      "name": "ietf-rfc-5890",
+      "sha": "66fd3180c129ea6951194a3671e9ddc9ee8985af",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "ietf-rfc-5952",
+      "sha": "179c4eebccdb6c4a0dd48a33f325539deca72ad6",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 3,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 2,
+        "swift-linter forwarder": 1
+      },
+      "rules_after": {
+        "swift-linter forwarder": 1
+      }
+    },
+    {
+      "name": "ietf-rfc-6066",
+      "sha": "f8b89e714e68d295bc3ae6f10f3f868411034a5d",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "ietf-rfc-6068",
+      "sha": "e5b3ebd7d697b713661b1d8fb1c0c1f3eb895702",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 3,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 3
+      },
+      "rules_after": {}
+    },
+    {
+      "name": "ietf-rfc-6238",
+      "sha": "9290c2fe64ca9681bb2637c01369dd278335ac89",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 1,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter forwarder": 1
+      },
+      "rules_after": {
+        "swift-linter forwarder": 1
+      }
+    },
+    {
+      "name": "ietf-rfc-6265",
+      "sha": "0350a86f798391512e19acd044060b0e635b320f",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 1,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter forwarder": 1
+      },
+      "rules_after": {
+        "swift-linter forwarder": 1
+      }
+    },
+    {
+      "name": "ietf-rfc-6454",
+      "sha": "c10ea81ae6818b4188a03927473894c50bc0bdd1",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "ietf-rfc-6455",
+      "sha": "3bcfc232bc517a7a44b499edbc1141ea0467b9c9",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 2,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 2
+      },
+      "rules_after": {}
+    },
+    {
+      "name": "ietf-rfc-6531",
+      "sha": "fcaed84eb370b453480f52ff64fdd57ccee3a54c",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 6,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 5,
+        "swift-linter untraited partial dependency": 1
+      },
+      "rules_after": {
+        "swift-linter untraited partial dependency": 1
+      }
+    },
+    {
+      "name": "ietf-rfc-6570",
+      "sha": "ce3a912087403bd7df341d3aaf713699265658ed",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "discarded",
+      "reason": "the public interface was not compared: error: SwiftCompile normal x86_64 /w/work/fleet/ietf-rfc-6570/Sources/IETF\\ RFC\\ 6570/IETF.RFC.6570.Template.swift failed with a nonzero exit code. Command line:     cd /w/work/fleet",
+      "before": 8,
+      "after": 8,
+      "tried": 2,
+      "state": "red",
+      "rose": [],
+      "api": "not compared: error: SwiftCompile normal x86_64 /w/work/fleet/ietf-rfc-6570/Sources/IETF\\ RFC\\ 6570/IETF.RFC.6570.Template.swift failed with a nonzero exit code. Command line:     cd /w/work/fleet",
+      "rules_before": {
+        "swift-format format": 6,
+        "swiftlint syntactic_sugar": 2
+      },
+      "rules_after": {
+        "swift-format format": 6,
+        "swiftlint syntactic_sugar": 2
+      }
+    },
+    {
+      "name": "ietf-rfc-6749",
+      "sha": "a15836bb8e99265d41089b2179c1eec7623a4c64",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 1,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swiftlint swift_error_qualification": 1
+      },
+      "rules_after": {
+        "swiftlint swift_error_qualification": 1
+      }
+    },
+    {
+      "name": "ietf-rfc-6750",
+      "sha": "6e909e62a7c7442687532434191427af6098d8ee",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "ietf-rfc-6797",
+      "sha": "f4397e4d28afba725f3229d06366baaa0cdec27b",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "ietf-rfc-6890",
+      "sha": "cf62450ebb15aac3a205efa5726b39171917b4b4",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 2,
+      "after": 2,
+      "tried": 2,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter forwarder": 2
+      },
+      "rules_after": {
+        "swift-linter forwarder": 2
+      }
+    },
+    {
+      "name": "ietf-rfc-6891",
+      "sha": "45c8d507eb10060f15674f06e66c5c69f870f493",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "ietf-rfc-7034",
+      "sha": "bfa489d715da0571fbcc20d73804ac85f1f1fd54",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "ietf-rfc-7301",
+      "sha": "cfc7d82db5916862f1e8156264216466eba5cca0",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 1,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-format format": 1
+      },
+      "rules_after": {}
+    },
+    {
+      "name": "ietf-rfc-7519",
+      "sha": "8d985084c793c3253dab6785479a4cfa276be1b2",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "ietf-rfc-7578",
+      "sha": "955301ba31351f775bf766321eddfe55190c94a8",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 3,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 3
+      },
+      "rules_after": {}
+    },
+    {
+      "name": "ietf-rfc-7617",
+      "sha": "ef2cb0e15ee9e24a09618e8c049eac2b96064bf8",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 3,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 2,
+        "swift-linter forwarder": 1
+      },
+      "rules_after": {
+        "swift-linter forwarder": 1
+      }
+    },
+    {
+      "name": "ietf-rfc-7636",
+      "sha": "85b242dd0d17b6f787d930d39473766a5c3d60ff",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "ietf-rfc-768",
+      "sha": "3434f066f5508f50b7d5037d7dfdb3dca2492669",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "ietf-rfc-791",
+      "sha": "8474e8b6a9435ad6422ef6eaa4a881db64eb0599",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 12,
+      "after": 5,
+      "tried": 5,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-format format": 8,
+        "swift-linter forwarder": 4
+      },
+      "rules_after": {
+        "swift-format format": 1,
+        "swift-linter forwarder": 4
+      }
+    },
+    {
+      "name": "ietf-rfc-8058",
+      "sha": "8cd0326a5f51411bca7b425337ce6a374150ba08",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "ietf-rfc-8200",
+      "sha": "96e8e610528be92c15e8d3d36588d6b8bfa063ac",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "ietf-rfc-8259",
+      "sha": "887a551e5581085bfa7a555209351a9f67b8a803",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 6,
+      "after": 5,
+      "tried": 5,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 1,
+        "swift-linter int public parameter": 5
+      },
+      "rules_after": {
+        "swift-linter int public parameter": 5
+      }
+    },
+    {
+      "name": "ietf-rfc-8288",
+      "sha": "0e5ce3d9696f22e65e21459cffb19264fa25286d",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "ietf-rfc-8446",
+      "sha": "cf15950f9c7445db9c4265c1c315b5761898bc55",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "ietf-rfc-8949",
+      "sha": "8e0a61454eaa0334df6fe6c9eb60764944a50447",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "discarded",
+      "reason": "a rule rose: swift-linter counter loop iteration",
+      "before": 5,
+      "after": 5,
+      "tried": 5,
+      "state": "green",
+      "rose": [
+        "swift-linter counter loop iteration"
+      ],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 1,
+        "swift-linter forwarder": 4
+      },
+      "rules_after": {
+        "swift-format format": 1,
+        "swift-linter forwarder": 4
+      }
+    },
+    {
+      "name": "ietf-rfc-9052",
+      "sha": "17ebe9745cb0306ebe61cd11d045f645cd4c9a6c",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "ietf-rfc-9053",
+      "sha": "4f99047758cfda2a2e0e46a637622d30e2ffb41c",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "ietf-rfc-9110",
+      "sha": "a57018939cedec7f69f286fde556f9febdd46494",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 3,
+      "after": 3,
+      "tried": 3,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter forwarder": 2,
+        "swift-linter untraited partial dependency": 1
+      },
+      "rules_after": {
+        "swift-linter forwarder": 2,
+        "swift-linter untraited partial dependency": 1
+      }
+    },
+    {
+      "name": "ietf-rfc-9111",
+      "sha": "86d856fd32b85e340f13b92f0c001346f780c939",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 4,
+      "after": 4,
+      "tried": 4,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter forwarder": 4
+      },
+      "rules_after": {
+        "swift-linter forwarder": 4
+      }
+    },
+    {
+      "name": "ietf-rfc-9112",
+      "sha": "906e80409de7dc533e94e7016f1af53bdbe91df1",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "ietf-rfc-9293",
+      "sha": "5f4353d74488b8f1e5a75b3d3d5ef21ecfcbf201",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "ietf-rfc-9309",
+      "sha": "f337f358fc1ad335308fee21690f91b949663f60",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "ietf-rfc-9557",
+      "sha": "e8c2db3fc61fc1dfff2be1d9545a5c976d7c31bd",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 2,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 2
+      },
+      "rules_after": {}
+    },
+    {
+      "name": "ietf-rfc-9562",
+      "sha": "e49b58d4f4b2ef06f0902d322caff1b87ed6e86f",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 7,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-format format": 7
+      },
+      "rules_after": {}
+    },
+    {
+      "name": "ietf-rfc-9649",
+      "sha": "8d5fef24a9053b5d8914040efade0c20417fb018",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "ietf-rfc-9923",
+      "sha": "3ab9de6f4d30ddb4a5f656134e6d9220d0c30d90",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 1,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-format format": 1
+      },
+      "rules_after": {}
+    },
+    {
+      "name": "imap",
+      "sha": "21b74ab848a5bcffd87553ec1e6b3a605667dd78",
+      "tool": "fix",
+      "part": "harness-6",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 1,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter foundation import": 1
+      },
+      "rules_after": {
+        "swift-linter foundation import": 1
+      }
+    },
+    {
+      "name": "incits",
+      "sha": "b8e65aeb429db994afedc9f54146bafce98faa2e",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "incits-4-1986",
+      "sha": "9556b7bb8242ff32f6d3e6b635fa2b4e3857220f",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 23,
+      "after": 2,
+      "tried": 2,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-format format": 21,
+        "swift-linter forwarder": 2
+      },
+      "rules_after": {
+        "swift-linter forwarder": 2
+      }
+    },
+    {
+      "name": "instrument",
+      "sha": "2a190b738a4ea6c0ab5344385754bd45587ac8bc",
+      "tool": "fix",
+      "part": "harness-7",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 24,
+      "after": 7,
+      "tried": 7,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 15,
+        "swift-linter forwarder": 1,
+        "swift-linter unnamed product trait": 5,
+        "swiftlint explicit_init": 2,
+        "swiftlint force_try": 1
+      },
+      "rules_after": {
+        "swift-linter forwarder": 1,
+        "swift-linter unnamed product trait": 5,
+        "swiftlint force_try": 1
+      }
+    },
+    {
+      "name": "intel-sdm",
+      "sha": "66d37b4a26c82f5c8740afaf52208df9698c0190",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 1,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter claimed path owner": 1
+      },
+      "rules_after": {
+        "swift-linter claimed path owner": 1
+      }
+    },
+    {
+      "name": "interface",
+      "sha": "0ff8ef52e9f229850955eb27275adf0c1c13fa13",
+      "tool": "fix",
+      "part": "harness-6",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 9,
+      "after": 4,
+      "tried": 4,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 5,
+        "swift-linter undeclared module import": 2,
+        "swiftlint superfluous_disable_command": 2
+      },
+      "rules_after": {
+        "swift-linter undeclared module import": 2,
+        "swiftlint superfluous_disable_command": 2
+      }
+    },
+    {
+      "name": "io-kernel",
+      "sha": "ff9fe3fd7f1cb198fd0d0ac4336704b587af0fb2",
+      "tool": "fix",
+      "part": "harness-3",
+      "verdict": "discarded",
+      "reason": "the public interface was not compared: error: SwiftCompile normal x86_64 /w/work/fleet/io-kernel/Sources/IO\\ Kernel/Kernel.Completion.Actor.swift failed with a nonzero exit code. Command line:     cd /w/work/fleet",
+      "before": 22,
+      "after": 22,
+      "tried": 9,
+      "state": "red",
+      "rose": [],
+      "api": "not compared: error: SwiftCompile normal x86_64 /w/work/fleet/io-kernel/Sources/IO\\ Kernel/Kernel.Completion.Actor.swift failed with a nonzero exit code. Command line:     cd /w/work/fleet",
+      "rules_before": {
+        "swift-format format": 4,
+        "swift-linter claimed path owner": 1,
+        "swift-linter cross package type splice": 6,
+        "swift-linter extension file naming": 1,
+        "swift-linter file name nested path": 10
+      },
+      "rules_after": {
+        "swift-format format": 4,
+        "swift-linter claimed path owner": 1,
+        "swift-linter cross package type splice": 6,
+        "swift-linter extension file naming": 1,
+        "swift-linter file name nested path": 10
+      }
+    },
+    {
+      "name": "ip-address",
+      "sha": "213c126f86b92b9e16c695752cc3fbce873b6d0c",
+      "tool": "fix",
+      "part": "harness-5",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 3,
+      "after": 3,
+      "tried": 3,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter top level type owner": 3
+      },
+      "rules_after": {
+        "swift-linter top level type owner": 3
+      }
+    },
+    {
+      "name": "iso",
+      "sha": "4f4cd0713d3149cc4d101f286becbb895a155943",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "iso-11664",
+      "sha": "fc94c03eccc3e34f9f03fe1de516539c905a2ac9",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "iso-13616",
+      "sha": "020ec1be9cd938d700f7bc52aa35e0f64c34dcfc",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "iso-14496-22",
+      "sha": "6c8779726188b186551ac9e9f6613e51b8cdfcfc",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 19,
+      "after": 3,
+      "tried": 3,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 16,
+        "swift-linter configuration before content": 1,
+        "swift-linter forwarder": 1,
+        "swift-linter test support dependency": 1
+      },
+      "rules_after": {
+        "swift-linter configuration before content": 1,
+        "swift-linter forwarder": 1,
+        "swift-linter test support dependency": 1
+      }
+    },
+    {
+      "name": "iso-15924",
+      "sha": "185272cb9d962c2e44d07a17944024c6fa25f48a",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "iso-18004",
+      "sha": "990ce54012266d5f41dd38acbbb9dfdfd2f4a636",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 33,
+      "after": 2,
+      "tried": 2,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 31,
+        "swift-linter forwarder": 2
+      },
+      "rules_after": {
+        "swift-linter forwarder": 2
+      }
+    },
+    {
+      "name": "iso-21320",
+      "sha": "ca974658b2bc6aa44dc7861f4d87ef8157b1116b",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 5,
+      "after": 2,
+      "tried": 2,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 3,
+        "swift-linter forwarder": 2
+      },
+      "rules_after": {
+        "swift-linter forwarder": 2
+      }
+    },
+    {
+      "name": "iso-3166",
+      "sha": "b68450ac644b372f6969e5af4349c8345aa62dd2",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "iso-32000",
+      "sha": "cee264c02d23e173bec3902ff5270859d0cc4eb2",
+      "tool": "fix",
+      "part": "harness-2",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "iso-4217",
+      "sha": "eed3c8d251ee7667c363a45e64e1205a50cd6eeb",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "iso-5962",
+      "sha": "2a4759d3aaedf80d4fc4d386ffefabe20e04bf83",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 23,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 23
+      },
+      "rules_after": {}
+    },
+    {
+      "name": "iso-639",
+      "sha": "bd683a9741ef56e088805214f462511a3190e06a",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "iso-7064",
+      "sha": "1e70e2f0556ed6d217c4b8d5b13c6a8a1179d295",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "iso-80000-1",
+      "sha": "b40e5f4d9aaff584f3c098785a7495a185ef20c2",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "iso-8601",
+      "sha": "363e6364569252c68468b74fd83537d67f62cfdd",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 5,
+      "after": 5,
+      "tried": 5,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter forwarder": 1,
+        "swift-linter int public parameter": 4
+      },
+      "rules_after": {
+        "swift-linter forwarder": 1,
+        "swift-linter int public parameter": 4
+      }
+    },
+    {
+      "name": "iso-8824",
+      "sha": "a8df6351e3870ba078820ab943b20a77d8d2ce93",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "discarded",
+      "reason": "a rule rose: swift-linter counter loop iteration",
+      "before": 1,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [
+        "swift-linter counter loop iteration"
+      ],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 1
+      },
+      "rules_after": {
+        "swift-format format": 1
+      }
+    },
+    {
+      "name": "iso-8825",
+      "sha": "2194d54405e98c8f56d73b4660fc01de95be4962",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "iso-9075",
+      "sha": "6ba34b668f2f67f8f76be18c3d1b7207e34b3f49",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 1,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter no primary target": 1
+      },
+      "rules_after": {
+        "swift-linter no primary target": 1
+      }
+    },
+    {
+      "name": "iso-9613-1",
+      "sha": "250304ac88e6993d8e21a42c151a2b79cbadd0e5",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "iso-9899",
+      "sha": "7daa32b026a243c28c4a6f0ed13b797a012373bd",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 23,
+      "after": 21,
+      "tried": 21,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-format format": 6,
+        "swift-linter cross package type splice": 2,
+        "swift-linter forwarder": 15
+      },
+      "rules_after": {
+        "swift-format format": 4,
+        "swift-linter cross package type splice": 2,
+        "swift-linter forwarder": 15
+      }
+    },
+    {
+      "name": "iso-9945",
+      "sha": "66e068b5d136c7b9d068f0d146fbd0d628f4e4ac",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 222,
+      "after": 177,
+      "tried": 177,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 83,
+        "swift-linter configuration before content": 8,
+        "swift-linter cross package type splice": 7,
+        "swift-linter empty target": 1,
+        "swift-linter forwarder": 9,
+        "swift-linter int public parameter": 33,
+        "swift-linter legacy lock": 3,
+        "swift-linter raw value access": 58,
+        "swift-linter test support dependency": 1,
+        "swift-linter untraited partial dependency": 14,
+        "swiftlint explicit_init": 5
+      },
+      "rules_after": {
+        "swift-format format": 43,
+        "swift-linter configuration before content": 8,
+        "swift-linter cross package type splice": 7,
+        "swift-linter empty target": 1,
+        "swift-linter forwarder": 9,
+        "swift-linter int public parameter": 33,
+        "swift-linter legacy lock": 3,
+        "swift-linter raw value access": 58,
+        "swift-linter test support dependency": 1,
+        "swift-linter untraited partial dependency": 14
+      }
+    },
+    {
+      "name": "itu",
+      "sha": "78533beca8281e5b1cd86deb5eb5325c974c92c6",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 1,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter empty target": 1
+      },
+      "rules_after": {
+        "swift-linter empty target": 1
+      }
+    },
+    {
+      "name": "itu-r-bs-1770",
+      "sha": "ed5b64168c7236f60756723b268334df22e4ee8a",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "itu-r-bt-709",
+      "sha": "729d1e55ffbab477007ecbff77836df4a8959ecf",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "itu-t-e-164",
+      "sha": "2795679109664921cf7f6607887b6e991f72584e",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "itu-t-h-273",
+      "sha": "0d6b3c245e46e2d0966e74e6ad3038ec6bd0b1f4",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "itu-t-t-81",
+      "sha": "56644e228e38b6920c466799889cc6d90d640448",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "json",
+      "sha": "0e293c7f58b10163dff11fd1287ee1f2ff1b3730",
+      "tool": "fix",
+      "part": "harness-3",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 44,
+      "after": 42,
+      "tried": 42,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 2,
+        "swift-linter existential parameter": 2,
+        "swift-linter forwarder": 40
+      },
+      "rules_after": {
+        "swift-linter existential parameter": 2,
+        "swift-linter forwarder": 40
+      }
+    },
+    {
+      "name": "jsonfeed-org-json-feed",
+      "sha": "ddea05e7858294fdd94f3b7698f73c20d3b8082c",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 1,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter claimed path owner": 1
+      },
+      "rules_after": {
+        "swift-linter claimed path owner": 1
+      }
+    },
+    {
+      "name": "jsonrpc-org-json-rpc",
+      "sha": "b29f56f5007191e3ef8d61a19d0b5033a8a60cdc",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 1,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter claimed path owner": 1
+      },
+      "rules_after": {
+        "swift-linter claimed path owner": 1
+      }
+    },
+    {
+      "name": "kernel",
+      "sha": "c68b923b86fbf7e77625f4a136888df50fe13d1e",
+      "tool": "fix",
+      "part": "harness-3",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 236,
+      "after": 144,
+      "tried": 144,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 18,
+        "swift-linter comment in source": 3,
+        "swift-linter cross package type splice": 67,
+        "swift-linter extension file naming": 19,
+        "swift-linter file name nested path": 66,
+        "swift-linter forwarder": 43,
+        "swift-linter int public parameter": 10,
+        "swift-linter raw value access": 3,
+        "swift-linter stratum target": 1,
+        "swift-linter test support dependency": 1,
+        "swift-linter unification typealias": 2,
+        "swift-linter untraited partial dependency": 1,
+        "swiftlint duplicate_imports": 2
+      },
+      "rules_after": {
+        "swift-format format": 5,
+        "swift-linter cross package type splice": 67,
+        "swift-linter extension file naming": 9,
+        "swift-linter file name nested path": 2,
+        "swift-linter forwarder": 43,
+        "swift-linter int public parameter": 10,
+        "swift-linter raw value access": 3,
+        "swift-linter stratum target": 1,
+        "swift-linter test support dependency": 1,
+        "swift-linter unification typealias": 2,
+        "swift-linter untraited partial dependency": 1
+      }
+    },
+    {
+      "name": "keychain",
+      "sha": "8394460490822f33ab81f2d0ad55db17fcee7352",
+      "tool": "fix",
+      "part": "harness-5",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 3,
+      "after": 3,
+      "tried": 3,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter concept parallel": 1,
+        "swift-linter foundation import": 2
+      },
+      "rules_after": {
+        "swift-linter concept parallel": 1,
+        "swift-linter foundation import": 2
+      }
+    },
+    {
+      "name": "label",
+      "sha": "0766790c8aa976391d6093c5848d3d30ffd8675b",
+      "tool": "fix",
+      "part": "harness-5",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "language-model",
+      "sha": "4fd3d159815951f605de41067f363e8f73a9e270",
+      "tool": "fix",
+      "part": "harness-9",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "lettermint",
+      "sha": "754cbc39ce7a33f48c2a7a4784e378ebb58067b1",
+      "tool": "fix",
+      "part": "harness-6",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 4,
+      "after": 2,
+      "tried": 2,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 2,
+        "swift-linter claimed path owner": 1,
+        "swift-linter no primary target": 1
+      },
+      "rules_after": {
+        "swift-linter claimed path owner": 1,
+        "swift-linter no primary target": 1
+      }
+    },
+    {
+      "name": "lettermint-co-api",
+      "sha": "08e1d8e62d1b02f9d0d4146900b516c39abd543c",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 1,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter claimed path owner": 1
+      },
+      "rules_after": {
+        "swift-linter claimed path owner": 1
+      }
+    },
+    {
+      "name": "linter",
+      "sha": "c335f02b3d00eb12c814cadf2e0a25edf7f5d6ff",
+      "tool": "fix",
+      "part": "harness-6",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 40,
+      "after": 12,
+      "tried": 12,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 5,
+        "swift-linter canonical settings tail": 1,
+        "swift-linter claimed path owner": 1,
+        "swift-linter compound identifier": 2,
+        "swift-linter do throws for typed catch": 1,
+        "swift-linter statement where expression fits": 1,
+        "swift-linter stratum target": 1,
+        "swift-linter target kind": 1,
+        "swift-linter top level type owner": 1,
+        "swift-linter try optional": 4,
+        "swiftlint explicit_init": 1,
+        "swiftlint vertical_whitespace_between_cases": 21
+      },
+      "rules_after": {
+        "swift-linter claimed path owner": 1,
+        "swift-linter compound identifier": 2,
+        "swift-linter do throws for typed catch": 1,
+        "swift-linter statement where expression fits": 1,
+        "swift-linter stratum target": 1,
+        "swift-linter target kind": 1,
+        "swift-linter top level type owner": 1,
+        "swift-linter try optional": 4
+      }
+    },
+    {
+      "name": "linter-rule",
+      "sha": "584aa7d148cc3122d50fe959d0623b373e4548f7",
+      "tool": "fix",
+      "part": "harness-6",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 70,
+      "after": 32,
+      "tried": 32,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 19,
+        "swift-linter claimed path owner": 1,
+        "swift-linter cross package type splice": 15,
+        "swift-linter forwarder": 10,
+        "swift-linter no primary target": 1,
+        "swift-linter test support dependency": 4,
+        "swiftlint explicit_init": 19,
+        "swiftlint superfluous_disable_command": 1
+      },
+      "rules_after": {
+        "swift-linter claimed path owner": 1,
+        "swift-linter cross package type splice": 15,
+        "swift-linter forwarder": 10,
+        "swift-linter no primary target": 1,
+        "swift-linter test support dependency": 4,
+        "swiftlint superfluous_disable_command": 1
+      }
+    },
+    {
+      "name": "linux",
+      "sha": "a46dc46f44e291f8ab3d2fd22528a52d3e4727b5",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "linux-foundation-model-context-protocol",
+      "sha": "8eae1d315da759ba8102c75a80fc6452c410dcfa",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 4,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 3,
+        "swift-linter top level type owner": 1
+      },
+      "rules_after": {
+        "swift-linter top level type owner": 1
+      }
+    },
+    {
+      "name": "linux-kernel",
+      "sha": "dd800a302feedf6384ee870072db918cf10993da",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "llmstxt-org-llms-txt",
+      "sha": "4274f161928a60a6b8a088d6cc22daa484a1314e",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 1,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter claimed path owner": 1
+      },
+      "rules_after": {
+        "swift-linter claimed path owner": 1
+      }
+    },
+    {
+      "name": "locale",
+      "sha": "3b0703c22d345df5e04a9c18491700a6ee029303",
+      "tool": "fix",
+      "part": "harness-6",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 1,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-linter extension file naming": 1
+      },
+      "rules_after": {}
+    },
+    {
+      "name": "manifest-executable",
+      "sha": "9a7ea0b6f7fa79af1cb9b018e335e7a82dda7666",
+      "tool": "fix",
+      "part": "harness-6",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 6,
+      "after": 5,
+      "tried": 5,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 1,
+        "swift-linter compound identifier": 1,
+        "swift-linter forwarder": 4
+      },
+      "rules_after": {
+        "swift-linter compound identifier": 1,
+        "swift-linter forwarder": 4
+      }
+    },
+    {
+      "name": "manifest-loader",
+      "sha": "c961eeb91b47da6ff4a049831f4f25b88b87dd06",
+      "tool": "fix",
+      "part": "harness-6",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 1,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 1
+      },
+      "rules_after": {}
+    },
+    {
+      "name": "manifest-resolver",
+      "sha": "10f33e9d4d539f73e3c02e6be87c6390129eadaa",
+      "tool": "fix",
+      "part": "harness-6",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 4,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 3,
+        "swift-linter forwarder": 1
+      },
+      "rules_after": {
+        "swift-linter forwarder": 1
+      }
+    },
+    {
+      "name": "markdown-html-render",
+      "sha": "ff9b45d99548086f0970220d0a2d74c177ffbc92",
+      "tool": "fix",
+      "part": "harness-3",
+      "verdict": "discarded",
+      "reason": "notbuilt: it depends on html-render, whose sources do not compile",
+      "before": 34,
+      "after": 34,
+      "tried": 28,
+      "state": "notbuilt",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 5,
+        "swift-linter claimed path owner": 1,
+        "swift-linter existential parameter": 1,
+        "swift-linter forwarder": 25,
+        "swift-linter top level type owner": 1,
+        "swiftlint duplicate_imports": 1
+      },
+      "rules_after": {
+        "swift-format format": 5,
+        "swift-linter claimed path owner": 1,
+        "swift-linter existential parameter": 1,
+        "swift-linter forwarder": 25,
+        "swift-linter top level type owner": 1,
+        "swiftlint duplicate_imports": 1
+      }
+    },
+    {
+      "name": "mcp",
+      "sha": "10db1b7f156b81398f673aa1952c2dbe5afc57c1",
+      "tool": "fix",
+      "part": "harness-6",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 22,
+      "after": 19,
+      "tried": 19,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 3,
+        "swift-linter compound type name": 1,
+        "swift-linter cross package type splice": 2,
+        "swift-linter forwarder": 3,
+        "swift-linter path name grammar": 12,
+        "swift-linter top level type owner": 1
+      },
+      "rules_after": {
+        "swift-linter compound type name": 1,
+        "swift-linter cross package type splice": 2,
+        "swift-linter forwarder": 3,
+        "swift-linter path name grammar": 12,
+        "swift-linter top level type owner": 1
+      }
+    },
+    {
+      "name": "memory-mapping",
+      "sha": "cab202a59845e060cec74341cfd4bb691881161e",
+      "tool": "fix",
+      "part": "harness-3",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 17,
+      "after": 14,
+      "tried": 14,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 3,
+        "swift-linter claimed path owner": 1,
+        "swift-linter compound identifier": 1,
+        "swift-linter forwarder": 7,
+        "swift-linter int public parameter": 5
+      },
+      "rules_after": {
+        "swift-linter claimed path owner": 1,
+        "swift-linter compound identifier": 1,
+        "swift-linter forwarder": 7,
+        "swift-linter int public parameter": 5
+      }
+    },
+    {
+      "name": "microsoft-ico",
+      "sha": "70f4e79641dfea9c196cd0a9fd0eb05e80806531",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 1,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter top level type owner": 1
+      },
+      "rules_after": {
+        "swift-linter top level type owner": 1
+      }
+    },
+    {
+      "name": "microsoft-riff",
+      "sha": "106104d63d1063230f14139544f8fbf17a517a9a",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 2,
+      "after": 2,
+      "tried": 2,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter forwarder": 1,
+        "swift-linter top level type owner": 1
+      },
+      "rules_after": {
+        "swift-linter forwarder": 1,
+        "swift-linter top level type owner": 1
+      }
+    },
+    {
+      "name": "microsoft-windows-32",
+      "sha": "611c378935c6796f940a69e51d3c2e2c185568aa",
+      "tool": "fix",
+      "part": "harness-2",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 202,
+      "after": 190,
+      "tried": 190,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 27,
+        "swift-linter bool public parameter": 26,
+        "swift-linter c type in public api": 24,
+        "swift-linter claimed path owner": 1,
+        "swift-linter configuration before content": 9,
+        "swift-linter cross package type splice": 8,
+        "swift-linter empty target": 2,
+        "swift-linter fatal error outside tests": 2,
+        "swift-linter forwarder": 3,
+        "swift-linter int public parameter": 32,
+        "swift-linter product name": 20,
+        "swift-linter single type per file": 3,
+        "swift-linter stratum target": 1,
+        "swift-linter top level type owner": 1,
+        "swift-linter unchecked sendable without reason": 3,
+        "swift-linter unification typealias": 1,
+        "swift-linter unsafe storage visibility": 2,
+        "swift-linter untraited partial dependency": 35,
+        "swift-linter untyped throws": 1,
+        "swiftlint no_int_bitpattern_arithmetic": 1
+      },
+      "rules_after": {
+        "swift-format format": 15,
+        "swift-linter bool public parameter": 26,
+        "swift-linter c type in public api": 24,
+        "swift-linter claimed path owner": 1,
+        "swift-linter configuration before content": 9,
+        "swift-linter cross package type splice": 8,
+        "swift-linter empty target": 2,
+        "swift-linter fatal error outside tests": 2,
+        "swift-linter forwarder": 3,
+        "swift-linter int public parameter": 32,
+        "swift-linter product name": 20,
+        "swift-linter single type per file": 3,
+        "swift-linter stratum target": 1,
+        "swift-linter top level type owner": 1,
+        "swift-linter unchecked sendable without reason": 3,
+        "swift-linter unification typealias": 1,
+        "swift-linter unsafe storage visibility": 2,
+        "swift-linter untraited partial dependency": 35,
+        "swift-linter untyped throws": 1,
+        "swiftlint no_int_bitpattern_arithmetic": 1
+      }
+    },
+    {
+      "name": "mockup",
+      "sha": "425ff94cce584a558a77c0c6578929570ff4ebe3",
+      "tool": "fix",
+      "part": "harness-7",
+      "verdict": "kept",
+      "reason": "built; its tests are an exception of the platform",
+      "before": 1,
+      "after": 0,
+      "tried": 0,
+      "state": "excepted",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-format format": 1
+      },
+      "rules_after": {}
+    },
+    {
+      "name": "montage",
+      "sha": "ef05476b314a4791e4adb0a611a8e6544c74c6a1",
+      "tool": "fix",
+      "part": "harness-7",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 20,
+      "after": 20,
+      "tried": 20,
+      "state": "excepted",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter existential parameter": 20
+      },
+      "rules_after": {
+        "swift-linter existential parameter": 20
+      }
+    },
+    {
+      "name": "motion",
+      "sha": "6df0caa25b4233167774d8445d0ebfafb32d2bcd",
+      "tool": "fix",
+      "part": "harness-7",
+      "verdict": "kept",
+      "reason": "built; its tests are an exception of the platform",
+      "before": 53,
+      "after": 26,
+      "tried": 26,
+      "state": "excepted",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 27,
+        "swift-linter platform framework import": 23,
+        "swiftlint superfluous_disable_command": 3
+      },
+      "rules_after": {
+        "swift-linter platform framework import": 23,
+        "swiftlint superfluous_disable_command": 3
+      }
+    },
+    {
+      "name": "msgpack-org-messagepack",
+      "sha": "d6f1c8dd1cc3db09f65ac33dc5b73800f5c72b70",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 2,
+      "after": 2,
+      "tried": 2,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-format format": 1,
+        "swift-linter claimed path owner": 1
+      },
+      "rules_after": {
+        "swift-format format": 1,
+        "swift-linter claimed path owner": 1
+      }
+    },
+    {
+      "name": "nist",
+      "sha": "7090bcdb404115a19dc3b461e068b942b1d0e863",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 1,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter empty target": 1
+      },
+      "rules_after": {
+        "swift-linter empty target": 1
+      }
+    },
+    {
+      "name": "nl",
+      "sha": "4aac627c6fe23fe08cee0843a949d75cf50b9a79",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "nl-bsn",
+      "sha": "0be4a28901765d566d180c725e9706120890f326",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "nl-btw-id",
+      "sha": "9ad41abaf58e3e6854579cf9f7f7fa2be2e4b290",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "nl-bwb",
+      "sha": "2aa7a5e546f3611b9b45716aa49d09e815778dd5",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 2,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 2
+      },
+      "rules_after": {}
+    },
+    {
+      "name": "nl-kvk-number",
+      "sha": "161425b4e57d436699314ef87623fed121fe487d",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 2,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 2
+      },
+      "rules_after": {}
+    },
+    {
+      "name": "nl-rsin",
+      "sha": "e4d9ca368dee4bd07f8210daa0efc57946f0bff2",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "oasis-xliff",
+      "sha": "df0bbcb7a0fd9a6b842b6bf3f3ed4f0d40f0d45d",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 1,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter top level type owner": 1
+      },
+      "rules_after": {
+        "swift-linter top level type owner": 1
+      }
+    },
+    {
+      "name": "object-code",
+      "sha": "bcae442f546be28171a93e286d05c89735117e03",
+      "tool": "fix",
+      "part": "harness-6",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 7,
+      "after": 5,
+      "tried": 5,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-linter compound identifier": 2,
+        "swift-linter raw concept": 2,
+        "swift-linter top level type owner": 1,
+        "swiftlint vertical_whitespace_between_cases": 2
+      },
+      "rules_after": {
+        "swift-linter compound identifier": 2,
+        "swift-linter raw concept": 2,
+        "swift-linter top level type owner": 1
+      }
+    },
+    {
+      "name": "ogp-me-open-graph",
+      "sha": "5b0bd2fa829e36c6657c77516d174e48a72cd15b",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 3,
+      "after": 2,
+      "tried": 2,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 1,
+        "swift-linter claimed path owner": 1,
+        "swift-linter top level type owner": 1
+      },
+      "rules_after": {
+        "swift-linter claimed path owner": 1,
+        "swift-linter top level type owner": 1
+      }
+    },
+    {
+      "name": "openai-com-chat-completions",
+      "sha": "d2f1472d0ab400b07e0888c62a9a4c5db88caf8b",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 13,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 13
+      },
+      "rules_after": {}
+    },
+    {
+      "name": "package-graph",
+      "sha": "67ac81196dfb284f575b3161d21b8f8a6e53229d",
+      "tool": "fix",
+      "part": "harness-6",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "package-manager",
+      "sha": "52048846c41d3c4fbdd3d52e275d337be39e7ef9",
+      "tool": "fix",
+      "part": "harness-6",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 17,
+      "after": 12,
+      "tried": 12,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 3,
+        "swift-linter extension file naming": 2,
+        "swift-linter forwarder": 12
+      },
+      "rules_after": {
+        "swift-linter forwarder": 12
+      }
+    },
+    {
+      "name": "particles",
+      "sha": "543f0d0eb6da71bff154d1888ab50a02e07da085",
+      "tool": "fix",
+      "part": "harness-7",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 12,
+      "after": 2,
+      "tried": 2,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-format format": 10,
+        "swiftlint multiple_closures_with_trailing_closure": 2
+      },
+      "rules_after": {
+        "swiftlint multiple_closures_with_trailing_closure": 2
+      }
+    },
+    {
+      "name": "pdf",
+      "sha": "b63f06f3b9e05efc6bf95ce6b5643536b6fe7897",
+      "tool": "fix",
+      "part": "harness-5",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "pdf-html-render",
+      "sha": "c740ab3ecdbd29a177fc09363c4953321962716c",
+      "tool": "fix",
+      "part": "harness-8",
+      "verdict": "discarded",
+      "reason": "the count did not fall",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "pdf-render",
+      "sha": "96bb87e401b220e8c6c01e3c77c8ac8096b67d0e",
+      "tool": "fix",
+      "part": "harness-8",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "performer",
+      "sha": "5564db7bedacccfdc6423c5d8779b546f26e8730",
+      "tool": "fix",
+      "part": "harness-7",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 15,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 14,
+        "swift-linter unnamed product trait": 1
+      },
+      "rules_after": {
+        "swift-linter unnamed product trait": 1
+      }
+    },
+    {
+      "name": "picture",
+      "sha": "92542092c7e13579e0e932b021148d95b6183534",
+      "tool": "fix",
+      "part": "harness-7",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 315,
+      "after": 151,
+      "tried": 151,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 161,
+        "swift-linter bool public parameter": 1,
+        "swift-linter compound identifier": 5,
+        "swift-linter count minus one": 9,
+        "swift-linter counter loop iteration": 7,
+        "swift-linter cross package type splice": 69,
+        "swift-linter existential parameter": 4,
+        "swift-linter extension file naming": 10,
+        "swift-linter int public parameter": 1,
+        "swift-linter minimal type body": 5,
+        "swift-linter nonisolated unsafe without invariant": 1,
+        "swift-linter raw value access": 4,
+        "swift-linter single type per file": 6,
+        "swift-linter state split across await": 2,
+        "swift-linter statement where expression fits": 1,
+        "swift-linter test support dependency": 2,
+        "swift-linter try optional": 4,
+        "swift-linter unification typealias": 1,
+        "swift-linter unlabeled lifecycle closure": 1,
+        "swift-linter untraited partial dependency": 1,
+        "swift-linter untyped throws": 4,
+        "swiftlint explicit_init": 9,
+        "swiftlint no_int_bitpattern_arithmetic": 1,
+        "swiftlint superfluous_disable_command": 1,
+        "swiftlint vertical_whitespace_between_cases": 2,
+        "swiftlint void_function_in_ternary": 3
+      },
+      "rules_after": {
+        "swift-format format": 4,
+        "swift-linter bool public parameter": 1,
+        "swift-linter compound identifier": 5,
+        "swift-linter count minus one": 9,
+        "swift-linter counter loop iteration": 7,
+        "swift-linter cross package type splice": 69,
+        "swift-linter existential parameter": 4,
+        "swift-linter extension file naming": 9,
+        "swift-linter int public parameter": 1,
+        "swift-linter minimal type body": 5,
+        "swift-linter nonisolated unsafe without invariant": 1,
+        "swift-linter raw value access": 4,
+        "swift-linter state split across await": 2,
+        "swift-linter statement where expression fits": 1,
+        "swift-linter test support dependency": 2,
+        "swift-linter try optional": 4,
+        "swift-linter unification typealias": 1,
+        "swift-linter unlabeled lifecycle closure": 1,
+        "swift-linter untraited partial dependency": 1,
+        "swift-linter untyped throws": 4,
+        "swiftlint explicit_init": 9,
+        "swiftlint no_int_bitpattern_arithmetic": 1,
+        "swiftlint superfluous_disable_command": 1,
+        "swiftlint vertical_whitespace_between_cases": 2,
+        "swiftlint void_function_in_ternary": 3
+      }
+    },
+    {
+      "name": "plist",
+      "sha": "0b662efc5131afdfc86a44f5794b07f151705c45",
+      "tool": "fix",
+      "part": "harness-6",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 1,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 1
+      },
+      "rules_after": {}
+    },
+    {
+      "name": "posix",
+      "sha": "625cef1e4625e792234b163344c24b8b88452356",
+      "tool": "fix",
+      "part": "harness-3",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 64,
+      "after": 52,
+      "tried": 52,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 11,
+        "swift-linter empty target": 2,
+        "swift-linter forwarder": 28,
+        "swift-linter int public parameter": 18,
+        "swift-linter unification typealias": 1,
+        "swift-linter untraited partial dependency": 3,
+        "swiftlint explicit_init": 1
+      },
+      "rules_after": {
+        "swift-linter empty target": 2,
+        "swift-linter forwarder": 28,
+        "swift-linter int public parameter": 18,
+        "swift-linter unification typealias": 1,
+        "swift-linter untraited partial dependency": 3
+      }
+    },
+    {
+      "name": "postgresql",
+      "sha": "ec0e89839bb7d5c211bf147f5c73dd9f34e9628f",
+      "tool": "fix",
+      "part": "harness-5",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 3,
+      "after": 3,
+      "tried": 3,
+      "state": "notbuilt",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter int public parameter": 3
+      },
+      "rules_after": {
+        "swift-linter int public parameter": 3
+      }
+    },
+    {
+      "name": "process",
+      "sha": "e01706141669e57ce8eb9197d4ef90107337b22b",
+      "tool": "fix",
+      "part": "harness-6",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 7,
+      "after": 7,
+      "tried": 7,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-format format": 3,
+        "swift-linter callback result over throws thunk": 1,
+        "swift-linter libc import in composition": 3
+      },
+      "rules_after": {
+        "swift-format format": 3,
+        "swift-linter callback result over throws thunk": 1,
+        "swift-linter libc import in composition": 3
+      }
+    },
+    {
+      "name": "release",
+      "sha": "b57e7f8a27244f7eb2dada404f171c1515a225de",
+      "tool": "fix",
+      "part": "harness-6",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 13,
+      "after": 10,
+      "tried": 10,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-linter compound suite name": 1,
+        "swift-linter int public parameter": 3,
+        "swift-linter raw concept": 5,
+        "swift-linter single type per file": 1,
+        "swiftlint superfluous_disable_command": 1,
+        "swiftlint vertical_whitespace_between_cases": 2
+      },
+      "rules_after": {
+        "swift-linter compound suite name": 1,
+        "swift-linter int public parameter": 3,
+        "swift-linter raw concept": 5,
+        "swiftlint superfluous_disable_command": 1
+      }
+    },
+    {
+      "name": "rssboard-org-rss",
+      "sha": "8f6eb21c82ca1d8bb49fcba610e52b8e725ae903",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 4,
+      "after": 4,
+      "tried": 4,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swiftlint inclusive_language": 4
+      },
+      "rules_after": {
+        "swiftlint inclusive_language": 4
+      }
+    },
+    {
+      "name": "rule",
+      "sha": "fc0086aa1f39eb4d46e23e8bfd5fba0662e74f4c",
+      "tool": "fix",
+      "part": "harness-6",
+      "verdict": "discarded",
+      "reason": "the public interface was not compared: error: SwiftCompile normal x86_64 failed with a nonzero exit code. Command line:     cd /w/work/fleet/rule/.build/out/apidiff",
+      "before": 2370,
+      "after": 2370,
+      "tried": 1043,
+      "state": "red",
+      "rose": [],
+      "api": "not compared: error: SwiftCompile normal x86_64 failed with a nonzero exit code. Command line:     cd /w/work/fleet/rule/.build/out/apidiff",
+      "rules_before": {
+        "swift-format format": 804,
+        "swift-linter associated type shadows namespace": 2,
+        "swift-linter bool public parameter": 7,
+        "swift-linter canonical settings tail": 1,
+        "swift-linter chained rawvalue access": 4,
+        "swift-linter comment in source": 42,
+        "swift-linter compound identifier": 56,
+        "swift-linter compound suite name": 92,
+        "swift-linter compound type name": 40,
+        "swift-linter count minus one": 7,
+        "swift-linter counter loop iteration": 2,
+        "swift-linter cross package type splice": 71,
+        "swift-linter declarative manifest": 1,
+        "swift-linter do throws for typed catch": 4,
+        "swift-linter empty target": 2,
+        "swift-linter extension file naming": 79,
+        "swift-linter file name nested path": 18,
+        "swift-linter int public parameter": 44,
+        "swift-linter manifest naming grammar": 2,
+        "swift-linter minimal type body": 288,
+        "swift-linter no primary target": 1,
+        "swift-linter package policy revision 1": 2,
+        "swift-linter path name grammar": 204,
+        "swift-linter raw concept": 5,
+        "swift-linter raw value access": 17,
+        "swift-linter redundant prefix": 1,
+        "swift-linter single type per file": 63,
+        "swift-linter statement where expression fits": 10,
+        "swift-linter string utf8 scanning": 2,
+        "swift-linter test function naming": 10,
+        "swift-linter test target naming": 1,
+        "swift-linter try optional": 44,
+        "swift-linter unchecked sendable without reason": 1,
+        "swift-linter undeclared module import": 1,
+        "swift-linter untyped throws": 44,
+        "swiftlint contains_over_filter_is_empty": 2,
+        "swiftlint control_statement": 1,
+        "swiftlint duplicate_imports": 4,
+        "swiftlint empty_string": 3,
+        "swiftlint explicit_init": 136,
+        "swiftlint orphaned_doc_comment": 9,
+        "swiftlint redundant_nil_coalescing": 1,
+        "swiftlint superfluous_disable_command": 2,
+        "swiftlint trailing_newline": 1,
+        "swiftlint vertical_whitespace": 1,
+        "swiftlint vertical_whitespace_between_cases": 238
+      },
+      "rules_after": {
+        "swift-format format": 804,
+        "swift-linter associated type shadows namespace": 2,
+        "swift-linter bool public parameter": 7,
+        "swift-linter canonical settings tail": 1,
+        "swift-linter chained rawvalue access": 4,
+        "swift-linter comment in source": 42,
+        "swift-linter compound identifier": 56,
+        "swift-linter compound suite name": 92,
+        "swift-linter compound type name": 40,
+        "swift-linter count minus one": 7,
+        "swift-linter counter loop iteration": 2,
+        "swift-linter cross package type splice": 71,
+        "swift-linter declarative manifest": 1,
+        "swift-linter do throws for typed catch": 4,
+        "swift-linter empty target": 2,
+        "swift-linter extension file naming": 79,
+        "swift-linter file name nested path": 18,
+        "swift-linter int public parameter": 44,
+        "swift-linter manifest naming grammar": 2,
+        "swift-linter minimal type body": 288,
+        "swift-linter no primary target": 1,
+        "swift-linter package policy revision 1": 2,
+        "swift-linter path name grammar": 204,
+        "swift-linter raw concept": 5,
+        "swift-linter raw value access": 17,
+        "swift-linter redundant prefix": 1,
+        "swift-linter single type per file": 63,
+        "swift-linter statement where expression fits": 10,
+        "swift-linter string utf8 scanning": 2,
+        "swift-linter test function naming": 10,
+        "swift-linter test target naming": 1,
+        "swift-linter try optional": 44,
+        "swift-linter unchecked sendable without reason": 1,
+        "swift-linter undeclared module import": 1,
+        "swift-linter untyped throws": 44,
+        "swiftlint contains_over_filter_is_empty": 2,
+        "swiftlint control_statement": 1,
+        "swiftlint duplicate_imports": 4,
+        "swiftlint empty_string": 3,
+        "swiftlint explicit_init": 136,
+        "swiftlint orphaned_doc_comment": 9,
+        "swiftlint redundant_nil_coalescing": 1,
+        "swiftlint superfluous_disable_command": 2,
+        "swiftlint trailing_newline": 1,
+        "swiftlint vertical_whitespace": 1,
+        "swiftlint vertical_whitespace_between_cases": 238
+      }
+    },
+    {
+      "name": "schema-org-vocabulary",
+      "sha": "b2596dc3409d4a634cfc1cf9c151e300e08a97f0",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 1,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 1
+      },
+      "rules_after": {}
+    },
+    {
+      "name": "shader-compiler",
+      "sha": "e17b98654595b222dabddb61836d886553e05df7",
+      "tool": "fix",
+      "part": "harness-6",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "signature",
+      "sha": "7a50be07a4cb8b8fdd76f5b037c78155d8013dfb",
+      "tool": "fix",
+      "part": "harness-5",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "sitemaps-org-sitemap",
+      "sha": "fdfc332206614a5f711fc9ec403c116d3cfd218f",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 3,
+      "after": 2,
+      "tried": 2,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 1,
+        "swift-linter forwarder": 1,
+        "swift-linter untraited partial dependency": 1
+      },
+      "rules_after": {
+        "swift-linter forwarder": 1,
+        "swift-linter untraited partial dependency": 1
+      }
+    },
+    {
+      "name": "slug",
+      "sha": "835181cc31fe35c252582f27e914581659bddd78",
+      "tool": "fix",
+      "part": "harness-5",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "smpte-st-12",
+      "sha": "29244fcd9b869bdd35d5464921000a5003a447e7",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "sockets",
+      "sha": "5450ef3f7658f9db27adf240177cfdc1947cc821",
+      "tool": "fix",
+      "part": "harness-6",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 31,
+      "after": 4,
+      "tried": 4,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 31
+      },
+      "rules_after": {
+        "swift-format format": 4
+      }
+    },
+    {
+      "name": "sound",
+      "sha": "339a803bc9eb1e8159c2962d0c432100e8056b11",
+      "tool": "fix",
+      "part": "harness-6",
+      "verdict": "kept",
+      "reason": "built; its tests are an exception of the platform",
+      "before": 2,
+      "after": 0,
+      "tried": 0,
+      "state": "excepted",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 1,
+        "swift-linter extension file naming": 1
+      },
+      "rules_after": {}
+    },
+    {
+      "name": "sql",
+      "sha": "582790128b7fa40c1adc1cff693d8874a618c3c8",
+      "tool": "fix",
+      "part": "harness-5",
+      "verdict": "discarded",
+      "reason": "the public interface was not compared: error: SwiftCompile normal x86_64 /w/work/fleet/sql/Sources/SQL/Statements/SQL.Where.swift failed with a nonzero exit code. Command line:     cd /w/work/fleet",
+      "before": 164,
+      "after": 164,
+      "tried": 151,
+      "state": "red",
+      "rose": [],
+      "api": "not compared: error: SwiftCompile normal x86_64 /w/work/fleet/sql/Sources/SQL/Statements/SQL.Where.swift failed with a nonzero exit code. Command line:     cd /w/work/fleet",
+      "rules_before": {
+        "swift-format format": 8,
+        "swift-linter ad hoc box class": 1,
+        "swift-linter bool public parameter": 9,
+        "swift-linter compound identifier": 4,
+        "swift-linter compound type name": 4,
+        "swift-linter counter loop iteration": 1,
+        "swift-linter cross package type splice": 5,
+        "swift-linter extension noncopyable constraint": 1,
+        "swift-linter forwarder": 88,
+        "swift-linter int public parameter": 9,
+        "swift-linter intermediate binding then return": 2,
+        "swift-linter macro expansion short name": 1,
+        "swift-linter path name grammar": 2,
+        "swift-linter tagged extension public init": 1,
+        "swift-linter test support dependency": 10,
+        "swift-linter unification typealias": 1,
+        "swift-linter untraited partial dependency": 6,
+        "swiftlint direct_return": 3,
+        "swiftlint unused_setter_value": 8
+      },
+      "rules_after": {
+        "swift-format format": 8,
+        "swift-linter ad hoc box class": 1,
+        "swift-linter bool public parameter": 9,
+        "swift-linter compound identifier": 4,
+        "swift-linter compound type name": 4,
+        "swift-linter counter loop iteration": 1,
+        "swift-linter cross package type splice": 5,
+        "swift-linter extension noncopyable constraint": 1,
+        "swift-linter forwarder": 88,
+        "swift-linter int public parameter": 9,
+        "swift-linter intermediate binding then return": 2,
+        "swift-linter macro expansion short name": 1,
+        "swift-linter path name grammar": 2,
+        "swift-linter tagged extension public init": 1,
+        "swift-linter test support dependency": 10,
+        "swift-linter unification typealias": 1,
+        "swift-linter untraited partial dependency": 6,
+        "swiftlint direct_return": 3,
+        "swiftlint unused_setter_value": 8
+      }
+    },
+    {
+      "name": "story",
+      "sha": "0a344c65bfdfc0050d053abaf2f1b7d60469f5bc",
+      "tool": "fix",
+      "part": "harness-7",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 16,
+      "after": 2,
+      "tried": 2,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 11,
+        "swift-linter comment in source": 2,
+        "swift-linter file name nested path": 1,
+        "swift-linter single type per file": 2
+      },
+      "rules_after": {
+        "swift-linter single type per file": 2
+      }
+    },
+    {
+      "name": "svg",
+      "sha": "cec227dfd46f983d9ea29a2ed65beb5627305374",
+      "tool": "fix",
+      "part": "harness-3",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 136,
+      "after": 136,
+      "tried": 136,
+      "state": "notbuilt",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-format format": 1,
+        "swift-linter compound suite name": 11,
+        "swift-linter forwarder": 63,
+        "swift-linter path name grammar": 12,
+        "swift-linter test file suffix": 13,
+        "swift-linter test target naming": 1,
+        "swift-linter unification typealias": 35
+      },
+      "rules_after": {
+        "swift-format format": 1,
+        "swift-linter compound suite name": 11,
+        "swift-linter forwarder": 63,
+        "swift-linter path name grammar": 12,
+        "swift-linter test file suffix": 13,
+        "swift-linter test target naming": 1,
+        "swift-linter unification typealias": 35
+      }
+    },
+    {
+      "name": "svg-render",
+      "sha": "b803c2e446d93b605289cba069e4c5e7869a9386",
+      "tool": "fix",
+      "part": "harness-3",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "swiftui-extensions",
+      "sha": "6cf6b8a2f5d91c83c2b2c9981b1e9e6aababb278",
+      "tool": "fix",
+      "part": "harness-5",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 17,
+      "after": 17,
+      "tried": 17,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter bool public parameter": 3,
+        "swift-linter claimed path owner": 1,
+        "swift-linter compound identifier": 2,
+        "swift-linter foundation import": 3,
+        "swift-linter platform framework import": 2,
+        "swift-linter top level type owner": 6
+      },
+      "rules_after": {
+        "swift-linter bool public parameter": 3,
+        "swift-linter claimed path owner": 1,
+        "swift-linter compound identifier": 2,
+        "swift-linter foundation import": 3,
+        "swift-linter platform framework import": 2,
+        "swift-linter top level type owner": 6
+      }
+    },
+    {
+      "name": "synchronizer",
+      "sha": "40f423397c9abfd7504c3683a581aa22eab056a8",
+      "tool": "fix",
+      "part": "harness-3",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 20,
+      "after": 19,
+      "tried": 19,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 1,
+        "swift-linter forwarder": 19
+      },
+      "rules_after": {
+        "swift-linter forwarder": 19
+      }
+    },
+    {
+      "name": "tests",
+      "sha": "f33fe5e1ecda59b959572f6ca5e8d7caf3a6c64b",
+      "tool": "fix",
+      "part": "harness-3",
+      "verdict": "discarded",
+      "reason": "notbuilt: it depends on io-kernel, whose sources do not compile",
+      "before": 168,
+      "after": 168,
+      "tried": 148,
+      "state": "notbuilt",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 1,
+        "swift-linter associated type shadows namespace": 16,
+        "swift-linter chained rawvalue access": 1,
+        "swift-linter compound identifier": 1,
+        "swift-linter compound suite name": 26,
+        "swift-linter compound type name": 8,
+        "swift-linter counter loop iteration": 1,
+        "swift-linter do throws for typed catch": 2,
+        "swift-linter forwarder": 63,
+        "swift-linter int public parameter": 4,
+        "swift-linter libc import in composition": 4,
+        "swift-linter task sleep": 1,
+        "swift-linter test target naming": 1,
+        "swift-linter top level type owner": 1,
+        "swift-linter try optional": 6,
+        "swift-linter unnamed product trait": 1,
+        "swift-linter untyped throws": 4,
+        "swiftlint explicit_init": 20,
+        "swiftlint orphaned_doc_comment": 6,
+        "swiftlint superfluous_disable_command": 1
+      },
+      "rules_after": {
+        "swift-format format": 1,
+        "swift-linter associated type shadows namespace": 16,
+        "swift-linter chained rawvalue access": 1,
+        "swift-linter compound identifier": 1,
+        "swift-linter compound suite name": 26,
+        "swift-linter compound type name": 8,
+        "swift-linter counter loop iteration": 1,
+        "swift-linter do throws for typed catch": 2,
+        "swift-linter forwarder": 63,
+        "swift-linter int public parameter": 4,
+        "swift-linter libc import in composition": 4,
+        "swift-linter task sleep": 1,
+        "swift-linter test target naming": 1,
+        "swift-linter top level type owner": 1,
+        "swift-linter try optional": 6,
+        "swift-linter unnamed product trait": 1,
+        "swift-linter untyped throws": 4,
+        "swiftlint explicit_init": 20,
+        "swiftlint orphaned_doc_comment": 6,
+        "swiftlint superfluous_disable_command": 1
+      }
+    },
+    {
+      "name": "thread",
+      "sha": "4eb97e94a9f2fbb487128b60ccd29beac2888c9e",
+      "tool": "fix",
+      "part": "harness-3",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 59,
+      "after": 57,
+      "tried": 57,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 1,
+        "swift-linter claimed path owner": 1,
+        "swift-linter cross package type splice": 35,
+        "swift-linter empty target": 1,
+        "swift-linter forwarder": 13,
+        "swift-linter no primary target": 1,
+        "swiftlint explicit_init": 1,
+        "swiftlint multiple_closures_with_trailing_closure": 6
+      },
+      "rules_after": {
+        "swift-linter claimed path owner": 1,
+        "swift-linter cross package type splice": 35,
+        "swift-linter empty target": 1,
+        "swift-linter forwarder": 13,
+        "swift-linter no primary target": 1,
+        "swiftlint multiple_closures_with_trailing_closure": 6
+      }
+    },
+    {
+      "name": "time-to-live",
+      "sha": "9c0a6ef9889988799c232b7e92cebfbead06e0a0",
+      "tool": "fix",
+      "part": "harness-6",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 8,
+      "after": 7,
+      "tried": 7,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-format format": 1,
+        "swift-linter compound type name": 1,
+        "swift-linter path name grammar": 6
+      },
+      "rules_after": {
+        "swift-linter compound type name": 1,
+        "swift-linter path name grammar": 6
+      }
+    },
+    {
+      "name": "titling",
+      "sha": "aea4a15ca8f60477c6ab26cb6ae91b92e84b6b59",
+      "tool": "fix",
+      "part": "harness-7",
+      "verdict": "kept",
+      "reason": "built; its tests are an exception of the platform",
+      "before": 4,
+      "after": 1,
+      "tried": 1,
+      "state": "excepted",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-format format": 3,
+        "swiftlint no_int_bitpattern_arithmetic": 1
+      },
+      "rules_after": {
+        "swiftlint no_int_bitpattern_arithmetic": 1
+      }
+    },
+    {
+      "name": "transcript-dictation",
+      "sha": "487e98d5b61e53eaa509728e4a0a92fdafdcd4d7",
+      "tool": "fix",
+      "part": "harness-6",
+      "verdict": "kept",
+      "reason": "built; its tests are an exception of the platform",
+      "before": 2,
+      "after": 0,
+      "tried": 0,
+      "state": "excepted",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 2
+      },
+      "rules_after": {}
+    },
+    {
+      "name": "transcript-heard",
+      "sha": "108db1a6442cde5cc77ec83fd509fd8df19022e3",
+      "tool": "fix",
+      "part": "harness-6",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "translating",
+      "sha": "9dd7c1577a256624a09c5123a48cf90a3d0179e0",
+      "tool": "fix",
+      "part": "harness-3",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "typesetting",
+      "sha": "915dc53943034781ace22782a70575b977631c3b",
+      "tool": "fix",
+      "part": "harness-7",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "unicode-cldr",
+      "sha": "e2f97c05fd482dd15bf990c7e17381ca655fbbb8",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 3,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 2,
+        "swift-linter forwarder": 1
+      },
+      "rules_after": {
+        "swift-linter forwarder": 1
+      }
+    },
+    {
+      "name": "unicode-messageformat",
+      "sha": "c28b0844793dbf50c2d4162d6abefe57b512925a",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "uri",
+      "sha": "43e7ff667b96936c9d5726f6fa99b71be738f34c",
+      "tool": "fix",
+      "part": "harness-6",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 1,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter forwarder": 1
+      },
+      "rules_after": {
+        "swift-linter forwarder": 1
+      }
+    },
+    {
+      "name": "w3c",
+      "sha": "9be4a3f7266ac998d6eb148fceba0037c4666b3b",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "w3c-appmanifest",
+      "sha": "19b6cb6939dab2fa04764fbbe260dca4e2d972f6",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "w3c-compositing",
+      "sha": "5296c04d6cae171ee7b6d31e35c00820a60f28cf",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "discarded",
+      "reason": "red: its tests do not compile: w3c-compositing/Tests/W3C Compositing Tests/Compositing Tests.swift:598:63: error: cannot convert value of type 'Any' to expected argument type 'Double'",
+      "before": 8,
+      "after": 8,
+      "tried": 0,
+      "state": "red",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-format format": 8
+      },
+      "rules_after": {
+        "swift-format format": 8
+      }
+    },
+    {
+      "name": "w3c-csp3",
+      "sha": "6f8e9c569031414d907e1fd8d85028aefee8dac8",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "w3c-css",
+      "sha": "a20b8786a7bf9e84b69ff171e1cf3c12b060316a",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "w3c-cssom",
+      "sha": "8520772580f1c66e1da41e90478ca404d7f3103c",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 6,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-format format": 6
+      },
+      "rules_after": {}
+    },
+    {
+      "name": "w3c-epub",
+      "sha": "6a84b5c3536ae10886f4575956cd40f14d00da71",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 2,
+      "after": 2,
+      "tried": 2,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter untraited partial dependency": 2
+      },
+      "rules_after": {
+        "swift-linter untraited partial dependency": 2
+      }
+    },
+    {
+      "name": "w3c-json-ld",
+      "sha": "26417bd4283da8322ea894da71c6f9db7a624ff6",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "w3c-png",
+      "sha": "4f9d9330db4785201b5909340f0c93a31396972e",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 4,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 3,
+        "swift-linter forwarder": 1
+      },
+      "rules_after": {
+        "swift-linter forwarder": 1
+      }
+    },
+    {
+      "name": "w3c-referrer-policy",
+      "sha": "5cd3ad9494c578f2f1d7d28fb22f3810a12252a7",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 1,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swiftlint empty_string": 1
+      },
+      "rules_after": {
+        "swiftlint empty_string": 1
+      }
+    },
+    {
+      "name": "w3c-svg",
+      "sha": "a0784a6889a1add60aa90b0f051516e3541de431",
+      "tool": "fix",
+      "part": "harness-2",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "w3c-wai-aria",
+      "sha": "74b7f38a7ae7051ba7af3cd39763f839777243b8",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "w3c-webassembly",
+      "sha": "dba2440b13d67f795ca4ca26dabdaba6802f94c9",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 4,
+      "after": 4,
+      "tried": 4,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter forwarder": 4
+      },
+      "rules_after": {
+        "swift-linter forwarder": 4
+      }
+    },
+    {
+      "name": "w3c-webauthn",
+      "sha": "7199f46ac4a464548cbac0dad232001799591db4",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 1,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-format format": 1
+      },
+      "rules_after": {}
+    },
+    {
+      "name": "w3c-wgsl",
+      "sha": "ead054e058df363519aeea92ecde6a7af01ef439",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 1,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter forwarder": 1
+      },
+      "rules_after": {
+        "swift-linter forwarder": 1
+      }
+    },
+    {
+      "name": "w3c-xml",
+      "sha": "38d7431d63686731d1e6526c71a9545d71d61818",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "discarded",
+      "reason": "a rule rose: swift-linter counter loop iteration",
+      "before": 37,
+      "after": 37,
+      "tried": 19,
+      "state": "green",
+      "rose": [
+        "swift-linter counter loop iteration"
+      ],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 21,
+        "swift-linter forwarder": 16
+      },
+      "rules_after": {
+        "swift-format format": 21,
+        "swift-linter forwarder": 16
+      }
+    },
+    {
+      "name": "watercolor",
+      "sha": "b3f0b7d347c084eff8698dd01aa0f6ce7298a753",
+      "tool": "fix",
+      "part": "harness-7",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 6,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 5,
+        "swift-linter forwarder": 1
+      },
+      "rules_after": {
+        "swift-linter forwarder": 1
+      }
+    },
+    {
+      "name": "whatwg",
+      "sha": "5e12a4c3b54d0ca630083f3d1681d6d6e8d4a406",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "whatwg-dom",
+      "sha": "dfb935d4271f1ab8fbeab6ab2f39a951bd446d5d",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "whatwg-encoding",
+      "sha": "36427766d224cc8d8fd428c122e127fcc0809d55",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 10,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 2,
+        "swiftlint empty_string": 1,
+        "swiftlint vertical_whitespace_between_cases": 7
+      },
+      "rules_after": {
+        "swiftlint empty_string": 1
+      }
+    },
+    {
+      "name": "whatwg-fetch",
+      "sha": "fd94b1556bfb4e6d89bc281c147e293889a722a4",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "whatwg-html",
+      "sha": "0f8ba964d2b87448e1d624dea5268efde4c62a49",
+      "tool": "fix",
+      "part": "harness-2",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 25,
+      "after": 15,
+      "tried": 15,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-format format": 10,
+        "swift-linter bool public parameter": 1,
+        "swift-linter forwarder": 10,
+        "swiftlint empty_string": 3,
+        "swiftlint unused_optional_binding": 1
+      },
+      "rules_after": {
+        "swift-linter bool public parameter": 1,
+        "swift-linter forwarder": 10,
+        "swiftlint empty_string": 3,
+        "swiftlint unused_optional_binding": 1
+      }
+    },
+    {
+      "name": "whatwg-url",
+      "sha": "a19dec3e86c1bba8e396741721b3114b3e8a5e64",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "windows",
+      "sha": "bc0f123c93fc04aaf286438900c36cedab9ce30e",
+      "tool": "fix",
+      "part": "harness-3",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 3,
+      "after": 3,
+      "tried": 3,
+      "state": "excepted",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter forwarder": 3
+      },
+      "rules_after": {
+        "swift-linter forwarder": 3
+      }
+    },
+    {
+      "name": "witness-context",
+      "sha": "beca489f1a6d8f3f823e9c14b1564210573abed4",
+      "tool": "fix",
+      "part": "harness-5",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 1,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter empty target": 1
+      },
+      "rules_after": {
+        "swift-linter empty target": 1
+      }
+    },
+    {
+      "name": "witness-observation",
+      "sha": "161b816cef80f1bc8dcd35e747794170bf2d9885",
+      "tool": "fix",
+      "part": "harness-5",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 1,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter empty target": 1
+      },
+      "rules_after": {
+        "swift-linter empty target": 1
+      }
+    },
+    {
+      "name": "witnesses",
+      "sha": "bfea52ddb69198e42d91c0c6bda35b100ffd05c1",
+      "tool": "fix",
+      "part": "harness-3",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 28,
+      "after": 27,
+      "tried": 27,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-format format": 4,
+        "swift-linter claimed path owner": 1,
+        "swift-linter forwarder": 21,
+        "swiftlint multiple_closures_with_trailing_closure": 2
+      },
+      "rules_after": {
+        "swift-format format": 3,
+        "swift-linter claimed path owner": 1,
+        "swift-linter forwarder": 21,
+        "swiftlint multiple_closures_with_trailing_closure": 2
+      }
+    },
+    {
+      "name": "xcode",
+      "sha": "98c43b4cc927234bcc76def0bb7d11ae600f4b6b",
+      "tool": "fix",
+      "part": "harness-6",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "xml",
+      "sha": "3a3d0b9e9f65fb881cb783e2cf99770ebfa7123d",
+      "tool": "fix",
+      "part": "harness-6",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 17,
+      "after": 17,
+      "tried": 17,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter forwarder": 17
+      },
+      "rules_after": {
+        "swift-linter forwarder": 17
+      }
+    },
+    {
+      "name": "yaml",
+      "sha": "255d70d66b16f1bf8d492247a132429964541569",
+      "tool": "fix",
+      "part": "harness-6",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 1,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter claimed path owner": 1
+      },
+      "rules_after": {
+        "swift-linter claimed path owner": 1
+      }
+    },
+    {
+      "name": "yaml-org-yaml",
+      "sha": "ae0c3ea11625781d925cd9c17c8b357efd5ca7d2",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 1,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter claimed path owner": 1
+      },
+      "rules_after": {
+        "swift-linter claimed path owner": 1
+      }
+    }
+  ]
+}
