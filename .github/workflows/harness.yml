@@ -274,7 +274,7 @@ jobs:
           cat work/harness-*.jsonl 2> /dev/null | jq -s \
             --arg tool "${{ inputs.tool }}" --arg started "${{ needs.heads.outputs.started }}" \
             --arg rule "${{ needs.heads.outputs.rule }}" --arg run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" '
-            {tool: $tool, started: $started, rule: $rule, run: $run,
+            {tool: $tool, started: $started, finished: (now | todate), rule: $rule, run: $run,
              totals: {repositories: length, kept: (map(select(.verdict == "kept")) | length),
                       discarded: (map(select(.verdict == "discarded")) | length),
                       unchanged: (map(select(.verdict == "unchanged")) | length),
@@ -310,3 +310,12 @@ jobs:
             sleep $((attempt * 3))
           done
           exit 1
+      - uses: ./.github/actions/census
+      # census shows the latest result of each repository and tool (census_harness, /repositories/harness).
+      - name: Post the record to rule.codes
+        env:
+          CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
+        run: |
+          docker run --rm -v "$PWD:/w" -w /w -e CENSUS_READING_SECRET swift:6.4 bash -c '
+            apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
+            out/census post --kind harness work/sweeps/harness/${{ inputs.tool }}/*-${{ github.run_id }}.json'
