@@ -1,0 +1,247 @@
+name: harness
+
+# The harness of rule-codes/rule#41, step B: automated changes to the fleet, kept only when they are proven. For
+# the repositories it is given (empty is every public repository), at their newest heads, it runs a tool in each,
+# builds and tests each one in the sweep's parts with the repositories below it, and lints it again. A change is
+# kept when the build and the tests pass, the count of findings (errors and warnings) fell and no rule's count
+# rose. Each repository gets one result; the results go to the branch `sweeps` as harness/<tool>/<time>-<run>.json,
+# and each kept change is a patch in the artifact `patches`, which is applied to the repository's main.
+#
+# Tools: fix, `rule codes lint --fix` (step B1). The scripts are .github/sweep/harness.sh and the sweep's own.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tool:
+        description: The tool to run in each repository.
+        type: choice
+        options: [fix]
+        default: fix
+      only:
+        description: These repositories (separated by spaces); empty is the whole fleet.
+        type: string
+        default: ""
+      rule:
+        description: The commit of rule-codes/rule to run; empty is its main.
+        type: string
+        default: ""
+
+defaults:
+  run:
+    shell: bash -euo pipefail {0}
+
+permissions:
+  contents: read
+
+env:
+  # The toolchain whose swift-format rule's source policy pins by hash, as the sweep's lint uses it.
+  SWIFT_IMAGE: "swift:6.4.2-noble"
+
+jobs:
+  heads:
+    name: Heads and parts
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      parts: ${{ steps.plan.outputs.parts }}
+      started: ${{ steps.heads.outputs.started }}
+      rule: ${{ steps.heads.outputs.rule }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Read every head
+        id: heads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "started=$(date -u +%FT%TZ)" >> "$GITHUB_OUTPUT"
+          rule="${{ inputs.rule }}"
+          [ -n "$rule" ] || rule=$(git ls-remote https://github.com/rule-codes/rule HEAD | cut -f1)
+          echo "rule=$rule" >> "$GITHUB_OUTPUT"
+          mkdir -p work
+          gh api graphql --paginate -f query='
+            query($endCursor: String) {
+              organization(login: "rule-codes") {
+                repositories(first: 100, after: $endCursor, privacy: PUBLIC, isArchived: false) {
+                  pageInfo { hasNextPage endCursor }
+                  nodes { name defaultBranchRef { target { oid } } }
+                }
+              }
+            }' --jq '.data.organization.repositories.nodes[] | select(.defaultBranchRef != null)
+                     | {name, sha: .defaultBranchRef.target.oid}' | jq -s 'sort_by(.name)' > work/heads.json
+          echo "$(jq length work/heads.json) public repositories; rule at $rule"
+      - name: Fetch every repository and read the graph
+        run: |
+          jq -r '.[] | "\(.name) \(.sha)"' work/heads.json | xargs -P 24 -n 2 .github/sweep/fetch.sh fleet
+          .github/sweep/graph.sh fleet work/heads.json > work/graph.json
+      - name: Plan the parts
+        id: plan
+        run: |
+          only=$(printf '%s\n' ${{ inputs.only }} | jq -R . | jq -s -c 'map(select(length > 0))')
+          jq --argjson budget 12000 --argjson only "$only" --arg platform harness \
+            -f .github/sweep/plan.jq work/graph.json > work/plan.json
+          jq -r '.parts[] | "\(.id): tests \(.tested | length), members \(.members | length), \(.files) files"' work/plan.json
+          echo "parts=$(jq -c '[.parts[].id]' work/plan.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: plan
+          path: work/*.json
+
+  tool:
+    name: rule
+    needs: heads
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      # The same key as the sweep's, so a sweep and the harness build rule once for each commit.
+      - name: Take rule built from that commit
+        id: kept
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: out/rule
+          key: rule-release-linux-${{ needs.heads.outputs.rule }}
+      - name: Build rule
+        if: steps.kept.outputs.cache-hit != 'true'
+        run: |
+          git init -q rule && git -C rule fetch -q --depth 1 https://github.com/rule-codes/rule "${{ needs.heads.outputs.rule }}"
+          git -C rule checkout -q FETCH_HEAD
+          mkdir -p out
+          docker run --rm -v "$PWD:/w" -w /w/rule swift:6.4-noble bash -c '
+            apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
+            swift build -c release --product rule --static-swift-stdlib && cp "$(swift build -c release --show-bin-path)/rule" /w/out/rule'
+      - name: Keep rule
+        if: steps.kept.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: out/rule
+          key: rule-release-linux-${{ needs.heads.outputs.rule }}
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: rule
+          path: out/rule
+
+  part:
+    name: Part
+    needs: [heads, tool]
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        part: ${{ fromJSON(needs.heads.outputs.parts) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      # The Linux sweep's exceptions (sweep-linux.yml): limits of the composition, not faults of a package.
+      SWEEP_PLATFORM: linux
+      SWEEP_UNTESTED: space numeric sqlite
+      SWEEP_UNTRAITED: numeric
+      SWEEP_TRAITS: declared
+      SWEEP_CONFIGURATION: debug
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: plan
+          path: work
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: rule
+          path: tool
+      # The tools rule's lint fetches and builds, kept for each commit of rule.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: cache/rule/source-tools
+          key: harness-source-tools-${{ needs.heads.outputs.rule }}-${{ matrix.part }}
+          restore-keys: |
+            harness-source-tools-${{ needs.heads.outputs.rule }}-
+      - name: The machine
+        run: |
+          chmod +x tool/rule .github/sweep/*.sh
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          df -h /
+      - name: Change, build, test and lint
+        run: |
+          mkdir -p cache/rule
+          docker run --rm -v "$PWD:/w" -w /w -v "$PWD/cache:/root/.cache" \
+            -e SWEEP_PLATFORM -e SWEEP_UNTESTED -e SWEEP_UNTRAITED -e SWEEP_TRAITS -e SWEEP_CONFIGURATION -e GH_TOKEN \
+            -e GITHUB_STEP_SUMMARY=/dev/null "$SWIFT_IMAGE" bash -c '
+              apt-get update -qq && apt-get install -y -qq jq libsqlite3-dev curl unzip gh git > /dev/null
+              git config --global --add safe.directory "*"
+              .github/sweep/harness.sh "${{ matrix.part }}" work /w/tool/rule "${{ inputs.tool }}"'
+          sudo chown -R "$(id -u):$(id -g)" work cache
+      - if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: harness-${{ matrix.part }}
+          path: |
+            work/harness-*.jsonl
+            work/patches
+          if-no-files-found: ignore
+      - if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: harnesslogs-${{ matrix.part }}
+          path: |
+            work/harnesslogs
+            work/logs
+          if-no-files-found: ignore
+          retention-days: 14
+
+  record:
+    name: Record
+    needs: [heads, part]
+    if: always() && needs.heads.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          pattern: harness-*
+          path: work
+          merge-multiple: true
+      - name: Write the record
+        run: |
+          stamp=$(date -u -d "${{ needs.heads.outputs.started }}" +%Y-%m-%dT%H%M%SZ)
+          file="harness-${{ inputs.tool }}-$stamp-${{ github.run_id }}.json"
+          cat work/harness-*.jsonl 2> /dev/null | jq -s \
+            --arg tool "${{ inputs.tool }}" --arg started "${{ needs.heads.outputs.started }}" \
+            --arg rule "${{ needs.heads.outputs.rule }}" --arg run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" '
+            {tool: $tool, started: $started, rule: $rule, run: $run,
+             totals: {repositories: length, kept: (map(select(.verdict == "kept")) | length),
+                      discarded: (map(select(.verdict == "discarded")) | length),
+                      unchanged: (map(select(.verdict == "unchanged")) | length),
+                      before: (map(.before) | add // 0), after: (map(.after) | add // 0)},
+             repositories: sort_by(.name)}' > "$file"
+          jq '.totals' "$file"
+          {
+            echo "## harness: ${{ inputs.tool }}"
+            jq -r '.totals | "\(.repositories) repositories: \(.kept) kept, \(.discarded) discarded, \(.unchanged) unchanged; findings \(.before) → \(.after)"' "$file"
+            echo
+            jq -r '.repositories[] | select(.verdict != "unchanged") | "- \(.verdict) \(.name): \(.before) → \(.after) (\(.reason))"' "$file"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "file=$file" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: patches
+          path: work/patches
+          if-no-files-found: ignore
+      - name: Push the record to the branch sweeps
+        run: |
+          git fetch -q origin sweeps
+          git worktree add -q work/sweeps origin/sweeps
+          cd work/sweeps && git switch -q -C sweeps
+          mkdir -p harness/${{ inputs.tool }}
+          mv "../../$file" "harness/${{ inputs.tool }}/"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "The harness (${{ inputs.tool }}) of ${{ needs.heads.outputs.started }}" -m "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          for attempt in 1 2 3 4 5; do
+            git push -q origin sweeps && exit 0
+            git pull -q --rebase origin sweeps || true
+            sleep $((attempt * 3))
+          done
+          exit 1
