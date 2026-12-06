@@ -16,7 +16,8 @@
 # - `retire` deletes with `rule codes retire` each forwarder that no use still names (step B2). With the uses of a
 #   `uses` run of the whole fleet on every platform in <work directory>/uses, it may delete in any repository;
 #   without them, only in a repository that no other repository uses, whose uses this part's build shows.
-# The part's own build, which keeps warnings as errors where a package asks for it, proves each change. The work
+# The part's own build, which keeps warnings as errors where a package asks for it, proves each change, and for fix
+# and rename SwiftPM's API digester proves that a change outside the tests leaves the public interface as it was. The work
 # directory holds plan.json, heads.json and graph.json from the heads job. On Linux it runs in the lint's container
 # (swift 6.4.2, whose swift-format rule's policy pins by hash). part.sh reuses a checkout that is already in
 # <work directory>/fleet, so it builds the changed ones.
@@ -125,6 +126,19 @@ while read -r name; do
   else
     git -C "$dir" diff --cached --binary > "patches/$name.patch"
     lint "$name" "harnesslogs/$name.after.json"; after_status=$?
+    # A change outside the tests may change what other packages see, which a part's build of the repositories
+    # below does not show (rule-codes/tagged lost a conformance so). SwiftPM's API digester compares the public
+    # interface with the head's; retire is left out, because deleting forwarders changes it on purpose.
+    if [ "$tool" != retire ] && git -C "$dir" diff --cached --name-only | grep -qv '^Tests/'; then
+      if (cd "$dir" && swift package diagnose-api-breaking-changes "$(sha "$name")" > "$work/harnesslogs/$name.api.txt" 2>&1); then
+        echo same > "harnesslogs/$name.api"
+      elif grep -q "breaking change" "harnesslogs/$name.api.txt"; then
+        echo "changed: $(grep -m1 'API breakage:' "harnesslogs/$name.api.txt" | sed 's/.*API breakage: //' | cut -c1-200)" > "harnesslogs/$name.api"
+      else
+        echo "not compared: $(grep -m1 'error:' "harnesslogs/$name.api.txt" | cut -c1-200)" > "harnesslogs/$name.api"
+      fi
+      (cd "$dir" && rm -rf .build)
+    fi
   fi
   jq -n -c --arg name "$name" --argjson b "$(counts "harnesslogs/$name.before.json")" \
     --argjson a "$(counts "harnesslogs/$name.after.json")" --argjson bs "$before_status" --argjson as "$after_status" \
@@ -143,20 +157,23 @@ while read -r name; do
   [ -f "$counted" ] || counted=/dev/null
   changed=false; [ -f "patches/$name.patch" ] && changed=true
   refused=false; grep -qxF "$name" harness-refused 2> /dev/null && refused=true
+  api=$(cat "harnesslogs/$name.api" 2> /dev/null || echo "")
   jq -n -c --arg name "$name" --arg sha "$(sha "$name")" --arg tool "$tool" --arg part "$part" \
-    --argjson changed "$changed" --argjson refused "$refused" --argjson result "$result" --slurpfile counts "$counted" '
+    --argjson changed "$changed" --argjson refused "$refused" --arg api "$api" --argjson result "$result" --slurpfile counts "$counted" '
     ($counts[0] // {before: {measured: false, rules: {}, total: 0, status: 2}, after: {measured: false, rules: {}, total: 0, status: 2}}) as $c
     | ([$c.after.rules | to_entries[] | select(.value > ($c.before.rules[.key] // 0)) | .key]) as $rose
     | (if $refused then {verdict: "unchanged", reason: "other repositories use it; retire needs the uses of the whole fleet"}
        elif ($changed | not) then {verdict: "unchanged", reason: "the tool changed nothing"}
        elif ($c.before.measured and $c.after.measured | not) then {verdict: "discarded", reason: "a lint was not measured"}
+       elif ($api | startswith("changed")) then {verdict: "discarded", reason: "the public interface \($api)"}
+       elif ($api | startswith("not compared")) then {verdict: "discarded", reason: "the public interface was \($api)"}
        elif ($result.state != "green" and $result.state != "excepted") then {verdict: "discarded", reason: "\($result.state): \($result.detail[0:300])"}
        elif ($rose | length) > 0 then {verdict: "discarded", reason: "a rule rose: \($rose | join(", "))"}
        elif $c.after.total >= $c.before.total and $tool != "rename" then {verdict: "discarded", reason: "the count did not fall"}
        else {verdict: "kept", reason: (if $result.state == "excepted" then "built; its tests are an exception of the platform" else "built and tested" end)} end) as $v
     | {name: $name, sha: $sha, tool: $tool, part: $part, verdict: $v.verdict, reason: $v.reason,
        before: $c.before.total, after: (if $v.verdict == "kept" then $c.after.total else $c.before.total end),
-       tried: $c.after.total, state: $result.state, rose: $rose,
+       tried: $c.after.total, state: $result.state, rose: $rose, api: $api,
        rules_before: $c.before.rules, rules_after: (if $v.verdict == "kept" then $c.after.rules else $c.before.rules end)}' >> "$out"
   verdict=$(tail -1 "$out" | jq -r .verdict)
   [ "$verdict" = kept ] || rm -f "patches/$name.patch"
