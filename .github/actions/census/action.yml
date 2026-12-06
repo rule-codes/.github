@@ -28,7 +28,7 @@ runs:
         mkdir -p out
         docker run --rm -v "$PWD:/w" -w /w/work-census/census-server "${{ inputs.image }}" bash -c '
           apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
-          swift --version && swift build --product census && cp "$(swift build --show-bin-path)/census" /w/out/census'
+          swift --version && swift build --scratch-path /tmp/census --product census && cp "$(swift build --scratch-path /tmp/census --show-bin-path)/census" /w/out/census'
         rm -rf work-census
     # Kept as soon as it is built, so that a later step that fails does not cost the build again.
     - if: steps.cache.outputs.cache-hit != 'true'
