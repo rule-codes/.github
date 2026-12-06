@@ -1,0 +1,38 @@
+# The `census` command (rule-codes/census, its census-server leaf), built from census's head in the image `image`
+# and kept in the cache for that head, at out/census. It runs in the same image: `docker run ... "$image" out/census`.
+name: census
+description: The census command built from rule-codes/census's head, at out/census.
+inputs:
+  image:
+    description: The Swift image the command is built and run in.
+    default: "swift:6.4"
+outputs:
+  sha:
+    description: The commit of census it was built from.
+    value: ${{ steps.head.outputs.sha }}
+runs:
+  using: composite
+  steps:
+    - id: head
+      shell: bash
+      run: echo "sha=$(git ls-remote https://github.com/rule-codes/census HEAD | cut -f1)" >> "$GITHUB_OUTPUT"
+    - id: cache
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: out/census
+        key: census-${{ steps.head.outputs.sha }}
+    - if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      run: |
+        git clone -q https://github.com/rule-codes/census work-census && git -C work-census checkout -q "${{ steps.head.outputs.sha }}"
+        mkdir -p out
+        docker run --rm -v "$PWD:/w" -w /w/work-census/census-server "${{ inputs.image }}" bash -c '
+          apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
+          swift --version && swift build --product census && cp "$(swift build --show-bin-path)/census" /w/out/census'
+        rm -rf work-census
+    # Kept as soon as it is built, so that a later step that fails does not cost the build again.
+    - if: steps.cache.outputs.cache-hit != 'true'
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: out/census
+        key: census-${{ steps.head.outputs.sha }}

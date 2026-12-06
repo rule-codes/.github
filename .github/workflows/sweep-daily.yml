@@ -10,8 +10,8 @@ name: sweep-daily
 # .github/metadata.yaml names `platforms:` without this platform is excepted.
 #
 # The jobs: `heads` reads every head and plans the groups (groups.jq); `windows` or `embedded` builds one group
-# (package.sh); `record` writes the record to the branch `sweeps` (record.sh) and posts it to rule.codes
-# (post.sh). The callers (sweep-windows.yml, sweep-embedded.yml) hold the triggers and the one-at-a-time group.
+# (package.sh); `record` writes the record to the branch `sweeps` (`census record`) and posts it to rule.codes
+# (`census post`). The callers (sweep-windows.yml, sweep-embedded.yml) hold the triggers and the one-at-a-time group.
 
 on:
   workflow_call:
@@ -264,7 +264,7 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: write
-      # record.sh reads the times of the run's jobs.
+      # census record reads the times of the run's jobs.
       actions: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -284,13 +284,24 @@ jobs:
           pattern: results-*
           path: work
           merge-multiple: true
+      - uses: ./.github/actions/census
+      # A part that was cancelled or got no runner makes the sweep partial: `census record` says what that changes.
       - name: Write the record
         env:
           GH_TOKEN: ${{ github.token }}
-          STARTED: ${{ needs.heads.outputs.started }}
-          SWEEP_PROBE: ${{ inputs.only != '' }}
-          SWEEP_PARTIAL: ${{ (inputs.platform == 'windows' && needs.windows.result != 'success') || (inputs.platform == 'embedded' && needs.embedded.result != 'success') }}
-        run: .github/sweep/record.sh "${{ inputs.platform }}" work
+          PARTIAL: ${{ (inputs.platform == 'windows' && needs.windows.result != 'success') || (inputs.platform == 'embedded' && needs.embedded.result != 'success') }}
+          PROBE: ${{ inputs.only != '' }}
+        run: |
+          flags=()
+          [ "$PARTIAL" = true ] && flags+=(--partial)
+          [ "$PROBE" = true ] && flags+=(--probe)
+          docker run --rm -v "$PWD:/w" -w /w -e GH_TOKEN -e GITHUB_STEP_SUMMARY=/w/summary.md swift:6.4 bash -c '
+            apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
+            out/census record --platform "$0" --work work --sweeps work/sweeps --run "$1" --started "$2" --rule "$3" "${@:4}"
+            chmod -R a+rwX work/sweeps' \
+            "${{ inputs.platform }}" "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            "${{ needs.heads.outputs.started }}" "" "${flags[@]}"
+          cat summary.md >> "$GITHUB_STEP_SUMMARY"
       - name: Push the record
         run: |
           cd work/sweeps
@@ -307,4 +318,7 @@ jobs:
       - name: Post the record to rule.codes
         env:
           CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
-        run: .github/sweep/post.sh work/sweeps/records/*/*-${{ github.run_id }}.json
+        run: |
+          docker run --rm -v "$PWD:/w" -w /w -e CENSUS_READING_SECRET swift:6.4 bash -c '
+            apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
+            out/census post --kind sweep work/sweeps/records/*/*-${{ github.run_id }}.json'

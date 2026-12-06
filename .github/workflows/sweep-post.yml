@@ -28,14 +28,16 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Check out the branch sweeps
         run: git fetch -q origin sweeps && git worktree add -q work/sweeps origin/sweeps
+      - uses: ./.github/actions/census
       - name: Post the records
         env:
           CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
           RECORDS: ${{ inputs.records }}
-          POST_STRICT: true
         run: |
           shopt -s nullglob
           # Oldest first by the time in each record's name, whatever its platform.
           mapfile -t records < <(for record in work/sweeps/records/$RECORDS; do echo "$(basename "$record") $record"; done | sort | cut -d' ' -f2-)
           echo "${#records[@]} records"
-          .github/sweep/post.sh "${records[@]}"
+          docker run --rm -v "$PWD:/w" -w /w -e CENSUS_READING_SECRET swift:6.4 bash -c '
+            apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
+            out/census post --kind sweep --strict "$@"' census "${records[@]}"

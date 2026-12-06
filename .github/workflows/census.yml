@@ -37,6 +37,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Read every pushed head
         env:
           GH_TOKEN: ${{ github.token }}
@@ -71,32 +72,11 @@ jobs:
             | [to_entries[] | select($known[.key | ascii_downcase] != .value)] | length' work/pushed.json)
           echo "$moved repositories differ from what rule.codes holds"
           echo "count=$moved" >> "$GITHUB_OUTPUT"
-      - name: Find census's head
-        id: census
+      - name: Take the census command
         if: steps.moved.outputs.count != '0'
-        run: echo "sha=$(git ls-remote https://github.com/rule-codes/census HEAD | cut -f1)" >> "$GITHUB_OUTPUT"
-      - name: Take the tool built from that head
-        id: tool
-        if: steps.moved.outputs.count != '0'
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: ./.github/actions/census
         with:
-          path: out/census
-          key: census-${{ steps.census.outputs.sha }}
-      - name: Build census
-        if: steps.moved.outputs.count != '0' && steps.tool.outputs.cache-hit != 'true'
-        run: |
-          git clone -q --depth 1 https://github.com/rule-codes/census
-          mkdir -p out
-          docker run --rm -v "$PWD:/w" -w /w/census/census-server "$SWIFT_IMAGE" bash -c '
-            apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
-            swift --version && swift build --product census && cp "$(swift build --show-bin-path)/census" /w/out/census'
-      # Kept as soon as it is built, so that a later step that fails does not cost the build again.
-      - name: Keep the tool
-        if: steps.moved.outputs.count != '0' && steps.tool.outputs.cache-hit != 'true'
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: out/census
-          key: census-${{ steps.census.outputs.sha }}
+          image: ${{ env.SWIFT_IMAGE }}
       - name: Read what moved
         if: steps.moved.outputs.count != '0'
         run: |
@@ -112,13 +92,7 @@ jobs:
         env:
           CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
         run: |
-          [ -n "$CENSUS_READING_SECRET" ] || { echo "::error::the secret CENSUS_READING_SECRET is not set"; exit 1; }
-          shopt -s nullglob
-          for document in work/documents/reading-*.json; do
-            signature=$(openssl dgst -sha256 -hmac "$CENSUS_READING_SECRET" < "$document" | awk '{print $NF}')
-            curl -fsS --retry 5 --retry-all-errors -m 120 -X POST \
-              -H "Content-Type: application/vnd.census.reading+json" \
-              -H "X-Hub-Signature-256: sha256=$signature" \
-              --data-binary @"$document" "$CENSUS"
-            echo
-          done
+          docker run --rm -v "$PWD:/w" -w /w -e CENSUS_READING_SECRET -e CENSUS "$SWIFT_IMAGE" bash -c '
+            apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
+            shopt -s nullglob
+            out/census post --kind reading --census "$CENSUS" work/documents/reading-*.json'

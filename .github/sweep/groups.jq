@@ -9,7 +9,7 @@
 # such a dependency is declared for its platform only. On Embedded only the atoms are built. The
 # left-out packages are the part "excepted".
 #
-# Output: {parts: [{id, tested, members, files}]}, the shape record.sh reads. `members` is every repository a
+# Output: {parts: [{id, tested, members, files}]}, the shape `census record` reads. `members` is every repository a
 # group's packages depend on, which its job fetches.
 
 def wanted($n):
