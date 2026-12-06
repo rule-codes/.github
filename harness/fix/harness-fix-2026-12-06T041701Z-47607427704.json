@@ -1,0 +1,105 @@
+{
+  "tool": "fix",
+  "started": "2026-12-06T04:17:01Z",
+  "rule": "78fe79dd86b2ae3150aa0a2f1973aa29352fd97c",
+  "run": "https://github.com/rule-codes/.github/actions/runs/47607427704",
+  "totals": {
+    "repositories": 4,
+    "kept": 3,
+    "discarded": 0,
+    "unchanged": 1,
+    "before": 50,
+    "after": 33
+  },
+  "repositories": [
+    {
+      "name": "either",
+      "sha": "aa307fac517a8ee94f41944ec9b4c40b387b70e5",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 12,
+      "after": 6,
+      "tried": 6,
+      "state": "green",
+      "rose": [],
+      "rules_before": {
+        "swift-linter canonical settings tail": 1,
+        "swift-linter extension file naming": 11
+      },
+      "rules_after": {
+        "swift-linter extension file naming": 6
+      }
+    },
+    {
+      "name": "ietf-rfc-2369",
+      "sha": "53d985fc0d407f6da1c90d434827f2d4832ab963",
+      "tool": "fix",
+      "part": "harness-2",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 1,
+      "after": 1,
+      "tried": 1,
+      "state": "green",
+      "rose": [],
+      "rules_before": {
+        "swiftlint swift_error_qualification": 1
+      },
+      "rules_after": {
+        "swiftlint swift_error_qualification": 1
+      }
+    },
+    {
+      "name": "pair",
+      "sha": "862e513c01589fea6e0e6812d5ecc4aaced1f6d0",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 6,
+      "after": 3,
+      "tried": 3,
+      "state": "green",
+      "rose": [],
+      "rules_before": {
+        "swift-linter extension file naming": 5,
+        "swiftlint swift_error_qualification": 1
+      },
+      "rules_after": {
+        "swift-linter extension file naming": 2,
+        "swiftlint swift_error_qualification": 1
+      }
+    },
+    {
+      "name": "tagged",
+      "sha": "7fb7f38af934e7114a680b86f695fbd02554120a",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 31,
+      "after": 23,
+      "tried": 23,
+      "state": "green",
+      "rose": [],
+      "rules_before": {
+        "swift-format format": 16,
+        "swift-linter canonical settings tail": 1,
+        "swift-linter compound suite name": 1,
+        "swift-linter test target naming": 1,
+        "swift-linter untyped throws": 3,
+        "swiftlint duplicate_imports": 7,
+        "swiftlint syntactic_sugar": 2
+      },
+      "rules_after": {
+        "swift-format format": 16,
+        "swift-linter compound suite name": 1,
+        "swift-linter test target naming": 1,
+        "swift-linter untyped throws": 3,
+        "swiftlint syntactic_sugar": 2
+      }
+    }
+  ]
+}
