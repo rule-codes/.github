@@ -1,18 +1,27 @@
 # rule.codes
 
-A layered package ecosystem: specifications become types, conventions become compiler checks, and one discipline runs from the smallest buffer to a PDF renderer. This page is the entry point for people and agents alike. To bind a project to rule.codes, add one line to its agent instructions (`CLAUDE.md`, `AGENTS.md`): *Before changing code here, read https://github.com/rule-codes in full and follow it.*
+A layered package ecosystem: specifications become types, conventions become compiler checks. To bind a project to rule.codes, add one line to its agent instructions (`CLAUDE.md`, `AGENTS.md`): *Before changing code here, read https://github.com/rule-codes in full and follow it.*
 
-Every rule a machine can check lives in that check, not here: the lint rules in [rule](https://github.com/rule-codes/rule), `rule codes ci -- package validate` over the package graph, SwiftPM and the compiler, and GitHub's own settings and rulesets. A finding names its rule. What follows is what no check can say.
+**The aim.** Least complexity. Every type semantically correct. The fewest types that achieve that, built by composition. One deterministic answer to which repository, target and product code goes in. One implementation of everything.
 
-## The aim
+## Where each fact lives
 
-Least complexity. Every type semantically correct. The fewest types that achieve that, built by composition. A public API that is reduced, decomposed and composed. One deterministic answer to which organization, repository, target and product code goes in. One implementation of everything.
+Each fact has one source. This page holds only what no other source states.
 
-## One organization, two domains
+| Fact | Source |
+|---|---|
+| A rule a machine checks | The check. `rule codes lint --rules --kind manifest\|source\|test` prints every lint rule with an example; read it before writing a file of that kind. `rule codes lint` gives the findings; a finding names its rule. |
+| A repository's layer and its CI deviations | Its `.github/metadata.yaml` (`layer:`, `platforms:`, `embedded-target:`, `ci:`). Never infer a layer from a name. |
+| How to use a package | Its `README.md`. |
+| What is red, per repository, platform and commit; lint counts | [rule.codes/repositories](https://rule.codes/repositories), with `.json` copies and MCP tools at `https://rule.codes/repositories/mcp`. |
+| When and how CI runs | The workflows in [rule-codes/.github](https://github.com/rule-codes/.github/tree/main/.github/workflows). |
+| What is wanted, found or decided | A GitHub issue (see State). |
+| What sessions tell each other | rule.codes' database, through the signed-in MCP tools at `https://rule.codes/coordination/mcp` (see State). |
+| Licence | Each repository's `LICENSE.md` (AGPL 3.0 only). A commercial licence is sold at https://rule.codes. |
 
-rule.codes holds code that is not law: atoms, standards, compositions and the tools that govern them, all in the one organization [rule-codes](https://github.com/rule-codes). Law and legal code is at rule.law. The public repositories of rule-codes are the fleet.
+## Layers
 
-Each repository states its layer in its own `.github/metadata.yaml` (`layer:`); never infer a layer from a package name. A repository that deviates from the uniform CI says so in the same file (`platforms:`, `embedded-target:`, `ci:`).
+All code that is not law is in the one organization [rule-codes](https://github.com/rule-codes); law and legal code is at rule.law. The public repositories are the fleet.
 
 | Layer | `layer:` | Holds |
 |---|---|---|
@@ -21,82 +30,100 @@ Each repository states its layer in its own `.github/metadata.yaml` (`layer:`); 
 | 3 Compositions | `compositions` | What composes beyond that, and every opinion: I/O, filesystem, HTML, CSS, PDF, networking |
 | Control | `control` | Policy, CI and tooling, and no layer: `rule`, `.github`, `Issues`, `toolchain-issues`, `documentation` |
 
-A repository is named for its concept and for no language: `buffer`, not `swift-buffer`. One repository may come to hold the same package in more than one language, Swift and Rust for example.
+**Placement.** Can you point to an external spec, man page or SDK document that defines this surface? Yes: layer 2. No: layer 1 if it is built from atoms alone, layer 3 otherwise. A library whose own model needs a package outside rule.codes, or a framework that only some platforms have, is layer 3; swift-syntax in a macro target is no such package. An extraction without a clear answer is a composition.
 
-A standards package is named for its publisher and its document, `{org}-{identifier}`, and declares that document's path under the publisher's namespace (`ietf-rfc-3986` declares ``IETF.RFC.`3986` ``). Where the organization and the standard share a name it is said once (`iso-9945`); where no standards body exists the publisher's domain is the organization (`msgpack-org-messagepack`). A vendor's document follows the same pattern (`intel-sdm`). The package named for an organization (`ietf`) declares only its namespace. A concept that several documents share (`URI`, `Time`) is no standards package: its type is declared in a composition `{concept}`, and a standards package uses its own document's type. The `-standard` suffix is retired. One spec can carry two designations (IEEE 1003.1 is ISO/IEC 9945); such packages split the spec by surface and are not duplicates.
+**Direction.** Dependencies point down: atoms on atoms; standards on atoms and standards; compositions on anything; products, which live outside rule.codes, on all of it. A same-layer edge must be an essential semantic prerequisite and push no higher-layer policy down; glue behind a trait (I9) is the one optional same-layer edge. A public package never depends on a private one.
 
-The code was developed as Swift Institute, in the organization [swift-institute](https://github.com/swift-institute) and eighteen others. Those repositories are archived there, with their history.
+**Private before launch.** A repository may be private until its vertical is ready to show. It follows every rule here; hosted CI skips it, so its check of record is a local run at the pushed head.
 
-## Placement and direction
+## Names
 
-Can you point to an external spec, man page or SDK document that defines this surface? Yes: layer 2. No: layer 1 if it is built from atoms alone, layer 3 otherwise. A library whose own model needs a package outside rule.codes, or a framework that only some platforms have, is layer 3. swift-syntax in a macro target is no such package, and an adapter in a target of its own is platform glue (I2), at whatever layer its package sits. An extraction without a clear answer is a composition.
+- A repository is named for its concept and for no language, in the singular: `buffer`, not `swift-buffer` or `buffers`.
+- A standards package is `{org}-{identifier}` and declares that document's path under the publisher's namespace (`ietf-rfc-3986` declares ``IETF.RFC.`3986` ``). Where the organization and the standard share a name it is said once (`iso-9945`). Where no standards body exists the publisher's domain is the organization (`msgpack-org-messagepack`); a vendor's document follows the same pattern (`intel-sdm`). The package named for an organization (`ietf`) declares only its namespace. One spec with two designations (IEEE 1003.1 is ISO/IEC 9945) is split by surface. No `-standard` suffix.
+- A concept that several documents share (`URI`, `Time`) is a composition `{concept}`; a standards package uses its own document's type.
+- **Package and path match 1:1.** `x` owns `X`; `x-y` owns `X.Y` and depends on `x`; `x-y-z` owns `X.Y.Z`. A package declares the path its name claims. A dotted path is declared in one package only; a typealias at a path another package owns is a second declaration. `x-y` is never glue between `x` and `y` (I9).
+- **A top-level name is a claim.** A top-level type `X` says it is the universal X and owns the package `x`; a type that is less nests under its domain (`Motion.Scene`). A top-level type is spelled out and its acronym is a typealias (`DNS`). A kind of quantity is a root when its plain name means that one quantity everywhere (`Mass`, `Pressure`); one whose name needs a qualifier nests under its family (`Modulus.Young`, `Moment.Inertia`); a root whose bare name is first read as something else (a person's name) is renamed or nested.
+- **`X.Y`** nests only when `X` is strictly the larger domain (`Y` is a `X`, or a direct part of `X`) and `Y` has its own representation, invariants or operations (`Buffer.Linear`, `Color.Oklab`). A peer that merely produces or uses `X` owns its own root (`Watercolor`, `Story`).
+- **`X<Y>`** parameterises when one representation and algorithm works across an open family of `Y`s (`Vector<N, Scalar>`, `Interval<Bound>`).
+- **`X<Context>.Z`** curries ambient parameters on an uninhabited `enum` only when every nested type and typealias depends on `Context` (`Geometry<Scalar, Space>.Size<2>`). Where any sibling is independent of it, `X` stays a non-generic `enum` root (`Story.Script<Scene, Theme>` beside `Story.Stage`). A generic value struct may still nest `Self.Error`.
+- **A standard's concept** lives under its authority's namespace, 1:1 with the specification document (`W3C.CSS`, ``ISO.`9945` ``); higher domains use it directly and wrap no duplicate.
+- **A capability** inverts ownership at the end of the noun chain (`Radix.Formatter`, `Map.Coder`, `X.View`), with only its own support types (`.Error`, `.Options`, `.Context`) beneath it. A type `X` has at most one coder, `X.Coder`.
+- **Standalone `Y` and nested `X.Y`** coexist only when semantically distinct: `Y` the generic concept, `X.Y` the `X`-specific one (`Order` and `Bit.Order`).
 
-Dependencies point down: atoms on atoms; standards on atoms and standards; compositions on anything; products, which live outside rule.codes, on all of it. The lower a package sits, the more it is perfected on its own terms, and everything above it bends to fit. What the check cannot decide:
+## What moves where
 
-- **A package is finished to its own laws.** It is designed around the concept it names, never around what one consumer needs. No app, product or higher package shapes a lower one.
-- **A general idea lives at the lowest layer its dependencies allow, now.** Layer follows essence, never the current edges or the current home. When part of a higher package is a general concept (an exact rate, a floor, a PSNR), it moves down in the same piece of work; waiting for a second consumer is deciding from downstream. When an edge points up, the capability moves down; the consumer never lifts. This is about where existing code lives, not about building what nothing uses yet.
-- **A gap is fixed where it is.** Every capability has one owner; everything else composes it. A helper in a higher package that makes up for something missing below is a defect in the lower package: file it there, fix it there, then delete the helper.
-- **Downstream adjusts, always.** When a lower package improves, every package above is rewritten to use it, breaking its own API where that is needed. A lower package is never bent, delayed or kept compatible for a consumer.
-- **A top-level name is a claim.** A top-level type `X` says it is the universal X, and so owns the package `x`. A type that is less than that nests under the domain it belongs to (`Motion.Scene`, not `Scene`). A top-level type is spelled out in full, and its acronym is a typealias (`DNS`). A kind of quantity is a root when its plain name means that one quantity everywhere (`Mass`, `Pressure`, `Stress`). A kind whose name needs a qualifier nests under its family (`Modulus.Young`, `Moment.Inertia`), and a root whose bare name is first read as something other than the quantity (a person's name, as in Poisson's ratio) is renamed or nested.
-- **Type phrasing follows domain size, uniformity and ownership.**
-  - Package ownership matches the dotted path 1:1: `x` owns `X`, a package `x-y` owns `X.Y` (depending down on `x`), and `x-y-z` owns `X.Y.Z` (depending down on `x-y`). I1 says which `X.Y` has a package and which stays in `x`. A package name means nothing else: `x-y` is never glue between `x` and `y` (I9). A package declares the path its name claims; one that only extends a type another package declares is a finding. A package name is singular: a plural package folds into its singular. A dotted path is declared in one package only, and a typealias at a path another package owns counts as a second declaration.
-  - `X.Y` nests only when `X` is strictly the larger domain (`Y` *is a* `X`, or *is a direct part of* `X`) and `Y` has its own representation, invariants or operations (`Buffer.Linear`, `Async.Semaphore`, `Color.Oklab`). A peer medium or orchestrator that merely produces or uses `X` owns its own root (`Watercolor`, `Story`), never `X.Y`.
-  - `X<Y>` parameterises when one uniform representation and algorithm works across an open or polymorphic family of `Y`s (`Vector<N, Scalar>`, `Interval<Bound>`, `Coordinate<Space>`).
-  - `X<Context>.Z` curries ambient parameters on an uninhabited namespace `enum` only when every nested type and `typealias` depends on `Context` (`Geometry<Scalar, Space>.Size<2>`, `Optic<Whole, Part>.Isomorphism`). Where any sibling is independent of `Context`, `X` stays a non-generic `enum` root (`Story.Script<Scene, Theme>` beside `Story.Stage`). A generic value struct may still nest `Self.Error` (`Matrix<Rows, Columns, Scalar>.Error`).
-  - A concept defined by a published standard lives canonically under its authority's dotted namespace, 1:1 with the authoritative specification document (`W3C.Compositing`, `W3C.CSS`, `W3C.PNG`, `WHATWG.HTML`, ``ISO.`9945` ``, ``IETF.RFC.`1035` ``, ``IEC.`61966` ``); higher domains use it directly rather than wrapping a duplicate.
-  - A higher-layer capability inverts ownership at the end of the noun chain (`Radix.Formatter`, `Byte.Size.Formatter`, `Map.Coder`, `Predicate.Parser`, `X.View`) so dependencies still point down, with only capability-internal support types (`.Error`, `.Options`, `.Context`) beneath it. A type `X` has at most one coder, `X.Coder`, declared once.
-  - Standalone `Y` and nested `X.Y` coexist only when semantically distinct, with `Y` the generic concept and `X.Y` the `X`-specific one (`Order` and `Bit.Order`, `Line` and `ASCII.Line`, `Vector` and `CPU.Vector`).
-- **Platform glue holds no general logic.** An adapter over a platform framework (AppKit, AVFoundation) is a target of its own in the package whose type it adapts, at whatever layer that package sits (I2). A library whose own model is the framework is a composition. Whatever in either is general moves down.
-- A same-layer edge must be an essential semantic prerequisite and push no higher-layer policy down. Glue behind a trait (I9) is the one optional same-layer edge.
+The test for any code: what is this, stripped of the name its current home gave it? The answer picks the layer, the layer picks the repository, and everything above is rewritten to use it.
 
-The test for any piece of code: what is this, stripped of the name its current home gave it? The answer picks the layer, the layer picks the repository, and everything above is rewritten to use it.
-
-**Private before launch.** A repository in rule-codes may be private until its vertical is ready to show. It follows every rule here; hosted CI skips it, so its check of record is a local run at the pushed head. A public package never depends on a private one.
+- **A package is finished to its own laws.** It is designed around the concept it names, never around one consumer. No app, product or higher package shapes a lower one.
+- **A general idea lives at the lowest layer its dependencies allow, now.** Layer follows essence, never the current edges or home. A general concept inside a higher package (an exact rate, a floor, a PSNR) moves down in the same piece of work, without waiting for a second consumer. When an edge points up, the capability moves down; the consumer never lifts. This is about where existing code lives, not about building what nothing uses yet.
+- **A gap is fixed where it is.** Every capability has one owner. A helper in a higher package that makes up for something missing below is a defect in the lower package: file it there, fix it there, delete the helper.
+- **Downstream adjusts, always.** When a lower package improves, every package above is rewritten to use it, breaking its own API where needed. A lower package is never bent, delayed or kept compatible for a consumer.
 
 ## A package
 
-What no check decides yet, by id; each lint candidate is an issue in [rule-codes/Issues](https://github.com/rule-codes/Issues).
+By id. Where a lint rule states the whole rule, only its name is given.
 
-- **I1, a package or a target.** A nested type `X.Y` that `X`'s own model names stays in the primary target: other types there store it, take it or return it (`Motion.Take`, `Tempo.Meter`). A nested type `X.Y` that nothing in the primary target names, and that has its own representation, invariants or operations, is a kind of `X` beside that model. A kind lives in `x` when `x` can take its dependencies, unconditionally or behind a trait, at the same or a lower layer and without a cycle (`Buffer.Linear`, `Calendar.Gregorian`, `Recursion.Catamorphism`); only otherwise is it its own package `x-y`. While SwiftPM cannot keep a trait-gated dependency out of a consumer's graph ([toolchain-issues#1](https://github.com/rule-codes/toolchain-issues/issues/1)), a kind also stays its own package when folding it would make users of `x` that do not use the kind resolve packages they do not otherwise reach (`hash-table`); once that limit is lifted, it folds behind a trait. A kind that needs a standards package while `x` sits below the standards is such a package (`acoustics-room`). A role of `X` is a target of `x`: a capability over `X`'s own types (`Picture.Coder` in `Picture Coder`, `Sound.File` in `Sound File`), or one of `X`'s own types made for one backend (`Picture.Renderer` in `Picture Metal`), with a trait, named for the package the role needs and `X` lacks, gating what only that role needs (I7). A role is its own package `x-y` only when it needs a layer above `x` (`Shader.Compiler`). Platform glue (I2) and glue to a peer (I9) are targets too. Anything else stays in the primary target. A stratum, a position in a stack (`… Core`, `… Primitive`), is never a target, and a macro's implementation folds into its macro target. A target that declares nothing goes; one that declares only the namespace its package's name claims (`IETF` in ietf) stays. In a specification package a target is one module or part of the specification. Never decided by waiting for a second consumer, and never by size.
-- **I2, platform glue.** An adapter over a platform framework (AppKit, UIKit, SwiftUI, AVFoundation, ScreenCaptureKit) is its own target, named for the adapter and conditional on the platform. The primary target never imports one, and the adapter holds no general logic (Issues#6).
-- **I3, Foundation.** No main target imports Foundation or uses its types. Foundation enters through a `… Foundation Integration` target. A glue target handed a Foundation type by a framework's own API keeps it at that edge and works in rule.codes types.
-- **I4, products.** A package has one primary target and one primary product named for it (kernel gives `Kernel`), holding the concept the name claims. Every other product is that name plus a role in words (`Motion Encoding`).
-- **I5, Test Support.** `<Thing> Test Support` holds what other packages' tests need: builders, invented fixtures as values, and the package's laws as functions. It depends on its own targets and other Test Support products only, and only test targets depend on it. A helper copied into two packages' tests belongs in the Test Support of the package it exercises (Issues#7).
-- **I6, kinds of target.** A package holds library targets and their tests, plus only these: a C target named `… Shims`, in C and not C++, with no logic; a dynamic library product where the mechanism needs one, with the reason among the README's laws; an executable target as a test fixture that no product vends. A tool people run is its own package (Issues#8).
-- **I7, gating.** In a package with one main product a dependency is unconditional unless it is heavy (a database driver, NIO or an HTTP server, a C codec, an adapter over a platform framework): that sits behind a trait or in a target of its own. A light rule.codes dependency is never gated only to shorten a consumer's graph. In a package with several main products, a dependency that only a secondary product needs sits behind a trait, light or not; the `untraited partial dependency` check decides. No package declares default traits: each consumer names the traits it uses (the `default trait` check). While SwiftPM cannot resolve one package requested with two trait sets (toolchain-issues#1), a product dependency of a trait's target must be unconditional; the trait still gates that target's source.
-- **I8, semantic types.** A type exists only when it states an invariant or a meaning its parts do not; a second type with the same meaning is a duplicate. In a specification package a field has a type of its own when the specification gives it a grammar, a range, a unit or a fixed set of values. A semantic type (`Vector<3, Scalar>`) is never flattened into raw scalars, arrays or tuples for speed. When a profile blames the type, the type itself is made faster, or the slowness is filed as a toolchain issue in [rule-codes/toolchain-issues](https://github.com/rule-codes/toolchain-issues), and tests are made faster by doing less work.
-- **I9, glue between peers.** Code that makes one package's type work with another's (a conformance, a conversion, an extension) is a target in the package whose type gains it, named for both (`Story Watercolor`), behind a trait named for the other package. Where that edge would point up a layer, the target lives in the higher package. Two packages never hold glue to each other: where each type gains from the other, one package holds all of it. Where glue needs it, the other package may still depend on the one that holds it: the two packages then depend on each other while no targets form a cycle, the one package cycle allowed. Glue is never a package of its own.
+| Id | Stated by the lint rule |
+|---|---|
+| I1 targets | `stratum target` (a position in a stack is never a target), `empty target` |
+| I2 platform glue | `platform framework import`. The adapter holds no general logic; whatever is general moves down. A library whose own model is the framework is a composition. |
+| I3 Foundation | `foundation import`, `architecture foundation type`, `foundation integration leaf target`. A glue target handed a Foundation type by a framework's API keeps it at that edge. |
+| I4 products | `no primary target`, `product name` |
+| I5 Test Support | `test support dependency`. It holds what other packages' tests need: builders, invented fixtures as values, the package's laws as functions. A helper copied into two packages' tests belongs in the Test Support of the package it exercises. |
+| I6 kinds of target | `target kind`. A dynamic library's reason is among the README's laws. A tool people run is its own package. |
+| I7 gating | `untraited partial dependency`, `default trait`, `heavy dependency`, `trait conditional product dependency` |
 
-- **I10, words.** One thing has one word across the fleet. Shared storage is made unique before a write by `unshare()`. `reserve(minimum:)` and `reserve(additional:)` make room for elements and mean nothing else. The bounds of a count are labelled `minimum:` and `maximum:`. Removing all elements keeps or releases capacity by `capacity: .kept` or `.released`, and a `Bool` parameter becomes an enum with past-participle cases. An end of a two-ended container is a position argument with `.front` and `.back` (`push(_:to:)`, `pop(from:)`, `peek(at:)`, `insert(_:at:)`), not an accessor. The thrown type of a parser, serializer or coder is changed by `mapFailure(_:)`. The type of an end of a two-ended container is `Position`, and the type of kept or released capacity is `Retention`. Upper or lower case is `case:` with `.upper` and `.lower`. The whitespace of serialized text is `Layout` with `.compacted` and `.indented`. What may or may not happen is `.allowed` or `.forbidden`; a verdict is `.accepted` or `.rejected`. What to do when the object already exists is `existing:`. A limit on nesting is `depth:`. The rim of a region is `boundary`. `peek` looks at an element without removing or copying it. Every element is removed by `removeAll`; `clear` means a bit set to zero. A nested name need not be unique: two types may each nest a name such as `Layout`.
+What the lint does not decide:
+
+- **I1, a package or a target.** Never decided by size or by waiting for a second consumer.
+  - A nested type `X.Y` that `X`'s own model names (other types in the primary target store, take or return it) stays in the primary target (`Motion.Take`, `Tempo.Meter`).
+  - A **kind** is an `X.Y` that nothing in the primary target names and that has its own representation, invariants or operations. It lives in `x` when `x` can take its dependencies, unconditionally or behind a trait, at the same or a lower layer and without a cycle (`Buffer.Linear`, `Calendar.Gregorian`). Only otherwise is it a package `x-y`: when it needs a standards package while `x` sits below the standards (`acoustics-room`), or, while [toolchain-issues#1](https://github.com/rule-codes/toolchain-issues/issues/1) is open, when folding it would make users of `x` resolve packages they do not otherwise reach (`hash-table`).
+  - A **role** is a capability over `X`'s own types (`Picture.Coder` in `Picture Coder`) or one of `X`'s types made for one backend (`Picture.Renderer` in `Picture Metal`). It is a target of `x`, with a trait named for the package the role needs gating what only it needs. It is a package `x-y` only when it needs a layer above `x` (`Shader.Compiler`).
+  - Platform glue (I2) and glue to a peer (I9) are targets. Anything else stays in the primary target. A macro's implementation folds into its macro target. In a specification package a target is one module or part of the specification.
+- **I7, gating.** In a package with one main product a dependency is unconditional unless it is heavy (a database driver, NIO or an HTTP server, a C codec, an adapter over a platform framework). A light rule.codes dependency is never gated only to shorten a consumer's graph.
+- **I8, semantic types.** A type exists only when it states an invariant or a meaning its parts do not; a second type with the same meaning is a duplicate. In a specification package a field has its own type when the specification gives it a grammar, a range, a unit or a fixed set of values. A semantic type is never flattened into raw scalars, arrays or tuples for speed: the type is made faster, or the slowness is filed in [toolchain-issues](https://github.com/rule-codes/toolchain-issues), and tests are made faster by doing less work.
+- **I9, glue between peers.** Code that makes one package's type work with another's is a target in the package whose type gains it, named for both (`Story Watercolor`), behind a trait named for the other package. Where that edge would point up a layer, the target lives in the higher package. Where each type gains from the other, one package holds all of it; the other may still depend on it, so the two packages depend on each other while no targets form a cycle. Glue is never a package of its own.
+- **I10, words.** One thing has one word across the fleet.
+
+| Meaning | Word |
+|---|---|
+| Make shared storage unique before a write | `unshare()` |
+| Make room for elements | `reserve(minimum:)`, `reserve(additional:)` |
+| Bounds of a count | `minimum:`, `maximum:` |
+| Remove every element | `removeAll`, with `capacity: .kept` or `.released` (type `Retention`); `clear` means a bit set to zero |
+| An end of a two-ended container | a `Position` argument, `.front` or `.back`: `push(_:to:)`, `pop(from:)`, `peek(at:)`, `insert(_:at:)` |
+| Look at an element without removing or copying it | `peek` |
+| A yes-or-no parameter | an enum with past-participle cases, never `Bool` |
+| Change the thrown type of a parser, serializer or coder | `mapFailure(_:)` |
+| Upper or lower case | `case:` with `.upper`, `.lower` |
+| Whitespace of serialized text | `Layout` with `.compacted`, `.indented` |
+| What may happen; a verdict | `.allowed` or `.forbidden`; `.accepted` or `.rejected` |
+| What to do when the object exists | `existing:` |
+| A limit on nesting | `depth:` |
+| The rim of a region | `boundary` |
+
+A nested name need not be unique: two types may each nest a `Layout`.
 
 ## A repository
 
-- **Prose:** prose is one `README.md` per package: the root's, and each nested package's. Besides it: `LICENSE.md`, an organization's community-health files in its `.github` repository, DocC catalogs, and test fixtures. A README is written as the guide an agent reads before using the code. It says what the code alone does not, and repeats nothing `Package.swift`, `metadata.yaml` or `LICENSE.md` already says.
-- **`.gitignore`:** generated by `rule` from a canon per repository class. It is a whitelist: `/*` ignores everything at the root, then `!/Sources`, `!/Tests`, `!/Package.swift` and the few other tracked entries come back, and inside `Sources` only Swift files and DocC catalogs do. Generated and tool state such as `Package.resolved` and `.build`, and stray Markdown, is never tracked because nothing un-ignores it. The cost is silence: a new kind of work is untracked and `git status` does not show it. Add that kind to the canon; never force-add it.
-- **Files:** a package's code is Swift. Beside it a package tracks its prose (above), `Package.swift`, `.gitignore`, `.spi.yml` and the YAML under `.github`, and nothing else in another language: no shell, Python, jq, Makefile or other script. What a script did is a Swift command in the product that owns its values, or a test. C is tracked only in a `… Shims` target (I6), and vendored C only in sqlite. Data that Swift reads is not code and stays: a test fixture, a snapshot, a schema's `Migrations.lock`. A product also tracks its `Dockerfile`, its `release.sh` and the `Package.resolved` its release writes. The control repositories hold Swift too: a workflow's step calls a command and holds no logic of its own.
+- **Prose** is one `README.md` per package (the root's and each nested package's), written as the guide an agent reads before using the code. It repeats nothing `Package.swift`, `metadata.yaml` or `LICENSE.md` says. Besides it: `LICENSE.md`, the community-health files in `.github`, DocC catalogs, test fixtures.
+- **`.gitignore`** is generated by `rule` from a canon per repository class, as a whitelist. A new kind of file is therefore untracked and `git status` does not show it: add the kind to the canon, never force-add.
+- **Files.** A package's code is Swift. Beside it: its prose, `Package.swift`, `.gitignore`, `.spi.yml`, the YAML under `.github`, and data that Swift reads (a fixture, a snapshot, a schema's `Migrations.lock`). No shell, Python, jq, Makefile or other script: what a script did is a Swift command in the product that owns its values, or a test. C only in a `… Shims` target; vendored C only in sqlite. A product also tracks its `Dockerfile`, its `release.sh` and the `Package.resolved` its release writes. A workflow's step calls a command and holds no logic.
 
-## CI and evidence
+## Evidence
 
-Each package repository carries one generated `ci.yml` that calls the reusable `swift-ci.yml` in [rule-codes/.github](https://github.com/rule-codes/.github): the package alone on Linux, every trait on, its build and its tests, on each push and pull request. It catches what only a package built alone shows: a dependency it forgot to declare, a fault of its own set of traits.
+Each package repository carries one generated `ci.yml`: the package alone on Linux, every trait on. The sweeps in rule-codes/.github check the fleet as one, per platform, and post each record to rule.codes.
 
-The fleet is checked as one by the sweeps in rule-codes/.github. A sweep reads the head of `main` of every public repository once, builds and tests them with `rule codes compose` in parts on GitHub's free hosted runners, and posts its record to rule.codes, which keeps each repository's state on that platform (green, red or excepted) for its commit and its lint counts: [rule.codes/repositories/checks](https://rule.codes/repositories/checks) and [rule.codes/repositories/lint](https://rule.codes/repositories/lint) answer what is red now. A sweep keeps no issues. Linux sweeps after pushes, macOS after pushes at most every six hours; the Linux sweep also lints every repository whose head moved (`rule codes ci -- source` and `package validate`; a finding never makes a repository red). Windows, Embedded, Linux in the release configuration and Linux with default traits sweep once a day. rule.codes starts census's reader after each push and every hour, and each run of it that ends starts the sweeps; a sweep it starts while an earlier one of that platform still goes ends at once, so each sweep finishes before the next begins. A repository whose `.github/metadata.yaml` names `platforms:` is tested only on those.
-
-Evidence of record is the sweep's record on the branch `sweeps` of rule-codes/.github. rule.codes' copy only repeats it. A local green or a local `rule codes lint` is iteration evidence.
+Evidence of record is the sweep's record on the branch `sweeps` of rule-codes/.github; rule.codes repeats it. A lint finding never makes a repository red. A local green or a local `rule codes lint` is iteration evidence.
 
 ## State
 
-GitHub is the only state outside the code. An issue holds one thing that is wanted, found or decided, labelled `decision`, `lint-candidate` or `later` where they fit. A goal is an issue of type `Goal` with its work as sub-issues. A private project holds which issues are steered by and nothing else: every open issue is a member, except toolchain bugs. No memory files, handover notes or local ledgers. A rule that ought to be checked and is not becomes a `lint-candidate` issue in [rule-codes/Issues](https://github.com/rule-codes/Issues), never prose here. Work that crosses packages is an issue there too; work on one package is an issue on that package. A toolchain bug is recorded in [rule-codes/toolchain-issues](https://github.com/rule-codes/toolchain-issues), with its Toolchain bug form. Security reports follow the [security policy](https://github.com/rule-codes/.github/blob/main/SECURITY.md).
-
-## Local builds
-
-- Standalone package work: SwiftPM in the package directory (`swift build`, `swift test`).
-- App work, or a package change proven through an app: that app's `.xcworkspace` through Xcode's own tools, with local package checkouts referenced by the workspace.
-- A change that spans packages: one workspace that holds their local checkouts, built once. A member is not built a second time in its own folder.
+- **GitHub holds what people read.** An issue holds one thing that is wanted, found or decided, labelled `decision`, `lint-candidate` or `later` where they fit. Work on one package is an issue on that package; work that crosses packages is an issue in [rule-codes/Issues](https://github.com/rule-codes/Issues). A goal is an issue of type `Goal` with its work as sub-issues. A private project holds which issues are steered by and nothing else: every open issue is a member, except toolchain bugs.
+- **rule.codes' database holds what sessions tell each other**: the jobs of a fan-out, who holds each job, each job's report, the state of long work. It is reached only through the signed-in tools; a session without them writes one issue comment.
+- No memory files, handover notes or local ledgers.
+- A rule that ought to be checked and is not becomes a `lint-candidate` issue in rule-codes/Issues, never prose here.
+- A toolchain bug goes to [rule-codes/toolchain-issues](https://github.com/rule-codes/toolchain-issues), with its form. Security reports follow the [security policy](https://github.com/rule-codes/.github/blob/main/SECURITY.md).
 
 ## Status
 
-Public alpha. Packages land repository by repository, and APIs may change until first tagged releases. rule.codes is an independent open-source project, not affiliated with Apple or the Swift open-source project. Maintained by [Coen ten Thije Boonkkamp](https://github.com/coenttb); a contribution from outside is merged only after its author has signed the contributor agreement, which is not published yet.
-
-## License
-
-Packages are licensed under the GNU Affero General Public License, version 3 only; each repository's `LICENSE.md` is the authority for that repository. A commercial licence is sold at https://rule.codes.
+Public alpha: APIs may change until first tagged releases. Independent, not affiliated with Apple or the Swift open-source project. Maintained by [Coen ten Thije Boonkkamp](https://github.com/coenttb); a contribution from outside is merged only after its author has signed the contributor agreement, which is not published yet.
