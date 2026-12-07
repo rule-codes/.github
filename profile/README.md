@@ -28,7 +28,7 @@ All code that is not law is in the one organization [rule-codes](https://github.
 | 1 Atoms | `atoms` | What must exist, and what is built from it alone: buffers, memory, async, parsing, trees |
 | 2 Standards | `standards` | What is specified externally: RFC, ISO, W3C, WHATWG, and vendors' documents |
 | 3 Compositions | `compositions` | What composes beyond that, and every opinion: I/O, filesystem, HTML, CSS, PDF, networking |
-| Control | `control` | Policy, CI and tooling, and no layer: `rule`, `.github`, `Issues`, `toolchain-issues`, `documentation` |
+| Control | `control` | Policy, CI and tooling, and no layer: `rule`, `.github`, `Issues`, `toolchain-issues` |
 
 **Placement.** Can you point to an external spec, man page or SDK document that defines this surface? Yes: layer 2. No: layer 1 if it is built from atoms alone, layer 3 otherwise. A library whose own model needs a package outside rule.codes, or a framework that only some platforms have, is layer 3; swift-syntax in a macro target is no such package. An extraction without a clear answer is a composition.
 
