@@ -42,6 +42,8 @@ jobs:
       untested: space numeric sqlite
       untraited: numeric
       force: ${{ inputs.force || false }}
+      # The allocation count and the repository rules of every repository, for census's readiness.
+      checks: true
       # Once a day, from 02:00 UTC: a start after a push sweeps only then, and 20 hours or more after the last.
       every: 20
       window: 2

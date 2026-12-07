@@ -6,9 +6,9 @@ name: sweep
 # part tests some repositories of one layer group and holds everything they depend on, with those tests off.
 #
 # The jobs: `heads` reads every head once and plans the parts; `tool` builds rule; `part` builds and tests one
-# part at exactly those heads; `lint` lints one shard; `record` writes the record to the branch `sweeps` and posts
-# it to rule.codes. The callers (sweep-linux.yml, sweep-macos.yml) hold the triggers and the one-at-a-time group.
-# Each step is one command of `rule codes sweep` (fetch, graph, choose, plan, part, lint) or of census.
+# part at exactly those heads; `lint` lints one shard; `checks` runs the allocation count and the repository rules
+# of one shard; `record` writes the record to the branch `sweeps` and posts it to rule.codes. The callers (sweep-linux.yml, sweep-macos.yml) hold the triggers and the one-at-a-time group.
+# Each step is one command of `rule codes sweep` (fetch, graph, choose, plan, part, lint, checks) or of census.
 
 on:
   workflow_call:
@@ -35,6 +35,10 @@ on:
         default: false
       relint:
         description: Lint every repository, also one whose head was linted (after a change to the linter).
+        type: boolean
+        default: false
+      checks:
+        description: Count the allocations of each repository's public calls and run its repository rules.
         type: boolean
         default: false
       budget:
@@ -87,6 +91,7 @@ jobs:
       skip: ${{ steps.skip.outputs.skip }}
       parts: ${{ steps.plan.outputs.parts }}
       lint: ${{ steps.lint.outputs.shards }}
+      checks: ${{ steps.lint.outputs.checks }}
       started: ${{ steps.heads.outputs.started }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -160,19 +165,22 @@ jobs:
         run: |
           tool/rule codes sweep fetch --heads work/heads.json --into fleet
           tool/rule codes sweep graph --fleet fleet --heads work/heads.json > work/graph.json
-      - name: Choose what to lint
+      - name: Choose what to lint and check
         id: lint
         if: steps.skip.outputs.skip != 'true'
         run: |
           # Every repository whose head is not the commit its last lint read, in shards of about 25. With `relint`,
-          # every repository; with `only`, those repositories.
+          # every repository; with `only`, those repositories. With `checks`, every repository (or those of
+          # `only`) gets the two checks, in shards of about 25.
           flags=()
           [ "${{ inputs.lint }}" = "true" ] || flags+=(--without-lint)
           [ "${{ inputs.relint }}" = "true" ] && flags+=(--relint)
+          [ "${{ inputs.checks }}" = "true" ] && flags+=(--checks)
           for n in ${{ inputs.only }}; do flags+=(--only "$n"); done
           tool/rule codes sweep choose --work work --linter "$(cat work/linter)" "${flags[@]}" > work/choice.txt
           echo "$(sed -n 's/^owed=//p' work/choice.txt) repositories to lint"
           grep '^shards=' work/choice.txt >> "$GITHUB_OUTPUT"
+          echo "checks=$(sed -n 's/^checks=//p' work/choice.txt | grep . || echo '[]')" >> "$GITHUB_OUTPUT"
       - name: Plan the parts
         id: plan
         if: steps.skip.outputs.skip != 'true'
@@ -363,9 +371,59 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
+  checks:
+    name: Checks
+    needs: [heads, tool]
+    if: needs.heads.outputs.skip != 'true' && inputs.checks && needs.heads.outputs.checks != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.heads.outputs.checks || '[]') }}
+    runs-on: ubuntu-latest
+    # The image the parts test in, on noble, where rule was built.
+    container: swift:6.4-noble
+    timeout-minutes: 340
+    env:
+      # The repository rules read the repository through `gh api`.
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Tools
+        run: |
+          apt-get update -qq && apt-get install -y -qq libsqlite3-dev curl gh > /dev/null
+          git config --global --add safe.directory "*"
+          swift --version
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: plan
+          path: work
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: rule
+          path: tool
+      - name: Count allocations and run the repository rules
+        run: |
+          chmod +x tool/rule
+          tool/rule codes sweep checks "${{ matrix.shard }}" --work work --rule "$PWD/tool/rule"
+      - if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: checks-${{ matrix.shard }}
+          path: |
+            work/allocations-*.jsonl
+            work/validate-*.jsonl
+          if-no-files-found: ignore
+      - if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: checklogs-${{ matrix.shard }}
+          path: work/checklogs
+          if-no-files-found: ignore
+          retention-days: 14
+
   record:
     name: Record
-    needs: [heads, tool, part, lint]
+    needs: [heads, tool, part, lint, checks]
     if: always() && needs.heads.result == 'success' && needs.heads.outputs.skip != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -394,6 +452,11 @@ jobs:
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
           pattern: lint-*
+          path: work
+          merge-multiple: true
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          pattern: checks-*
           path: work
           merge-multiple: true
       - uses: ./.github/actions/census
