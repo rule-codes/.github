@@ -48,11 +48,13 @@ jobs:
               organization(login: "rule-codes") {
                 repositories(first: 100, after: $endCursor, privacy: PUBLIC, isArchived: false) {
                   pageInfo { hasNextPage endCursor }
-                  nodes { nameWithOwner defaultBranchRef { target { oid } } }
+                  nodes { nameWithOwner description defaultBranchRef { target { oid } } }
                 }
               }
-            }' --jq '.data.organization.repositories.nodes[] | select(.defaultBranchRef != null)
-                     | {key: .nameWithOwner, value: .defaultBranchRef.target.oid}' | jq -s 'from_entries' > work/pushed.json
+            }' --jq '.data.organization.repositories.nodes[] | select(.defaultBranchRef != null)' > work/listed.jsonl
+          jq -s 'map({key: .nameWithOwner, value: .defaultBranchRef.target.oid}) | from_entries' work/listed.jsonl > work/pushed.json
+          # The one line GitHub shows of each repository that has one; the reader keeps it with what it reads.
+          jq -s 'map(select((.description // "") != "") | {key: .nameWithOwner, value: .description}) | from_entries' work/listed.jsonl > work/described.json
           echo "$(jq length work/pushed.json) public repositories"
           # A page that failed would leave repositories out without a sign; the count is checked against the total.
           total=$(gh api graphql -f query='{ organization(login: "rule-codes") { repositories(privacy: PUBLIC, isArchived: false) { totalCount } } }' --jq .data.organization.repositories.totalCount)
@@ -84,7 +86,7 @@ jobs:
           [ "${{ inputs.all }}" != "true" ] || held=()
           docker run --rm -v "$PWD:/w" -w /w "$SWIFT_IMAGE" bash -c '
             apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
-            out/census read --cache work/cache --pushed work/pushed.json '"${held[*]}"' --out work/documents --scratch work/scratch --jobs 4
+            out/census read --cache work/cache --pushed work/pushed.json --described work/described.json '"${held[*]}"' --out work/documents --scratch work/scratch --jobs 4
             # The container writes as root, and the next step reads as the runner.
             chmod -R a+rX work/documents'
       - name: Send the documents
