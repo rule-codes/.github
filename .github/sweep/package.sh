@@ -213,5 +213,5 @@ while read -r name; do
 done < state/tested
 rm -rf "$scratch"
 
-jq -n --arg part "$part" --argjson seconds "$(( $(date +%s) - started ))" '{part: $part, seconds: $seconds}' > timing.json
+jq -n -c --arg part "$part" --argjson seconds "$(( $(date +%s) - started ))" '{part: $part, seconds: $seconds}' > timing.json
 echo "results: $(jq -s -c 'group_by(.state) | map({key: .[0].state, value: length}) | from_entries' results.jsonl)"
