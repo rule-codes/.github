@@ -7,7 +7,7 @@ name: sweep
 #
 # The jobs: `heads` reads every head once and plans the parts; `tool` builds rule; `part` builds and tests one
 # part at exactly those heads; `lint` lints one shard; `checks` runs the allocation count and the repository rules
-# of one shard; `record` writes the record to the branch `sweeps` and posts it to rule.codes. The callers (sweep-linux.yml, sweep-macos.yml) hold the triggers and the one-at-a-time group.
+# of one shard; `hops` counts the hops of one shard on macOS; `record` writes the record to the branch `sweeps` and posts it to rule.codes. The callers (sweep-linux.yml, sweep-macos.yml) hold the triggers and the one-at-a-time group.
 # Each step is one command of `rule codes sweep` (fetch, graph, choose, plan, part, lint, checks) or of census.
 
 on:
@@ -39,6 +39,10 @@ on:
         default: false
       checks:
         description: Count the allocations of each repository's public calls and run its repository rules.
+        type: boolean
+        default: false
+      hops:
+        description: Count the functions of each repository's release build that can change executor (macOS only).
         type: boolean
         default: false
       budget:
@@ -92,6 +96,7 @@ jobs:
       parts: ${{ steps.plan.outputs.parts }}
       lint: ${{ steps.lint.outputs.shards }}
       checks: ${{ steps.lint.outputs.checks }}
+      hops: ${{ steps.lint.outputs.hops }}
       started: ${{ steps.heads.outputs.started }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -171,16 +176,19 @@ jobs:
         run: |
           # Every repository whose head is not the commit its last lint read, in shards of about 25. With `relint`,
           # every repository; with `only`, those repositories. With `checks`, every repository (or those of
-          # `only`) gets the two checks, in shards of about 25.
+          # `only`) gets the two checks, in shards of about 25. With `hops`, each repository whose head, a
+          # dependency's head or the Xcode is not what its last hop count read (or those of `only`) is counted.
           flags=()
           [ "${{ inputs.lint }}" = "true" ] || flags+=(--without-lint)
           [ "${{ inputs.relint }}" = "true" ] && flags+=(--relint)
           [ "${{ inputs.checks }}" = "true" ] && flags+=(--checks)
+          [ "${{ inputs.hops }}" = "true" ] && flags+=(--hops --toolchain "Xcode $XCODE_VERSION")
           for n in ${{ inputs.only }}; do flags+=(--only "$n"); done
           tool/rule codes sweep choose --work work --linter "$(cat work/linter)" "${flags[@]}" > work/choice.txt
           echo "$(sed -n 's/^owed=//p' work/choice.txt) repositories to lint"
           grep '^shards=' work/choice.txt >> "$GITHUB_OUTPUT"
           echo "checks=$(sed -n 's/^checks=//p' work/choice.txt | grep . || echo '[]')" >> "$GITHUB_OUTPUT"
+          echo "hops=$(sed -n 's/^hops=//p' work/choice.txt | grep . || echo '[]')" >> "$GITHUB_OUTPUT"
       - name: Plan the parts
         id: plan
         if: steps.skip.outputs.skip != 'true'
@@ -421,9 +429,49 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
+  hops:
+    name: Hops
+    needs: [heads, tool]
+    if: needs.heads.outputs.skip != 'true' && inputs.hops && inputs.os == 'macos' && needs.heads.outputs.hops != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.heads.outputs.hops || '[]') }}
+    runs-on: xcode-27
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: plan
+          path: work
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: rule
+          path: tool
+      - name: Count the hops
+        run: |
+          chmod +x tool/rule
+          sudo xcode-select -s "/Applications/Xcode_${XCODE_VERSION}.app"
+          tool/rule codes sweep checks "${{ matrix.shard }}" --hops --work work --rule "$PWD/tool/rule"
+      # Named checks-hops-*, so the record takes it with the checks.
+      - if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: checks-hops-${{ matrix.shard }}
+          path: work/hops-*.jsonl
+          if-no-files-found: ignore
+      - if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: hoplogs-${{ matrix.shard }}
+          path: work/checklogs
+          if-no-files-found: ignore
+          retention-days: 14
+
   record:
     name: Record
-    needs: [heads, tool, part, lint, checks]
+    needs: [heads, tool, part, lint, checks, hops]
     if: always() && needs.heads.result == 'success' && needs.heads.outputs.skip != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30

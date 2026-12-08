@@ -44,6 +44,8 @@ jobs:
     with:
       platform: macos
       os: macos
+      # The hop count of every repository, which reads macOS object files.
+      hops: true
       # About five parts: the free plan runs five macOS jobs at a time (Coen, 2 December: "use about 5 parts").
       budget: 16000
       # The exceptions of rule-codes/rule#3 that are limits of the composition, not faults of a package: space
