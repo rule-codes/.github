@@ -2,7 +2,7 @@
 
 ## Our pledge
 
-The Swift Institute project is committed to providing a welcoming and inclusive
+The rule.codes project is committed to providing a welcoming and inclusive
 environment for everyone. We adopt the [Contributor Covenant, version 2.1][covenant]
 as our code of conduct. The full text governs behaviour in all project spaces.
 
@@ -10,14 +10,12 @@ as our code of conduct. The full text governs behaviour in all project spaces.
 
 ## Scope
 
-This Code of Conduct applies to all Swift Institute project spaces, including:
+This Code of Conduct applies to all rule.codes project spaces, including:
 
-- All repositories under the [swift-institute](https://github.com/rule-codes)
-  organization and the Swift Institute ecosystem organizations listed in the
-  [organization profile](profile/README.md)
+- All repositories under the [rule-codes](https://github.com/rule-codes) organization
 - Issue trackers, pull request discussions, and any review conversations
-- Blog post discussions on any platform, when the post is a Swift Institute publication
-- Swift Evolution pitches and proposals authored under the Swift Institute name
+- Blog post discussions on any platform, when the post is a rule.codes publication
+- Swift Evolution pitches and proposals authored under the rule.codes name
 - Any communication channel officially representing the project
 
 It also applies when an individual is officially representing the project or its
@@ -34,15 +32,15 @@ version is:
 - Focus on what is best for the community and the code.
 
 Harassment, personal attacks, discriminatory language, and publishing others'
-private information without explicit permission are not acceptable in any Swift
-Institute space.
+private information without explicit permission are not acceptable in any rule.codes
+space.
 
 ## Reporting
 
 Violations may be reported by:
 
 - **Private report** (preferred for sensitive matters): open a
-  [security advisory](https://github.com/swift-institute/swift-institute/security/advisories/new).
+  private report as the [security policy](SECURITY.md) describes, in the repository concerned.
   The advisory routes directly to the maintainer and remains private.
 - **Public report**: open a GitHub issue in the relevant repository.
 

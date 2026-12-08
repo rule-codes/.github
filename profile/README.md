@@ -17,11 +17,14 @@ Each fact has one source. This page holds only what no other source states.
 | When and how CI runs | The workflows in [rule-codes/.github](https://github.com/rule-codes/.github/tree/main/.github/workflows). |
 | What is wanted, found or decided | A GitHub issue (see State). |
 | What sessions tell each other | rule.codes' database, through the signed-in MCP tools at `https://rule.codes/coordination/mcp` (see State). |
+| Which organization holds a repository, and its class | census's inventory in rule.codes' database: the public repositories at [rule.codes/repositories](https://rule.codes/repositories), every repository through the signed-in tools. |
 | Licence | Each repository's `LICENSE.md` (AGPL 3.0 only). A commercial licence is sold at https://rule.codes. |
 
 ## Layers
 
-All code that is not law is in the one organization [rule-codes](https://github.com/rule-codes), except the forks below; law and legal code is at rule.law. The public repositories are the fleet.
+Every library that is not law is in the one organization [rule-codes](https://github.com/rule-codes), except the forks and the pre-rule.codes libraries below; law and legal code is at rule.law. The public repositories are the fleet. A product is no layer: an organization holds its own products, and Coen's own products are in coenttb.
+
+**Pre-rule.codes.** A coenttb library on its way to rule-codes: experimental, in development, or private for a reason. It follows every rule here, its README's first lines name where it goes and what blocks the move, and nothing in the fleet depends on it: when one is needed, it moves first.
 
 | Layer | `layer:` | Holds |
 |---|---|---|
@@ -32,7 +35,7 @@ All code that is not law is in the one organization [rule-codes](https://github.
 
 **Placement.** Can you point to an external spec, man page or SDK document that defines this surface? Yes: layer 2. No: layer 1 if it is built from atoms alone, layer 3 otherwise. A library whose own model needs a package outside rule.codes, or a framework that only some platforms have, is layer 3; swift-syntax in a macro target is no such package. An extraction without a clear answer is a composition.
 
-**Direction.** Dependencies point down: atoms on atoms; standards on atoms and standards; compositions on anything; products, which live outside rule.codes, on all of it. A same-layer edge must be an essential semantic prerequisite and push no higher-layer policy down; glue behind a trait (I9) is the one optional same-layer edge. A public package never depends on a private one.
+**Direction.** Dependencies point down: atoms on atoms; standards on atoms and standards; compositions on anything; products on all of it. A same-layer edge must be an essential semantic prerequisite and push no higher-layer policy down; glue behind a trait (I9) is the one optional same-layer edge. A public package never depends on a private one.
 
 **Extensions.** `foundation-extensions`, `swiftui-extensions` and `standard-library-extensions` each extend one framework and depend on no package. An extension of Foundation, SwiftUI or the standard library that needs no rule.codes package goes there; each keeps its module, and `Foundation Extensions` may import Foundation.
 
