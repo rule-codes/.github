@@ -1,6 +1,6 @@
 # rule.codes
 
-A layered package ecosystem: specifications become types, conventions become compiler checks. To bind a project to rule.codes, add one line to its agent instructions (`CLAUDE.md`, `AGENTS.md`): *Before changing code here, read https://github.com/rule-codes in full and follow it.*
+A package ecosystem ordered by its dependency graph: specifications become types, conventions become compiler checks. To bind a project to rule.codes, add one line to its agent instructions (`CLAUDE.md`, `AGENTS.md`): *Before changing code here, read https://github.com/rule-codes in full and follow it.*
 
 **The aim.** Least complexity. Every type semantically correct. The fewest types that achieve that, built by composition. One deterministic answer to which repository, target and product code goes in. One implementation of everything.
 
@@ -11,7 +11,8 @@ Each fact has one source. This page holds only what no other source states.
 | Fact | Source |
 |---|---|
 | A rule a machine checks | The check. `rule codes lint --rules --kind manifest\|source\|test` prints every lint rule with an example; read it before writing a file of that kind. `rule codes lint` gives the findings; a finding names its rule. |
-| A repository's layer and its CI deviations | Its `.github/metadata.yaml` (`layer:`, `platforms:`, `embedded-target:`, `ci:`). Never infer a layer from a name. |
+| What a repository is, and its CI deviations | Its `.github/metadata.yaml` (`class:`, `platforms:`, `embedded-target:`, `ci:`). Never infer a class from a name. |
+| A package's depth | Computed from the manifests by census; written down nowhere. |
 | How to use a package | Its `README.md`. |
 | What is red, per repository, platform and commit; lint counts | [rule.codes/repositories](https://rule.codes/repositories), with `.json` copies and MCP tools at `https://rule.codes/repositories/mcp`. |
 | When and how CI runs | The workflows in [rule-codes/.github](https://github.com/rule-codes/.github/tree/main/.github/workflows). |
@@ -20,26 +21,31 @@ Each fact has one source. This page holds only what no other source states.
 | Which organization holds a repository, and its class | census's inventory in rule.codes' database: the public repositories at [rule.codes/repositories](https://rule.codes/repositories), every repository through the signed-in tools. |
 | Licence | Each repository's `LICENSE.md` (AGPL 3.0 only). A commercial licence is sold at https://rule.codes. |
 
-## Layers
+## Classes and depth
 
-Every library that is not law is in the one organization [rule-codes](https://github.com/rule-codes), except the forks and the pre-rule.codes libraries below; law and legal code is at rule.law. The public repositories are the fleet. A product is no layer: an organization holds its own products, and Coen's own products are in coenttb.
+Every library that is not law is in the one organization [rule-codes](https://github.com/rule-codes), except the forks and the pre-rule.codes libraries below; law and legal code is at rule.law. The public repositories are the fleet. An organization holds its own products, and Coen's own products are in coenttb.
 
 **Pre-rule.codes.** A coenttb library on its way to rule-codes: experimental, in development, or private for a reason. It follows every rule here, its README's first lines name where it goes and what blocks the move, and nothing in the fleet depends on it: when one is needed, it moves first.
 
-| Layer | `layer:` | Holds |
-|---|---|---|
-| 1 Atoms | `atoms` | What must exist, and what is built from it alone: buffers, memory, async, parsing, trees |
-| 2 Standards | `standards` | What is specified externally: RFC, ISO, W3C, WHATWG, and vendors' documents |
-| 3 Compositions | `compositions` | What composes beyond that, and every opinion: I/O, filesystem, HTML, CSS, PDF, networking |
-| Control | `control` | Policy, CI and tooling, and no layer: `rule`, `.github`, `Issues`, `toolchain-issues` |
+A library states what it is with `class:`:
 
-**Placement.** Can you point to an external spec, man page or SDK document that defines this surface? Yes: layer 2. No: layer 1 if it is built from atoms alone, layer 3 otherwise. A library whose own model needs a package outside rule.codes, or a framework that only some platforms have, is layer 3; swift-syntax in a macro target is no such package. An extraction without a clear answer is a composition.
+| Class | Holds |
+|---|---|
+| `atom` | What must exist, and what is built from it alone: buffers, memory, async, parsing, trees |
+| `standard` | What is specified externally: RFC, ISO, W3C, WHATWG, and vendors' documents |
+| `composition` | What composes beyond that, and every opinion: I/O, filesystem, HTML, CSS, PDF, networking |
+| `extensions` | An extension of one framework that depends on no package (below) |
+| `control` | Policy, CI and tooling: `rule`, `.github`, `Issues`, `toolchain-issues` |
 
-**Direction.** Dependencies point down: atoms on atoms; standards on atoms and standards; compositions on anything; products on all of it. A same-layer edge must be an essential semantic prerequisite and push no higher-layer policy down; glue behind a trait (I9) is the one optional same-layer edge. A public package never depends on a private one.
+A class says what a package is, never where it sits. Products, hosts, houses, films and forks state their own classes; the lint picks its rules by class alone.
+
+**Choosing a class.** Can you point to an external spec, man page or SDK document that defines this surface? Yes: `standard`. No: `atom` if it is built from atoms alone, `composition` otherwise. A library whose own model needs a package outside rule.codes, or a framework that only some platforms have, is a composition; swift-syntax in a macro target is no such package. An extraction without a clear answer is a composition.
+
+**Depth.** Where a package sits is its depth: 0 when it depends on no package of the fleet, otherwise one more than its deepest dependency. Test targets do not count, and packages that depend on each other (I9) share one depth. Depth follows from the edges, so no edge points up and none is checked for direction. What the fleet still refuses: a public package that depends on a private one, a fleet package that depends on a fork, and targets that form a cycle.
 
 **Extensions.** `foundation-extensions`, `swiftui-extensions` and `standard-library-extensions` each extend one framework and depend on no package. An extension of Foundation, SwiftUI or the standard library that needs no rule.codes package goes there; each keeps its module, and `Foundation Extensions` may import Foundation.
 
-**Forks.** A library from outside whose API other code is written against is given again, as a drop-in replacement over the fleet, by a fork in [rule-consortium](https://github.com/rule-consortium). A fork depends on the fleet; nothing in the fleet depends on a fork, knows of one or is shaped for one. Its `metadata.yaml` says `layer: fork`, and the rules its upstream's names break do not apply to it ([Issues#144](https://github.com/rule-codes/Issues/issues/144)); every other rule does.
+**Forks.** A library from outside whose API other code is written against is given again, as a drop-in replacement over the fleet, by a fork in [rule-consortium](https://github.com/rule-consortium). A fork depends on the fleet; nothing in the fleet depends on a fork, knows of one or is shaped for one. Its `metadata.yaml` says `class: fork`, and the rules its upstream's names break do not apply to it ([Issues#144](https://github.com/rule-codes/Issues/issues/144)); every other rule does.
 
 **One package per role.** A product reaches each role through the one package that plays it:
 
@@ -77,10 +83,10 @@ Every library that is not law is in the one organization [rule-codes](https://gi
 
 ## What moves where
 
-The test for any code: what is this, stripped of the name its current home gave it? The answer picks the layer, the layer picks the repository, and everything above is rewritten to use it.
+The test for any code: what is this, stripped of the name its current home gave it? The answer picks the class and the repository, and everything that depends on it is rewritten to use it.
 
 - **A package is finished to its own laws.** It is designed around the concept it names, never around one consumer. No app, product or higher package shapes a lower one.
-- **A general idea lives at the lowest layer its dependencies allow, now.** Layer follows essence, never the current edges or home. A general concept inside a higher package (an exact rate, a floor, a PSNR) moves down in the same piece of work, without waiting for a second consumer. When an edge points up, the capability moves down; the consumer never lifts. This is about where existing code lives, not about building what nothing uses yet.
+- **A general idea lives as low in the graph as its own dependencies allow, now.** Its place follows its essence, never the current edges or home. A general concept inside a higher package (an exact rate, a floor, a PSNR) moves down in the same piece of work, without waiting for a second consumer. When an edge points up, the capability moves down; the consumer never lifts. This is about where existing code lives, not about building what nothing uses yet.
 - **A gap is fixed where it is.** Every capability has one owner. A helper in a higher package that makes up for something missing below is a defect in the lower package: file it there, fix it there, delete the helper.
 - **Downstream adjusts, always.** When a lower package improves, every package above is rewritten to use it, breaking its own API where needed. A lower package is never bent, delayed or kept compatible for a consumer.
 
@@ -102,12 +108,12 @@ What the lint does not decide:
 
 - **I1, a package or a target.** Never decided by size or by waiting for a second consumer.
   - A nested type `X.Y` that `X`'s own model names (other types in the primary target store, take or return it) stays in the primary target (`Motion.Take`, `Tempo.Meter`).
-  - A **kind** is an `X.Y` that nothing in the primary target names and that has its own representation, invariants or operations. It lives in `x` when `x` can take its dependencies, unconditionally or behind a trait, at the same or a lower layer and without a cycle (`Buffer.Linear`, `Calendar.Gregorian`). Only otherwise is it a package `x-y`: when it needs a standards package while `x` sits below the standards (`acoustics-room`), or, while [toolchain-issues#1](https://github.com/rule-codes/toolchain-issues/issues/1) is open, when folding it would make users of `x` resolve packages they do not otherwise reach (`hash-table`).
-  - A **role** is a capability over `X`'s own types (`Picture.Coder` in `Picture Coder`) or one of `X`'s types made for one backend (`Picture.Renderer` in `Picture Metal`). It is a target of `x`, with a trait named for the package the role needs gating what only it needs. It is a package `x-y` only when it needs a layer above `x` (`Shader.Compiler`).
+  - A **kind** is an `X.Y` that nothing in the primary target names and that has its own representation, invariants or operations. It lives in `x` when `x` can take its dependencies, unconditionally or behind a trait, without a cycle and without making `x` deeper than its own concept needs (`Buffer.Linear`, `Calendar.Gregorian`). Only otherwise is it a package `x-y`: when it needs a package that `x` itself does not (`acoustics-room` needs a standard; `acoustics` is an atom), or, while [toolchain-issues#1](https://github.com/rule-codes/toolchain-issues/issues/1) is open, when folding it would make users of `x` resolve packages they do not otherwise reach (`hash-table`).
+  - A **role** is a capability over `X`'s own types (`Picture.Coder` in `Picture Coder`) or one of `X`'s types made for one backend (`Picture.Renderer` in `Picture Metal`). It is a target of `x`, with a trait named for the package the role needs gating what only it needs. It is a package `x-y` only when what it needs depends on `x`, or would make `x` deeper than its own concept needs (`Shader.Compiler`).
   - Platform glue (I2) and glue to a peer (I9) are targets. Anything else stays in the primary target. A macro's implementation folds into its macro target. In a specification package a target is one module or part of the specification.
 - **I7, gating.** In a package with one main product a dependency is unconditional unless it is heavy (a database driver, NIO or an HTTP server, a C codec, an adapter over a platform framework). A light rule.codes dependency is never gated only to shorten a consumer's graph.
 - **I8, semantic types.** A type exists only when it states an invariant or a meaning its parts do not; a second type with the same meaning is a duplicate. In a specification package a field has its own type when the specification gives it a grammar, a range, a unit or a fixed set of values. A semantic type is never flattened into raw scalars, arrays or tuples for speed: the type is made faster, or the slowness is filed in [toolchain-issues](https://github.com/rule-codes/toolchain-issues), and tests are made faster by doing less work.
-- **I9, glue between peers.** Code that makes one package's type work with another's is a target in the package whose type gains it, named for both (`Story Watercolor`), behind a trait named for the other package. Where that edge would point up a layer, the target lives in the higher package. Where each type gains from the other, one package holds all of it; the other may still depend on it, so the two packages depend on each other while no targets form a cycle. Glue is never a package of its own.
+- **I9, glue between peers.** Code that makes one package's type work with another's is a target in the package whose type gains it, named for both (`Story Watercolor`), behind a trait named for the other package. Where one package already depends on the other, the target lives in the one that depends. Where each type gains from the other, one package holds all of it; the other may still depend on it, so the two packages depend on each other while no targets form a cycle. Glue is never a package of its own.
 - **I10, words.** One thing has one word across the fleet.
 
 | Meaning | Word |
