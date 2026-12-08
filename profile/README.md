@@ -38,6 +38,23 @@ All code that is not law is in the one organization [rule-codes](https://github.
 
 **Forks.** A library from outside whose API other code is written against is given again, as a drop-in replacement over the fleet, by a fork in [rule-consortium](https://github.com/rule-consortium). A fork depends on the fleet; nothing in the fleet depends on a fork, knows of one or is shaped for one. Its `metadata.yaml` says `layer: fork`, and the rules its upstream's names break do not apply to it ([Issues#144](https://github.com/rule-codes/Issues/issues/144)); every other rule does.
 
+**One package per role.** A product reaches each role through the one package that plays it:
+
+| Role | Package |
+|---|---|
+| Typed statements | `sql` |
+| The call-level interface that a store and a migrator are written against | `iso-9075` |
+| Database drivers, heavy | `sqlite` (its own driver on the system SQLite), `postgresql` |
+| Contracts | `interface` (`@Interface`) |
+| Routes, and the HTTP client and its transport | `http-router`, `http-client` |
+| Pages | `html` |
+| The HTTP server, heavy | `http-server` |
+| The state runtime | `feature` |
+| The dependencies library | `dependency` |
+| A lock that owns its value | `lock` |
+| Blocking work on a thread made for it | `thread` (`Thread.Pool`) |
+| Running another program | `process` |
+
 **Private before launch.** A repository may be private until its vertical is ready to show. It follows every rule here; hosted CI skips it, so its check of record is a local run at the pushed head.
 
 ## Names
@@ -108,6 +125,8 @@ What the lint does not decide:
 | The rim of a region | `boundary` |
 
 A nested name need not be unique: two types may each nest a `Layout`.
+
+- **I11, allocations.** A package's allocation counts are generated from its public interface by `rule codes allocations --count`, run from a scratch package outside it, and never committed; census's `allocations` check runs it. A call the tool cannot construct is written by hand under the package's `Tests/Allocations`, outside its manifest. The default count is 0, or 1 for a call that returns a string, array, set, dictionary or class instance. A higher count is stated only when the allocations happen inside a platform framework the call exists to drive (an image renderer, a PDF render, AttributedString's markdown parser) and no rule.codes code could avoid them: the reason stands beside the number, which is a round ceiling (1,000 or 10,000), never the measured count plus a margin.
 
 ## A repository
 
