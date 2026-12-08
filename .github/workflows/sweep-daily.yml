@@ -6,8 +6,8 @@ name: sweep-daily
 # mirrors hold every repository of rule-codes at the head read at the start.
 #
 # Windows: every package, every trait on, build and tests, on hosted windows-latest. Embedded: the atoms,
-# built in Embedded Swift on the toolchain the old Embedded job used. A package whose
-# .github/metadata.yaml names `platforms:` without this platform is excepted.
+# built in Embedded Swift on the toolchain the old Embedded job used. A package whose platforms, as census's
+# inventory states them, leave out this platform is excepted.
 #
 # The jobs: `heads` reads every head and plans the groups (`rule codes sweep groups`); `windows` (package.sh, as rule
 # does not build on Windows yet) or `embedded` (`rule codes sweep package`) builds one group; `record` writes the record to the branch `sweeps` (`census record`) and posts it to rule.codes
