@@ -119,7 +119,7 @@ A nested name need not be unique: two types may each nest a `Layout`.
 
 Each package repository carries one generated `ci.yml`: the package alone on Linux, every trait on. The sweeps in rule-codes/.github check the fleet as one, per platform, and post each record to rule.codes.
 
-Evidence of record is the sweep's record on the branch `sweeps` of rule-codes/.github; rule.codes repeats it. A lint finding never makes a repository red. A local green or a local `rule codes lint` is iteration evidence.
+Evidence of record is the sweep's record on the branch `sweeps` of rule-codes/.github; rule.codes repeats it. A lint finding makes a repository red once that repository has reached zero findings, and never before. A finding is never silenced in the code: a case that would want it changes the rule for every repository. A local green or a local `rule codes lint` is iteration evidence.
 
 ## State
 
@@ -131,4 +131,4 @@ Evidence of record is the sweep's record on the branch `sweeps` of rule-codes/.g
 
 ## Status
 
-Public alpha: APIs may change until first tagged releases. Independent, not affiliated with Apple or the Swift open-source project. Maintained by [Coen ten Thije Boonkkamp](https://github.com/coenttb); a contribution from outside is merged only after its author has signed the contributor agreement, which is not published yet.
+Public alpha: APIs may change until first tagged releases. Tags go up by dependency level: a package is tagged after every rule-codes package it depends on. No deprecated forwarder stays into a tag. Independent, not affiliated with Apple or the Swift open-source project. Maintained by [Coen ten Thije Boonkkamp](https://github.com/coenttb); a contribution from outside is merged only after its author has signed the contributor agreement, which is not published yet.
