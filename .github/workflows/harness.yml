@@ -7,8 +7,9 @@ name: harness
 # rose. Each repository gets one result; the results go to the branch `sweeps` as harness/<tool>/<time>-<run>.json,
 # and each kept change is a patch in the artifact `patches`, which is applied to the repository's main.
 #
-# Tools (harness.sh says what each does): fix (step B1); uses, rename and retire (step B2). A retire with the
-# runs of uses on Linux and macOS deletes forwarders in any repository; without them, only where nothing uses it. The scripts are .github/sweep/harness.sh and the sweep's own.
+# Tools (`rule codes sweep harness --help` says what each does): fix (step B1); uses, rename and retire (step B2).
+# A retire with the runs of uses on Linux and macOS deletes forwarders in any repository; without them, only where
+# nothing uses it. Each step is one command of `rule codes sweep` (fetch, graph, plan, harness).
 
 on:
   workflow_dispatch:
@@ -58,6 +59,12 @@ jobs:
       rule: ${{ steps.heads.outputs.rule }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # rule as its last push to main built it (rule's release `build`), for the plan.
+      - name: Take rule
+        run: |
+          mkdir -p tool
+          curl -sSfL --retry 3 -o tool/rule https://github.com/rule-codes/rule/releases/download/build/rule-linux-x86_64
+          chmod +x tool/rule
       - name: Read every head
         id: heads
         env:
@@ -81,16 +88,15 @@ jobs:
           echo "$(jq length work/heads.json) public repositories; rule at $rule"
       - name: Fetch every repository and read the graph
         run: |
-          jq -r '.[] | "\(.name) \(.sha)"' work/heads.json | xargs -P 24 -n 2 .github/sweep/fetch.sh fleet
-          .github/sweep/graph.sh fleet work/heads.json > work/graph.json
+          tool/rule codes sweep fetch --heads work/heads.json --into fleet
+          tool/rule codes sweep graph --fleet fleet --heads work/heads.json > work/graph.json
       - name: Plan the parts
         id: plan
         run: |
-          only=$(printf '%s\n' ${{ inputs.only }} | jq -R . | jq -s -c 'map(select(length > 0))')
-          jq --argjson budget 12000 --argjson only "$only" --arg platform harness \
-            -f .github/sweep/plan.jq work/graph.json > work/plan.json
-          jq -r '.parts[] | "\(.id): tests \(.tested | length), members \(.members | length), \(.files) files"' work/plan.json
-          echo "parts=$(jq -c '[.parts[].id]' work/plan.json)" >> "$GITHUB_OUTPUT"
+          flags=(--graph work/graph.json --budget 12000 --platform harness)
+          for n in ${{ inputs.only }}; do flags+=(--only "$n"); done
+          tool/rule codes sweep plan "${flags[@]}" > work/plan.json
+          echo "parts=$(tool/rule codes sweep plan "${flags[@]}" --ids)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: plan
@@ -141,12 +147,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 340
     env:
-      # The Linux sweep's exceptions (sweep-linux.yml): limits of the composition, not faults of a package.
-      SWEEP_PLATFORM: linux
-      SWEEP_UNTESTED: space numeric sqlite
-      SWEEP_UNTRAITED: numeric
-      SWEEP_TRAITS: declared
-      SWEEP_CONFIGURATION: debug
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -178,18 +178,19 @@ jobs:
           echo "$(cat work/uses/*.txt | wc -l) uses"
       - name: The machine
         run: |
-          chmod +x tool/rule .github/sweep/*.sh
+          chmod +x tool/rule
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
           df -h /
+      # The Linux sweep's exceptions (sweep-linux.yml): limits of the composition, not faults of a package.
       - name: Change, build, test and lint
         run: |
           mkdir -p cache/rule
-          docker run --rm -v "$PWD:/w" -w /w -v "$PWD/cache:/root/.cache" \
-            -e SWEEP_PLATFORM -e SWEEP_UNTESTED -e SWEEP_UNTRAITED -e SWEEP_TRAITS -e SWEEP_CONFIGURATION -e GH_TOKEN \
-            -e GITHUB_STEP_SUMMARY=/dev/null "$SWIFT_IMAGE" bash -c '
-              apt-get update -qq && apt-get install -y -qq jq libsqlite3-dev curl unzip gh git > /dev/null
+          docker run --rm -v "$PWD:/w" -w /w -v "$PWD/cache:/root/.cache" -e GH_TOKEN "$SWIFT_IMAGE" bash -c '
+              apt-get update -qq && apt-get install -y -qq libsqlite3-dev curl unzip gh git > /dev/null
               git config --global --add safe.directory "*"
-              .github/sweep/harness.sh "${{ matrix.part }}" work /w/tool/rule "${{ inputs.tool }}"'
+              /w/tool/rule codes sweep harness "$@"' harness "${{ matrix.part }}" --tool "${{ inputs.tool }}" \
+            --work work --rule /w/tool/rule --platform linux \
+            --without-tests space --without-tests numeric --without-tests sqlite --without-traits numeric
           sudo chown -R "$(id -u):$(id -g)" work cache
       - if: inputs.tool == 'uses'
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -226,10 +227,6 @@ jobs:
         part: ${{ fromJSON(needs.heads.outputs.parts) }}
     runs-on: xcode-27
     timeout-minutes: 340
-    env:
-      SWEEP_PLATFORM: macos
-      SWEEP_UNTESTED: space numeric sqlite
-      SWEEP_UNTRAITED: numeric
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
@@ -245,8 +242,8 @@ jobs:
           mkdir -p tool && cp "$(cd rule && swift build -c release --show-bin-path)/rule" tool/rule
       - name: Uses
         run: |
-          chmod +x .github/sweep/*.sh
-          .github/sweep/harness.sh "${{ matrix.part }}" work "$PWD/tool/rule" uses
+          tool/rule codes sweep harness "${{ matrix.part }}" --tool uses --work work --rule "$PWD/tool/rule" --platform macos \
+            --without-tests space --without-tests numeric --without-tests sqlite --without-traits numeric
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: uses-macos-${{ matrix.part }}
