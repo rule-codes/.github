@@ -123,7 +123,7 @@ Evidence of record is the sweep's record on the branch `sweeps` of rule-codes/.g
 
 ## State
 
-- **GitHub holds what people read.** An issue holds one thing that is wanted, found or decided, labelled `decision`, `lint-candidate` or `later` where they fit. Work on one package is an issue on that package; work that crosses packages is an issue in [rule-codes/Issues](https://github.com/rule-codes/Issues). A goal is an issue of type `Goal` with its work as sub-issues. A private project holds which issues are steered by and nothing else: every open issue is a member, except toolchain bugs.
+- **GitHub holds what people read.** An issue holds one thing that is wanted, found or decided, labelled `decision`, `lint-candidate` or `later` where they fit. Work on one package is an issue on that package; work that crosses packages is an issue in [rule-codes/Issues](https://github.com/rule-codes/Issues). A goal is an issue of type `Goal` with its work as sub-issues. A private project holds which issues are steered by and nothing else: every open issue is a member, except the issues of `toolchain-issues`.
 - **rule.codes' database holds what sessions tell each other**: the jobs of a fan-out, who holds each job, each job's report, the state of long work. It is reached only through the signed-in tools; a session without them writes one issue comment.
 - No memory files, handover notes or local ledgers.
 - A rule that ought to be checked and is not becomes a `lint-candidate` issue in rule-codes/Issues, never prose here.
