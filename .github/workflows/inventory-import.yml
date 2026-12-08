@@ -53,6 +53,7 @@ jobs:
           rows = []
           for line in open(nodes):
               node = json.loads(line)
+              if node["nameWithOwner"].split("/")[0] not in owners: continue
               text = (node.get("object") or {}).get("text")
               row = {"repository": node["nameWithOwner"], "visibility": node["visibility"].lower(), "archived": node["isArchived"]}
               if text:
