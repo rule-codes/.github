@@ -36,7 +36,7 @@ All code that is not law is in the one organization [rule-codes](https://github.
 
 **Extensions.** `foundation-extensions`, `swiftui-extensions` and `standard-library-extensions` each extend one framework and depend on no package. An extension of Foundation, SwiftUI or the standard library that needs no rule.codes package goes there; each keeps its module, and `Foundation Extensions` may import Foundation.
 
-**Forks.** A library from outside whose API other code is written against is given again, as a drop-in replacement over the fleet, by a fork in [rule-empire](https://github.com/rule-empire). A fork depends on the fleet; nothing in the fleet depends on a fork, knows of one or is shaped for one. Its `metadata.yaml` says `layer: fork`, and the rules its upstream's names break do not apply to it ([Issues#144](https://github.com/rule-codes/Issues/issues/144)); every other rule does.
+**Forks.** A library from outside whose API other code is written against is given again, as a drop-in replacement over the fleet, by a fork in [rule-consortium](https://github.com/rule-consortium). A fork depends on the fleet; nothing in the fleet depends on a fork, knows of one or is shaped for one. Its `metadata.yaml` says `layer: fork`, and the rules its upstream's names break do not apply to it ([Issues#144](https://github.com/rule-codes/Issues/issues/144)); every other rule does.
 
 **Private before launch.** A repository may be private until its vertical is ready to show. It follows every rule here; hosted CI skips it, so its check of record is a local run at the pushed head.
 
