@@ -1,0 +1,85 @@
+name: inventory-import
+
+# One run, then this file goes (rule-codes/census#21): what each public repository's .github/metadata.yaml states at
+# its head is posted to census's inventory as one listing that states it, before the files are deleted.
+
+on:
+  workflow_dispatch:
+    inputs:
+      owners:
+        description: The owners whose public repositories are read, joined by spaces.
+        required: true
+
+defaults:
+  run:
+    shell: bash -euo pipefail {0}
+
+permissions:
+  contents: read
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Take the census command
+        uses: ./.github/actions/census
+        with:
+          image: "swift:6.4"
+      - name: Read each repository's metadata at its head
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OWNERS: ${{ inputs.owners }}
+        run: |
+          mkdir -p work
+          : > work/nodes.jsonl
+          for owner in $OWNERS; do
+            gh api graphql --paginate -F owner="$owner" -f query='
+              query($owner: String!, $endCursor: String) {
+                repositoryOwner(login: $owner) {
+                  repositories(first: 100, after: $endCursor, privacy: PUBLIC) {
+                    pageInfo { hasNextPage endCursor }
+                    nodes { nameWithOwner visibility isArchived object(expression: "HEAD:.github/metadata.yaml") { ... on Blob { text } } }
+                  }
+                }
+              }' --jq '.data.repositoryOwner.repositories.nodes[]' >> work/nodes.jsonl
+          done
+          echo "$(wc -l < work/nodes.jsonl) public repositories"
+          pip install -q pyyaml
+          python3 -I - work/nodes.jsonl work/listing.json "$OWNERS" <<'PY'
+          import json, sys, time, yaml
+          nodes, out, owners = sys.argv[1], sys.argv[2], sys.argv[3].split()
+          rows = []
+          for line in open(nodes):
+              node = json.loads(line)
+              text = (node.get("object") or {}).get("text")
+              row = {"repository": node["nameWithOwner"], "visibility": node["visibility"].lower(), "archived": node["isArchived"]}
+              if text:
+                  try:
+                      meta = yaml.safe_load(text) or {}
+                  except yaml.YAMLError as error:
+                      print(f"::warning::{node['nameWithOwner']}: {error}")
+                      meta = {}
+                  if isinstance(meta, dict):
+                      if isinstance(meta.get("class"), str): row["class"] = meta["class"]
+                      readme = meta.get("readme")
+                      if isinstance(readme, dict) and readme.get("family"): row["readme"] = str(readme["family"])
+                      platforms = meta.get("platforms")
+                      if isinstance(platforms, str) and platforms.strip():
+                          row["platforms"] = [p.strip() for p in platforms.split(",") if p.strip()]
+                      elif isinstance(platforms, list):
+                          row["platforms"] = [str(p) for p in platforms]
+                      for key in ("embedded-target", "upstream", "matches", "ci"):
+                          if meta.get(key) is not None: row[key] = str(meta[key])
+              rows.append(row)
+          json.dump({"owners": owners, "at": int(time.time()), "complete": False, "placements": rows}, open(out, "w"))
+          print(f"{sum(1 for r in rows if 'class' in r)} of {len(rows)} state a class")
+          PY
+      - name: Send the listing
+        env:
+          CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
+        run: |
+          docker run --rm -v "$PWD:/w" -w /w -e CENSUS_READING_SECRET swift:6.4 bash -c '
+            apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
+            out/census post --kind placement --census https://rule.codes/hooks/census work/listing.json'
