@@ -121,3 +121,13 @@ jobs:
             apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
             out/census place --public --out work/placement.json
             out/census post --kind placement --census "$CENSUS" work/placement.json'
+      # The newest version tag of each fork's upstream, stated as `latest`; census's rule stale fork finds a fork
+      # that matches an older one.
+      - name: State the newest version of each fork's upstream
+        env:
+          CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
+        run: |
+          docker run --rm -v "$PWD:/w" -w /w -e CENSUS_READING_SECRET -e CENSUS "$SWIFT_IMAGE" bash -ec '
+            apt-get update -qq && apt-get install -y -qq libsqlite3-dev git > /dev/null
+            out/census latest --out work/latest.json
+            out/census post --kind placement --census "$CENSUS" work/latest.json'
