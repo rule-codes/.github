@@ -84,7 +84,7 @@ jobs:
         run: |
           held=(--held work/held.json)
           [ "${{ inputs.all }}" != "true" ] || held=()
-          docker run --rm -v "$PWD:/w" -w /w "$SWIFT_IMAGE" bash -c '
+          docker run --rm -v "$PWD:/w" -w /w "$SWIFT_IMAGE" bash -ec '
             apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
             out/census read --cache work/cache --pushed work/pushed.json --described work/described.json '"${held[*]}"' --out work/documents --scratch work/scratch --jobs 4
             # The container writes as root, and the next step reads as the runner.
@@ -94,7 +94,7 @@ jobs:
         env:
           CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
         run: |
-          docker run --rm -v "$PWD:/w" -w /w -e CENSUS_READING_SECRET -e CENSUS "$SWIFT_IMAGE" bash -c '
+          docker run --rm -v "$PWD:/w" -w /w -e CENSUS_READING_SECRET -e CENSUS "$SWIFT_IMAGE" bash -ec '
             apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
             shopt -s nullglob
             out/census post --kind reading --census "$CENSUS" work/documents/reading-*.json'
@@ -117,7 +117,7 @@ jobs:
           CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
         run: |
           mkdir -p work
-          docker run --rm -v "$PWD:/w" -w /w -e GH_TOKEN -e CENSUS_READING_SECRET -e CENSUS "$SWIFT_IMAGE" bash -c '
+          docker run --rm -v "$PWD:/w" -w /w -e GH_TOKEN -e CENSUS_READING_SECRET -e CENSUS "$SWIFT_IMAGE" bash -ec '
             apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
             out/census place --public --out work/placement.json
             out/census post --kind placement --census "$CENSUS" work/placement.json'
