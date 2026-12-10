@@ -20,7 +20,7 @@ runs:
       uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: out/census
-        key: census-${{ steps.head.outputs.sha }}
+        key: census-${{ inputs.image }}-${{ steps.head.outputs.sha }}
     - if: steps.cache.outputs.cache-hit != 'true'
       shell: bash
       run: |
@@ -35,4 +35,4 @@ runs:
       uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: out/census
-        key: census-${{ steps.head.outputs.sha }}
+        key: census-${{ inputs.image }}-${{ steps.head.outputs.sha }}
