@@ -54,23 +54,6 @@ Public alpha: APIs may change until first tags. Tags go up by dependency level. 
 
 These rules wait for a check. Each goes from this page when its check lands; the number is its job in rule.codes' database.
 
-- **Roles (207).** `census_roles` is not built yet. Until then:
-
-| Role | Package |
-|---|---|
-| Typed statements | `sql` |
-| The call-level interface that a store and a migrator are written against | `iso-9075` |
-| Database drivers, heavy | `sqlite` (its own driver on the system SQLite), `postgresql` |
-| Contracts | `interface` (`@Interface`) |
-| Routes, and the HTTP client and its transport | `http-router`, `http-client` |
-| Pages | `html` |
-| The HTTP server, heavy | `http-server` |
-| The state runtime | `feature` |
-| The dependencies library | `dependency` |
-| A lock that owns its value | `lock` |
-| Blocking work on a thread made for it | `thread` (`Thread.Pool`) |
-| Running another program | `process` |
-
 - **Words (208).** `rule codes words` is not built yet. Until then:
 
 | Meaning | Word |
