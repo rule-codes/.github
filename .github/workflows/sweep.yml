@@ -420,6 +420,7 @@ jobs:
           path: |
             work/allocations-*.jsonl
             work/validate-*.jsonl
+            work/readme-*.jsonl
           if-no-files-found: ignore
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
