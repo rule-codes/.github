@@ -25,7 +25,7 @@ A rule that ought to be checked and is not becomes a `lint-candidate` issue, nev
 
 The test for any code: what is this, stripped of the name its current home gave it? The answer picks the class and the repository, and everything that depends on it is rewritten to use it.
 
-- **Class.** An external document defines the surface: `standard`. Built from atoms alone: `atom`. Otherwise, and every opinion, and every case without a clear answer: `composition`. An extension of Foundation, SwiftUI or the standard library that needs no package goes in that framework's `…-extensions`. A library from outside is given again as a fork in rule-forks; nothing in the fleet depends on a fork.
+- **Class.** An external document defines the surface: `standard`. A vendor's API is one `composition` named for the vendor (`stripe`), with no standards package beneath it: its contracts choose what a client may ask (Issues#158). Built from atoms alone: `atom`. Otherwise, and every opinion, and every case without a clear answer: `composition`. An extension of Foundation, SwiftUI or the standard library that needs no package goes in that framework's `…-extensions`. A library from outside is given again as a fork in rule-forks; nothing in the fleet depends on a fork.
 - **A package is finished to its own laws.** It is designed around its concept, never around one consumer.
 - **A general idea lives as low as its own dependencies allow, now.** It moves down in the same piece of work, without waiting for a second consumer. When an edge would point up, the capability moves down.
 - **A gap is fixed where it is.** A helper above that makes up for something missing below is a defect below: fix it there, delete the helper.
