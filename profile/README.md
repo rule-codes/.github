@@ -45,7 +45,7 @@ A class says what a package is, never where it sits. Products, hosts, houses, fi
 
 **Extensions.** `foundation-extensions`, `swiftui-extensions` and `standard-library-extensions` each extend one framework and depend on no package. An extension of Foundation, SwiftUI or the standard library that needs no rule.codes package goes there; each keeps its module, and `Foundation Extensions` may import Foundation.
 
-**Forks.** A library from outside whose API other code is written against is given again, as a drop-in replacement over the fleet, by a fork in [rule-consortium](https://github.com/rule-consortium). A fork depends on the fleet; nothing in the fleet depends on a fork, knows of one or is shaped for one. census's inventory states its class `fork`, and the rules its upstream's names break do not apply to it ([Issues#144](https://github.com/rule-codes/Issues/issues/144)); every other rule does.
+**Forks.** A library from outside whose API other code is written against is given again, as a drop-in replacement over the fleet, by a fork in [rule-forks](https://github.com/rule-forks). A fork depends on the fleet; nothing in the fleet depends on a fork, knows of one or is shaped for one. census's inventory states its class `fork`, and the rules its upstream's names break do not apply to it ([Issues#144](https://github.com/rule-codes/Issues/issues/144)); every other rule does.
 
 **One package per role.** A product reaches each role through the one package that plays it:
 
