@@ -59,3 +59,5 @@ jobs:
       only: ${{ inputs.only || '' }}
       force: ${{ inputs.force || false }}
       relint: ${{ inputs.relint || false }}
+      # The GitHub settings of one slice of 24 each sweep, by the hour, so each repository is read about once a day.
+      settings: 24

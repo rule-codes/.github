@@ -1,23 +1,25 @@
 name: sweep-daily
 
-# The daily sweep of one platform the composed sweep (sweep.yml) does not cover: windows or embedded. Every public
+# The daily sweep of one platform the composed sweep (sweep.yml) does not cover: windows or embedded; or, only when
+# asked (sweep-devices.yml), an Apple device platform: ios, tvos, watchos or visionos. Every public
 # repository of rule-codes at the head of its main, read once at the start, each package built on its own from
 # nothing, in groups. A composed build on these platforms is not proven, so each package resolves its own graph;
 # mirrors hold every repository of rule-codes at the head read at the start.
 #
 # Windows: every package, every trait on, build and tests, on hosted windows-latest. Embedded: the atoms,
-# built in Embedded Swift on the toolchain the old Embedded job used. A package whose platforms, as census's
+# built in Embedded Swift on the toolchain the old Embedded job used. A device platform: the named packages, each
+# built with Xcode for a generic device of the platform, on hosted macOS, without tests. A package whose platforms, as census's
 # inventory states them, leave out this platform is excepted.
 #
 # The jobs: `heads` reads every head and plans the groups (`rule codes sweep groups`); `windows` (package.sh, as rule
-# does not build on Windows yet) or `embedded` (`rule codes sweep package`) builds one group; `record` writes the record to the branch `sweeps` (`census record`) and posts it to rule.codes
+# does not build on Windows yet), `embedded` or `devices` (`rule codes sweep package`) builds one group; `record` writes the record to the branch `sweeps` (`census record`) and posts it to rule.codes
 # (`census post`). The callers (sweep-windows.yml, sweep-embedded.yml) hold the triggers and the one-at-a-time group.
 
 on:
   workflow_call:
     inputs:
       platform:
-        description: windows or embedded.
+        description: windows, embedded, ios, tvos, watchos or visionos.
         type: string
         required: true
       budget:
@@ -30,6 +32,10 @@ on:
         required: true
       only:
         description: Build only these repositories (separated by spaces); empty is the whole fleet.
+        type: string
+        default: ""
+      at:
+        description: Heads to build in place of the pushed ones, as name@commit separated by spaces.
         type: string
         default: ""
       force:
@@ -53,6 +59,7 @@ permissions:
   contents: read
 
 env:
+  XCODE_VERSION: "27.2"
   # A Swift main nightly (nightly-main-noble of 3 December 2026). The older pin, the old Embedded job's, asserts in
   # IRGen on a generic ~Copyable deinit in an enum payload (rule-codes/toolchain-issues), which main has fixed.
   EMBEDDED_IMAGE: swiftlang/swift@sha256:0b99a1af4bca83951e44c0939e77d3e44d2390177dc950374113fdd9e50707d9
@@ -94,6 +101,12 @@ jobs:
           echo "$(jq length work/heads.json) public repositories"
           total=$(gh api graphql -f query='{ organization(login: "rule-codes") { repositories(privacy: PUBLIC, isArchived: false) { totalCount } } }' --jq .data.organization.repositories.totalCount)
           [ "$(jq length work/heads.json)" -ge $((total - 5)) ] || { echo "::error::read $(jq length work/heads.json) of $total repositories"; exit 1; }
+          # A head asked for in place of the pushed one.
+          for pair in ${{ inputs.at }}; do
+            jq --arg name "${pair%%@*}" --arg sha "${pair#*@}" 'map(if .name == $name then .sha = $sha else . end)' work/heads.json > work/at.json
+            mv work/at.json work/heads.json
+            echo "${pair%%@*} at ${pair#*@}"
+          done
       - name: Skip when no head moved
         id: skip
         env:
@@ -249,9 +262,71 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
+  devices:
+    name: Group
+    needs: heads
+    if: needs.heads.outputs.skip != 'true' && contains(fromJSON('["ios", "tvos", "watchos", "visionos"]'), inputs.platform)
+    strategy:
+      fail-fast: false
+      # Hosted macOS runners are few (Coen, 7 December 2026: "we need to run those only when absolutely necessary").
+      max-parallel: 2
+      matrix:
+        part: ${{ fromJSON(needs.heads.outputs.parts) }}
+    runs-on: xcode-27
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Find rule's head
+        id: rule
+        run: echo "sha=$(git ls-remote https://github.com/rule-codes/rule HEAD | cut -f1)" >> "$GITHUB_OUTPUT"
+      # The release build of rule for macOS that the macOS sweep keeps for each commit of rule (sweep.yml).
+      - name: Take rule built from that head
+        id: kept
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: out/rule
+          key: rule-release-macos-${{ steps.rule.outputs.sha }}
+      - name: Build rule
+        if: steps.kept.outputs.cache-hit != 'true'
+        run: |
+          sudo xcode-select -s "/Applications/Xcode_${XCODE_VERSION}.app"
+          git init -q rule && git -C rule fetch -q --depth 1 https://github.com/rule-codes/rule "${{ steps.rule.outputs.sha }}"
+          git -C rule checkout -q FETCH_HEAD
+          mkdir -p out
+          cd rule && swift build -c release --product rule && cp "$(swift build -c release --show-bin-path)/rule" ../out/rule
+      - name: Keep rule
+        if: steps.kept.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: out/rule
+          key: rule-release-macos-${{ steps.rule.outputs.sha }}
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: plan
+          path: work
+      - name: Build
+        run: |
+          sudo xcode-select -s "/Applications/Xcode_${XCODE_VERSION}.app"
+          out/rule codes sweep package "${{ inputs.platform }}" "${{ matrix.part }}" --work work --deadline 19200 \
+            --image "Xcode $XCODE_VERSION on ${ImageOS:-macos} ${ImageVersion:-}"
+          mkdir -p results && cp work/results-*.jsonl work/timing-*.json work/toolchain-*.json results/
+      - if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: results-${{ matrix.part }}
+          path: results
+          if-no-files-found: ignore
+      - if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: logs-${{ matrix.part }}
+          path: work/logs/*.log
+          if-no-files-found: ignore
+          retention-days: 14
+
   record:
     name: Record
-    needs: [heads, windows, embedded]
+    needs: [heads, windows, embedded, devices]
     if: always() && needs.heads.result == 'success' && needs.heads.outputs.skip != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -282,7 +357,7 @@ jobs:
       - name: Write the record
         env:
           GH_TOKEN: ${{ github.token }}
-          PARTIAL: ${{ (inputs.platform == 'windows' && needs.windows.result != 'success') || (inputs.platform == 'embedded' && needs.embedded.result != 'success') }}
+          PARTIAL: ${{ (inputs.platform == 'windows' && needs.windows.result != 'success') || (inputs.platform == 'embedded' && needs.embedded.result != 'success') || (contains(fromJSON('["ios", "tvos", "watchos", "visionos"]'), inputs.platform) && needs.devices.result != 'success') }}
           PROBE: ${{ inputs.only != '' }}
         run: |
           flags=()

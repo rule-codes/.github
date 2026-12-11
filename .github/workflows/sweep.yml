@@ -7,8 +7,9 @@ name: sweep
 #
 # The jobs: `heads` reads every head once and plans the parts; `tool` builds rule; `part` builds and tests one
 # part at exactly those heads; `lint` lints one shard; `checks` runs the allocation count and the repository rules
-# of one shard; `hops` counts the hops of one shard on macOS; `record` writes the record to the branch `sweeps` and posts it to rule.codes. The callers (sweep-linux.yml, sweep-macos.yml) hold the triggers and the one-at-a-time group.
-# Each step is one command of `rule codes sweep` (fetch, graph, choose, plan, part, lint, checks) or of census.
+# of one shard; `reports` reads the interface, coverage and conformances of one shard and posts them to rule.codes;
+# `settings` reads back the GitHub settings of one slice; `hops` counts the hops of one shard on macOS; `record` writes the record to the branch `sweeps` and posts it to rule.codes. The callers (sweep-linux.yml, sweep-macos.yml) hold the triggers and the one-at-a-time group.
+# Each step is one command of `rule codes sweep` (fetch, graph, choose, plan, part, lint, checks, reports, settings) or of census.
 
 on:
   workflow_call:
@@ -41,6 +42,14 @@ on:
         description: Count the allocations of each repository's public calls and run its repository rules.
         type: boolean
         default: false
+      reports:
+        description: Read each repository's interface, coverage and conformances, in the shards of the checks (Linux only).
+        type: boolean
+        default: false
+      settings:
+        description: Read back the GitHub settings of one slice of the repositories, the fleet read in this many slices by the hour (UTC); 0 reads none.
+        type: number
+        default: 0
       hops:
         description: Count the functions of each repository's release build that can change executor (macOS only).
         type: boolean
@@ -430,6 +439,103 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
+  reports:
+    name: Reports
+    needs: [heads, tool]
+    if: needs.heads.outputs.skip != 'true' && inputs.reports && inputs.os == 'linux' && needs.heads.outputs.checks != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.heads.outputs.checks || '[]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: plan
+          path: work
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: rule
+          path: tool
+      - uses: ./.github/actions/census
+        with:
+          image: ${{ env.SWIFT_IMAGE }}
+      # census interface, rule codes coverage and rule codes conformances, each repository at the sweep's head, in
+      # the image the parts test in (rule-codes/Issues#134).
+      - name: Read the interface, coverage and conformances
+        run: |
+          chmod +x tool/rule out/census
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          docker run --rm -v "$PWD:/w" -w /w "$SWIFT_IMAGE" bash -c '
+              apt-get update -qq && apt-get install -y -qq libsqlite3-dev uuid-dev libssl-dev zlib1g-dev libcurl4-openssl-dev git > /dev/null
+              git config --global --add safe.directory "*"
+              /w/tool/rule codes sweep reports "$@"' reports "${{ matrix.shard }}" --work work --rule /w/tool/rule --census /w/out/census \
+            --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" --deadline 18600
+          sudo chown -R "$(id -u):$(id -g)" work
+      - name: Post them to rule.codes
+        env:
+          CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
+        run: |
+          docker run --rm -v "$PWD:/w" -w /w -e CENSUS_READING_SECRET "$SWIFT_IMAGE" bash -c '
+            apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
+            shopt -s nullglob
+            for kind in interface coverage conformances; do
+              files=(work/reports/$kind/*.json)
+              [ ${#files[@]} -eq 0 ] || out/census post --kind "$kind" "${files[@]}"
+            done'
+      # Named checks-reports-*, so the record takes the lines with the checks.
+      - if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: checks-reports-${{ matrix.shard }}
+          path: |
+            work/interface-*.jsonl
+            work/coverage-*.jsonl
+            work/conformances-*.jsonl
+          if-no-files-found: ignore
+      - if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: reportlogs-${{ matrix.shard }}
+          path: work/reportlogs
+          if-no-files-found: ignore
+          retention-days: 14
+
+  settings:
+    name: Settings
+    needs: [heads, tool]
+    if: needs.heads.outputs.skip != 'true' && inputs.settings > 0
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: plan
+          path: work
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: rule
+          path: tool
+      # Four questions a reader of a public repository may ask GitHub, for one slice of the fleet each hour, so that
+      # the token's hourly limit holds and each repository is read once a day (rule-codes/Issues#134). The settings
+      # themselves are set elsewhere; this reads them back.
+      - name: Read back the settings
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          chmod +x tool/rule
+          only=()
+          for n in ${{ inputs.only }}; do only+=(--only "$n"); done
+          tool/rule codes sweep settings --work work --slice "$((10#$(date -u +%H)))" --slices ${{ inputs.settings }} "${only[@]}"
+      # Named checks-settings, so the record takes the lines with the checks.
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: checks-settings
+          path: work/settings-*.jsonl
+          if-no-files-found: ignore
+
   hops:
     name: Hops
     needs: [heads, tool]
@@ -472,7 +578,7 @@ jobs:
 
   record:
     name: Record
-    needs: [heads, tool, part, lint, checks, hops]
+    needs: [heads, tool, part, lint, checks, reports, settings, hops]
     if: always() && needs.heads.result == 'success' && needs.heads.outputs.skip != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30

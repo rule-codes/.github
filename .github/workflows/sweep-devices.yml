@@ -1,0 +1,64 @@
+name: sweep-devices
+
+# Named repositories built with Xcode for iOS, tvOS, watchOS and visionOS, at their pushed heads or at heads named,
+# and posted to rule.codes as the checks ios, tvos, watchos and visionos. sweep-daily.yml says what a daily sweep
+# does. It runs only when started by hand: hosted macOS runners are few (Coen, 7 December 2026: "macos runners are
+# very limited so we can't have the others run every time. We need to run those only when absolutely necessary").
+# rule-codes/Issues#134.
+
+on:
+  workflow_dispatch:
+    inputs:
+      repositories:
+        description: The repositories to build (bare names, separated by spaces).
+        type: string
+        required: true
+      at:
+        description: Heads in place of the pushed ones, as name@commit separated by spaces; empty builds the pushed heads.
+        type: string
+        default: ""
+      platforms:
+        description: The platforms, separated by spaces, of ios, tvos, watchos and visionos.
+        type: string
+        default: ios tvos watchos visionos
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  platforms:
+    name: Platforms
+    runs-on: ubuntu-latest
+    outputs:
+      platforms: ${{ steps.platforms.outputs.platforms }}
+    steps:
+      - id: platforms
+        run: |
+          set -euo pipefail
+          [ -n "$(echo '${{ inputs.repositories }}' | tr -d ' ')" ] || { echo "::error::name at least one repository"; exit 1; }
+          chosen=()
+          for p in ${{ inputs.platforms }}; do
+            case "$p" in
+              ios|tvos|watchos|visionos) chosen+=("$p") ;;
+              *) echo "::error::$p is none of ios, tvos, watchos and visionos"; exit 1 ;;
+            esac
+          done
+          echo "platforms=$(printf '%s\n' "${chosen[@]}" | jq -R . | jq -s -c .)" >> "$GITHUB_OUTPUT"
+  sweep:
+    needs: platforms
+    strategy:
+      fail-fast: false
+      # One platform at a time: each takes hosted macOS runners.
+      max-parallel: 1
+      matrix:
+        platform: ${{ fromJSON(needs.platforms.outputs.platforms) }}
+    uses: ./.github/workflows/sweep-daily.yml
+    secrets: inherit
+    with:
+      platform: ${{ matrix.platform }}
+      # Each package is built on its own; the named ones fit in one group or a few.
+      budget: 20000
+      most: 2
+      only: ${{ inputs.repositories }}
+      at: ${{ inputs.at }}
