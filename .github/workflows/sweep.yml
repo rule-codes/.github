@@ -7,7 +7,7 @@ name: sweep
 #
 # The jobs: `heads` reads every head once and plans the parts; `tool` builds rule; `part` builds and tests one
 # part at exactly those heads; `lint` lints one shard; `checks` runs the allocation count and the repository rules
-# of one shard; `reports` reads the interface, coverage and conformances of one shard and posts them to rule.codes;
+# of one shard, and reads which public names no dependent uses (`unused`) and posts them to rule.codes; `reports` reads the interface, coverage and conformances of one shard and posts them to rule.codes;
 # `settings` reads back the GitHub settings of one slice; `hops` counts the hops of one shard on macOS; `record` writes the record to the branch `sweeps` and posts it to rule.codes. The callers (sweep-linux.yml, sweep-macos.yml) hold the triggers and the one-at-a-time group.
 # Each step is one command of `rule codes sweep` (fetch, graph, choose, plan, part, lint, checks, reports, settings) or of census.
 
@@ -39,7 +39,7 @@ on:
         type: boolean
         default: false
       checks:
-        description: Count the allocations of each repository's public calls and run its repository rules.
+        description: Count the allocations of each repository's public calls, run its repository rules, and post its unused public names (Linux only).
         type: boolean
         default: false
       reports:
@@ -259,6 +259,20 @@ jobs:
         with:
           name: rule
           path: out/rule
+      # census, for the checks' unused records, built in the image the checks run in.
+      - if: inputs.os == 'linux' && inputs.checks
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: self
+      - if: inputs.os == 'linux' && inputs.checks
+        uses: ./self/.github/actions/census
+        with:
+          image: swift:6.4-noble
+      - if: inputs.os == 'linux' && inputs.checks
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: census
+          path: out/census
 
   part:
     name: Part
@@ -418,10 +432,25 @@ jobs:
         with:
           name: rule
           path: tool
-      - name: Count allocations and run the repository rules
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: census
+          path: out
+      # rule codes unused runs beside the checks and census report writes its records (rule-codes/Issues#134).
+      - name: Count allocations, run the repository rules and read the unused names
         run: |
-          chmod +x tool/rule
-          tool/rule codes sweep checks "${{ matrix.shard }}" --work work --rule "$PWD/tool/rule"
+          chmod +x tool/rule out/census
+          tool/rule codes sweep checks "${{ matrix.shard }}" --work work --rule "$PWD/tool/rule" --census "$PWD/out/census" \
+            --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+      - name: Post the unused names to rule.codes
+        if: always()
+        env:
+          CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
+        run: |
+          shopt -s nullglob
+          files=(work/reports/unused/*.json)
+          echo "${#files[@]} unused records"
+          [ ${#files[@]} -eq 0 ] || out/census post --kind unused "${files[@]}"
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
@@ -435,7 +464,9 @@ jobs:
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: checklogs-${{ matrix.shard }}
-          path: work/checklogs
+          path: |
+            work/checklogs
+            work/unused-*.jsonl
           if-no-files-found: ignore
           retention-days: 14
 
