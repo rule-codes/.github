@@ -49,9 +49,3 @@ The test for any code: what is this, stripped of the name its current home gave 
 Evidence of record is the sweep's record on the branch `sweeps` of rule-codes/.github; a local green is iteration evidence. A private repository's check of record is a local run at the pushed head.
 
 Public alpha: APIs may change until first tags. Tags go up by dependency level. Licence: AGPL 3.0 only; a commercial licence is sold at https://rule.codes. Independent, not affiliated with Apple or the Swift project. Maintained by [Coen ten Thije Boonkkamp](https://github.com/coenttb); a contribution from outside is merged only after its author has signed the contributor agreement, which is not published yet. Toolchain bugs: [toolchain-issues](https://github.com/rule-codes/toolchain-issues). Security: the [security policy](https://github.com/rule-codes/.github/blob/main/SECURITY.md).
-
-## Not checked yet
-
-These rules wait for a check. Each goes from this page when its check lands; the number is its job in rule.codes' database.
-
-- **README and laws (203).** A package's `README.md` is generated and holds no hand-written prose. A law is a function in the package's Test Support.
