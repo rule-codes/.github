@@ -14,6 +14,10 @@ on:
         description: Read every repository, also one rule.codes holds at its pushed head.
         type: boolean
         default: false
+      fork:
+        description: A fork (owner/name) to compare with its upstream's newest tag now, also when it matches that tag.
+        type: string
+        default: ""
 
 concurrency:
   group: census
@@ -131,3 +135,116 @@ jobs:
             apt-get update -qq && apt-get install -y -qq libsqlite3-dev git > /dev/null
             out/census latest --out work/latest.json
             out/census post --kind placement --census "$CENSUS" work/latest.json'
+
+  upstreams:
+    name: Compare forks with their upstream's newest tag
+    needs: place
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      # A fork whose upstream has a tag newer than the version it matches is compared with that tag by
+      # `rule codes fork surface --tag`. Each public or SPI declaration of the tag that the fork lacks and its README
+      # does not list is new; the fork gets one issue per tag that names them. A fork is compared at most once a day:
+      # the cache holds a mark for each fork compared today.
+      - name: List the forks whose upstream grew
+        id: grew
+        env:
+          FORK: ${{ inputs.fork }}
+        run: |
+          mkdir -p work/compared
+          curl -fsS --retry 5 --retry-all-errors -m 60 https://rule.codes/repositories/placement.json > work/placement.json
+          jq -r '.placement[] | select(.class == "fork" and .archived != true and .upstream != null and .matches != null and .latest != null)
+            | "\(.repository) \(.matches) \(.latest)"' work/placement.json > work/forks.txt
+          : > work/grew.txt
+          while read -r fork matches latest; do
+            if [ -n "$FORK" ]; then
+              [ "${fork,,}" = "${FORK,,}" ] || continue
+              echo "$fork matches $matches; its upstream's newest tag is $latest; compared as asked"
+              echo "$fork $matches $latest" >> work/grew.txt
+              continue
+            fi
+            newer=$(printf '%s\n%s\n' "$matches" "$latest" | sort -V | tail -1)
+            if [ "$latest" != "$matches" ] && [ "$newer" = "$latest" ]; then
+              echo "$fork matches $matches; its upstream's newest tag is $latest"
+              echo "$fork $matches $latest" >> work/grew.txt
+            else
+              echo "$fork matches $matches, its upstream's newest tag"
+            fi
+          done < work/forks.txt
+          echo "count=$(wc -l < work/grew.txt)" >> "$GITHUB_OUTPUT"
+          echo "day=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+      - name: Take today's marks
+        if: steps.grew.outputs.count != '0'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: work/compared
+          key: fork-surface-${{ steps.grew.outputs.day }}-${{ github.run_id }}
+          restore-keys: fork-surface-${{ steps.grew.outputs.day }}-
+      - name: Compare each fork with its upstream's newest tag
+        if: steps.grew.outputs.count != '0'
+        env:
+          FORK: ${{ inputs.fork }}
+        run: |
+          mkdir -p tool
+          curl -sSfL --retry 3 -o tool/rule https://github.com/rule-codes/rule/releases/download/build/rule-linux-x86_64
+          chmod +x tool/rule
+          while read -r fork matches latest; do
+            name=${fork#*/}
+            mark="work/compared/$name"
+            if [ -e "$mark" ] && [ -z "$FORK" ]; then echo "$fork was compared today, at $(cat "$mark")"; continue; fi
+            git clone -q --depth 1 "https://github.com/$fork" "work/forks/$name"
+            status=0
+            docker run --rm -v "$PWD:/w" -w /w "$SWIFT_IMAGE" bash -c '
+              apt-get update -qq && apt-get install -y -qq libsqlite3-dev git > /dev/null
+              git config --global --add safe.directory "*"
+              tool/rule codes fork surface "work/forks/$1" --tag "$2" --work work/surface --output "work/surface-$1.jsonl"
+              status=$?
+              # The container writes as root, and the next commands read as the runner.
+              chmod -R a+rwX work
+              exit $status' surface "$name" "$latest" || status=$?
+            echo "$latest" > "$mark"
+            if [ "$status" -gt 1 ] || [ ! -s "work/surface-$name.jsonl" ]; then
+              echo "::warning::rule codes fork surface could not compare $fork with $latest (exit status $status)"
+              continue
+            fi
+            jq -c 'select(.listed == false and (.kind == "missing" or .kind == "spi"))' "work/surface-$name.jsonl" > "work/new-$name.jsonl"
+            echo "$fork against $latest: $(wc -l < "work/new-$name.jsonl") new public or SPI declarations"
+            # A fork compared as asked with the version it matches gets no issue: nothing is new upstream.
+            [ "$latest" = "$matches" ] || echo "$fork $matches $latest" >> work/compared.txt
+          done < work/grew.txt
+      - name: Keep today's marks
+        if: always() && steps.grew.outputs.count != '0'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: work/compared
+          key: fork-surface-${{ steps.grew.outputs.day }}-${{ github.run_id }}
+      # The workflow's own token writes no other repository. FORKS_ISSUE_TOKEN can write issues in rule-forks;
+      # while it is not set, each issue is written to the run's summary in its place.
+      - name: Open an issue on each fork with new declarations
+        if: steps.grew.outputs.count != '0' && hashFiles('work/compared.txt') != ''
+        env:
+          GH_TOKEN: ${{ secrets.FORKS_ISSUE_TOKEN }}
+        run: |
+          while read -r fork matches latest; do
+            name=${fork#*/}
+            count=$(wc -l < "work/new-$name.jsonl")
+            [ "$count" -gt 0 ] || continue
+            title="Upstream $latest declares $count public or SPI declarations the fork lacks"
+            {
+              echo "The upstream's tag \`$latest\` is newer than \`$matches\`, the version this fork matches."
+              echo "\`rule codes fork surface --tag $latest\` finds these declarations of the tag that the fork lacks and its README does not list:"
+              echo
+              jq -r '"- \(.kind) `\(.module).\(.symbol)`\(if .group != "" then " (SPI \(.group))" else "" end): \(.upstreamDeclaration)"' "work/new-$name.jsonl"
+              echo
+              echo "Found by the census workflow, run ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}."
+            } > "work/issue-$name.md"
+            if [ -z "$GH_TOKEN" ]; then
+              echo "::warning::FORKS_ISSUE_TOKEN is not set: no issue opened on $fork; the issue is in the run's summary"
+              { echo "### $fork: $title"; cat "work/issue-$name.md"; } >> "$GITHUB_STEP_SUMMARY"
+              continue
+            fi
+            # One issue per tag: an issue, open or closed, whose title names the tag is that issue.
+            known=$(gh api "repos/$fork/issues?state=all&per_page=100" --jq "[.[] | select(.title | startswith(\"Upstream $latest \"))] | length")
+            if [ "$known" != "0" ]; then echo "$fork has an issue for $latest already"; continue; fi
+            gh api "repos/$fork/issues" -f title="$title" -F body=@"work/issue-$name.md" --jq '"opened \(.html_url)"'
+          done < work/compared.txt
