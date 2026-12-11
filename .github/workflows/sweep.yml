@@ -214,6 +214,33 @@ jobs:
           name: plan
           path: work/*.json
 
+  # rule.codes shows a sweep while it runs: it takes the plan here and reads the parts' progress from this run's jobs.
+  # A probe is not held by the census, so it posts no plan. This job never fails the sweep.
+  plan:
+    name: Plan to rule.codes
+    needs: heads
+    if: needs.heads.outputs.skip != 'true' && inputs.only == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: plan
+          path: work
+      - uses: ./.github/actions/census
+      - name: Post the plan to rule.codes
+        env:
+          CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
+        run: |
+          jq -c --arg kind "${{ inputs.platform }}" --arg started "${{ needs.heads.outputs.started }}" \
+            --arg run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            '{kind: $kind, run: $run, started: $started, parts: [.parts[] | {id, tested}]}' work/plan.json > work/plan-post.json
+          docker run --rm -v "$PWD:/w" -w /w -e CENSUS_READING_SECRET swift:6.4 bash -c '
+            apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
+            out/census post --kind plan work/plan-post.json'
+
   tool:
     name: rule
     needs: heads
