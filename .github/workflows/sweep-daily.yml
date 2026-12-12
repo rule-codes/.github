@@ -72,6 +72,7 @@ jobs:
     outputs:
       skip: ${{ steps.skip.outputs.skip }}
       parts: ${{ steps.plan.outputs.parts }}
+      narrow: ${{ steps.plan.outputs.narrow }}
       started: ${{ steps.heads.outputs.started }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -148,6 +149,26 @@ jobs:
         run: |
           flags=(--graph work/graph.json --platform ${{ inputs.platform }} --budget ${{ inputs.budget }} --most ${{ inputs.most }})
           for n in ${{ inputs.only }}; do flags+=(--only "$n"); done
+          # A sweep census's run started (after a push) is narrow: it builds the repositories whose head moved since
+          # the platform's last sweep and every repository that depends on them (Coen, 12 December 2026: "Yes,
+          # moved plus dependents"). A sweep on the schedule, or started by hand, is whole.
+          narrow=false
+          if [ "${{ github.event.inputs.census }}" = true ] && [ -z "${{ inputs.only }}" ]; then
+            tool/rule codes sweep choose --work work --without-lint --narrow > work/narrow.txt
+            narrow=$(sed -n 's/^narrow=//p' work/narrow.txt)
+          fi
+          echo "narrow=$narrow" >> "$GITHUB_OUTPUT"
+          if [ "$narrow" = true ]; then
+            tested=$(sed -n 's/^tested=//p' work/narrow.txt)
+            echo "Narrow: builds $(echo "$tested" | wc -w) repositories: $tested"
+            for n in $tested; do flags+=(--only "$n"); done
+            if [ -z "$tested" ]; then
+              echo '{"parts": []}' > work/plan.json
+              touch work/results-excepted.jsonl
+              echo "parts=[]" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
           # The excepted packages are recorded as such.
           tool/rule codes sweep groups "${flags[@]}" --heads work/heads.json --results work/results-excepted.jsonl > work/plan.json
           echo "parts=$(tool/rule codes sweep groups "${flags[@]}" --ids)" >> "$GITHUB_OUTPUT"
@@ -168,7 +189,7 @@ jobs:
   windows:
     name: Group
     needs: heads
-    if: needs.heads.outputs.skip != 'true' && inputs.platform == 'windows'
+    if: needs.heads.outputs.skip != 'true' && needs.heads.outputs.parts != '[]' && inputs.platform == 'windows'
     strategy:
       fail-fast: false
       # 8 of the organization's 20 hosted jobs: the Linux sweep, the records and each repository's own run keep room.
@@ -221,7 +242,7 @@ jobs:
   embedded:
     name: Group
     needs: heads
-    if: needs.heads.outputs.skip != 'true' && inputs.platform == 'embedded'
+    if: needs.heads.outputs.skip != 'true' && needs.heads.outputs.parts != '[]' && inputs.platform == 'embedded'
     strategy:
       fail-fast: false
       max-parallel: 8
@@ -265,7 +286,7 @@ jobs:
   devices:
     name: Group
     needs: heads
-    if: needs.heads.outputs.skip != 'true' && contains(fromJSON('["ios", "tvos", "watchos", "visionos"]'), inputs.platform)
+    if: needs.heads.outputs.skip != 'true' && needs.heads.outputs.parts != '[]' && contains(fromJSON('["ios", "tvos", "watchos", "visionos"]'), inputs.platform)
     strategy:
       fail-fast: false
       # Hosted macOS runners are few (Coen, 7 December 2026: "we need to run those only when absolutely necessary").
@@ -357,11 +378,13 @@ jobs:
       - name: Write the record
         env:
           GH_TOKEN: ${{ github.token }}
-          PARTIAL: ${{ (inputs.platform == 'windows' && needs.windows.result != 'success') || (inputs.platform == 'embedded' && needs.embedded.result != 'success') || (contains(fromJSON('["ios", "tvos", "watchos", "visionos"]'), inputs.platform) && needs.devices.result != 'success') }}
+          PARTIAL: ${{ needs.heads.outputs.parts != '[]' && ((inputs.platform == 'windows' && needs.windows.result != 'success') || (inputs.platform == 'embedded' && needs.embedded.result != 'success') || (contains(fromJSON('["ios", "tvos", "watchos", "visionos"]'), inputs.platform) && needs.devices.result != 'success')) }}
+          NARROW: ${{ needs.heads.outputs.narrow == 'true' }}
           PROBE: ${{ inputs.only != '' }}
         run: |
           flags=()
           [ "$PARTIAL" = true ] && flags+=(--partial)
+          [ "$NARROW" = true ] && flags+=(--narrow)
           [ "$PROBE" = true ] && flags+=(--probe)
           # The summary is made here, so the runner can read what the container writes into it.
           touch summary.md

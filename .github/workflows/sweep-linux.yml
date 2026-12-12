@@ -10,6 +10,10 @@ name: sweep-linux
 on:
   # rule.codes starts census's reader after each push and every hour; a run of it that read a moved head starts this
   # sweep with census set (Coen, 2 December 2026: "The host starts them"). A run that read nothing starts none.
+  # Once a night the whole fleet (Coen, 12 December 2026: "Yes, moved plus dependents"); a start by census's run
+  # after a push is narrow: the moved repositories and those that depend on them.
+  schedule:
+    - cron: "7 0 * * *"
   workflow_dispatch:
     inputs:
       census:
@@ -57,7 +61,7 @@ jobs:
       untested: space numeric sqlite
       untraited: numeric
       only: ${{ inputs.only || '' }}
-      force: ${{ inputs.force || false }}
+      force: ${{ inputs.force || github.event_name == 'schedule' }}
       relint: ${{ inputs.relint || false }}
       # The GitHub settings of one slice of 24 each sweep, by the hour, so each repository is read about once a day.
       settings: 24

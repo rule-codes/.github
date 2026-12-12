@@ -106,6 +106,7 @@ jobs:
       lint: ${{ steps.lint.outputs.shards }}
       checks: ${{ steps.lint.outputs.checks }}
       hops: ${{ steps.lint.outputs.hops }}
+      narrow: ${{ steps.lint.outputs.narrow }}
       started: ${{ steps.heads.outputs.started }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -187,7 +188,11 @@ jobs:
           # every repository; with `only`, those repositories. With `checks`, every repository (or those of
           # `only`) gets the two checks, in shards of about 25. With `hops`, each repository whose head, a
           # dependency's head or the Xcode is not what its last hop count read (or those of `only`) is counted.
+          # A sweep census's run started (after a push) is narrow: it tests the repositories whose head moved since
+          # the platform's last sweep and every repository that depends on them, and checks those only (Coen, 12
+          # December 2026: "Yes, moved plus dependents"). A sweep on the schedule, or started by hand, is whole.
           flags=()
+          if [ "${{ github.event.inputs.census }}" = true ] && [ -z "${{ inputs.only }}" ]; then flags+=(--narrow); fi
           [ "${{ inputs.lint }}" = "true" ] || flags+=(--without-lint)
           [ "${{ inputs.relint }}" = "true" ] && flags+=(--relint)
           [ "${{ inputs.checks }}" = "true" ] && flags+=(--checks)
@@ -198,12 +203,26 @@ jobs:
           grep '^shards=' work/choice.txt >> "$GITHUB_OUTPUT"
           echo "checks=$(sed -n 's/^checks=//p' work/choice.txt | grep . || echo '[]')" >> "$GITHUB_OUTPUT"
           echo "hops=$(sed -n 's/^hops=//p' work/choice.txt | grep . || echo '[]')" >> "$GITHUB_OUTPUT"
+          narrow=$(sed -n 's/^narrow=//p' work/choice.txt | grep . || echo false)
+          echo "narrow=$narrow" >> "$GITHUB_OUTPUT"
+          sed -n 's/^tested=//p' work/choice.txt > work/tested.txt
+          [ "$narrow" = true ] && echo "Narrow: tests $(wc -w < work/tested.txt) repositories: $(cat work/tested.txt)"
+          true
       - name: Plan the parts
         id: plan
         if: steps.skip.outputs.skip != 'true'
         run: |
           only=()
           for n in ${{ inputs.only }}; do only+=(--only "$n"); done
+          if [ "${{ steps.lint.outputs.narrow }}" = true ]; then
+            for n in $(cat work/tested.txt); do only+=(--only "$n"); done
+            # Only a lint is owed (rule moved): no part.
+            if [ ${#only[@]} -eq 0 ]; then
+              echo '{"parts": []}' > work/plan.json
+              echo "parts=[]" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
           tool/rule codes sweep plan --graph work/graph.json --budget ${{ inputs.budget }} --platform ${{ inputs.platform }} \
             "${only[@]}" > work/plan.json
           echo "parts=$(tool/rule codes sweep plan --graph work/graph.json --budget ${{ inputs.budget }} --platform ${{ inputs.platform }} \
@@ -304,7 +323,7 @@ jobs:
   part:
     name: Part
     needs: [heads, tool]
-    if: needs.heads.outputs.skip != 'true'
+    if: needs.heads.outputs.skip != 'true' && needs.heads.outputs.parts != '[]'
     strategy:
       fail-fast: false
       # Hosted macOS gave no runner to a fifth part in three sweeps ("not acquired … after multiple attempts") while
@@ -677,12 +696,14 @@ jobs:
       - name: Write the record
         env:
           GH_TOKEN: ${{ github.token }}
-          PARTIAL: ${{ needs.part.result != 'success' || needs.tool.result != 'success' }}
+          PARTIAL: ${{ (needs.part.result != 'success' && needs.heads.outputs.parts != '[]') || needs.tool.result != 'success' }}
           PROBE: ${{ inputs.only != '' }}
+          NARROW: ${{ needs.heads.outputs.narrow == 'true' }}
         run: |
           flags=()
           [ "$PARTIAL" = true ] && flags+=(--partial)
           [ "$PROBE" = true ] && flags+=(--probe)
+          [ "$NARROW" = true ] && flags+=(--narrow)
           # The summary is made here, so the runner can read what the container writes into it.
           touch summary.md
           docker run --rm -v "$PWD:/w" -w /w -e GH_TOKEN -e GITHUB_STEP_SUMMARY=/w/summary.md swift:6.4 bash -c '
