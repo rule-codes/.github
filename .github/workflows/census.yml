@@ -5,7 +5,8 @@ name: census
 # rule.codes holds, reads the repositories that differ with `census read` (rule-codes/census, built from its main),
 # and posts each document to rule.codes, which stores it as a run. rule.codes starts it after every push and on a
 # timer. One run at a time: a start that waits is as good as any later one, because each run reads whatever differs
-# when it runs. A run in which nothing differs takes seconds.
+# when it runs. A run in which nothing differs takes seconds. A run that read at least one head that moved starts the
+# sweeps (sweep-*.yml) at its end; a run that read nothing starts none.
 
 on:
   workflow_dispatch:
@@ -62,6 +63,8 @@ jobs:
     name: Read what moved
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    outputs:
+      moved: ${{ steps.moved.outputs.count }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Read every pushed head
@@ -124,6 +127,28 @@ jobs:
             apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
             shopt -s nullglob
             out/census post --kind reading --census "$CENSUS" work/documents/reading-*.json'
+
+  # Each sweep keeps its own rules (one at a time, every N hours, its window, only, force, relint); census set tells it
+  # that census's run started it.
+  sweeps:
+    name: Start the sweeps
+    needs: [read, place]
+    if: needs.read.outputs.moved != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Start each sweep
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "${{ needs.read.outputs.moved }} repositories moved"
+          for workflow in sweep-linux sweep-linux-default sweep-linux-release sweep-macos sweep-windows sweep-embedded; do
+            gh api -X POST "repos/${{ github.repository }}/actions/workflows/$workflow.yml/dispatches" \
+              -f ref="${{ github.ref_name }}" -f 'inputs[census]=true'
+            echo "started $workflow"
+          done
 
   place:
     name: Place the public repositories

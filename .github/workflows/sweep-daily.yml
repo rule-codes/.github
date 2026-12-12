@@ -121,15 +121,15 @@ jobs:
             skip=true
             echo "No head moved since the last sweep ($(value record))."
           fi
-          # A daily platform, started after a push (by census's run, which rule.codes starts), waits for its day and
+          # A daily platform, started after a push (by census's run, which rule.codes starts, with census set), waits for its day and
           # its hours, so the daily sweeps do not take the organization's hosted jobs at once.
           hour=$((10#$(date -u +%H)))
-          if [ "$skip" = false ] && [ "${{ inputs.window }}" -ge 0 ] && [ "${{ github.event_name }}" = workflow_run ] \
+          if [ "$skip" = false ] && [ "${{ inputs.window }}" -ge 0 ] && [ "${{ github.event.inputs.census }}" = true ] \
             && [ $(( (hour - ${{ inputs.window }} + 24) % 24 )) -ge 3 ]; then
             skip=true
             echo "It is $hour:00 UTC; this sweep starts from ${{ inputs.window }}:00 to three hours later."
           fi
-          if [ "$skip" = false ] && [ "${{ inputs.every }}" != 0 ] && [ "${{ github.event_name }}" = workflow_run ]; then
+          if [ "$skip" = false ] && [ "${{ inputs.every }}" != 0 ] && [ "${{ github.event.inputs.census }}" = true ]; then
             last=$(value started)
             if [ -n "$last" ] && [ $(( $(date +%s) - $(date -u -d "$last" +%s) )) -lt $(( ${{ inputs.every }} * 3600 )) ]; then
               skip=true

@@ -2,7 +2,7 @@ name: sweep-start
 
 # Whether a sweep that census's run started goes on: only when no earlier run of the same sweep is still going
 # (Coen, 5 December 2026, rule-codes/census#11: "Sweeps less often"). A start while one goes ends here, and the next
-# run of census, after a push or within the hour, starts the sweep again once that one has ended. So a platform's
+# run of census that reads a moved head starts the sweep again once that one has ended. So a platform's
 # sweeps never queue behind each other, and each one finishes. A sweep started by hand always goes on: it waits in
 # its caller's one-at-a-time group.
 
@@ -30,7 +30,7 @@ jobs:
         shell: bash -euo pipefail {0}
         run: |
           start=true
-          if [ "${{ github.event_name }}" = workflow_run ]; then
+          if [ "${{ github.event.inputs.census }}" = true ]; then
             # An earlier run that has not completed, whatever it waits for: a runner, its group, or its own start.
             # Of two runs that start at once, the earlier goes on and the later ends. Asked by status, because the
             # newest runs of a sweep are mostly starts that ended here, and a long sweep is far behind them.
@@ -40,7 +40,7 @@ jobs:
               done | sort -u | tr '\n' ' ')
             if [ -n "$going" ]; then
               start=false
-              echo "An earlier ${{ github.workflow }} is still going: $going. The next run of census starts this sweep again."
+              echo "An earlier ${{ github.workflow }} is still going: $going. The next run of census that reads a moved head starts this sweep again."
             fi
           fi
           echo "start=$start" >> "$GITHUB_OUTPUT"

@@ -3,18 +3,19 @@ name: sweep-linux
 # The fleet at its newest heads on Linux. sweep.yml says what a sweep does.
 #
 # One sweep at a time: a sweep that census's run starts while an earlier one goes ends at once (sweep-start.yml),
-# and the next run of census starts it again, over the newest heads, once that one has ended. A sweep whose heads
+# and the next run of census that reads a moved head starts it again, over the newest heads, once that one has ended. A sweep whose heads
 # equal the last sweep's ends after reading them, unless a lint is owed. The lint runs here, for every repository whose head moved since
 # its last lint.
 
 on:
-  # rule.codes starts census's reader after each push and every hour; each run of it that ends starts this sweep
-  # (Coen, 2 December 2026: "The host starts them"). GitHub's schedule never started a run in this repository.
-  workflow_run:
-    workflows: [census]
-    types: [completed]
+  # rule.codes starts census's reader after each push and every hour; a run of it that read a moved head starts this
+  # sweep with census set (Coen, 2 December 2026: "The host starts them"). A run that read nothing starts none.
   workflow_dispatch:
     inputs:
+      census:
+        description: Started by census's run, which read a moved head; the sweep's own hour rules apply.
+        type: boolean
+        default: false
       only:
         description: Test only these repositories (separated by spaces); empty is the whole fleet.
         type: string
@@ -34,8 +35,7 @@ permissions:
 
 jobs:
   start:
-    # Only after a run of census that succeeded, and only when no earlier run of this sweep is still going.
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    # A start by census's run goes on only when no earlier run of this sweep is still going.
     uses: ./.github/workflows/sweep-start.yml
   sweep:
     needs: start
