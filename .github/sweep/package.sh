@@ -13,9 +13,9 @@
 # start: each root's mirrors point SwiftPM at those checkouts, and a resolved checkout at any other commit makes
 # the package notrun.
 #
-# States: green, red (it or its tests do not compile, or a test fails), notbuilt (the first error is in a
+# States: green, red (it or its tests do not compile, a test fails, or a step hangs: no output for 15 minutes), notbuilt (the first error is in a
 # package it depends on, of rule-codes or not), notrun (the sweep could not measure it: a fetch, a resolve that needs the network, a
-# tool that crashed twice, a time limit, or the part's own deadline).
+# tool that crashed twice, a time limit while its output still moved, or the part's own deadline).
 #
 # Environment: SWEEP_DEADLINE (seconds this script may run, default 19200), SWEEP_BUILD_FLAGS (more flags for
 # swift build and swift test), SWEEP_SCRATCH (the build folder; Windows needs a short one).
@@ -48,6 +48,10 @@ say() {
     '{name: $name, sha: $sha, state: $state, detail: $detail, part: $part, platform: $platform, tests: null,
       seconds: (if $seconds == "" then null else ($seconds | tonumber) end)}' >> results.jsonl
   echo "$2 $1 ${3:0:200}"
+  # The per-package logs are an artifact; the last lines of a failure stand in the job's own log too.
+  if [ "$2" != green ] && [ -s "${log:-}" ]; then
+    echo "::group::$1: the last 40 lines of its log"; tail -40 "$log" | tr -d '\r' | cut -c1-400; echo "::endgroup::"
+  fi
 }
 
 # A path SwiftPM and git both read: C:/a/b on Windows.
@@ -67,32 +71,76 @@ mirrors=$(while read -r n; do
     '{original: $o, mirror: $m}'
 done < state/members | jq -s -c '{object: ., version: 1}')
 
-# run <seconds> <command>...: the command's status, 124 when its time ran out. Output goes to $log.
-run() {
-  local seconds=$1; shift
-  echo "+ $*" >> "$log"
-  timeout -k 60 "$seconds" "$@" >> "$log" 2>&1
+# The step's limits in seconds: the whole step, and how long it may run without writing a line (a hang).
+limit_resolve=2400 limit_build=3600 limit_test=2400 stall=900
+
+# kill_tree <pid>: the process and every process it started. On Windows a native child (swift-frontend, a test)
+# outlives its parent's signal and holds the build folder, so taskkill ends the tree.
+kill_tree() {
+  if [ -r "/proc/$1/winpid" ] && command -v taskkill > /dev/null; then
+    taskkill //F //T //PID "$(cat "/proc/$1/winpid")" > /dev/null 2>&1
+  fi
+  kill -TERM "$1" 2> /dev/null; sleep 5; kill -KILL "$1" 2> /dev/null
 }
 
-# swiftpm <seconds> <command>...: once more when SwiftPM itself crashed (139, 132) before compiling anything.
+# run <seconds> <command>...: the command's status; 124 when its time ran out, 125 when it wrote nothing for $stall
+# seconds. Output goes to $log.
+run() {
+  local seconds=$1 pid start now size last moved status=0; shift
+  echo "+ $*" >> "$log"
+  "$@" >> "$log" 2>&1 &
+  pid=$!
+  start=$(date +%s); moved=$start; last=-1
+  while kill -0 "$pid" 2> /dev/null; do
+    sleep 5
+    now=$(date +%s); size=$(wc -c < "$log")
+    if [ "$size" != "$last" ]; then last=$size; moved=$now; fi
+    if [ $((now - start)) -ge "$seconds" ]; then
+      echo "package.sh: stopped after $seconds s" >> "$log"; kill_tree "$pid"; wait "$pid" 2> /dev/null; return 124
+    fi
+    if [ $((now - moved)) -ge "$stall" ]; then
+      echo "package.sh: no output for $stall s; stopped" >> "$log"; kill_tree "$pid"; wait "$pid" 2> /dev/null; return 125
+    fi
+  done
+  wait "$pid" || status=$?
+  return "$status"
+}
+
+# The errors a package's own code or tests give, as the log states them.
+errors='^.+:[0-9]+:[0-9]+: error: |: error: |recorded an issue|✘|Fatal error|Assertion failed|Precondition failed|exited with signal|^error: '
+
+# swiftpm <seconds> <command>...: once more when the Swift tool itself crashed. SwiftPM ends with 0 or 1 by itself;
+# any other status, without an error in what it wrote, is a crash (139 and 132 are signals; on Windows a native
+# crash whose code has no signal, such as 127, is cut to its low byte).
 swiftpm() {
-  local status=0
+  local status=0 from
+  from=$(wc -l < "$log")
   run "$@" || status=$?
-  if [ "$status" -eq 139 ] || [ "$status" -eq 132 ]; then
-    echo "package.sh: SwiftPM crashed with status $status; once more" >> "$log"
+  if crashed "$status" "$from"; then
+    echo "package.sh: the Swift tool crashed with status $status; once more" >> "$log"
     status=0
+    from=$(wc -l < "$log")
     run "$@" || status=$?
+    if crashed "$status" "$from"; then return 126; fi
   fi
   return "$status"
+}
+
+# crashed <status> <line>: the status is a crash and the log holds no error of the package after that line.
+crashed() {
+  case "$1" in 0|1|124|125) return 1 ;; esac
+  ! tail -n "+$(($2 + 1))" "$log" | tr -d '\r' | grep -qE "$errors"
 }
 
 # The log without colours and CR.
 plain() { sed -E "s/$(printf '\033')\[[0-9;]*m//g; s/$(printf '\033')\]8;;[^$(printf '\033')]*$(printf '\033')\\\\//g" "$log" | tr -d '\r'; }
 # The first error in the log, the compiler's own first, and the repository whose files it names, if any.
 first_error() {
-  plain | { grep -m1 -E '^.+:[0-9]+:[0-9]+: error: ' || plain | grep -m1 -E ': error: |recorded an issue|✘|Fatal error|Assertion failed|Precondition failed|exited with signal|^error: '; } \
+  plain | { grep -m1 -E '^.+:[0-9]+:[0-9]+: error: ' || plain | grep -m1 -E "$errors"; } \
     | sed -E 's#^.*[/\\](fleet|checkouts)[/\\]#\1/#' | cut -c1-400
 }
+# The last line the step wrote before package.sh's own.
+last_line() { plain | grep -v '^package.sh: ' | grep -v '^[[:space:]]*$' | tail -1 | cut -c1-300; }
 error_owner() {
   plain | grep -m1 -E '^.+:[0-9]+:[0-9]+: error: ' | sed -n -E 's#.*[/\\]checkouts[/\\]([^/\\]+)[/\\].*#\1#p'
 }
@@ -100,12 +148,14 @@ error_owner() {
 # judge <name> <step> <status>: the state of a step that failed.
 judge() {
   local name=$1 step=$2 status=$3 error owner
-  if [ "$status" -eq 124 ] || [ "$status" -eq 137 ]; then
-    say "$name" notrun "$step reached its time limit" "$(( $(date +%s) - t0 ))"; return
-  fi
-  if [ "$status" -eq 139 ] || [ "$status" -eq 132 ]; then
-    say "$name" notrun "SwiftPM crashed twice in $step (status $status)" "$(( $(date +%s) - t0 ))"; return
-  fi
+  case "$status" in
+    124|137)
+      say "$name" notrun "$step reached its time limit with its output still moving; its last line: $(last_line)" "$(( $(date +%s) - t0 ))"; return ;;
+    125)
+      say "$name" red "$step hung: no output for $stall s; its last line: $(last_line)" "$(( $(date +%s) - t0 ))"; return ;;
+    126)
+      say "$name" notrun "SwiftPM crashed twice in $step, before any error of the package: $(last_line)" "$(( $(date +%s) - t0 ))"; return ;;
+  esac
   error=$(first_error)
   owner=$(error_owner)
   # The first error is in a dependency's files, of rule-codes or not: the dependency has the fault, and its
@@ -137,7 +187,7 @@ measure() {
   printf '%s\n' "$mirrors" > "$dir/.swiftpm/configuration/mirrors.json"
   rm -rf "$scratch"
   status=0
-  (cd "$dir" && swiftpm 1200 swift package resolve --scratch-path "$scratch") || status=$?
+  (cd "$dir" && swiftpm "$limit_resolve" swift package resolve --scratch-path "$scratch") || status=$?
   if [ "$status" -ne 0 ]; then
     if grep -qE 'Failed to clone|Could not resolve host|no connectivity|Failed to connect|unable to access' "$log"; then
       say "$name" notrun "the resolve needed the network and failed: $(first_error)" "$(( $(date +%s) - t0 ))"
@@ -152,10 +202,10 @@ measure() {
   fi
   case "$platform" in
     windows)
-      (cd "$dir" && swiftpm 2700 swift build --enable-all-traits ${SWEEP_BUILD_FLAGS:-} --scratch-path "$scratch") \
+      (cd "$dir" && swiftpm "$limit_build" swift build --enable-all-traits ${SWEEP_BUILD_FLAGS:-} --scratch-path "$scratch") \
         || { judge "$name" build $?; return 1; }
       if grep -q 'testTarget' "$dir/Package.swift"; then
-        (cd "$dir" && swiftpm 1500 swift test --enable-all-traits ${SWEEP_BUILD_FLAGS:-} --scratch-path "$scratch") \
+        (cd "$dir" && swiftpm "$limit_test" swift test --enable-all-traits ${SWEEP_BUILD_FLAGS:-} --scratch-path "$scratch") \
           || { judge "$name" test $?; return 1; }
       fi
       ;;
@@ -185,7 +235,7 @@ measure() {
         fi
       fi
       for t in "${targets[@]}"; do
-        (cd "$dir" && swiftpm 2700 swift build "${flags[@]}" --target "$t" ${SWEEP_BUILD_FLAGS:-} --scratch-path "$scratch") \
+        (cd "$dir" && swiftpm "$limit_build" swift build "${flags[@]}" --target "$t" ${SWEEP_BUILD_FLAGS:-} --scratch-path "$scratch") \
           || { judge "$name" build $?; return 1; }
       done
       ;;
