@@ -34,8 +34,30 @@ permissions:
 env:
   SWIFT_IMAGE: "swift:6.4"
   CENSUS: https://rule.codes/hooks/census
+  # The day the token in the secret FORKS_ISSUE_TOKEN expires. A renewal sets the secret anew and moves this date.
+  FORKS_ISSUE_TOKEN_EXPIRES: "2027-12-12"
 
 jobs:
+  token:
+    name: Check the rule-forks token's expiry
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # From 30 days before the date a warning names the secret to renew; from the date on, this step fails.
+      - name: Compare the token's expiry with today
+        run: |
+          left=$(( ($(date -u -d "$FORKS_ISSUE_TOKEN_EXPIRES" +%s) - $(date -u -d "$(date -u +%F)" +%s)) / 86400 ))
+          if [ "$left" -le 0 ]; then
+            echo "::error::The secret FORKS_ISSUE_TOKEN expired on $FORKS_ISSUE_TOKEN_EXPIRES: renew it"
+            echo "The secret FORKS_ISSUE_TOKEN expired on $FORKS_ISSUE_TOKEN_EXPIRES: renew it." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          elif [ "$left" -le 30 ]; then
+            echo "::warning::The secret FORKS_ISSUE_TOKEN expires on $FORKS_ISSUE_TOKEN_EXPIRES, in $left days: renew it"
+            echo "The secret FORKS_ISSUE_TOKEN expires on $FORKS_ISSUE_TOKEN_EXPIRES, in $left days: renew it." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "The secret FORKS_ISSUE_TOKEN expires on $FORKS_ISSUE_TOKEN_EXPIRES, in $left days"
+          fi
+
   read:
     name: Read what moved
     runs-on: ubuntu-latest
