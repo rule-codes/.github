@@ -82,6 +82,10 @@ on:
         description: When started after a push, sweep only from this hour (UTC) to three hours later; -1 is any hour.
         type: number
         default: -1
+      night:
+        description: The hour (UTC) from which the night's whole sweep is owed; the first sweep after a push from then tests the whole fleet. -1 is none.
+        type: number
+        default: -1
 
 # Every step stops on the first command that fails, also inside a pipeline.
 defaults:
@@ -174,6 +178,22 @@ jobs:
               echo "The last sweep started at $last, less than ${{ inputs.every }} hours ago."
             fi
           fi
+          # The night's whole sweep (Coen, 12 December 2026: "Yes, moved plus dependents"): a sweep census's run
+          # started is whole when no whole sweep of this platform started since the hour `night` last passed. The
+          # record job keeps that start in whole/<platform> on the branch sweeps. GitHub's schedule never started a
+          # run in this repository, so the night's sweep is the first one census's run starts from that hour.
+          whole=false
+          if [ "$skip" = false ] && [ "${{ inputs.night }}" -ge 0 ] && [ "${{ github.event.inputs.census }}" = true ] && [ -z "${{ inputs.only }}" ]; then
+            night=$(date -u -d "$(date -u +%F) ${{ inputs.night }}:00:00" +%s)
+            [ "$night" -gt "$(date -u +%s)" ] && night=$((night - 86400))
+            last=$(gh api "repos/${{ github.repository }}/contents/whole/${{ inputs.platform }}?ref=sweeps" \
+              -H 'Accept: application/vnd.github.raw' 2>/dev/null) || last=""
+            if [ -z "$last" ] || [ "$(date -u -d "$last" +%s)" -lt "$night" ]; then
+              whole=true
+              echo "Whole: the last whole sweep started at ${last:-no known time}, before the night of $(date -u -d "@$night" +%FT%TZ)."
+            fi
+          fi
+          echo "whole=$whole" >> "$GITHUB_OUTPUT"
           echo "skip=$skip" >> "$GITHUB_OUTPUT"
       - name: Fetch every repository and read the graph
         if: steps.skip.outputs.skip != 'true'
@@ -190,9 +210,9 @@ jobs:
           # dependency's head or the Xcode is not what its last hop count read (or those of `only`) is counted.
           # A sweep census's run started (after a push) is narrow: it tests the repositories whose head moved since
           # the platform's last sweep and every repository that depends on them, and checks those only (Coen, 12
-          # December 2026: "Yes, moved plus dependents"). A sweep on the schedule, or started by hand, is whole.
+          # December 2026: "Yes, moved plus dependents"). The night's sweep, or one started by hand, is whole.
           flags=()
-          if [ "${{ github.event.inputs.census }}" = true ] && [ -z "${{ inputs.only }}" ]; then flags+=(--narrow); fi
+          if [ "${{ github.event.inputs.census }}" = true ] && [ -z "${{ inputs.only }}" ] && [ "${{ steps.skip.outputs.whole }}" != true ]; then flags+=(--narrow); fi
           [ "${{ inputs.lint }}" = "true" ] || flags+=(--without-lint)
           [ "${{ inputs.relint }}" = "true" ] && flags+=(--relint)
           [ "${{ inputs.checks }}" = "true" ] && flags+=(--checks)
@@ -724,6 +744,12 @@ jobs:
             chmod -R a+rwX work/sweeps' \
             "${{ inputs.platform }}" "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
             "${{ needs.heads.outputs.started }}" "${{ needs.tool.outputs.sha }}" "${flags[@]}"
+          # A whole sweep that was not a probe is the night's: the next sweeps after a push are narrow until the hour
+          # `night` passes again.
+          if [ "$NARROW" != true ] && [ "$PROBE" != true ]; then
+            mkdir -p work/sweeps/whole
+            echo "${{ needs.heads.outputs.started }}" > "work/sweeps/whole/${{ inputs.platform }}"
+          fi
           cat summary.md >> "$GITHUB_STEP_SUMMARY"
       - name: Push the record
         run: |
