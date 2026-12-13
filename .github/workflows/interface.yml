@@ -25,6 +25,8 @@ permissions:
   contents: read
 
 env:
+  # The site of the instance that runs census: census reads its hook and its inventory there.
+  CENSUS_SITE: https://rule.codes
   SWIFT_IMAGE: "swift:6.4"
 
 jobs:
@@ -138,7 +140,7 @@ jobs:
           shopt -s nullglob
           files=(work/interface/*.json)
           [ ${#files[@]} -gt 0 ] || exit 0
-          docker run --rm -v "$PWD:/w" -w /w -e CENSUS_READING_SECRET "$SWIFT_IMAGE" bash -c '
+          docker run --rm -v "$PWD:/w" -w /w -e CENSUS_READING_SECRET -e CENSUS_SITE "$SWIFT_IMAGE" bash -c '
             apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
             out/census post --kind interface "$@"' census "${files[@]}"
       - if: always()

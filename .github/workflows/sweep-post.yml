@@ -19,6 +19,10 @@ concurrency:
   group: sweep-post
   cancel-in-progress: false
 
+env:
+  # The site of the instance that runs census: census reads its hook and its inventory there.
+  CENSUS_SITE: https://rule.codes
+
 jobs:
   post:
     name: Post
@@ -38,6 +42,6 @@ jobs:
           # Oldest first by the time in each record's name, whatever its platform.
           mapfile -t records < <(for record in work/sweeps/records/$RECORDS; do echo "$(basename "$record") $record"; done | sort | cut -d' ' -f2-)
           echo "${#records[@]} records"
-          docker run --rm -v "$PWD:/w" -w /w -e CENSUS_READING_SECRET swift:6.4 bash -c '
+          docker run --rm -v "$PWD:/w" -w /w -e CENSUS_READING_SECRET -e CENSUS_SITE swift:6.4 bash -c '
             apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
             out/census post --kind sweep --strict "$@"' census "${records[@]}"

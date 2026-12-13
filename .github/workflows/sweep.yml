@@ -96,6 +96,8 @@ permissions:
   contents: read
 
 env:
+  # The site of the instance that runs census: census reads its hook and its inventory there.
+  CENSUS_SITE: https://rule.codes
   XCODE_VERSION: "27.2"
   SWIFT_IMAGE: "swift:6.4"
 
@@ -276,7 +278,7 @@ jobs:
           jq -c --arg kind "${{ inputs.platform }}" --arg started "${{ needs.heads.outputs.started }}" \
             --arg run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
             '{kind: $kind, run: $run, started: $started, parts: [.parts[] | {id, tested}]}' work/plan.json > work/plan-post.json
-          docker run --rm -v "$PWD:/w" -w /w -e CENSUS_READING_SECRET swift:6.4 bash -c '
+          docker run --rm -v "$PWD:/w" -w /w -e CENSUS_READING_SECRET -e CENSUS_SITE swift:6.4 bash -c '
             apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
             out/census post --kind plan work/plan-post.json'
 
@@ -587,7 +589,7 @@ jobs:
         env:
           CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
         run: |
-          docker run --rm -v "$PWD:/w" -w /w -e CENSUS_READING_SECRET "$SWIFT_IMAGE" bash -c '
+          docker run --rm -v "$PWD:/w" -w /w -e CENSUS_READING_SECRET -e CENSUS_SITE "$SWIFT_IMAGE" bash -c '
             apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
             shopt -s nullglob
             for kind in interface coverage conformances; do
@@ -770,6 +772,6 @@ jobs:
         env:
           CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
         run: |
-          docker run --rm -v "$PWD:/w" -w /w -e CENSUS_READING_SECRET swift:6.4 bash -c '
+          docker run --rm -v "$PWD:/w" -w /w -e CENSUS_READING_SECRET -e CENSUS_SITE swift:6.4 bash -c '
             apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
             out/census post --kind sweep work/sweeps/records/*/*-${{ github.run_id }}.json'

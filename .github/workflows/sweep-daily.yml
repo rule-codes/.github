@@ -63,6 +63,8 @@ permissions:
   contents: read
 
 env:
+  # The site of the instance that runs census: census reads its hook and its inventory there.
+  CENSUS_SITE: https://rule.codes
   XCODE_VERSION: "27.2"
   # A Swift main nightly (nightly-main-noble of 3 December 2026). The older pin, the old Embedded job's, asserts in
   # IRGen on a generic ~Copyable deinit in an enum payload (rule-codes/toolchain-issues), which main has fixed.
@@ -438,6 +440,6 @@ jobs:
         env:
           CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
         run: |
-          docker run --rm -v "$PWD:/w" -w /w -e CENSUS_READING_SECRET swift:6.4 bash -c '
+          docker run --rm -v "$PWD:/w" -w /w -e CENSUS_READING_SECRET -e CENSUS_SITE swift:6.4 bash -c '
             apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
             out/census post --kind sweep work/sweeps/records/*/*-${{ github.run_id }}.json'
