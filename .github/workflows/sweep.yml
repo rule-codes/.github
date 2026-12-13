@@ -265,7 +265,7 @@ jobs:
     needs: heads
     if: needs.heads.outputs.skip != 'true'
     runs-on: ${{ inputs.os == 'linux' && 'ubuntu-latest' || 'xcode-27' }}
-    timeout-minutes: 60
+    timeout-minutes: 90
     outputs:
       sha: ${{ steps.build.outputs.sha }}
     steps:
@@ -306,7 +306,7 @@ jobs:
           name: rule
           path: out/rule
       # census, for the checks' unused records, built in the image the checks run in.
-      - if: inputs.os == 'linux' && inputs.checks
+      - if: inputs.os == 'linux' && (inputs.checks || inputs.reports)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: self
@@ -318,6 +318,17 @@ jobs:
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: census
+          path: out/census
+      # census for the reports, built once in the image they run in: every shard reads one head of census, and no
+      # shard builds it.
+      - if: inputs.os == 'linux' && inputs.reports
+        uses: ./self/.github/actions/census
+        with:
+          image: ${{ env.SWIFT_IMAGE }}
+      - if: inputs.os == 'linux' && inputs.reports
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: census-reports
           path: out/census
 
   part:
@@ -536,9 +547,10 @@ jobs:
         with:
           name: rule
           path: tool
-      - uses: ./.github/actions/census
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
-          image: ${{ env.SWIFT_IMAGE }}
+          name: census-reports
+          path: out
       # census interface, rule codes coverage and rule codes conformances, each repository at the sweep's head, in
       # the image the parts test in (rule-codes/Issues#134).
       - name: Read the interface, coverage and conformances
