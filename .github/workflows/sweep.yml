@@ -9,7 +9,7 @@ name: sweep
 # part at exactly those heads; `lint` lints one shard; `checks` runs the allocation count and the repository rules
 # of one shard, and reads which public names no dependent uses (`unused`) and posts them to rule.codes; `reports` reads the interface, coverage and conformances of one shard and posts them to rule.codes;
 # `settings` reads back the GitHub settings of one slice; `hops` counts the hops of one shard on macOS; `record` writes the record to the branch `sweeps` and posts it to rule.codes. The callers (sweep-linux.yml, sweep-macos.yml) hold the triggers and the one-at-a-time group.
-# Each step is one command of `rule codes sweep` (fetch, graph, choose, plan, part, lint, checks, reports, settings) or of census.
+# Each step is one command of `rule codes sweep` (fetch, graph, choose, plan, part, lint, checks, reports) or of census (settings among them).
 
 on:
   workflow_call:
@@ -614,19 +614,18 @@ jobs:
 
   settings:
     name: Settings
-    needs: [heads, tool]
+    needs: heads
     if: needs.heads.outputs.skip != 'true' && inputs.settings > 0
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
           name: plan
           path: work
-      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
-        with:
-          name: rule
-          path: tool
+      # census asks GitHub: rule names no code host (rule-codes/Issues#189).
+      - uses: ./.github/actions/census
       # Four questions a reader of a public repository may ask GitHub, for one slice of the fleet each hour, so that
       # the token's hourly limit holds and each repository is read once a day (rule-codes/Issues#134). The settings
       # themselves are set elsewhere; this reads them back.
@@ -634,10 +633,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          chmod +x tool/rule
           only=()
           for n in ${{ inputs.only }}; do only+=(--only "$n"); done
-          tool/rule codes sweep settings --work work --slice "$((10#$(date -u +%H)))" --slices ${{ inputs.settings }} "${only[@]}"
+          docker run --rm -v "$PWD:/w" -w /w -e GH_TOKEN swift:6.4 bash -c '
+            apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
+            out/census settings --work work --owner "$0" --slice "$1" --slices "$2" "${@:3}"
+            chmod a+rw work/settings-1.jsonl' \
+            "${{ github.repository_owner }}" "$((10#$(date -u +%H)))" "${{ inputs.settings }}" "${only[@]}"
       # Named checks-settings, so the record takes the lines with the checks.
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
