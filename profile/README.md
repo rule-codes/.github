@@ -25,7 +25,7 @@ A rule that ought to be checked and is not becomes a `lint-candidate` issue, nev
 
 The test for any code: what is this, stripped of the name its current home gave it? The answer picks the class and the repository, and everything that depends on it is rewritten to use it.
 
-- **Class.** An external document defines the surface: `standard`. A vendor's API is one `composition` named for the vendor (`stripe`), with no standards package beneath it: its contracts choose what a client may ask (Issues#158). Built from atoms alone: `atom`. Otherwise, and every opinion, and every case without a clear answer: `composition`. An extension of Foundation, SwiftUI or the standard library that needs no package goes in that framework's `…-extensions`. A library from outside is given again as a fork in rule-forks; nothing in the fleet depends on a fork.
+- **Class.** An external document defines the surface: `standard`. A publisher's API is one `composition`, named as a publication is (`stripe`, `google-youtube`), with no standards package beneath it and no package beside it for its interface: its contracts choose what a client may ask (Issues#158). Built from atoms alone: `atom`. Otherwise, and every opinion, and every case without a clear answer: `composition`. An extension of Foundation, SwiftUI or the standard library that needs no package goes in that framework's `…-extensions`. A library from outside is given again as a fork in rule-forks; nothing in the fleet depends on a fork.
 - **A package is finished to its own laws.** It is designed around its concept, never around one consumer.
 - **A general idea lives as low as its own dependencies allow, now.** It moves down in the same piece of work, without waiting for a second consumer. When an edge would point up, the capability moves down.
 - **A gap is fixed where it is.** A helper above that makes up for something missing below is a defect below: fix it there, delete the helper.
@@ -41,7 +41,7 @@ The test for any code: what is this, stripped of the name its current home gave 
 - **`X<Y>`** when one representation works across an open family of `Y`s. **`X<Context>.Z`** only when every nested type depends on `Context`.
 - **Standalone `Y` beside `X.Y`** only when they differ in meaning (`Order`, `Bit.Order`).
 - **A capability** inverts ownership at the end of the chain (`Map.Coder`, `X.View`); a type has at most one coder.
-- **A standard's concept** lives under its authority's namespace, 1:1 with the document; higher domains use it and wrap no duplicate.
+- **A publication** (a document or an API) is one package, 1:1, under its publisher: the body that issues it (on a document's title page; for an API, the body that gives out its keys and terms), never that body's owner or a brand. A publisher whose name alone names what it issues is that package (`yaml`, `stripe`). Every other publisher is a bare namespace `p` that holds only its name, and each publication is `p-y` as `P.Y` (`ietf-rfc-3986`, `google-youtube`, `meta-threads`). Higher domains use a publication and wrap no duplicate.
 - **A semantic type** (I8) exists only when it states an invariant or meaning its parts do not. It is never flattened into raw values for speed: the type is made faster, or the slowness is filed in toolchain-issues.
 
 ## Evidence and status
