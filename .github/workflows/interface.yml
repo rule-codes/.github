@@ -52,7 +52,7 @@ jobs:
                 }
               }
             }' --jq '.data.organization.repositories.nodes[] | select(.defaultBranchRef != null and ("'"$org"'" == "rule-codes" or .name != ".github"))
-                     | {name, sha: .defaultBranchRef.target.oid}'
+                     | {name, owner: "'"$org"'", sha: .defaultBranchRef.target.oid}'
           done | jq -s 'sort_by(.name)' > work/heads.json
           only="${{ inputs.only }}"
           if [ -n "$only" ]; then
@@ -120,13 +120,13 @@ jobs:
             apt-get update -qq && apt-get install -y -qq libsqlite3-dev uuid-dev libssl-dev zlib1g-dev libcurl4-openssl-dev jq git > /dev/null
             git config --global --add safe.directory "*"
             run="$1"
-            jq -r ".[] | \"\(.name) \(.sha)\"" work/part.json | while read -r name sha; do
+            jq -r ".[] | \"\(.name) \(.sha) \(.owner // \"rule-codes\")\"" work/part.json | while read -r name sha owner; do
               rm -rf checkout && git init -q checkout
-              if ! git -C checkout fetch -q --depth 1 "https://github.com/rule-codes/$name" "$sha" || ! git -C checkout checkout -q FETCH_HEAD; then
+              if ! git -C checkout fetch -q --depth 1 "https://github.com/$owner/$name" "$sha" || ! git -C checkout checkout -q FETCH_HEAD; then
                 echo "$name: not fetched" >> work/failures.txt; continue
               fi
               if [ ! -f checkout/Package.swift ]; then continue; fi
-              if ! out/census interface --repository "rule-codes/$name" --run "$run" --platform linux --out "work/interface/$name.json" checkout 2> "work/interface/$name.log"; then
+              if ! out/census interface --repository "$owner/$name" --run "$run" --platform linux --out "work/interface/$name.json" checkout 2> "work/interface/$name.log"; then
                 echo "$name: $(tail -c 400 "work/interface/$name.log" | tr "\n" " ")" >> work/failures.txt
               fi
               cat "work/interface/$name.log" >&2

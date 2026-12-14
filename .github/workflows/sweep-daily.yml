@@ -105,7 +105,7 @@ jobs:
                 }
               }
             }' --jq '.data.organization.repositories.nodes[] | select(.defaultBranchRef != null and ("'"$org"'" == "rule-codes" or .name != ".github"))
-                     | {name, sha: .defaultBranchRef.target.oid}'
+                     | {name, owner: "'"$org"'", sha: .defaultBranchRef.target.oid}'
           done | jq -s 'sort_by(.name)' > work/heads.json
           echo "$(jq length work/heads.json) public repositories"
           total=0; for org in rule-codes rule-interfaces rule-works; do total=$((total + $(gh api graphql -f query='{ organization(login: "'"$org"'") { repositories(privacy: PUBLIC, isArchived: false) { totalCount } } }' --jq .data.organization.repositories.totalCount))); done
