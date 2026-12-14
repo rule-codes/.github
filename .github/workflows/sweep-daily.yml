@@ -95,18 +95,20 @@ jobs:
         run: |
           echo "started=$(date -u +%FT%TZ)" >> "$GITHUB_OUTPUT"
           mkdir -p work
-          gh api graphql --paginate -f query='
-            query($endCursor: String) {
-              organization(login: "rule-codes") {
+          for org in rule-codes rule-interfaces rule-works; do
+          gh api graphql --paginate -f org="$org" -f query='
+            query($org: String!, $endCursor: String) {
+              organization(login: $org) {
                 repositories(first: 100, after: $endCursor, privacy: PUBLIC, isArchived: false) {
                   pageInfo { hasNextPage endCursor }
                   nodes { name defaultBranchRef { target { oid } } }
                 }
               }
-            }' --jq '.data.organization.repositories.nodes[] | select(.defaultBranchRef != null)
-                     | {name, sha: .defaultBranchRef.target.oid}' | jq -s 'sort_by(.name)' > work/heads.json
+            }' --jq '.data.organization.repositories.nodes[] | select(.defaultBranchRef != null and ("'"$org"'" == "rule-codes" or .name != ".github"))
+                     | {name, sha: .defaultBranchRef.target.oid}'
+          done | jq -s 'sort_by(.name)' > work/heads.json
           echo "$(jq length work/heads.json) public repositories"
-          total=$(gh api graphql -f query='{ organization(login: "rule-codes") { repositories(privacy: PUBLIC, isArchived: false) { totalCount } } }' --jq .data.organization.repositories.totalCount)
+          total=0; for org in rule-codes rule-interfaces rule-works; do total=$((total + $(gh api graphql -f query='{ organization(login: "'"$org"'") { repositories(privacy: PUBLIC, isArchived: false) { totalCount } } }' --jq .data.organization.repositories.totalCount))); done
           [ "$(jq length work/heads.json)" -ge $((total - 5)) ] || { echo "::error::read $(jq length work/heads.json) of $total repositories"; exit 1; }
           # A head asked for in place of the pushed one.
           for pair in ${{ inputs.at }}; do

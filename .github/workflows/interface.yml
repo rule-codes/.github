@@ -42,16 +42,18 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p work
-          gh api graphql --paginate -f query='
-            query($endCursor: String) {
-              organization(login: "rule-codes") {
+          for org in rule-codes rule-interfaces rule-works; do
+          gh api graphql --paginate -f org="$org" -f query='
+            query($org: String!, $endCursor: String) {
+              organization(login: $org) {
                 repositories(first: 100, after: $endCursor, privacy: PUBLIC, isArchived: false) {
                   pageInfo { hasNextPage endCursor }
                   nodes { name defaultBranchRef { target { oid } } }
                 }
               }
-            }' --jq '.data.organization.repositories.nodes[] | select(.defaultBranchRef != null)
-                     | {name, sha: .defaultBranchRef.target.oid}' | jq -s 'sort_by(.name)' > work/heads.json
+            }' --jq '.data.organization.repositories.nodes[] | select(.defaultBranchRef != null and ("'"$org"'" == "rule-codes" or .name != ".github"))
+                     | {name, sha: .defaultBranchRef.target.oid}'
+          done | jq -s 'sort_by(.name)' > work/heads.json
           only="${{ inputs.only }}"
           if [ -n "$only" ]; then
             jq --arg only "$only" '($only | split(" ") | map(select(. != ""))) as $names | map(select(.name as $n | $names | index($n)))' \
