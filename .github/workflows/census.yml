@@ -83,15 +83,18 @@ jobs:
                   nodes { nameWithOwner description defaultBranchRef { target { oid } } }
                 }
               }
-            }' --jq '.data.organization.repositories.nodes[] | select(.defaultBranchRef != null and ("'"$org"'" == "rule-codes" or (.nameWithOwner | endswith("/.github") | not)))'
-          done > work/listed.jsonl
+            }' --jq '.data.organization.repositories.nodes[] | .org = "'"$org"'"'
+          done > work/nodes.jsonl
+          # An empty repository has no head, and another organization's .github is its profile, not a package.
+          jq -c 'select(.defaultBranchRef != null and (.org == "rule-codes" or (.nameWithOwner | endswith("/.github") | not))) | del(.org)' work/nodes.jsonl > work/listed.jsonl
           jq -s 'map({key: .nameWithOwner, value: .defaultBranchRef.target.oid}) | from_entries' work/listed.jsonl > work/pushed.json
           # The one line GitHub shows of each repository that has one; the reader keeps it with what it reads.
           jq -s 'map(select((.description // "") != "") | {key: .nameWithOwner, value: .description}) | from_entries' work/listed.jsonl > work/described.json
           echo "$(jq length work/pushed.json) public repositories"
           # A page that failed would leave repositories out without a sign; the count is checked against the total.
           total=0; for org in rule-codes rule-interfaces rule-works; do total=$((total + $(gh api graphql -f query='{ organization(login: "'"$org"'") { repositories(privacy: PUBLIC, isArchived: false) { totalCount } } }' --jq .data.organization.repositories.totalCount))); done
-          [ "$(jq length work/pushed.json)" -ge $((total - 5)) ] || { echo "::error::read $(jq length work/pushed.json) of $total repositories"; exit 1; }
+          # It counts every repository the pages gave, so a repository with no head yet leaves nothing out.
+          [ "$(jq -s length work/nodes.jsonl)" -ge $((total - 5)) ] || { echo "::error::read $(jq -s length work/nodes.jsonl) of $total repositories"; exit 1; }
       - name: Ask rule.codes what it holds
         id: moved
         run: |
