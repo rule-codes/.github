@@ -1,8 +1,9 @@
 name: sweep-linux-default
 
-# Once a day, the fleet at its newest heads on Linux, with each repository's default traits only: the configuration
-# a consumer that asks for no traits gets.
-# sweep.yml says what a sweep does; its record is that of the platform linux-default.
+# Once a day, the fleet at its newest heads on Linux, each package built and tested on its own with its own default
+# traits: the configuration a consumer that asks for no traits gets, and each dependency only the traits the manifests
+# ask for (rule-codes/.github#219). sweep-daily.yml says what a daily sweep does; its record is that of the platform
+# linux-default.
 
 on:
   # rule.codes starts census's reader after each push and every hour; a run of it that read a moved head starts this
@@ -40,15 +41,12 @@ jobs:
     concurrency:
       group: sweep-linux-default
       cancel-in-progress: false
-    uses: ./.github/workflows/sweep.yml
+    uses: ./.github/workflows/sweep-daily.yml
     secrets: inherit
     with:
       platform: linux-default
-      os: linux
-      budget: 12000
-      traits: default
-      untested: space numeric sqlite
-      untraited: numeric
+      budget: 30000
+      most: 40
       only: ${{ inputs.only || '' }}
       force: ${{ inputs.force || false }}
       # The hour (UTC) from which the night's whole sweep is owed.
