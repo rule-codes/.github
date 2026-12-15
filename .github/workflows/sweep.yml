@@ -8,7 +8,7 @@ name: sweep
 # The jobs: `heads` reads every head once and plans the parts; `tool` builds rule; `part` builds and tests one
 # part at exactly those heads; `lint` lints one shard; `checks` runs the allocation count and the repository rules
 # of one shard, and reads which public names no dependent uses (`unused`) and posts them to rule.codes; `reports` reads the interface, coverage and conformances of one shard and posts them to rule.codes;
-# `settings` reads back the GitHub settings of one slice; `hops` counts the hops of one shard on macOS; `record` writes the record to the branch `sweeps` and posts it to rule.codes. The callers (sweep-linux.yml, sweep-macos.yml) hold the triggers and the one-at-a-time group.
+# `settings` reads back the GitHub settings of one slice; `hops` counts the hops of one shard on macOS; `hidden` counts the hidden dependencies of one shard on Linux; `record` writes the record to the branch `sweeps` and posts it to rule.codes. The callers (sweep-linux.yml, sweep-macos.yml) hold the triggers and the one-at-a-time group.
 # Each step is one command of `rule codes sweep` (fetch, graph, choose, plan, part, lint, checks, reports) or of census (settings among them).
 
 on:
@@ -52,6 +52,10 @@ on:
         default: 0
       hops:
         description: Count the functions of each repository's release build that can change executor (macOS only).
+        type: boolean
+        default: false
+      hidden:
+        description: Count the functions of each repository's release build, with default traits, that read state they are not given (Linux only).
         type: boolean
         default: false
       budget:
@@ -112,6 +116,7 @@ jobs:
       lint: ${{ steps.lint.outputs.shards }}
       checks: ${{ steps.lint.outputs.checks }}
       hops: ${{ steps.lint.outputs.hops }}
+      hidden: ${{ steps.lint.outputs.hidden }}
       narrow: ${{ steps.lint.outputs.narrow }}
       started: ${{ steps.heads.outputs.started }}
     steps:
@@ -218,6 +223,7 @@ jobs:
           # every repository; with `only`, those repositories. With `checks`, every repository (or those of
           # `only`) gets the two checks, in shards of about 25. With `hops`, each repository whose head, a
           # dependency's head or the Xcode is not what its last hop count read (or those of `only`) is counted.
+          # With `hidden`, the same for the hidden-dependency count on Linux, keyed by the Swift image.
           # A sweep census's run started (after a push) is narrow: it tests the repositories whose head moved since
           # the platform's last sweep and every repository that depends on them, and checks those only (Coen, 12
           # December 2026: "Yes, moved plus dependents"). The night's sweep, or one started by hand, is whole.
@@ -227,12 +233,14 @@ jobs:
           [ "${{ inputs.relint }}" = "true" ] && flags+=(--relint)
           [ "${{ inputs.checks }}" = "true" ] && flags+=(--checks)
           [ "${{ inputs.hops }}" = "true" ] && flags+=(--hops --toolchain "Xcode $XCODE_VERSION")
+          [ "${{ inputs.hidden }}" = "true" ] && flags+=(--hidden --toolchain "$SWIFT_IMAGE-noble")
           for n in ${{ inputs.only }}; do flags+=(--only "$n"); done
           tool/rule codes sweep choose --work work --linter "$(cat work/linter)" "${flags[@]}" > work/choice.txt
           echo "$(sed -n 's/^owed=//p' work/choice.txt) repositories to lint"
           grep '^shards=' work/choice.txt >> "$GITHUB_OUTPUT"
           echo "checks=$(sed -n 's/^checks=//p' work/choice.txt | grep . || echo '[]')" >> "$GITHUB_OUTPUT"
           echo "hops=$(sed -n 's/^hops=//p' work/choice.txt | grep . || echo '[]')" >> "$GITHUB_OUTPUT"
+          echo "hidden=$(sed -n 's/^hidden=//p' work/choice.txt | grep . || echo '[]')" >> "$GITHUB_OUTPUT"
           narrow=$(sed -n 's/^narrow=//p' work/choice.txt | grep . || echo false)
           echo "narrow=$narrow" >> "$GITHUB_OUTPUT"
           sed -n 's/^tested=//p' work/choice.txt > work/tested.txt
@@ -698,9 +706,57 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
+  hidden:
+    name: Hidden dependencies
+    needs: [heads, tool]
+    if: needs.heads.outputs.skip != 'true' && inputs.hidden && inputs.os == 'linux' && needs.heads.outputs.hidden != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.heads.outputs.hidden || '[]') }}
+    runs-on: ubuntu-latest
+    # The image the parts test in, on noble, where rule was built.
+    container: swift:6.4-noble
+    timeout-minutes: 340
+    steps:
+      - name: Tools
+        run: |
+          apt-get update -qq && apt-get install -y -qq libsqlite3-dev uuid-dev libssl-dev zlib1g-dev libcurl4-openssl-dev curl > /dev/null
+          git config --global --add safe.directory "*"
+          swift --version
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: plan
+          path: work
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: rule
+          path: tool
+      # Each repository built in release with its default traits, so an integration behind a trait that is off by
+      # default is not counted: only the load-bearing code is.
+      - name: Count the hidden dependencies
+        run: |
+          chmod +x tool/rule
+          tool/rule codes sweep checks "${{ matrix.shard }}" --hidden --work work --rule "$PWD/tool/rule"
+      # Named checks-hidden-*, so the record takes it with the checks.
+      - if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: checks-hidden-${{ matrix.shard }}
+          path: work/hidden-*.jsonl
+          if-no-files-found: ignore
+      - if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: hiddenlogs-${{ matrix.shard }}
+          path: work/checklogs
+          if-no-files-found: ignore
+          retention-days: 14
+
   record:
     name: Record
-    needs: [heads, tool, part, lint, checks, reports, settings, hops]
+    needs: [heads, tool, part, lint, checks, reports, settings, hops, hidden]
     if: always() && needs.heads.result == 'success' && needs.heads.outputs.skip != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30

@@ -56,6 +56,8 @@ jobs:
       checks: true
       # The interface, coverage and conformances of every repository, in the shards of the checks (rule-codes/Issues#134).
       reports: true
+      # The hidden-dependency count of every repository, in release with default traits.
+      hidden: true
       # Once a day, from 02:00 UTC: a start after a push sweeps only then, and 20 hours or more after the last.
       every: 20
       window: 2
