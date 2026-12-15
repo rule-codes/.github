@@ -48,7 +48,8 @@ say() {
     '{name: $name, sha: $sha, state: $state, detail: $detail, part: $part, platform: $platform, tests: null,
       seconds: (if $seconds == "" then null else ($seconds | tonumber) end)}' >> results.jsonl
   echo "$2 $1 ${3:0:200}"
-  # The per-package logs are an artifact; the last lines of a failure stand in the job's own log too.
+  # The per-package logs are an artifact; the record job gives each red result the reason its log states (`rule
+  # codes sweep reason`), as rule does not build on Windows yet. The last lines of a failure stand in the job's log.
   if [ "$2" != green ] && [ -s "${log:-}" ]; then
     echo "::group::$1: the last 40 lines of its log"; tail -40 "$log" | tr -d '\r' | cut -c1-400; echo "::endgroup::"
   fi
