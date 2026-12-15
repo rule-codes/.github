@@ -27,7 +27,7 @@ jobs:
   post:
     name: Post
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Check out the branch sweeps
@@ -42,6 +42,7 @@ jobs:
           # Oldest first by the time in each record's name, whatever its platform.
           mapfile -t records < <(for record in work/sweeps/records/$RECORDS; do echo "$(basename "$record") $record"; done | sort | cut -d' ' -f2-)
           echo "${#records[@]} records"
+          # sweep/post.sh tries each record again while rule.codes does not answer or refuses with 401, 429 or a 5xx.
           docker run --rm -v "$PWD:/w" -w /w -e CENSUS_READING_SECRET -e CENSUS_SITE swift:6.4 bash -c '
             apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
-            out/census post --kind sweep --strict "$@"' census "${records[@]}"
+            sweep/post.sh "$@"' census "${records[@]}"

@@ -759,7 +759,7 @@ jobs:
     needs: [heads, tool, part, lint, checks, reports, settings, hops, hidden]
     if: always() && needs.heads.result == 'success' && needs.heads.outputs.skip != 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 75
     permissions:
       contents: write
       # census record reads the times of the run's jobs.
@@ -833,10 +833,13 @@ jobs:
             sleep $((attempt * 3))
           done
           exit 1
+      # sweep/post.sh tries again while rule.codes does not answer or refuses with 401, 429 or a 5xx, over ten
+      # minutes; it fails after the last try and says how to post the record again.
       - name: Post the record to rule.codes
+        timeout-minutes: 45
         env:
           CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
         run: |
           docker run --rm -v "$PWD:/w" -w /w -e CENSUS_READING_SECRET -e CENSUS_SITE swift:6.4 bash -c '
             apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
-            out/census post --kind sweep work/sweeps/records/*/*-${{ github.run_id }}.json'
+            sweep/post.sh work/sweeps/records/*/*-${{ github.run_id }}.json'
