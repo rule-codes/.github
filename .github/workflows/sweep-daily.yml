@@ -168,7 +168,10 @@ jobs:
         if: steps.skip.outputs.skip != 'true'
         run: |
           tool/rule codes sweep fetch --heads work/heads.json --into fleet
-          tool/rule codes sweep graph --fleet fleet --heads work/heads.json > work/graph.json
+          # rule.codes' inventory is fetched with retries: one try without them failed when rule.codes timed out.
+          curl -sSfL --retry 5 --retry-all-errors --retry-delay 10 --max-time 60 \
+            -o work/inventory.json "$CENSUS_SITE/repositories/placement.json"
+          tool/rule codes sweep graph --fleet fleet --heads work/heads.json --inventory work/inventory.json > work/graph.json
       - name: Plan the groups
         id: plan
         if: steps.skip.outputs.skip != 'true'

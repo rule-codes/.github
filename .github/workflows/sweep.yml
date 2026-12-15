@@ -203,7 +203,13 @@ jobs:
         if: steps.skip.outputs.skip != 'true'
         run: |
           tool/rule codes sweep fetch --heads work/heads.json --into fleet
-          tool/rule codes sweep graph --fleet fleet --heads work/heads.json > work/graph.json
+          # rule.codes' inventory and census's roles are fetched once here, with retries, and go to each lint shard
+          # in the plan: a fetch in each shard at once made rule.codes time out or answer 503.
+          for f in placement:inventory roles:roles; do
+            curl -sSfL --retry 5 --retry-all-errors --retry-delay 10 --max-time 60 \
+              -o "work/${f#*:}.json" "$CENSUS_SITE/repositories/${f%%:*}.json"
+          done
+          tool/rule codes sweep graph --fleet fleet --heads work/heads.json --inventory work/inventory.json > work/graph.json
       - name: Choose what to lint and check
         id: lint
         if: steps.skip.outputs.skip != 'true'
@@ -468,7 +474,8 @@ jobs:
       - name: Lint
         run: |
           chmod +x tool/rule
-          tool/rule codes sweep lint "${{ matrix.shard }}" --work work --rule "$PWD/tool/rule"
+          tool/rule codes sweep lint "${{ matrix.shard }}" --work work --rule "$PWD/tool/rule" \
+            --inventory work/inventory.json --roles work/roles.json
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
