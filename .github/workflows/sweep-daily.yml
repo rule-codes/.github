@@ -231,7 +231,7 @@ jobs:
       matrix:
         part: ${{ fromJSON(needs.heads.outputs.parts) }}
     runs-on: windows-latest
-    timeout-minutes: 350
+    timeout-minutes: 80
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
@@ -283,7 +283,7 @@ jobs:
       matrix:
         part: ${{ fromJSON(needs.heads.outputs.parts) }}
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 80
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Take rule
@@ -308,7 +308,7 @@ jobs:
           docker run --rm -v "$PWD:/w" -w /w "$SWIFT_IMAGE" bash -c '
               apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
               git config --global --add safe.directory "*"
-              /w/tool/rule codes sweep package linux-default "$0" --work work --deadline 19200 --image "$1"' \
+              /w/tool/rule codes sweep package linux-default "$0" --work work --deadline 3600 --image "$1"' \
             "${{ matrix.part }}" "$image"
           sudo chown -R "$(id -u):$(id -g)" work
           mkdir -p out && cp work/results-*.jsonl work/timing-*.json work/toolchain-*.json out/
@@ -337,7 +337,7 @@ jobs:
         part: ${{ fromJSON(needs.heads.outputs.parts) }}
     runs-on: ubuntu-latest
     container: swiftlang/swift@sha256:0b99a1af4bca83951e44c0939e77d3e44d2390177dc950374113fdd9e50707d9
-    timeout-minutes: 350
+    timeout-minutes: 80
     steps:
       - name: Tools
         run: apt-get update -qq && apt-get install -y -qq git curl > /dev/null && git config --global --add safe.directory "*"
@@ -354,7 +354,7 @@ jobs:
           path: work
       - name: Build
         run: |
-          tool/rule codes sweep package embedded "${{ matrix.part }}" --work work --deadline 19200 --image "$EMBEDDED_IMAGE"
+          tool/rule codes sweep package embedded "${{ matrix.part }}" --work work --deadline 3600 --image "$EMBEDDED_IMAGE"
           mkdir -p out && cp work/results-*.jsonl work/timing-*.json work/toolchain-*.json out/
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -381,7 +381,7 @@ jobs:
       matrix:
         part: ${{ fromJSON(needs.heads.outputs.parts) }}
     runs-on: xcode-27
-    timeout-minutes: 350
+    timeout-minutes: 80
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Find rule's head
@@ -415,7 +415,7 @@ jobs:
       - name: Build
         run: |
           sudo xcode-select -s "/Applications/Xcode_${XCODE_VERSION}.app"
-          out/rule codes sweep package "${{ inputs.platform }}" "${{ matrix.part }}" --work work --deadline 19200 \
+          out/rule codes sweep package "${{ inputs.platform }}" "${{ matrix.part }}" --work work --deadline 3600 \
             --image "Xcode $XCODE_VERSION on ${ImageOS:-macos} ${ImageVersion:-}"
           mkdir -p results && cp work/results-*.jsonl work/timing-*.json work/toolchain-*.json results/
       - if: always()

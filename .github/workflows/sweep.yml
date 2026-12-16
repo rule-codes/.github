@@ -383,7 +383,8 @@ jobs:
       matrix:
         part: ${{ fromJSON(needs.heads.outputs.parts) }}
     runs-on: ${{ inputs.os == 'linux' && 'ubuntu-latest' || 'xcode-27' }}
-    timeout-minutes: 340
+    # A part ends after 60 minutes (--deadline) and still writes its results; what it did not reach is notrun.
+    timeout-minutes: 80
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
@@ -407,7 +408,7 @@ jobs:
           fi
       - name: Build and test
         run: |
-          flags=(--platform "${{ inputs.platform }}" --configuration "${{ inputs.configuration }}")
+          flags=(--platform "${{ inputs.platform }}" --configuration "${{ inputs.configuration }}" --deadline 3600)
           for n in ${{ inputs.untested }}; do flags+=(--without-tests "$n"); done
           for n in ${{ inputs.untraited }}; do flags+=(--without-traits "$n"); done
           [ "${{ inputs.traits }}" = default ] && flags+=(--default-traits)

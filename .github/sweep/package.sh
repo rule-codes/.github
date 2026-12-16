@@ -17,7 +17,7 @@
 # package it depends on, of rule-codes or not), notrun (the sweep could not measure it: a fetch, a resolve that needs the network, a
 # tool that crashed twice, a time limit while its output still moved, or the part's own deadline).
 #
-# Environment: SWEEP_DEADLINE (seconds this script may run, default 19200), SWEEP_BUILD_FLAGS (more flags for
+# Environment: SWEEP_DEADLINE (seconds this script may run, default 3600), SWEEP_BUILD_FLAGS (more flags for
 # swift build and swift test), SWEEP_SCRATCH (the build folder; Windows needs a short one).
 set -uo pipefail
 
@@ -29,7 +29,7 @@ cd "$work"
 mkdir -p fleet logs state
 : > results.jsonl
 started=$(date +%s)
-deadline=$((started + ${SWEEP_DEADLINE:-19200}))
+deadline=$((started + ${SWEEP_DEADLINE:-3600}))
 scratch=${SWEEP_SCRATCH:-$work/scratch}
 
 # jq on Windows ends its lines with CR; every value read from it loses that.
