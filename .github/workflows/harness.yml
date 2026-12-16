@@ -5,7 +5,11 @@ name: harness
 # builds and tests each one in the sweep's parts with the repositories below it, and lints it again. A change is
 # kept when the build and the tests pass, the count of findings (errors and warnings) fell and no rule's count
 # rose. Each repository gets one result; the results go to the branch `sweeps` as harness/<tool>/<time>-<run>.json,
-# and each kept change is a patch in the artifact `patches`, which is applied to the repository's main.
+# and each kept change is a patch in the artifact `patches`. `rule codes sweep push` then pushes each kept change to
+# its repository's main while main still stands at the head the change was proven on; the record names each change
+# it pushed, and each it left and why. Pushing to other repositories takes the secret HARNESS_PUSH_TOKEN (contents:
+# write on the fleet's repositories): the workflow's own token writes only this repository, so without the secret
+# each kept change is left with the refusal as its reason.
 #
 # Tools (`rule codes sweep harness --help` says what each does): fix (step B1); uses, rename and retire (step B2).
 # A retire with the runs of uses on Linux and macOS deletes forwarders in any repository; without them, only where
@@ -32,6 +36,14 @@ on:
         type: choice
         options: [linux, macos]
         default: linux
+      map:
+        description: 'For rename, exact renames, as rule codes rename --map reads them, lines separated by ";" (e.g. "module: A => B; product: C => D").'
+        type: string
+        default: ""
+      push:
+        description: Push each kept change to its repository's main.
+        type: boolean
+        default: true
       uses:
         description: For retire, the runs of the tool uses (ids separated by spaces) whose uses of the whole fleet it reads.
         type: string
@@ -184,8 +196,11 @@ jobs:
           find work/uses -name '*.txt' -exec mv {} work/uses/ \;
           echo "$(cat work/uses/*.txt | wc -l) uses"
       - name: The machine
+        env:
+          MAP: ${{ inputs.map }}
         run: |
           chmod +x tool/rule
+          if [ -n "$MAP" ]; then tr ';' '\n' <<< "$MAP" | sed 's/^ *//' > work/map.txt; cat work/map.txt; fi
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
           df -h /
       # The Linux sweep's exceptions (sweep-linux.yml): limits of the composition, not faults of a package.
@@ -196,7 +211,7 @@ jobs:
               apt-get update -qq && apt-get install -y -qq libsqlite3-dev curl unzip gh git > /dev/null
               git config --global --add safe.directory "*"
               /w/tool/rule codes sweep harness "$@"' harness "${{ matrix.part }}" --tool "${{ inputs.tool }}" \
-            --work work --rule /w/tool/rule --platform linux \
+            --work work --rule /w/tool/rule --platform linux $([ -f work/map.txt ] && echo --map /w/work/map.txt) \
             --without-tests numeric --without-tests sqlite --without-traits numeric
           sudo chown -R "$(id -u):$(id -g)" work cache
       - if: inputs.tool == 'uses'
@@ -258,7 +273,7 @@ jobs:
 
   record:
     name: Record
-    needs: [heads, part]
+    needs: [heads, tool, part]
     if: always() && needs.heads.result == 'success' && inputs.tool != 'uses'
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -271,15 +286,43 @@ jobs:
           pattern: harness-*
           path: work
           merge-multiple: true
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: plan
+          path: plan
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: rule
+          path: tool
+      # Only a change whose repository's main still stands at the head it was proven on is pushed.
+      - name: Push the kept changes
+        if: inputs.push
+        env:
+          PUSH_TOKEN: ${{ secrets.HARNESS_PUSH_TOKEN }}
+        run: |
+          chmod +x tool/rule
+          cp plan/heads.json work/heads.json
+          if [ -n "$PUSH_TOKEN" ]; then
+            git config --global url."https://x-access-token:${PUSH_TOKEN}@github.com/".insteadOf "https://github.com/"
+          else
+            echo "::warning::HARNESS_PUSH_TOKEN is not set: no kept change can be pushed"
+          fi
+          tool/rule codes sweep push --work work \
+            --message "Apply the harness's ${{ inputs.tool }}, proven in ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
       - name: Write the record
         run: |
           stamp=$(date -u -d "${{ needs.heads.outputs.started }}" +%Y-%m-%dT%H%M%SZ)
           file="harness-${{ inputs.tool }}-$stamp-${{ github.run_id }}.json"
-          cat work/harness-*.jsonl 2> /dev/null | jq -s \
+          [ -f work/pushed.jsonl ] || : > work/pushed.jsonl
+          cat work/harness-*.jsonl 2> /dev/null | jq -s --slurpfile pushed <(jq -s . work/pushed.jsonl) \
             --arg tool "${{ inputs.tool }}" --arg started "${{ needs.heads.outputs.started }}" \
             --arg rule "${{ needs.heads.outputs.rule }}" --arg run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" '
+            ($pushed[0] | map({key: .name, value: {outcome, commit, reason}}) | from_entries) as $push |
+            map(. + (if $push[.name] then {push: $push[.name]} else {} end)) |
             {tool: $tool, started: $started, finished: (now | todate), rule: $rule, run: $run,
              totals: {repositories: length, kept: (map(select(.verdict == "kept")) | length),
+                      pushed: (map(select(.push.outcome == "pushed")) | length),
+                      left: (map(select(.push.outcome == "left")) | length),
                       discarded: (map(select(.verdict == "discarded")) | length),
                       unchanged: (map(select(.verdict == "unchanged")) | length),
                       before: (map(.before) | add // 0), after: (map(.after) | add // 0)},
@@ -287,9 +330,9 @@ jobs:
           jq '.totals' "$file"
           {
             echo "## harness: ${{ inputs.tool }}"
-            jq -r '.totals | "\(.repositories) repositories: \(.kept) kept, \(.discarded) discarded, \(.unchanged) unchanged; findings \(.before) → \(.after)"' "$file"
+            jq -r '.totals | "\(.repositories) repositories: \(.kept) kept (\(.pushed) pushed, \(.left) left), \(.discarded) discarded, \(.unchanged) unchanged; findings \(.before) → \(.after)"' "$file"
             echo
-            jq -r '.repositories[] | select(.verdict != "unchanged") | "- \(.verdict) \(.name): \(.before) → \(.after) (\(.reason))"' "$file"
+            jq -r '.repositories[] | select(.verdict != "unchanged") | "- \(.verdict) \(.name): \(.before) → \(.after) (\(.reason))" + (if .push then "; \(.push.outcome): \(.push.reason)" else "" end)' "$file"
           } >> "$GITHUB_STEP_SUMMARY"
           echo "file=$file" >> "$GITHUB_ENV"
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
