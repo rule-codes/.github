@@ -1,0 +1,71 @@
+{
+  "tool": "fix",
+  "started": "2026-12-16T11:40:43Z",
+  "finished": "2026-12-16T12:02:05Z",
+  "rule": "b45decb40eef8625d44af651b1c002e83c81f598",
+  "run": "https://github.com/rule-codes/.github/actions/runs/49788128422",
+  "totals": {
+    "repositories": 3,
+    "kept": 0,
+    "pushed": 0,
+    "left": 0,
+    "discarded": 0,
+    "unchanged": 3,
+    "before": 5,
+    "after": 5
+  },
+  "repositories": [
+    {
+      "name": "ascii",
+      "sha": "408c1c8bfbb070e513b89ff44c8e60e22d2605be",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "byte",
+      "sha": "b26ccdf7132723ee3a3b89ec050f200ada3f6065",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 0,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "",
+      "rules_before": {},
+      "rules_after": {}
+    },
+    {
+      "name": "json",
+      "sha": "23db3b102ea0ed5f289345f01d09c59ade21e22b",
+      "tool": "fix",
+      "part": "harness-2",
+      "verdict": "unchanged",
+      "reason": "the tool changed nothing",
+      "before": 5,
+      "after": 5,
+      "tried": 5,
+      "state": "red",
+      "rose": [],
+      "api": "",
+      "rules_before": {
+        "swift-linter untimed test": 5
+      },
+      "rules_after": {
+        "swift-linter untimed test": 5
+      }
+    }
+  ]
+}
