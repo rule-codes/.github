@@ -172,25 +172,12 @@ jobs:
             skip=true
             echo "No head moved since the last sweep ($(value record))."
           fi
-          # A daily platform, started after a push (by census's run, which rule.codes starts, with census set), waits for its day and
-          # its hours, so the daily sweeps do not take the organization's hosted jobs at once.
-          hour=$((10#$(date -u +%H)))
-          if [ "$skip" = false ] && [ "${{ inputs.window }}" -ge 0 ] && [ "${{ github.event.inputs.census }}" = true ] \
-            && [ $(( (hour - ${{ inputs.window }} + 24) % 24 )) -ge 3 ]; then
-            skip=true
-            echo "It is $hour:00 UTC; this sweep starts from ${{ inputs.window }}:00 to three hours later."
-          fi
-          if [ "$skip" = false ] && [ "${{ inputs.every }}" != 0 ] && [ "${{ github.event.inputs.census }}" = true ]; then
-            last=$(value started)
-            if [ -n "$last" ] && [ $(( $(date +%s) - $(date -u -d "$last" +%s) )) -lt $(( ${{ inputs.every }} * 3600 )) ]; then
-              skip=true
-              echo "The last sweep started at $last, less than ${{ inputs.every }} hours ago."
-            fi
-          fi
           # The night's whole sweep (Coen, 12 December 2026: "Yes, moved plus dependents"): a sweep census's run
           # started is whole when no whole sweep of this platform started since the hour `night` last passed. The
           # record job keeps that start in whole/<platform> on the branch sweeps. GitHub's schedule never started a
-          # run in this repository, so the night's sweep is the first one census's run starts from that hour.
+          # run in this repository, so the night's sweep is the first one census's run starts from that hour, at any
+          # hour: a night in which census's runs start no sweep moves it to the next start. The window and the hours
+          # below hold only the narrow sweeps.
           whole=false
           if [ "$skip" = false ] && [ "${{ inputs.night }}" -ge 0 ] && [ "${{ github.event.inputs.census }}" = true ] && [ -z "${{ inputs.only }}" ]; then
             night=$(date -u -d "$(date -u +%F) ${{ inputs.night }}:00:00" +%s)
@@ -200,6 +187,21 @@ jobs:
             if [ -z "$last" ] || [ "$(date -u -d "$last" +%s)" -lt "$night" ]; then
               whole=true
               echo "Whole: the last whole sweep started at ${last:-no known time}, before the night of $(date -u -d "@$night" +%FT%TZ)."
+            fi
+          fi
+          # A daily platform, started after a push (by census's run, which rule.codes starts, with census set), waits for its day and
+          # its hours, so the daily sweeps do not take the organization's hosted jobs at once.
+          hour=$((10#$(date -u +%H)))
+          if [ "$skip" = false ] && [ "$whole" = false ] && [ "${{ inputs.window }}" -ge 0 ] && [ "${{ github.event.inputs.census }}" = true ] \
+            && [ $(( (hour - ${{ inputs.window }} + 24) % 24 )) -ge 3 ]; then
+            skip=true
+            echo "It is $hour:00 UTC; this sweep starts from ${{ inputs.window }}:00 to three hours later."
+          fi
+          if [ "$skip" = false ] && [ "$whole" = false ] && [ "${{ inputs.every }}" != 0 ] && [ "${{ github.event.inputs.census }}" = true ]; then
+            last=$(value started)
+            if [ -n "$last" ] && [ $(( $(date +%s) - $(date -u -d "$last" +%s) )) -lt $(( ${{ inputs.every }} * 3600 )) ]; then
+              skip=true
+              echo "The last sweep started at $last, less than ${{ inputs.every }} hours ago."
             fi
           fi
           echo "whole=$whole" >> "$GITHUB_OUTPUT"
