@@ -10,6 +10,15 @@ name: sweep
 # of one shard, and reads which public names no dependent uses (`unused`) and posts them to rule.codes; `reports` reads the interface, coverage and conformances of one shard and posts them to rule.codes;
 # `settings` reads back the GitHub settings of one slice; `hops` counts the hops of one shard on macOS; `hidden` counts the hidden dependencies of one shard on Linux; `expectations` names the tests that the commits since the last Linux sweep loosened; `record` writes the record to the branch `sweeps` and posts it to rule.codes. The callers (sweep-linux.yml, sweep-macos.yml) hold the triggers and the one-at-a-time group.
 # Each step is one command of `rule codes sweep` (fetch, graph, choose, plan, part, lint, checks, reports) or of census (settings among them).
+#
+# What each trait set checks (rule-codes/.github#219):
+# - Every trait on (traits: declared; linux, macos, linux-release, windows, and each repository's own CI): the code
+#   behind every trait compiles and its tests pass, all traits together. Packages declare no default traits, so only
+#   this build compiles that code. It cannot see a trait a package uses and does not ask for: here every trait is on.
+# - Each package's own traits (linux-default, sweep-daily.yml): each package alone, with no trait flag, so each
+#   dependency gets only the traits the manifests ask for. A package whose code uses what only a trait it does not
+#   name brings in is red here, not first in a consumer's build.
+# - Default traits in release (hidden): which functions read state they are not given, as a consumer gets them.
 
 on:
   workflow_call:
