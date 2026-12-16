@@ -1,0 +1,400 @@
+✔ Test "filesystemUnsupported case exists" passed after 0.028 seconds.
+✔ Test "copyOnly creates independent copy" passed after 0.029 seconds.
+✔ Test "probe nonexistent path throws" passed after 0.028 seconds.
+✔ Test "clone from nonexistent source fails" passed after 0.028 seconds.
+✔ Test "uniform alignment equals explicit with same values" passed after 0.028 seconds.
+✔ Test "clone refuses a dangling symlink at the destination" with 2 test cases passed after 0.028 seconds.
+✔ Test "alignments with different offset values are distinct" passed after 0.028 seconds.
+✔ Test "alignments with different length values are distinct" passed after 0.028 seconds.
+✔ Test "alignments with different buffer values are distinct" passed after 0.028 seconds.
+◇ Test "a driver without timers refuses a timer" started.
+◇ Test "single interest has no residual after delivery" started.
+◇ Test "a timer's event is reported with the interest timer" started.
+◇ Test "sequential arms for different interests merge into combined mask" started.
+◇ Test "a modified edge registration keeps its trigger" started.
+◇ Test "poll does not re-arm when all interests are delivered" started.
+◇ Test "arming same interest twice is idempotent" started.
+◇ Test "poll re-arms for residual interest after partial delivery" started.
+◇ Test "an edge registration is added once and never armed again" started.
+◇ Test "delivery resets armed interest — subsequent arm starts fresh" started.
+◇ Test "a lent registration uses the caller's descriptor and is removed with it" started.
+✔ Test "bufferAlignment property" passed after 0.028 seconds.
+✔ Test "length accessor exists" passed after 0.028 seconds.
+✔ Test "lengthMultiple property" passed after 0.028 seconds.
+✔ Test "offset accessor exists" passed after 0.028 seconds.
+✔ Test "init with explicit values" passed after 0.028 seconds.
+✔ Test "Alignment is Sendable" passed after 0.028 seconds.
+✔ Test "offsetAlignment property" passed after 0.028 seconds.
+✔ Test "init with uniform alignment" passed after 0.028 seconds.
+✔ Test "buffer accessor exists" passed after 0.028 seconds.
+✔ Test "Alignment is Equatable" passed after 0.028 seconds.
+✔ Test "alignment returns nil for bufferedOnly" passed after 0.028 seconds.
+✔ Test "alignment returns nil for uncachedOnly" passed after 0.028 seconds.
+✔ Test "uncachedOnly case exists" passed after 0.028 seconds.
+✔ Test "direct.isSupported returns false for uncachedOnly" passed after 0.028 seconds.
+✔ Test "bypass.isSupported returns false for bufferedOnly" passed after 0.028 seconds.
+◇ Test "a descriptor that is ready when it is registered is reported at once" started.
+✔ Test "clone to existing destination fails" passed after 0.029 seconds.
+✔ Test "bufferedOnly case exists" passed after 0.028 seconds.
+✔ Test "Capability is Equatable" passed after 0.028 seconds.
+✔ Test "alignment returns value for directSupported" passed after 0.028 seconds.
+✔ Test "directSupported case exists" passed after 0.028 seconds.
+✔ Test "Capability is Sendable" passed after 0.028 seconds.
+✔ Test "direct.isSupported returns true for directSupported" passed after 0.028 seconds.
+✔ Test "bypass.isSupported returns true for uncachedOnly" passed after 0.028 seconds.
+✔ Test "direct.isSupported returns false for bufferedOnly" passed after 0.028 seconds.
+✔ Test "directSupported with different alignments are distinct" passed after 0.028 seconds.
+✔ Test "all simple cases are distinct" passed after 0.028 seconds.
+◇ Test "Clone is an enum" started.
+◇ Test "file function exists on Darwin" started.
+◇ Test "Clone namespace exists" started.
+✔ Test "Kernel namespace exists" passed after 0.028 seconds.
+✔ Test "bypass.isSupported returns true for directSupported" passed after 0.028 seconds.
+◇ Test "a missing source is reported" started.
+◇ Test "copyOnly copies an existing file" started.
+◇ Test "probe reports no reflink capability" started.
+✔ Test "open and close file" passed after 0.028 seconds.
+✔ Test "read returns 0 on EOF" passed after 0.028 seconds.
+✔ Test "write and read data" passed after 0.028 seconds.
+✔ Test "read from invalid descriptor throws" passed after 0.028 seconds.
+✔ Test "close invalid descriptor throws" passed after 0.028 seconds.
+✔ Test "open nonexistent file throws path error" passed after 0.028 seconds.
+◇ Test "the mode initializer keeps the descriptor, mode and requirements" started.
+◇ Test "spawn creates thread that executes body" started.
+✔ Test "write to invalid descriptor throws" passed after 0.029 seconds.
+✔ Test "empty flags has zero rawValue" passed after 0.028 seconds.
+✔ Test "flags is sendable" passed after 0.028 seconds.
+✔ Test "roundtrip through rawValue" passed after 0.028 seconds.
+◇ Suite Get started.
+✔ Test "with three paths rejects NUL in first (index 0)" passed after 0.027 seconds.
+✔ Test "with two paths passes valid strings" passed after 0.027 seconds.
+✔ Test ".conversion extraction returns conversion error" passed after 0.027 seconds.
+✔ Test "with two paths rejects NUL in first (index 0)" passed after 0.027 seconds.
+✔ Test ".mapBody preserves conversion errors" passed after 0.027 seconds.
+✔ Test "with two paths rejects NUL in second (index 1)" passed after 0.027 seconds.
+✔ Test ".body extraction returns body error" passed after 0.027 seconds.
+✔ Test "with three paths rejects NUL in second (index 1)" passed after 0.027 seconds.
+✔ Test "with three paths rejects NUL in third (index 2)" passed after 0.027 seconds.
+✔ Test "with three paths passes valid strings" passed after 0.027 seconds.
+✔ Test "with passes valid string to body" passed after 0.027 seconds.
+✔ Test "with rejects interior NUL at end (conversion-only)" passed after 0.027 seconds.
+✔ Test "with rejects interior NUL at start (conversion-only)" passed after 0.027 seconds.
+✔ Test "with wraps body errors" passed after 0.027 seconds.
+✔ Test "with rejects interior NUL in middle (conversion-only)" passed after 0.027 seconds.
+✔ Test "with wraps conversion errors (throwing-body overload)" passed after 0.027 seconds.
+✔ Test ".mapBody transforms body errors" passed after 0.027 seconds.
+✔ Test "long path is valid" passed after 0.027 seconds.
+✔ Test "unicode path is valid" passed after 0.027 seconds.
+✔ Test "empty string is valid (no interior NUL)" passed after 0.027 seconds.
+✔ Suite "Kernel.Lock Integration" passed after 0.140 seconds.
+✔ Suite Unit passed after 0.140 seconds.
+✔ Suite Unit passed after 0.140 seconds.
+✔ Suite "Edge Case" passed after 0.140 seconds.
+◇ Test case passing 1 argument trigger → .oneShot to "a descriptor that is ready when it is registered is reported at once" started.
+✔ Test "open and close file with buffered mode" passed after 0.482 seconds.
+✔ Test "open with .direct the platform cannot honour throws ENOTSUP" passed after 0.482 seconds.
+◇ Test "timeout is a deadline after now" started.
+✔ Suite Unit passed after 0.617 seconds.
+◇ Test "a spawned thread reads back its own name" started.
+◇ Test "a name over the limit is cut at a character boundary" started.
+✔ Suite Unit passed after 0.617 seconds.
+✔ Suite Unit passed after 0.617 seconds.
+✔ Suite "Edge Case" passed after 0.617 seconds.
+✔ Suite "Edge Case" passed after 0.617 seconds.
+✔ Suite Unit passed after 0.617 seconds.
+✔ Suite Unit passed after 0.617 seconds.
+✔ Suite Unit passed after 0.617 seconds.
+✔ Suite Unit passed after 0.617 seconds.
+✔ Suite Unit passed after 0.617 seconds.
+✔ Suite Unit passed after 0.617 seconds.
+✔ Suite Unit passed after 0.617 seconds.
+✔ Suite "Edge Case" passed after 0.617 seconds.
+✔ Test "open with .auto(.fallbackToBuffered) succeeds" passed after 0.483 seconds.
+✔ Suite Unit passed after 0.617 seconds.
+✔ Suite Unit passed after 0.617 seconds.
+✔ Suite "Edge Case" passed after 0.617 seconds.
+✔ Suite Unit passed after 0.617 seconds.
+✔ Suite "Edge Case" passed after 0.617 seconds.
+✔ Suite Unit passed after 0.617 seconds.
+✔ Suite Unit passed after 0.617 seconds.
+✔ Suite Unit passed after 0.617 seconds.
+✔ Suite "Edge Case" passed after 0.617 seconds.
+✔ Suite "Kernel.Lock.Integration Tests" passed after 0.620 seconds.
+✔ Suite Unit passed after 0.616 seconds.
+✔ Suite "Edge Case" passed after 0.617 seconds.
+✔ Suite Unit passed after 0.617 seconds.
+✔ Suite Flush passed after 0.616 seconds.
+✔ Suite Directory passed after 0.616 seconds.
+✔ Suite Unit passed after 0.616 seconds.
+✔ Suite Exhaustiveness passed after 0.616 seconds.
+✔ Suite "Edge Case" passed after 0.616 seconds.
+✔ Suite Unit passed after 0.616 seconds.
+✔ Suite "Local Tests" passed after 0.620 seconds.
+✔ Suite Unit passed after 0.616 seconds.
+✔ Suite Unit passed after 0.616 seconds.
+✔ Suite Data passed after 0.617 seconds.
+✔ Suite "Edge Case" passed after 0.616 seconds.
+✔ Suite Unit passed after 0.617 seconds.
+✔ Suite "Edge Case" passed after 0.616 seconds.
+✔ Suite Unit passed after 0.616 seconds.
+✔ Suite Unit passed after 0.616 seconds.
+✔ Suite "Count Tests" passed after 0.620 seconds.
+✔ Suite Unit passed after 0.616 seconds.
+✔ Suite "Edge Case" passed after 0.616 seconds.
+✔ Suite Unit passed after 0.616 seconds.
+✔ Suite Unit passed after 0.616 seconds.
+✔ Suite Unit passed after 0.616 seconds.
+✔ Suite "Edge Case" passed after 0.616 seconds.
+✔ Suite "Edge Case" passed after 0.616 seconds.
+✔ Suite Fill passed after 0.616 seconds.
+✔ Suite Unit passed after 0.616 seconds.
+✔ Suite "Edge Case" passed after 0.616 seconds.
+✔ Suite Unit passed after 0.616 seconds.
+✔ Suite Unit passed after 0.616 seconds.
+✔ Suite "Edge Case" passed after 0.616 seconds.
+✔ Suite Unit passed after 0.616 seconds.
+✔ Suite Unit passed after 0.616 seconds.
+✔ Test "clone large file" passed after 0.510 seconds.
+✔ Test "a timer moved earlier fires at its new instant" passed after 0.481 seconds.
+✔ Test "a timer fires at its instant on the continuous clock" passed after 0.481 seconds.
+✔ Test "a timer fires once for each arm" passed after 0.481 seconds.
+✔ Test "an instant that has passed fires at the next poll" passed after 0.481 seconds.
+✔ Test "a disarmed timer does not fire until it is armed again" passed after 0.481 seconds.
+✔ Test "two timers fire in the order of their instants" passed after 0.481 seconds.
+✔ Test "vnode interest reports the deletion of the watched directory" passed after 0.481 seconds.
+✔ Test "vnode interest reports a change when a file appears in a watched directory" passed after 0.481 seconds.
+✔ Test "kqueue factory creates valid source" passed after 0.481 seconds.
+✔ Test "kqueue factory accepts a custom maximum" passed after 0.481 seconds.
+✔ Test "vnode interests describe themselves" passed after 0.481 seconds.
+✔ Test "poll with output buffer smaller than ready registrations does not drop events" passed after 0.481 seconds.
+✔ Test "platform creates kqueue source" passed after 0.481 seconds.
+✔ Test "a readable descriptor answers ready" passed after 0.481 seconds.
+✔ Test "a descriptor that stays idle answers expired at the deadline" passed after 0.481 seconds.
+✔ Test "the descriptor can be waited on again after a wait" passed after 0.481 seconds.
+✔ Test "a removed timer does not fire" passed after 0.482 seconds.
+✔ Test "a wakeup sent before the wait ends the wait at once and is used up" passed after 0.481 seconds.
+✔ Suite "Edge Case" passed after 0.617 seconds.
+✔ Suite "Edge Case" passed after 0.616 seconds.
+✔ Test "a driver without timers refuses a timer" passed after 0.481 seconds.
+✔ Test "single interest has no residual after delivery" passed after 0.481 seconds.
+✔ Test "a timer's event is reported with the interest timer" passed after 0.482 seconds.
+✔ Test "sequential arms for different interests merge into combined mask" passed after 0.482 seconds.
+✔ Test "a modified edge registration keeps its trigger" passed after 0.482 seconds.
+✔ Test "poll does not re-arm when all interests are delivered" passed after 0.482 seconds.
+✔ Test "arming same interest twice is idempotent" passed after 0.482 seconds.
+✔ Test "poll re-arms for residual interest after partial delivery" passed after 0.482 seconds.
+✔ Test "an edge registration is added once and never armed again" passed after 0.482 seconds.
+✔ Test "delivery resets armed interest — subsequent arm starts fresh" passed after 0.482 seconds.
+✔ Test "a lent registration uses the caller's descriptor and is removed with it" passed after 0.482 seconds.
+✔ Suite Unit passed after 0.617 seconds.
+✔ Suite Unit passed after 0.617 seconds.
+✔ Suite "Edge Case" passed after 0.617 seconds.
+✔ Test "Clone is an enum" passed after 0.481 seconds.
+✔ Test "file function exists on Darwin" passed after 0.481 seconds.
+✔ Test "Clone namespace exists" passed after 0.481 seconds.
+✔ Suite Unit passed after 0.617 seconds.
+✔ Test "a missing source is reported" passed after 0.481 seconds.
+✔ Test "copyOnly copies an existing file" passed after 0.481 seconds.
+✔ Test "probe reports no reflink capability" passed after 0.482 seconds.
+✔ Suite "Edge Case" passed after 0.617 seconds.
+✔ Test "the mode initializer keeps the descriptor, mode and requirements" passed after 0.481 seconds.
+✔ Suite Test passed after 0.622 seconds.
+✔ Test "spawn creates thread that executes body" passed after 0.481 seconds.
+✔ Suite Unit passed after 0.617 seconds.
+✔ Suite Test passed after 0.622 seconds.
+◇ Test "get(host:) resolves localhost through the unified Kernel surface" started.
+✔ Suite Test passed after 0.622 seconds.
+✔ Suite Test passed after 0.622 seconds.
+✔ Suite Test passed after 0.622 seconds.
+✔ Suite Test passed after 0.622 seconds.
+✔ Suite Test passed after 0.622 seconds.
+✔ Suite "Completion Token Tests" passed after 0.622 seconds.
+✔ Suite Test passed after 0.622 seconds.
+✔ Suite Test passed after 0.622 seconds.
+✔ Suite Test passed after 0.622 seconds.
+✔ Suite Unit passed after 0.617 seconds.
+✔ Suite Test passed after 0.622 seconds.
+✔ Suite "Edge Case" passed after 0.617 seconds.
+✔ Suite Test passed after 0.622 seconds.
+✔ Suite Test passed after 0.622 seconds.
+✔ Suite Test passed after 0.622 seconds.
+✔ Suite Test passed after 0.622 seconds.
+✔ Suite Test passed after 0.622 seconds.
+✔ Suite Test passed after 0.622 seconds.
+✔ Suite Test passed after 0.622 seconds.
+✔ Suite Test passed after 0.622 seconds.
+✔ Suite Test passed after 0.622 seconds.
+✔ Suite Test passed after 0.622 seconds.
+✔ Suite Test passed after 0.622 seconds.
+✔ Suite Test passed after 0.622 seconds.
+✔ Suite Test passed after 0.622 seconds.
+✔ Suite "Completion Buffer Group Tests" passed after 0.622 seconds.
+✔ Suite Test passed after 0.622 seconds.
+✔ Suite Test passed after 0.622 seconds.
+✔ Suite Test passed after 0.622 seconds.
+✔ Suite Test passed after 0.622 seconds.
+✔ Suite Test passed after 0.622 seconds.
+✔ Suite Test passed after 0.622 seconds.
+✔ Suite Test passed after 0.622 seconds.
+✔ Suite Test passed after 0.622 seconds.
+✔ Suite Test passed after 0.622 seconds.
+✔ Suite Test passed after 0.622 seconds.
+✔ Suite Test passed after 0.622 seconds.
+✔ Suite Test passed after 0.622 seconds.
+◇ Test case passing 1 argument trigger → .edge to "a descriptor that is ready when it is registered is reported at once" started.
+✔ Suite Test passed after 0.622 seconds.
+✔ Suite Integration passed after 0.616 seconds.
+✔ Test "timeout is a deadline after now" passed after 0.005 seconds.
+✔ Suite "Kernel.Completion.Capabilities Tests" passed after 0.625 seconds.
+✔ Test "a spawned thread reads back its own name" passed after 0.005 seconds.
+✔ Test "a name over the limit is cut at a character boundary" passed after 0.005 seconds.
+✔ Suite "Shell Test" passed after 0.623 seconds.
+✔ Suite "Kernel.Completion.Event Tests" passed after 0.625 seconds.
+✔ Suite "Kernel.File.Direct.Requirements.Alignment.Length Tests" passed after 0.627 seconds.
+✔ Suite "Kernel.File.Direct.Mode.Policy Tests" passed after 0.627 seconds.
+✔ Suite SystemProcessorTests passed after 0.627 seconds.
+✔ Suite "Kernel.Failure Tests" passed after 0.627 seconds.
+✔ Suite SystemMemoryTests passed after 0.627 seconds.
+✔ Suite "Kernel.Completion.Token Tests" passed after 0.627 seconds.
+✔ Suite "Kernel.Completion.Submission Tests" passed after 0.627 seconds.
+✔ Suite "Kernel.Completion.Event.Flags Tests" passed after 0.627 seconds.
+✔ Suite "Kernel.File.Direct.Requirements.Alignment.Offset Tests" passed after 0.627 seconds.
+✔ Suite Test passed after 0.624 seconds.
+✔ Suite "Kernel.File.Direct.Mode Tests" passed after 0.627 seconds.
+✔ Suite "Kernel.File.Direct.Mode.Resolved Tests" passed after 0.627 seconds.
+✔ Suite "Kernel.File.Direct.Requirements Tests" passed after 0.627 seconds.
+✔ Suite "Kernel.File.Move Tests" passed after 0.627 seconds.
+✔ Suite "Kernel.Completion.Error Tests" passed after 0.627 seconds.
+✔ Suite "Kernel.File.Open.Configuration Tests" passed after 0.627 seconds.
+✔ Suite SystemNameTests passed after 0.627 seconds.
+✔ Suite "Kernel.File.Flush Tests" passed after 0.627 seconds.
+✔ Suite "Kernel.Copy Tests" passed after 0.627 seconds.
+✔ Suite "Kernel.Completion.Submission.Opcode Tests" passed after 0.627 seconds.
+✔ Suite "Kernel.File.Copy Tests" passed after 0.627 seconds.
+✔ Suite "Kernel.Copy.Error Tests" passed after 0.627 seconds.
+✔ Suite "Kernel.File.Direct Tests" passed after 0.627 seconds.
+✔ Suite "Kernel.File.Direct.Requirements.Alignment.Buffer Tests" passed after 0.627 seconds.
+✔ Suite "Kernel.Completion.Buffer Tests" passed after 0.627 seconds.
+✔ Suite "Kernel.File.Direct.Error.Operation Tests" passed after 0.627 seconds.
+✔ Suite "Kernel.Event.ID Tests" passed after 0.627 seconds.
+✔ Suite "Kernel.File.Direct.Error.Syscall Tests" passed after 0.627 seconds.
+✔ Suite "Kernel.File.Direct.Error Tests" passed after 0.627 seconds.
+✔ Suite "Random Tests" passed after 0.627 seconds.
+✔ Suite "Kernel.File.Direct.Requirements.Reason Tests" passed after 0.627 seconds.
+✔ Suite "Kernel.Process.Descriptor Tests" passed after 0.627 seconds.
+✔ Suite "Kernel.Completion.Event.Result Tests" passed after 0.627 seconds.
+✔ Suite "Kernel.Completion Tests" passed after 0.627 seconds.
+✔ Suite Unit passed after 0.623 seconds.
+✔ Suite Integration passed after 0.517 seconds.
+✔ Suite "Kernel.File.Direct.Requirements.Alignment Tests" passed after 0.627 seconds.
+✔ Suite Unit passed after 0.516 seconds.
+✔ Suite "Kernel.File.Direct.Capability Tests" passed after 0.627 seconds.
+✔ Test "a descriptor that is ready when it is registered is reported at once" with 2 test cases passed after 0.488 seconds.
+✔ Suite Unit passed after 0.516 seconds.
+✔ Suite Unit passed after 0.516 seconds.
+✔ Suite Test passed after 0.623 seconds.
+✔ Suite Unit passed after 0.516 seconds.
+✔ Suite "Kernel.Completion.Submission.Flags Tests" passed after 0.628 seconds.
+✔ Test "get(host:) resolves localhost through the unified Kernel surface" passed after 0.005 seconds.
+✔ Suite String passed after 0.627 seconds.
+✔ Suite Test passed after 0.626 seconds.
+✔ Suite Test passed after 0.620 seconds.
+✔ Suite Test passed after 0.620 seconds.
+✔ Suite Test passed after 0.620 seconds.
+✔ Suite File passed after 0.626 seconds.
+✔ Suite Test passed after 0.620 seconds.
+✔ Suite Unit passed after 0.492 seconds.
+✔ Suite "Edge Case" passed after 0.491 seconds.
+✔ Suite Path passed after 0.629 seconds.
+✔ Suite "Kernel.File.Clone Tests" passed after 0.628 seconds.
+✔ Suite Driver passed after 0.623 seconds.
+✔ Suite Clone passed after 0.623 seconds.
+✔ Suite Clone passed after 0.623 seconds.
+✔ Suite Kernel passed after 0.628 seconds.
+✔ Suite Handle passed after 0.623 seconds.
+✔ Suite Test passed after 0.516 seconds.
+◇ Test "spawn with value transfers ownership" started.
+✔ Suite Get passed after 0.487 seconds.
+✔ Suite Copy passed after 0.627 seconds.
+✔ Suite File passed after 0.627 seconds.
+✔ Suite POSIX passed after 0.629 seconds.
+✔ Suite Acquire passed after 0.620 seconds.
+◇ Test "a spawned thread has at least the stack size asked" started.
+✔ Suite Test passed after 0.492 seconds.
+◇ Test "an edge is reported once" started.
+✔ Suite Kernel passed after 0.629 seconds.
+✔ Suite Lock passed after 0.624 seconds.
+✔ Test "spawn with value transfers ownership" passed after 0.001 seconds.
+✔ Suite Info passed after 0.517 seconds.
+◇ Test case passing 1 argument trigger → .oneShot to "an edge is reported once" started.
+✔ Suite POSIX passed after 0.683 seconds.
+✔ Suite Kernel passed after 0.680 seconds.
+✔ Test "a spawned thread has at least the stack size asked" passed after 0.053 seconds.
+✔ Suite Address passed after 0.674 seconds.
+✔ Suite "9945" passed after 0.682 seconds.
+✔ Suite Socket passed after 0.677 seconds.
+◇ Test case passing 1 argument trigger → .edge to "an edge is reported once" started.
+✔ Suite ISO passed after 0.736 seconds.
+✔ Suite Kernel passed after 0.733 seconds.
+✔ Test "an edge is reported once" with 2 test cases passed after 0.106 seconds.
+◇ Test "Handle.join waits for thread completion" started.
+✔ Suite "9945" passed after 0.735 seconds.
+◇ Test "spawn with options and a value transfers ownership" started.
+✔ Suite ISO passed after 0.736 seconds.
+✔ Test "Handle.join waits for thread completion" passed after 0.001 seconds.
+✔ Test "spawn with options and a value transfers ownership" passed after 0.001 seconds.
+◇ Test "one edge registration of read and write gives many reports and is never armed" started.
+✔ Suite Unit passed after 0.629 seconds.
+✔ Test "an armed timer moves to its new instant" passed after 0.626 seconds.
+◇ Test "Handle.isCurrent returns false from main thread" started.
+✔ Suite Test passed after 0.654 seconds.
+✔ Suite Options passed after 0.758 seconds.
+✔ Suite Timer passed after 0.656 seconds.
+✔ Test "a wakeup from another thread answers woken" passed after 0.627 seconds.
+✔ Test "Handle.isCurrent returns false from main thread" passed after 0.001 seconds.
+✔ Suite Test passed after 0.758 seconds.
+✔ Suite Integration passed after 0.656 seconds.
+✔ Suite Unit passed after 0.654 seconds.
+✔ Suite Source passed after 0.762 seconds.
+✔ Suite Test passed after 0.759 seconds.
+✔ Suite Test passed after 0.758 seconds.
+✔ Suite Wait passed after 0.762 seconds.
+✔ Suite Spawn passed after 0.761 seconds.
+✔ Suite Thread passed after 0.765 seconds.
+✔ Suite Kernel passed after 0.766 seconds.
+✔ Suite POSIX passed after 0.767 seconds.
+✔ Test "one edge registration of read and write gives many reports and is never armed" passed after 0.052 seconds.
+◇ Test "a lent registration reports edges and ends while its descriptor stays open" started.
+✔ Test "a lent registration reports edges and ends while its descriptor stays open" passed after 0.053 seconds.
+✔ Suite Integration passed after 0.731 seconds.
+✔ Suite Test passed after 0.834 seconds.
+✔ Suite Trigger passed after 0.837 seconds.
+✔ Suite Event passed after 0.841 seconds.
+✔ Suite Kernel passed after 0.842 seconds.
+✔ Suite POSIX passed after 0.844 seconds.
+✔ Test run with 398 tests in 227 suites passed after 0.846 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "POSIX.Kernel.Signal.Termination Tests" started.
+◇ Test "SIGTERM ends the wait and the process exits with 0" started.
+✘ Test "SIGTERM ends the wait and the process exits with 0" recorded an issue at POSIX.Kernel.Signal.Termination Tests.swift:9:10: Caught error: Failure(reason: "the child did not start at _Signal Test Process")
+✘ Test "SIGTERM ends the wait and the process exits with 0" failed after 0.006 seconds with 1 issue.
+◇ Test "SIGINT ends the wait and the process exits with 0" started.
+✘ Test "SIGINT ends the wait and the process exits with 0" recorded an issue at POSIX.Kernel.Signal.Termination Tests.swift:16:10: Caught error: Failure(reason: "the child did not start at _Signal Test Process")
+✘ Test "SIGINT ends the wait and the process exits with 0" failed after 0.001 seconds with 1 issue.
+◇ Test "a cancelled wait returns without a signal" started.
+✘ Test "a cancelled wait returns without a signal" recorded an issue at POSIX.Kernel.Signal.Termination Tests.swift:23:10: Caught error: Failure(reason: "the child did not start at _Signal Test Process")
+✘ Test "a cancelled wait returns without a signal" failed after 0.001 seconds with 1 issue.
+✘ Suite "POSIX.Kernel.Signal.Termination Tests" failed after 0.008 seconds with 3 issues.
+✘ Test run with 3 tests in 1 suite failed after 0.008 seconds with 3 issues.
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+Note: Some test targets reported failures:
+  - Kernel Signal Tests (Swift Testing)
