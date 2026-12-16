@@ -240,7 +240,7 @@ jobs:
           FORK: ${{ inputs.fork }}
         run: |
           mkdir -p tool
-          curl -sSfL --retry 3 -o tool/rule https://github.com/rule-codes/rule/releases/download/build/rule-linux-x86_64
+          curl -sSfL --retry 5 --retry-delay 10 --retry-all-errors -o tool/rule https://github.com/rule-codes/rule/releases/download/build/rule-linux-x86_64
           chmod +x tool/rule
           while read -r fork matches latest; do
             name=${fork#*/}
