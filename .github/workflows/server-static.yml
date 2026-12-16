@@ -11,8 +11,8 @@ name: server-static
 # uses. census's run starts it after it read a moved head, as it starts the sweeps.
 #
 # Some repositories of the server's graph are private: the server, rule-works/rule.codes, rule-works/coordination and
-# rule-codes/identity. The secret SERVER_READING_TOKEN reads them: a token that reads the contents of the private
-# repositories of rule-works and rule-codes.
+# rule-codes/identity. A token of GitHub reads one organization, so two secrets read them: RULE_WORKS_READING_TOKEN and
+# RULE_CODES_READING_TOKEN, each with read access to the contents of its organization's repositories.
 
 on:
   workflow_dispatch:
@@ -56,14 +56,16 @@ jobs:
     steps:
       - name: Take the server
         env:
-          SERVER_READING_TOKEN: ${{ secrets.SERVER_READING_TOKEN }}
+          RULE_WORKS_READING_TOKEN: ${{ secrets.RULE_WORKS_READING_TOKEN }}
+          RULE_CODES_READING_TOKEN: ${{ secrets.RULE_CODES_READING_TOKEN }}
         run: |
-          if [ -z "$SERVER_READING_TOKEN" ]; then
-            echo "::error::The secret SERVER_READING_TOKEN is not set, so the private repositories of the server's graph cannot be read."
+          if [ -z "$RULE_WORKS_READING_TOKEN" ] || [ -z "$RULE_CODES_READING_TOKEN" ]; then
+            echo "::error::The secret RULE_WORKS_READING_TOKEN or RULE_CODES_READING_TOKEN is not set, so the private repositories of the server's graph cannot be read."
             exit 1
           fi
-          # SwiftPM clones with git, so git reads every repository of the graph with the token.
-          git config --global url."https://x-access-token:${SERVER_READING_TOKEN}@github.com/".insteadOf "https://github.com/"
+          # SwiftPM clones with git, so git reads each organization's repositories with its token.
+          git config --global url."https://x-access-token:${RULE_WORKS_READING_TOKEN}@github.com/rule-works/".insteadOf "https://github.com/rule-works/"
+          git config --global url."https://x-access-token:${RULE_CODES_READING_TOKEN}@github.com/rule-codes/".insteadOf "https://github.com/rule-codes/"
           cp ~/.gitconfig gitconfig
           git clone --depth 1 "https://github.com/$SERVER" server
           echo "Server at $(git -C server rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
