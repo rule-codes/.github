@@ -1,0 +1,400 @@
+◇ Test union() started.
+◇ Test "insert select" started.
+◇ Test basics() started.
+◇ Test select() started.
+◇ Test "with assignments renders the update where" started.
+◇ Test "select mixed rows multi key order" started.
+◇ Test "fails when rendered instead of trapping" started.
+◇ Test "select mixed rows" started.
+◇ Test "multiple rows" started.
+◇ Test "select mixed rows positional" started.
+◇ Test "control flow" started.
+◇ Test "select order key path" started.
+◇ Test "substr casts its offset and length to INTEGER, which a bound integer is not on PostgreSQL" started.
+◇ Test "select control flow selection rows" started.
+◇ Test "hasSuffix compares the last characters, counted from the length, and binds the suffix" started.
+◇ Test "a filtered select binds its values" started.
+◇ Test "mixed rows" started.
+◇ Test "an insert binds each given column of its draft" started.
+◇ Test "hasPrefix escapes the prefix and binds it with a trailing wildcard" started.
+◇ Test "like ignoring case lowers both sides in the standard" started.
+◇ Test "asks the dialect to convert the operand, the precision and the result" started.
+◇ Test "like ignoring case renders as the dialect spells it" started.
+◇ Test "renders the standard round" started.
+◇ Test "a direction and null ordering render after the expression" started.
+◇ Test "like matches with case through the standard LIKE" started.
+◇ Test "and with no rows makes the select empty" started.
+◇ Test "unscoped selects every row of the table" started.
+◇ Test "bind of a present optional binds its value" started.
+◇ Test "and with a filter adds its predicates" started.
+◇ Test "find filters on the primary key" started.
+◇ Test "distinct renders after SELECT" started.
+◇ Test "bind of an absent optional binds NULL" started.
+◇ Test "a left join renders LEFT JOIN with its constraint" started.
+◇ Test "a simple case compares its base with each when" started.
+◇ Test "intersect and except join two selects" started.
+◇ Test "a searched case renders each when and its else" started.
+◇ Test "group by and having render after the filter" started.
+◇ Test "a shared aggregate runs over a window" started.
+◇ Test "other values enter JSON unchanged" started.
+◇ Test "an intersection or difference with no rows on one side has no rows" started.
+◇ Test "a common table expression that reads itself is recursive" started.
+◇ Test "a window function is selectable" started.
+◇ Test "a partition renders before the ordering" started.
+◇ Test "the negation of an empty filter is a boolean" started.
+◇ Test "asc without null ordering renders only the direction" started.
+◇ Test "a boolean enters JSON through the dialect" started.
+◇ Test "distribution functions render their names" started.
+◇ Test "a test over a statement with no rows never renders an empty subquery" started.
+◇ Test "an empty specification renders an empty window" started.
+◇ Test "an ordering renders inside the window" started.
+◇ Test "ntile inlines its bucket count" started.
+◇ Test "a filter with no rows keeps having no rows when another filter is added" started.
+◇ Test "an optional mapped in a case tests for null in its condition" started.
+◇ Test "an exclusion renders after the frame" started.
+◇ Test "a zero offset is the current row" started.
+◇ Test "a common table expression over another table is not recursive" started.
+◇ Test "lag inlines its offset" started.
+◇ Test "first, last and nth values render their arguments" started.
+◇ Test "lead renders its offset" started.
+◇ Test "lag binds its default" started.
+◇ Test "several windows render in definition order" started.
+◇ Test "renders the standard unbounded limit" started.
+◇ Test "a single bound renders without between" started.
+◇ Test "rows between two bounds" started.
+◇ Test "range and groups frames render their unit" started.
+◇ Test "offsets render before their direction" started.
+◇ Test "a frame without ordering renders alone" started.
+◇ Test "a select defines a window that functions reference by name" started.
+◇ Test "an insert places its modifier after the verb" started.
+◇ Test "renders the unbounded limit as the dialect spells it" started.
+◇ Test "an update places its modifier after the verb" started.
+◇ Test "in binds each element" started.
+◇ Test "not in binds each element" started.
+◇ Test "not in an empty list is true" started.
+◇ Test "in an empty list is false, as SQL has no empty list" started.
+◇ Test "renders as the standard DEFAULT" started.
+◇ Test "is renders through the dialect" started.
+◇ Test "renders as the dialect spells it" started.
+✔ Test "an update answers with a computed value of each row" passed after 0.024 seconds.
+✔ Test "a delete answers with a computed value of each row" passed after 0.024 seconds.
+✔ Test "a snippet's marked text reads back as the snippet" passed after 0.029 seconds.
+✔ Test "a leading minus excludes" passed after 0.029 seconds.
+✔ Test "adjacent marks merge" passed after 0.029 seconds.
+✔ Test "OR joins two words into one group" passed after 0.029 seconds.
+✔ Test "punctuation around a word is dropped" passed after 0.029 seconds.
+✔ Test "nothing to match is no query" passed after 0.029 seconds.
+✔ Test "merging snippets unites the highlights of the same text" passed after 0.029 seconds.
+✔ Test "a snippet reads its marks" passed after 0.029 seconds.
+✔ Test "each word is a group" passed after 0.029 seconds.
+✔ Test "a text column that is no instant is corrupted data, not a type mismatch" passed after 0.029 seconds.
+✔ Test "A lifted read runs in a read scope and returns the body's value" passed after 0.029 seconds.
+✔ Test "the text is bounded" passed after 0.029 seconds.
+✔ Test "a text column that is no UUID is corrupted data, not a type mismatch" passed after 0.029 seconds.
+✔ Test "A lifted write runs in a write scope and throws the body's own error" passed after 0.029 seconds.
+✔ Test "A write as a failure throws the body's database error as that failure" passed after 0.029 seconds.
+✔ Test "A lifted write whose database fails throws the caller's failure made from the database's error" passed after 0.029 seconds.
+✔ Test "A read or a write as a failure whose database fails throws that failure made from the database's error" passed after 0.029 seconds.
+✔ Test "takes its memberwise defaults" passed after 0.029 seconds.
+✔ Test "A read as a failure returns the body's value, and throws the body's database error as that failure" passed after 0.029 seconds.
+✔ Test "A lifted read whose database fails throws the caller's failure made from the database's error" passed after 0.029 seconds.
+✔ Test "Items come in order, in slices of at most the chunk size" passed after 0.029 seconds.
+✔ Test "a leading OR is a word to drop" passed after 0.029 seconds.
+✔ Test "quoted text is a literal and keeps its spaces" passed after 0.029 seconds.
+✔ Test "A chunk size below one is one" passed after 0.029 seconds.
+✔ Test "The default chunk size is 500" passed after 0.029 seconds.
+✔ Test "No items means no call" passed after 0.029 seconds.
+✔ Test "takes every column by label" passed after 0.029 seconds.
+✔ Test "text that is not a timestamp is refused, and a missing value is missing" passed after 0.029 seconds.
+✔ Test "stored text decodes to the instant it was written from" passed after 0.029 seconds.
+✔ Test "It binds as the whole seconds since the Unix epoch, without the fraction" passed after 0.029 seconds.
+✔ Test "A missing value is missing, and text is no integer" passed after 0.029 seconds.
+✔ Test "it binds as the text a timestamp binding writes" passed after 0.029 seconds.
+✔ Test "counts in the width of its table and of its draft" passed after 0.029 seconds.
+✔ Test "A stored integer decodes to the instant at that second" passed after 0.028 seconds.
+✔ Test "binds the active case and nulls the others" passed after 0.028 seconds.
+✔ Test "filters on a case" passed after 0.029 seconds.
+✔ Test "decodes the case whose column is set" passed after 0.028 seconds.
+✔ Test "draws no rows as no results" passed after 0.028 seconds.
+✔ Test "draws what the drawing returns, in a cell and in a property" passed after 0.028 seconds.
+✔ Test "draws a struct row with one line per stored property" passed after 0.028 seconds.
+✔ Test "draws a thrown error as its description" passed after 0.028 seconds.
+✔ Test "draws a tuple row with one column per element" passed after 0.028 seconds.
+✔ Test "a table's count is the cardinal its engine reports" passed after 0.028 seconds.
+✔ Test "draws a bindable value without a description as the literal it binds as" passed after 0.028 seconds.
+✔ Test "fetching one of many rows decodes one row, in every form of one" passed after 0.028 seconds.
+✔ Test "select single column" passed after 0.028 seconds.
+✔ Test "select closure" passed after 0.028 seconds.
+✔ Test "single column" passed after 0.028 seconds.
+✔ Test "select selection rows" passed after 0.028 seconds.
+✔ Test "select order" passed after 0.028 seconds.
+✔ Test "An error from the body stops the batch" passed after 0.029 seconds.
+✔ Test "select order positional" passed after 0.028 seconds.
+✔ Test "selection rows" passed after 0.027 seconds.
+✔ Test "selection common table expression" passed after 0.027 seconds.
+✔ Test union() passed after 0.027 seconds.
+✔ Test "a negative count is the statement's decoding error, not a cardinal" passed after 0.028 seconds.
+✔ Test "insert select" passed after 0.027 seconds.
+✔ Test basics() passed after 0.027 seconds.
+✔ Test select() passed after 0.027 seconds.
+✔ Test "with assignments renders the update where" passed after 0.027 seconds.
+✔ Test "select mixed rows multi key order" passed after 0.027 seconds.
+✔ Test "select mixed rows" passed after 0.027 seconds.
+✔ Test "control flow" passed after 0.027 seconds.
+✔ Test "fails when rendered instead of trapping" passed after 0.027 seconds.
+✔ Test "select order key path" passed after 0.027 seconds.
+✔ Test "select mixed rows positional" passed after 0.027 seconds.
+✔ Test "select control flow selection rows" passed after 0.027 seconds.
+✔ Test "substr casts its offset and length to INTEGER, which a bound integer is not on PostgreSQL" passed after 0.027 seconds.
+✔ Test "a filtered select binds its values" passed after 0.027 seconds.
+✔ Test "mixed rows" passed after 0.027 seconds.
+✔ Test "an insert binds each given column of its draft" passed after 0.027 seconds.
+✔ Test "hasPrefix escapes the prefix and binds it with a trailing wildcard" passed after 0.027 seconds.
+✔ Test "asks the dialect to convert the operand, the precision and the result" passed after 0.027 seconds.
+✔ Test "like ignoring case lowers both sides in the standard" passed after 0.027 seconds.
+✔ Test "hasSuffix compares the last characters, counted from the length, and binds the suffix" passed after 0.027 seconds.
+✔ Test "renders the standard round" passed after 0.027 seconds.
+✔ Test "and with no rows makes the select empty" passed after 0.027 seconds.
+✔ Test "a direction and null ordering render after the expression" passed after 0.027 seconds.
+✔ Test "bind of a present optional binds its value" passed after 0.027 seconds.
+✔ Test "unscoped selects every row of the table" passed after 0.027 seconds.
+✔ Test "like matches with case through the standard LIKE" passed after 0.027 seconds.
+✔ Test "and with a filter adds its predicates" passed after 0.027 seconds.
+✔ Test "a left join renders LEFT JOIN with its constraint" passed after 0.027 seconds.
+✔ Test "distinct renders after SELECT" passed after 0.027 seconds.
+✔ Test "multiple rows" passed after 0.027 seconds.
+✔ Test "find filters on the primary key" passed after 0.027 seconds.
+✔ Test "a searched case renders each when and its else" passed after 0.027 seconds.
+✔ Test "a simple case compares its base with each when" passed after 0.027 seconds.
+✔ Test "group by and having render after the filter" passed after 0.027 seconds.
+✔ Test "other values enter JSON unchanged" passed after 0.027 seconds.
+✔ Test "an intersection or difference with no rows on one side has no rows" passed after 0.027 seconds.
+✔ Test "a shared aggregate runs over a window" passed after 0.027 seconds.
+✔ Test "bind of an absent optional binds NULL" passed after 0.027 seconds.
+✔ Test "a common table expression that reads itself is recursive" passed after 0.027 seconds.
+✔ Test "a window function is selectable" passed after 0.027 seconds.
+✔ Test "a partition renders before the ordering" passed after 0.027 seconds.
+✔ Test "the negation of an empty filter is a boolean" passed after 0.027 seconds.
+✔ Test "a boolean enters JSON through the dialect" passed after 0.027 seconds.
+✔ Test "asc without null ordering renders only the direction" passed after 0.027 seconds.
+✔ Test "distribution functions render their names" passed after 0.027 seconds.
+✔ Test "a test over a statement with no rows never renders an empty subquery" passed after 0.027 seconds.
+✔ Test "an empty specification renders an empty window" passed after 0.027 seconds.
+✔ Test "ntile inlines its bucket count" passed after 0.027 seconds.
+✔ Test "a filter with no rows keeps having no rows when another filter is added" passed after 0.027 seconds.
+✔ Test "an ordering renders inside the window" passed after 0.027 seconds.
+✔ Test "intersect and except join two selects" passed after 0.027 seconds.
+✔ Test "an exclusion renders after the frame" passed after 0.027 seconds.
+✔ Test "a common table expression over another table is not recursive" passed after 0.026 seconds.
+✔ Test "a zero offset is the current row" passed after 0.027 seconds.
+✔ Test "lag inlines its offset" passed after 0.026 seconds.
+✔ Test "lag binds its default" passed after 0.026 seconds.
+✔ Test "several windows render in definition order" passed after 0.026 seconds.
+✔ Test "lead renders its offset" passed after 0.026 seconds.
+✔ Test "like ignoring case renders as the dialect spells it" passed after 0.027 seconds.
+✔ Test "renders the standard unbounded limit" passed after 0.026 seconds.
+✔ Test "first, last and nth values render their arguments" passed after 0.027 seconds.
+✔ Test "rows between two bounds" passed after 0.026 seconds.
+✔ Test "offsets render before their direction" passed after 0.026 seconds.
+✔ Test "a frame without ordering renders alone" passed after 0.026 seconds.
+✔ Test "a single bound renders without between" passed after 0.026 seconds.
+✔ Test "range and groups frames render their unit" passed after 0.026 seconds.
+✔ Test "a select defines a window that functions reference by name" passed after 0.026 seconds.
+✔ Test "an update places its modifier after the verb" passed after 0.026 seconds.
+✔ Test "renders the unbounded limit as the dialect spells it" passed after 0.026 seconds.
+✔ Test "not in binds each element" passed after 0.026 seconds.
+✔ Test "not in an empty list is true" passed after 0.026 seconds.
+✔ Test "in an empty list is false, as SQL has no empty list" passed after 0.026 seconds.
+✔ Test "an insert places its modifier after the verb" passed after 0.027 seconds.
+✔ Test "an optional mapped in a case tests for null in its condition" passed after 0.027 seconds.
+✔ Test "renders as the standard DEFAULT" passed after 0.026 seconds.
+✔ Test "is renders through the dialect" passed after 0.025 seconds.
+✔ Test "renders as the dialect spells it" passed after 0.025 seconds.
+✔ Test "in binds each element" passed after 0.026 seconds.
+✔ Suite "Edge Case" passed after 0.034 seconds.
+✔ Suite Test passed after 0.034 seconds.
+✔ Suite "SQL.Search Tests" passed after 0.034 seconds.
+✔ Suite "A public draft" passed after 0.034 seconds.
+✔ Suite "Time.Instant.ISO8601Representation" passed after 0.034 seconds.
+✔ Suite Test passed after 0.034 seconds.
+✔ Suite Test passed after 0.034 seconds.
+✔ Suite "A column typed by its initializer" passed after 0.034 seconds.
+✔ Suite "The rows strategy" passed after 0.034 seconds.
+✔ Suite "An enum table" passed after 0.034 seconds.
+✔ Suite Unit passed after 0.034 seconds.
+✔ Suite "An update where without assignments" passed after 0.034 seconds.
+✔ Suite "Edge Case" passed after 0.034 seconds.
+✔ Suite "Rendering statements" passed after 0.034 seconds.
+✔ Suite Rounding passed after 0.034 seconds.
+✔ Suite "A select and a filter" passed after 0.034 seconds.
+✔ Suite "Matching text" passed after 0.034 seconds.
+✔ Suite "Ordering terms" passed after 0.034 seconds.
+✔ Suite "Binding in a fragment" passed after 0.034 seconds.
+✔ Suite "JSON encoding" passed after 0.034 seconds.
+✔ Suite "Statements that both engines accept" passed after 0.034 seconds.
+✔ Suite "Rendering builders" passed after 0.034 seconds.
+✔ Suite "Window aggregates" passed after 0.034 seconds.
+✔ Suite "Window ranking functions" passed after 0.034 seconds.
+✔ Suite "Window frame exclusions" passed after 0.034 seconds.
+✔ Suite "Window value functions" passed after 0.034 seconds.
+✔ Suite "Window frames" passed after 0.034 seconds.
+✔ Suite "An offset without a limit" passed after 0.034 seconds.
+✔ Suite "Named windows" passed after 0.034 seconds.
+✔ Suite "Statement modifiers" passed after 0.034 seconds.
+✔ Suite "Membership in a list" passed after 0.034 seconds.
+✔ Suite "SQL.Transaction Tests" passed after 0.035 seconds.
+✔ Suite "SQL.Query.Decoding.Row Tests" passed after 0.035 seconds.
+✔ Suite "An absent primary key" passed after 0.034 seconds.
+✔ Suite "Dialect keywords in statements" passed after 0.034 seconds.
+✔ Test "a query asks the engine whether it has a row" passed after 0.034 seconds.
+✔ Suite "Public Draft Tests" passed after 0.035 seconds.
+✔ Suite "Time.Instant.ISO8601Representation Tests" passed after 0.035 seconds.
+✔ Suite "Time.Instant.Seconds Tests" passed after 0.035 seconds.
+✔ Suite "Inferred Column Tests" passed after 0.035 seconds.
+✔ Suite "SQL.Batch Tests" passed after 0.035 seconds.
+✔ Suite "Rows Strategy Tests" passed after 0.035 seconds.
+✔ Suite "Fetching Tests" passed after 0.035 seconds.
+✔ Suite "Enum SQL.Table Tests" passed after 0.035 seconds.
+✔ Suite "Insert Tests" passed after 0.035 seconds.
+✔ Suite "Window Tests" passed after 0.035 seconds.
+✔ Suite "VALUES statements" passed after 0.035 seconds.
+✔ Suite "SQL Tests" passed after 0.035 seconds.
+✔ Suite "Values Tests" passed after 0.035 seconds.
+✔ Suite "Returning Tests" passed after 0.036 seconds.
+✔ Test run with 136 tests in 49 suites passed after 0.037 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Migrator Tests" started.
+◇ Suite "Reading the bookkeeping" started.
+◇ Suite "Locking migrations" started.
+◇ Suite "Migrating on a connection" started.
+◇ Suite "Migrating several schemas" started.
+◇ Suite "Migrating a database" started.
+◇ Suite "Registering migrations" started.
+◇ Test "applied reads every recorded name" started.
+◇ Test "a locked migration that renders other statements is a violation" started.
+◇ Test "record inserts the name in the caller's transaction" started.
+◇ Test "a migration that is not locked yet is a violation that gives the line to add" started.
+◇ Test "one transaction holds the bookkeeping table and every pending migration" started.
+◇ Test "a migrator agrees with its own lock" started.
+◇ Test "each migrator runs in the order given, with its own table" started.
+◇ Test "on a connection, every migrator runs inside the one transaction" started.
+◇ Test "a failing migration names itself and is not recorded" started.
+◇ Test "a failing migration stops the run and is not recorded" started.
+◇ Test "a failing migrator stops the ones after it" started.
+◇ Test "migrating before a name not registered is refused before the database is touched" started.
+◇ Test "applied migrations are skipped" started.
+◇ Test "a name registered twice is refused before the database is touched" started.
+◇ Test "the bookkeeping table comes first, then each migration is recorded" started.
+◇ Test "pending leaves out the applied ones, in order" started.
+◇ Test "a migrator that names its own table keeps its records there" started.
+◇ Test "migrations keep their registration order" started.
+◇ Test "migrating before a name runs only the migrations registered before it" started.
+✔ Test "applied reads every recorded name" passed after 0.006 seconds.
+✔ Test "record inserts the name in the caller's transaction" passed after 0.006 seconds.
+✔ Test "one transaction holds the bookkeeping table and every pending migration" passed after 0.006 seconds.
+✔ Test "a locked migration that renders other statements is a violation" passed after 0.006 seconds.
+✔ Test "a migration that is not locked yet is a violation that gives the line to add" passed after 0.006 seconds.
+✔ Test "a migrator agrees with its own lock" passed after 0.006 seconds.
+✔ Test "each migrator runs in the order given, with its own table" passed after 0.006 seconds.
+✔ Test "on a connection, every migrator runs inside the one transaction" passed after 0.006 seconds.
+✔ Test "applied migrations are skipped" passed after 0.006 seconds.
+✔ Test "a name registered twice is refused before the database is touched" passed after 0.006 seconds.
+✔ Test "a failing migration stops the run and is not recorded" passed after 0.006 seconds.
+✔ Test "migrating before a name not registered is refused before the database is touched" passed after 0.006 seconds.
+✔ Test "a migrator that names its own table keeps its records there" passed after 0.006 seconds.
+✔ Test "the bookkeeping table comes first, then each migration is recorded" passed after 0.006 seconds.
+✔ Test "pending leaves out the applied ones, in order" passed after 0.006 seconds.
+✔ Test "migrations keep their registration order" passed after 0.006 seconds.
+✔ Test "migrating before a name runs only the migrations registered before it" passed after 0.006 seconds.
+✔ Test "a failing migrator stops the ones after it" passed after 0.006 seconds.
+✔ Test "a failing migration names itself and is not recorded" passed after 0.006 seconds.
+✔ Suite "Reading the bookkeeping" passed after 0.007 seconds.
+✔ Suite "Migrating on a connection" passed after 0.007 seconds.
+✔ Suite "Locking migrations" passed after 0.007 seconds.
+✔ Suite "Migrating several schemas" passed after 0.007 seconds.
+✔ Suite "Migrating a database" passed after 0.007 seconds.
+✔ Suite "Registering migrations" passed after 0.007 seconds.
+✔ Suite "Migrator Tests" passed after 0.007 seconds.
+✔ Test run with 19 tests in 7 suites passed after 0.007 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "SQL Macros Tests" started.
+◇ Suite "SQL macro diagnostics" started.
+◇ Suite "Table macro diagnostics" started.
+◇ Suite "Table macro" started.
+◇ Test "sql without an argument is refused" started.
+◇ Test "an unknown argument of the table is refused" started.
+◇ Test "an unclosed delimiter warns" started.
+◇ Test "a bind inside a quoted string is refused" started.
+◇ Test "an enum column name that is not a non-empty string literal is refused" started.
+◇ Test "an unopened delimiter warns" started.
+◇ Test "a primary key on an enum column is refused" started.
+◇ Test "an unknown argument of an enum column is refused" started.
+◇ Test "a property with two bindings is refused" started.
+◇ Test "a schema that is not a non-empty string literal is refused" started.
+◇ Test "a generated enum column is refused" started.
+◇ Test "an enum without a case is refused" started.
+◇ Test "a table on a class is refused" started.
+◇ Test "a column name that is not a non-empty string literal is refused" started.
+◇ Test "a column representation that is not a type literal is refused" started.
+◇ Test "an enum case without a single associated value is refused" started.
+◇ Test "lazyInitializable on an enum column is refused" started.
+◇ Test "an unknown argument of a column is refused" started.
+◇ Test "a generated column declared with var is refused" started.
+◇ Test "lazyInitializable on an optional column warns that it has no effect" started.
+◇ Test "a table name that is not a non-empty string literal is refused" started.
+◇ Test "an ephemeral enum case is refused" started.
+◇ Test "a struct without a stored column is refused" started.
+◇ Test "an enum column representation that is not a type literal is refused" started.
+◇ Test "a second primary key is refused" started.
+◇ Test "a table and a selection on one type warn" started.
+◇ Test "a package draft infers literal and optional literal types" started.
+◇ Test "a public draft with an internal property keeps the implicit initializer" started.
+◇ Test "a draft column typed by its initializer measures its width through Self" started.
+◇ Test "a table names its columns through SQL module selectors" started.
+◇ Test "an internal draft keeps the implicit memberwise initializer" started.
+◇ Test "a draft with an unspellable property type keeps the implicit initializer" started.
+◇ Test "a package table without a draft gives its members package access" started.
+◇ Test "a public draft spells its memberwise initializer publicly" started.
+✔ Test "sql without an argument is refused" passed after 0.366 seconds.
+✔ Test "a bind inside a quoted string is refused" passed after 0.366 seconds.
+✔ Test "an unclosed delimiter warns" passed after 0.366 seconds.
+✔ Test "an unopened delimiter warns" passed after 0.366 seconds.
+✔ Test "an enum column name that is not a non-empty string literal is refused" passed after 0.366 seconds.
+✔ Test "a primary key on an enum column is refused" passed after 0.366 seconds.
+✔ Test "an unknown argument of an enum column is refused" passed after 0.386 seconds.
+✔ Test "an unknown argument of the table is refused" passed after 0.386 seconds.
+✔ Test "a property with two bindings is refused" passed after 0.608 seconds.
+✔ Test "a generated enum column is refused" passed after 0.694 seconds.
+✔ Test "a table on a class is refused" passed after 0.693 seconds.
+✔ Test "an enum without a case is refused" passed after 0.696 seconds.
+✔ Test "a column representation that is not a type literal is refused" passed after 0.695 seconds.
+✔ Test "a column name that is not a non-empty string literal is refused" passed after 0.696 seconds.
+✔ Test "an enum case without a single associated value is refused" passed after 0.696 seconds.
+✔ Test "a schema that is not a non-empty string literal is refused" passed after 0.696 seconds.
+✔ Test "lazyInitializable on an enum column is refused" passed after 0.696 seconds.
+✔ Test "a generated column declared with var is refused" passed after 0.696 seconds.
+✔ Test "an unknown argument of a column is refused" passed after 0.696 seconds.
+✔ Test "lazyInitializable on an optional column warns that it has no effect" passed after 0.696 seconds.
+✔ Test "a struct without a stored column is refused" passed after 0.696 seconds.
+✔ Test "an enum column representation that is not a type literal is refused" passed after 0.696 seconds.
+✔ Test "a second primary key is refused" passed after 0.696 seconds.
+✔ Test "an ephemeral enum case is refused" passed after 0.696 seconds.
+✔ Test "a table name that is not a non-empty string literal is refused" passed after 0.696 seconds.
+✔ Test "a table and a selection on one type warn" passed after 0.696 seconds.
+✔ Test "a public draft with an internal property keeps the implicit initializer" passed after 0.538 seconds.
+✔ Test "a draft column typed by its initializer measures its width through Self" passed after 0.538 seconds.
+✔ Test "a package draft infers literal and optional literal types" passed after 0.605 seconds.
+✔ Test "a table names its columns through SQL module selectors" passed after 0.538 seconds.
+✔ Test "a package table without a draft gives its members package access" passed after 0.529 seconds.
+✔ Test "an internal draft keeps the implicit memberwise initializer" passed after 0.538 seconds.
+✔ Suite "SQL macro diagnostics" passed after 0.697 seconds.
+✔ Suite "Table macro diagnostics" passed after 0.697 seconds.
+✔ Test "a draft with an unspellable property type keeps the implicit initializer" passed after 0.575 seconds.
+✔ Test "a public draft spells its memberwise initializer publicly" passed after 0.712 seconds.
+✔ Suite "Table macro" passed after 0.894 seconds.
+✔ Suite "SQL Macros Tests" passed after 0.895 seconds.
+✔ Test run with 34 tests in 4 suites passed after 0.895 seconds.
