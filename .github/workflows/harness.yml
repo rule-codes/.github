@@ -60,7 +60,7 @@ env:
   # The site of the instance that runs census: census reads its hook and its inventory there.
   CENSUS_SITE: https://rule.codes
   # The toolchain whose swift-format rule's source policy pins by hash, as the sweep's lint uses it.
-  SWIFT_IMAGE: "swift:6.4.2-noble"
+  SWIFT_IMAGE: "mirror.gcr.io/library/swift:6.4.2-noble"
 
 jobs:
   heads:
@@ -140,7 +140,7 @@ jobs:
           git init -q rule && git -C rule fetch -q --depth 1 https://github.com/rule-codes/rule "${{ needs.heads.outputs.rule }}"
           git -C rule checkout -q FETCH_HEAD
           mkdir -p out
-          docker run --rm -v "$PWD:/w" -w /w/rule swift:6.4-noble bash -c '
+          docker run --rm -v "$PWD:/w" -w /w/rule mirror.gcr.io/library/swift:6.4-noble bash -c '
             apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
             swift build -c release --product rule --static-swift-stdlib && cp "$(swift build -c release --show-bin-path)/rule" /w/out/rule'
       - name: Keep rule
@@ -363,6 +363,6 @@ jobs:
         env:
           CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
         run: |
-          docker run --rm -v "$PWD:/w" -w /w -e CENSUS_READING_SECRET -e CENSUS_SITE swift:6.4 bash -c '
+          docker run --rm -v "$PWD:/w" -w /w -e CENSUS_READING_SECRET -e CENSUS_SITE mirror.gcr.io/library/swift:6.4 bash -c '
             apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
             out/census post --kind harness work/sweeps/harness/${{ inputs.tool }}/*-${{ github.run_id }}.json'

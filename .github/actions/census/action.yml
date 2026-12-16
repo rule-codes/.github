@@ -5,7 +5,7 @@ description: The census command built from rule-codes/census's head, at out/cens
 inputs:
   image:
     description: The Swift image the command is built and run in.
-    default: "swift:6.4"
+    default: "mirror.gcr.io/library/swift:6.4"
 outputs:
   sha:
     description: The commit of census it was built from.

@@ -70,10 +70,10 @@ env:
   CENSUS_SITE: https://rule.codes
   XCODE_VERSION: "27.2"
   # The image linux-default builds in: the one the composed Linux sweep (sweep.yml) builds in.
-  SWIFT_IMAGE: "swift:6.4"
+  SWIFT_IMAGE: "mirror.gcr.io/library/swift:6.4"
   # A Swift main nightly (nightly-main-noble of 3 December 2026). The older pin, the old Embedded job's, asserts in
   # IRGen on a generic ~Copyable deinit in an enum payload (rule-codes/toolchain-issues), which main has fixed.
-  EMBEDDED_IMAGE: swiftlang/swift@sha256:0b99a1af4bca83951e44c0939e77d3e44d2390177dc950374113fdd9e50707d9
+  EMBEDDED_IMAGE: mirror.gcr.io/swiftlang/swift@sha256:0b99a1af4bca83951e44c0939e77d3e44d2390177dc950374113fdd9e50707d9
 
 jobs:
   heads:
@@ -336,7 +336,7 @@ jobs:
       matrix:
         part: ${{ fromJSON(needs.heads.outputs.parts) }}
     runs-on: ubuntu-latest
-    container: swiftlang/swift@sha256:0b99a1af4bca83951e44c0939e77d3e44d2390177dc950374113fdd9e50707d9
+    container: mirror.gcr.io/swiftlang/swift@sha256:0b99a1af4bca83951e44c0939e77d3e44d2390177dc950374113fdd9e50707d9
     timeout-minutes: 80
     steps:
       - name: Tools
@@ -493,7 +493,7 @@ jobs:
           [ "$PROBE" = true ] && flags+=(--probe)
           # The summary is made here, so the runner can read what the container writes into it.
           touch summary.md
-          docker run --rm -v "$PWD:/w" -w /w -e GH_TOKEN -e GITHUB_STEP_SUMMARY=/w/summary.md swift:6.4 bash -c '
+          docker run --rm -v "$PWD:/w" -w /w -e GH_TOKEN -e GITHUB_STEP_SUMMARY=/w/summary.md mirror.gcr.io/library/swift:6.4 bash -c '
             apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
             out/census record --platform "$0" --work work --sweeps work/sweeps --run "$1" --started "$2" --rule "$3" "${@:4}"
             chmod -R a+rwX work/sweeps' \
@@ -523,6 +523,6 @@ jobs:
         env:
           CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
         run: |
-          docker run --rm -v "$PWD:/w" -w /w -e CENSUS_READING_SECRET -e CENSUS_SITE swift:6.4 bash -c '
+          docker run --rm -v "$PWD:/w" -w /w -e CENSUS_READING_SECRET -e CENSUS_SITE mirror.gcr.io/library/swift:6.4 bash -c '
             apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
             out/census post --kind sweep work/sweeps/records/*/*-${{ github.run_id }}.json'

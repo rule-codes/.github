@@ -27,7 +27,7 @@ permissions:
 env:
   # The site of the instance that runs census: census reads its hook and its inventory there.
   CENSUS_SITE: https://rule.codes
-  SWIFT_IMAGE: "swift:6.4"
+  SWIFT_IMAGE: "mirror.gcr.io/library/swift:6.4"
 
 jobs:
   heads:

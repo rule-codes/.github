@@ -35,7 +35,7 @@ permissions:
 env:
   # The site of the instance that runs census: census reads its hook and its inventory there.
   CENSUS_SITE: https://rule.codes
-  SWIFT_IMAGE: "swift:6.4"
+  SWIFT_IMAGE: "mirror.gcr.io/library/swift:6.4"
   CENSUS: https://rule.codes/hooks/census
   # The day the token in the secret FORKS_ISSUE_TOKEN expires. A renewal sets the secret anew and moves this date.
   FORKS_ISSUE_TOKEN_EXPIRES: "2027-12-12"

@@ -103,7 +103,7 @@ env:
   # The site of the instance that runs census: census reads its hook and its inventory there.
   CENSUS_SITE: https://rule.codes
   XCODE_VERSION: "27.2"
-  SWIFT_IMAGE: "swift:6.4"
+  SWIFT_IMAGE: "mirror.gcr.io/library/swift:6.4"
 
 jobs:
   heads:
@@ -296,7 +296,7 @@ jobs:
           jq -c --arg kind "${{ inputs.platform }}" --arg started "${{ needs.heads.outputs.started }}" \
             --arg run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
             '{kind: $kind, run: $run, started: $started, parts: [.parts[] | {id, tested}]}' work/plan.json > work/plan-post.json
-          docker run --rm -v "$PWD:/w" -w /w -e CENSUS_READING_SECRET -e CENSUS_SITE swift:6.4 bash -c '
+          docker run --rm -v "$PWD:/w" -w /w -e CENSUS_READING_SECRET -e CENSUS_SITE mirror.gcr.io/library/swift:6.4 bash -c '
             apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
             out/census post --kind plan work/plan-post.json'
 
@@ -328,7 +328,7 @@ jobs:
           mkdir -p out
           if [ "${{ inputs.os }}" = linux ]; then
             # On the oldest image a Linux job runs it in (noble, the lint's), with the standard library inside it.
-            docker run --rm -v "$PWD:/w" -w /w/rule swift:6.4-noble bash -c '
+            docker run --rm -v "$PWD:/w" -w /w/rule mirror.gcr.io/library/swift:6.4-noble bash -c '
               apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
               swift --version && swift build -c release --product rule --static-swift-stdlib && cp "$(swift build -c release --show-bin-path)/rule" /w/out/rule'
           else
@@ -353,7 +353,7 @@ jobs:
       - if: inputs.os == 'linux' && inputs.checks
         uses: ./self/.github/actions/census
         with:
-          image: swift:6.4-noble
+          image: mirror.gcr.io/library/swift:6.4-noble
       - if: inputs.os == 'linux' && inputs.checks
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
@@ -454,7 +454,7 @@ jobs:
         shard: ${{ fromJSON(needs.heads.outputs.lint || '[]') }}
     runs-on: ubuntu-latest
     # The toolchain whose swift-format rule's source policy pins by hash: swift-6.4.2-RELEASE for ubuntu24.04.
-    container: swift:6.4.2-noble
+    container: mirror.gcr.io/library/swift:6.4.2-noble
     timeout-minutes: 300
     env:
       # rule reads each commit's parent through `gh api`, and fetches SwiftLint with curl and unzip.
@@ -511,7 +511,7 @@ jobs:
         shard: ${{ fromJSON(needs.heads.outputs.checks || '[]') }}
     runs-on: ubuntu-latest
     # The image the parts test in, on noble, where rule was built.
-    container: swift:6.4-noble
+    container: mirror.gcr.io/library/swift:6.4-noble
     timeout-minutes: 340
     env:
       # The repository rules read the repository through `gh api`.
@@ -661,7 +661,7 @@ jobs:
         run: |
           only=()
           for n in ${{ inputs.only }}; do only+=(--only "$n"); done
-          docker run --rm -v "$PWD:/w" -w /w -e GH_TOKEN swift:6.4 bash -c '
+          docker run --rm -v "$PWD:/w" -w /w -e GH_TOKEN mirror.gcr.io/library/swift:6.4 bash -c '
             apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
             out/census settings --work work --owner "$0" --slice "$1" --slices "$2" "${@:3}"
             chmod a+rw work/settings-1.jsonl' \
@@ -723,7 +723,7 @@ jobs:
         shard: ${{ fromJSON(needs.heads.outputs.hidden || '[]') }}
     runs-on: ubuntu-latest
     # The image the parts test in, on noble, where rule was built.
-    container: swift:6.4-noble
+    container: mirror.gcr.io/library/swift:6.4-noble
     timeout-minutes: 340
     steps:
       - name: Tools
@@ -859,7 +859,7 @@ jobs:
           [ "$NARROW" = true ] && flags+=(--narrow)
           # The summary is made here, so the runner can read what the container writes into it.
           touch summary.md
-          docker run --rm -v "$PWD:/w" -w /w -e GH_TOKEN -e GITHUB_STEP_SUMMARY=/w/summary.md swift:6.4 bash -c '
+          docker run --rm -v "$PWD:/w" -w /w -e GH_TOKEN -e GITHUB_STEP_SUMMARY=/w/summary.md mirror.gcr.io/library/swift:6.4 bash -c '
             apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
             out/census record --platform "$0" --work work --sweeps work/sweeps --run "$1" --started "$2" --rule "$3" "${@:4}"
             chmod -R a+rwX work/sweeps' \
@@ -892,6 +892,6 @@ jobs:
         env:
           CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
         run: |
-          docker run --rm -v "$PWD:/w" -w /w -e CENSUS_READING_SECRET -e CENSUS_SITE swift:6.4 bash -c '
+          docker run --rm -v "$PWD:/w" -w /w -e CENSUS_READING_SECRET -e CENSUS_SITE mirror.gcr.io/library/swift:6.4 bash -c '
             apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
             sweep/post.sh work/sweeps/records/*/*-${{ github.run_id }}.json'

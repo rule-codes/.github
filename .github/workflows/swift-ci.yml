@@ -18,7 +18,9 @@ jobs:
     name: Build · Linux
     if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
-    container: swift:6.4
+    # Images come from mirror.gcr.io, Google's mirror of Docker Hub: on 16 December 2026 Docker Hub refused
+    # pulls from GitHub's runners ("too many failed login attempts"), and every workflow that pulled from it failed.
+    container: mirror.gcr.io/library/swift:6.4
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
