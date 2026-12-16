@@ -1,14 +1,21 @@
 #!/usr/bin/env bash
-# Posts sweep records to rule.codes with `census post --strict`, one record at a time, oldest first as given, and
+# Posts records to rule.codes with `census post --strict`, one record at a time, oldest first as given, and
 # tries a record again while rule.codes does not take it: after a timeout, a refused connection, 401, 429 or a 5xx.
 # Another refusal (400, 403, 404, 413, ...) is rule.codes' answer and is not tried again. It fails after the last
 # try of a record and says how to post the records it missed again.
 #
-#   sweep/post.sh <record>...
+#   sweep/post.sh [--kind <kind>] <record>...
 #
+# The kind is sweep when not given; the Reports job posts interface, coverage and conformances with it.
 # CENSUS is the command (out/census when not set). POST_WAITS are the seconds waited before each next try; the
 # default makes six tries over ten and a half minutes. POST_TIMEOUT is the most seconds one try may take.
 set -uo pipefail
+
+kind=sweep
+if [ "${1:-}" = --kind ]; then
+    kind=$2
+    shift 2
+fi
 
 census=${CENSUS:-out/census}
 read -r -a waits <<< "${POST_WAITS:-30 60 120 180 240}"
@@ -18,7 +25,7 @@ missed=()
 
 for record in "$@"; do
     for ((try = 1; try <= tries; try++)); do
-        output=$(timeout "$limit" "$census" post --kind sweep --strict "$record" 2>&1)
+        output=$(timeout "$limit" "$census" post --kind "$kind" --strict "$record" 2>&1)
         status=$?
         echo "$output"
         [ "$status" -eq 0 ] && break
@@ -43,6 +50,10 @@ done
 
 [ ${#missed[@]} -eq 0 ] && exit 0
 for record in "${missed[@]}"; do
+    if [ "$kind" != sweep ]; then
+        echo "::error::rule.codes did not take $record; the next sweep reads it again"
+        continue
+    fi
     # The workflow sweep-post takes a glob under records/ on the branch sweeps.
     glob=${record##*/records/}
     echo "::error::rule.codes did not take $record. Post it again with the workflow sweep-post: gh workflow run sweep-post.yml --repo rule-codes/.github --field records='$glob'"
