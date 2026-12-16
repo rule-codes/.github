@@ -1,0 +1,106 @@
+name: server-static
+
+# The server of rule.codes (rule-works/rule-codes-host) built for static Linux (musl) at the newest heads of every
+# package it uses, with the SDK and the architecture its release builds with (rule-codes/release,
+# Release.Server.ruleCodesHost). A package can build with glibc and fail with musl; this build shows that after the
+# push, not at a server release. A red build names each package that fails.
+#
+# It builds the server's own graph, so one build covers every package the server uses, with the traits the server
+# takes. It does not run in each package's CI: that would be a second Linux job on every push of every repository, it
+# would build a package without the traits the server enables, and it would turn packages red that the server never
+# uses. census's run starts it after it read a moved head, as it starts the sweeps.
+#
+# Some repositories of the server's graph are private: the server, rule-works/rule.codes, rule-works/coordination and
+# rule-codes/identity. The secret SERVER_READING_TOKEN reads them: a token that reads the contents of the private
+# repositories of rule-works and rule-codes.
+
+on:
+  workflow_dispatch:
+    inputs:
+      census:
+        description: Started by census's run, which read a moved head.
+        type: boolean
+        default: false
+      at:
+        description: Build these packages at these commits (package@commit, separated by spaces), such as iso-9945@b1ff0c4.
+        type: string
+        default: ""
+
+# A newer start builds newer heads; a build at given commits is never stopped by one at the heads.
+concurrency:
+  group: server-static-${{ inputs.at || 'heads' }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash -euo pipefail {0}
+
+permissions:
+  contents: read
+
+env:
+  SERVER: rule-works/rule-codes-host
+  PRODUCT: rule-codes-host
+  # The values of Release.Server.ruleCodesHost: a static SDK matches its compiler's version exactly.
+  SWIFT_IMAGE: "swift:6.4.2-noble"
+  SDK: swift-6.4.2-RELEASE_static-linux-0.1.0
+  SDK_BUNDLE: https://download.swift.org/swift-6.4.2-release/static-sdk/swift-6.4.2-RELEASE/swift-6.4.2-RELEASE_static-linux-0.1.0.artifactbundle.tar.gz
+  SDK_CHECKSUM: 3786b179936d9cc9e266dd506bd1654176358d7b25288e243359f4d17cc4dc5a
+  TRIPLE: x86_64-swift-linux-musl
+
+jobs:
+  build:
+    name: Build · static Linux
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Take the server
+        env:
+          SERVER_READING_TOKEN: ${{ secrets.SERVER_READING_TOKEN }}
+        run: |
+          if [ -z "$SERVER_READING_TOKEN" ]; then
+            echo "::error::The secret SERVER_READING_TOKEN is not set, so the private repositories of the server's graph cannot be read."
+            exit 1
+          fi
+          # SwiftPM clones with git, so git reads every repository of the graph with the token.
+          git config --global url."https://x-access-token:${SERVER_READING_TOKEN}@github.com/".insteadOf "https://github.com/"
+          cp ~/.gitconfig gitconfig
+          git clone --depth 1 "https://github.com/$SERVER" server
+          echo "Server at $(git -C server rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Build at the newest heads
+        env:
+          AT: ${{ inputs.at }}
+        run: |
+          docker run --rm -v "$PWD:/w" -w /w/server -v "$PWD/gitconfig:/root/.gitconfig:ro" \
+            -e SDK -e SDK_BUNDLE -e SDK_CHECKSUM -e TRIPLE -e PRODUCT -e AT "$SWIFT_IMAGE" bash -euo pipefail -c '
+            swift --version
+            swift sdk install "$SDK_BUNDLE" --checksum "$SDK_CHECKSUM" > /dev/null
+            # The server keeps the pins of its last release; this build takes the newest head of each package.
+            rm -f Package.resolved
+            swift package resolve
+            for pin in $AT; do swift package edit "${pin%@*}" --revision "${pin#*@}"; done
+            {
+              echo "| Package | Revision |"; echo "|---|---|"
+              for dir in .build/checkouts/* Packages/*; do
+                [ -d "$dir/.git" ] || [ -f "$dir/.git" ] || continue
+                echo "| ${dir##*/} | $(git -C "$dir" rev-parse --short HEAD) |"
+              done
+            } > /w/heads.md
+            swift build -c release --swift-sdk "$TRIPLE" --product "$PRODUCT" 2>&1 | tee /w/build.log
+          ' && built=1 || built=0
+          # Each package with an error in its files, by the folder SwiftPM keeps it in; the server's own files are its own.
+          # A diagnostic starts with its file; colours are taken out first.
+          sed -E 's/\x1b\[[0-9;]*m//g' build.log > plain.log
+          grep -E "^/w/server/[^:]+:[0-9]+:[0-9]+: error:" plain.log | cut -d: -f1 \
+            | sed -E "s#^/w/server/(\.build/checkouts|Packages)/([^/]+)/.*#\\2#; s#^/w/server/.*#rule-codes-host#" | sort -u > failed.txt || true
+          {
+            echo "## The server for static Linux ($TRIPLE, $SDK)"
+            if [ "$built" = 1 ]; then echo "Green."; else
+              echo "Red. Packages that fail:"; sed 's/^/- /' failed.txt
+              [ -s failed.txt ] || echo "- none named in an error; see the log"
+              echo; echo '```'; grep -E ": error:" plain.log | sed 's#/w/server/##' | sort -u | head -40; echo '```'
+            fi
+            echo; echo "<details><summary>Heads built</summary>"; echo; cat heads.md; echo "</details>"
+          } >> "$GITHUB_STEP_SUMMARY"
+          for name in $(cat failed.txt); do echo "::error title=static Linux::$name does not build for $TRIPLE"; done
+          [ "$built" = 1 ]

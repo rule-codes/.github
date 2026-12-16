@@ -136,7 +136,7 @@ jobs:
             out/census post --kind reading --census "$CENSUS" work/documents/reading-*.json'
 
   # Each sweep keeps its own rules (one at a time, every N hours, its window, only, force, relint); census set tells it
-  # that census's run started it.
+  # that census's run started it. server-static builds the server for static Linux at the newest heads.
   sweeps:
     name: Start the sweeps
     needs: [read, place]
@@ -151,7 +151,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           echo "${{ needs.read.outputs.moved }} repositories moved"
-          for workflow in sweep-linux sweep-linux-default sweep-linux-release sweep-macos sweep-windows sweep-embedded; do
+          for workflow in sweep-linux sweep-linux-default sweep-linux-release sweep-macos sweep-windows sweep-embedded server-static; do
             gh api -X POST "repos/${{ github.repository }}/actions/workflows/$workflow.yml/dispatches" \
               -f ref="${{ github.ref_name }}" -f 'inputs[census]=true'
             echo "started $workflow"
