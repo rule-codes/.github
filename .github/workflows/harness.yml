@@ -60,7 +60,7 @@ env:
   # The site of the instance that runs census: census reads its hook and its inventory there.
   CENSUS_SITE: https://rule.codes
   # The toolchain whose swift-format rule's source policy pins by hash, as the sweep's lint uses it.
-  SWIFT_IMAGE: "mirror.gcr.io/library/swift:6.4.2-noble"
+  SWIFT_IMAGE: "mirror.gcr.io/library/swift:6.4.4-noble"
 
 jobs:
   heads:

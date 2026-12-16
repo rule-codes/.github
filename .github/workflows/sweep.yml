@@ -453,8 +453,8 @@ jobs:
       matrix:
         shard: ${{ fromJSON(needs.heads.outputs.lint || '[]') }}
     runs-on: ubuntu-latest
-    # The toolchain whose swift-format rule's source policy pins by hash: swift-6.4.2-RELEASE for ubuntu24.04.
-    container: mirror.gcr.io/library/swift:6.4.2-noble
+    # The toolchain whose swift-format rule's source policy pins by hash: swift-6.4.4-RELEASE for ubuntu24.04.
+    container: mirror.gcr.io/library/swift:6.4.4-noble
     timeout-minutes: 300
     env:
       # rule reads each commit's parent through `gh api`, and fetches SwiftLint with curl and unzip.
