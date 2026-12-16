@@ -1,10 +1,9 @@
 name: macos
 
 # One task on a public package on GitHub's hosted macOS runner (Xcode 27.2), started by hand or by a Claude session
-# (workflow_dispatch), never by a push. These are the package tasks that ran on the self-hosted Mac runner before;
-# the Mac now keeps only what this runner cannot do (coenttb/mac-runner#3). Every run commits what it found to
-# results/<run number>/ on the branch `macos` of this repository, since a cloud session cannot download job logs.
-# Its results are public: a run names public packages only.
+# (workflow_dispatch), never by a push. These are the package tasks that ran on a self-hosted Mac runner before.
+# Every run commits what it found to results/<run number>/ on the branch `macos` of this repository, since a cloud
+# session cannot download job logs. Its results are public: a run names public packages only.
 #
 #   probe          toolchain facts of the runner
 #   pkg            `swift test` on `only`: owner/repo, owner/repo@branch (or a tag) or owner/repo@commit, optionally
