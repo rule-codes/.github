@@ -46,7 +46,7 @@ jobs:
       os: linux
       budget: 12000
       configuration: release
-      untested: space numeric sqlite
+      untested: numeric sqlite
       untraited: numeric
       only: ${{ inputs.only || '' }}
       force: ${{ inputs.force || false }}
