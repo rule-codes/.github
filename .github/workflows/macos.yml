@@ -1,0 +1,130 @@
+name: macos
+
+# One task on a public package on GitHub's hosted macOS runner (Xcode 27.2), started by hand or by a Claude session
+# (workflow_dispatch), never by a push. These are the package tasks that ran on the self-hosted Mac runner before;
+# the Mac now keeps only what this runner cannot do (coenttb/mac-runner#3). Every run commits what it found to
+# results/<run number>/ on the branch `macos` of this repository, since a cloud session cannot download job logs.
+# Its results are public: a run names public packages only.
+#
+#   probe          toolchain facts of the runner
+#   pkg            `swift test` on `only`: owner/repo, owner/repo@branch (or a tag) or owner/repo@commit, optionally
+#                  followed by arguments for swift test, e.g. `rule-codes/postgresql --traits PostgresNIO`
+#   rule-source    `rule codes ci -- source`, strict, on `only` (owner/repo[@ref]), with rule from rule-codes/rule's main
+#   fork-surface   `rule codes fork surface` on the forks in `only` (owner/repo[@ref] ...), each given `rule codes lint
+#                  --fix` first; nothing is pushed
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: The task.
+        type: choice
+        options: [probe, pkg, rule-source, fork-surface]
+        default: pkg
+      only:
+        description: "pkg and rule-source: owner/repo[@ref]; pkg may add arguments for swift test; fork-surface: owner/repo[@ref] ..."
+        type: string
+        default: ""
+
+defaults:
+  run:
+    shell: bash -uo pipefail {0}
+
+permissions:
+  contents: write
+
+env:
+  XCODE_VERSION: "27.2"
+
+jobs:
+  run:
+    name: ${{ inputs.task }} ${{ inputs.only }}
+    runs-on: xcode-27
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: self
+          persist-credentials: false
+
+      - name: Xcode
+        run: |
+          sudo xcode-select -s "/Applications/Xcode_${XCODE_VERSION}.app"
+          W="$RUNNER_TEMP/w"; mkdir -p "$W/out" "$W/src"; echo "W=$W" >> "$GITHUB_ENV"
+          echo "rule=$(git ls-remote https://github.com/rule-codes/rule HEAD | cut -f1)" >> "$GITHUB_ENV"
+
+      # A release build of rule is kept for each commit of rule, so a run builds it only after rule moved.
+      - name: Take rule built from its head
+        id: kept
+        if: inputs.task == 'rule-source' || inputs.task == 'fork-surface'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: tool/rule
+          key: rule-release-macos-${{ env.rule }}
+      - name: Build rule
+        if: (inputs.task == 'rule-source' || inputs.task == 'fork-surface') && steps.kept.outputs.cache-hit != 'true'
+        run: |
+          set -e
+          git init -q rule && git -C rule fetch -q --depth 1 https://github.com/rule-codes/rule "$rule"
+          git -C rule checkout -q FETCH_HEAD
+          (cd rule && swift build -c release --product rule)
+          mkdir -p tool && cp "$(cd rule && swift build -c release --show-bin-path)/rule" tool/rule
+      - name: Keep rule
+        if: (inputs.task == 'rule-source' || inputs.task == 'fork-surface') && steps.kept.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: tool/rule
+          key: rule-release-macos-${{ env.rule }}
+
+      - name: Run
+        env:
+          TASK: ${{ inputs.task }}
+          ONLY: ${{ inputs.only }}
+        run: |
+          L="$W/log.txt"
+          case "$TASK" in
+            probe)
+              { sw_vers; xcodebuild -version; swift --version; sysctl -n hw.ncpu hw.memsize; df -h "$W"; } > "$L" 2>&1 ;;
+            pkg)
+              # Words after owner/repo go to swift test.
+              only="$ONLY" targs=""; case "$only" in *" "*) targs="${only#* }"; only="${only%% *}" ;; esac
+              name="${only%%@*}"; name="${name#*/}"; P="$W/src/$name"
+              { self/macos/clone.sh "$only" "$P" && (cd "$P" && swift package update && swift test $targs); } > "$L" 2>&1 ;;
+            rule-source)
+              echo "rule-codes/rule ${rule:0:7}" > "$W/out/rule.txt"
+              self/macos/rule-source.sh "$PWD/tool/rule" "$W" > "$L" 2>&1 ;;
+            fork-surface)
+              echo "rule-codes/rule ${rule:0:7}" > "$W/out/rule.txt"
+              self/macos/fork-surface.sh "$PWD/tool/rule" "$W" > "$L" 2>&1 ;;
+          esac
+          status=$?
+          sed -E 's/\x1b\[[0-9;]*m//g' "$L" > "$L.plain"
+          # The build and test tasks keep their last 400 lines, the reporting tasks their whole log.
+          case "$TASK" in pkg) tail -400 "$L.plain" > "$W/out/log-tail.txt" ;; *) cp "$L.plain" "$W/out/log.txt" ;; esac
+          [ $status -ne 0 ] && grep -E '^/.*:[0-9]+:[0-9]+: error: ' "$L.plain" | sed -E "s#^$W/src/##" | sort -u > "$W/out/errors.txt"
+          [ -s "$W/out/errors.txt" ] || rm -f "$W/out/errors.txt"
+          { echo "===== SUMMARY ($TASK $ONLY, exit $status) ====="
+          grep -E 'error: .*(not found|could not|failed to)|Test run with|Executed [0-9]+ tests|^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+ [0-9a-f]+$|^lint --fix on |^clone failed: |^  fatal: |^rule codes (ci source|fork surface) exit|(✘|􀢄) +Test .* (failed|issue)' "$L.plain" | sort -u | head -30
+          echo "----- error lines -----"
+          grep -E '(^|[^a-z])error: ' "$L.plain" | cut -c1-300 | sort -u | tail -15
+          } | tee "$W/out/summary.txt"
+          exit $status
+
+      # The results go to the branch `macos`; a push that loses a race fetches the branch again and commits anew.
+      - name: Results
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -d "$W/out" ] && [ -n "$(ls -A "$W/out")" ] || exit 0
+          d="results/${{ github.run_number }}"; [ "${{ github.run_attempt }}" = 1 ] || d="$d-${{ github.run_attempt }}"
+          git init -q res && cd res
+          git config user.name rule-codes-macos; git config user.email rule-codes-macos@users.noreply.github.com
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
+          for i in 1 2 3 4; do
+            if git fetch -q --depth 1 origin macos; then git checkout -q -B macos FETCH_HEAD; else git checkout -q --orphan macos; fi
+            rm -rf "$d"; mkdir -p "$d"; cp -R "$W/out/." "$d/"; git add "$d"
+            git commit -q -m "Results of run ${d#results/} (${{ inputs.task }})." && git push -q origin HEAD:macos && exit 0
+            sleep $((i * 3))
+          done
+          echo "results were not pushed"; exit 1
