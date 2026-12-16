@@ -26,10 +26,11 @@ on:
         type: string
         default: ""
 
-# A newer start builds newer heads; a build at given commits is never stopped by one at the heads.
+# A build takes about 20 minutes and census starts one after each moved head, which comes more often: a newer start
+# that stopped the running build would let no build end. So a running build ends, and only the newest start waits.
 concurrency:
   group: server-static-${{ inputs.at || 'heads' }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 defaults:
   run:
