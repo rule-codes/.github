@@ -69,7 +69,8 @@ for p in $pkgs; do
 done
 if [ -n "${missing// }" ]; then
   echo "Installing system dev-packages:$missing" >&2
-  apt-get update -qq >&2
+  # A mirror can be mid-sync ("File has unexpected size ... Mirror sync in progress?"): try the update three times.
+  for try in 1 2 3; do apt-get update -qq >&2 && break; [ $try = 3 ] && exit 100; sleep 20; done
   apt-get install -qq -y $missing >&2
 fi
 echo "${pkgs% }"
