@@ -393,6 +393,8 @@ jobs:
         part: ${{ fromJSON(needs.heads.outputs.parts) }}
     runs-on: ${{ inputs.os == 'linux' && 'ubuntu-latest' || 'xcode-27' }}
     # A part ends after 60 minutes (--deadline) and still writes its results; what it did not reach is notrun.
+    # A build or test that writes no output for 15 minutes (--silence) is stopped: a repository whose tests hang
+    # is red, its detail naming the last test that started, and the part goes on with the rest.
     timeout-minutes: 80
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -417,7 +419,7 @@ jobs:
           fi
       - name: Build and test
         run: |
-          flags=(--platform "${{ inputs.platform }}" --configuration "${{ inputs.configuration }}" --deadline 3600)
+          flags=(--platform "${{ inputs.platform }}" --configuration "${{ inputs.configuration }}" --deadline 3600 --silence 900)
           for n in ${{ inputs.untested }}; do flags+=(--without-tests "$n"); done
           for n in ${{ inputs.untraited }}; do flags+=(--without-traits "$n"); done
           [ "${{ inputs.traits }}" = default ] && flags+=(--default-traits)
