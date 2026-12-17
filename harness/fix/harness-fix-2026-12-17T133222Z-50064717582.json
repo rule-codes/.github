@@ -1,0 +1,77 @@
+{
+  "tool": "fix",
+  "started": "2026-12-17T13:32:22Z",
+  "finished": "2026-12-17T13:49:14Z",
+  "rule": "7148a1fd0d04477115011f982d1542d70fcbad9d",
+  "run": "https://github.com/rule-codes/.github/actions/runs/50064717582",
+  "totals": {
+    "repositories": 2,
+    "kept": 2,
+    "pushed": 2,
+    "left": 0,
+    "discarded": 0,
+    "unchanged": 0,
+    "before": 30,
+    "after": 25
+  },
+  "repositories": [
+    {
+      "name": "html-render",
+      "sha": "eb3af6f3820e8f143f579f458ad6abf1cc99dc79",
+      "tool": "fix",
+      "part": "harness-2",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 29,
+      "after": 25,
+      "tried": 25,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 1,
+        "swift-linter claimed path owner": 1,
+        "swift-linter compound type name": 2,
+        "swift-linter exported target": 1,
+        "swift-linter extension file naming": 3,
+        "swift-linter path name grammar": 1,
+        "swift-linter untimed test": 20
+      },
+      "rules_after": {
+        "swift-linter claimed path owner": 1,
+        "swift-linter compound type name": 2,
+        "swift-linter exported target": 1,
+        "swift-linter path name grammar": 1,
+        "swift-linter untimed test": 20
+      },
+      "push": {
+        "outcome": "pushed",
+        "commit": "4b651110c79cd4f79131ee53ef1b446a0e90d47a",
+        "reason": "pushed to main"
+      }
+    },
+    {
+      "name": "nist-sp-800-38d",
+      "sha": "795f827464dfdfdcf8ced7a04be9791d5da90958",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 1,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 1
+      },
+      "rules_after": {},
+      "push": {
+        "outcome": "pushed",
+        "commit": "d1268c9441a22bcb99437da0047bf561802c7b5d",
+        "reason": "pushed to main"
+      }
+    }
+  ]
+}
