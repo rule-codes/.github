@@ -1,0 +1,77 @@
+{
+  "tool": "fix",
+  "started": "2026-12-17T00:13:19Z",
+  "finished": "2026-12-17T00:42:41Z",
+  "rule": "117bca2958fd67f716ae12d3966799d78cb01f31",
+  "run": "https://github.com/rule-codes/.github/actions/runs/49939169418",
+  "totals": {
+    "repositories": 2,
+    "kept": 2,
+    "pushed": 0,
+    "left": 2,
+    "discarded": 0,
+    "unchanged": 0,
+    "before": 30,
+    "after": 25
+  },
+  "repositories": [
+    {
+      "name": "html-render",
+      "sha": "eb3af6f3820e8f143f579f458ad6abf1cc99dc79",
+      "tool": "fix",
+      "part": "harness-2",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 29,
+      "after": 25,
+      "tried": 25,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 1,
+        "swift-linter claimed path owner": 1,
+        "swift-linter compound type name": 2,
+        "swift-linter exported target": 1,
+        "swift-linter extension file naming": 3,
+        "swift-linter path name grammar": 1,
+        "swift-linter untimed test": 20
+      },
+      "rules_after": {
+        "swift-linter claimed path owner": 1,
+        "swift-linter compound type name": 2,
+        "swift-linter exported target": 1,
+        "swift-linter path name grammar": 1,
+        "swift-linter untimed test": 20
+      },
+      "push": {
+        "outcome": "left",
+        "commit": null,
+        "reason": "the push was refused: fatal: could not read Username for 'https://github.com': No such device or address"
+      }
+    },
+    {
+      "name": "nist-sp-800-38d",
+      "sha": "795f827464dfdfdcf8ced7a04be9791d5da90958",
+      "tool": "fix",
+      "part": "harness-1",
+      "verdict": "kept",
+      "reason": "built and tested",
+      "before": 1,
+      "after": 0,
+      "tried": 0,
+      "state": "green",
+      "rose": [],
+      "api": "same",
+      "rules_before": {
+        "swift-format format": 1
+      },
+      "rules_after": {},
+      "push": {
+        "outcome": "left",
+        "commit": null,
+        "reason": "the push was refused: fatal: could not read Username for 'https://github.com': No such device or address"
+      }
+    }
+  ]
+}
