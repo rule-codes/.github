@@ -1,0 +1,400 @@
+[5162 / 5537] ISO 9075
+[5164 / 5537] Apple Darwin Kernel Event
+[5165 / 5537] Apple Darwin Kernel Event-product
+[5166 / 5537] Apple Darwin Kernel Event-product
+[5168 / 5541] SQL Migrations
+[5169 / 5541] SQL Macros
+[5171 / 5549] SQL Migrations
+[5172 / 5549] SQL Revision
+[5185 / 5551] SQL Revision
+[5187 / 5551] SQL
+[5191 / 5551] SQL Migrations
+[5192 / 5555] SQL Macros
+[5197 / 5555] SQL Migrations
+[5200 / 5555] SQL Revision
+[5203 / 5555] SQL Foundation Integration
+[5210 / 5555] SQLite SQL
+[5213 / 5555] Apple Darwin Kernel Event
+[5215 / 5557]
+[5217 / 5558] ISO 9945 Loader-product
+[5218 / 5562] ISO 9945 Loader-product
+[5221 / 5566] Darwin Kernel
+[5223 / 5566] SQLite SQL
+[5224 / 5572] SQLite SQL
+[5225 / 5572] Darwin Kernel
+[5237 / 5572] SQLite SQL
+[5238 / 5572] SQLite SQL
+[5239 / 5572] SQLite SQL
+[5240 / 5572] SQLite SQL
+[5242 / 5572] SQLite SQL
+[5247 / 5572] SQLite SQL
+[5249 / 5572] SQL Test Support-product
+[5250 / 5572] Darwin Kernel
+[5253 / 5572] POSIX Kernel System
+[5255 / 5572] POSIX Kernel Process
+[5258 / 5573] ISO 9945 Kernel Socket
+[5262 / 5579] POSIX Kernel File
+[5266 / 5579] Kernel Core
+[5269 / 5583] Kernel Loader
+[5276 / 5583] Kernel Loader
+[5279 / 5583] POSIX Kernel Glob
+[5282 / 5583] Kernel Core
+[5286 / 5583] Kernel Core
+[5287 / 5583] Kernel Terminal
+[5289 / 5583] ISO 9075-product
+[5290 / 5583] SQLite SQL
+[5296 / 5583] Apple Darwin Loader
+[5298 / 5588] Kernel Core
+[5300 / 5588] Kernel System
+[5302 / 5595] Kernel Glob
+[5303 / 5599] Kernel File
+[5305 / 5601] Kernel Terminal
+[5319 / 5605] Kernel System
+[5321 / 5605] Kernel Terminal
+[5335 / 5605] Kernel Terminal-product
+[5336 / 5605] Kernel Glob
+[5338 / 5605] Kernel File
+[5339 / 5605] Kernel System
+[5343 / 5605] Kernel Glob
+[5344 / 5605] Kernel Event
+[5350 / 5605] Kernel Event
+[5350 / 5605] Kernel File
+[5350 / 5605] Kernel Glob-product
+[5352 / 5605] Kernel File
+[5352 / 5605] Apple Darwin Kernel-product
+[5354 / 5606] POSIX Kernel Poll
+[5355 / 5606] POSIX Kernel Memory
+[5357 / 5606] POSIX Kernel Terminal
+[5358 / 5606] POSIX Kernel Memory
+[5359 / 5606] POSIX Kernel Environment-product
+[5361 / 5607] Apple Darwin Kernel System
+[5363 / 5611] Apple Darwin Kernel Event
+[5364 / 5615] Apple Darwin Kernel Event
+[5365 / 5615] SQL
+[5366 / 5615] SQL
+[5368 / 5615] Kernel Thread
+[5370 / 5615] Kernel Event
+[5372 / 5615] Kernel Completion
+[5373 / 5615] Kernel Thread
+[5382 / 5615] Kernel Completion
+[5385 / 5615] Kernel Thread-product
+[5385 / 5615] Kernel Completion
+[5387 / 5615] SQL Macros
+[5389 / 5615] POSIX Kernel Terminal-product
+[5391 / 5616] JSON-product
+[5392 / 5616] SQL Macros-product
+[5394 / 5616]
+[5396 / 5616] Kernel Loader
+[5397 / 5616]
+[5397 / 5616] SQLite SQL-product
+[5402 / 5620] Kernel
+[5414 / 5620] Kernel Core-product
+[5417 / 5623] Kernel Glob
+[5421 / 5635] Thread Lease
+[5422 / 5635] Synchronizer
+[5428 / 5635] Thread Lease
+[5442 / 5635] Synchronizer
+[5445 / 5635] Memory Mapping
+[5446 / 5635] Memory Mapping
+[5448 / 5635] Thread Lease
+[5449 / 5635] Memory Mapping
+[5451 / 5637] Synchronizer-product
+[5453 / 5638] Thread
+[5454 / 5638] Kernel Thread
+[5456 / 5647] Kernel Event-product
+[5457 / 5647] Kernel Event-product
+[5459 / 5652] Thread
+[5464 / 5652] Environment
+[5479 / 5652] Thread
+[5482 / 5652] Environment
+[5483 / 5652] Kernel Completion
+[5483 / 5652] Thread Event
+[5485 / 5652] Environment
+[5486 / 5652] Thread-product
+[5488 / 5652]
+[5490 / 5655] Thread Completion
+[5492 / 5655] Thread
+[5494 / 5659] Thread Event
+[5495 / 5663] Thread Completion
+[5496 / 5663] Thread Event
+[5508 / 5663] Thread Event-product
+[5511 / 5674]
+[5512 / 5674]
+[5515 / 5674]
+[5517 / 5674] Thread Completion
+[5518 / 5674] Thread Completion-product
+[5520 / 5674] Thread Event
+[5522 / 5674] SQLite
+[5522 / 5674] Thread Completion
+[5524 / 5674] Thread Completion
+[5527 / 5674] SQLite
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite/Observation/SQLite.Observed.Store.swift:179:37: warning: capture of non-Sendable type 'Compared.Type' in an isolated closure [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-metatypes\SendableMetatypes]8;;\]
+177 |             { old, new in
+178 |                 guard case .success(let old) = old, case .success(let new) = new else { return false }
+179 |                 guard let old = old as? Compared, let new = new as? Compared else { return false }
+    |                                     `- warning: capture of non-Sendable type 'Compared.Type' in an isolated closure [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-metatypes\SendableMetatypes]8;;\]
+180 |                 return old == new
+181 |             }
+
+[#SendableMetatypes]: <https://docs.swift.org/compiler/documentation/diagnostics/sendable-metatypes>
+[5532 / 5674] SQLite
+[5534 / 5676]
+[5536 / 5680] Environment Test
+[5541 / 5684] SQLite Test Support
+[5548 / 5684] Environment Test
+[5550 / 5684] SQLite Test Support
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite Test Support/Snapshot.Strategy+SQLite.swift:16:29: warning: capture of non-Sendable type 'Input.Type' in an isolated closure [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-metatypes\SendableMetatypes]8;;\]
+14 |         .rows(
+15 |             { (statement: Input) throws(ISO.`9075`.Error) in
+16 |                 let query = statement.query
+   |                             `- warning: capture of non-Sendable type 'Input.Type' in an isolated closure [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-metatypes\SendableMetatypes]8;;\]
+17 |                 return try database.read { (connection: borrowing SQLite.Connection) throws(ISO.`9075`.Error) in
+18 |                     Carried(try SQL.Expression(query, as: (repeat each V).self).fetch.all(connection))
+
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite Test Support/Snapshot.Strategy+SQLite.swift:33:29: warning: capture of non-Sendable type 'Input.Type' in an isolated closure [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-metatypes\SendableMetatypes]8;;\]
+31 |         .rows(
+32 |             { (statement: Input) throws(ISO.`9075`.Error) in
+33 |                 let query = statement.query
+   |                             `- warning: capture of non-Sendable type 'Input.Type' in an isolated closure [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-metatypes\SendableMetatypes]8;;\]
+34 |                 do throws(ISO.`9075`.Failure<ISO.`9075`.Error>) {
+35 |                     return try database.write(onCaller: {
+
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite Test Support/Snapshot.Strategy+SQLite.swift:54:29: warning: capture of non-Sendable type 'Input.Type' in an isolated closure [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-metatypes\SendableMetatypes]8;;\]
+52 |         .rows(
+53 |             { (statement: Input) throws(ISO.`9075`.Error) in
+54 |                 let query = statement.star().query
+   |                             `- warning: capture of non-Sendable type 'Input.Type' in an isolated closure [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-metatypes\SendableMetatypes]8;;\]
+55 |                 return try database.read { (connection: borrowing SQLite.Connection) throws(ISO.`9075`.Error) in
+56 |                     Carried(try SQL.Expression(query, as: (Input.From, repeat each J).self).fetch.all(connection))
+
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite Test Support/Snapshot.Strategy+SQLite.swift:70:29: warning: capture of non-Sendable type 'Input.Type' in an isolated closure [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-metatypes\SendableMetatypes]8;;\]
+68 |         .rows(
+69 |             { (statement: Input) throws(ISO.`9075`.Error) in
+70 |                 let query = statement.star().query
+   |                             `- warning: capture of non-Sendable type 'Input.Type' in an isolated closure [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-metatypes\SendableMetatypes]8;;\]
+71 |                 do throws(ISO.`9075`.Failure<ISO.`9075`.Error>) {
+72 |                     return try database.write(onCaller: {
+
+[#SendableMetatypes]: <https://docs.swift.org/compiler/documentation/diagnostics/sendable-metatypes>
+[5551 / 5684] SQLite Test Support
+[5560 / 5686] Kernel Completion-product
+[5561 / 5687]
+[5562 / 5694] Kernel
+[5564 / 5704]
+[5565 / 5734]
+[5568 / 5734] File System
+[5574 / 5734]
+[5577 / 5734]
+[5578 / 5734]
+[5580 / 5734]
+[5582 / 5734]
+[5584 / 5734]
+[5586 / 5734]
+[5589 / 5734]
+[5591 / 5734] SQLite CloudKit
+[5594 / 5734]
+[5597 / 5734]
+[5599 / 5734]
+[5601 / 5734]
+[5603 / 5734] SQLite CloudKit
+[5604 / 5734]
+[5605 / 5734] SQLite CloudKit
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite CloudKit/Internal/ForeignKey.swift:3:17: warning: package import of 'SQL' was not used in package declarations [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unused-import-access\UnusedImportAccess]8;;\]
+ 1 | #if CloudKit
+ 2 |     #if canImport(CloudKit)
+ 3 |         package import SQL
+   |                 `- warning: package import of 'SQL' was not used in package declarations [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unused-import-access\UnusedImportAccess]8;;\]
+ 4 |         import SQL_Macros
+ 5 |         public import SQLite
+
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite CloudKit/Internal/RecordType.swift:3:17: warning: package import of 'SQLite' was not used in package declarations [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unused-import-access\UnusedImportAccess]8;;\]
+ 1 | #if CloudKit
+ 2 |     #if canImport(CloudKit)
+ 3 |         package import SQLite
+   |                 `- warning: package import of 'SQLite' was not used in package declarations [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unused-import-access\UnusedImportAccess]8;;\]
+ 4 |         package import SQL
+ 5 |         import SQL_Macros
+
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite CloudKit/Internal/RecordType.swift:4:17: warning: package import of 'SQL' was not used in package declarations [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unused-import-access\UnusedImportAccess]8;;\]
+ 2 |     #if canImport(CloudKit)
+ 3 |         package import SQLite
+ 4 |         package import SQL
+   |                 `- warning: package import of 'SQL' was not used in package declarations [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unused-import-access\UnusedImportAccess]8;;\]
+ 5 |         import SQL_Macros
+ 6 | 
+
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite CloudKit/Internal/SQLite.Sync.Change.swift:4:17: warning: package import of 'SQL' was not used in package declarations [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unused-import-access\UnusedImportAccess]8;;\]
+ 2 |     #if canImport(CloudKit)
+ 3 |         package import CloudKit
+ 4 |         package import SQL
+   |                 `- warning: package import of 'SQL' was not used in package declarations [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unused-import-access\UnusedImportAccess]8;;\]
+ 5 |         import SQL_Macros
+ 6 |         package import SQLite_SQL
+
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite CloudKit/Internal/SQLite.Sync.Change.swift:6:17: warning: package import of 'SQLite_SQL' was not used in package declarations [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unused-import-access\UnusedImportAccess]8;;\]
+ 4 |         package import SQL
+ 5 |         import SQL_Macros
+ 6 |         package import SQLite_SQL
+   |                 `- warning: package import of 'SQLite_SQL' was not used in package declarations [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unused-import-access\UnusedImportAccess]8;;\]
+ 7 | 
+ 8 |         extension SQLite.Sync {
+
+[#UnusedImportAccess]: <https://docs.swift.org/compiler/documentation/diagnostics/unused-import-access>
+[5606 / 5734] SQLite CloudKit
+[5607 / 5734] SQLite CloudKit
+[5612 / 5734] SQLite CloudKit
+[5614 / 5734] SQLite SwiftUI
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite CloudKit/Internal/StateSerialization.swift:3:17: warning: package import of 'SQLite' was not used in package declarations [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unused-import-access\UnusedImportAccess]8;;\]
+ 1 | #if CloudKit
+ 2 |     #if canImport(CloudKit)
+ 3 |         package import SQLite
+   |                 `- warning: package import of 'SQLite' was not used in package declarations [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unused-import-access\UnusedImportAccess]8;;\]
+ 4 |         package import CloudKit
+ 5 |         package import SQL
+
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite CloudKit/Internal/StateSerialization.swift:5:17: warning: package import of 'SQL' was not used in package declarations [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unused-import-access\UnusedImportAccess]8;;\]
+ 3 |         package import SQLite
+ 4 |         package import CloudKit
+ 5 |         package import SQL
+   |                 `- warning: package import of 'SQL' was not used in package declarations [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unused-import-access\UnusedImportAccess]8;;\]
+ 6 |         import SQL_Macros
+ 7 | 
+
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite CloudKit/Internal/TableInfo.swift:3:17: warning: package import of 'SQL' was not used in package declarations [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unused-import-access\UnusedImportAccess]8;;\]
+ 1 | #if CloudKit
+ 2 |     #if canImport(CloudKit)
+ 3 |         package import SQL
+   |                 `- warning: package import of 'SQL' was not used in package declarations [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unused-import-access\UnusedImportAccess]8;;\]
+ 4 |         import SQL_Macros
+ 5 | 
+
+[#UnusedImportAccess]: <https://docs.swift.org/compiler/documentation/diagnostics/unused-import-access>
+[5615 / 5734] SQLite SwiftUI
+[5616 / 5734] SQLite SwiftUI
+[5623 / 5734] SQLite SwiftUI
+[5624 / 5734] SQLite SwiftUI
+[5625 / 5734] Tests
+[5626 / 5734] Tests
+[5627 / 5734]
+[5628 / 5735] File System
+[5631 / 5741] Environment Test Apple
+[5632 / 5741] Tests
+[5633 / 5741] Environment Test Apple
+[5634 / 5741] Tests
+[5636 / 5743] Tests
+[5638 / 5743] Tests
+[5652 / 5743] SQLite Benchmark-product
+[5652 / 5743]
+[5653 / 5743] Environment Test Apple
+[5654 / 5744]
+[5657 / 5746] SQLite CloudKit UIKit
+[5664 / 5747] Tests Apple Testing Bridge
+[5666 / 5752] SQLite CloudKit Test Support
+[5668 / 5752] Tests Apple Testing Bridge
+[5670 / 5752] Tests Apple Testing Bridge
+[5676 / 5752] Tests
+[5678 / 5753] Tests Inline Snapshot
+[5679 / 5753] Synchronizer
+[5682 / 5753] Environment
+[5683 / 5753]
+[5683 / 5753] Console
+[5686 / 5757] SQLite CloudKit Test Support
+[5687 / 5767]
+[5688 / 5767] SQLite CloudKit Test Support
+[5690 / 5767] SQLite CloudKit Test Support
+[5696 / 5767]
+[5697 / 5767]
+[5698 / 5767]
+[5698 / 5767] SQLite CloudKit Test Support
+[5699 / 5767] SQLite CloudKit Test Support-product
+[5701 / 5767] SQLite Benchmark-product
+[5702 / 5767] SQLite Benchmark-product
+[5703 / 5767] SQLite Benchmark-product
+[5704 / 5767] Console
+[5704 / 5767] SQLite CloudKit Test Support
+[5706 / 5768]
+[5707 / 5768]
+[5708 / 5768] Console-product
+[5710 / 5768] Thread Event
+[5713 / 5768] Environment Test Apple
+[5715 / 5768] SQLite-product
+[5716 / 5768] SQLite SwiftUI
+[5717 / 5768] SQLite Test Support
+[5717 / 5768] SQLite CloudKit
+[5719 / 5768]
+[5719 / 5768] SQLite Test Support-product
+[5723 / 5772] Tests Inline Snapshot
+[5724 / 5772] Tests Inline Snapshot
+[5733 / 5772] Tests
+[5737 / 5772] Tests
+[5738 / 5772] SQLite CloudKit UIKit
+[5740 / 5772]
+[5743 / 5772]
+[5744 / 5772] SQLite Tests-product
+[5748 / 5773] SQLite Tests-product
+[5750 / 5774]
+[5751 / 5774] SQLite Benchmark-product
+[5752 / 5774] SQLite CloudKit Tests-product
+[5755 / 5784]
+[5757 / 5784]
+[5758 / 5790]
+[5762 / 5790] SQLite CloudKit Tests-product
+[5764 / 5790] SQLite Tests-product
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/State.swift:82:13: warning: switch must be exhaustive
+ 80 |             let mirror = (value as? any StateMirroring)?.stateMirror ?? Mirror(reflecting: value)
+ 81 |             let inner = indent + "  "
+ 82 |             switch mirror.displayStyle {
+    |             |- warning: switch must be exhaustive
+    |             `- note: add missing case: '.some(.foreignReference)'
+ 83 |             case .optional:
+ 84 |                 return mirror.children.first.map { render($0.value, indent: indent) } ?? "nil"
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/State.swift:82:13: warning: switch must be exhaustive
+ 80 |             let mirror = (value as? any StateMirroring)?.stateMirror ?? Mirror(reflecting: value)
+ 81 |             let inner = indent + "  "
+ 82 |             switch mirror.displayStyle {
+    |             |- warning: switch must be exhaustive
+    |             `- note: add missing case: '.some(.foreignReference)'
+ 83 |             case .optional:
+ 84 |                 return mirror.children.first.map { render($0.value, indent: indent) } ?? "nil"
+[5765 / 5790] SQLite CloudKit Tests-product
+[5767 / 5790] SQLite Tests-product
+[5767 / 5790] SQLite CloudKit Tests-product
+[5774 / 5790] SQLite Tests-product
+[5778 / 5790] SQLite Tests-product
+[5780 / 5790] SQLite Tests-product
+[5781 / 5790] SQLite Tests-product
+[5782 / 5790] SQLite Tests-product
+[5784 / 5790] SQLite CloudKit Tests-product
+[5785 / 5790] SQLite CloudKit Tests-product
+[5786 / 5790] SQLite CloudKit Tests-product
+[5787 / 5790] SQLite CloudKit Tests-product
+[5788 / 5790] SQLite CloudKit Tests-product
+Build complete! (427.84 sec)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite SQLite started.
+◇ Suite "Metadatabase Tests" started.
+◇ Test "a metadatabase made by upstream SQLiteData under other table names gets its own tables" started.
+◇ Suite Sync started.
+◇ Test "a metadatabase under the earlier names keeps its rows under the new names" started.
+◇ Test "an in-memory database gets a metadatabase of its own in a temporary file" started.
+◇ Test "a metadatabase made by GRDB is taken over as it is" started.
+◇ Suite Engine started.
+◇ Suite Fixture started.
+◇ Suite "Attached metadatabase" started.
+◇ Test "every connection of the database sees the metadata" started.
+◇ Test basics() started.
+✔ Test "an in-memory database gets a metadatabase of its own in a temporary file" passed after 0.062 seconds.
+✔ Test "a metadatabase under the earlier names keeps its rows under the new names" passed after 0.062 seconds.
+✔ Test "a metadatabase made by GRDB is taken over as it is" passed after 0.063 seconds.
+✔ Test "a metadatabase made by upstream SQLiteData under other table names gets its own tables" passed after 0.092 seconds.
+✔ Suite "Metadatabase Tests" passed after 0.092 seconds.
+✔ Test basics() passed after 0.226 seconds.
+✔ Test "every connection of the database sees the metadata" passed after 0.227 seconds.
+✔ Suite "Attached metadatabase" passed after 0.227 seconds.
+✔ Suite Fixture passed after 0.269 seconds.
+✔ Suite Engine passed after 0.269 seconds.
+✔ Suite Sync passed after 0.270 seconds.
+✔ Suite SQLite passed after 0.270 seconds.
+✔ Test run with 6 tests in 6 suites passed after 0.270 seconds.
