@@ -509,8 +509,8 @@ jobs:
       - name: Push the record
         run: |
           cd work/sweeps
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "Coen ten Thije Boonkkamp"
+          git config user.email "coen@coenttb.com"
           git add -A
           git commit -q -m "The ${{ inputs.platform }} sweep of ${{ needs.heads.outputs.started }}" -m "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           for attempt in 1 2 3 4 5; do

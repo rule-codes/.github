@@ -118,7 +118,7 @@ jobs:
           [ -d "$W/out" ] && [ -n "$(ls -A "$W/out")" ] || exit 0
           d="results/${{ github.run_number }}"; [ "${{ github.run_attempt }}" = 1 ] || d="$d-${{ github.run_attempt }}"
           git init -q res && cd res
-          git config user.name rule-codes-macos; git config user.email rule-codes-macos@users.noreply.github.com
+          git config user.name "Coen ten Thije Boonkkamp"; git config user.email coen@coenttb.com
           git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
           for i in 1 2 3 4; do
             if git fetch -q --depth 1 origin macos; then git checkout -q -B macos FETCH_HEAD; else git checkout -q --orphan macos; fi
