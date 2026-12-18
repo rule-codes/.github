@@ -520,11 +520,12 @@ jobs:
               --image "Xcode $XCODE_VERSION on ${ImageOS:-macos} ${ImageVersion:-}" "${flags[@]}"
           fi
       # A narrow sweep shows the logs of the repositories it was asked for in the job's log, where a session that
-      # cannot download artifacts reads which tests ran and which were skipped.
+      # cannot download artifacts reads which tests ran and which were skipped. Tests run together in chunks, so
+      # the chunk logs are shown too.
       - name: The logs of the repositories asked for
         if: always() && inputs.only != ''
         run: |
-          for n in ${{ inputs.only }}; do
+          for n in ${{ inputs.only }} test-chunk-; do
             find work/logs work/composed/logs -type f -path "*$n*" -print0 2> /dev/null | while IFS= read -r -d '' f; do
               echo "::group::$f"; cut -c1-400 "$f"; echo "::endgroup::"
             done
