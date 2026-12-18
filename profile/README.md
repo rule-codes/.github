@@ -34,7 +34,7 @@ The test for any code: what is this, stripped of the name its current home gave 
 - **Downstream adjusts, always.** A lower package is never bent, delayed or kept compatible for a consumer.
 - **A package or a target** (I1) is never decided by size. A nested `X.Y` that `X`'s own model names stays in the primary target. A *kind* (an `X.Y` nothing in the primary target names) lives in `x` when `x` can take its dependencies without a cycle and without becoming deeper than its concept needs; only otherwise is it `x-y`. A publication is never a kind of its publisher (*Names*). A *role* (a capability over `X`'s types, or `X` made for one backend) is a target of `x` behind a trait. Glue to a platform (I2) or to a peer (I9) is a target, never a package.
 - **Never a cycle.** No two packages depend on each other, through a trait or through tests either. Where each of two types gains from the other, one package holds the glue; if neither can, the shared part moves down into a third.
-- **A dependency is unconditional** unless it is heavy: a database driver, NIO, an HTTP server, a C codec, a platform adapter (I7).
+- **A dependency that only a trait's code uses carries that trait's condition** (`condition: .when(traits:)`), in source and test targets, so a user that leaves the trait off does not resolve it. Every other dependency is unconditional unless it is heavy: a database driver, NIO, an HTTP server, a C codec, a platform adapter (I7).
 
 ## Names
 
