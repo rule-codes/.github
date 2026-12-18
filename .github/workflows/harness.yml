@@ -302,14 +302,12 @@ jobs:
           PUSH_TOKEN_RULE_CODES: ${{ secrets.HARNESS_PUSH_TOKEN_RULE_CODES }}
           PUSH_TOKEN_RULE_INTERFACES: ${{ secrets.HARNESS_PUSH_TOKEN_RULE_INTERFACES }}
           PUSH_TOKEN_RULE_WORKS: ${{ secrets.HARNESS_PUSH_TOKEN_RULE_WORKS }}
-          # Until Coen's sitting of 18 December sets the three secrets (rule-works/coordination#10); then removed.
-          PUSH_TOKEN_OLD: ${{ secrets.HARNESS_PUSH_TOKEN }}
         run: |
           chmod +x tool/rule
           cp plan/heads.json work/heads.json
           for org in rule-codes rule-interfaces rule-works; do
             name="PUSH_TOKEN_$(echo "$org" | tr 'a-z-' 'A-Z_')"
-            token="${!name:-$PUSH_TOKEN_OLD}"
+            token="${!name:-}"
             if [ -n "$token" ]; then
               git config --global url."https://x-access-token:${token}@github.com/$org/".insteadOf "https://github.com/$org/"
             else
