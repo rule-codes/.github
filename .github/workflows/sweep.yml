@@ -440,6 +440,16 @@ jobs:
             tool/rule codes sweep part "${{ matrix.part }}" --work work --rule "$PWD/tool/rule" \
               --image "Xcode $XCODE_VERSION on ${ImageOS:-macos} ${ImageVersion:-}" "${flags[@]}"
           fi
+      # A narrow sweep shows the logs of the repositories it was asked for in the job's log, where a session that
+      # cannot download artifacts reads which tests ran and which were skipped.
+      - name: The logs of the repositories asked for
+        if: always() && inputs.only != ''
+        run: |
+          for n in ${{ inputs.only }}; do
+            find work/logs work/composed/logs -type f -path "*$n*" -print0 2> /dev/null | while IFS= read -r -d '' f; do
+              echo "::group::$f"; cut -c1-400 "$f"; echo "::endgroup::"
+            done
+          done
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
