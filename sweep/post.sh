@@ -2,7 +2,7 @@
 # Posts records to rule.codes with `census post --strict`, one record at a time, oldest first as given, and
 # tries a record again while rule.codes does not take it: after a timeout, a refused connection, 401, 429 or a 5xx.
 # Another refusal (400, 403, 404, 413, ...) is rule.codes' answer and is not tried again. It fails after the last
-# try of a record and says how to post the records it missed again.
+# try of a record and says how to post the records it missed again. A record that is not a file fails at once.
 #
 #   sweep/post.sh [--kind <kind>] <record>...
 #
@@ -23,7 +23,14 @@ limit=${POST_TIMEOUT:-300}
 tries=$((${#waits[@]} + 1))
 missed=()
 
+lost=()
 for record in "$@"; do
+    # A record that is not a file was never written (an unmatched glob, a Record step that failed): no try can post it.
+    if [ ! -f "$record" ]; then
+        echo "::error::$record is no file: the record was not written, so nothing is posted"
+        lost+=("$record")
+        continue
+    fi
     for ((try = 1; try <= tries; try++)); do
         output=$(timeout "$limit" "$census" post --kind "$kind" --strict "$record" 2>&1)
         status=$?
@@ -48,8 +55,8 @@ for record in "$@"; do
     [ "$try" -gt "$tries" ] && missed+=("$record")
 done
 
-[ ${#missed[@]} -eq 0 ] && exit 0
-for record in "${missed[@]}"; do
+[ ${#missed[@]} -eq 0 ] && [ ${#lost[@]} -eq 0 ] && exit 0
+for record in ${missed[@]+"${missed[@]}"}; do
     if [ "$kind" != sweep ]; then
         echo "::error::rule.codes did not take $record; the next sweep reads it again"
         continue

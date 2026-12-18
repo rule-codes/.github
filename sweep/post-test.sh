@@ -61,5 +61,10 @@ echo "the stand-in answered $(wc -l < "$work/answers") times"
 run "403 Forbidden"
 expect "403: post.sh fails at once" '[ "$status" -eq 1 ] && [ "$(wc -l < "$work/answers")" -eq 1 ]'
 
+# A record that was never written (an unmatched glob) is not waited for: no census is asked.
+CENSUS=false "$here/post.sh" "$work/records/linux/*-2.json" > "$work/output" 2>&1
+status=$?
+expect "no file: post.sh fails at once" '[ "$status" -eq 1 ] && grep -q "is no file" "$work/output" && ! grep -q "try 1" "$work/output"'
+
 rm -rf "$work"
 exit "$failed"

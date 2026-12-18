@@ -1,11 +1,15 @@
-# The `census` command (rule-codes/census, its census-server leaf), built from census's head in the image `image`
-# and kept in the cache for that head, at out/census. It runs in the same image: `docker run ... "$image" out/census`.
+# The `census` command (rule-codes/census, its census-server leaf), built from the commit `sha` (census's head when it
+# is empty) in the image `image` and kept in the cache for that commit, at out/census. It runs in the same image:
+# `docker run ... "$image" out/census`.
 name: census
 description: The census command built from rule-codes/census's head, at out/census.
 inputs:
   image:
     description: The Swift image the command is built and run in.
     default: "mirror.gcr.io/library/swift:6.4"
+  sha:
+    description: The commit of census to build; empty is its head. A sweep pins it at its start, so that the census that reads its results is the one it checked them against.
+    default: ""
 outputs:
   sha:
     description: The commit of census it was built from.
@@ -15,7 +19,12 @@ runs:
   steps:
     - id: head
       shell: bash
-      run: echo "sha=$(git ls-remote https://github.com/rule-codes/census HEAD | cut -f1)" >> "$GITHUB_OUTPUT"
+      env:
+        PINNED: ${{ inputs.sha }}
+      run: |
+        sha=${PINNED:-$(git ls-remote https://github.com/rule-codes/census HEAD | cut -f1)}
+        echo "census at $sha${PINNED:+ (pinned)}"
+        echo "sha=$sha" >> "$GITHUB_OUTPUT"
     - id: cache
       uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:

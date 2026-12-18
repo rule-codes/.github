@@ -85,6 +85,7 @@ jobs:
       parts: ${{ steps.plan.outputs.parts }}
       narrow: ${{ steps.plan.outputs.narrow }}
       started: ${{ steps.heads.outputs.started }}
+      census: ${{ steps.heads.outputs.census }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # rule as its last push to main built it (rule's release `build`).
@@ -99,6 +100,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           echo "started=$(date -u +%FT%TZ)" >> "$GITHUB_OUTPUT"
+          # census's commit, pinned at the start: the jobs take and record build this census, so the census that
+          # records the results is the one take checked them against. (rule here is its release build, not pinned.)
+          census=$(git ls-remote https://github.com/rule-codes/census HEAD | cut -f1)
+          echo "census at $census"
+          echo "census=$census" >> "$GITHUB_OUTPUT"
           mkdir -p work
           for org in rule-codes rule-interfaces rule-works; do
           gh api graphql --paginate -f org="$org" -f query='
@@ -222,9 +228,60 @@ jobs:
           name: results-excepted
           path: work/results-excepted.jsonl
 
+  # Before the groups start: the census pinned for this run records one result written by the tool that writes this
+  # platform's results (package.sh on Windows, rule's release build elsewhere), for one repository at a commit that
+  # does not exist, so the tool writes its notrun result after a failed fetch, without a build. When census refuses
+  # it, the run fails here with census's reason, and no group or record runs.
+  take:
+    name: Census takes the results
+    needs: heads
+    if: needs.heads.outputs.skip != 'true' && needs.heads.outputs.parts != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: plan
+          path: work
+      - name: Write one result with this platform's tool
+        run: |
+          mkdir -p probe
+          jq '[.[0] | .sha = "0000000000000000000000000000000000000000"]' work/heads.json > probe/heads.json
+          jq '{parts: [{id: "probe", members: [.[0].name], tested: [.[0].name]}]}' probe/heads.json > probe/plan.json
+          echo '{}' > probe/graph.json
+          if [ "${{ inputs.platform }}" = windows ]; then
+            SWEEP_DEADLINE=300 .github/sweep/package.sh windows probe probe
+            cp probe/results.jsonl probe/results-probe.jsonl
+          else
+            mkdir -p tool
+            curl -sSfL --retry 5 --retry-delay 10 --retry-all-errors -o tool/rule https://github.com/rule-codes/rule/releases/download/build/rule-linux-x86_64
+            chmod +x tool/rule
+            tool/rule codes sweep package "${{ inputs.platform }}" probe --work probe --deadline 300 --image probe
+          fi
+          cat probe/results-probe.jsonl
+      - uses: ./.github/actions/census
+        with:
+          sha: ${{ needs.heads.outputs.census }}
+      - name: Record the result with this run's census
+        run: |
+          mkdir -p probe-sweeps
+          docker run --rm -v "$PWD:/w" -w /w mirror.gcr.io/library/swift:6.4 bash -ec '
+            apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
+            out/census record --platform "$0" --work probe --sweeps probe-sweeps --run "$1" --started "$2" --probe
+            chmod -R a+rwX probe-sweeps' \
+            "${{ inputs.platform }}" "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            "${{ needs.heads.outputs.started }}" \
+            || { echo "::error::census ${{ needs.heads.outputs.census }} refuses the result this platform's tool writes (above); no group runs"; exit 1; }
+          # The record holds the result as the tool wrote it, not a notrun census made for a result it could not match.
+          detail=$(jq -r .detail probe/results-probe.jsonl)
+          jq -e --arg detail "$detail" '[.results[] | select(.detail == $detail and .owner != "")] | length == 1' probe-sweeps/records/*/*.json > /dev/null \
+            || { echo "::error::census ${{ needs.heads.outputs.census }} recorded no result of this platform's tool"; exit 1; }
+          echo "census ${{ needs.heads.outputs.census }} takes the results of this platform's tool"
+
   windows:
     name: Group
-    needs: heads
+    needs: [heads, take]
     if: needs.heads.outputs.skip != 'true' && needs.heads.outputs.parts != '[]' && inputs.platform == 'windows'
     strategy:
       fail-fast: false
@@ -277,7 +334,7 @@ jobs:
 
   linux:
     name: Group
-    needs: heads
+    needs: [heads, take]
     if: needs.heads.outputs.skip != 'true' && needs.heads.outputs.parts != '[]' && inputs.platform == 'linux-default'
     strategy:
       fail-fast: false
@@ -330,7 +387,7 @@ jobs:
 
   embedded:
     name: Group
-    needs: heads
+    needs: [heads, take]
     if: needs.heads.outputs.skip != 'true' && needs.heads.outputs.parts != '[]' && inputs.platform == 'embedded'
     strategy:
       fail-fast: false
@@ -374,7 +431,7 @@ jobs:
 
   devices:
     name: Group
-    needs: heads
+    needs: [heads, take]
     if: needs.heads.outputs.skip != 'true' && needs.heads.outputs.parts != '[]' && contains(fromJSON('["ios", "tvos", "watchos", "visionos"]'), inputs.platform)
     strategy:
       fail-fast: false
@@ -436,8 +493,10 @@ jobs:
 
   record:
     name: Record
-    needs: [heads, windows, linux, embedded, devices]
-    if: always() && needs.heads.result == 'success' && needs.heads.outputs.skip != 'true'
+    needs: [heads, take, windows, linux, embedded, devices]
+    # Not after a census that refused the run's results: that record would hold only notrun. A narrow sweep with no
+    # group has no take, and records its excepted results.
+    if: always() && needs.heads.result == 'success' && needs.heads.outputs.skip != 'true' && (needs.take.result == 'success' || needs.heads.outputs.parts == '[]')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -481,6 +540,8 @@ jobs:
           files=(work/results-*.jsonl)
           [ "${#files[@]}" -eq 0 ] || tool/rule codes sweep reason --logs work/logs "${files[@]}"
       - uses: ./.github/actions/census
+        with:
+          sha: ${{ needs.heads.outputs.census }}
       # A part that was cancelled or got no runner makes the sweep partial: `census record` says what that changes.
       - name: Write the record
         env:
@@ -495,7 +556,8 @@ jobs:
           [ "$PROBE" = true ] && flags+=(--probe)
           # The summary is made here, so the runner can read what the container writes into it.
           touch summary.md
-          docker run --rm -v "$PWD:/w" -w /w -e GH_TOKEN -e GITHUB_STEP_SUMMARY=/w/summary.md mirror.gcr.io/library/swift:6.4 bash -c '
+          # bash -e: a census that refuses the record fails this step, so no whole sweep is marked and nothing is posted.
+          docker run --rm -v "$PWD:/w" -w /w -e GH_TOKEN -e GITHUB_STEP_SUMMARY=/w/summary.md mirror.gcr.io/library/swift:6.4 bash -ec '
             apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
             out/census record --platform "$0" --work work --sweeps work/sweeps --run "$1" --started "$2" --rule "$3" "${@:4}"
             chmod -R a+rwX work/sweeps' \

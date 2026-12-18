@@ -40,12 +40,14 @@ jq -r --arg p "$part" '.parts[] | select(.id == $p) | .tested[]' plan.json > sta
 jq -r '.[].name' heads.json > state/fleet
 
 sha() { jq -r --arg n "$1" '.[] | select(.name == $n) | .sha' heads.json; }
+# The owner heads.json names: census keys each result by owner and name.
+owner() { jq -r --arg n "$1" '.[] | select(.name == $n) | .owner // "rule-codes"' heads.json; }
 
 # say <name> <state> <detail> [seconds]
 say() {
-  jq -n -c --arg name "$1" --arg sha "$(sha "$1")" --arg state "$2" --arg detail "$3" --arg part "$part" \
-    --arg platform "$platform" --arg seconds "${4:-}" \
-    '{name: $name, sha: $sha, state: $state, detail: $detail, part: $part, platform: $platform, tests: null,
+  jq -n -c --arg name "$1" --arg owner "$(owner "$1")" --arg sha "$(sha "$1")" --arg state "$2" --arg detail "$3" \
+    --arg part "$part" --arg platform "$platform" --arg seconds "${4:-}" \
+    '{name: $name, owner: $owner, sha: $sha, state: $state, detail: $detail, part: $part, platform: $platform, tests: null,
       seconds: (if $seconds == "" then null else ($seconds | tonumber) end)}' >> results.jsonl
   echo "$2 $1 ${3:0:200}"
   # The per-package logs are an artifact; the record job gives each red result the reason its log states (`rule
