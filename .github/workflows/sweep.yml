@@ -640,7 +640,7 @@ jobs:
         run: |
           chmod +x tool/rule
           tool/rule codes sweep lint "${{ matrix.shard }}" --work work --rule "$PWD/tool/rule" \
-            --inventory work/inventory.json --roles work/roles.json
+            --inventory work/inventory.json --roles work/roles.json --deadline 16200
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
@@ -694,7 +694,7 @@ jobs:
         run: |
           chmod +x tool/rule out/census
           tool/rule codes sweep checks "${{ matrix.shard }}" --work work --rule "$PWD/tool/rule" --census "$PWD/out/census" \
-            --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" --deadline 18000
       - name: Post the unused names to rule.codes
         if: always()
         env:
@@ -855,7 +855,7 @@ jobs:
         run: |
           chmod +x tool/rule
           sudo xcode-select -s "/Applications/Xcode_${XCODE_VERSION}.app"
-          tool/rule codes sweep checks "${{ matrix.shard }}" --hops --work work --rule "$PWD/tool/rule"
+          tool/rule codes sweep checks "${{ matrix.shard }}" --hops --work work --rule "$PWD/tool/rule" --deadline 18000
       # Named checks-hops-*, so the record takes it with the checks.
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -903,7 +903,7 @@ jobs:
       - name: Count the hidden dependencies
         run: |
           chmod +x tool/rule
-          tool/rule codes sweep checks "${{ matrix.shard }}" --hidden --work work --rule "$PWD/tool/rule"
+          tool/rule codes sweep checks "${{ matrix.shard }}" --hidden --work work --rule "$PWD/tool/rule" --deadline 18000
       # Named checks-hidden-*, so the record takes it with the checks.
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
