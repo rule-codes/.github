@@ -4,8 +4,10 @@ name: macos
 # (workflow_dispatch), never by a push. These are the package tasks that ran on a self-hosted Mac runner before.
 # Every run commits what it found to results/<run number>/ on the branch `macos` of this repository, since a cloud
 # session cannot download job logs. Its results are public. A private repository of rule-codes or rule-works is
-# read with its owner's read-only token (the secrets MACOS_READ_RULE_CODES and MACOS_READ_RULE_WORKS, when set);
-# a run on one keeps only its exit status and counts, and its log stays on the runner.
+# read with its owner's read-only token (the secrets MACOS_READ_RULE_CODES and MACOS_READ_RULE_WORKS, when set).
+# Nothing public names a private repository: the input `only` is read from the event file, never from a step's
+# env or the job's name, a private name is masked in the job log, which then shows the run id, exit status and
+# counts only, and such a run commits nothing to the branch `macos`.
 #
 #   probe          toolchain facts of the runner
 #   pkg            `swift test` on `only`: owner/repo, owner/repo@branch (or a tag) or owner/repo@commit, optionally
@@ -39,7 +41,7 @@ env:
 
 jobs:
   run:
-    name: ${{ inputs.task }} ${{ inputs.only }}
+    name: ${{ inputs.task }}
     runs-on: xcode-27
     timeout-minutes: 90
     steps:
@@ -47,6 +49,18 @@ jobs:
         with:
           path: self
           persist-credentials: false
+
+      # A repository that git cannot read without a token is private: its name is masked from here on.
+      - name: Target
+        run: |
+          private=""
+          for w in $(jq -r '.inputs.only // ""' "$GITHUB_EVENT_PATH"); do
+            r=${w%%@*}; [[ "$r" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]] || continue
+            if ! GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 git -c credential.helper= ls-remote -q "https://github.com/$r" HEAD > /dev/null 2>&1; then
+              private=1; echo "::add-mask::$r"
+            fi
+          done
+          echo "PRIVATE=$private" >> "$GITHUB_ENV"
 
       - name: Xcode
         run: |
@@ -87,17 +101,11 @@ jobs:
       - name: Run
         env:
           TASK: ${{ inputs.task }}
-          ONLY: ${{ inputs.only }}
           MACOS_READ_RULE_CODES: ${{ secrets.MACOS_READ_RULE_CODES }}
           MACOS_READ_RULE_WORKS: ${{ secrets.MACOS_READ_RULE_WORKS }}
         run: |
           L="$W/log.txt"
-          # A repository that git cannot read without a token is private.
-          private=""
-          for w in $ONLY; do
-            r=${w%%@*}; [[ "$r" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]] || continue
-            GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 git -c credential.helper= ls-remote -q "https://github.com/$r" HEAD > /dev/null 2>&1 || private=1
-          done
+          ONLY=$(jq -r '.inputs.only // ""' "$GITHUB_EVENT_PATH"); export ONLY
           case "$TASK" in
             probe)
               { sw_vers; xcodebuild -version; swift --version; sysctl -n hw.ncpu hw.memsize; df -h "$W"; } > "$L" 2>&1 ;;
@@ -115,12 +123,11 @@ jobs:
           esac
           status=$?
           sed -E 's/\x1b\[[0-9;]*m//g' "$L" > "$L.plain"
-          if [ -n "$private" ]; then
-            rm -rf "$W/out"; mkdir -p "$W/out"
-            { echo "===== SUMMARY ($TASK $ONLY, exit $status; private: only counts are kept) ====="
+          if [ -n "$PRIVATE" ]; then
+            rm -rf "$W/out"
+            echo "===== SUMMARY ($TASK, run $GITHUB_RUN_ID, exit $status; a private repository: counts only) ====="
             echo "error lines: $(grep -cE '(^|[^a-z])error: ' "$L.plain")"
-            grep -oE '(Test run with|Executed) [0-9]+ tests.*' "$L.plain" | sed -E 's/ in [0-9]+ suites?//' | sort -u | head -5
-            } | tee "$W/out/summary.txt"
+            grep -oE '(Test run with|Executed) [0-9]+ tests' "$L.plain" | sort -u | head -5
             exit $status
           fi
           # The build and test tasks keep their last 400 lines, the reporting tasks their whole log.
@@ -136,7 +143,7 @@ jobs:
 
       # The results go to the branch `macos`; a push that loses a race fetches the branch again and commits anew.
       - name: Results
-        if: always()
+        if: always() && env.PRIVATE != '1'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
