@@ -68,7 +68,7 @@ permissions:
 env:
   # The site of the instance that runs census: census reads its hook and its inventory there.
   CENSUS_SITE: https://rule.codes
-  XCODE_VERSION: "27.2"
+  XCODE_VERSION: "27.3"
   # The image linux-default builds in: the one the composed Linux sweep (sweep.yml) builds in.
   SWIFT_IMAGE: "mirror.gcr.io/library/swift:6.4"
   # A Swift main nightly (nightly-main-noble of 3 December 2026). The older pin, the old Embedded job's, asserts in

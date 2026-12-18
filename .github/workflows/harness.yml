@@ -258,7 +258,7 @@ jobs:
           path: work
       - name: Build rule
         run: |
-          sudo xcode-select -s "/Applications/Xcode_27.2.app"
+          sudo xcode-select -s "/Applications/Xcode_27.3.app"
           git init -q rule && git -C rule fetch -q --depth 1 https://github.com/rule-codes/rule "${{ needs.heads.outputs.rule }}"
           git -C rule checkout -q FETCH_HEAD
           (cd rule && swift build -c release --product rule)

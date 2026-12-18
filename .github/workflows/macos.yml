@@ -1,6 +1,6 @@
 name: macos
 
-# One task on a public package on GitHub's hosted macOS runner (Xcode 27.2), started by hand or by a Claude session
+# One task on a public package on GitHub's hosted macOS runner (Xcode 27.3), started by hand or by a Claude session
 # (workflow_dispatch), never by a push. These are the package tasks that ran on a self-hosted Mac runner before.
 # Every run commits what it found to results/<run number>/ on the branch `macos` of this repository, since a cloud
 # session cannot download job logs. Its results are public: a run names public packages only.
@@ -33,7 +33,7 @@ permissions:
   contents: write
 
 env:
-  XCODE_VERSION: "27.2"
+  XCODE_VERSION: "27.3"
 
 jobs:
   run:
