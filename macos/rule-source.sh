@@ -1,5 +1,5 @@
 #!/bin/bash
-# The rule.codes source lint (`rule codes ci -- source`, strict) on one public package:
+# The rule.codes source lint (`rule codes ci -- source`, strict) on one package:
 #
 #   macos/rule-source.sh <rule> <work folder>      with ONLY="owner/repo", "owner/repo@<branch, tag or commit>" or "owner/repo <ref>"
 #

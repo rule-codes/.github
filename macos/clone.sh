@@ -5,7 +5,8 @@
 #
 # A branch or tag is cloned by name. A commit (7 to 40 hex digits that name no branch or tag) is cloned without
 # --branch, fetched when the clone lacks it, and checked out. No ref: the default branch. A failure prints the value
-# it was given and git's own error, and exits 2.
+# it was given and git's own error, and exits 2. A private repository is read with the token that git's credential
+# helper gives (macos/credential.sh, set by the workflow macos); a public one needs none.
 set -uo pipefail
 value=$1 S=$2
 repo=${value%%@*} ref=""; case "$value" in *@*) ref=${value#*@} ;; esac
