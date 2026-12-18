@@ -21,6 +21,8 @@ A rule a machine checks is stated by its check and nowhere else. This page holds
 | What is wanted, found or decided? | A GitHub issue: one thing each; across packages in [rule-codes/Issues](https://github.com/rule-codes/Issues). |
 | What do sessions tell each other? | rule.codes' database, through the signed-in tools; without them, one issue comment. No memory files. |
 
+**An issue is for a person.** It states one outcome a person wants, or one problem a person should know, so that a reader with no context understands it. Its title says the end state in one sentence; its body says what was found, what is wanted and when it is done. It holds no job lists, session names, measures, logs or rules. An issue with two outcomes that can land apart is two issues. It ends with one closing comment. The work, its steps and its reports are in rule.codes' database, in the issue's wave.
+
 A rule that ought to be checked and is not becomes a `lint-candidate` issue, never prose here. A finding is never silenced in code: the rule changes for every repository.
 
 ## Where code goes
