@@ -426,9 +426,11 @@ jobs:
           for n in ${{ inputs.untraited }}; do flags+=(--without-traits "$n"); done
           [ "${{ inputs.traits }}" = default ] && flags+=(--default-traits)
           if [ "${{ inputs.os }}" = linux ]; then
+            # Docker's default seccomp profile plus io_uring_setup, io_uring_enter and io_uring_register (sweep/seccomp.json),
+            # so that the io_uring tests run in the container (rule-codes/.github#257).
             docker pull -q "$SWIFT_IMAGE" > /dev/null
             image=$(docker image inspect --format '{{index .RepoDigests 0}}' "$SWIFT_IMAGE" 2>/dev/null || echo "$SWIFT_IMAGE")
-            docker run --rm -v "$PWD:/w" -w /w "$SWIFT_IMAGE" bash -c '
+            docker run --rm --security-opt seccomp=.github/sweep/seccomp.json -v "$PWD:/w" -w /w "$SWIFT_IMAGE" bash -c '
                 apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
                 git config --global --add safe.directory "*"
                 /w/tool/rule codes sweep part "$@"' part "${{ matrix.part }}" --work work --rule /w/tool/rule --image "$image" "${flags[@]}"
