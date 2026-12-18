@@ -7,9 +7,10 @@ name: harness
 # rose. Each repository gets one result; the results go to the branch `sweeps` as harness/<tool>/<time>-<run>.json,
 # and each kept change is a patch in the artifact `patches`. `rule codes sweep push` then pushes each kept change to
 # its repository's main while main still stands at the head the change was proven on; the record names each change
-# it pushed, and each it left and why. Pushing to other repositories takes the secret HARNESS_PUSH_TOKEN (contents:
-# write on the fleet's repositories): the workflow's own token writes only this repository, so without the secret
-# each kept change is left with the refusal as its reason.
+# it pushed, and each it left and why. Pushing to other repositories takes one secret per organization,
+# HARNESS_PUSH_TOKEN_RULE_CODES, HARNESS_PUSH_TOKEN_RULE_INTERFACES and HARNESS_PUSH_TOKEN_RULE_WORKS (a fine-grained
+# token with contents: write on that organization's repositories): the workflow's own token writes only this
+# repository, so a kept change in an organization without its secret is left with the refusal as its reason.
 #
 # Tools (`rule codes sweep harness --help` says what each does): fix (step B1); uses, rename and retire (step B2).
 # A retire with the runs of uses on Linux and macOS deletes forwarders in any repository; without them, only where
@@ -298,15 +299,21 @@ jobs:
       - name: Push the kept changes
         if: inputs.push
         env:
-          PUSH_TOKEN: ${{ secrets.HARNESS_PUSH_TOKEN }}
+          PUSH_TOKEN_RULE_CODES: ${{ secrets.HARNESS_PUSH_TOKEN_RULE_CODES }}
+          PUSH_TOKEN_RULE_INTERFACES: ${{ secrets.HARNESS_PUSH_TOKEN_RULE_INTERFACES }}
+          PUSH_TOKEN_RULE_WORKS: ${{ secrets.HARNESS_PUSH_TOKEN_RULE_WORKS }}
         run: |
           chmod +x tool/rule
           cp plan/heads.json work/heads.json
-          if [ -n "$PUSH_TOKEN" ]; then
-            git config --global url."https://x-access-token:${PUSH_TOKEN}@github.com/".insteadOf "https://github.com/"
-          else
-            echo "::warning::HARNESS_PUSH_TOKEN is not set: no kept change can be pushed"
-          fi
+          for org in rule-codes rule-interfaces rule-works; do
+            name="PUSH_TOKEN_$(echo "$org" | tr 'a-z-' 'A-Z_')"
+            token="${!name}"
+            if [ -n "$token" ]; then
+              git config --global url."https://x-access-token:${token}@github.com/$org/".insteadOf "https://github.com/$org/"
+            else
+              echo "::warning::HARNESS_$name is not set: no kept change in $org can be pushed"
+            fi
+          done
           tool/rule codes sweep push --work work \
             --message "Apply the harness's ${{ inputs.tool }}, proven in ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
       - name: Write the record
