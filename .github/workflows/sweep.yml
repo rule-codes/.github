@@ -548,9 +548,60 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
+  # The tools rule's source lint fetches and builds (rule#31, rule#32: swift-format, SwiftLint, swift-linter), about
+  # 5 GB, kept once for each commit of rule: built here, in the lint's image, only when no copy for this commit is
+  # kept, and only restored by the shards. (Each of 24 shards saved its own copy: in sweep 406, 276 minutes of saving
+  # and 70 of restoring against 99 of linting.) `rule codes lint --rules` prepares the tools and lints nothing.
+  lint-tools:
+    name: Lint tools
+    needs: [heads, tool, take]
+    if: needs.heads.outputs.skip != 'true' && inputs.lint && needs.heads.outputs.lint != '[]'
+    runs-on: ubuntu-latest
+    container: mirror.gcr.io/library/swift:6.4.4-noble
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Find the kept tools
+        id: kept
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/rule/source-tools
+          key: rule-source-tools-${{ needs.tool.outputs.sha }}
+          lookup-only: true
+      - name: Tools
+        if: steps.kept.outputs.cache-hit != 'true'
+        run: |
+          apt-get update -qq && apt-get install -y -qq libsqlite3-dev curl unzip gh > /dev/null
+          git config --global --add safe.directory "*"
+      - if: steps.kept.outputs.cache-hit != 'true'
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: plan
+          path: work
+      - if: steps.kept.outputs.cache-hit != 'true'
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: rule
+          path: tool
+      - name: Build the tools
+        if: steps.kept.outputs.cache-hit != 'true'
+        run: |
+          chmod +x tool/rule
+          git init -q subject && git -C subject fetch -q --depth 1 https://github.com/rule-codes/rule "${{ needs.tool.outputs.sha }}"
+          git -C subject checkout -q FETCH_HEAD && git -C subject remote add origin https://github.com/rule-codes/rule
+          cd subject && ../tool/rule codes lint --rules --inventory ../work/inventory.json --roles ../work/roles.json > /dev/null
+          du -sh ~/.cache/rule/source-tools
+      - name: Keep the tools
+        if: steps.kept.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/rule/source-tools
+          key: rule-source-tools-${{ needs.tool.outputs.sha }}
+
   lint:
     name: Lint
-    needs: [heads, tool, take]
+    needs: [heads, tool, take, lint-tools]
     if: needs.heads.outputs.skip != 'true' && inputs.lint && needs.heads.outputs.lint != '[]'
     strategy:
       fail-fast: false
@@ -578,14 +629,12 @@ jobs:
         with:
           name: rule
           path: tool
-      # The tools rule's source lint fetches and builds (rule#31, rule#32), kept across sweeps for each commit of rule.
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      # The tools the job lint-tools keeps for this commit of rule; a shard saves none.
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/rule/source-tools
-          key: rule-source-tools-${{ needs.tool.outputs.sha }}-${{ matrix.shard }}
-          restore-keys: |
-            rule-source-tools-${{ needs.tool.outputs.sha }}-
-            rule-source-tools-
+          key: rule-source-tools-${{ needs.tool.outputs.sha }}
+          restore-keys: rule-source-tools-
       - name: Lint
         run: |
           chmod +x tool/rule
