@@ -119,6 +119,9 @@ jobs:
     name: Heads and parts
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    # The claim of a whole sweep's start is pushed to the branch sweeps.
+    permissions:
+      contents: write
     outputs:
       skip: ${{ steps.skip.outputs.skip }}
       parts: ${{ steps.plan.outputs.parts }}
@@ -204,6 +207,10 @@ jobs:
             if [ -z "$last" ] || [ "$(date -u -d "$last" +%s)" -lt "$night" ]; then
               whole=true
               echo "Whole: the last whole sweep started at ${last:-no known time}, before the night of $(date -u -d "@$night" +%FT%TZ)."
+              # Whole sweeps on the same kind of runner start at least an hour apart (job 2225): .github/sweep/claim.sh
+              # claims this start on the branch sweeps, or says which whole sweep started less than an hour ago; this one
+              # then waits for a later census run. A claim that cannot be read or written does not stop the sweep.
+              if ! .github/sweep/claim.sh "${{ inputs.os }}" "${{ inputs.platform }}"; then whole=false; skip=true; fi
             fi
           fi
           # A daily platform, started after a push (by census's run, which rule.codes starts, with census set), waits for its day and
@@ -465,7 +472,8 @@ jobs:
       matrix:
         part: ${{ fromJSON(needs.heads.outputs.parts) }}
     runs-on: ${{ inputs.os == 'linux' && 'ubuntu-latest' || 'xcode-27' }}
-    # A part ends after 60 minutes (--deadline) and still writes its results; what it did not reach is notrun.
+    # A part ends after 60 minutes (--deadline 3600) and still writes its results; what it did not reach is notrun.
+    # The job's timeout is 80 minutes: 20 more, for the steps before the build and the uploads.
     # A build or test that writes no output for 15 minutes (--silence) is stopped: a repository whose tests hang
     # is red, its detail naming the last test that started, and the part goes on with the rest.
     timeout-minutes: 80
@@ -674,6 +682,8 @@ jobs:
       matrix:
         shard: ${{ fromJSON(needs.heads.outputs.checks || '[]') }}
     runs-on: ubuntu-latest
+    # The job's timeout is 340 minutes; the reports end after 270 (--deadline 16200), so the post (at most 60) and
+    # the uploads end before it.
     timeout-minutes: 340
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -699,7 +709,7 @@ jobs:
               apt-get update -qq && apt-get install -y -qq libsqlite3-dev uuid-dev libssl-dev zlib1g-dev libcurl4-openssl-dev git > /dev/null
               git config --global --add safe.directory "*"
               /w/tool/rule codes sweep reports "$@"' reports "${{ matrix.shard }}" --work work --rule /w/tool/rule --census /w/out/census \
-            --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" --deadline 18600
+            --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" --deadline 16200
           sudo chown -R "$(id -u):$(id -g)" work
       # sweep/post.sh tries each file again while rule.codes does not answer or refuses with 401, 429 or a 5xx.
       - name: Post them to rule.codes
@@ -775,6 +785,8 @@ jobs:
     if: needs.heads.outputs.skip != 'true' && inputs.hops && inputs.os == 'macos' && needs.heads.outputs.hops != '[]'
     strategy:
       fail-fast: false
+      # Two of the five hosted macOS places: the parts keep three.
+      max-parallel: 2
       matrix:
         shard: ${{ fromJSON(needs.heads.outputs.hops || '[]') }}
     runs-on: xcode-27

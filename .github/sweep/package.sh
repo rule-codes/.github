@@ -90,6 +90,9 @@ kill_tree() {
 # seconds. Output goes to $log.
 run() {
   local seconds=$1 pid start now size last moved status=0; shift
+  # No step runs past the part's deadline, so the job ends within its timeout and writes what it reached.
+  [ $((deadline - $(date +%s))) -lt "$seconds" ] && seconds=$((deadline - $(date +%s)))
+  [ "$seconds" -lt 60 ] && seconds=60
   echo "+ $*" >> "$log"
   "$@" >> "$log" 2>&1 &
   pid=$!

@@ -80,6 +80,9 @@ jobs:
     name: Heads and groups
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    # The claim of a whole sweep's start is pushed to the branch sweeps.
+    permissions:
+      contents: write
     outputs:
       skip: ${{ steps.skip.outputs.skip }}
       parts: ${{ steps.plan.outputs.parts }}
@@ -158,6 +161,10 @@ jobs:
             if [ -z "$last" ] || [ "$(date -u -d "$last" +%s)" -lt "$night" ]; then
               whole=true
               echo "Whole: the last whole sweep started at ${last:-no known time}, before the night of $(date -u -d "@$night" +%FT%TZ)."
+              # Whole sweeps on the same kind of runner start at least an hour apart (job 2225): .github/sweep/claim.sh
+              # claims this start on the branch sweeps, or says which whole sweep started less than an hour ago; this one
+              # then waits for a later census run. A claim that cannot be read or written does not stop the sweep.
+              if ! .github/sweep/claim.sh "${{ inputs.platform == 'windows' && 'windows' || (contains(fromJSON('["ios", "tvos", "watchos", "visionos"]'), inputs.platform) && 'macos' || 'linux') }}" "${{ inputs.platform }}"; then whole=false; skip=true; fi
             fi
           fi
           # A daily platform, started after a push (by census's run, which rule.codes starts, with census set), waits for its day and
@@ -292,6 +299,9 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 80
     steps:
+      # The job's own clock: the group's deadline is 70 minutes after the job's start, 10 before its timeout of 80.
+      - name: Start the clock
+        run: echo "STARTED=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
@@ -308,8 +318,8 @@ jobs:
           # linked module as its own argument and can exceed Windows' command length (rule-codes/.github#498).
           SWEEP_SCRATCH: C:/b
           SWEEP_BUILD_FLAGS: --build-system native
-          SWEEP_DEADLINE: "18600"
         run: |
+          export SWEEP_DEADLINE=$(( 70 * 60 - ($(date +%s) - STARTED) ))
           git config --global core.longpaths true
           swift --version
           mkdir -p C:/w && cp work/*.json C:/w/
@@ -344,6 +354,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 80
     steps:
+      # The job's own clock: the group's deadline is 70 minutes after the job's start, 10 before its timeout of 80.
+      - name: Start the clock
+        run: echo "STARTED=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Take rule
         run: |
@@ -367,8 +380,8 @@ jobs:
           docker run --rm --security-opt seccomp=.github/sweep/seccomp.json -v "$PWD:/w" -w /w "$SWIFT_IMAGE" bash -c '
               apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
               git config --global --add safe.directory "*"
-              /w/tool/rule codes sweep package linux-default "$0" --work work --deadline 3600 --image "$1"' \
-            "${{ matrix.part }}" "$image"
+              /w/tool/rule codes sweep package linux-default "$0" --work work --deadline "$2" --image "$1"' \
+            "${{ matrix.part }}" "$image" "$(( 70 * 60 - ($(date +%s) - STARTED) ))"
           sudo chown -R "$(id -u):$(id -g)" work
           mkdir -p out && cp work/results-*.jsonl work/timing-*.json work/toolchain-*.json out/
       - if: always()
@@ -398,6 +411,9 @@ jobs:
     container: mirror.gcr.io/swiftlang/swift@sha256:0b99a1af4bca83951e44c0939e77d3e44d2390177dc950374113fdd9e50707d9
     timeout-minutes: 80
     steps:
+      # The job's own clock: the group's deadline is 70 minutes after the job's start, 10 before its timeout of 80.
+      - name: Start the clock
+        run: echo "STARTED=$(date +%s)" >> "$GITHUB_ENV"
       - name: Tools
         run: apt-get update -qq && apt-get install -y -qq git curl > /dev/null && git config --global --add safe.directory "*"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -413,7 +429,7 @@ jobs:
           path: work
       - name: Build
         run: |
-          tool/rule codes sweep package embedded "${{ matrix.part }}" --work work --deadline 3600 --image "$EMBEDDED_IMAGE"
+          tool/rule codes sweep package embedded "${{ matrix.part }}" --work work --deadline "$(( 70 * 60 - ($(date +%s) - STARTED) ))" --image "$EMBEDDED_IMAGE"
           mkdir -p out && cp work/results-*.jsonl work/timing-*.json work/toolchain-*.json out/
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -442,6 +458,9 @@ jobs:
     runs-on: xcode-27
     timeout-minutes: 80
     steps:
+      # The job's own clock: the group's deadline is 70 minutes after the job's start, 10 before its timeout of 80.
+      - name: Start the clock
+        run: echo "STARTED=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Find rule's head
         id: rule
@@ -474,7 +493,7 @@ jobs:
       - name: Build
         run: |
           sudo xcode-select -s "/Applications/Xcode_${XCODE_VERSION}.app"
-          out/rule codes sweep package "${{ inputs.platform }}" "${{ matrix.part }}" --work work --deadline 3600 \
+          out/rule codes sweep package "${{ inputs.platform }}" "${{ matrix.part }}" --work work --deadline "$(( 70 * 60 - ($(date +%s) - STARTED) ))" \
             --image "Xcode $XCODE_VERSION on ${ImageOS:-macos} ${ImageVersion:-}"
           mkdir -p results && cp work/results-*.jsonl work/timing-*.json work/toolchain-*.json results/
       - if: always()
