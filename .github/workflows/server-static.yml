@@ -70,17 +70,34 @@ jobs:
           cp ~/.gitconfig gitconfig
           git clone --depth 1 "https://github.com/$SERVER" server
           echo "Server at $(git -C server rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+      # The static SDK and SwiftPM's clones are kept between runs in keep/, saved once a day: a run installs no SDK
+      # it holds, and fetches only what moved in each clone.
+      - name: Name the day
+        id: day
+        run: echo "day=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+      - name: Take the kept SDK and clones
+        id: kept
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: keep
+          key: server-static-${{ env.SDK }}-${{ steps.day.outputs.day }}
+          restore-keys: server-static-${{ env.SDK }}-
       - name: Build at the newest heads
         env:
           AT: ${{ inputs.at }}
         run: |
-          docker run --rm -v "$PWD:/w" -w /w/server -v "$PWD/gitconfig:/root/.gitconfig:ro" \
+          mkdir -p keep/sdks keep/swiftpm
+          docker run --rm -v "$PWD:/w" -w /w/server -v "$PWD/gitconfig:/root/.gitconfig:ro" -v "$PWD/keep:/keep" \
             -e SDK -e SDK_BUNDLE -e SDK_CHECKSUM -e TRIPLE -e PRODUCT -e AT "$SWIFT_IMAGE" bash -euo pipefail -c '
             swift --version
-            swift sdk install "$SDK_BUNDLE" --checksum "$SDK_CHECKSUM" > /dev/null
+            if [ -d "/keep/sdks/$SDK.artifactbundle" ] || swift sdk list --swift-sdks-path /keep/sdks 2> /dev/null | grep -qxF "$SDK"; then
+              echo "$SDK is kept"
+            else
+              swift sdk install "$SDK_BUNDLE" --checksum "$SDK_CHECKSUM" --swift-sdks-path /keep/sdks > /dev/null
+            fi
             # The server keeps the pins of its last release; this build takes the newest head of each package.
             rm -f Package.resolved
-            swift package resolve
+            swift package resolve --cache-path /keep/swiftpm
             for pin in $AT; do swift package edit "${pin%@*}" --revision "${pin#*@}"; done
             {
               echo "| Package | Revision |"; echo "|---|---|"
@@ -89,8 +106,10 @@ jobs:
                 echo "| ${dir##*/} | $(git -C "$dir" rev-parse --short HEAD) |"
               done
             } > /w/heads.md
-            swift build -c release --swift-sdk "$TRIPLE" --product "$PRODUCT" 2>&1 | tee /w/build.log
+            swift build -c release --swift-sdk "$TRIPLE" --swift-sdks-path /keep/sdks --cache-path /keep/swiftpm --product "$PRODUCT" 2>&1 | tee /w/build.log
           ' && built=1 || built=0
+          # The container wrote keep/ as root; the cache action reads it as the runner.
+          sudo chown -R "$(id -u):$(id -g)" keep
           # Each package with an error in its files, by the folder SwiftPM keeps it in; the server's own files are its own.
           # A diagnostic starts with its file; colours are taken out first.
           sed -E 's/\x1b\[[0-9;]*m//g' build.log > plain.log
@@ -107,3 +126,10 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
           for name in $(cat failed.txt); do echo "::error title=static Linux::$name does not build for $TRIPLE"; done
           [ "$built" = 1 ]
+      # Also after a red build: the SDK and the clones do not depend on what built.
+      - name: Keep the SDK and clones
+        if: always() && steps.kept.outputs.cache-matched-key != format('server-static-{0}-{1}', env.SDK, steps.day.outputs.day) && hashFiles('keep/sdks/**') != ''
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: keep
+          key: server-static-${{ env.SDK }}-${{ steps.day.outputs.day }}

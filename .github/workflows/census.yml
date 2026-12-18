@@ -67,6 +67,7 @@ jobs:
     timeout-minutes: 90
     outputs:
       moved: ${{ steps.moved.outputs.count }}
+      names: ${{ steps.moved.outputs.names }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Read every pushed head
@@ -110,6 +111,10 @@ jobs:
             | [to_entries[] | select($known[.key | ascii_downcase] != .value)] | length' work/pushed.json)
           echo "$moved repositories differ from what rule.codes holds"
           echo "count=$moved" >> "$GITHUB_OUTPUT"
+          # Their names (owner/name), for the start of server-static.
+          echo "names=$(jq -c --slurpfile held work/held.json '
+            ($held[0].heads | with_entries(.key |= ascii_downcase)) as $known
+            | [to_entries[] | select($known[.key | ascii_downcase] != .value) | .key]' work/pushed.json)" >> "$GITHUB_OUTPUT"
       - name: Take the census command
         if: steps.moved.outputs.count != '0'
         uses: ./.github/actions/census
@@ -137,6 +142,11 @@ jobs:
 
   # Each sweep keeps its own rules (one at a time, every N hours, its window, only, force, relint); census set tells it
   # that census's run started it. server-static builds the server for static Linux at the newest heads.
+  # Two tests are made here, so that a start that would do nothing is not made:
+  # - A sweep whose earlier run still goes is not started: its first job (sweep-start.yml) would end it at once.
+  # - server-static starts only when a moved repository is one of the server's pins (its Package.resolved) or is
+  #   this repository, which holds server-static.yml.
+  # A test that cannot be made starts the workflow.
   sweeps:
     name: Start the sweeps
     needs: [read, place]
@@ -149,16 +159,45 @@ jobs:
       - name: Start each sweep
         env:
           GH_TOKEN: ${{ github.token }}
+          RULE_WORKS_READING_TOKEN: ${{ secrets.RULE_WORKS_READING_TOKEN }}
+          MOVED: ${{ needs.read.outputs.names }}
         run: |
           echo "${{ needs.read.outputs.moved }} repositories moved"
-          for workflow in sweep-linux sweep-linux-default sweep-linux-release sweep-macos sweep-windows sweep-embedded server-static; do
+          # An earlier run of the workflow that has not completed, as sweep-start.yml asks.
+          going() {
+            for state in requested queued pending waiting in_progress; do
+              gh run list -R "${{ github.repository }}" --workflow "$1.yml" --status "$state" --limit 1 --json url --jq '.[].url' || true
+            done | sed -n 1p
+          }
+          start=()
+          for workflow in sweep-linux sweep-linux-default sweep-linux-release sweep-macos sweep-windows sweep-embedded; do
+            if run=$(going "$workflow") && [ -n "$run" ]; then
+              echo "$workflow is still going ($run): not started"
+            else
+              start+=("$workflow")
+            fi
+          done
+          static=true
+          if pins=$(GH_TOKEN=$RULE_WORKS_READING_TOKEN gh api repos/rule-works/rule-codes-host/contents/Package.resolved \
+              -H 'Accept: application/vnd.github.raw' | jq -c '[.pins[].location | ascii_downcase | sub("^https://github.com/"; "") | sub("\\.git$"; "")]') \
+            && hit=$(jq -n -r --argjson pins "$pins" --argjson moved "${MOVED:-null}" \
+              '[$moved[] | ascii_downcase | select(. == "rule-codes/.github" or (. as $m | $pins | index($m)))] | join(" ")'); then
+            if [ -n "$hit" ]; then echo "server-static: the server's graph moved: $hit"; else static=false; echo "server-static: no moved repository is in the server's graph: not started"; fi
+          else
+            echo "server-static: the server's pins could not be read; started"
+          fi
+          [ "$static" = false ] || start+=(server-static)
+          for workflow in "${start[@]}"; do
             gh api -X POST "repos/${{ github.repository }}/actions/workflows/$workflow.yml/dispatches" \
               -f ref="${{ github.ref_name }}" -f 'inputs[census]=true'
             echo "started $workflow"
           done
 
+  # Only after a moved head, or a run that asks for every repository or one fork.
   place:
     name: Place the public repositories
+    needs: read
+    if: needs.read.outputs.moved != '0' || inputs.all || inputs.fork != ''
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
