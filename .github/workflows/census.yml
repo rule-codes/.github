@@ -4,8 +4,8 @@ name: census
 # repository itself. This workflow reads them: it compares the pushed head of every repository with the head
 # rule.codes holds, reads the repositories that differ with `census read` (rule-codes/census, built from its main),
 # and posts each document to rule.codes, which stores it as a run. rule.codes starts it after every push and on a
-# timer. One run at a time: a start that waits is as good as any later one, because each run reads whatever differs
-# when it runs. A run in which nothing differs takes seconds. A run that read at least one head that moved starts the
+# timer. One run at a time for each kind of start: a start that waits is as good as any later start of its kind, because each
+# run reads whatever differs when it runs; a full reading and a partial one may run at the same time. A run in which nothing differs takes seconds. A run that read at least one head that moved starts the
 # sweeps (sweep-*.yml) at its end; a run that read nothing starts none.
 
 on:
@@ -20,8 +20,10 @@ on:
         type: string
         default: ""
 
+# A full reading (all=true) has its own group, so that a start that reads only what moved never replaces a full
+# reading that waits. A waiting full reading is replaced only by another full reading, which reads the same.
 concurrency:
-  group: census
+  group: ${{ inputs.all && 'census-all' || 'census' }}
   cancel-in-progress: false
 
 # Every step stops on the first command that fails, also inside a pipeline.
