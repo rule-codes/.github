@@ -1,0 +1,400 @@
+◇ Test case passing 1 argument name → "composite saturation" to "A generated kernel gives what it gives in Swift, within 2 half-float units a channel" started.
+✔ Test "A generated kernel gives what it gives in Swift, within 2 half-float units a channel" with 48 test cases passed after 3.663 seconds.
+✔ Suite "Generated kernels" passed after 33.900 seconds.
+✔ Test "A renderer that has kept a part draws every picture that shows it as a fresh renderer does" passed after 34.401 seconds.
+✔ Test "A frame asked for as encoded pixels holds the working pixels' encoding" passed after 6.711 seconds.
+✔ Test "A renderer drawing pictures one after another, its outlines kept between them, draws each as a fresh renderer does" passed after 35.931 seconds.
+✔ Test "A frame asked for as working pixels holds the pixels a fresh renderer draws, picture after picture" passed after 7.774 seconds.
+✔ Suite "Drawing answered on the GPU gives the frames a fresh Metal renderer draws, and keeps what it shares between them" passed after 36.509 seconds.
+✔ Test "A renderer drawing a picture again puts its layers down from their kept sheets, as a fresh renderer draws them" passed after 36.846 seconds.
+✔ Test "The GPU draws panes of every region, frosted and clear, near the CPU's" passed after 36.905 seconds.
+✔ Test "The GPU draws a scene of shaded models and traced glass, near the CPU's" passed after 46.927 seconds.
+✔ Suite "Metal Tests" passed after 46.928 seconds.
+✔ Test run with 33 tests in 3 suites passed after 46.928 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Picture ISO 18004 Tests" started.
+◇ Suite "A symbol is drawn as dots and three framed corner marks" started.
+◇ Test "every dark module outside the marks is one dot, and each mark is five blocks" started.
+◇ Test "a bare module is not drawn" started.
+✔ Test "every dark module outside the marks is one dot, and each mark is five blocks" passed after 0.040 seconds.
+✔ Test "a bare module is not drawn" passed after 0.042 seconds.
+✔ Suite "A symbol is drawn as dots and three framed corner marks" passed after 0.042 seconds.
+✔ Suite "Picture ISO 18004 Tests" passed after 0.042 seconds.
+✔ Test run with 2 tests in 2 suites passed after 0.042 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Digest Tests" started.
+◇ Suite "Coder Tests" started.
+◇ Test "A picture's digest is FNV-1a of its canonical bytes" started.
+◇ Test "FNV-1a as written here gives the published values" started.
+◇ Test "a picture read back from its bytes is the same picture and writes the same bytes" started.
+◇ Test "a drawing is read back only by a coder that knows its kind, and one without a form is not written" started.
+◇ Test "bytes cut short, of an unknown case or left over are refused" started.
+◇ Test "numbers are written little-endian, as their bit patterns" started.
+◇ Test "the coder parses what it serializes, and each part's coder its part" started.
+◇ Test "a picture's whole form is these bytes" started.
+◇ Test "a digesting writer makes the digest of the bytes a plain one holds" started.
+◇ Test "an equal drawing is written in full once, then as its place, at any depth, and read back" started.
+✔ Test "FNV-1a as written here gives the published values" passed after 0.032 seconds.
+✔ Test "A picture's digest is FNV-1a of its canonical bytes" passed after 0.032 seconds.
+✔ Test "a drawing is read back only by a coder that knows its kind, and one without a form is not written" passed after 0.032 seconds.
+✔ Test "numbers are written little-endian, as their bit patterns" passed after 0.032 seconds.
+✔ Test "the coder parses what it serializes, and each part's coder its part" passed after 0.032 seconds.
+✔ Test "a picture's whole form is these bytes" passed after 0.032 seconds.
+✔ Test "bytes cut short, of an unknown case or left over are refused" passed after 0.032 seconds.
+✔ Test "a picture read back from its bytes is the same picture and writes the same bytes" passed after 0.032 seconds.
+✔ Suite "Digest Tests" passed after 0.032 seconds.
+✔ Test "an equal drawing is written in full once, then as its place, at any depth, and read back" passed after 0.035 seconds.
+✔ Test "a digesting writer makes the digest of the bytes a plain one holds" passed after 0.118 seconds.
+✔ Suite "Coder Tests" passed after 0.118 seconds.
+✔ Test run with 10 tests in 2 suites passed after 0.118 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Picture CPU Tests" started.
+◇ Suite "A renderer draws a scene straight onto what is behind, the nearest surface showing" started.
+◇ Suite "A renderer draws a pane through its glass" started.
+◇ Suite "A displaced sheet is worked out only within its reach of where its content is" started.
+◇ Suite "The CPU renderer keeps, refuses and draws back as its laws say" started.
+◇ Suite "A renderer applies a layer's effects to the sheet as a picture on the whole plane" started.
+◇ Suite "An image that names its picture is drawn by the renderer, and kept" started.
+◇ Suite "A renderer draws a shape's fill first and its stroke on top, the stroke's outline under nonzero" started.
+◇ Suite "Wavelengths between the ends are placed only where the three traced paths agree" started.
+◇ Suite "A renderer never sees a font: text is drawn as its glyphs' paths" started.
+◇ Suite "A renderer draws glass with a body by the way light takes through it" started.
+◇ Suite Timing started.
+◇ Suite "The edition names the drawing: a picture of each feature draws the pixels recorded at it" started.
+◇ Suite "The CPU renderer is the renderer a picture is drawn with" started.
+◇ Suite "A making binds dependencies to the picture it makes" started.
+◇ Suite "Bloom and rays add the light of a picture's bright parts, and a gradient paints its colours" started.
+✔ Suite Timing passed after 0.001 seconds.
+◇ Suite "A picture kept as an image shows the picture where it stood" started.
+◇ Suite "Drawing answered in pure Swift gives the frames the renderer draws, and keeps the images it drew" started.
+◇ Suite "A renderer adds the sprites' light to what is behind with lighter" started.
+◇ Suite "Glass in a layer reads the picture beneath the layer" started.
+◇ Suite "Building a picture draws nothing: a renderer draws each distinct source once, when it first needs it" started.
+◇ Suite "A renderer draws a mean of pictures as the mean of their sheets" started.
+◇ Suite "Kept images and the recipes built on them draw the pixels recorded before images were deferred" started.
+◇ Suite "A renderer draws a group's content moved, straight onto what is behind, limited by the clip" started.
+◇ Suite "A renderer draws a layer on a sheet of its own and composites the sheet as one" started.
+◇ Suite "A drawing's own failure reaches whoever drew it unchanged, and nothing is kept for it" started.
+◇ Suite "A renderer puts a fill's paint over what is behind by the share it covers" started.
+◇ Suite "A scene is blurred by its camera's travel, hazed by distance, and a kaleidoscope keeps its edges" started.
+◇ Test "What lies in front of the near plane or beyond the far plane is not drawn, and a face crossing the near plane is cut there" started.
+◇ Test "Points draw every vertex once, as a disc of its radius" started.
+◇ Test "The nearer of two surfaces shows, whichever comes first, and both sides of a face are drawn" started.
+◇ Test "A shaded ball is brightest where it faces the lamp" started.
+◇ Test "A flat face fills with its colour over what is behind" started.
+◇ Test "A ball is drawn as wide across as the camera's radius of it says" started.
+◇ Test "Flat triangles sampled tile by tile draw what one scan of the whole raster draws: thin, tiny, clipped and flat ones, and pixels none reaches stay as they were" started.
+◇ Test "A turned model under a perspective camera is drawn where the scene says each of its points lies" started.
+◇ Test "A scene moves with its group and keeps to its clip" started.
+◇ Test "A wireframe draws every distinct edge once, as a line of its width, and no diagonal" started.
+◇ Test "A skin shows what it reads under its tint and mirrors nothing" started.
+◇ Test "Depth is not compared across scenes: a later scene draws over an earlier one" started.
+◇ Test "A shaded face takes its ramp at the light it faces" started.
+◇ Test "A pane mirrors the studio by Fresnel's share and never darkens for it" started.
+◇ Test "Glass shows the picture before it, read at its offset, under its tint, and only where it is not hidden" started.
+◇ Test "Drawing a pane is the same twice" started.
+◇ Test "A clear pane of index one shows the picture as it is, and leaves the outside alone" started.
+◇ Test "Dispersion fans a white line behind the rim into colours, keeps white white and changes nothing without it" started.
+◇ Test "A pane takes a rectangle with continuous corners as any region" started.
+◇ Test "A shadow darkens around the pane and the pane shows the picture without it" started.
+◇ Test "Frost kept coarser from a deviation of 6 on reads as the full blur, within a hundredth of a step" started.
+◇ Test "The rim lenses the picture while the level middle shows it in place" started.
+◇ Test "Frost blurs what a pane shows" started.
+◇ Test "Two panes that come close join by a neck that follows their distance" started.
+◇ Test "A pane over a flat colour gives that colour under its tint, less what its faces mirror, in its level middle" started.
+◇ Test "Glass shows the hazed picture behind it, and its own tint is not hazed" started.
+◇ Test "A pane kept as an image mirrors the studio of the group its image stands in, as it does drawn there" started.
+◇ Test "The store lets go of the rasters not asked for during a whole span" started.
+◇ Test "A small displaced shape draws what it draws when its sheet spans the whole raster" started.
+◇ Test "Reading cpu twice gives two renderers that keep nothing for each other" started.
+◇ Test "A sheet larger than the limit is refused as unsupported, and the raster is left as it was" started.
+◇ Test "Pixelation, kaleidoscope, displacement and swirl read the sheet at the point their source names" started.
+◇ Test "Chromatic takes each channel from its own offset and the largest alpha" started.
+◇ Test "A glow adds the blurred picture's light, and a backdrop pane replaces what is inside its clip by itself changed" started.
+◇ Test "Zoom is the mean of the sheet along the stretch toward the centre" started.
+◇ Test "Effects apply in order, each to the result of the one before" started.
+◇ Test "Grain changes every pixel of the sheet by the grain at the pixel's centre in the layer's space" started.
+◇ Test "Effects are in the layer's own units, and a larger raster shows the same pixels" started.
+◇ Test "A zoom in two passes stays within 0.02 of the mean over its whole stretch" started.
+◇ Test "A blur under a shear is refused" started.
+◇ Test "A blur below a deviation of 2 is the sheet convolved with the Gaussian, the raster's edge never showing" started.
+◇ Test "From a deviation of 2 a blur is a cascade of five boxes, within 0.064 of the Gaussian times the brightest channel" started.
+◇ Test "Grain drawn once for a cell is the grain drawn for every pixel, bit for bit, under any transform" started.
+◇ Test "A named image that cannot be drawn fails the frame and leaves the raster as it was" started.
+◇ Test "A frame of named images is the frame of images drawn beforehand, bit for bit, kept or not, the first time and again" started.
+◇ Test "A stroke the geometry refuses fails with its error" started.
+◇ Test "Where pieces of the outline overlap, the stroke covers once" started.
+◇ Test "A text's shape draws as the fill of its path, and glyph by glyph as one" started.
+◇ Test "Paths that cross the same faces and leave alike agree" started.
+◇ Test "A group that scales scales the pen" started.
+◇ Test "The stroke goes over the fill, each by the share of the pixel it covers" started.
+◇ Test "A body casts the same shadow outside its silhouette as a pane, and leaves its middle alone" started.
+◇ Test "Paths with other leaves, other depths, other strengths, other exits or a read off the line do not" started.
+◇ Test "With dispersion a ball fans a white line into colours, and keeps a white backdrop white" started.
+◇ Test "A ball over a near picture enlarges its middle upright, as a glass ball held over a page" started.
+◇ Test "A body's distance is in units of the picture: a scene in other units that draws the same ball draws the same picture" started.
+◇ Test "A ball turns the picture behind it over when the picture is far behind, and not when it is near" started.
+◇ Test "Light goes straight through a slab seen head-on, and through any body whose index is one" started.
+◇ Test "A coarse ball seen along its poles enlarges as the law says, its first ring leaning no further than the sphere" started.
+◇ Test "Glass with a body takes the same frost and adaptation as a pane" started.
+◇ Test "A ball enlarges the picture behind its middle as the refraction's law says" started.
+◇ Test "The tint deepens with the path through the body, one coat across its thickness" started.
+◇ Test "The same renderer on the same machine gives equal rasters for equal pictures" started.
+◇ Test "A ball mirrors the studio at its rim, by Fresnel's share, and shows the picture behind in its middle" started.
+◇ Test "The live, preview and test renderers are the CPU renderer" started.
+◇ Test "Each feature draws the pixels recorded at this edition" started.
+◇ Test "A renderer set in a dependency scope is the one drawn with inside the scope, and only there" started.
+◇ Test "A renderer draws over what is already there, and changes nothing when it fails" started.
+◇ Test "What a making binds holds when its picture is made, over what is in scope" started.
+◇ Test "A gradient's colour at a parameter is what the renderer paints there" started.
+◇ Test "A picture with nothing above the threshold blooms to itself, kept" started.
+◇ Test "No octaves, no length or no strength give the kept picture alone" started.
+◇ Test "A source that another source names is drawn into the frame as the images drawn beforehand would be" started.
+◇ Test "A threshold in a layer changes each pixel of the sheet by the threshold" started.
+◇ Test "Bloom and rays are drawn the same every time" started.
+◇ Test "Bloom and rays never darken a pixel, and bright parts add light" started.
+◇ Test "A glow that spares a mask leaves the picture as drawn where the mask is opaque, and glows elsewhere" started.
+◇ Test "Drafted at a fraction it is the part at that fraction of its scale, standing where it stood" started.
+◇ Test "A picture that cannot be drawn fails and gives no image" started.
+◇ Test "Bloom is the kept picture with its thresholded light, blurred at each octave, added" started.
+◇ Test "Drawn as a paint it puts the part back where it stood and nothing elsewhere" started.
+◇ Test "At scale one its raster is the picture's own pixels inside the rectangle" started.
+◇ Test "A sprite between pixel centres is lost at one sample and kept by several" started.
+◇ Test "A kept picture fills an area wider than its rectangle by its edge rule" started.
+◇ Test "A kept picture fitted onto four corners is seen in perspective" started.
+◇ Test "With samples every pixel is the mean of its square of a finer drawing" started.
+◇ Test "A frame asked for as working pixels holds what the renderer draws, and as encoded pixels its encoding" started.
+◇ Test "At a larger scale it is the picture drawn that much larger" started.
+◇ Test "Frames drawn through one answer, one after another and all at once, draw each distinct source once" started.
+◇ Test "Each pixel takes the light all sprites add at its centre, with lighter" started.
+◇ Test "Sprites move with their group, and their order does not matter up to rounding" started.
+◇ Test "Until a launch chooses an answer, drawing fails as absent" started.
+◇ Test "Sprites on an opaque raster leave it opaque however much light they add" started.
+◇ Test "A body in a layer reads what is beneath the layer, and fades with it" started.
+◇ Test "An image of pixels is equal to one of equal pixels, and its hash is made once for all its copies" started.
+◇ Test "A sprite with no radius gives no light" started.
+◇ Test "Drawing twice with one kept cache draws each distinct source once" started.
+◇ Test "Building, comparing and hashing pictures that keep images draws nothing" started.
+◇ Test "A pane in nested layers and groups reads the picture as it stands, layers' content included" started.
+◇ Test "The mean of a picture with itself is that picture" started.
+◇ Test "A pane at opacity 0 is no pane, at 1 the pane, and between the backdrop mixed that far to the pane" started.
+◇ Test "Each pixel is the mean of the pictures' pixels there, put over what is behind" started.
+◇ Test "A square that moves its own width while the shutter is open is smeared over twice its width" started.
+◇ Test "What stands still under an exposure is drawn as it is" started.
+◇ Test "A group with the identity and no clip draws exactly as its elements would" started.
+◇ Test "The clip is in the content's space and moves with it, and clips inside clips multiply" started.
+◇ Test "Nested clips multiply on every row they share" started.
+◇ Test "A transform that squashes the plane draws nothing" started.
+◇ Test "A group inside a group draws at the outer transform times the inner" started.
+◇ Test "The content's point p is drawn at the transform applied to p" started.
+◇ Test "Where the clip covers a share c of a pixel, the pixel ends as what was there plus c times the change" started.
+◇ Test "An operator that clears where the sheet is empty clears every pixel of the raster inside the clip" started.
+◇ Test "Each pixel of the sheet goes onto the pixel behind through the layer's own composite" started.
+◇ Test "A layer of opacity 0 that keeps the backdrop is not drawn at all" started.
+◇ Test "Shapes inside a layer see only the sheet, never what is behind the layer" started.
+◇ Test "A plain layer draws as its content would" started.
+◇ Test "Each recipe draws the pixels recorded before images were deferred" started.
+◇ Test "A failure is its error with its type: equal exactly when the errors are, hashed and described as they are" started.
+◇ Test "The failure comes back unchanged from the drawing, its source and its image drawn alone" started.
+◇ Test "A renderer drawing a picture that shows the drawing fails with it unchanged and leaves the raster as it was" started.
+◇ Test "Nothing is kept for a drawing that failed: an equal drawing asked for later is drawn, and shown" started.
+◇ Test "An image paint is the image's pixel at each centre" started.
+◇ Test "Each pixel takes the paint over what was there, with the covered share of its square as coverage" started.
+◇ Test "A paint is read at each pixel's centre in the shape's own space" started.
+◇ Test "A gradient drawn from stops made ready once is the gradient read stop by stop at every pixel" started.
+◇ Test "The fill covers what its rule calls inside" started.
+◇ Test "What lies off the raster is not drawn, and a larger raster shows the same pixels" started.
+◇ Test "A kaleidoscope's mirror edges show nothing from across them, and its seams lie on them" started.
+◇ Test "Blur, haze, seams and spokes draw the same on one thread and on several" started.
+◇ Test "A surface through haze takes the haze's pixel at its distance ahead of the eye" started.
+◇ Test "Blur never brightens beyond the unblurred frame's brightest, travelling forward or turning" started.
+◇ Test "A still camera's blur draws the unblurred scene, bit for bit" started.
+A zoom in two passes: largest difference to the dense mean 0.019021362
+✘ Test "A coarse ball seen along its poles enlarges as the law says, its first ring leaning no further than the sphere" recorded an issue at Refraction Tests.swift:274:21: Expectation failed: abs(seen - law) <= 0.03 * abs(law)
+↳ 24 × 12, distance 0.0: drawn 2.8068216461293876, law 3.0
+↳ abs(seen - law) <= 0.03 * abs(law) → false
+↳   abs(seen - law) → 0.19317835387061244
+↳   0.03 * abs(law) → 0.09
+✘ Test "A coarse ball seen along its poles enlarges as the law says, its first ring leaning no further than the sphere" recorded an issue at Refraction Tests.swift:274:21: Expectation failed: abs(seen - law) <= 0.03 * abs(law)
+↳ 24 × 12, distance 3.0: drawn 4.496406298157454, law 5.0
+↳ abs(seen - law) <= 0.03 * abs(law) → false
+↳   abs(seen - law) → 0.5035937018425463
+↳   0.03 * abs(law) → 0.15
+◇ Test case passing 1 argument parameter → 0.0 to "A gradient's colour at a parameter is what the renderer paints there" started.
+◇ Test case passing 1 argument parameter → 0.13 to "A gradient's colour at a parameter is what the renderer paints there" started.
+◇ Test case passing 1 argument parameter → 0.31 to "A gradient's colour at a parameter is what the renderer paints there" started.
+◇ Test case passing 1 argument parameter → 0.5 to "A gradient's colour at a parameter is what the renderer paints there" started.
+◇ Test case passing 1 argument parameter → 0.62 to "A gradient's colour at a parameter is what the renderer paints there" started.
+◇ Test case passing 1 argument parameter → 0.88 to "A gradient's colour at a parameter is what the renderer paints there" started.
+◇ Test case passing 1 argument parameter → 1.0 to "A gradient's colour at a parameter is what the renderer paints there" started.
+◇ Test case passing 1 argument threshold → Threshold(level: 0.5, knee: 0.5) to "Bloom and rays never darken a pixel, and bright parts add light" started.
+◇ Test case passing 1 argument threshold → Threshold(level: 0.0, knee: 0.0) to "Bloom and rays never darken a pixel, and bright parts add light" started.
+◇ Test case passing 1 argument threshold → Threshold(level: 0.9, knee: 0.05) to "Bloom and rays never darken a pixel, and bright parts add light" started.
+✔ Test "Points draw every vertex once, as a disc of its radius" passed after 187.069 seconds.
+✔ Test "What lies in front of the near plane or beyond the far plane is not drawn, and a face crossing the near plane is cut there" passed after 187.070 seconds.
+✔ Test "A flat face fills with its colour over what is behind" passed after 187.147 seconds.
+✔ Test "The nearer of two surfaces shows, whichever comes first, and both sides of a face are drawn" passed after 187.151 seconds.
+✔ Test "Flat triangles sampled tile by tile draw what one scan of the whole raster draws: thin, tiny, clipped and flat ones, and pixels none reaches stay as they were" passed after 187.151 seconds.
+✔ Test "A turned model under a perspective camera is drawn where the scene says each of its points lies" passed after 187.151 seconds.
+✔ Test "A scene moves with its group and keeps to its clip" passed after 187.151 seconds.
+✔ Test "A wireframe draws every distinct edge once, as a line of its width, and no diagonal" passed after 187.151 seconds.
+✔ Test "A skin shows what it reads under its tint and mirrors nothing" passed after 187.151 seconds.
+✔ Test "Depth is not compared across scenes: a later scene draws over an earlier one" passed after 187.151 seconds.
+✔ Test "A shaded face takes its ramp at the light it faces" passed after 187.151 seconds.
+✔ Test "A shaded ball is brightest where it faces the lamp" passed after 187.151 seconds.
+✔ Test "Glass shows the picture before it, read at its offset, under its tint, and only where it is not hidden" passed after 187.151 seconds.
+✔ Test "A pane mirrors the studio by Fresnel's share and never darkens for it" passed after 187.151 seconds.
+✔ Test "A clear pane of index one shows the picture as it is, and leaves the outside alone" passed after 187.151 seconds.
+✔ Test "A ball is drawn as wide across as the camera's radius of it says" passed after 187.152 seconds.
+✔ Test "A pane takes a rectangle with continuous corners as any region" passed after 187.151 seconds.
+✔ Test "A shadow darkens around the pane and the pane shows the picture without it" passed after 188.217 seconds.
+✔ Test "Drawing a pane is the same twice" passed after 188.217 seconds.
+✔ Test "Frost blurs what a pane shows" passed after 199.749 seconds.
+✔ Test "The rim lenses the picture while the level middle shows it in place" passed after 199.749 seconds.
+✔ Test "Two panes that come close join by a neck that follows their distance" passed after 205.002 seconds.
+✔ Test "Dispersion fans a white line behind the rim into colours, keeps white white and changes nothing without it" passed after 205.002 seconds.
+✔ Test "Glass shows the hazed picture behind it, and its own tint is not hazed" passed after 205.002 seconds.
+✔ Test "Frost kept coarser from a deviation of 6 on reads as the full blur, within a hundredth of a step" passed after 205.002 seconds.
+✔ Test "The store lets go of the rasters not asked for during a whole span" passed after 205.002 seconds.
+✔ Test "A small displaced shape draws what it draws when its sheet spans the whole raster" passed after 205.002 seconds.
+✔ Test "Reading cpu twice gives two renderers that keep nothing for each other" passed after 205.002 seconds.
+✔ Test "A sheet larger than the limit is refused as unsupported, and the raster is left as it was" passed after 205.002 seconds.
+✔ Test "Pixelation, kaleidoscope, displacement and swirl read the sheet at the point their source names" passed after 205.002 seconds.
+✔ Test "Chromatic takes each channel from its own offset and the largest alpha" passed after 205.002 seconds.
+✔ Test "A glow adds the blurred picture's light, and a backdrop pane replaces what is inside its clip by itself changed" passed after 205.002 seconds.
+✔ Test "Zoom is the mean of the sheet along the stretch toward the centre" passed after 205.002 seconds.
+✔ Test "Effects apply in order, each to the result of the one before" passed after 205.002 seconds.
+✔ Test "Grain changes every pixel of the sheet by the grain at the pixel's centre in the layer's space" passed after 205.002 seconds.
+✔ Test "A pane over a flat colour gives that colour under its tint, less what its faces mirror, in its level middle" passed after 205.002 seconds.
+✔ Test "Effects are in the layer's own units, and a larger raster shows the same pixels" passed after 205.002 seconds.
+✔ Test "A blur under a shear is refused" passed after 205.002 seconds.
+✔ Test "A blur below a deviation of 2 is the sheet convolved with the Gaussian, the raster's edge never showing" passed after 205.002 seconds.
+✔ Test "A pane kept as an image mirrors the studio of the group its image stands in, as it does drawn there" passed after 205.002 seconds.
+✔ Test "A zoom in two passes stays within 0.02 of the mean over its whole stretch" passed after 205.002 seconds.
+✔ Test "A named image that cannot be drawn fails the frame and leaves the raster as it was" passed after 205.002 seconds.
+✔ Test "From a deviation of 2 a blur is a cascade of five boxes, within 0.064 of the Gaussian times the brightest channel" passed after 205.002 seconds.
+✔ Test "A stroke the geometry refuses fails with its error" passed after 205.002 seconds.
+✔ Test "Where pieces of the outline overlap, the stroke covers once" passed after 205.002 seconds.
+✔ Test "A text's shape draws as the fill of its path, and glyph by glyph as one" passed after 205.002 seconds.
+✔ Test "Paths that cross the same faces and leave alike agree" passed after 205.002 seconds.
+✔ Test "A group that scales scales the pen" passed after 205.002 seconds.
+✔ Test "The stroke goes over the fill, each by the share of the pixel it covers" passed after 205.002 seconds.
+✔ Test "A frame of named images is the frame of images drawn beforehand, bit for bit, kept or not, the first time and again" passed after 205.002 seconds.
+✔ Test "Paths with other leaves, other depths, other strengths, other exits or a read off the line do not" passed after 205.002 seconds.
+✔ Test "Grain drawn once for a cell is the grain drawn for every pixel, bit for bit, under any transform" passed after 205.002 seconds.
+✔ Test "A body casts the same shadow outside its silhouette as a pane, and leaves its middle alone" passed after 205.002 seconds.
+✔ Test "A body's distance is in units of the picture: a scene in other units that draws the same ball draws the same picture" passed after 205.002 seconds.
+✔ Test "A ball over a near picture enlarges its middle upright, as a glass ball held over a page" passed after 205.002 seconds.
+✔ Test "With dispersion a ball fans a white line into colours, and keeps a white backdrop white" passed after 205.002 seconds.
+✔ Test "A ball turns the picture behind it over when the picture is far behind, and not when it is near" passed after 205.002 seconds.
+✔ Test "Light goes straight through a slab seen head-on, and through any body whose index is one" passed after 205.002 seconds.
+✔ Test "Glass with a body takes the same frost and adaptation as a pane" passed after 205.002 seconds.
+✔ Test "The tint deepens with the path through the body, one coat across its thickness" passed after 205.002 seconds.
+✔ Test "The same renderer on the same machine gives equal rasters for equal pictures" passed after 205.003 seconds.
+✔ Test "A ball enlarges the picture behind its middle as the refraction's law says" passed after 205.003 seconds.
+✘ Test "A coarse ball seen along its poles enlarges as the law says, its first ring leaning no further than the sphere" failed after 205.003 seconds with 2 issues.
+✔ Test "The live, preview and test renderers are the CPU renderer" passed after 205.003 seconds.
+✔ Test "A renderer set in a dependency scope is the one drawn with inside the scope, and only there" passed after 205.003 seconds.
+✔ Test "A renderer draws over what is already there, and changes nothing when it fails" passed after 205.003 seconds.
+✔ Test "What a making binds holds when its picture is made, over what is in scope" passed after 205.003 seconds.
+✔ Test "No octaves, no length or no strength give the kept picture alone" passed after 205.003 seconds.
+✔ Test "A gradient's colour at a parameter is what the renderer paints there" with 7 test cases passed after 205.003 seconds.
+✔ Test "A picture with nothing above the threshold blooms to itself, kept" passed after 205.003 seconds.
+✔ Test "A source that another source names is drawn into the frame as the images drawn beforehand would be" passed after 205.003 seconds.
+✔ Test "Bloom and rays are drawn the same every time" passed after 205.003 seconds.
+✔ Test "A threshold in a layer changes each pixel of the sheet by the threshold" passed after 205.003 seconds.
+✔ Test "A glow that spares a mask leaves the picture as drawn where the mask is opaque, and glows elsewhere" passed after 205.003 seconds.
+✔ Test "Bloom and rays never darken a pixel, and bright parts add light" with 3 test cases passed after 205.003 seconds.
+✔ Test "Drafted at a fraction it is the part at that fraction of its scale, standing where it stood" passed after 205.003 seconds.
+✔ Test "A picture that cannot be drawn fails and gives no image" passed after 205.003 seconds.
+✔ Test "Bloom is the kept picture with its thresholded light, blurred at each octave, added" passed after 205.003 seconds.
+✔ Test "At scale one its raster is the picture's own pixels inside the rectangle" passed after 205.003 seconds.
+✔ Test "Drawn as a paint it puts the part back where it stood and nothing elsewhere" passed after 205.003 seconds.
+✔ Test "A sprite between pixel centres is lost at one sample and kept by several" passed after 205.003 seconds.
+✔ Test "A kept picture fills an area wider than its rectangle by its edge rule" passed after 205.003 seconds.
+✔ Test "A kept picture fitted onto four corners is seen in perspective" passed after 205.003 seconds.
+✔ Test "With samples every pixel is the mean of its square of a finer drawing" passed after 205.003 seconds.
+✔ Test "At a larger scale it is the picture drawn that much larger" passed after 205.003 seconds.
+✔ Test "Each pixel takes the light all sprites add at its centre, with lighter" passed after 205.003 seconds.
+✔ Test "Sprites move with their group, and their order does not matter up to rounding" passed after 205.003 seconds.
+✔ Test "Until a launch chooses an answer, drawing fails as absent" passed after 205.003 seconds.
+✔ Test "Sprites on an opaque raster leave it opaque however much light they add" passed after 205.003 seconds.
+✔ Test "A ball mirrors the studio at its rim, by Fresnel's share, and shows the picture behind in its middle" passed after 205.004 seconds.
+✔ Test "An image of pixels is equal to one of equal pixels, and its hash is made once for all its copies" passed after 205.003 seconds.
+✔ Test "A sprite with no radius gives no light" passed after 205.003 seconds.
+✔ Test "Drawing twice with one kept cache draws each distinct source once" passed after 205.003 seconds.
+✔ Test "Building, comparing and hashing pictures that keep images draws nothing" passed after 205.003 seconds.
+✔ Test "A pane in nested layers and groups reads the picture as it stands, layers' content included" passed after 205.003 seconds.
+✔ Test "The mean of a picture with itself is that picture" passed after 205.003 seconds.
+✔ Test "Each feature draws the pixels recorded at this edition" passed after 205.004 seconds.
+✔ Test "Each pixel is the mean of the pictures' pixels there, put over what is behind" passed after 205.003 seconds.
+✔ Test "A square that moves its own width while the shutter is open is smeared over twice its width" passed after 205.003 seconds.
+✔ Test "What stands still under an exposure is drawn as it is" passed after 205.003 seconds.
+✔ Test "A group with the identity and no clip draws exactly as its elements would" passed after 205.003 seconds.
+✔ Test "Nested clips multiply on every row they share" passed after 205.003 seconds.
+✔ Test "A transform that squashes the plane draws nothing" passed after 205.003 seconds.
+✔ Test "The content's point p is drawn at the transform applied to p" passed after 205.003 seconds.
+✔ Test "A group inside a group draws at the outer transform times the inner" passed after 205.003 seconds.
+✔ Test "The clip is in the content's space and moves with it, and clips inside clips multiply" passed after 205.003 seconds.
+✔ Test "Where the clip covers a share c of a pixel, the pixel ends as what was there plus c times the change" passed after 205.003 seconds.
+✔ Test "An operator that clears where the sheet is empty clears every pixel of the raster inside the clip" passed after 205.003 seconds.
+✔ Test "Each pixel of the sheet goes onto the pixel behind through the layer's own composite" passed after 205.003 seconds.
+✔ Test "A layer of opacity 0 that keeps the backdrop is not drawn at all" passed after 205.003 seconds.
+✔ Test "Shapes inside a layer see only the sheet, never what is behind the layer" passed after 205.003 seconds.
+✔ Test "Each recipe draws the pixels recorded before images were deferred" passed after 205.003 seconds.
+✔ Test "A failure is its error with its type: equal exactly when the errors are, hashed and described as they are" passed after 205.003 seconds.
+✔ Test "The failure comes back unchanged from the drawing, its source and its image drawn alone" passed after 205.003 seconds.
+✔ Test "A plain layer draws as its content would" passed after 205.003 seconds.
+✔ Test "A renderer drawing a picture that shows the drawing fails with it unchanged and leaves the raster as it was" passed after 205.003 seconds.
+✔ Test "Nothing is kept for a drawing that failed: an equal drawing asked for later is drawn, and shown" passed after 205.003 seconds.
+✔ Test "An image paint is the image's pixel at each centre" passed after 205.003 seconds.
+✔ Test "Each pixel takes the paint over what was there, with the covered share of its square as coverage" passed after 204.978 seconds.
+✔ Test "A paint is read at each pixel's centre in the shape's own space" passed after 204.965 seconds.
+✔ Test "A gradient drawn from stops made ready once is the gradient read stop by stop at every pixel" passed after 204.965 seconds.
+✔ Test "The fill covers what its rule calls inside" passed after 204.925 seconds.
+✔ Test "What lies off the raster is not drawn, and a larger raster shows the same pixels" passed after 204.925 seconds.
+✔ Test "A kaleidoscope's mirror edges show nothing from across them, and its seams lie on them" passed after 197.655 seconds.
+✔ Test "A body in a layer reads what is beneath the layer, and fades with it" passed after 205.005 seconds.
+✔ Test "A surface through haze takes the haze's pixel at its distance ahead of the eye" passed after 194.751 seconds.
+✔ Test "A pane at opacity 0 is no pane, at 1 the pane, and between the backdrop mixed that far to the pane" passed after 205.004 seconds.
+✔ Test "Blur, haze, seams and spokes draw the same on one thread and on several" passed after 194.751 seconds.
+✔ Suite "A renderer draws a scene straight onto what is behind, the nearest surface showing" passed after 205.010 seconds.
+✔ Suite "A renderer draws a pane through its glass" passed after 205.010 seconds.
+✔ Suite "The CPU renderer keeps, refuses and draws back as its laws say" passed after 205.010 seconds.
+✔ Suite "A displaced sheet is worked out only within its reach of where its content is" passed after 205.010 seconds.
+✔ Suite "A renderer applies a layer's effects to the sheet as a picture on the whole plane" passed after 205.010 seconds.
+✔ Suite "An image that names its picture is drawn by the renderer, and kept" passed after 205.010 seconds.
+✔ Suite "A renderer draws a shape's fill first and its stroke on top, the stroke's outline under nonzero" passed after 205.010 seconds.
+✔ Suite "A renderer never sees a font: text is drawn as its glyphs' paths" passed after 205.010 seconds.
+✔ Suite "Wavelengths between the ends are placed only where the three traced paths agree" passed after 205.010 seconds.
+✘ Suite "A renderer draws glass with a body by the way light takes through it" failed after 205.010 seconds with 2 issues.
+✔ Suite "The CPU renderer is the renderer a picture is drawn with" passed after 205.010 seconds.
+✔ Suite "A making binds dependencies to the picture it makes" passed after 205.010 seconds.
+✔ Suite "Bloom and rays add the light of a picture's bright parts, and a gradient paints its colours" passed after 205.010 seconds.
+✔ Suite "A picture kept as an image shows the picture where it stood" passed after 205.010 seconds.
+✔ Suite "A renderer adds the sprites' light to what is behind with lighter" passed after 205.017 seconds.
+✔ Suite "Building a picture draws nothing: a renderer draws each distinct source once, when it first needs it" passed after 205.017 seconds.
+✔ Suite "Glass in a layer reads the picture beneath the layer" passed after 205.017 seconds.
+✔ Suite "A renderer draws a mean of pictures as the mean of their sheets" passed after 205.021 seconds.
+✔ Suite "The edition names the drawing: a picture of each feature draws the pixels recorded at it" passed after 205.021 seconds.
+✔ Suite "A renderer draws a group's content moved, straight onto what is behind, limited by the clip" passed after 205.021 seconds.
+✔ Suite "A renderer draws a layer on a sheet of its own and composites the sheet as one" passed after 205.021 seconds.
+✔ Suite "Kept images and the recipes built on them draw the pixels recorded before images were deferred" passed after 205.021 seconds.
+✔ Suite "A drawing's own failure reaches whoever drew it unchanged, and nothing is kept for it" passed after 205.021 seconds.
+✔ Suite "A renderer puts a fill's paint over what is behind by the share it covers" passed after 205.021 seconds.
+✔ Test "A still camera's blur draws the unblurred scene, bit for bit" passed after 191.987 seconds.
+✔ Test "A frame asked for as working pixels holds what the renderer draws, and as encoded pixels its encoding" passed after 205.443 seconds.
+✔ Test "Frames drawn through one answer, one after another and all at once, draw each distinct source once" passed after 205.523 seconds.
+✔ Suite "Drawing answered in pure Swift gives the frames the renderer draws, and keeps the images it drew" passed after 205.526 seconds.
+✔ Test "Blur never brightens beyond the unblurred frame's brightest, travelling forward or turning" passed after 201.052 seconds.
+✔ Suite "A scene is blurred by its camera's travel, hazed by distance, and a kaleidoscope keeps its edges" passed after 214.332 seconds.
+✘ Suite "Picture CPU Tests" failed after 214.333 seconds with 2 issues.
+✘ Test run with 132 tests in 28 suites failed after 214.333 seconds with 2 issues.
+Note: Some test targets reported failures:
+  - Picture CPU Tests (Swift Testing)
