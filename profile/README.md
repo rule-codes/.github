@@ -50,7 +50,7 @@ The test for any code: what is this, stripped of the name its current home gave 
 
 ## Evidence and status
 
-A job lands when its repository's own CI on `main` is green at the pushed commit, and the work that follows it starts at once; a repository without CI lands on the check its session reports at the push. The sweep's record on the branch `sweeps` of rule-codes/.github finds what breaks across repositories, and each red repository becomes a repair job, which goes first. A job that changes a package's public API also updates the packages that use it, in the same job. A local green is iteration evidence.
+A job lands when its repository's own CI on `main` is green at the pushed commit, and the work that follows it starts at once; a repository without CI lands on the check its session reports at the push. The sweep's record on the branch `sweeps` of rule-codes/.github finds what breaks across repositories, and each red repository becomes a repair job, which goes first. A job that changes a package's public API also updates the packages that use it, in the same job. Where the users do not fit in one job, the jobs that update them are placed and ready to start before the change is pushed, and they push back to back with it: `main` never holds a change without its users. A local green is iteration evidence.
 
 rule-legal is on hold: no session works there until Coen lifts it (18 December 2026).
 
