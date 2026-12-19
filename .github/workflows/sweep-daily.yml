@@ -296,7 +296,9 @@ jobs:
       max-parallel: 8
       matrix:
         part: ${{ fromJSON(needs.heads.outputs.parts) }}
-    runs-on: windows-latest
+    # windows-2022, not windows-latest: its Visual Studio and Windows SDK are the ones the Swift toolchain's clang
+    # supports. The newer image's STL refused the compiler (STL1000, "expected Clang 22 or newer"; rule-codes/Issues#175).
+    runs-on: windows-2022
     timeout-minutes: 80
     steps:
       # The job's own clock: the group's deadline is 70 minutes after the job's start, 10 before its timeout of 80.

@@ -194,6 +194,12 @@ measure() {
   rm -rf "$scratch"
   status=0
   (cd "$dir" && swiftpm "$limit_resolve" swift package resolve --scratch-path "$scratch") || status=$?
+  # A resolve that hung (no output for $stall s, status 125) is tried once more; the report then keeps its last line.
+  if [ "$status" -eq 125 ]; then
+    echo "package.sh: the resolve hung; once more" >> "$log"
+    rm -rf "$scratch"; status=0
+    (cd "$dir" && swiftpm "$limit_resolve" swift package resolve --scratch-path "$scratch") || status=$?
+  fi
   if [ "$status" -ne 0 ]; then
     if grep -qE 'Failed to clone|Could not resolve host|no connectivity|Failed to connect|unable to access' "$log"; then
       say "$name" notrun "the resolve needed the network and failed: $(first_error)" "$(( $(date +%s) - t0 ))"
