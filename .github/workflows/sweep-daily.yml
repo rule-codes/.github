@@ -14,8 +14,8 @@ name: sweep-daily
 # built with Xcode for a generic device of the platform, on hosted macOS, without tests. A package whose platforms, as census's
 # inventory states them, leave out this platform is excepted.
 #
-# The jobs: `heads` reads every head and plans the groups (`rule codes sweep groups`); `windows` (package.sh, as rule
-# does not build on Windows yet), `linux`, `embedded` or `devices` (`rule codes sweep package`) builds one group; `record` writes the record to the branch `sweeps` (`census record`) and posts it to rule.codes
+# The jobs: `heads` reads every head and plans the groups (`rule codes sweep groups`); `windows`, `linux`, `embedded` or `devices` (`rule codes sweep package`) builds one group; `record`
+# writes the record to the branch `sweeps` (`census record`) and posts it to rule.codes
 # (`census post`). The callers (sweep-windows.yml, sweep-linux-default.yml, sweep-embedded.yml) hold the triggers and the one-at-a-time group.
 
 on:
@@ -236,7 +236,7 @@ jobs:
           path: work/results-excepted.jsonl
 
   # Before the groups start: the census pinned for this run records one result written by the tool that writes this
-  # platform's results (package.sh on Windows, rule's release build elsewhere), for one repository at a commit that
+  # platform's results (rule's release build), for one repository at a commit that
   # does not exist, so the tool writes its notrun result after a failed fetch, without a build. When census refuses
   # it, the run fails here with census's reason, and no group or record runs.
   take:
@@ -257,15 +257,10 @@ jobs:
           jq '[.[0] | .sha = "0000000000000000000000000000000000000000"]' work/heads.json > probe/heads.json
           jq '{parts: [{id: "probe", members: [.[0].name], tested: [.[0].name]}]}' probe/heads.json > probe/plan.json
           echo '{}' > probe/graph.json
-          if [ "${{ inputs.platform }}" = windows ]; then
-            SWEEP_DEADLINE=300 .github/sweep/package.sh windows probe probe
-            cp probe/results.jsonl probe/results-probe.jsonl
-          else
-            mkdir -p tool
-            curl -sSfL --retry 5 --retry-delay 10 --retry-all-errors -o tool/rule https://github.com/rule-codes/rule/releases/download/build/rule-linux-x86_64
-            chmod +x tool/rule
-            tool/rule codes sweep package "${{ inputs.platform }}" probe --work probe --deadline 300 --image probe
-          fi
+          mkdir -p tool
+          curl -sSfL --retry 5 --retry-delay 10 --retry-all-errors -o tool/rule https://github.com/rule-codes/rule/releases/download/build/rule-linux-x86_64
+          chmod +x tool/rule
+          tool/rule codes sweep package "${{ inputs.platform }}" probe --work probe --deadline 300 --image probe
           cat probe/results-probe.jsonl
       - uses: ./.github/actions/census
         with:
@@ -314,21 +309,19 @@ jobs:
           swift-version: "6.4"
           # A restored snapshot crashed SwiftPM during resolution in unrelated repositories (the old Windows job).
           cache-snapshot: false
-      - name: Build and test
-        env:
-          # Short folders: Windows paths stay under their limit. The native build system: Swift Build passes every
-          # linked module as its own argument and can exceed Windows' command length (rule-codes/.github#498).
-          SWEEP_SCRATCH: C:/b
-          SWEEP_BUILD_FLAGS: --build-system native
+      - name: Take rule
         run: |
-          export SWEEP_DEADLINE=$(( 70 * 60 - ($(date +%s) - STARTED) ))
+          mkdir -p tool
+          curl -sSfL --retry 5 --retry-delay 10 --retry-all-errors -o tool/rule.exe https://github.com/rule-codes/rule/releases/download/build/rule-windows-x86_64.exe
+      - name: Build and test
+        run: |
           git config --global core.longpaths true
           swift --version
           mkdir -p C:/w && cp work/*.json C:/w/
-          .github/sweep/package.sh windows "${{ matrix.part }}" C:/w
-          mkdir -p out && cp C:/w/results.jsonl "out/results-${{ matrix.part }}.jsonl" && cp C:/w/timing.json "out/timing-${{ matrix.part }}.json"
-          jq -n -c --arg part "${{ matrix.part }}" --arg swift "$(swift --version 2>&1 | grep -m1 -i 'swift version')" \
-            --arg image "${ImageOS:-windows} ${ImageVersion:-}" '{part: $part, swift: $swift, image: $image}' > "out/toolchain-${{ matrix.part }}.json"
+          # Short folders: Windows paths stay under their limit. The native build system: Swift Build passes every
+          # linked module as its own argument and can exceed Windows' command length (rule-codes/.github#498).
+          tool/rule.exe codes sweep package windows "${{ matrix.part }}" --work C:/w --scratch C:/b --flag=--build-system --flag=native --deadline "$(( 70 * 60 - ($(date +%s) - STARTED) ))" --image "${ImageOS:-windows} ${ImageVersion:-}"
+          mkdir -p out && cp C:/w/results-*.jsonl C:/w/timing-*.json C:/w/toolchain-*.json out/
           mkdir -p logs && cp C:/w/logs/*.log logs/
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
