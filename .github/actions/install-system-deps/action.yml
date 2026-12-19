@@ -34,7 +34,7 @@
 #      is insufficient.
 #   3. Map each linker name to its apt `-dev` package, keep each declared
 #      provider the map already knows, and install the union
-#      (install.sh).
+#      (`rule codes libraries`).
 #      Libraries provided by `libc6-dev` (already in the image) map to nothing;
 #      an unmapped library or unknown provider emits a `::warning::` (one-line
 #      map addition) rather than a silent miss.
@@ -88,7 +88,15 @@ runs:
             "$package_root"/.build/checkouts/*/Package@swift-*.swift
           )
         done
-        provisioned=$(bash "$GITHUB_ACTION_PATH/install.sh" "${manifests[@]}")
+        # rule's release build holds the map from a linked library to its apt package (`rule codes libraries`).
+        if ! command -v rule >/dev/null 2>&1; then
+          mkdir -p "$RUNNER_TEMP/rule"
+          curl -sSfL --retry 5 --retry-delay 10 --retry-all-errors -o "$RUNNER_TEMP/rule/rule" \
+            https://github.com/rule-codes/rule/releases/download/build/rule-linux-x86_64
+          chmod +x "$RUNNER_TEMP/rule/rule"
+          export PATH="$RUNNER_TEMP/rule:$PATH"
+        fi
+        provisioned=$(rule codes libraries "${manifests[@]}")
         echo "Provisioned system dev-packages: ${provisioned:-<none>}"
         if [ -n "$provisioned" ]; then
           echo "System dev-packages provisioned for this graph: \`$provisioned\`" >> "$GITHUB_STEP_SUMMARY"

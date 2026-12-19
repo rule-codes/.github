@@ -76,28 +76,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir -p work
-          for org in rule-codes rule-interfaces rule-works; do
-          gh api graphql --paginate -f org="$org" -f query='
-            query($org: String!, $endCursor: String) {
-              organization(login: $org) {
-                repositories(first: 100, after: $endCursor, privacy: PUBLIC, isArchived: false) {
-                  pageInfo { hasNextPage endCursor }
-                  nodes { nameWithOwner description defaultBranchRef { target { oid } } }
-                }
-              }
-            }' --jq '.data.organization.repositories.nodes[] | .org = "'"$org"'"'
-          done > work/nodes.jsonl
-          # An empty repository has no head, and another organization's .github is its profile, not a package.
-          jq -c 'select(.defaultBranchRef != null and (.org == "rule-codes" or (.nameWithOwner | endswith("/.github") | not))) | del(.org)' work/nodes.jsonl > work/listed.jsonl
-          jq -s 'map({key: .nameWithOwner, value: .defaultBranchRef.target.oid}) | from_entries' work/listed.jsonl > work/pushed.json
-          # The one line GitHub shows of each repository that has one; the reader keeps it with what it reads.
-          jq -s 'map(select((.description // "") != "") | {key: .nameWithOwner, value: .description}) | from_entries' work/listed.jsonl > work/described.json
+          mkdir -p work tool
+          curl -sSfL --retry 5 --retry-delay 10 --retry-all-errors -o tool/rule https://github.com/rule-codes/rule/releases/download/build/rule-linux-x86_64
+          chmod +x tool/rule
+          tool/rule codes sweep heads --into work/heads.json
+          # The head of each repository by its full name, and the one line GitHub shows of each repository that has one;
+          # the reader keeps it with what it reads.
+          jq 'map({key: (.owner + "/" + .name), value: .sha}) | from_entries' work/heads.json > work/pushed.json
+          jq 'map(select((.description // "") != "") | {key: (.owner + "/" + .name), value: .description}) | from_entries' work/heads.json > work/described.json
           echo "$(jq length work/pushed.json) public repositories"
-          # A page that failed would leave repositories out without a sign; the count is checked against the total.
-          total=0; for org in rule-codes rule-interfaces rule-works; do total=$((total + $(gh api graphql -f query='{ organization(login: "'"$org"'") { repositories(privacy: PUBLIC, isArchived: false) { totalCount } } }' --jq .data.organization.repositories.totalCount))); done
-          # It counts every repository the pages gave, so a repository with no head yet leaves nothing out.
-          [ "$(jq -s length work/nodes.jsonl)" -ge $((total - 5)) ] || { echo "::error::read $(jq -s length work/nodes.jsonl) of $total repositories"; exit 1; }
       - name: Ask rule.codes what it holds
         id: moved
         run: |

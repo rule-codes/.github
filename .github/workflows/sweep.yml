@@ -153,24 +153,7 @@ jobs:
           echo "census at $census"
           echo "census=$census" >> "$GITHUB_OUTPUT"
           mkdir -p work
-          for org in rule-codes rule-interfaces rule-works; do
-          gh api graphql --paginate -f org="$org" -f query='
-            query($org: String!, $endCursor: String) {
-              organization(login: $org) {
-                repositories(first: 100, after: $endCursor, privacy: PUBLIC, isArchived: false) {
-                  pageInfo { hasNextPage endCursor }
-                  nodes { name defaultBranchRef { target { oid } } }
-                }
-              }
-            }' --jq '.data.organization.repositories.nodes[] | .org = "'"$org"'"'
-          done > work/nodes.jsonl
-          # An empty repository has no head, and another organization's .github is its profile, not a package.
-          jq -s 'map(select(.defaultBranchRef != null and (.org == "rule-codes" or .name != ".github")) | {name, owner: .org, sha: .defaultBranchRef.target.oid}) | sort_by(.name)' work/nodes.jsonl > work/heads.json
-          echo "$(jq length work/heads.json) public repositories"
-          # A page that failed would leave repositories out without a sign; the count is checked against the total.
-          total=0; for org in rule-codes rule-interfaces rule-works; do total=$((total + $(gh api graphql -f query='{ organization(login: "'"$org"'") { repositories(privacy: PUBLIC, isArchived: false) { totalCount } } }' --jq .data.organization.repositories.totalCount))); done
-          # It counts every repository the pages gave, so a repository with no head yet leaves nothing out.
-          [ "$(jq -s length work/nodes.jsonl)" -ge $((total - 5)) ] || { echo "::error::read $(jq -s length work/nodes.jsonl) of $total repositories"; exit 1; }
+          tool/rule codes sweep heads --into work/heads.json
       - name: Skip when no head moved
         id: skip
         env:
