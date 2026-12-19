@@ -138,6 +138,8 @@ jobs:
           [ -s "$W/out/errors.txt" ] || rm -f "$W/out/errors.txt"
           { echo "===== SUMMARY ($TASK $ONLY, exit $status) ====="
           grep -E 'error: .*(not found|could not|failed to)|Test run with|Executed [0-9]+ tests|^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+ [0-9a-f]+$|^lint --fix on |^clone failed: |^  fatal: |^rule codes (ci source|fork surface) exit|(✘|􀢄) +Test .* (failed|issue)' "$L.plain" | sort -u | head -30
+          echo "----- failed expectations -----"
+          grep -A4 -E "recorded an issue" "$L.plain" | cut -c1-400 | head -60
           echo "----- error lines -----"
           grep -E '(^|[^a-z])error: ' "$L.plain" | cut -c1-300 | sort -u | tail -15
           } | tee "$W/out/summary.txt"
