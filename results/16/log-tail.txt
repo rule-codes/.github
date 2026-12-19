@@ -1,0 +1,400 @@
+[5216 / 5399] Environment
+[5228 / 5399] Synchronizer-product
+[5230 / 5399] Memory Mapping
+[5231 / 5399] Environment
+[5232 / 5399] Memory Mapping
+[5232 / 5399] Memory Mapping-product
+[5233 / 5399] Memory Mapping-product
+[5236 / 5399] Memory Mapping
+[5236 / 5399] Memory Mapping-product
+[5238 / 5399] Console-product
+[5238 / 5399] Console
+[5240 / 5401]
+[5242 / 5401] Kernel Core
+[5244 / 5401] Kernel Terminal
+[5247 / 5401] Kernel Event
+[5248 / 5401] Kernel Terminal-product
+[5252 / 5401] Memory Mapping
+[5254 / 5401]
+[5254 / 5401] Thread
+[5258 / 5410] Environment Test
+[5259 / 5410] Thread
+[5271 / 5410] Thread-product
+[5272 / 5410] Thread-product
+[5273 / 5410] Thread-product
+[5274 / 5410] Environment Test
+[5275 / 5410] SQLite
+[5278 / 5411] Environment Test
+[5279 / 5412]
+[5281 / 5412]
+[5282 / 5413]
+[5284 / 5415] Environment Test Apple
+[5285 / 5422] SQLite
+[5295 / 5433]
+[5297 / 5433]
+[5300 / 5433]
+[5303 / 5433] File System
+[5308 / 5433] File System
+[5310 / 5433] SQLite
+[5311 / 5433] SQLite
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite/Observation/SQLite.Observed.Store.swift:179:37: warning: capture of non-Sendable type 'Compared.Type' in an isolated closure [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-metatypes\SendableMetatypes]8;;\]
+177 |             { old, new in
+178 |                 guard case .success(let old) = old, case .success(let new) = new else { return false }
+179 |                 guard let old = old as? Compared, let new = new as? Compared else { return false }
+    |                                     `- warning: capture of non-Sendable type 'Compared.Type' in an isolated closure [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-metatypes\SendableMetatypes]8;;\]
+180 |                 return old == new
+181 |             }
+
+[#SendableMetatypes]: <https://docs.swift.org/compiler/documentation/diagnostics/sendable-metatypes>
+[5312 / 5433] SQLite
+[5313 / 5433] SQLite
+[5318 / 5433] File System
+[5319 / 5433] SQLite-product
+[5320 / 5433] Tests
+[5323 / 5433]
+[5324 / 5434]
+[5327 / 5435]
+[5331 / 5440] Tests
+[5332 / 5440] Tests
+[5333 / 5444] SQLite Test Support
+[5334 / 5444] Tests
+[5347 / 5444] Tests
+[5347 / 5444] Tests Apple Testing Bridge
+[5348 / 5444] Tests Apple Testing Bridge
+[5349 / 5444] SQLite Test Support-product
+[5350 / 5444] Environment Test
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite Test Support/Snapshot.Strategy+SQLite.swift:16:29: warning: capture of non-Sendable type 'Input.Type' in an isolated closure [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-metatypes\SendableMetatypes]8;;\]
+14 |         .rows(
+15 |             { (statement: Input) throws(ISO.`9075`.Error) in
+16 |                 let query = statement.query
+   |                             `- warning: capture of non-Sendable type 'Input.Type' in an isolated closure [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-metatypes\SendableMetatypes]8;;\]
+17 |                 return try database.read { (connection: borrowing SQLite.Connection) throws(ISO.`9075`.Error) in
+18 |                     Carried(try SQL.Expression(query, as: (repeat each V).self).fetch.all(connection))
+
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite Test Support/Snapshot.Strategy+SQLite.swift:33:29: warning: capture of non-Sendable type 'Input.Type' in an isolated closure [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-metatypes\SendableMetatypes]8;;\]
+31 |         .rows(
+32 |             { (statement: Input) throws(ISO.`9075`.Error) in
+33 |                 let query = statement.query
+   |                             `- warning: capture of non-Sendable type 'Input.Type' in an isolated closure [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-metatypes\SendableMetatypes]8;;\]
+34 |                 do throws(ISO.`9075`.Failure<ISO.`9075`.Error>) {
+35 |                     return try database.write(onCaller: {
+
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite Test Support/Snapshot.Strategy+SQLite.swift:54:29: warning: capture of non-Sendable type 'Input.Type' in an isolated closure [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-metatypes\SendableMetatypes]8;;\]
+52 |         .rows(
+53 |             { (statement: Input) throws(ISO.`9075`.Error) in
+54 |                 let query = statement.star().query
+   |                             `- warning: capture of non-Sendable type 'Input.Type' in an isolated closure [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-metatypes\SendableMetatypes]8;;\]
+55 |                 return try database.read { (connection: borrowing SQLite.Connection) throws(ISO.`9075`.Error) in
+56 |                     Carried(try SQL.Expression(query, as: (Input.From, repeat each J).self).fetch.all(connection))
+
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite Test Support/Snapshot.Strategy+SQLite.swift:70:29: warning: capture of non-Sendable type 'Input.Type' in an isolated closure [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-metatypes\SendableMetatypes]8;;\]
+68 |         .rows(
+69 |             { (statement: Input) throws(ISO.`9075`.Error) in
+70 |                 let query = statement.star().query
+   |                             `- warning: capture of non-Sendable type 'Input.Type' in an isolated closure [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-metatypes\SendableMetatypes]8;;\]
+71 |                 do throws(ISO.`9075`.Failure<ISO.`9075`.Error>) {
+72 |                     return try database.write(onCaller: {
+
+[#SendableMetatypes]: <https://docs.swift.org/compiler/documentation/diagnostics/sendable-metatypes>
+[5353 / 5447] SQLite-product
+[5354 / 5447] SQLite CloudKit
+[5355 / 5447] SQLite Benchmark-product
+[5359 / 5457] SQLite Test Support
+[5361 / 5457]
+[5363 / 5487]
+[5365 / 5497]
+[5368 / 5497]
+[5372 / 5497]
+[5375 / 5497]
+[5379 / 5497]
+[5382 / 5497]
+[5384 / 5497]
+[5385 / 5497]
+[5389 / 5497]
+[5391 / 5497] SQLite CloudKit
+[5393 / 5497]
+[5394 / 5497] SQLite CloudKit
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite CloudKit/Internal/SQLite.Sync.Setup.swift:3:17: warning: package import of 'SQL' was not used in package declarations [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unused-import-access\UnusedImportAccess]8;;\]
+ 1 | #if CloudKit
+ 2 |     #if canImport(CloudKit)
+ 3 |         package import SQL
+   |                 `- warning: package import of 'SQL' was not used in package declarations [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unused-import-access\UnusedImportAccess]8;;\]
+ 4 |         import SQL_Macros
+ 5 |         package import SQLite
+
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite CloudKit/Internal/SQLite.Sync.Setup.swift:5:17: warning: package import of 'SQLite' was not used in package declarations [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unused-import-access\UnusedImportAccess]8;;\]
+ 3 |         package import SQL
+ 4 |         import SQL_Macros
+ 5 |         package import SQLite
+   |                 `- warning: package import of 'SQLite' was not used in package declarations [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unused-import-access\UnusedImportAccess]8;;\]
+ 6 |         package import SQLite_SQL
+ 7 | 
+
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite CloudKit/Internal/SQLite.Sync.Setup.swift:6:17: warning: package import of 'SQLite_SQL' was not used in package declarations [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unused-import-access\UnusedImportAccess]8;;\]
+ 4 |         import SQL_Macros
+ 5 |         package import SQLite
+ 6 |         package import SQLite_SQL
+   |                 `- warning: package import of 'SQLite_SQL' was not used in package declarations [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unused-import-access\UnusedImportAccess]8;;\]
+ 7 | 
+ 8 |         extension SQLite.Sync {
+
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite CloudKit/Internal/StateSerialization.swift:5:17: warning: package import of 'SQL' was not used in package declarations [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unused-import-access\UnusedImportAccess]8;;\]
+ 3 |         package import SQLite
+ 4 |         package import CloudKit
+ 5 |         package import SQL
+   |                 `- warning: package import of 'SQL' was not used in package declarations [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unused-import-access\UnusedImportAccess]8;;\]
+ 6 |         import SQL_Macros
+ 7 | 
+
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite CloudKit/Internal/TableInfo.swift:3:17: warning: package import of 'SQL' was not used in package declarations [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unused-import-access\UnusedImportAccess]8;;\]
+ 1 | #if CloudKit
+ 2 |     #if canImport(CloudKit)
+ 3 |         package import SQL
+   |                 `- warning: package import of 'SQL' was not used in package declarations [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unused-import-access\UnusedImportAccess]8;;\]
+ 4 |         import SQL_Macros
+ 5 | 
+
+[#UnusedImportAccess]: <https://docs.swift.org/compiler/documentation/diagnostics/unused-import-access>
+[5396 / 5497]
+[5397 / 5497] SQLite CloudKit
+[5398 / 5497] SQLite Benchmark-product
+[5398 / 5497]
+[5399 / 5497] SQLite CloudKit
+[5401 / 5497]
+[5407 / 5497] SQLite CloudKit
+[5409 / 5497]
+[5409 / 5497] SQLite CloudKit-product
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite CloudKit/Internal/ForeignKey.swift:3:17: warning: package import of 'SQL' was not used in package declarations [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unused-import-access\UnusedImportAccess]8;;\]
+ 1 | #if CloudKit
+ 2 |     #if canImport(CloudKit)
+ 3 |         package import SQL
+   |                 `- warning: package import of 'SQL' was not used in package declarations [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unused-import-access\UnusedImportAccess]8;;\]
+ 4 |         import SQL_Macros
+ 5 |         public import SQLite
+
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite CloudKit/Internal/RecordType.swift:3:17: warning: package import of 'SQLite' was not used in package declarations [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unused-import-access\UnusedImportAccess]8;;\]
+ 1 | #if CloudKit
+ 2 |     #if canImport(CloudKit)
+ 3 |         package import SQLite
+   |                 `- warning: package import of 'SQLite' was not used in package declarations [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unused-import-access\UnusedImportAccess]8;;\]
+ 4 |         package import SQL
+ 5 |         import SQL_Macros
+
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite CloudKit/Internal/RecordType.swift:4:17: warning: package import of 'SQL' was not used in package declarations [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unused-import-access\UnusedImportAccess]8;;\]
+ 2 |     #if canImport(CloudKit)
+ 3 |         package import SQLite
+ 4 |         package import SQL
+   |                 `- warning: package import of 'SQL' was not used in package declarations [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unused-import-access\UnusedImportAccess]8;;\]
+ 5 |         import SQL_Macros
+ 6 | 
+
+[#UnusedImportAccess]: <https://docs.swift.org/compiler/documentation/diagnostics/unused-import-access>
+[5410 / 5497] SQLite CloudKit-product
+[5411 / 5497]
+[5413 / 5498] SQLite Benchmark-product
+[5414 / 5498]
+[5416 / 5498] SQLite SwiftUI
+[5417 / 5502] Tests Apple Testing Bridge
+[5418 / 5502] SQLite SwiftUI
+[5421 / 5502] Tests Apple Testing Bridge
+[5432 / 5502] Tests Apple Testing Bridge
+[5433 / 5502] Tests Inline Snapshot
+[5434 / 5502] SQLite SwiftUI
+[5437 / 5503] SQLite SwiftUI
+[5438 / 5503]
+[5440 / 5505] SQLite CloudKit Test Support
+[5441 / 5507] SQLite CloudKit UIKit
+[5442 / 5511] Tests Inline Snapshot
+[5443 / 5511] SQLite CloudKit UIKit
+[5455 / 5511] Tests Inline Snapshot
+[5456 / 5515] Tests Inline Snapshot-product
+[5458 / 5515] Tests Inline Snapshot
+[5458 / 5515] SQLite CloudKit Test Support
+[5459 / 5515] SQLite CloudKit Test Support
+[5465 / 5515] SQLite CloudKit Test Support
+[5467 / 5515] SQLite CloudKit UIKit-product
+[5469 / 5515] Tests Inline Snapshot
+[5470 / 5515] File System
+[5471 / 5515] SQLite CloudKit
+[5472 / 5515] SQLite SwiftUI
+[5474 / 5515] SQLite Tests-product
+[5478 / 5515] SQLite Benchmark-product
+[5479 / 5515] Tests
+[5481 / 5515] SQLite CloudKit UIKit
+[5483 / 5515]
+[5484 / 5515]
+[5484 / 5515] SQLite Benchmark-product
+[5485 / 5515] SQLite CloudKit Test Support
+[5494 / 5517] SQLite CloudKit Tests-product
+[5495 / 5517] SQLite CloudKit Tests-product
+[5497 / 5527]
+[5501 / 5527]
+[5503 / 5533]
+[5506 / 5533] SQLite CloudKit Tests-product
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/State.swift:82:13: warning: switch must be exhaustive
+ 80 |             let mirror = (value as? any StateMirroring)?.stateMirror ?? Mirror(reflecting: value)
+ 81 |             let inner = indent + "  "
+ 82 |             switch mirror.displayStyle {
+    |             |- warning: switch must be exhaustive
+    |             `- note: add missing case: '.some(.foreignReference)'
+ 83 |             case .optional:
+ 84 |                 return mirror.children.first.map { render($0.value, indent: indent) } ?? "nil"
+[5507 / 5533] SQLite Tests-product
+[5508 / 5533] SQLite CloudKit Tests-product
+[5509 / 5533] SQLite CloudKit Tests-product
+[5509 / 5533] SQLite Tests-product
+[5520 / 5533] SQLite Tests-product
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/State.swift:82:13: warning: switch must be exhaustive
+ 80 |             let mirror = (value as? any StateMirroring)?.stateMirror ?? Mirror(reflecting: value)
+ 81 |             let inner = indent + "  "
+ 82 |             switch mirror.displayStyle {
+    |             |- warning: switch must be exhaustive
+    |             `- note: add missing case: '.some(.foreignReference)'
+ 83 |             case .optional:
+ 84 |                 return mirror.children.first.map { render($0.value, indent: indent) } ?? "nil"
+[5520 / 5533] SQLite CloudKit Tests-product
+[5521 / 5533] AllIncludingTests
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/DerivedSources/test_entry_point.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+    builtin-SwiftPerFileCompile test_entry_point.swift
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Account\ Lifecycle\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+    builtin-SwiftPerFileCompile Account\ Lifecycle\ Tests.swift
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/App\ Lifecycle\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+    builtin-SwiftPerFileCompile App\ Lifecycle\ Tests.swift
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Assets\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+    builtin-SwiftPerFileCompile Assets\ Tests.swift
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Atomic\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+    builtin-SwiftPerFileCompile Atomic\ Tests.swift
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Attached\ Metadatabase\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+    builtin-SwiftPerFileCompile Attached\ Metadatabase\ Tests.swift
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Commit\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+    builtin-SwiftPerFileCompile Commit\ Tests.swift
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Fetch\ Order\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+    builtin-SwiftPerFileCompile Fetch\ Order\ Tests.swift
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Fetch\ Record\ Zone\ Changes\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+    builtin-SwiftPerFileCompile Fetch\ Record\ Zone\ Changes\ Tests.swift
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Fetched\ Database\ Changes\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+    builtin-SwiftPerFileCompile Fetched\ Database\ Changes\ Tests.swift
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Fixture\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+    builtin-SwiftPerFileCompile Fixture\ Tests.swift
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Foreign\ Key\ Constraint\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+    builtin-SwiftPerFileCompile Foreign\ Key\ Constraint\ Tests.swift
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Incrementing\ UUID.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+    builtin-SwiftPerFileCompile Incrementing\ UUID.swift
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Legacy\ Modification\ Key\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+    builtin-SwiftPerFileCompile Legacy\ Modification\ Key\ Tests.swift
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Manual\ Clock.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+    builtin-SwiftPerFileCompile Manual\ Clock.swift
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Manual\ Time.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+    builtin-SwiftPerFileCompile Manual\ Time.swift
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Merge\ Conflict\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+    builtin-SwiftPerFileCompile Merge\ Conflict\ Tests.swift
+[5521 / 5533] SQLite CloudKit Tests-product
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Fetch Record Zone Changes Tests.swift:435:38: error: result of call to 'modifyRecords(scope:saving:deleting:atomically:)' is unused [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+433 |                 let tagRecord = CKRecord(recordType: Tag.tableName, recordID: Tag.recordID(for: "weekend"))
+434 |                 tagRecord.set("weekend", forKey: "title", at: 0)
+435 |                 try await syncEngine.modifyRecords(scope: .private, saving: [tagRecord])
+    |                                      `- error: result of call to 'modifyRecords(scope:saving:deleting:atomically:)' is unused [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+436 |                 try await userDatabase.userWrite { db in
+437 |                     try #sql(
+
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Fetch Record Zone Changes Tests.swift:437:26: error: no macro named 'sql'
+435 |                 try await syncEngine.modifyRecords(scope: .private, saving: [tagRecord])
+436 |                 try await userDatabase.userWrite { db in
+437 |                     try #sql(
+    |                          `- error: no macro named 'sql'
+438 |                         """
+439 |                         CREATE TEMPORARY TRIGGER "failing write" BEFORE INSERT ON \(Tag.self)
+
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Fetch Record Zone Changes Tests.swift:437:26: error: no macro named 'sql'
+435 |                 try await syncEngine.modifyRecords(scope: .private, saving: [tagRecord])
+436 |                 try await userDatabase.userWrite { db in
+437 |                     try #sql(
+    |                          `- error: no macro named 'sql'
+438 |                         """
+439 |                         CREATE TEMPORARY TRIGGER "failing write" BEFORE INSERT ON \(Tag.self)
+
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Fetch Record Zone Changes Tests.swift:436:21: error: failed to produce diagnostic for expression; please submit a bug report (https://swift.org/contributing/#reporting-bugs)
+434 |                 tagRecord.set("weekend", forKey: "title", at: 0)
+435 |                 try await syncEngine.modifyRecords(scope: .private, saving: [tagRecord])
+436 |                 try await userDatabase.userWrite { db in
+    |                     `- error: failed to produce diagnostic for expression; please submit a bug report (https://swift.org/contributing/#reporting-bugs)
+437 |                     try #sql(
+438 |                         """
+
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Fetch Record Zone Changes Tests.swift:454:26: error: no macro named 'sql'
+452 | 
+453 |                 try await userDatabase.userWrite { db in
+454 |                     try #sql(#"DROP TRIGGER "failing write""#).execute(db)
+    |                          `- error: no macro named 'sql'
+455 |                 }
+456 |                 await syncEngine.handleEvent(
+
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Fetch Record Zone Changes Tests.swift:454:26: error: no macro named 'sql'
+452 | 
+453 |                 try await userDatabase.userWrite { db in
+454 |                     try #sql(#"DROP TRIGGER "failing write""#).execute(db)
+    |                          `- error: no macro named 'sql'
+455 |                 }
+456 |                 await syncEngine.handleEvent(
+
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Fetch Record Zone Changes Tests.swift:453:21: error: failed to produce diagnostic for expression; please submit a bug report (https://swift.org/contributing/#reporting-bugs)
+451 |                 }
+452 | 
+453 |                 try await userDatabase.userWrite { db in
+    |                     `- error: failed to produce diagnostic for expression; please submit a bug report (https://swift.org/contributing/#reporting-bugs)
+454 |                     try #sql(#"DROP TRIGGER "failing write""#).execute(db)
+455 |                 }
+
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Fetch Record Zone Changes Tests.swift:473:26: error: no macro named 'sql'
+471 |                 try await syncEngine.process(zoneChangesIn: .private)
+472 |                 try await userDatabase.userWrite { db in
+473 |                     try #sql(
+    |                          `- error: no macro named 'sql'
+474 |                         """
+475 |                         CREATE TEMPORARY TRIGGER "failing write" BEFORE DELETE ON \(Tag.self)
+
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Fetch Record Zone Changes Tests.swift:473:26: error: no macro named 'sql'
+471 |                 try await syncEngine.process(zoneChangesIn: .private)
+472 |                 try await userDatabase.userWrite { db in
+473 |                     try #sql(
+    |                          `- error: no macro named 'sql'
+474 |                         """
+475 |                         CREATE TEMPORARY TRIGGER "failing write" BEFORE DELETE ON \(Tag.self)
+
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Fetch Record Zone Changes Tests.swift:472:21: error: failed to produce diagnostic for expression; please submit a bug report (https://swift.org/contributing/#reporting-bugs)
+470 |                 }
+471 |                 try await syncEngine.process(zoneChangesIn: .private)
+472 |                 try await userDatabase.userWrite { db in
+    |                     `- error: failed to produce diagnostic for expression; please submit a bug report (https://swift.org/contributing/#reporting-bugs)
+473 |                     try #sql(
+474 |                         """
+
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Fetch Record Zone Changes Tests.swift:493:26: error: no macro named 'sql'
+491 | 
+492 |                 try await userDatabase.userWrite { db in
+493 |                     try #sql(#"DROP TRIGGER "failing write""#).execute(db)
+    |                          `- error: no macro named 'sql'
+494 |                 }
+495 |                 await syncEngine.handleEvent(
+
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Fetch Record Zone Changes Tests.swift:493:26: error: no macro named 'sql'
+491 | 
+492 |                 try await userDatabase.userWrite { db in
+493 |                     try #sql(#"DROP TRIGGER "failing write""#).execute(db)
+    |                          `- error: no macro named 'sql'
+494 |                 }
+495 |                 await syncEngine.handleEvent(
+
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Fetch Record Zone Changes Tests.swift:492:21: error: failed to produce diagnostic for expression; please submit a bug report (https://swift.org/contributing/#reporting-bugs)
+490 |                 }
+491 | 
+492 |                 try await userDatabase.userWrite { db in
+    |                     `- error: failed to produce diagnostic for expression; please submit a bug report (https://swift.org/contributing/#reporting-bugs)
+493 |                     try #sql(#"DROP TRIGGER "failing write""#).execute(db)
+494 |                 }
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+Failed frontend command:
+/Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/DerivedSources/test_entry_point.swift -primary-file /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Account\ Lifecycle\ Tests.swift -primary-file /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/App\ Lifecycle\ Tests.swift -primary-file /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Assets\ Tests.swift -primary-file /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Atomic\ Tests.swift -primary-file /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Attached\ Metadatabase\ Tests.swift -primary-file /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Commit\ Tests.swift -primary-file /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Fetch\ Order\ Tests.swift -primary-file /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Fetch\ Record\ Zone\ Changes\ Tests.swift -primary-file /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Fetched\ Database\ Changes\ Tests.swift -primary-file /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Fixture\ Tests.swift -primary-file /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Foreign\ Key\ Constraint\ Tests.swift -primary-file /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Incrementing\ UUID.swift -primary-file /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Legacy\ Modification\ Key\ Tests.swift -primary-file /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Manual\ Clock.swift -primary-file /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Manual\ Time.swift -primary-file /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Merge\ Conflict\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Metadata\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Metadatabase\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Mock\ Cloud\ Database\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Mock\ Sync\ Engine\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Modify\ Records\ Callback\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/New\ Table\ Sync\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Next\ Record\ Zone\ Change\ Batch\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Preview\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Primary\ Key\ Migration\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Record\ Representation\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Record\ Type\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Reference\ Violation\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Reinsert\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Representable\ Columns.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Resend\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/SQLite.Sync.Engine.Callback.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/SQLite.Sync.Engine.Mock\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Schema\ Change\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Schema.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Scoped\ Table\ Sync\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Sharing\ Permissions\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Sharing\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/State\ Serialization\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/State.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Sync\ Engine\ Delegate\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Sync\ Engine\ Lifecycle\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Sync\ Engine\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Sync\ Engine\ Validation\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Sync\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Topological\ Table\ Sorting\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Trigger\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Unattached\ Sync\ Engine\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Userland\ Tests.swift -supplementary-output-file-map /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/supplementaryOutputs-420 -target arm64-apple-macos27.0 -module-can-import-version CloudKit 2730.20 2730.20.0 -module-can-import-version DeveloperToolsSupport 24.30.4 24.30.4 -module-can-import-version Testing 2503 0 -module-can-import-version XCTest 25517 0 -disable-cross-import-overlay-search -swift-module-cross-import Testing /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/AppKit.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreGraphics.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreImage.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreTransferable.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/Foundation.swiftoverlay -load-resolved-plugin /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libFoundationMacros.dylib\#/Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#FoundationMacros -load-resolved-plugin /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libObservationMacros.dylib\#/Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#ObservationMacros -load-resolved-plugin \#/Users/runner/work/_temp/w/src/sqlite/.build/out/Products/Debug/SQL\ Macros\ Implementation\#SQL_Macros_Implementation -load-resolved-plugin \#/Users/runner/work/_temp/w/src/sqlite/.build/out/Products/Debug/SQLite\ Macros\ Implementation\#SQLite_Macros_Implementation -load-resolved-plugin /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftDataMacros.dylib\#/Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#SwiftDataMacros -load-resolved-plugin /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#/Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#SwiftMacros -load-resolved-plugin /Applications/Xcode_27.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing/libTestingMacros.dylib\#\#TestingMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/SQLite_CloudKit_Tests-dependencies-1.json -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -I /Users/runner/work/_temp/w/src/sqlite/.build/out/Products/Debug -Isystem /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/runner/work/_temp/w/src/sqlite/.build/out/Products/Debug/PackageFrameworks -F /Users/runner/work/_temp/w/src/sqlite/.build/out/Products/Debug -F /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -module-cache-path /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -color-diagnostics -Xcc -fcolor-diagnostics -enable-testing -g -debug-info-format\=dwarf -dwarf-version\=5 -warnings-as-errors -warnings-as-errors -warnings-as-errors -warnings-as-errors -swift-version 6 -Onone -D SWIFT_PACKAGE -D DEBUG -D CloudKit -D Dependencies -D Observation -D Tagged -D Xcode -serialize-debugging-options -load-plugin-executable /Users/runner/work/_temp/w/src/sqlite/.build/out/Products/Debug/SQL\ Macros\ Implementation\#SQL_Macros_Implementation -load-plugin-executable /Users/runner/work/_temp/w/src/sqlite/.build/out/Products/Debug/SQLite\ Macros\ Implementation\#SQLite_Macros_Implementation -enable-upcoming-feature ExistentialAny -enable-upcoming-feature InternalImportsByDefault -enable-upcoming-feature MemberImportVisibility -enable-upcoming-feature NonisolatedNonsendingByDefault -enable-upcoming-feature InferIsolatedConformances -enable-experimental-feature Lifetimes -enable-experimental-feature DebugDescriptionMacro -strict-memory-safety -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/runner/work/_temp/w/src/sqlite/.build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/runner/work/_temp/w/src -enable-anonymous-context-mangled-names -file-compilation-dir /Users/runner/work/_temp/w/src -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/executor/Sources/Executor\ Shims/include/module.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/GeneratedModuleMaps/Console\ Shims.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/apple-darwin/Sources/Darwin\ Memory\ Shims/include/module.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/apple-darwin/Sources/Darwin\ Kernel\ Shims/include/module.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/iso-9945/Sources/ISO\ 9945\ Process\ Shims/include/module.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/cpu/Sources/CPU\ Shims/include/module.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/iso-9945/Sources/ISO\ 9945\ Shims/include/module.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/GeneratedModuleMaps/Type\ Metadata\ Shims.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/GeneratedModuleMaps/ISO\ 9899\ Stdio\ Shims.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/GeneratedModuleMaps/ISO\ 9899\ Stdlib\ Shims.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/GeneratedModuleMaps/ISO\ 9899\ Ctype\ Shims.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/GeneratedModuleMaps/ISO\ 9899\ String\ Shims.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/GeneratedModuleMaps/ISO\ 9899\ Errno\ Shims.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/GeneratedModuleMaps/ISO\ 9899\ Math\ Shims.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/swift-syntax/Sources/_SwiftSyntaxCShims/include/module.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/GeneratedModuleMaps/Trigonometry\ Shims.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/GeneratedModuleMaps/Numeric\ Shims.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/GeneratedModuleMaps/SQLite\ Shims.modulemap -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -ivfsstatcache -Xcc /Users/runner/work/_temp/w/src/sqlite/.build/out/SDKStatCaches.noindex/macosx27.3-26C57-a0facfad118c1a7a18f0aad9463f6549008fdbce4333eae4a4cf0161b16a1204.sdkstatcache -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/executor/Sources/Executor\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/console/Sources/Console\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/apple-darwin/Sources/Darwin\ Memory\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/apple-darwin/Sources/Darwin\ Kernel\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/iso-9945/Sources/ISO\ 9945\ Process\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/cpu/Sources/CPU\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/iso-9945/Sources/ISO\ 9945\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/kernel/Sources/Type\ Metadata\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/iso-9899/Sources/ISO\ 9899\ Stdio\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/iso-9899/Sources/ISO\ 9899\ Stdlib\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/iso-9899/Sources/ISO\ 9899\ Ctype\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/iso-9899/Sources/ISO\ 9899\ String\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/iso-9899/Sources/ISO\ 9899\ Errno\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/iso-9899/Sources/ISO\ 9899\ Math\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/swift-syntax/Sources/_SwiftSyntaxCShims/include -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/trigonometry/Sources/Trigonometry\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/numeric/Sources/Numeric\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/out/Products/Debug/include -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -no-auto-bridging-header-chaining -module-name SQLite_CloudKit_Tests -package-name sqlite -const-gather-protocols-file /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/SQLite\ CloudKit\ Tests_const_extract_protocols.json -disable-clang-spi -clang-target arm64-apple-macos27.3 -target-sdk-version 27.3 -target-sdk-name macosx27.3 -in-process-plugin-server-path /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -parse-as-library -o /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/test_entry_point.o -o /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Account\ Lifecycle\ Tests.o -o /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/App\ Lifecycle\ Tests.o -o /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Assets\ Tests.o -o /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Atomic\ Tests.o -o /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Attached\ Metadatabase\ Tests.o -o /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Commit\ Tests.o -o /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Fetch\ Order\ Tests.o -o /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Fetch\ Record\ Zone\ Changes\ Tests.o -o /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Fetched\ Database\ Changes\ Tests.o -o /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Fixture\ Tests.o -o /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Foreign\ Key\ Constraint\ Tests.o -o /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Incrementing\ UUID.o -o /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Legacy\ Modification\ Key\ Tests.o -o /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Manual\ Clock.o -o /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Manual\ Time.o -o /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Merge\ Conflict\ Tests.o -debug-module-path /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/SQLite_CloudKit_Tests.swiftmodule -index-unit-output-path /sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/test_entry_point.o -index-unit-output-path /sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Account\ Lifecycle\ Tests.o -index-unit-output-path /sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/App\ Lifecycle\ Tests.o -index-unit-output-path /sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Assets\ Tests.o -index-unit-output-path /sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Atomic\ Tests.o -index-unit-output-path /sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Attached\ Metadatabase\ Tests.o -index-unit-output-path /sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Commit\ Tests.o -index-unit-output-path /sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Fetch\ Order\ Tests.o -index-unit-output-path /sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Fetch\ Record\ Zone\ Changes\ Tests.o -index-unit-output-path /sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Fetched\ Database\ Changes\ Tests.o -index-unit-output-path /sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Fixture\ Tests.o -index-unit-output-path /sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Foreign\ Key\ Constraint\ Tests.o -index-unit-output-path /sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Incrementing\ UUID.o -index-unit-output-path /sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Legacy\ Modification\ Key\ Tests.o -index-unit-output-path /sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Manual\ Clock.o -index-unit-output-path /sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Manual\ Time.o -index-unit-output-path /sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Merge\ Conflict\ Tests.o -index-store-path /Users/runner/work/_temp/w/src/sqlite/.build/out -index-system-modules
+error: Build failed
+error: fatalError
