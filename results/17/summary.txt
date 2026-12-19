@@ -1,0 +1,22 @@
+===== SUMMARY (pkg rule-codes/file-system, exit 1) =====
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+✘ Test "a cancelled next closes every descriptor while the iterator lives on" failed after 0.147 seconds with 1 issue.
+✘ Test "a cancelled next closes every descriptor while the iterator lives on" recorded an issue at File.Directory.Watch Tests.swift:319:21: Expectation failed: try File.Directory.Watch.Test.descriptors(on: nodes) == 0
+✘ Test "cancelling the consuming task closes every descriptor" failed after 0.145 seconds with 1 issue.
+✘ Test "cancelling the consuming task closes every descriptor" recorded an issue at File.Directory.Watch Tests.swift:293:21: Expectation failed: try File.Directory.Watch.Test.descriptors(on: nodes) == 0
+✔ Test run with 15 tests in 17 suites passed after 0.154 seconds.
+✘ Test run with 894 tests in 372 suites failed after 1.492 seconds with 2 issues.
+rule-codes/file-system a7d3432
+----- failed expectations -----
+✘ Test "cancelling the consuming task closes every descriptor" recorded an issue at File.Directory.Watch Tests.swift:293:21: Expectation failed: try File.Directory.Watch.Test.descriptors(on: nodes) == 0
+↳ try File.Directory.Watch.Test.descriptors(on: nodes) == 0 → false
+✔ Suite "File.System.Write.Streaming.Commit.Policy Tests" passed after 0.371 seconds.
+✔ Suite "File.System.Stat Tests" passed after 0.371 seconds.
+✔ Suite "File.System.Delete Tests" passed after 0.371 seconds.
+--
+✘ Test "a cancelled next closes every descriptor while the iterator lives on" recorded an issue at File.Directory.Watch Tests.swift:319:21: Expectation failed: try File.Directory.Watch.Test.descriptors(on: nodes) == 0
+↳ try File.Directory.Watch.Test.descriptors(on: nodes) == 0 → false
+✔ Suite "File.Directory.Walk Tests" passed after 0.371 seconds.
+✔ Suite System passed after 0.371 seconds.
+✔ Suite Test passed after 0.371 seconds.
+----- error lines -----
