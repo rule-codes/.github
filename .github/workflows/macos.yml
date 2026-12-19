@@ -11,7 +11,8 @@ name: macos
 #
 #   probe          toolchain facts of the runner
 #   pkg            `swift test` on `only`: owner/repo, owner/repo@branch (or a tag) or owner/repo@commit, optionally
-#                  followed by arguments for swift test, e.g. `rule-codes/postgresql --traits PostgresNIO`
+#                  followed by arguments for swift test, e.g. `rule-codes/postgresql --traits PostgresNIO`; it runs
+#                  with `--enable-all-traits` unless those arguments already name traits
 #   rule-source    `rule codes ci -- source`, strict, on `only` (owner/repo[@ref]), with rule from rule-codes/rule's main
 #   fork-surface   `rule codes fork surface` on the forks in `only` (owner/repo[@ref] ...), each given `rule codes lint
 #                  --fix` first; nothing is pushed
@@ -110,8 +111,9 @@ jobs:
             probe)
               { sw_vers; xcodebuild -version; swift --version; sysctl -n hw.ncpu hw.memsize; df -h "$W"; } > "$L" 2>&1 ;;
             pkg)
-              # Words after owner/repo go to swift test.
+              # Words after owner/repo go to swift test; every trait builds unless they name traits.
               only="$ONLY" targs=""; case "$only" in *" "*) targs="${only#* }"; only="${only%% *}" ;; esac
+              case "$targs" in *trait*) ;; *) targs="--enable-all-traits $targs" ;; esac
               name="${only%%@*}"; name="${name#*/}"; P="$W/src/$name"
               { self/macos/clone.sh "$only" "$P" && (cd "$P" && swift package update && env -u MACOS_READ_RULE_CODES -u MACOS_READ_RULE_WORKS swift test $targs); } > "$L" 2>&1 ;;
             rule-source)
