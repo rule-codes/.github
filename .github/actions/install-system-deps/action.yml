@@ -91,6 +91,13 @@ runs:
         # rule's release build holds the map from a linked library to its apt package (`rule codes libraries`).
         if ! command -v rule >/dev/null 2>&1; then
           mkdir -p "$RUNNER_TEMP/rule"
+          if ! command -v curl >/dev/null 2>&1; then
+            # The stock swift image has no curl.
+            apt_prefix=""
+            if [ "$(id -u)" != "0" ]; then apt_prefix="sudo"; fi
+            $apt_prefix apt-get update -qq
+            $apt_prefix apt-get install -y -qq --no-install-recommends curl ca-certificates
+          fi
           curl -sSfL --retry 5 --retry-delay 10 --retry-all-errors -o "$RUNNER_TEMP/rule/rule" \
             https://github.com/rule-codes/rule/releases/download/build/rule-linux-x86_64
           chmod +x "$RUNNER_TEMP/rule/rule"
