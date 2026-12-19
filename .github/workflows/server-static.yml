@@ -87,7 +87,9 @@ jobs:
           AT: ${{ inputs.at }}
         run: |
           mkdir -p keep/sdks keep/swiftpm
+          # The kept clones belong to the runner, the container runs as root: git trusts them by environment, as gitconfig is read-only.
           docker run --rm -v "$PWD:/w" -w /w/server -v "$PWD/gitconfig:/root/.gitconfig:ro" -v "$PWD/keep:/keep" \
+            -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0="*" \
             -e SDK -e SDK_BUNDLE -e SDK_CHECKSUM -e TRIPLE -e PRODUCT -e AT "$SWIFT_IMAGE" bash -euo pipefail -c '
             swift --version
             if [ -d "/keep/sdks/$SDK.artifactbundle" ] || swift sdk list --swift-sdks-path /keep/sdks 2> /dev/null | grep -qxF "$SDK"; then
