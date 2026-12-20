@@ -1,0 +1,400 @@
+338 |                         #expect(error.body == .destinationExists)
+    |                         `- note: in expansion of macro 'expect' here
+    +--- macro expansion #expect ---------------------------------------
+    |1 | Testing.__checkBinaryOperation(error.body,{ $0 == $1() },.destinationExists,expression: .__fromBinaryOperation(.__fromSyntaxNode("error.body"),"==",.__fromSyntaxNode(".destinationExists")),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+    |  |                                                           `- error: enum case 'destinationExists' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+    +-------------------------------------------------------------------
+339 |                     },
+340 |                     from: { () throws(E) in
+
+/Users/runner/work/_temp/w/src/kernel/Tests/Kernel Tests/Kernel.File.Clone Tests.swift:338:48: error: enum case 'destinationExists' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+ 12 |     #if canImport(Darwin)
+ 13 |         import Darwin
+ 14 |     #elseif canImport(Glibc)
+    | `- note: add import of module 'Kernel_File'
+ 15 |         import Glibc
+ 16 |     #elseif os(Windows)
+    :
+336 |                 expect(
+337 |                     thrown: { (error: E) in
+338 |                         #expect(error.body == .destinationExists)
+    |                                                `- error: enum case 'destinationExists' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+339 |                     },
+340 |                     from: { () throws(E) in
+
+macro expansion #expect:1:59: error: enum case 'destinationExists' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+`- /Users/runner/work/_temp/w/src/kernel/Tests/Kernel Tests/Kernel.File.Clone Tests.swift:373:66: note: expanded code originates here
+ 12 |     #if canImport(Darwin)
+ 13 |         import Darwin
+ 14 |     #elseif canImport(Glibc)
+    | `- note: add import of module 'Kernel_File'
+ 15 |         import Glibc
+ 16 |     #elseif os(Windows)
+    :
+371 |                 expect(
+372 |                     thrown: { (error: E) in
+373 |                         #expect(error.body == .destinationExists)
+    |                         `- note: in expansion of macro 'expect' here
+    +--- macro expansion #expect ---------------------------------------
+    |1 | Testing.__checkBinaryOperation(error.body,{ $0 == $1() },.destinationExists,expression: .__fromBinaryOperation(.__fromSyntaxNode("error.body"),"==",.__fromSyntaxNode(".destinationExists")),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+    |  |                                                           `- error: enum case 'destinationExists' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+    +-------------------------------------------------------------------
+374 |                     },
+375 |                     from: { () throws(E) in
+
+/Users/runner/work/_temp/w/src/kernel/Tests/Kernel Tests/Kernel.File.Clone Tests.swift:373:48: error: enum case 'destinationExists' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+ 12 |     #if canImport(Darwin)
+ 13 |         import Darwin
+ 14 |     #elseif canImport(Glibc)
+    | `- note: add import of module 'Kernel_File'
+ 15 |         import Glibc
+ 16 |     #elseif os(Windows)
+    :
+371 |                 expect(
+372 |                     thrown: { (error: E) in
+373 |                         #expect(error.body == .destinationExists)
+    |                                                `- error: enum case 'destinationExists' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+374 |                     },
+375 |                     from: { () throws(E) in
+
+/Users/runner/work/_temp/w/src/kernel/Tests/Kernel Tests/Kernel.File.Clone Tests.swift:354:69: error: enum case 'reflinkOrCopy' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+ 12 |     #if canImport(Darwin)
+ 13 |         import Darwin
+ 14 |     #elseif canImport(Glibc)
+    | `- note: add import of module 'Kernel_File'
+ 15 |         import Glibc
+ 16 |     #elseif os(Windows)
+    :
+352 |             }
+353 | 
+354 |             @Test(arguments: [Kernel.File.Clone.Behavior.copyOnly, .reflinkOrCopy])
+    |                                                                     `- error: enum case 'reflinkOrCopy' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+355 |             func `clone refuses a dangling symlink at the destination`(
+356 |                 behavior: Kernel.File.Clone.Behavior
+
+/Users/runner/work/_temp/w/src/kernel/Tests/Kernel Tests/Kernel.File.Clone Tests.swift:354:58: error: enum case 'copyOnly' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+ 12 |     #if canImport(Darwin)
+ 13 |         import Darwin
+ 14 |     #elseif canImport(Glibc)
+    | `- note: add import of module 'Kernel_File'
+ 15 |         import Glibc
+ 16 |     #elseif os(Windows)
+    :
+352 |             }
+353 | 
+354 |             @Test(arguments: [Kernel.File.Clone.Behavior.copyOnly, .reflinkOrCopy])
+    |                                                          `- error: enum case 'copyOnly' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+355 |             func `clone refuses a dangling symlink at the destination`(
+356 |                 behavior: Kernel.File.Clone.Behavior
+
+/Users/runner/work/_temp/w/src/kernel/Tests/Kernel Tests/Kernel.File.Clone Tests.swift:347:44: error: enum case 'copyOnly' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+ 12 |     #if canImport(Darwin)
+ 13 |         import Darwin
+ 14 |     #elseif canImport(Glibc)
+    | `- note: add import of module 'Kernel_File'
+ 15 |         import Glibc
+ 16 |     #elseif os(Windows)
+    :
+345 |                                 from: srcPath,
+346 |                                 to: dstPath,
+347 |                                 behavior: .copyOnly
+    |                                            `- error: enum case 'copyOnly' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+348 |                             )
+349 |                         }
+
+/Users/runner/work/_temp/w/src/kernel/Tests/Kernel Tests/Kernel.File.Clone Tests.swift:412:44: error: enum case 'copyOnly' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+ 12 |     #if canImport(Darwin)
+ 13 |         import Darwin
+ 14 |     #elseif canImport(Glibc)
+    | `- note: add import of module 'Kernel_File'
+ 15 |         import Glibc
+ 16 |     #elseif os(Windows)
+    :
+410 |                                 from: srcPath,
+411 |                                 to: dstPath,
+412 |                                 behavior: .copyOnly
+    |                                            `- error: enum case 'copyOnly' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+413 |                             )
+414 |                         }
+
+/Users/runner/work/_temp/w/src/kernel/Tests/Kernel Tests/Kernel.File.Clone Tests.swift:334:67: error: enum 'Error' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+ 12 |     #if canImport(Darwin)
+ 13 |         import Darwin
+ 14 |     #elseif canImport(Glibc)
+    | `- note: add import of module 'Kernel_File'
+ 15 |         import Glibc
+ 16 |     #elseif os(Windows)
+    :
+332 |                 }
+333 | 
+334 |                 typealias E = Path.String.Error<Kernel.File.Clone.Error>
+    |                                                                   `- error: enum 'Error' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+335 | 
+336 |                 expect(
+
+/Users/runner/work/_temp/w/src/kernel/Tests/Kernel Tests/Kernel.File.Clone Tests.swift:343:62: error: enum 'Error' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+ 12 |     #if canImport(Darwin)
+ 13 |         import Darwin
+ 14 |     #elseif canImport(Glibc)
+    | `- note: add import of module 'Kernel_File'
+ 15 |         import Glibc
+ 16 |     #elseif os(Windows)
+    :
+341 |                         _ = try Path.scope(source, dest) {
+342 |                             srcPath,
+343 |                             dstPath throws(Kernel.File.Clone.Error) in
+    |                                                              `- error: enum 'Error' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+344 |                             try Kernel.File.Clone.clone(
+345 |                                 from: srcPath,
+
+/Users/runner/work/_temp/w/src/kernel/Tests/Kernel Tests/Kernel.File.Clone Tests.swift:369:67: error: enum 'Error' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+ 12 |     #if canImport(Darwin)
+ 13 |         import Darwin
+ 14 |     #elseif canImport(Glibc)
+    | `- note: add import of module 'Kernel_File'
+ 15 |         import Glibc
+ 16 |     #elseif os(Windows)
+    :
+367 |                 }
+368 | 
+369 |                 typealias E = Path.String.Error<Kernel.File.Clone.Error>
+    |                                                                   `- error: enum 'Error' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+370 | 
+371 |                 expect(
+
+/Users/runner/work/_temp/w/src/kernel/Tests/Kernel Tests/Kernel.File.Clone Tests.swift:378:62: error: enum 'Error' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+ 12 |     #if canImport(Darwin)
+ 13 |         import Darwin
+ 14 |     #elseif canImport(Glibc)
+    | `- note: add import of module 'Kernel_File'
+ 15 |         import Glibc
+ 16 |     #elseif os(Windows)
+    :
+376 |                         _ = try Path.scope(source, dest) {
+377 |                             srcPath,
+378 |                             dstPath throws(Kernel.File.Clone.Error) in
+    |                                                              `- error: enum 'Error' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+379 |                             try Kernel.File.Clone.clone(
+380 |                                 from: srcPath,
+
+/Users/runner/work/_temp/w/src/kernel/Tests/Kernel Tests/Kernel.File.Clone Tests.swift:399:67: error: enum 'Error' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+ 12 |     #if canImport(Darwin)
+ 13 |         import Darwin
+ 14 |     #elseif canImport(Glibc)
+    | `- note: add import of module 'Kernel_File'
+ 15 |         import Glibc
+ 16 |     #elseif os(Windows)
+    :
+397 |                 let dest = "/tmp/clone-dst-\(getpid())"
+398 | 
+399 |                 typealias E = Path.String.Error<Kernel.File.Clone.Error>
+    |                                                                   `- error: enum 'Error' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+400 | 
+401 |                 expect(
+
+/Users/runner/work/_temp/w/src/kernel/Tests/Kernel Tests/Kernel.File.Clone Tests.swift:408:62: error: enum 'Error' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+ 12 |     #if canImport(Darwin)
+ 13 |         import Darwin
+ 14 |     #elseif canImport(Glibc)
+    | `- note: add import of module 'Kernel_File'
+ 15 |         import Glibc
+ 16 |     #elseif os(Windows)
+    :
+406 |                         _ = try Path.scope(source, dest) {
+407 |                             srcPath,
+408 |                             dstPath throws(Kernel.File.Clone.Error) in
+    |                                                              `- error: enum 'Error' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+409 |                             try Kernel.File.Clone.clone(
+410 |                                 from: srcPath,
+
+macro expansion #expect:1:59: error: enum case 'sourceNotFound' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+`- /Users/runner/work/_temp/w/src/kernel/Tests/Kernel Tests/Kernel.File.Clone Tests.swift:403:63: note: expanded code originates here
+ 12 |     #if canImport(Darwin)
+ 13 |         import Darwin
+ 14 |     #elseif canImport(Glibc)
+    | `- note: add import of module 'Kernel_File'
+ 15 |         import Glibc
+ 16 |     #elseif os(Windows)
+    :
+401 |                 expect(
+402 |                     thrown: { (error: E) in
+403 |                         #expect(error.body == .sourceNotFound)
+    |                         `- note: in expansion of macro 'expect' here
+    +--- macro expansion #expect ---------------------------------------
+    |1 | Testing.__checkBinaryOperation(error.body,{ $0 == $1() },.sourceNotFound,expression: .__fromBinaryOperation(.__fromSyntaxNode("error.body"),"==",.__fromSyntaxNode(".sourceNotFound")),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+    |  |                                                           `- error: enum case 'sourceNotFound' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+    +-------------------------------------------------------------------
+404 |                     },
+405 |                     from: { () throws(E) in
+
+/Users/runner/work/_temp/w/src/kernel/Tests/Kernel Tests/Kernel.File.Clone Tests.swift:403:48: error: enum case 'sourceNotFound' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+ 12 |     #if canImport(Darwin)
+ 13 |         import Darwin
+ 14 |     #elseif canImport(Glibc)
+    | `- note: add import of module 'Kernel_File'
+ 15 |         import Glibc
+ 16 |     #elseif os(Windows)
+    :
+401 |                 expect(
+402 |                     thrown: { (error: E) in
+403 |                         #expect(error.body == .sourceNotFound)
+    |                                                `- error: enum case 'sourceNotFound' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+404 |                     },
+405 |                     from: { () throws(E) in
+
+/Users/runner/work/_temp/w/src/kernel/Tests/Kernel Tests/Kernel.File.Clone Tests.swift:356:39: error: enum 'Clone' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+ 12 |     #if canImport(Darwin)
+ 13 |         import Darwin
+ 14 |     #elseif canImport(Glibc)
+    | `- note: add import of module 'Kernel_File'
+ 15 |         import Glibc
+ 16 |     #elseif os(Windows)
+    :
+354 |             @Test(arguments: [Kernel.File.Clone.Behavior.copyOnly, .reflinkOrCopy])
+355 |             func `clone refuses a dangling symlink at the destination`(
+356 |                 behavior: Kernel.File.Clone.Behavior
+    |                                       `- error: enum 'Clone' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+357 |             ) throws {
+358 |                 let source = createTempFile(prefix: "clone-src", content: "Source content")
+
+/Users/runner/work/_temp/w/src/kernel/Tests/Kernel Tests/Kernel.File.Clone Tests.swift:334:61: error: enum 'Clone' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+ 12 |     #if canImport(Darwin)
+ 13 |         import Darwin
+ 14 |     #elseif canImport(Glibc)
+    | `- note: add import of module 'Kernel_File'
+ 15 |         import Glibc
+ 16 |     #elseif os(Windows)
+    :
+332 |                 }
+333 | 
+334 |                 typealias E = Path.String.Error<Kernel.File.Clone.Error>
+    |                                                             `- error: enum 'Clone' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+335 | 
+336 |                 expect(
+
+/Users/runner/work/_temp/w/src/kernel/Tests/Kernel Tests/Kernel.File.Clone Tests.swift:343:56: error: enum 'Clone' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+ 12 |     #if canImport(Darwin)
+ 13 |         import Darwin
+ 14 |     #elseif canImport(Glibc)
+    | `- note: add import of module 'Kernel_File'
+ 15 |         import Glibc
+ 16 |     #elseif os(Windows)
+    :
+341 |                         _ = try Path.scope(source, dest) {
+342 |                             srcPath,
+343 |                             dstPath throws(Kernel.File.Clone.Error) in
+    |                                                        `- error: enum 'Clone' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+344 |                             try Kernel.File.Clone.clone(
+345 |                                 from: srcPath,
+
+/Users/runner/work/_temp/w/src/kernel/Tests/Kernel Tests/Kernel.File.Clone Tests.swift:369:61: error: enum 'Clone' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+ 12 |     #if canImport(Darwin)
+ 13 |         import Darwin
+ 14 |     #elseif canImport(Glibc)
+    | `- note: add import of module 'Kernel_File'
+ 15 |         import Glibc
+ 16 |     #elseif os(Windows)
+    :
+367 |                 }
+368 | 
+369 |                 typealias E = Path.String.Error<Kernel.File.Clone.Error>
+    |                                                             `- error: enum 'Clone' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+370 | 
+371 |                 expect(
+
+/Users/runner/work/_temp/w/src/kernel/Tests/Kernel Tests/Kernel.File.Clone Tests.swift:378:56: error: enum 'Clone' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+ 12 |     #if canImport(Darwin)
+ 13 |         import Darwin
+ 14 |     #elseif canImport(Glibc)
+    | `- note: add import of module 'Kernel_File'
+ 15 |         import Glibc
+ 16 |     #elseif os(Windows)
+    :
+376 |                         _ = try Path.scope(source, dest) {
+377 |                             srcPath,
+378 |                             dstPath throws(Kernel.File.Clone.Error) in
+    |                                                        `- error: enum 'Clone' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+379 |                             try Kernel.File.Clone.clone(
+380 |                                 from: srcPath,
+
+/Users/runner/work/_temp/w/src/kernel/Tests/Kernel Tests/Kernel.File.Clone Tests.swift:399:61: error: enum 'Clone' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+ 12 |     #if canImport(Darwin)
+ 13 |         import Darwin
+ 14 |     #elseif canImport(Glibc)
+    | `- note: add import of module 'Kernel_File'
+ 15 |         import Glibc
+ 16 |     #elseif os(Windows)
+    :
+397 |                 let dest = "/tmp/clone-dst-\(getpid())"
+398 | 
+399 |                 typealias E = Path.String.Error<Kernel.File.Clone.Error>
+    |                                                             `- error: enum 'Clone' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+400 | 
+401 |                 expect(
+
+/Users/runner/work/_temp/w/src/kernel/Tests/Kernel Tests/Kernel.File.Clone Tests.swift:408:56: error: enum 'Clone' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+ 12 |     #if canImport(Darwin)
+ 13 |         import Darwin
+ 14 |     #elseif canImport(Glibc)
+    | `- note: add import of module 'Kernel_File'
+ 15 |         import Glibc
+ 16 |     #elseif os(Windows)
+    :
+406 |                         _ = try Path.scope(source, dest) {
+407 |                             srcPath,
+408 |                             dstPath throws(Kernel.File.Clone.Error) in
+    |                                                        `- error: enum 'Clone' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+409 |                             try Kernel.File.Clone.clone(
+410 |                                 from: srcPath,
+
+/Users/runner/work/_temp/w/src/kernel/Tests/Kernel Tests/Kernel.File.Clone Tests.swift:344:51: error: static method 'clone(from:to:behavior:)' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+ 12 |     #if canImport(Darwin)
+ 13 |         import Darwin
+ 14 |     #elseif canImport(Glibc)
+    | `- note: add import of module 'Kernel_File'
+ 15 |         import Glibc
+ 16 |     #elseif os(Windows)
+    :
+342 |                             srcPath,
+343 |                             dstPath throws(Kernel.File.Clone.Error) in
+344 |                             try Kernel.File.Clone.clone(
+    |                                                   `- error: static method 'clone(from:to:behavior:)' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+345 |                                 from: srcPath,
+346 |                                 to: dstPath,
+
+/Users/runner/work/_temp/w/src/kernel/Tests/Kernel Tests/Kernel.File.Clone Tests.swift:379:51: error: static method 'clone(from:to:behavior:)' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+ 12 |     #if canImport(Darwin)
+ 13 |         import Darwin
+ 14 |     #elseif canImport(Glibc)
+    | `- note: add import of module 'Kernel_File'
+ 15 |         import Glibc
+ 16 |     #elseif os(Windows)
+    :
+377 |                             srcPath,
+378 |                             dstPath throws(Kernel.File.Clone.Error) in
+379 |                             try Kernel.File.Clone.clone(
+    |                                                   `- error: static method 'clone(from:to:behavior:)' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+380 |                                 from: srcPath,
+381 |                                 to: dstPath,
+
+/Users/runner/work/_temp/w/src/kernel/Tests/Kernel Tests/Kernel.File.Clone Tests.swift:409:51: error: static method 'clone(from:to:behavior:)' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+ 12 |     #if canImport(Darwin)
+ 13 |         import Darwin
+ 14 |     #elseif canImport(Glibc)
+    | `- note: add import of module 'Kernel_File'
+ 15 |         import Glibc
+ 16 |     #elseif os(Windows)
+    :
+407 |                             srcPath,
+408 |                             dstPath throws(Kernel.File.Clone.Error) in
+409 |                             try Kernel.File.Clone.clone(
+    |                                                   `- error: static method 'clone(from:to:behavior:)' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+410 |                                 from: srcPath,
+411 |                                 to: dstPath,
+
+[#MemberImportVisibility]: <https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility>
+Failed frontend command:
+/Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -emit-module -experimental-skip-non-inlinable-function-bodies-without-types /Users/runner/work/_temp/w/src/kernel/.build/out/Intermediates.noindex/kernel.build/Debug/Kernel\ Tests-p.build/DerivedSources/test_entry_point.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.Completion\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.Completion.Buffer\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.Completion.Buffer.Registered\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.Completion.Buffer.Supply\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.Completion.Capabilities\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.Completion.Driver\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.Completion.Error\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.Completion.Event\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.Completion.Event.Result\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.Completion.IO.Uring.Integration\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.Completion.Lifecycle\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.Completion.Multishot\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.Completion.Pinned\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.Completion.Submission\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.Completion.Submission.Opcode\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.Completion.Submission.Options\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.Completion.Submission.Options.Shell\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.Completion.Token\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.Completion.Wait\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.Copy\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.Copy.Clone\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.Copy.Error\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.Copy.Range\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.Event.Driver\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.Event.ID\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.Event.Source\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.Event.Source.Timer\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.Event.Test.Poll\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.Event.Trigger\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.Event.Wait\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.File.Clone\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.File.Clone.clone\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.File.Copy\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.File.Direct\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.File.Direct.Capability\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.File.Direct.Error\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.File.Direct.Error.Operation\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.File.Direct.Error.Syscall\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.File.Direct.Mode\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.File.Direct.Mode.Policy\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.File.Direct.Mode.Resolved\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.File.Direct.Requirements\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.File.Direct.Requirements.Alignment\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.File.Direct.Requirements.Alignment.Buffer\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.File.Direct.Requirements.Alignment.Length\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.File.Direct.Requirements.Alignment.Offset\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.File.Direct.Requirements.Reason\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.File.Flush\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.File.Handle\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.File.Move\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.File.Open\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.Lock.Acquire\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.Lock.Integration\ Tests+Helper\ Process.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.Lock.Integration\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.Path.String\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.Process.Descriptor\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.Random\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.Socket.Address.Info\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.System\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.Thread.Affinity\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.Thread.Count\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.Thread.Local\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.Thread.Spawn.Options\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.Thread.spawn\ Tests.swift /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Windows.Kernel.Completion\ Tests.swift -target arm64-apple-macos27.0 -module-can-import-version Darwin 428.60.2 0 -module-can-import-version Foundation 5027.2.9 5027.2.9 -module-can-import-version Testing 2503 0 -module-can-import-version XCTest 25517 0 -disable-cross-import-overlay-search -swift-module-cross-import Darwin /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Darwin.swiftcrossimport/xlocale.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/AppKit.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreGraphics.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreImage.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreTransferable.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/Foundation.swiftoverlay -load-resolved-plugin /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libFoundationMacros.dylib\#/Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#FoundationMacros -load-resolved-plugin /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libObservationMacros.dylib\#/Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#ObservationMacros -load-resolved-plugin /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#/Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#SwiftMacros -load-resolved-plugin /Applications/Xcode_27.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing/libTestingMacros.dylib\#\#TestingMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /Users/runner/work/_temp/w/src/kernel/.build/out/Intermediates.noindex/kernel.build/Debug/Kernel\ Tests-p.build/Objects-normal/arm64/Kernel_Tests-dependencies-1.json -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -I /Users/runner/work/_temp/w/src/kernel/.build/out/Products/Debug -Isystem /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/runner/work/_temp/w/src/kernel/.build/out/Products/Debug/PackageFrameworks -F /Users/runner/work/_temp/w/src/kernel/.build/out/Products/Debug -F /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -module-cache-path /Users/runner/work/_temp/w/src/kernel/.build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -color-diagnostics -Xcc -fcolor-diagnostics -enable-testing -g -debug-info-format\=dwarf -dwarf-version\=5 -warnings-as-errors -warnings-as-errors -swift-version 6 -Onone -D SWIFT_PACKAGE -D DEBUG -D Dependency -D Glob -D Loader -D RFC9562 -D Terminal -D Xcode -serialize-debugging-options -enable-upcoming-feature ExistentialAny -enable-upcoming-feature InternalImportsByDefault -enable-upcoming-feature MemberImportVisibility -enable-upcoming-feature NonisolatedNonsendingByDefault -enable-upcoming-feature InferIsolatedConformances -enable-experimental-feature Lifetimes -enable-experimental-feature DebugDescriptionMacro -strict-memory-safety -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/runner/work/_temp/w/src/kernel/.build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/runner/work/_temp/w/src -enable-anonymous-context-mangled-names -file-compilation-dir /Users/runner/work/_temp/w/src -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/kernel/.build/checkouts/cpu/Sources/CPU\ Shims/include/module.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/kernel/.build/checkouts/iso-9945/Sources/ISO\ 9945\ Process\ Shims/include/module.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/kernel/.build/checkouts/apple-darwin/Sources/Darwin\ Kernel\ Shims/include/module.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/kernel/.build/checkouts/iso-9945/Sources/ISO\ 9945\ Shims/include/module.modulemap -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -ivfsstatcache -Xcc /Users/runner/work/_temp/w/src/kernel/.build/out/SDKStatCaches.noindex/macosx27.3-26C57-a0facfad118c1a7a18f0aad9463f6549008fdbce4333eae4a4cf0161b16a1204.sdkstatcache -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -Xcc -I/Users/runner/work/_temp/w/src/kernel/.build/checkouts/cpu/Sources/CPU\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/kernel/.build/checkouts/iso-9945/Sources/ISO\ 9945\ Process\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/kernel/.build/checkouts/apple-darwin/Sources/Darwin\ Kernel\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/kernel/.build/checkouts/iso-9945/Sources/ISO\ 9945\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/kernel/.build/out/Products/Debug/include -Xcc -I/Users/runner/work/_temp/w/src/kernel/.build/out/Intermediates.noindex/kernel.build/Debug/Kernel\ Tests-p.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/_temp/w/src/kernel/.build/out/Intermediates.noindex/kernel.build/Debug/Kernel\ Tests-p.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/_temp/w/src/kernel/.build/out/Intermediates.noindex/kernel.build/Debug/Kernel\ Tests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -no-auto-bridging-header-chaining -module-name Kernel_Tests -package-name kernel -const-gather-protocols-file /Users/runner/work/_temp/w/src/kernel/.build/out/Intermediates.noindex/kernel.build/Debug/Kernel\ Tests-p.build/Objects-normal/arm64/Kernel\ Tests_const_extract_protocols.json -disable-clang-spi -clang-target arm64-apple-macos27.3 -target-sdk-version 27.3 -target-sdk-name macosx27.3 -in-process-plugin-server-path /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -emit-module-doc-path /Users/runner/work/_temp/w/src/kernel/.build/out/Intermediates.noindex/kernel.build/Debug/Kernel\ Tests-p.build/Objects-normal/arm64/Kernel_Tests.swiftdoc -emit-module-source-info-path /Users/runner/work/_temp/w/src/kernel/.build/out/Intermediates.noindex/kernel.build/Debug/Kernel\ Tests-p.build/Objects-normal/arm64/Kernel_Tests.swiftsourceinfo -serialize-diagnostics-path /Users/runner/work/_temp/w/src/kernel/.build/out/Intermediates.noindex/kernel.build/Debug/Kernel\ Tests-p.build/Objects-normal/arm64/Kernel\ Tests-primary-emit-module.dia -emit-dependencies-path /Users/runner/work/_temp/w/src/kernel/.build/out/Intermediates.noindex/kernel.build/Debug/Kernel\ Tests-p.build/Objects-normal/arm64/Kernel\ Tests-primary-emit-module.d -parse-as-library -o /Users/runner/work/_temp/w/src/kernel/.build/out/Intermediates.noindex/kernel.build/Debug/Kernel\ Tests-p.build/Objects-normal/arm64/Kernel_Tests.swiftmodule -emit-abi-descriptor-path /Users/runner/work/_temp/w/src/kernel/.build/out/Intermediates.noindex/kernel.build/Debug/Kernel\ Tests-p.build/Objects-normal/arm64/Kernel_Tests.abi.json
+[3508 / 3519] Kernel Tests-product
+error: Build failed
+error: fatalError

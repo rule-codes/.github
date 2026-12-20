@@ -1,0 +1,19 @@
+===== SUMMARY (pkg rule-codes/kernel, exit 1) =====
+rule-codes/kernel 87b1a4e
+----- failed expectations -----
+----- error lines -----
+/Users/runner/work/_temp/w/src/kernel/Tests/Kernel Tests/Kernel.File.Clone Tests.swift:399:61: error: enum 'Clone' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility
+/Users/runner/work/_temp/w/src/kernel/Tests/Kernel Tests/Kernel.File.Clone Tests.swift:399:67: error: enum 'Error' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility
+/Users/runner/work/_temp/w/src/kernel/Tests/Kernel Tests/Kernel.File.Clone Tests.swift:403:48: error: enum case 'sourceNotFound' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberIm
+/Users/runner/work/_temp/w/src/kernel/Tests/Kernel Tests/Kernel.File.Clone Tests.swift:408:56: error: enum 'Clone' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility
+/Users/runner/work/_temp/w/src/kernel/Tests/Kernel Tests/Kernel.File.Clone Tests.swift:408:62: error: enum 'Error' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility
+/Users/runner/work/_temp/w/src/kernel/Tests/Kernel Tests/Kernel.File.Clone Tests.swift:409:51: error: static method 'clone(from:to:behavior:)' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibi
+/Users/runner/work/_temp/w/src/kernel/Tests/Kernel Tests/Kernel.File.Clone Tests.swift:412:44: error: enum case 'copyOnly' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVi
+337 |                     thrown: { (error: E) in
+372 |                     thrown: { (error: E) in
+402 |                     thrown: { (error: E) in
+error: Build failed
+error: fatalError
+error: SwiftCompile normal arm64 failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+macro expansion #expect:1:59: error: enum case 'destinationExists' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+macro expansion #expect:1:59: error: enum case 'sourceNotFound' is not available due to missing import of defining module 'Kernel_File' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
