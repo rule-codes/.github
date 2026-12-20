@@ -336,23 +336,15 @@ jobs:
           name: patches
           path: work/patches
           if-no-files-found: ignore
-      - name: Push the record to the branch sweeps
+      - name: Check out the branch sweeps
         run: |
           git fetch -q origin sweeps
           git worktree add -q work/sweeps origin/sweeps
-          cd work/sweeps && git switch -q -C sweeps
-          mkdir -p harness/${{ inputs.tool }}
-          mv "../../$file" "harness/${{ inputs.tool }}/"
-          git config user.name "Coen ten Thije Boonkkamp"
-          git config user.email "coen@coenttb.com"
-          git add -A
-          git commit -q -m "The harness (${{ inputs.tool }}) of ${{ needs.heads.outputs.started }}" -m "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          for attempt in 1 2 3 4 5; do
-            git push -q origin sweeps && exit 0
-            git pull -q --rebase origin sweeps || true
-            sleep $((attempt * 3))
-          done
-          exit 1
+          mkdir -p "work/sweeps/harness/${{ inputs.tool }}"
+          mv "$file" "work/sweeps/harness/${{ inputs.tool }}/"
+          chmod +x tool/rule
+      - name: Push the record to the branch sweeps
+        run: tool/rule codes sweep keep --directory work/sweeps --branch sweeps --message "The harness (${{ inputs.tool }}) of ${{ needs.heads.outputs.started }}" --body "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
       - uses: ./.github/actions/census
       # census shows the latest result of each repository and tool (census_harness, /repositories/harness).
       - name: Post the record to rule.codes

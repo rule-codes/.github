@@ -1023,19 +1023,10 @@ jobs:
             echo "${{ needs.heads.outputs.started }}" > "work/sweeps/whole/${{ inputs.platform }}"
           fi
           cat summary.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Take rule
+        run: curl -sSfL --create-dirs --retry 5 --retry-delay 10 --retry-all-errors -o tool/rule https://github.com/rule-codes/rule/releases/download/build/rule-linux-x86_64 && chmod +x tool/rule
       - name: Push the record
-        run: |
-          cd work/sweeps
-          git config user.name "Coen ten Thije Boonkkamp"
-          git config user.email "coen@coenttb.com"
-          git add -A
-          git commit -q -m "The ${{ inputs.platform }} sweep of ${{ needs.heads.outputs.started }}" -m "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          for attempt in 1 2 3 4 5; do
-            git push -q origin sweeps && exit 0
-            git pull -q --rebase origin sweeps || true
-            sleep $((attempt * 3))
-          done
-          exit 1
+        run: tool/rule codes sweep keep --directory work/sweeps --branch sweeps --message "The ${{ inputs.platform }} sweep of ${{ needs.heads.outputs.started }}" --body "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
       # sweep/post.sh tries again while rule.codes does not answer or refuses with 401, 429 or a 5xx, over ten
       # minutes; it fails after the last try and says how to post the record again.
       - name: Post the record to rule.codes
