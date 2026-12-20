@@ -162,23 +162,17 @@ jobs:
           gh api "repos/${{ github.repository }}/contents/state/${{ inputs.platform }}.json?ref=sweeps" \
             --jq .content 2>/dev/null | base64 -d > work/last.json || echo '{}' > work/last.json
           skip=false
-          # A lint is owed for a repository whose head moved, or whose last lint ran before the last commit of rule
-          # that changed its lint code (job 2227): a change to the lint lints the whole fleet again without a manual
-          # `relint`, and a commit of rule that leaves the lint code alone lints nothing again. Each commit of rule
-          # from that change to the head is passed as --same.
-          git clone -q --bare --filter=blob:none --single-branch --shallow-since="60 days ago" https://github.com/rule-codes/rule rule.git
-          git -C rule.git rev-parse HEAD > work/linter
-          changed=$(git -C rule.git log -1 --format=%H HEAD -- 'Sources/Rule Linter*' 'Sources/Linter*' \
-            'Sources/Rule Source*' 'Sources/Source *' Package.swift)
-          : > work/same
-          if [ -n "$changed" ]; then
-            for c in $changed $(git -C rule.git rev-list --ancestry-path "$changed..HEAD"); do echo "--same $c"; done > work/same
-          fi
-          echo "$(wc -l < work/same) commits of rule lint as its head $(cat work/linter) does"
+          # A lint is owed for a repository whose head moved, or whose last lint read another id of rule's lint rules
+          # (job 2241): the id hashes the files that decide a finding, so a change to the lint lints the whole fleet
+          # again without a manual `relint`, and a commit of rule that leaves the lint code alone lints nothing again.
+          git clone -q --bare --filter=blob:none --single-branch --depth 1 https://github.com/rule-codes/rule rule.git
+          git -C rule.git ls-tree -r HEAD > work/tree
+          tool/rule codes sweep lint-id --tree work/tree > work/lintid
+          echo "rule's lint rules have the id $(cat work/lintid)"
           lint=--without-lint
           [ "${{ inputs.lint }}" = "true" ] && lint=
           # shellcheck disable=SC2046
-          tool/rule codes sweep choose --work work --linter "$(cat work/linter)" $(cat work/same) $lint > work/choice.txt
+          tool/rule codes sweep choose --work work --lint-id "$(cat work/lintid)" $lint > work/choice.txt
           cat work/choice.txt
           value() { sed -n "s/^$1=//p" work/choice.txt; }
           if [ "${{ inputs.force }}" != "true" ] && [ "${{ inputs.relint }}" != "true" ] && [ -z "${{ inputs.only }}" ] \
@@ -256,7 +250,7 @@ jobs:
           [ "${{ inputs.hidden }}" = "true" ] && flags+=(--hidden --toolchain "$SWIFT_IMAGE-noble")
           for n in ${{ inputs.only }}; do flags+=(--only "$n"); done
           # shellcheck disable=SC2046
-          tool/rule codes sweep choose --work work --linter "$(cat work/linter)" $(cat work/same) "${flags[@]}" > work/choice.txt
+          tool/rule codes sweep choose --work work --lint-id "$(cat work/lintid)" "${flags[@]}" > work/choice.txt
           echo "$(sed -n 's/^owed=//p' work/choice.txt) repositories to lint"
           grep '^shards=' work/choice.txt >> "$GITHUB_OUTPUT"
           echo "checks=$(sed -n 's/^checks=//p' work/choice.txt | grep . || echo '[]')" >> "$GITHUB_OUTPUT"
