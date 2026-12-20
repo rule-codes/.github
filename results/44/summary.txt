@@ -1,0 +1,9 @@
+===== SUMMARY (pkg rule-codes/kernel, exit 1) =====
+rule-codes/kernel 9d5f90f
+----- failed expectations -----
+----- error lines -----
+   |                                                   `- error: initializer 'init(_:)' is not available due to missing import of defining module 'ISO_9945_C_Library' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+/Users/runner/work/_temp/w/src/kernel/.build/checkouts/iso-9945/Sources/ISO 9945 Loader/ISO.9945.Loader.Image.swift:16:51: error: initializer 'init(_:)' is not available due to missing import of defining module 'ISO_9945_C_Library' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/mem
+error: Build failed
+error: fatalError
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/kernel/.build/checkouts/iso-9945/Sources/ISO\ 9945\ Loader/ISO.9945.Loader.Image.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
