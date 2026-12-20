@@ -1,0 +1,9 @@
+===== SUMMARY (pkg rule-codes/darwin, exit 1) =====
+rule-codes/darwin 23be498
+----- failed expectations -----
+----- error lines -----
+   |                                                   `- error: initializer 'init(_:)' is not available due to missing import of defining module 'ISO_9945_C_Library' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/member-import-visibility\MemberImportVisibility]8;;\]
+[2402 / 2736] ISO 9945 Kernel Terminal/Users/runner/work/_temp/w/src/darwin/.build/checkouts/iso-9945/Sources/ISO 9945 Loader/ISO.9945.Loader.Image.swift:16:51: error: initializer 'init(_:)' is not available due to missing import of defining module 'ISO_9945_C_Library' [#]8;;https://docs.swift.org/
+error: Build failed
+error: fatalError
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/darwin/.build/checkouts/iso-9945/Sources/ISO\ 9945\ Loader/ISO.9945.Loader.Image.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
