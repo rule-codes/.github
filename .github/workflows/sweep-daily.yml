@@ -145,10 +145,10 @@ jobs:
             if [ -z "$last" ] || [ "$(date -u -d "$last" +%s)" -lt "$night" ]; then
               whole=true
               echo "Whole: the last whole sweep started at ${last:-no known time}, before the night of $(date -u -d "@$night" +%FT%TZ)."
-              # Whole sweeps on the same kind of runner start at least an hour apart (job 2225): .github/sweep/claim.sh
+              # Whole sweeps on the same kind of runner start at least an hour apart (job 2225): rule codes sweep claim
               # claims this start on the branch sweeps, or says which whole sweep started less than an hour ago; this one
               # then waits for a later census run. A claim that cannot be read or written does not stop the sweep.
-              if ! .github/sweep/claim.sh "${{ inputs.platform == 'windows' && 'windows' || (contains(fromJSON('["ios", "tvos", "watchos", "visionos"]'), inputs.platform) && 'macos' || 'linux') }}" "${{ inputs.platform }}"; then whole=false; skip=true; fi
+              if ! tool/rule codes sweep claim --kind "${{ inputs.platform == 'windows' && 'windows' || (contains(fromJSON('["ios", "tvos", "watchos", "visionos"]'), inputs.platform) && 'macos' || 'linux') }}" --platform "${{ inputs.platform }}"; then whole=false; skip=true; fi
             fi
           fi
           # A daily platform, started after a push (by census's run, which rule.codes starts, with census set), waits for its day and
@@ -356,7 +356,7 @@ jobs:
         run: |
           docker pull -q "$SWIFT_IMAGE" > /dev/null
           image=$(docker image inspect --format '{{index .RepoDigests 0}}' "$SWIFT_IMAGE" 2>/dev/null || echo "$SWIFT_IMAGE")
-          docker run --rm --security-opt seccomp=.github/sweep/seccomp.json -v "$PWD:/w" -w /w "$SWIFT_IMAGE" bash -c '
+          docker run --rm --security-opt seccomp=.github/docker/seccomp.json -v "$PWD:/w" -w /w "$SWIFT_IMAGE" bash -c '
               apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
               git config --global --add safe.directory "*"
               /w/tool/rule codes sweep package linux-default "$0" --work work --deadline "$2" --image "$1"' \

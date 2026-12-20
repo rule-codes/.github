@@ -195,10 +195,10 @@ jobs:
             if [ -z "$last" ] || [ "$(date -u -d "$last" +%s)" -lt "$night" ]; then
               whole=true
               echo "Whole: the last whole sweep started at ${last:-no known time}, before the night of $(date -u -d "@$night" +%FT%TZ)."
-              # Whole sweeps on the same kind of runner start at least an hour apart (job 2225): .github/sweep/claim.sh
+              # Whole sweeps on the same kind of runner start at least an hour apart (job 2225): rule codes sweep claim
               # claims this start on the branch sweeps, or says which whole sweep started less than an hour ago; this one
               # then waits for a later census run. A claim that cannot be read or written does not stop the sweep.
-              if ! .github/sweep/claim.sh "${{ inputs.os }}" "${{ inputs.platform }}"; then whole=false; skip=true; fi
+              if ! tool/rule codes sweep claim --kind "${{ inputs.os }}" --platform "${{ inputs.platform }}"; then whole=false; skip=true; fi
             fi
           fi
           # A daily platform, started after a push (by census's run, which rule.codes starts, with census set), waits for its day and
@@ -494,11 +494,11 @@ jobs:
           for n in ${{ inputs.untraited }}; do flags+=(--without-traits "$n"); done
           [ "${{ inputs.traits }}" = default ] && flags+=(--default-traits)
           if [ "${{ inputs.os }}" = linux ]; then
-            # Docker's default seccomp profile plus io_uring_setup, io_uring_enter and io_uring_register (sweep/seccomp.json),
+            # Docker's default seccomp profile plus io_uring_setup, io_uring_enter and io_uring_register (.github/docker/seccomp.json),
             # so that the io_uring tests run in the container (rule-codes/.github#257).
             docker pull -q "$SWIFT_IMAGE" > /dev/null
             image=$(docker image inspect --format '{{index .RepoDigests 0}}' "$SWIFT_IMAGE" 2>/dev/null || echo "$SWIFT_IMAGE")
-            docker run --rm --security-opt seccomp=.github/sweep/seccomp.json -v "$PWD:/w" -w /w "$SWIFT_IMAGE" bash -c '
+            docker run --rm --security-opt seccomp=.github/docker/seccomp.json -v "$PWD:/w" -w /w "$SWIFT_IMAGE" bash -c '
                 apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
                 git config --global --add safe.directory "*"
                 /w/tool/rule codes sweep part "$@"' part "${{ matrix.part }}" --work work --rule /w/tool/rule --image "$image" "${flags[@]}"

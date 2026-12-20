@@ -24,7 +24,7 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: rule-codes/.github/.github/actions/install-system-deps@6885325bc90be260ca910aab833bb0201bf8bdd4
+      - uses: rule-codes/.github/.github/actions/install-system-deps@79e785c22c98fad94b3edf26fc6eacc9243d37fb
       - name: Build and test
         run: |
           swift --version
