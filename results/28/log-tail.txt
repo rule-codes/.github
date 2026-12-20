@@ -1,0 +1,400 @@
+  8 |     extension Apple.Darwin.Kernel.File.Attributes {
+    |                                   `- error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+  9 | 
+ 10 |         @frozen public enum Extended {}
+
+Apple_Darwin.Apple.Darwin.Kernel:3:13: note: 'Kernel' declared here
+1 | enum Apple {
+2 |   enum Darwin {
+3 | public enum Kernel : Sendable {
+  |             `- note: 'Kernel' declared here
+4 | }  }
+5 | }
+
+/Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple Darwin Kernel/Apple.Darwin.Kernel.File.Attributes.Extended.swift:13:35: error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+ 11 |     }
+ 12 | 
+ 13 |     extension Apple.Darwin.Kernel.File.Attributes.Extended {
+    |                                   `- error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+ 14 | 
+ 15 |         @unsafe
+
+Apple_Darwin.Apple.Darwin.Kernel:3:13: note: 'Kernel' declared here
+1 | enum Apple {
+2 |   enum Darwin {
+3 | public enum Kernel : Sendable {
+  |             `- note: 'Kernel' declared here
+4 | }  }
+5 | }
+
+/Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple Darwin Kernel/Apple.Darwin.Kernel.File.Attributes.Extended.swift:63:35: error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+ 61 |     }
+ 62 | 
+ 63 |     extension Apple.Darwin.Kernel.File.Attributes.Extended {
+    |                                   `- error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+ 64 | 
+ 65 |         @unsafe
+
+Apple_Darwin.Apple.Darwin.Kernel:3:13: note: 'Kernel' declared here
+1 | enum Apple {
+2 |   enum Darwin {
+3 | public enum Kernel : Sendable {
+  |             `- note: 'Kernel' declared here
+4 | }  }
+5 | }
+
+/Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple Darwin Kernel/Apple.Darwin.Kernel.File.Attributes.Extended.swift:116:35: error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+114 |     }
+115 | 
+116 |     extension Apple.Darwin.Kernel.File.Attributes.Extended {
+    |                                   `- error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+117 | 
+118 |         @unsafe
+
+Apple_Darwin.Apple.Darwin.Kernel:3:13: note: 'Kernel' declared here
+1 | enum Apple {
+2 |   enum Darwin {
+3 | public enum Kernel : Sendable {
+  |             `- note: 'Kernel' declared here
+4 | }  }
+5 | }
+
+/Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple Darwin Kernel/Apple.Darwin.Kernel.File.Attributes.Extended.swift:160:35: error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+158 |     }
+159 | 
+160 |     extension Apple.Darwin.Kernel.File.Attributes.Extended {
+    |                                   `- error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+161 | 
+162 |         @unsafe
+
+Apple_Darwin.Apple.Darwin.Kernel:3:13: note: 'Kernel' declared here
+1 | enum Apple {
+2 |   enum Darwin {
+3 | public enum Kernel : Sendable {
+  |             `- note: 'Kernel' declared here
+4 | }  }
+5 | }
+
+/Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple Darwin Kernel/Apple.Darwin.Kernel.File.Attributes.Extended.swift:188:35: error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+186 |     }
+187 | 
+188 |     extension Apple.Darwin.Kernel.File.Attributes.Extended {
+    |                                   `- error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+189 | 
+190 |         internal static func copyAll(
+
+Apple_Darwin.Apple.Darwin.Kernel:3:13: note: 'Kernel' declared here
+1 | enum Apple {
+2 |   enum Darwin {
+3 | public enum Kernel : Sendable {
+  |             `- note: 'Kernel' declared here
+4 | }  }
+5 | }
+
+/Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple Darwin Kernel/Apple.Darwin.Kernel.File.Attributes.Extended.swift:221:35: error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+219 |     }
+220 | 
+221 |     extension Apple.Darwin.Kernel.File.Attributes.Extended {
+    |                                   `- error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+222 | 
+223 |         private static func parseNullSeparatedStrings(
+
+Apple_Darwin.Apple.Darwin.Kernel:3:13: note: 'Kernel' declared here
+1 | enum Apple {
+2 |   enum Darwin {
+3 | public enum Kernel : Sendable {
+  |             `- note: 'Kernel' declared here
+4 | }  }
+5 | }
+
+/Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple Darwin Kernel/Apple.Darwin.Kernel.File.Attributes.Extended.swift:264:35: error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+262 |     }
+263 | 
+264 |     extension Apple.Darwin.Kernel.File.Attributes.Extended {
+    |                                   `- error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+265 | 
+266 |         public static func list(
+
+Apple_Darwin.Apple.Darwin.Kernel:3:13: note: 'Kernel' declared here
+1 | enum Apple {
+2 |   enum Darwin {
+3 | public enum Kernel : Sendable {
+  |             `- note: 'Kernel' declared here
+4 | }  }
+5 | }
+
+/Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple Darwin Kernel/Apple.Darwin.Kernel.File.Attributes.Extended.swift:358:35: error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+356 |     }
+357 | 
+358 |     extension Apple.Darwin.Kernel.File.Attributes.Extended {
+    |                                   `- error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+359 | 
+360 |         public static func list(
+
+Apple_Darwin.Apple.Darwin.Kernel:3:13: note: 'Kernel' declared here
+1 | enum Apple {
+2 |   enum Darwin {
+3 | public enum Kernel : Sendable {
+  |             `- note: 'Kernel' declared here
+4 | }  }
+5 | }
+
+/Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple Darwin Kernel/Apple.Darwin.Kernel.File.Attributes.swift:4:35: error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+2 |     public import Apple_Darwin
+3 | 
+4 |     extension Apple.Darwin.Kernel.File {
+  |                                   `- error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+5 | 
+6 |         public enum Attributes {}
+
+Apple_Darwin.Apple.Darwin.Kernel:3:13: note: 'Kernel' declared here
+1 | enum Apple {
+2 |   enum Darwin {
+3 | public enum Kernel : Sendable {
+  |             `- note: 'Kernel' declared here
+4 | }  }
+5 | }
+
+/Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple Darwin Kernel/Apple.Darwin.Kernel.File.Clone.Capability.swift:8:35: error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+ 6 |     internal import Darwin
+ 7 | 
+ 8 |     extension Apple.Darwin.Kernel.File.Clone {
+   |                                   `- error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+ 9 | 
+10 |         public enum Capability: Sendable, Equatable {
+
+Apple_Darwin.Apple.Darwin.Kernel:3:13: note: 'Kernel' declared here
+1 | enum Apple {
+2 |   enum Darwin {
+3 | public enum Kernel : Sendable {
+  |             `- note: 'Kernel' declared here
+4 | }  }
+5 | }
+
+/Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple Darwin Kernel/Apple.Darwin.Kernel.File.Clone.Capability.swift:18:35: error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+16 |     }
+17 | 
+18 |     extension Apple.Darwin.Kernel.File.Clone.Capability {
+   |                                   `- error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+19 | 
+20 |         public static func probe(
+
+Apple_Darwin.Apple.Darwin.Kernel:3:13: note: 'Kernel' declared here
+1 | enum Apple {
+2 |   enum Darwin {
+3 | public enum Kernel : Sendable {
+  |             `- note: 'Kernel' declared here
+4 | }  }
+5 | }
+
+/Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple Darwin Kernel/Apple.Darwin.Kernel.File.Clone.Clonefile.swift:8:35: error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+ 6 |     internal import Darwin
+ 7 | 
+ 8 |     extension Apple.Darwin.Kernel.File.Clone {
+   |                                   `- error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+ 9 | 
+10 |         public enum Clonefile {}
+
+Apple_Darwin.Apple.Darwin.Kernel:3:13: note: 'Kernel' declared here
+1 | enum Apple {
+2 |   enum Darwin {
+3 | public enum Kernel : Sendable {
+  |             `- note: 'Kernel' declared here
+4 | }  }
+5 | }
+
+/Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple Darwin Kernel/Apple.Darwin.Kernel.File.Clone.Clonefile.swift:13:35: error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+11 |     }
+12 | 
+13 |     extension Apple.Darwin.Kernel.File.Clone.Clonefile {
+   |                                   `- error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+14 | 
+15 |         public static func attempt(
+
+Apple_Darwin.Apple.Darwin.Kernel:3:13: note: 'Kernel' declared here
+1 | enum Apple {
+2 |   enum Darwin {
+3 | public enum Kernel : Sendable {
+  |             `- note: 'Kernel' declared here
+4 | }  }
+5 | }
+
+/Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple Darwin Kernel/Apple.Darwin.Kernel.File.Clone.Copyfile.swift:8:35: error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+ 6 |     internal import Darwin
+ 7 | 
+ 8 |     extension Apple.Darwin.Kernel.File.Clone {
+   |                                   `- error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+ 9 | 
+10 |         public enum Copyfile {}
+
+Apple_Darwin.Apple.Darwin.Kernel:3:13: note: 'Kernel' declared here
+1 | enum Apple {
+2 |   enum Darwin {
+3 | public enum Kernel : Sendable {
+  |             `- note: 'Kernel' declared here
+4 | }  }
+5 | }
+
+/Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple Darwin Kernel/Apple.Darwin.Kernel.File.Clone.Copyfile.swift:13:35: error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+11 |     }
+12 | 
+13 |     extension Apple.Darwin.Kernel.File.Clone.Copyfile {
+   |                                   `- error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+14 | 
+15 |         public static func clone(
+
+Apple_Darwin.Apple.Darwin.Kernel:3:13: note: 'Kernel' declared here
+1 | enum Apple {
+2 |   enum Darwin {
+3 | public enum Kernel : Sendable {
+  |             `- note: 'Kernel' declared here
+4 | }  }
+5 | }
+
+/Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple Darwin Kernel/Apple.Darwin.Kernel.File.Clone.Error.Operation.swift:3:35: error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+ 1 | #if os(macOS) || os(iOS) || os(tvOS) || os(watchOS) || os(visionOS)
+ 2 | 
+ 3 |     extension Apple.Darwin.Kernel.File.Clone.Error {
+   |                                   `- error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+ 4 | 
+ 5 |         public enum Operation: Swift::String, Sendable, Equatable {
+
+Apple_Darwin.Apple.Darwin.Kernel:3:13: note: 'Kernel' declared here
+1 | enum Apple {
+2 |   enum Darwin {
+3 | public enum Kernel : Sendable {
+  |             `- note: 'Kernel' declared here
+4 | }  }
+5 | }
+
+/Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple Darwin Kernel/Apple.Darwin.Kernel.File.Clone.Error.Syscall.swift:5:35: error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+ 3 |     public import Error
+ 4 | 
+ 5 |     extension Apple.Darwin.Kernel.File.Clone.Error {
+   |                                   `- error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+ 6 | 
+ 7 |         public enum Syscall: Swift::Error, Sendable {
+
+Apple_Darwin.Apple.Darwin.Kernel:3:13: note: 'Kernel' declared here
+1 | enum Apple {
+2 |   enum Darwin {
+3 | public enum Kernel : Sendable {
+  |             `- note: 'Kernel' declared here
+4 | }  }
+5 | }
+
+/Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple Darwin Kernel/Apple.Darwin.Kernel.File.Clone.Error.swift:5:35: error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+ 3 |     public import Error
+ 4 | 
+ 5 |     extension Apple.Darwin.Kernel.File.Clone {
+   |                                   `- error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+ 6 | 
+ 7 |         public enum Error: Swift::Error, Sendable, Equatable, CustomStringConvertible {
+
+Apple_Darwin.Apple.Darwin.Kernel:3:13: note: 'Kernel' declared here
+1 | enum Apple {
+2 |   enum Darwin {
+3 | public enum Kernel : Sendable {
+  |             `- note: 'Kernel' declared here
+4 | }  }
+5 | }
+
+/Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple Darwin Kernel/Apple.Darwin.Kernel.File.Clone.Error.swift:25:35: error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+23 |     }
+24 | 
+25 |     extension Apple.Darwin.Kernel.File.Clone.Error {
+   |                                   `- error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+26 |         public var description: Swift::String {
+27 |             switch self {
+
+Apple_Darwin.Apple.Darwin.Kernel:3:13: note: 'Kernel' declared here
+1 | enum Apple {
+2 |   enum Darwin {
+3 | public enum Kernel : Sendable {
+  |             `- note: 'Kernel' declared here
+4 | }  }
+5 | }
+
+/Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple Darwin Kernel/Apple.Darwin.Kernel.File.Clone.Metadata.swift:8:35: error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+ 6 |     internal import Darwin
+ 7 | 
+ 8 |     extension Apple.Darwin.Kernel.File.Clone {
+   |                                   `- error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+ 9 | 
+10 |         public enum Metadata {}
+
+Apple_Darwin.Apple.Darwin.Kernel:3:13: note: 'Kernel' declared here
+1 | enum Apple {
+2 |   enum Darwin {
+3 | public enum Kernel : Sendable {
+  |             `- note: 'Kernel' declared here
+4 | }  }
+5 | }
+
+/Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple Darwin Kernel/Apple.Darwin.Kernel.File.Clone.Metadata.swift:13:35: error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+11 |     }
+12 | 
+13 |     extension Apple.Darwin.Kernel.File.Clone.Metadata {
+   |                                   `- error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+14 | 
+15 |         public static func size(
+
+Apple_Darwin.Apple.Darwin.Kernel:3:13: note: 'Kernel' declared here
+1 | enum Apple {
+2 |   enum Darwin {
+3 | public enum Kernel : Sendable {
+  |             `- note: 'Kernel' declared here
+4 | }  }
+5 | }
+
+/Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple Darwin Kernel/Apple.Darwin.Kernel.File.Clone.swift:5:35: error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+ 3 |     internal import Darwin
+ 4 | 
+ 5 |     extension Apple.Darwin.Kernel.File {
+   |                                   `- error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+ 6 | 
+ 7 |         public enum Clone {}
+
+Apple_Darwin.Apple.Darwin.Kernel:3:13: note: 'Kernel' declared here
+1 | enum Apple {
+2 |   enum Darwin {
+3 | public enum Kernel : Sendable {
+  |             `- note: 'Kernel' declared here
+4 | }  }
+5 | }
+
+/Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple Darwin Kernel/Apple.Darwin.Kernel.File.Clone.swift:10:35: error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+ 8 |     }
+ 9 | 
+10 |     extension Apple.Darwin.Kernel.File.Clone {
+   |                                   `- error: 'File' is not a member type of enum 'Apple.Apple.Darwin.Kernel'
+11 | 
+12 |         @unsafe
+
+Apple_Darwin.Apple.Darwin.Kernel:3:13: note: 'Kernel' declared here
+1 | enum Apple {
+2 |   enum Darwin {
+3 | public enum Kernel : Sendable {
+  |             `- note: 'Kernel' declared here
+4 | }  }
+5 | }
+
+/Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple Darwin Kernel/Apple_Darwin.Darwin.Kernel.Copy.swift:3:28: error: no type named 'Darwin' in module 'Apple_Darwin'
+1 | #if os(macOS) || os(iOS) || os(tvOS) || os(watchOS) || os(visionOS)
+2 | 
+3 |     extension Apple_Darwin.Darwin.Kernel {
+  |                            `- error: no type named 'Darwin' in module 'Apple_Darwin'
+4 | 
+5 |         public enum Copy: Sendable {}
+
+/Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple Darwin Kernel/Apple_Darwin.Darwin.Kernel.File.swift:3:28: error: no type named 'Darwin' in module 'Apple_Darwin'
+1 | #if os(macOS) || os(iOS) || os(tvOS) || os(watchOS) || os(visionOS)
+2 | 
+3 |     extension Apple_Darwin.Darwin.Kernel {
+  |                            `- error: no type named 'Darwin' in module 'Apple_Darwin'
+4 | 
+5 |         public enum File: Sendable {}
+Failed frontend command:
+/Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -emit-module -experimental-skip-non-inlinable-function-bodies-without-types /Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple\ Darwin\ Kernel/Apple.Darwin.File.Stats.swift /Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple\ Darwin\ Kernel/Apple.Darwin.File.swift /Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple\ Darwin\ Kernel/Apple.Darwin.Identity.UUID.Case.swift /Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple\ Darwin\ Kernel/Apple.Darwin.Identity.UUID.swift /Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple\ Darwin\ Kernel/Apple.Darwin.Identity.swift /Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple\ Darwin\ Kernel/Apple.Darwin.Kernel.Copy.Clone.swift /Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple\ Darwin\ Kernel/Apple.Darwin.Kernel.Copy.Error.swift /Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple\ Darwin\ Kernel/Apple.Darwin.Kernel.File.Attributes.Extended.Error.swift /Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple\ Darwin\ Kernel/Apple.Darwin.Kernel.File.Attributes.Extended.Resolution.swift /Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple\ Darwin\ Kernel/Apple.Darwin.Kernel.File.Attributes.Extended.swift /Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple\ Darwin\ Kernel/Apple.Darwin.Kernel.File.Attributes.swift /Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple\ Darwin\ Kernel/Apple.Darwin.Kernel.File.Clone.Capability.swift /Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple\ Darwin\ Kernel/Apple.Darwin.Kernel.File.Clone.Clonefile.swift /Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple\ Darwin\ Kernel/Apple.Darwin.Kernel.File.Clone.Copyfile.swift /Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple\ Darwin\ Kernel/Apple.Darwin.Kernel.File.Clone.Error.Operation.swift /Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple\ Darwin\ Kernel/Apple.Darwin.Kernel.File.Clone.Error.Syscall.swift /Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple\ Darwin\ Kernel/Apple.Darwin.Kernel.File.Clone.Error.swift /Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple\ Darwin\ Kernel/Apple.Darwin.Kernel.File.Clone.Metadata.swift /Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple\ Darwin\ Kernel/Apple.Darwin.Kernel.File.Clone.swift /Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple\ Darwin\ Kernel/Apple.Darwin.Kernel.Random.swift /Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple\ Darwin\ Kernel/Apple.Darwin.Kernel.Sysctl.Error.swift /Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple\ Darwin\ Kernel/Apple.Darwin.Kernel.Sysctl.swift /Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple\ Darwin\ Kernel/Apple.Darwin.Kernel.Thread.Current.swift /Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple\ Darwin\ Kernel/Apple.Darwin.Kernel.Thread.ID.swift /Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple\ Darwin\ Kernel/Apple.Darwin.Kernel.Thread.Name.Error.swift /Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple\ Darwin\ Kernel/Apple.Darwin.Kernel.Thread.Name.swift /Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple\ Darwin\ Kernel/Apple.Darwin.Kernel.Thread.QoS.swift /Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple\ Darwin\ Kernel/Apple.Darwin.Kernel.Thread.swift /Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple\ Darwin\ Kernel/Apple_Darwin.Darwin.Kernel.Copy.swift /Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple\ Darwin\ Kernel/Apple_Darwin.Darwin.Kernel.File.swift /Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple\ Darwin\ Kernel/ISO.9945.Kernel.File.Move.\`noClobber\`.swift /Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple\ Darwin\ Kernel/ISO.9945.Kernel.File.Open.Options.\`noCache\`.swift /Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple\ Darwin\ Kernel/ISO.9945.Kernel.File.Seek.Whence.\`hole\`.swift /Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple\ Darwin\ Kernel/exports.swift -target arm64-apple-macos27.0 -module-can-import-version Darwin 428.60.2 0 -disable-cross-import-overlay-search -swift-module-cross-import Darwin /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Darwin.swiftcrossimport/xlocale.swiftoverlay -load-resolved-plugin /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#/Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#SwiftMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /Users/runner/work/_temp/w/src/apple-darwin/.build/out/Intermediates.noindex/apple-darwin.build/Debug/Apple\ Darwin\ Kernel-t.build/Objects-normal/arm64/Apple_Darwin_Kernel-dependencies-1.json -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -I /Users/runner/work/_temp/w/src/apple-darwin/.build/out/Products/Debug -Isystem /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/runner/work/_temp/w/src/apple-darwin/.build/out/Products/Debug/PackageFrameworks -F /Users/runner/work/_temp/w/src/apple-darwin/.build/out/Products/Debug -F /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -module-cache-path /Users/runner/work/_temp/w/src/apple-darwin/.build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -color-diagnostics -Xcc -fcolor-diagnostics -enable-testing -g -debug-info-format\=dwarf -dwarf-version\=5 -warnings-as-errors -warnings-as-errors -swift-version 6 -Onone -D SWIFT_PACKAGE -D DEBUG -D SWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -D Loader -D Xcode -serialize-debugging-options -enable-upcoming-feature ExistentialAny -enable-upcoming-feature InternalImportsByDefault -enable-upcoming-feature MemberImportVisibility -enable-upcoming-feature NonisolatedNonsendingByDefault -enable-upcoming-feature InferIsolatedConformances -enable-experimental-feature Lifetimes -enable-experimental-feature DebugDescriptionMacro -strict-memory-safety -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/runner/work/_temp/w/src/apple-darwin/.build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/runner/work/_temp/w/src -enable-anonymous-context-mangled-names -file-compilation-dir /Users/runner/work/_temp/w/src -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/apple-darwin/.build/checkouts/cpu/Sources/CPU\ Shims/include/module.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/apple-darwin/.build/checkouts/iso-9945/Sources/ISO\ 9945\ Shims/include/module.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/apple-darwin/Sources/Darwin\ Kernel\ Shims/include/module.modulemap -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -ivfsstatcache -Xcc /Users/runner/work/_temp/w/src/apple-darwin/.build/out/SDKStatCaches.noindex/macosx27.3-26C57-a0facfad118c1a7a18f0aad9463f6549008fdbce4333eae4a4cf0161b16a1204.sdkstatcache -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -Xcc -I/Users/runner/work/_temp/w/src/apple-darwin/.build/checkouts/cpu/Sources/CPU\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/apple-darwin/.build/checkouts/iso-9945/Sources/ISO\ 9945\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/apple-darwin/Sources/Darwin\ Kernel\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/apple-darwin/.build/out/Products/Debug/include -Xcc -I/Users/runner/work/_temp/w/src/apple-darwin/.build/out/Intermediates.noindex/apple-darwin.build/Debug/Apple\ Darwin\ Kernel-t.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/_temp/w/src/apple-darwin/.build/out/Intermediates.noindex/apple-darwin.build/Debug/Apple\ Darwin\ Kernel-t.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/_temp/w/src/apple-darwin/.build/out/Intermediates.noindex/apple-darwin.build/Debug/Apple\ Darwin\ Kernel-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -no-auto-bridging-header-chaining -module-name Apple_Darwin_Kernel -package-name apple_darwin -const-gather-protocols-file /Users/runner/work/_temp/w/src/apple-darwin/.build/out/Intermediates.noindex/apple-darwin.build/Debug/Apple\ Darwin\ Kernel-t.build/Objects-normal/arm64/Apple\ Darwin\ Kernel_const_extract_protocols.json -disable-clang-spi -clang-target arm64-apple-macos27.3 -target-sdk-version 27.3 -target-sdk-name macosx27.3 -in-process-plugin-server-path /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -emit-module-doc-path /Users/runner/work/_temp/w/src/apple-darwin/.build/out/Intermediates.noindex/apple-darwin.build/Debug/Apple\ Darwin\ Kernel-t.build/Objects-normal/arm64/Apple_Darwin_Kernel.swiftdoc -emit-module-source-info-path /Users/runner/work/_temp/w/src/apple-darwin/.build/out/Intermediates.noindex/apple-darwin.build/Debug/Apple\ Darwin\ Kernel-t.build/Objects-normal/arm64/Apple_Darwin_Kernel.swiftsourceinfo -emit-objc-header-path /Users/runner/work/_temp/w/src/apple-darwin/.build/out/Intermediates.noindex/apple-darwin.build/Debug/Apple\ Darwin\ Kernel-t.build/Objects-normal/arm64/Apple\ Darwin\ Kernel-Swift.h -serialize-diagnostics-path /Users/runner/work/_temp/w/src/apple-darwin/.build/out/Intermediates.noindex/apple-darwin.build/Debug/Apple\ Darwin\ Kernel-t.build/Objects-normal/arm64/Apple\ Darwin\ Kernel-primary-emit-module.dia -emit-dependencies-path /Users/runner/work/_temp/w/src/apple-darwin/.build/out/Intermediates.noindex/apple-darwin.build/Debug/Apple\ Darwin\ Kernel-t.build/Objects-normal/arm64/Apple\ Darwin\ Kernel-primary-emit-module.d -parse-as-library -o /Users/runner/work/_temp/w/src/apple-darwin/.build/out/Intermediates.noindex/apple-darwin.build/Debug/Apple\ Darwin\ Kernel-t.build/Objects-normal/arm64/Apple_Darwin_Kernel.swiftmodule -emit-abi-descriptor-path /Users/runner/work/_temp/w/src/apple-darwin/.build/out/Intermediates.noindex/apple-darwin.build/Debug/Apple\ Darwin\ Kernel-t.build/Objects-normal/arm64/Apple_Darwin_Kernel.abi.json
+error: Build failed
+error: fatalError
