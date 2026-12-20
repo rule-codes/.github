@@ -1,0 +1,11 @@
+===== SUMMARY (pkg rule-codes/darwin, exit 1) =====
+rule-codes/darwin 23be498
+----- failed expectations -----
+----- error lines -----
+   |                                             `- error: '_rawValue' is inaccessible due to '@_spi' protection level
+   |                                          `- error: '_rawValue' is inaccessible due to '@_spi' protection level
+/Users/runner/work/_temp/w/src/darwin/.build/checkouts/apple-darwin/Sources/Apple Darwin Kernel/ISO.9945.Kernel.File.Flush+full.swift:25:42: error: '_rawValue' is inaccessible due to '@_spi' protection level
+/Users/runner/work/_temp/w/src/darwin/.build/checkouts/apple-darwin/Sources/Apple Darwin Kernel/ISO.9945.Kernel.File.Flush+full.swift:31:45: error: '_rawValue' is inaccessible due to '@_spi' protection level
+error: Build failed
+error: fatalError
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/darwin/.build/checkouts/apple-darwin/Sources/Apple\ Darwin\ Kernel/ISO.9945.Kernel.File.Flush+full.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
