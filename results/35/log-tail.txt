@@ -1,0 +1,400 @@
+18 |                     Carried(try SQL.Expression(query, as: (repeat each V).self).fetch.all(connection))
+
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite Test/Snapshot.Strategy where Output is Swift.String.swift:33:29: warning: capture of non-Sendable type 'Input.Type' in an isolated closure [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-metatypes\SendableMetatypes]8;;\]
+31 |         .rows(
+32 |             { (statement: Input) throws(ISO.`9075`.Error) in
+33 |                 let query = statement.query
+   |                             `- warning: capture of non-Sendable type 'Input.Type' in an isolated closure [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-metatypes\SendableMetatypes]8;;\]
+34 |                 do throws(ISO.`9075`.Failure<ISO.`9075`.Error>) {
+35 |                     return try database.write(onCaller: {
+
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite Test/Snapshot.Strategy where Output is Swift.String.swift:54:29: warning: capture of non-Sendable type 'Input.Type' in an isolated closure [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-metatypes\SendableMetatypes]8;;\]
+52 |         .rows(
+53 |             { (statement: Input) throws(ISO.`9075`.Error) in
+54 |                 let query = statement.star().query
+   |                             `- warning: capture of non-Sendable type 'Input.Type' in an isolated closure [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-metatypes\SendableMetatypes]8;;\]
+55 |                 return try database.read { (connection: borrowing SQLite.Connection) throws(ISO.`9075`.Error) in
+56 |                     Carried(try SQL.Expression(query, as: (Input.From, repeat each J).self).fetch.all(connection))
+
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite Test/Snapshot.Strategy where Output is Swift.String.swift:70:29: warning: capture of non-Sendable type 'Input.Type' in an isolated closure [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-metatypes\SendableMetatypes]8;;\]
+68 |         .rows(
+69 |             { (statement: Input) throws(ISO.`9075`.Error) in
+70 |                 let query = statement.star().query
+   |                             `- warning: capture of non-Sendable type 'Input.Type' in an isolated closure [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-metatypes\SendableMetatypes]8;;\]
+71 |                 do throws(ISO.`9075`.Failure<ISO.`9075`.Error>) {
+72 |                     return try database.write(onCaller: {
+
+[#SendableMetatypes]: <https://docs.swift.org/compiler/documentation/diagnostics/sendable-metatypes>
+[5524 / 5632] Tests Apple Testing Bridge
+[5525 / 5632] SQLite SwiftUI
+[5528 / 5632] SQLite SwiftUI
+[5534 / 5632] SQLite Test
+[5534 / 5632] SQLite Test Support
+[5537 / 5632] Tests
+[5539 / 5632] SQLite Test Support
+[5546 / 5632] SQLite SwiftUI-product
+[5548 / 5632] SQLite SwiftUI
+[5548 / 5632] SQLite SwiftUI-product
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite CloudKit/Internal/RecordType.swift:3:17: warning: package import of 'SQLite' was not used in package declarations [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unused-import-access\UnusedImportAccess]8;;\]
+ 1 | #if CloudKit
+ 2 |     #if canImport(CloudKit)
+ 3 |         package import SQLite
+   |                 `- warning: package import of 'SQLite' was not used in package declarations [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unused-import-access\UnusedImportAccess]8;;\]
+ 4 |         package import SQL
+ 5 |         import SQL_Macros
+
+[#UnusedImportAccess]: <https://docs.swift.org/compiler/documentation/diagnostics/unused-import-access>
+[5550 / 5632] File System
+[5551 / 5633] SQLite CloudKit-product
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite CloudKit/Internal/SQLite.Sync.Setup.swift:5:17: warning: package import of 'SQLite' was not used in package declarations [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unused-import-access\UnusedImportAccess]8;;\]
+ 3 |         package import SQL
+ 4 |         import SQL_Macros
+ 5 |         package import SQLite
+   |                 `- warning: package import of 'SQLite' was not used in package declarations [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unused-import-access\UnusedImportAccess]8;;\]
+ 6 |         package import SQLite_SQL
+ 7 | 
+
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite CloudKit/Internal/SQLite.Sync.Setup.swift:6:17: warning: package import of 'SQLite_SQL' was not used in package declarations [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unused-import-access\UnusedImportAccess]8;;\]
+ 4 |         import SQL_Macros
+ 5 |         package import SQLite
+ 6 |         package import SQLite_SQL
+   |                 `- warning: package import of 'SQLite_SQL' was not used in package declarations [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unused-import-access\UnusedImportAccess]8;;\]
+ 7 | 
+ 8 |         extension SQLite.Sync {
+
+[#UnusedImportAccess]: <https://docs.swift.org/compiler/documentation/diagnostics/unused-import-access>
+[5551 / 5633]
+[5553 / 5634] SQLite
+[5554 / 5644]
+[5556 / 5644]
+[5559 / 5644]
+[5562 / 5648] SQLite Benchmark-product
+[5565 / 5648] Tests Apple Testing Bridge
+[5567 / 5648] Tests Apple Testing Bridge
+[5574 / 5648] Tests Inline Snapshot
+[5575 / 5648] Tests Apple Testing Bridge-product
+[5576 / 5648]
+[5577 / 5649] SQLite
+[5579 / 5653] Tests Inline Snapshot
+[5580 / 5653] Tests Inline Snapshot
+[5582 / 5653] Tests Inline Snapshot
+[5588 / 5653] SQLite Benchmark-product
+[5590 / 5655] SQLite CloudKit Test Support
+[5591 / 5657] SQLite CloudKit UIKit
+[5591 / 5657] Tests Inline Snapshot-product
+[5601 / 5657] SQLite-product
+[5605 / 5657]
+[5606 / 5657]
+[5609 / 5661] SQLite SwiftUI-product
+[5611 / 5661] SQLite CloudKit Test Support
+[5612 / 5661] SQLite CloudKit
+[5623 / 5661]
+[5625 / 5661] SQLite CloudKit
+[5628 / 5661] SQLite CloudKit UIKit
+[5630 / 5661]
+[5630 / 5661] SQLite Benchmark-product
+[5631 / 5661] SQLite Benchmark-product
+[5632 / 5661] SQLite CloudKit Test Support
+[5639 / 5662] SQLite Tests-product
+[5639 / 5662]
+[5641 / 5663] SQLite CloudKit Tests-product
+[5644 / 5673]
+[5646 / 5673]
+[5647 / 5673] SQLite Tests-product
+[5651 / 5679] SQLite CloudKit Tests-product
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/DerivedSources/test_entry_point.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+    builtin-SwiftPerFileCompile test_entry_point.swift
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Account\ Lifecycle\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+    builtin-SwiftPerFileCompile Account\ Lifecycle\ Tests.swift
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/App\ Lifecycle\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+    builtin-SwiftPerFileCompile App\ Lifecycle\ Tests.swift
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Assets\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+    builtin-SwiftPerFileCompile Assets\ Tests.swift
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Atomic\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+    builtin-SwiftPerFileCompile Atomic\ Tests.swift
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Attached\ Metadatabase\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+    builtin-SwiftPerFileCompile Attached\ Metadatabase\ Tests.swift
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Commit\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+    builtin-SwiftPerFileCompile Commit\ Tests.swift
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Fetch\ Order\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+    builtin-SwiftPerFileCompile Fetch\ Order\ Tests.swift
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Fetch\ Record\ Zone\ Changes\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+    builtin-SwiftPerFileCompile Fetch\ Record\ Zone\ Changes\ Tests.swift
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Fetched\ Database\ Changes\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+    builtin-SwiftPerFileCompile Fetched\ Database\ Changes\ Tests.swift
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Fixture\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+    builtin-SwiftPerFileCompile Fixture\ Tests.swift
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Foreign\ Key\ Constraint\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+    builtin-SwiftPerFileCompile Foreign\ Key\ Constraint\ Tests.swift
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Incrementing\ UUID.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+    builtin-SwiftPerFileCompile Incrementing\ UUID.swift
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Legacy\ Modification\ Key\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+    builtin-SwiftPerFileCompile Legacy\ Modification\ Key\ Tests.swift
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Manual\ Clock.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+    builtin-SwiftPerFileCompile Manual\ Clock.swift
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Manual\ Time.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+    builtin-SwiftPerFileCompile Manual\ Time.swift
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Merge\ Conflict\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+    builtin-SwiftPerFileCompile Merge\ Conflict\ Tests.swift
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Account Lifecycle Tests.swift:257:43: error: value of type 'Checklist.Type' has no dynamic member 'tableName' using key path from root type 'Checklist.Definition'
+255 | 
+256 |                 let remindersListRecord = CKRecord(
+257 |                     recordType: Checklist.tableName,
+    |                                           `- error: value of type 'Checklist.Type' has no dynamic member 'tableName' using key path from root type 'Checklist.Definition'
+258 |                     recordID: Checklist.recordID(for: 1, zoneID: externalZone.zoneID)
+259 |                 )
+
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Account Lifecycle Tests.swift:271:34: error: no calls to throwing functions occur within 'try' expression [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+269 | 
+270 |                 _ = try await syncEngine.modifyRecords(scope: .shared, saving: [share, remindersListRecord])
+271 |                 let freshShare = try #require(try await syncEngine.shared.database.record(for: share.recordID) as? CKShare)
+    |                                  `- error: no calls to throwing functions occur within 'try' expression [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+272 |                 let freshRemindersListRecord = try await syncEngine.shared.database.record(
+273 |                     for: remindersListRecord.recordID
+
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Assets Tests.swift:135:43: error: value of type 'Checklist.Type' has no dynamic member 'tableName' using key path from root type 'Checklist.Definition'
+133 |             @Test func `stores a received asset as bytes`() async throws {
+134 |                 let remindersListRecord = CKRecord(
+135 |                     recordType: Checklist.tableName,
+    |                                           `- error: value of type 'Checklist.Type' has no dynamic member 'tableName' using key path from root type 'Checklist.Definition'
+136 |                     recordID: Checklist.recordID(for: 1)
+137 |                 )
+
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Assets Tests.swift:144:39: error: value of type 'Cover.Type' has no dynamic member 'tableName' using key path from root type 'Cover.Definition'
+142 |                 try memory.save(Data("image".utf8), to: fileURL)
+143 |                 let remindersListAssetRecord = CKRecord(
+144 |                     recordType: Cover.tableName,
+    |                                       `- error: value of type 'Cover.Type' has no dynamic member 'tableName' using key path from root type 'Cover.Definition'
+145 |                     recordID: Cover.recordID(for: 1)
+146 |                 )
+
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Assets Tests.swift:215:47: error: value of type 'Checklist.Type' has no dynamic member 'tableName' using key path from root type 'Checklist.Definition'
+213 |                 do {
+214 |                     let remindersListRecord = CKRecord(
+215 |                         recordType: Checklist.tableName,
+    |                                               `- error: value of type 'Checklist.Type' has no dynamic member 'tableName' using key path from root type 'Checklist.Definition'
+216 |                         recordID: Checklist.recordID(for: 1)
+217 |                     )
+
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Assets Tests.swift:224:43: error: value of type 'Cover.Type' has no dynamic member 'tableName' using key path from root type 'Cover.Definition'
+222 |                     try memory.save(Data("image".utf8), to: fileURL)
+223 |                     let remindersListAssetRecord = CKRecord(
+224 |                         recordType: Cover.tableName,
+    |                                           `- error: value of type 'Cover.Type' has no dynamic member 'tableName' using key path from root type 'Cover.Definition'
+225 |                         recordID: Cover.recordID(for: 1)
+226 |                     )
+
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Assets Tests.swift:278:43: error: value of type 'Checklist.Type' has no dynamic member 'tableName' using key path from root type 'Checklist.Definition'
+276 |             @Test func `synchronizes an asset received before its parent record`() async throws {
+277 |                 let remindersListRecord = CKRecord(
+278 |                     recordType: Checklist.tableName,
+    |                                           `- error: value of type 'Checklist.Type' has no dynamic member 'tableName' using key path from root type 'Checklist.Definition'
+279 |                     recordID: Checklist.recordID(for: 1)
+280 |                 )
+
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Assets Tests.swift:285:39: error: value of type 'Cover.Type' has no dynamic member 'tableName' using key path from root type 'Cover.Definition'
+283 | 
+284 |                 let remindersListAssetRecord = CKRecord(
+285 |                     recordType: Cover.tableName,
+    |                                       `- error: value of type 'Cover.Type' has no dynamic member 'tableName' using key path from root type 'Cover.Definition'
+286 |                     recordID: Cover.recordID(for: 1)
+287 |                 )
+
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Fetch Record Zone Changes Tests.swift:224:43: error: value of type 'Checklist.Type' has no dynamic member 'tableName' using key path from root type 'Checklist.Definition'
+222 |             @Test func `editing a record received from CloudKit`() async throws {
+223 |                 let remindersListRecord = CKRecord(
+224 |                     recordType: Checklist.tableName,
+    |                                           `- error: value of type 'Checklist.Type' has no dynamic member 'tableName' using key path from root type 'Checklist.Definition'
+225 |                     recordID: Checklist.recordID(for: 1)
+226 |                 )
+
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Fetch Record Zone Changes Tests.swift:289:43: error: value of type 'Checklist.Type' has no dynamic member 'tableName' using key path from root type 'Checklist.Definition'
+287 |             @Test func `receiving new records from CloudKit with the child before the parent`() async throws {
+288 |                 let remindersListRecord = CKRecord(
+289 |                     recordType: Checklist.tableName,
+    |                                           `- error: value of type 'Checklist.Type' has no dynamic member 'tableName' using key path from root type 'Checklist.Definition'
+290 |                     recordID: Checklist.recordID(for: 1)
+291 |                 )
+
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Fetch Record Zone Changes Tests.swift:296:42: error: value of type 'Reminder.Type' has no dynamic member 'tableName' using key path from root type 'Reminder.Definition'
+294 | 
+295 |                 let reminderRecord = CKRecord(
+296 |                     recordType: Reminder.tableName,
+    |                                          `- error: value of type 'Reminder.Type' has no dynamic member 'tableName' using key path from root type 'Reminder.Definition'
+297 |                     recordID: Reminder.recordID(for: 1)
+298 |                 )
+
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Fetch Record Zone Changes Tests.swift:417:58: error: value of type 'Tag.Type' has no dynamic member 'tableName' using key path from root type 'Tag.Definition'
+415 | 
+416 |             @Test(.timeLimit(.minutes(1))) func `records fetched in a cancelled task are stored`() async throws {
+417 |                 let tagRecord = CKRecord(recordType: Tag.tableName, recordID: Tag.recordID(for: "weekend"))
+    |                                                          `- error: value of type 'Tag.Type' has no dynamic member 'tableName' using key path from root type 'Tag.Definition'
+418 |                 tagRecord.set("weekend", forKey: "title", at: 0)
+419 |                 let syncEngine = self.syncEngine
+
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Fetch Record Zone Changes Tests.swift:420:17: error: no 'async' operations occur within 'await' expression [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+418 |                 tagRecord.set("weekend", forKey: "title", at: 0)
+419 |                 let syncEngine = self.syncEngine
+420 |                 await Task {
+    |                 `- error: no 'async' operations occur within 'await' expression [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+421 |                     unsafe withUnsafeCurrentTask { unsafe $0?.cancel() }
+422 |                     await syncEngine.handleEvent(
+
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Fetch Record Zone Changes Tests.swift:435:58: error: value of type 'Tag.Type' has no dynamic member 'tableName' using key path from root type 'Tag.Definition'
+433 | 
+434 |             @Test(.timeLimit(.minutes(1))) func `records whose write failed once are applied at the next fetch event`() async throws {
+435 |                 let tagRecord = CKRecord(recordType: Tag.tableName, recordID: Tag.recordID(for: "weekend"))
+    |                                                          `- error: value of type 'Tag.Type' has no dynamic member 'tableName' using key path from root type 'Tag.Definition'
+436 |                 tagRecord.set("weekend", forKey: "title", at: 0)
+437 |                 _ = try await syncEngine.modifyRecords(scope: .private, saving: [tagRecord])
+
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Fetch Record Zone Changes Tests.swift:486:72: error: value of type 'Tag.Type' has no dynamic member 'tableName' using key path from root type 'Tag.Definition'
+484 |                     .fetchedRecordZoneChanges(
+485 |                         modifications: [],
+486 |                         deletions: [(Tag.recordID(for: "weekend"), Tag.tableName)]
+    |                                                                        `- error: value of type 'Tag.Type' has no dynamic member 'tableName' using key path from root type 'Tag.Definition'
+487 |                     ),
+488 |                     syncEngine: syncEngine.private
+
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Fetch Record Zone Changes Tests.swift:507:58: error: value of type 'Tag.Type' has no dynamic member 'tableName' using key path from root type 'Tag.Definition'
+505 | 
+506 |             @Test func `receiving a record with a single-field primary key`() async throws {
+507 |                 let tagRecord = CKRecord(recordType: Tag.tableName, recordID: Tag.recordID(for: "weekend"))
+    |                                                          `- error: value of type 'Tag.Type' has no dynamic member 'tableName' using key path from root type 'Tag.Definition'
+508 |                 tagRecord.set("weekend", forKey: "title", at: 0)
+509 |                 try await syncEngine.modifyRecords(scope: .private, saving: [tagRecord]).notify()
+
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Fetch Record Zone Changes Tests.swift:610:37: error: value of type 'Tag.Type' has no dynamic member 'tableName' using key path from root type 'Tag.Definition'
+608 | 
+609 |                 let tagRecord = CKRecord(
+610 |                     recordType: Tag.tableName,
+    |                                     `- error: value of type 'Tag.Type' has no dynamic member 'tableName' using key path from root type 'Tag.Definition'
+611 |                     recordID: Tag.recordID(for: "tag")
+612 |                 )
+
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Fetch Record Zone Changes Tests.swift:689:37: error: value of type 'Tag.Type' has no dynamic member 'tableName' using key path from root type 'Tag.Definition'
+687 |             @Test func `creating a tag remotely, then the same tag locally`() async throws {
+688 |                 let tagRecord = CKRecord(
+689 |                     recordType: Tag.tableName,
+    |                                     `- error: value of type 'Tag.Type' has no dynamic member 'tableName' using key path from root type 'Tag.Definition'
+690 |                     recordID: Tag.recordID(for: "tag")
+691 |                 )
+
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Foreign Key Constraint Tests.swift:20:43: error: value of type 'Checklist.Type' has no dynamic member 'tableName' using key path from root type 'Checklist.Definition'
+ 18 |             @Test func `synchronizes a child record received before its parent`() async throws {
+ 19 |                 let remindersListRecord = CKRecord(
+ 20 |                     recordType: Checklist.tableName,
+    |                                           `- error: value of type 'Checklist.Type' has no dynamic member 'tableName' using key path from root type 'Checklist.Definition'
+ 21 |                     recordID: Checklist.recordID(for: 1)
+ 22 |                 )
+
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Foreign Key Constraint Tests.swift:27:42: error: value of type 'Reminder.Type' has no dynamic member 'tableName' using key path from root type 'Reminder.Definition'
+ 25 | 
+ 26 |                 let reminderRecord = CKRecord(
+ 27 |                     recordType: Reminder.tableName,
+    |                                          `- error: value of type 'Reminder.Type' has no dynamic member 'tableName' using key path from root type 'Reminder.Definition'
+ 28 |                     recordID: Reminder.recordID(for: 1)
+ 29 |                 )
+
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Foreign Key Constraint Tests.swift:120:63: error: value of type 'Alpha.Type' has no dynamic member 'tableName' using key path from root type 'Alpha.Definition'
+118 | 
+119 |             @Test func `remote creates records A, B and C, local receives A and C, remote deletes B and C`() async throws {
+120 |                 let modelARecord = CKRecord(recordType: Alpha.tableName, recordID: Alpha.recordID(for: 1))
+    |                                                               `- error: value of type 'Alpha.Type' has no dynamic member 'tableName' using key path from root type 'Alpha.Definition'
+121 |                 modelARecord.set(1, forKey: "id", at: now)
+122 |                 let modelBRecord = CKRecord(recordType: Beta.tableName, recordID: Beta.recordID(for: 1))
+
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Foreign Key Constraint Tests.swift:122:62: error: value of type 'Beta.Type' has no dynamic member 'tableName' using key path from root type 'Beta.Definition'
+120 |                 let modelARecord = CKRecord(recordType: Alpha.tableName, recordID: Alpha.recordID(for: 1))
+121 |                 modelARecord.set(1, forKey: "id", at: now)
+122 |                 let modelBRecord = CKRecord(recordType: Beta.tableName, recordID: Beta.recordID(for: 1))
+    |                                                              `- error: value of type 'Beta.Type' has no dynamic member 'tableName' using key path from root type 'Beta.Definition'
+123 |                 modelBRecord.set(1, forKey: "id", at: now)
+124 |                 modelBRecord.set(1, forKey: "modelAID", at: now)
+
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Foreign Key Constraint Tests.swift:126:63: error: value of type 'Gamma.Type' has no dynamic member 'tableName' using key path from root type 'Gamma.Definition'
+124 |                 modelBRecord.set(1, forKey: "modelAID", at: now)
+125 |                 modelBRecord.parent = CKRecord.Reference(record: modelARecord, action: .none)
+126 |                 let modelCRecord = CKRecord(recordType: Gamma.tableName, recordID: Gamma.recordID(for: 1))
+    |                                                               `- error: value of type 'Gamma.Type' has no dynamic member 'tableName' using key path from root type 'Gamma.Definition'
+127 |                 modelCRecord.set(1, forKey: "id", at: now)
+128 |                 modelCRecord.set(1, forKey: "modelBID", at: now)
+
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Foreign Key Constraint Tests.swift:244:43: error: value of type 'Checklist.Type' has no dynamic member 'tableName' using key path from root type 'Checklist.Definition'
+242 |             @Test func `receives a child record before its parent, then the child and parent together`() async throws {
+243 |                 let remindersListRecord = CKRecord(
+244 |                     recordType: Checklist.tableName,
+    |                                           `- error: value of type 'Checklist.Type' has no dynamic member 'tableName' using key path from root type 'Checklist.Definition'
+245 |                     recordID: Checklist.recordID(for: 1)
+246 |                 )
+
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Foreign Key Constraint Tests.swift:251:42: error: value of type 'Reminder.Type' has no dynamic member 'tableName' using key path from root type 'Reminder.Definition'
+249 | 
+250 |                 let reminderRecord = CKRecord(
+251 |                     recordType: Reminder.tableName,
+    |                                          `- error: value of type 'Reminder.Type' has no dynamic member 'tableName' using key path from root type 'Reminder.Definition'
+252 |                     recordID: Reminder.recordID(for: 1)
+253 |                 )
+
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Foreign Key Constraint Tests.swift:344:43: error: value of type 'Checklist.Type' has no dynamic member 'tableName' using key path from root type 'Checklist.Definition'
+342 |             @Test func `receives a child, relaunches, then receives the parent`() async throws {
+343 |                 let remindersListRecord = CKRecord(
+344 |                     recordType: Checklist.tableName,
+    |                                           `- error: value of type 'Checklist.Type' has no dynamic member 'tableName' using key path from root type 'Checklist.Definition'
+345 |                     recordID: Checklist.recordID(for: 1)
+346 |                 )
+
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Foreign Key Constraint Tests.swift:351:42: error: value of type 'Reminder.Type' has no dynamic member 'tableName' using key path from root type 'Reminder.Definition'
+349 | 
+350 |                 let reminderRecord = CKRecord(
+351 |                     recordType: Reminder.tableName,
+    |                                          `- error: value of type 'Reminder.Type' has no dynamic member 'tableName' using key path from root type 'Reminder.Definition'
+352 |                     recordID: Reminder.recordID(for: 1)
+353 |                 )
+
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Foreign Key Constraint Tests.swift:493:43: error: value of type 'Checklist.Type' has no dynamic member 'tableName' using key path from root type 'Checklist.Definition'
+491 |             @Test func `changes the parent relationship to an unknown record`() async throws {
+492 |                 let personalListRecord = CKRecord(
+493 |                     recordType: Checklist.tableName,
+    |                                           `- error: value of type 'Checklist.Type' has no dynamic member 'tableName' using key path from root type 'Checklist.Definition'
+494 |                     recordID: Checklist.recordID(for: 1)
+495 |                 )
+
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Foreign Key Constraint Tests.swift:500:43: error: value of type 'Checklist.Type' has no dynamic member 'tableName' using key path from root type 'Checklist.Definition'
+498 | 
+499 |                 let businessListRecord = CKRecord(
+500 |                     recordType: Checklist.tableName,
+    |                                           `- error: value of type 'Checklist.Type' has no dynamic member 'tableName' using key path from root type 'Checklist.Definition'
+501 |                     recordID: Checklist.recordID(for: 2)
+502 |                 )
+
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Foreign Key Constraint Tests.swift:507:42: error: value of type 'Reminder.Type' has no dynamic member 'tableName' using key path from root type 'Reminder.Definition'
+505 | 
+506 |                 let reminderRecord = CKRecord(
+507 |                     recordType: Reminder.tableName,
+    |                                          `- error: value of type 'Reminder.Type' has no dynamic member 'tableName' using key path from root type 'Reminder.Definition'
+508 |                     recordID: Reminder.recordID(for: 1)
+509 |                 )
+
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Foreign Key Constraint Tests.swift:895:43: error: value of type 'Checklist.Type' has no dynamic member 'tableName' using key path from root type 'Checklist.Definition'
+893 |             @Test func `batches associations`() async throws {
+894 |                 let remindersListRecord = CKRecord(
+895 |                     recordType: Checklist.tableName,
+    |                                           `- error: value of type 'Checklist.Type' has no dynamic member 'tableName' using key path from root type 'Checklist.Definition'
+896 |                     recordID: Checklist.recordID(for: 1)
+897 |                 )
+
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Foreign Key Constraint Tests.swift:907:46: error: value of type 'Reminder.Type' has no dynamic member 'tableName' using key path from root type 'Reminder.Definition'
+905 |                 let reminderRecords = (1...500).map { index in
+906 |                     let reminderRecord = CKRecord(
+907 |                         recordType: Reminder.tableName,
+    |                                              `- error: value of type 'Reminder.Type' has no dynamic member 'tableName' using key path from root type 'Reminder.Definition'
+908 |                         recordID: Reminder.recordID(for: index)
+909 |                     )
+
+[#UnnecessaryEffectMarker]: <https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker>
+Failed frontend command:
+/Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/DerivedSources/test_entry_point.swift -primary-file /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Account\ Lifecycle\ Tests.swift -primary-file /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/App\ Lifecycle\ Tests.swift -primary-file /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Assets\ Tests.swift -primary-file /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Atomic\ Tests.swift -primary-file /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Attached\ Metadatabase\ Tests.swift -primary-file /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Commit\ Tests.swift -primary-file /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Fetch\ Order\ Tests.swift -primary-file /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Fetch\ Record\ Zone\ Changes\ Tests.swift -primary-file /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Fetched\ Database\ Changes\ Tests.swift -primary-file /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Fixture\ Tests.swift -primary-file /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Foreign\ Key\ Constraint\ Tests.swift -primary-file /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Incrementing\ UUID.swift -primary-file /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Legacy\ Modification\ Key\ Tests.swift -primary-file /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Manual\ Clock.swift -primary-file /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Manual\ Time.swift -primary-file /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Merge\ Conflict\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Metadata\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Metadatabase\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Mock\ Cloud\ Database\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Mock\ Sync\ Engine\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Modify\ Records\ Callback\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/New\ Table\ Sync\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Next\ Record\ Zone\ Change\ Batch\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Preview\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Primary\ Key\ Migration\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Record\ Representation\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Record\ Type\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Reference\ Violation\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Reinsert\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Representable\ Columns.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Resend\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/SQLite.Sync.Engine.Callback.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/SQLite.Sync.Engine.Mock\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Schema\ Change\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Schema.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Scoped\ Table\ Sync\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Sharing\ Permissions\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Sharing\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/State\ Serialization\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/State.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Sync\ Engine\ Delegate\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Sync\ Engine\ Lifecycle\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Sync\ Engine\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Sync\ Engine\ Validation\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Sync\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Topological\ Table\ Sorting\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Trigger\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Unattached\ Sync\ Engine\ Tests.swift /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Userland\ Tests.swift -supplementary-output-file-map /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/supplementaryOutputs-424 -target arm64-apple-macos27.0 -module-can-import-version CloudKit 2730.20 2730.20.0 -module-can-import-version DeveloperToolsSupport 24.30.4 24.30.4 -module-can-import-version Testing 2503 0 -module-can-import-version XCTest 25517 0 -disable-cross-import-overlay-search -swift-module-cross-import Testing /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/AppKit.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreGraphics.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreImage.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreTransferable.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/Foundation.swiftoverlay -load-resolved-plugin /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libFoundationMacros.dylib\#/Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#FoundationMacros -load-resolved-plugin /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libObservationMacros.dylib\#/Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#ObservationMacros -load-resolved-plugin \#/Users/runner/work/_temp/w/src/sqlite/.build/out/Products/Debug/SQL\ Macros\ Implementation\#SQL_Macros_Implementation -load-resolved-plugin \#/Users/runner/work/_temp/w/src/sqlite/.build/out/Products/Debug/SQLite\ Macros\ Implementation\#SQLite_Macros_Implementation -load-resolved-plugin /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftDataMacros.dylib\#/Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#SwiftDataMacros -load-resolved-plugin /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#/Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#SwiftMacros -load-resolved-plugin /Applications/Xcode_27.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing/libTestingMacros.dylib\#\#TestingMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/SQLite_CloudKit_Tests-dependencies-1.json -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -I /Users/runner/work/_temp/w/src/sqlite/.build/out/Products/Debug -Isystem /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/runner/work/_temp/w/src/sqlite/.build/out/Products/Debug/PackageFrameworks -F /Users/runner/work/_temp/w/src/sqlite/.build/out/Products/Debug -F /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -module-cache-path /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -color-diagnostics -Xcc -fcolor-diagnostics -enable-testing -g -debug-info-format\=dwarf -dwarf-version\=5 -warnings-as-errors -warnings-as-errors -warnings-as-errors -warnings-as-errors -swift-version 6 -Onone -D SWIFT_PACKAGE -D DEBUG -D CloudKit -D Dependencies -D Observation -D Tagged -D Test -D Xcode -serialize-debugging-options -load-plugin-executable /Users/runner/work/_temp/w/src/sqlite/.build/out/Products/Debug/SQL\ Macros\ Implementation\#SQL_Macros_Implementation -load-plugin-executable /Users/runner/work/_temp/w/src/sqlite/.build/out/Products/Debug/SQLite\ Macros\ Implementation\#SQLite_Macros_Implementation -enable-upcoming-feature ExistentialAny -enable-upcoming-feature InternalImportsByDefault -enable-upcoming-feature MemberImportVisibility -enable-upcoming-feature NonisolatedNonsendingByDefault -enable-upcoming-feature InferIsolatedConformances -enable-experimental-feature Lifetimes -enable-experimental-feature DebugDescriptionMacro -strict-memory-safety -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/runner/work/_temp/w/src/sqlite/.build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/runner/work/_temp/w/src -enable-anonymous-context-mangled-names -file-compilation-dir /Users/runner/work/_temp/w/src -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/executor/Sources/Executor\ Shims/include/module.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/GeneratedModuleMaps/Console\ Shims.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/apple-darwin/Sources/Darwin\ Memory\ Shims/include/module.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/apple-darwin/Sources/Darwin\ Kernel\ Shims/include/module.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/iso-9945/Sources/ISO\ 9945\ Process\ Shims/include/module.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/cpu/Sources/CPU\ Shims/include/module.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/iso-9945/Sources/ISO\ 9945\ Shims/include/module.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/GeneratedModuleMaps/Type\ Metadata\ Shims.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/GeneratedModuleMaps/ISO\ 9899\ Stdio\ Shims.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/GeneratedModuleMaps/ISO\ 9899\ Stdlib\ Shims.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/GeneratedModuleMaps/ISO\ 9899\ Ctype\ Shims.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/GeneratedModuleMaps/ISO\ 9899\ String\ Shims.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/GeneratedModuleMaps/ISO\ 9899\ Errno\ Shims.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/GeneratedModuleMaps/ISO\ 9899\ Math\ Shims.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/swift-syntax/Sources/_SwiftSyntaxCShims/include/module.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/GeneratedModuleMaps/Trigonometry\ Shims.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/GeneratedModuleMaps/Numeric\ Shims.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/GeneratedModuleMaps/SQLite\ Shims.modulemap -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -ivfsstatcache -Xcc /Users/runner/work/_temp/w/src/sqlite/.build/out/SDKStatCaches.noindex/macosx27.3-26C57-a0facfad118c1a7a18f0aad9463f6549008fdbce4333eae4a4cf0161b16a1204.sdkstatcache -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/executor/Sources/Executor\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/console/Sources/Console\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/apple-darwin/Sources/Darwin\ Memory\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/apple-darwin/Sources/Darwin\ Kernel\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/iso-9945/Sources/ISO\ 9945\ Process\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/cpu/Sources/CPU\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/iso-9945/Sources/ISO\ 9945\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/kernel/Sources/Type\ Metadata\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/iso-9899/Sources/ISO\ 9899\ Stdio\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/iso-9899/Sources/ISO\ 9899\ Stdlib\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/iso-9899/Sources/ISO\ 9899\ Ctype\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/iso-9899/Sources/ISO\ 9899\ String\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/iso-9899/Sources/ISO\ 9899\ Errno\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/iso-9899/Sources/ISO\ 9899\ Math\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/swift-syntax/Sources/_SwiftSyntaxCShims/include -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/trigonometry/Sources/Trigonometry\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/numeric/Sources/Numeric\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/out/Products/Debug/include -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -no-auto-bridging-header-chaining -module-name SQLite_CloudKit_Tests -package-name sqlite -const-gather-protocols-file /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/SQLite\ CloudKit\ Tests_const_extract_protocols.json -disable-clang-spi -clang-target arm64-apple-macos27.3 -target-sdk-version 27.3 -target-sdk-name macosx27.3 -in-process-plugin-server-path /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -parse-as-library -o /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/test_entry_point.o -o /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Account\ Lifecycle\ Tests.o -o /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/App\ Lifecycle\ Tests.o -o /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Assets\ Tests.o -o /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Atomic\ Tests.o -o /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Attached\ Metadatabase\ Tests.o -o /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Commit\ Tests.o -o /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Fetch\ Order\ Tests.o -o /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Fetch\ Record\ Zone\ Changes\ Tests.o -o /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Fetched\ Database\ Changes\ Tests.o -o /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Fixture\ Tests.o -o /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Foreign\ Key\ Constraint\ Tests.o -o /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Incrementing\ UUID.o -o /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Legacy\ Modification\ Key\ Tests.o -o /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Manual\ Clock.o -o /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Manual\ Time.o -o /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Merge\ Conflict\ Tests.o -debug-module-path /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/SQLite_CloudKit_Tests.swiftmodule -index-unit-output-path /sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/test_entry_point.o -index-unit-output-path /sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Account\ Lifecycle\ Tests.o -index-unit-output-path /sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/App\ Lifecycle\ Tests.o -index-unit-output-path /sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Assets\ Tests.o -index-unit-output-path /sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Atomic\ Tests.o -index-unit-output-path /sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Attached\ Metadatabase\ Tests.o -index-unit-output-path /sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Commit\ Tests.o -index-unit-output-path /sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Fetch\ Order\ Tests.o -index-unit-output-path /sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Fetch\ Record\ Zone\ Changes\ Tests.o -index-unit-output-path /sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Fetched\ Database\ Changes\ Tests.o -index-unit-output-path /sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Fixture\ Tests.o -index-unit-output-path /sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Foreign\ Key\ Constraint\ Tests.o -index-unit-output-path /sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Incrementing\ UUID.o -index-unit-output-path /sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Legacy\ Modification\ Key\ Tests.o -index-unit-output-path /sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Manual\ Clock.o -index-unit-output-path /sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Manual\ Time.o -index-unit-output-path /sqlite.build/Debug/SQLite\ CloudKit\ Tests-p.build/Objects-normal/arm64/Merge\ Conflict\ Tests.o -index-store-path /Users/runner/work/_temp/w/src/sqlite/.build/out -index-system-modules
+[5652 / 5679] SQLite CloudKit Tests-product
+error: Build failed
+error: fatalError
