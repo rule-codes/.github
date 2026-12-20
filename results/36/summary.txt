@@ -1,0 +1,32 @@
+===== SUMMARY (pkg rule-codes/sqlite, exit 1) =====
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.003) seconds
+✘ Test "a metadatabase made by GRDB is taken over as it is" failed after 0.063 seconds with 1 issue.
+✘ Test "a metadatabase made by GRDB is taken over as it is" recorded an issue at Metadatabase Tests.swift:183:13: Expectation failed: counts[2] == 4
+✘ Test "a metadatabase made by upstream SQLiteData under other table names gets its own tables" failed after 0.063 seconds with 1 issue.
+✘ Test "a metadatabase made by upstream SQLiteData under other table names gets its own tables" recorded an issue at Metadatabase Tests.swift:208:13: Expectation failed: counts == [1, 1, 4]
+✘ Test "records whose write failed once are applied at the next fetch event" failed after 28.316 seconds with 1 issue.
+✘ Test "records whose write failed once are applied at the next fetch event" recorded an issue at Fetch Record Zone Changes Tests.swift:463:25: Expectation failed: Tag.all.fetch.all(db) == [Tag(title: "weekend")]
+━ Test run with 210 tests in 60 suites passed after 5.121 seconds with 1 known issue.
+✘ Test run with 241 tests in 56 suites failed after 41.790 seconds with 3 issues.
+✔ Test run with 4 tests in 1 suite passed after 0.138 seconds.
+rule-codes/sqlite 56582b8
+----- failed expectations -----
+✘ Test "a metadatabase made by GRDB is taken over as it is" recorded an issue at Metadatabase Tests.swift:183:13: Expectation failed: counts[2] == 4
+↳ counts[2] == 4 → false
+↳   counts[2] → 5
+↳     some → 5
+↳     some → 4
+✘ Test "a metadatabase made by upstream SQLiteData under other table names gets its own tables" recorded an issue at Metadatabase Tests.swift:208:13: Expectation failed: counts == [1, 1, 4]
+↳ counts == [1, 1, 4] → false
+↳   counts → [Optional(1), Optional(1), Optional(5)]
+↳   [1, 1, 4] → [Optional(1), Optional(1), Optional(4)]
+◇ Test "a save that fails is sent again after a relaunch" started.
+--
+✘ Test "records whose write failed once are applied at the next fetch event" recorded an issue at Fetch Record Zone Changes Tests.swift:463:25: Expectation failed: Tag.all.fetch.all(db) == [Tag(title: "weekend")]
+↳ Tag.all.fetch.all(db) == [Tag(title: "weekend")] → false
+✔ Test "saves a record with a parent" passed after 28.201 seconds.
+✔ Test "sends records created before the sync engine started" passed after 28.232 seconds.
+✔ Suite "New table sync" passed after 28.245 seconds.
+----- error lines -----
