@@ -1,0 +1,9 @@
+===== SUMMARY (pkg rule-codes/apple-darwin@73ec1273f273dc05c82b6183f34b15887f95d1c9, exit 1) =====
+rule-codes/apple-darwin 73ec127
+----- failed expectations -----
+----- error lines -----
+   |                        |- error: expression uses unsafe constructs but is not marked with 'unsafe' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/strict-memory-safety\StrictMemorySafety]8;;\]
+/Users/runner/work/_temp/w/src/apple-darwin/Tests/Apple Darwin Memory Tests/Darwin.Memory.Allocation.Count Tests.swift:85:24: error: expression uses unsafe constructs but is not marked with 'unsafe' [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/strict-memory-safety\StrictMemorySa
+error: Build failed
+error: fatalError
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/apple-darwin/Tests/Apple\ Darwin\ Memory\ Tests/Darwin.Memory.Allocation.Count\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
