@@ -750,7 +750,7 @@ jobs:
               /w/tool/rule codes sweep reports "$@"' reports "${{ matrix.shard }}" --work work --rule /w/tool/rule --census /w/out/census \
             --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" --deadline 16200
           sudo chown -R "$(id -u):$(id -g)" work
-      # sweep/post.sh tries each file again while rule.codes does not answer or refuses with 401, 429 or a 5xx.
+      # census post tries each file again while rule.codes does not answer or refuses with 401, 429 or a 5xx.
       - name: Post them to rule.codes
         timeout-minutes: 60
         env:
@@ -762,7 +762,7 @@ jobs:
             failed=0
             for kind in interface coverage conformances; do
               files=(work/reports/$kind/*.json)
-              [ ${#files[@]} -eq 0 ] || sweep/post.sh --kind "$kind" "${files[@]}" || failed=1
+              [ ${#files[@]} -eq 0 ] || out/census post --kind "$kind" --strict "${files[@]}" || failed=1
             done
             exit $failed'
       # Named checks-reports-*, so the record takes the lines with the checks.
@@ -1027,8 +1027,8 @@ jobs:
         run: curl -sSfL --create-dirs --retry 5 --retry-delay 10 --retry-all-errors -o tool/rule https://github.com/rule-codes/rule/releases/download/build/rule-linux-x86_64 && chmod +x tool/rule
       - name: Push the record
         run: tool/rule codes sweep keep --directory work/sweeps --branch sweeps --message "The ${{ inputs.platform }} sweep of ${{ needs.heads.outputs.started }}" --body "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-      # sweep/post.sh tries again while rule.codes does not answer or refuses with 401, 429 or a 5xx, over ten
-      # minutes; it fails after the last try and says how to post the record again.
+      # census post tries again while rule.codes does not answer or refuses with 401, 429 or a 5xx, over ten
+      # minutes; with --strict it fails after the last try and says how to post the record again.
       - name: Post the record to rule.codes
         timeout-minutes: 45
         env:
@@ -1036,4 +1036,4 @@ jobs:
         run: |
           docker run --rm -v "$PWD:/w" -w /w -e CENSUS_READING_SECRET -e CENSUS_SITE mirror.gcr.io/library/swift:6.4 bash -c '
             apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
-            sweep/post.sh work/sweeps/records/*/*-${{ github.run_id }}.json'
+            out/census post --strict work/sweeps/records/*/*-${{ github.run_id }}.json'
