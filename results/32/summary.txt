@@ -1,0 +1,10 @@
+===== SUMMARY (pkg rule-codes/memory-mapping, exit 1) =====
+rule-codes/memory-mapping 0665fd9
+----- failed expectations -----
+----- error lines -----
+  |                           |                    `- error: 'Darwin' is not imported through module 'Apple_Darwin_Kernel'
+/Users/runner/work/_temp/w/src/memory-mapping/.build/checkouts/darwin/Sources/Darwin Kernel/Darwin.swift:1:48: error: 'Darwin' is not imported through module 'Apple_Darwin_Kernel'
+error: Build failed
+error: fatalError
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/memory-mapping/.build/checkouts/darwin/Sources/Darwin\ Kernel/Darwin.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: SwiftCompile normal arm64 failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
