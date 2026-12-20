@@ -1,0 +1,13 @@
+===== SUMMARY (pkg rule-codes/tls, exit 1) =====
+rule-codes/tls d868a15
+----- failed expectations -----
+----- error lines -----
+    |                                                                                                       `- error: cannot convert value of type 'Int' to expected argument type 'Cardinal'
+    |                                                                                                    `- error: cannot convert value of type 'Int' to expected argument type 'Cardinal'
+    |                                 `- error: thrown expression type 'IETF.RFC.`8446`.Record.Protection.Error' cannot be converted to error type 'IETF.RFC.`8446`.Record.InnerPlaintext.Error'
+/Users/runner/work/_temp/w/src/tls/Sources/TLS/TLS.Cipher.swift:62:103: error: cannot convert value of type 'Int' to expected argument type 'Cardinal'
+/Users/runner/work/_temp/w/src/tls/Sources/TLS/TLS.Cipher.swift:63:33: error: thrown expression type 'IETF.RFC.`8446`.Record.Protection.Error' cannot be converted to error type 'IETF.RFC.`8446`.Record.InnerPlaintext.Error'
+/Users/runner/work/_temp/w/src/tls/Sources/TLS/TLS.Cipher.swift:99:100: error: cannot convert value of type 'Int' to expected argument type 'Cardinal'
+error: Build failed
+error: fatalError
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/tls/Sources/TLS/TLS.Cipher.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
