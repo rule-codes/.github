@@ -1,0 +1,11 @@
+===== SUMMARY (pkg rule-codes/sqlite@verify-3740, exit 1) =====
+rule-codes/sqlite e00da38
+----- failed expectations -----
+----- error lines -----
+   |                 `- error: package import of 'SQLite' was not used in package declarations [#UnusedImportAccess]
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite CloudKit/Internal/RecordType.swift:3:17: error: package import of 'SQLite' was not used in package declarations [#UnusedImportAccess]
+error: Build failed
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/Internal/RecordType.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: fatalError
+warning: 'kernel': skipping cache due to an error: The file “maintenance.lock” doesn’t exist.
+warning: 'thread': skipping cache due to an error: The file “maintenance.lock” doesn’t exist.
