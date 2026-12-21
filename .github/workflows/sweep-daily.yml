@@ -194,9 +194,9 @@ jobs:
     # windows-2022, not windows-latest: its Visual Studio and Windows SDK are the ones the Swift toolchain's clang
     # supports. The newer image's STL refused the compiler (STL1000, "expected Clang 22 or newer"; rule-codes/Issues#175).
     runs-on: windows-2022
-    timeout-minutes: 80
+    timeout-minutes: 240
     steps:
-      # The job's own clock: the group's deadline is 70 minutes after the job's start, 10 before its timeout of 80.
+      # The job's own clock: the group's deadline is 230 minutes after the job's start, 10 before its timeout of 240 (a group that reached its deadline at 70 minutes left rows notrun; rule-codes/Issues question 1321).
       - name: Start the clock
         run: echo "STARTED=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -218,7 +218,7 @@ jobs:
           mkdir -p C:/w && cp work/*.json C:/w/
           # Short folders: Windows paths stay under their limit. The native build system: Swift Build passes every
           # linked module as its own argument and can exceed Windows' command length (rule-codes/.github#498).
-          tool/rule.exe codes sweep package windows "${{ matrix.part }}" --work C:/w --scratch C:/b --flag=--build-system --flag=native --deadline "$(( 70 * 60 - ($(date +%s) - STARTED) ))" --image "${ImageOS:-windows} ${ImageVersion:-}"
+          tool/rule.exe codes sweep package windows "${{ matrix.part }}" --work C:/w --scratch C:/b --flag=--build-system --flag=native --deadline "$(( 230 * 60 - ($(date +%s) - STARTED) ))" --image "${ImageOS:-windows} ${ImageVersion:-}"
           mkdir -p out && cp C:/w/results-*.jsonl C:/w/timing-*.json C:/w/toolchain-*.json out/
           mkdir -p logs && cp C:/w/logs/*.log logs/
       - name: Failing tests
