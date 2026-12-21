@@ -109,13 +109,8 @@ jobs:
           echo "census at $census"
           echo "census=$census" >> "$GITHUB_OUTPUT"
           mkdir -p work
-          tool/rule codes sweep heads --into work/heads.json
-          # A head asked for in place of the pushed one.
-          for pair in ${{ inputs.at }}; do
-            jq --arg name "${pair%%@*}" --arg sha "${pair#*@}" 'map(if .name == $name then .sha = $sha else . end)' work/heads.json > work/at.json
-            mv work/at.json work/heads.json
-            echo "${pair%%@*} at ${pair#*@}"
-          done
+          # A head asked for (--at) takes the place of the pushed one.
+          tool/rule codes sweep heads --into work/heads.json --at "${{ inputs.at }}"
       - name: Skip when no head moved
         id: skip
         env:

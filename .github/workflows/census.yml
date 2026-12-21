@@ -72,38 +72,24 @@ jobs:
       names: ${{ steps.moved.outputs.names }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Read every pushed head
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Take rule
         run: |
           mkdir -p work tool
           curl -sSfL --retry 5 --retry-delay 10 --retry-all-errors -o tool/rule https://github.com/rule-codes/rule/releases/download/build/rule-linux-x86_64
           chmod +x tool/rule
-          tool/rule codes sweep heads --into work/heads.json
-          # The head of each repository by its full name, and the one line GitHub shows of each repository that has one;
-          # the reader keeps it with what it reads.
-          jq 'map({key: (.owner + "/" + .name), value: .sha}) | from_entries' work/heads.json > work/pushed.json
-          jq 'map(select((.description // "") != "") | {key: (.owner + "/" + .name), value: .description}) | from_entries' work/heads.json > work/described.json
-          echo "$(jq length work/pushed.json) public repositories"
+      # The head and the one line GitHub shows of each repository; the reader keeps the line with what it reads.
+      - name: Read every pushed head
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: tool/rule codes sweep heads --into work/heads.json
       - name: Ask rule.codes what it holds
+        if: ${{ !inputs.all }}
+        run: curl -fsS --retry 5 --retry-all-errors -m 60 -o work/held.json "$CENSUS"
+      # The same comparison `census read` makes, here only to end a run in which nothing differs before the tool is
+      # fetched; the names (owner/name) are for the start of server-static.
+      - name: Compare the heads with what rule.codes holds
         id: moved
-        run: |
-          if [ "${{ inputs.all }}" = "true" ]; then
-            echo '{"reader": 0, "heads": {}}' > work/held.json
-          else
-            curl -fsS --retry 5 --retry-all-errors -m 60 "$CENSUS" > work/held.json
-          fi
-          # The same comparison `census read` makes, here only to end a run in which nothing differs before the tool
-          # is fetched. Names are compared as GitHub compares them.
-          moved=$(jq --slurpfile held work/held.json '
-            ($held[0].heads | with_entries(.key |= ascii_downcase)) as $known
-            | [to_entries[] | select($known[.key | ascii_downcase] != .value)] | length' work/pushed.json)
-          echo "$moved repositories differ from what rule.codes holds"
-          echo "count=$moved" >> "$GITHUB_OUTPUT"
-          # Their names (owner/name), for the start of server-static.
-          echo "names=$(jq -c --slurpfile held work/held.json '
-            ($held[0].heads | with_entries(.key |= ascii_downcase)) as $known
-            | [to_entries[] | select($known[.key | ascii_downcase] != .value) | .key]' work/pushed.json)" >> "$GITHUB_OUTPUT"
+        run: tool/rule codes sweep moved --heads work/heads.json ${{ !inputs.all && '--held work/held.json' || '' }} --output "$GITHUB_OUTPUT"
       - name: Take the census command
         if: steps.moved.outputs.count != '0'
         uses: ./.github/actions/census
@@ -112,11 +98,9 @@ jobs:
       - name: Read what moved
         if: steps.moved.outputs.count != '0'
         run: |
-          held=(--held work/held.json)
-          [ "${{ inputs.all }}" != "true" ] || held=()
           docker run --rm -v "$PWD:/w" -w /w "$SWIFT_IMAGE" bash -ec '
             apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
-            out/census read --cache work/cache --pushed work/pushed.json --described work/described.json '"${held[*]}"' --out work/documents --scratch work/scratch --jobs 4
+            out/census read --cache work/cache --heads work/heads.json ${{ !inputs.all && '--held work/held.json' || '' }} --out work/documents --scratch work/scratch --jobs 4
             # The container writes as root, and the next step reads as the runner.
             chmod -R a+rX work/documents'
       - name: Send the documents
