@@ -1,0 +1,108 @@
+===== SUMMARY (pkg rule-codes/sqlite@verify-3558, exit 1) =====
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+rule-codes/sqlite 41268f8
+━ Test run with 216 tests in 65 suites passed after 2.576 seconds with 1 known issue.
+✔ Test run with 4 tests in 1 suite passed after 0.111 seconds.
+✔ Test run with 5 tests in 3 suites passed after 0.036 seconds.
+✘ Test "a batch asked for while a write is open loses nothing and the change is sent after the commit" failed after 26.623 seconds with 4 issues.
+✘ Test "a batch asked for while a write is open loses nothing and the change is sent after the commit" recorded an issue at Commit Tests.swift:24:17: Expectation failed: await batch.value == nil
+✘ Test "a batch asked for while a write is open loses nothing and the change is sent after the commit" recorded an issue at Commit Tests.swift:25:21: Expectation failed: syncEngine.private.state.pendingRecordZoneChanges == [.saveRecord(Reminder.recordID(for: 1))]
+✘ Test "a batch asked for while a write is open loses nothing and the change is sent after the commit" recorded an issue at Fixture Tests.swift:176:72: Expectation failed: changes == Set(pending)
+✘ Test "a batch asked for while a write is open loses nothing and the change is sent after the commit" recorded an issue at Fixture Tests.swift:183:29: Expectation failed: SQLite.Sync.Change.count().fetch.one(db) == 0
+✘ Test "a cancelled batch leaves its records queued" failed after 27.303 seconds with 3 issues.
+✘ Test "a cancelled batch leaves its records queued" recorded an issue at Fixture Tests.swift:176:72: Expectation failed: changes == Set(pending)
+✘ Test "a cancelled batch leaves its records queued" recorded an issue at Fixture Tests.swift:183:29: Expectation failed: SQLite.Sync.Change.count().fetch.one(db) == 0
+✘ Test "a cancelled batch leaves its records queued" recorded an issue at Next Record Zone Change Batch Tests.swift:189:14: Caught error: Error Domain=CKErrorDomain Code=11 "(null)"
+✘ Test "a fetched record keeps the local bytes" failed after 27.138 seconds with 3 issues.
+✘ Test "a fetched record keeps the local bytes" failed after 27.220 seconds with 3 issues.
+✘ Test "a fetched record keeps the local bytes" recorded an issue at Fixture Tests.swift:176:72: Expectation failed: changes == Set(pending)
+✘ Test "a fetched record keeps the local bytes" recorded an issue at Fixture Tests.swift:183:29: Expectation failed: SQLite.Sync.Change.count().fetch.one(db) == 0
+✘ Test "a fetched record keeps the local bytes" recorded an issue at Unreadable Asset Tests.swift:26:14: Caught error: Error Domain=CKErrorDomain Code=11 "(null)"
+✘ Test "a fetched record keeps the local bytes" recorded an issue at Unreadable Asset Tests.swift:82:14: Caught error: Error Domain=CKErrorDomain Code=11 "(null)"
+✘ Test "a list edited while stopped is updated in CloudKit on restart" failed after 28.222 seconds with 5 issues.
+✘ Test "a list edited while stopped is updated in CloudKit on restart" recorded an issue at Fixture Tests.swift:176:72: Expectation failed: changes == Set(pending)
+✘ Test "a list edited while stopped is updated in CloudKit on restart" recorded an issue at Fixture Tests.swift:183:29: Expectation failed: SQLite.Sync.Change.count().fetch.one(db) == 0
+✘ Test "a list edited while stopped is updated in CloudKit on restart" recorded an issue at Sync Engine Lifecycle Tests.swift:270:35: Issue recorded
+✘ Test "a list edited while stopped is updated in CloudKit on restart" recorded an issue at Sync Engine Lifecycle Tests.swift:303:35: Issue recorded
+✘ Test "a list edited while stopped is updated in CloudKit on restart" recorded an issue at Sync Engine Lifecycle Tests.swift:328:35: Issue recorded
+✘ Test "a metadatabase made by GRDB is taken over as it is" failed after 0.038 seconds with 1 issue.
+✘ Test "a metadatabase made by GRDB is taken over as it is" recorded an issue at Metadatabase Tests.swift:183:13: Expectation failed: counts[2] == 5
+✘ Test "a metadatabase made by upstream SQLiteData under other table names gets its own tables" failed after 0.038 seconds with 1 issue.
+----- failed expectations -----
+✘ Test "a metadatabase made by upstream SQLiteData under other table names gets its own tables" recorded an issue at Metadatabase Tests.swift:208:13: Expectation failed: counts == [1, 1, 5]
+↳ counts == [1, 1, 5] → false
+↳   counts → [Optional(1), Optional(1), Optional(6)]
+↳   [1, 1, 5] → [Optional(1), Optional(1), Optional(5)]
+✘ Test "a metadatabase made by GRDB is taken over as it is" recorded an issue at Metadatabase Tests.swift:183:13: Expectation failed: counts[2] == 5
+✘ Test "a metadatabase made by GRDB is taken over as it is" recorded an issue at Metadatabase Tests.swift:183:13: Expectation failed: counts[2] == 5
+↳ counts[2] == 5 → false
+↳   counts[2] → 6
+↳     some → 6
+↳     some → 5
+✘ Test "sends changes" recorded an issue at Fixture Tests.swift:176:72: Expectation failed: changes == Set(pending)
+↳ changes == Set(pending) → false
+↳   changes → []
+↳   Set(pending) → [save(<CKRecordID: 0x7510335200; recordName=1:remindersLists, zoneID=zone:__defaultOwner__>)]
+✘ Test "sends changes" recorded an issue at Fixture Tests.swift:183:29: Expectation failed: SQLite.Sync.Change.count().fetch.one(db) == 0
+✘ Test "sends changes" recorded an issue at Fixture Tests.swift:183:29: Expectation failed: SQLite.Sync.Change.count().fetch.one(db) == 0
+↳ SQLite.Sync.Change.count().fetch.one(db) == 0 → false
+✘ Test "sends changes" failed after 26.205 seconds with 2 issues.
+✔ Test "modifying records beyond the limit fails with limit exceeded" passed after 26.209 seconds.
+✔ Test "mutating record returned from modifyRecords does not mutate database" passed after 26.212 seconds.
+✘ Test "remote edit of an existing row passes a sync-aware append-only trigger" recorded an issue at Fixture Tests.swift:176:72: Expectation failed: changes == Set(pending)
+↳ changes == Set(pending) → false
+↳   changes → []
+↳   Set(pending) → [save(<CKRecordID: 0x7510334900; recordName=1:remindersLists, zoneID=zone:__defaultOwner__>)]
+✘ Test "remote edit of an existing row passes a sync-aware append-only trigger" recorded an issue at Fixture Tests.swift:183:29: Expectation failed: SQLite.Sync.Change.count().fetch.one(db) == 0
+✘ Test "remote edit of an existing row passes a sync-aware append-only trigger" recorded an issue at Fixture Tests.swift:183:29: Expectation failed: SQLite.Sync.Change.count().fetch.one(db) == 0
+↳ SQLite.Sync.Change.count().fetch.one(db) == 0 → false
+✘ Test "remote edit of an existing row passes a sync-aware append-only trigger" recorded an issue at Sync Tests.swift:577:14: Caught error: Error Domain=CKErrorDomain Code=11 "(null)"
+✘ Test "remote edit of an existing row passes a sync-aware append-only trigger" failed after 26.476 seconds with 3 issues.
+✔ Test "saving a record that was previously deleted" passed after 26.485 seconds.
+✘ Test "remote edit of an existing row passes a sync-aware append-only trigger" recorded an issue at Sync Tests.swift:577:14: Caught error: Error Domain=CKErrorDomain Code=11 "(null)"
+✘ Test "remote edit of an existing row passes a sync-aware append-only trigger" failed after 26.476 seconds with 3 issues.
+✔ Test "saving a record that was previously deleted" passed after 26.485 seconds.
+✔ Test "delete transaction with the parent before the child" passed after 26.504 seconds.
+✔ Test "delete transaction deleting the parent but not the child" passed after 26.542 seconds.
+✘ Test "a rolled-back transaction queues nothing" recorded an issue at Commit Tests.swift:62:17: Expectation failed: syncEngine.private.state.pendingRecordZoneChanges.isEmpty
+↳ syncEngine.private.state.pendingRecordZoneChanges.isEmpty → false
+↳   syncEngine.private.state.pendingRecordZoneChanges → [save(<CKRecordID: 0x7510335080; recordName=1:remindersLists, zoneID=zone:__defaultOwner__>)]
+↳   isEmpty → false
+✘ Test "remote server record update" recorded an issue at Fixture Tests.swift:176:72: Expectation failed: changes == Set(pending)
+✘ Test "remote server record update" recorded an issue at Fixture Tests.swift:176:72: Expectation failed: changes == Set(pending)
+↳ changes == Set(pending) → false
+↳   changes → []
+↳   Set(pending) → [save(<CKRecordID: 0x751167e6a0; recordName=1:remindersLists, zoneID=zone:__defaultOwner__>)]
+✘ Test "remote server record update" recorded an issue at Fixture Tests.swift:183:29: Expectation failed: SQLite.Sync.Change.count().fetch.one(db) == 0
+✘ Test "remote server record update" recorded an issue at Fixture Tests.swift:183:29: Expectation failed: SQLite.Sync.Change.count().fetch.one(db) == 0
+↳ SQLite.Sync.Change.count().fetch.one(db) == 0 → false
+✘ Test "a rollback to a savepoint queues only what was kept" recorded an issue at Commit Tests.swift:77:17: Expectation failed: syncEngine.private.state.pendingRecordZoneChanges == [.saveRecord(Reminder.recordID(for: 1))]
+↳ syncEngine.private.state.pendingRecordZoneChanges == [.saveRecord(Reminder.recordID(for: 1))] → false
+↳   syncEngine.private.state.pendingRecordZoneChanges → [save(<CKRecordID: 0x751167fbe0; recordName=1:remindersLists, zoneID=zone:__defaultOwner__>), save(<CKRecordID: 0x7510c45940; recordName=1:reminders, zoneID=zone:__defaultOwner__>)]
+✘ Test "a rollback to a savepoint queues only what was kept" recorded an issue at Commit Tests.swift:77:17: Expectation failed: syncEngine.private.state.pendingRecordZoneChanges == [.saveRecord(Reminder.recordID(for: 1))]
+↳ syncEngine.private.state.pendingRecordZoneChanges == [.saveRecord(Reminder.recordID(for: 1))] → false
+↳   syncEngine.private.state.pendingRecordZoneChanges → [save(<CKRecordID: 0x751167fbe0; recordName=1:remindersLists, zoneID=zone:__defaultOwner__>), save(<CKRecordID: 0x7510c45940; recordName=1:reminders, zoneID=zone:__defaultOwner__>)]
+↳   [.saveRecord(Reminder.recordID(for: 1))] → [save(<CKRecordID: 0x74fb687e40; recordName=1:reminders, zoneID=zone:__defaultOwner__>)]
+✘ Test "remote server record update" recorded an issue at Sync Tests.swift:515:14: Caught error: Error Domain=CKErrorDomain Code=11 "(null)"
+✘ Test "remote server record update" recorded an issue at Sync Tests.swift:515:14: Caught error: Error Domain=CKErrorDomain Code=11 "(null)"
+✘ Test "remote server record update" failed after 26.606 seconds with 3 issues.
+✘ Test "deferred callback delivers the latest records" recorded an issue at Fixture Tests.swift:176:72: Expectation failed: changes == Set(pending)
+↳ changes == Set(pending) → false
+↳   changes → []
+----- error lines -----
+✘ Test "merge with nullable fields" recorded an issue at Merge Conflict Tests.swift:653:14: Caught error: Error Domain=CKErrorDomain Code=11 "(null)"
+✘ Test "records of private tables are not shared" recorded an issue at Sharing Tests.swift:118:14: Caught error: .sharing((extension in SQLite_CloudKit):SQLite_SQL.SQLite.Sync.Engine.Error.Sharing(table: Optional("remindersLists"), primaryKey: Optional("1"), reason: (extension in SQLite_CloudKit):SQ
+✘ Test "remote change of the parent relationship" recorded an issue at Fetch Record Zone Changes Tests.swift:119:14: Caught error: Error Domain=CKErrorDomain Code=11 "(null)"
+✘ Test "remote edit of an existing row passes a sync-aware append-only trigger" recorded an issue at Sync Tests.swift:577:14: Caught error: Error Domain=CKErrorDomain Code=11 "(null)"
+✘ Test "remote server record update with an old record" recorded an issue at Sync Tests.swift:653:14: Caught error: Error Domain=CKErrorDomain Code=11 "(null)"
+✘ Test "remote server record update" recorded an issue at Sync Tests.swift:515:14: Caught error: Error Domain=CKErrorDomain Code=11 "(null)"
+✘ Test "remote server sends a record with no changes" recorded an issue at Sync Tests.swift:609:14: Caught error: Error Domain=CKErrorDomain Code=11 "(null)"
+✘ Test "saves extra fields to the sync metadata" recorded an issue at Fetch Record Zone Changes Tests.swift:19:14: Caught error: Error Domain=CKErrorDomain Code=11 "(null)"
+✘ Test "shares a parent created before its child" recorded an issue at Sharing Tests.swift:829:14: Caught error: .sharing((extension in SQLite_CloudKit):SQLite_SQL.SQLite.Sync.Engine.Error.Sharing(table: Optional("remindersLists"), primaryKey: Optional("1"), reason: (extension in SQLite_CloudKit):SQ
+✘ Test "shares a record twice" recorded an issue at Sharing Tests.swift:909:14: Caught error: .sharing((extension in SQLite_CloudKit):SQLite_SQL.SQLite.Sync.Engine.Error.Sharing(table: Optional("remindersLists"), primaryKey: Optional("1"), reason: (extension in SQLite_CloudKit):SQLite_SQL.SQLite.Syn
+✘ Test "shares a record" recorded an issue at Sharing Tests.swift:768:14: Caught error: .sharing((extension in SQLite_CloudKit):SQLite_SQL.SQLite.Sync.Engine.Error.Sharing(table: Optional("remindersLists"), primaryKey: Optional("1"), reason: (extension in SQLite_CloudKit):SQLite_SQL.SQLite.Sync.Engi
+✘ Test "shares, unshares and shares a record again" recorded an issue at Sharing Tests.swift:1007:14: Caught error: .sharing((extension in SQLite_CloudKit):SQLite_SQL.SQLite.Sync.Engine.Error.Sharing(table: Optional("remindersLists"), primaryKey: Optional("1"), reason: (extension in SQLite_CloudKit)
+✘ Test "stores a received asset over existing local bytes" recorded an issue at Assets Tests.swift:176:14: Caught error: Error Domain=CKErrorDomain Code=11 "(null)"
+✘ Test "the new schema updates a record from the old schema" recorded an issue at Schema Change Tests.swift:382:14: Caught error: Error Domain=CKErrorDomain Code=11 "(null)"
+✘ Test "uploads bytes as an asset and re-uploads them when they change" recorded an issue at Assets Tests.swift:20:14: Caught error: .underlying(Error Domain=NSCocoaErrorDomain Code=4 "The file doesn’t exist.")
