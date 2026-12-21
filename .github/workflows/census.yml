@@ -73,10 +73,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Take rule
-        run: |
-          mkdir -p work tool
-          curl -sSfL --retry 5 --retry-delay 10 --retry-all-errors -o tool/rule https://github.com/rule-codes/rule/releases/download/build/rule-linux-x86_64
-          chmod +x tool/rule
+        uses: rule-codes/.github/.github/actions/rule@main
       # The head and the one line GitHub shows of each repository; the reader keeps the line with what it reads.
       - name: Read every pushed head
         env:
@@ -130,17 +127,14 @@ jobs:
       actions: write
     steps:
       - name: Take rule
-        run: |
-          mkdir -p work tool
-          curl -sSfL --retry 5 --retry-delay 10 --retry-all-errors -o tool/rule https://github.com/rule-codes/rule/releases/download/build/rule-linux-x86_64
-          chmod +x tool/rule
+        uses: rule-codes/.github/.github/actions/rule@main
       # A server whose pins cannot be read is started: rule codes sweep start says so.
       - name: Read the server's pins
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.RULE_WORKS_READING_TOKEN }}
-        run: |
-          gh api repos/rule-works/rule-codes-host/contents/Package.resolved -H 'Accept: application/vnd.github.raw' > work/pins.resolved
+        run: >-
+          gh api repos/rule-works/rule-codes-host/contents/Package.resolved -H 'Accept: application/vnd.github.raw' > pins.resolved
       - name: Start each sweep
         env:
           GH_TOKEN: ${{ github.token }}
@@ -148,7 +142,7 @@ jobs:
         run: >-
           tool/rule codes sweep start --repository "${{ github.repository }}" --ref "${{ github.ref_name }}"
           --workflows "sweep-linux sweep-linux-default sweep-linux-release sweep-macos sweep-windows sweep-embedded"
-          --moved "${MOVED:-[]}" --pins work/pins.resolved --server server-static
+          --moved "${MOVED:-[]}" --pins pins.resolved --server server-static
 
   # Only after a moved head, or a run that asks for every repository or one fork.
   place:
@@ -197,12 +191,9 @@ jobs:
       # its README does not list is new; the fork gets one issue per tag that names them. A fork is compared once
       # with each tag: the cache holds a mark for each fork, with the tag it was compared with.
       - name: Take rule
-        run: |
-          mkdir -p work/compared tool
-          curl -sSfL --retry 5 --retry-delay 10 --retry-all-errors -o tool/rule https://github.com/rule-codes/rule/releases/download/build/rule-linux-x86_64
-          chmod +x tool/rule
+        uses: rule-codes/.github/.github/actions/rule@main
       - name: Read where the forks are held
-        run: curl -fsS --retry 5 --retry-all-errors -m 60 -o work/placement.json https://rule.codes/repositories/placement.json
+        run: curl -fsS --create-dirs --retry 5 --retry-all-errors -m 60 -o work/placement.json https://rule.codes/repositories/placement.json
       - name: Take the marks
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:

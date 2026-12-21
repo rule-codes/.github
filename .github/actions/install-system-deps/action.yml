@@ -16,16 +16,10 @@ runs:
   steps:
     - name: Take rule
       if: runner.os == 'Linux'
-      shell: bash
-      run: |
-        command -v rule > /dev/null && exit 0
-        sudo=""; [ "$(id -u)" = 0 ] || sudo=sudo
-        command -v curl > /dev/null || { $sudo apt-get update -qq && $sudo apt-get install -y -qq --no-install-recommends curl ca-certificates; }
-        mkdir -p "$RUNNER_TEMP/rule"
-        curl -sSfL --retry 5 --retry-delay 10 --retry-all-errors -o "$RUNNER_TEMP/rule/rule" \
-          https://github.com/rule-codes/rule/releases/download/build/rule-linux-x86_64
-        chmod +x "$RUNNER_TEMP/rule/rule"
-        echo "$RUNNER_TEMP/rule" >> "$GITHUB_PATH"
+      uses: rule-codes/.github/.github/actions/rule@main
+      with:
+        # Empty: the runner's temporary folder, so the package's checkout stays as it was.
+        into: ""
     - name: Install system dev-packages
       if: runner.os == 'Linux'
       shell: bash

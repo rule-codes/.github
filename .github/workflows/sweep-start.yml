@@ -28,12 +28,10 @@ jobs:
       # Of two runs that start at once, the earlier goes on and the later ends. Asked by status, because the
       # newest runs of a sweep are mostly starts that ended here, and a long sweep is far behind them.
       - name: Take rule
-        run: |
-          curl -sSfL --retry 5 --retry-delay 10 --retry-all-errors -o rule https://github.com/rule-codes/rule/releases/download/build/rule-linux-x86_64
-          chmod +x rule
+        uses: rule-codes/.github/.github/actions/rule@main
       - id: start
         env:
           GH_TOKEN: ${{ github.token }}
         run: >-
-          ./rule codes sweep going --repository "${{ github.repository }}" --workflow "${{ github.workflow }}"
+          rule codes sweep going --repository "${{ github.repository }}" --workflow "${{ github.workflow }}"
           --before "${{ github.run_id }}" --census "${{ github.event.inputs.census }}" --output "$GITHUB_OUTPUT"

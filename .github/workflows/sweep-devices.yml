@@ -34,14 +34,12 @@ jobs:
       platforms: ${{ steps.platforms.outputs.platforms }}
     steps:
       - name: Take rule
-        run: |
-          curl -sSfL --retry 5 --retry-delay 10 --retry-all-errors -o rule https://github.com/rule-codes/rule/releases/download/build/rule-linux-x86_64
-          chmod +x rule
+        uses: rule-codes/.github/.github/actions/rule@main
       - id: platforms
         env:
           REPOSITORIES: ${{ inputs.repositories }}
           PLATFORMS: ${{ inputs.platforms }}
-        run: ./rule codes sweep devices --repositories "$REPOSITORIES" --platforms "$PLATFORMS" --output "$GITHUB_OUTPUT"
+        run: rule codes sweep devices --repositories "$REPOSITORIES" --platforms "$PLATFORMS" --output "$GITHUB_OUTPUT"
   sweep:
     needs: platforms
     strategy:

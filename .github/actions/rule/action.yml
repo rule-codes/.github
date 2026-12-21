@@ -1,0 +1,38 @@
+# Take rule: the build of rule's main that rule's Release publishes, for the runner's system, into a folder of the
+# workspace (default: tool) and onto PATH. Every workflow of the sweep, the census and the harness takes rule here,
+# so the address and the tries live in one place. On macOS it does nothing: rule's release has no macOS build, and
+# the workflows that run there build rule from its head.
+name: Take rule
+description: >-
+  Download the build of rule's main for this runner (Linux or Windows, x86_64) into a folder of the
+  workspace and add that folder to PATH. Does nothing on macOS.
+inputs:
+  into:
+    description: The folder that holds rule; empty for a folder in the runner's temporary folder.
+    default: tool
+runs:
+  using: composite
+  steps:
+    - name: Take rule for Linux
+      if: runner.os == 'Linux'
+      shell: bash
+      env:
+        INTO: ${{ inputs.into }}
+      run: |
+        INTO="${INTO:-$RUNNER_TEMP/rule}"
+        sudo=""; [ "$(id -u)" = 0 ] || sudo=sudo
+        command -v curl > /dev/null || { $sudo apt-get update -qq && $sudo apt-get install -y -qq --no-install-recommends curl ca-certificates; }
+        curl -sSfL --create-dirs --retry 5 --retry-delay 10 --retry-all-errors -o "$INTO/rule" \
+          https://github.com/rule-codes/rule/releases/download/build/rule-linux-x86_64
+        chmod +x "$INTO/rule"
+        realpath "$INTO" >> "$GITHUB_PATH"
+    - name: Take rule for Windows
+      if: runner.os == 'Windows'
+      shell: bash
+      env:
+        INTO: ${{ inputs.into }}
+      run: |
+        INTO="${INTO:-$RUNNER_TEMP/rule}"
+        curl -sSfL --create-dirs --retry 5 --retry-delay 10 --retry-all-errors -o "$INTO/rule.exe" \
+          https://github.com/rule-codes/rule/releases/download/build/rule-windows-x86_64.exe
+        cygpath -w "$(realpath "$INTO")" >> "$GITHUB_PATH"

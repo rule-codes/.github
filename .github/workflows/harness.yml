@@ -76,10 +76,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # rule as its last push to main built it (rule's release `build`), for the plan.
       - name: Take rule
-        run: |
-          mkdir -p tool
-          curl -sSfL --retry 5 --retry-delay 10 --retry-all-errors -o tool/rule https://github.com/rule-codes/rule/releases/download/build/rule-linux-x86_64
-          chmod +x tool/rule
+        uses: rule-codes/.github/.github/actions/rule@main
       - name: Read every head
         id: heads
         env:
