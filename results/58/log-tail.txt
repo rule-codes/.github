@@ -1,0 +1,399 @@
+◇ Test "Result cases" started.
+◇ Test "init with all parameters" started.
+◇ Test "codable round-trip" started.
+◇ Test "codable round-trip for expectationChecked kind" started.
+◇ Test "codable round-trip for event with payload" started.
+◇ Test "knownIssueNotRecorded kind" started.
+◇ Test "errorCaught kind" started.
+◇ Test "extensible kind via rawValue" started.
+◇ Test "timeLimitExceeded kind" started.
+◇ Test "init with all parameters" started.
+◇ Test "system kind" started.
+◇ Test "unconditional kind" started.
+◇ Test "apiMisused kind" started.
+◇ Test "codable round-trip for simple kind" started.
+◇ Test "codable round-trip for caseStarted kind" started.
+◇ Test "expectationFailed kind" started.
+◇ Test "a warning keeps its severity and says so" started.
+◇ Test "scope kinds keep the strings of their kinds" started.
+◇ Test "confirmationMiscounted kind" started.
+◇ Test "codable round-trip for issueRecorded kind" started.
+◇ Test "Result codable round-trip" started.
+◇ Test "Kind codable round-trip" started.
+◇ Test "codable round-trip for testSkipped kind" started.
+◇ Test "codable round-trip for extensible kind" started.
+◇ Test "init with kind only" started.
+◇ Test "description is non-empty for all cases" started.
+◇ Test "codable keeps the keys sourceCode and stringValue" started.
+◇ Test "init stores all properties" started.
+◇ Test "codable round-trip" started.
+◇ Test "Value capturing non-nil optional marks isNil false" started.
+◇ Test "init with values" started.
+◇ Test "Value init without label" started.
+◇ Test "Value capturing init captures description" started.
+◇ Test "codable round-trip for event with test ID" started.
+◇ Test "description is non-empty for all cases" started.
+◇ Test "Value init with label" started.
+◇ Test "allCases has four modes" started.
+◇ Test "codable round-trip for all cases" started.
+◇ Test "Value capturing nil marks isNil" started.
+◇ Test "rawValues match expected strings" started.
+◇ Test "diff detects removal" started.
+◇ Test "init from rawValue" started.
+◇ Test "diff detects addition" started.
+◇ Test "Diff styled produces styled text" started.
+◇ Test "diff identical sequences returns all both" started.
+◇ Test "diff detects replacement" started.
+◇ Test "missingReference is failing" started.
+◇ Test "counts counts correctly" started.
+◇ Test "recordedInline is failing" started.
+◇ Test "recorded is passing" started.
+◇ Test "matched is passing" started.
+◇ Test "failed is failing" started.
+◇ Test "completely different sequences" started.
+◇ Test "diff from non-empty to empty" started.
+◇ Test "diff empty sequences" started.
+◇ Test "diff from empty to non-empty" started.
+◇ Test "hunks generates patch marks" started.
+◇ Test "a single distinct size returns degenerate evidence" started.
+◇ Test "single point returns degenerate evidence" started.
+◇ Test "empty input returns degenerate evidence" started.
+◇ Test "zero duration points are filtered" started.
+◇ Test "the constant class fits the horizontal line through the mean" started.
+◇ Test "init from string encodes as UTF-8" started.
+◇ Test "cubic data produces exponent near 3" started.
+◇ Test "linear data produces exponent near 1" started.
+◇ Test "candidates sorted by R squared descending" started.
+◇ Test "init from string sets text content type" started.
+◇ Test "collector starts empty" started.
+◇ Test "metric CV is near zero for constant durations" started.
+◇ Test "unsorted input is handled" started.
+◇ Test "collector accumulates multiple attachments in order" started.
+◇ Test "growth ratios are computed" started.
+◇ Test "quadratic data produces exponent near 2" started.
+◇ Test "effective exponent for non-power-law classes" started.
+◇ Test "init from bytes stores name and bytes" started.
+◇ Test "effective exponent matches theoretical for power laws" started.
+◇ Test "init from bytes defaults content type to nil" started.
+◇ Test "collector drain clears storage" started.
+◇ Test "init from bytes stores content type" started.
+◇ Test "collector record and drain returns attachment" started.
+◇ Test case passing 1 argument isPassing → true to "a consistent expectation survives a JSON round trip" started.
+◇ Test case passing 1 argument isPassing → false to "a consistent expectation survives a JSON round trip" started.
+✔ Test "plain concatenates all segment content" passed after 0.022 seconds.
+✔ Test "array literal creates text from segments" passed after 0.023 seconds.
+✔ Test "string literal creates text" passed after 0.023 seconds.
+✔ Test "plus-equals appends segments" passed after 0.023 seconds.
+✔ Test "empty text is empty" passed after 0.023 seconds.
+✔ Test "init from string creates single plain segment" passed after 0.023 seconds.
+✔ Test "segment string literal creates plain style" passed after 0.023 seconds.
+✔ Test "isEmpty returns false for non-empty text" passed after 0.023 seconds.
+✔ Test "segment styles count" passed after 0.023 seconds.
+◇ Test "constant transform returns 1" started.
+◇ Test "quadratic transform returns n squared" started.
+◇ Test "theoretical exponents for power laws" started.
+◇ Test "linear transform returns n" started.
+✔ Test "concatenation combines segments" passed after 0.023 seconds.
+◇ Test "comparable ordering matches growth rate" started.
+✔ Test "codable round-trip preserves styled segments" passed after 0.023 seconds.
+✔ Suite Unit passed after 0.028 seconds.
+✔ Test "serialized factory" passed after 0.023 seconds.
+✔ Test "enabled factory" passed after 0.023 seconds.
+✔ Test "tag factory" passed after 0.023 seconds.
+✔ Test "comparison orders by fileID then line then column" passed after 0.023 seconds.
+✔ Test "disabled factory creates enabled-false" passed after 0.023 seconds.
+✔ Test "sourceLocation stores when provided" passed after 0.023 seconds.
+✔ Test "exclusive factory defaults to global" passed after 0.022 seconds.
+✔ Test "equal values hash equally" passed after 0.022 seconds.
+✔ Test "time limit factory" passed after 0.022 seconds.
+✔ Test "enabled factory with comment" passed after 0.022 seconds.
+◇ Test "non-power-law classes have nil exponent" started.
+✔ Test "timed factory" passed after 0.022 seconds.
+✔ Test "bug factory" passed after 0.022 seconds.
+✔ Test "sourceLocation defaults to nil" passed after 0.022 seconds.
+✔ Test "equal locations are equal" passed after 0.022 seconds.
+✔ Test "init stores all properties" passed after 0.022 seconds.
+✔ Test "description includes fileID and line" passed after 0.022 seconds.
+✔ Test "filePath defaults to nil" passed after 0.022 seconds.
+✔ Test "codable round-trip preserves all fields" passed after 0.023 seconds.
+✔ Test "exclusive factory" passed after 0.023 seconds.
+✔ Test "different lines make locations unequal" passed after 0.022 seconds.
+✔ Test "codable round-trip for time limit" passed after 0.022 seconds.
+✔ Test "codable round-trip for enabled with comment" passed after 0.022 seconds.
+✔ Test "init stores id and arguments" passed after 0.022 seconds.
+✔ Test "comparison is consistent" passed after 0.022 seconds.
+✔ Test "description includes arguments" passed after 0.022 seconds.
+✔ Test "enabled evaluates its condition once" passed after 0.022 seconds.
+✔ Test "init with suite stores all properties" passed after 0.022 seconds.
+✔ Test "fullyQualifiedName includes suite when present" passed after 0.022 seconds.
+✔ Test "timed with tracked allocations" passed after 0.022 seconds.
+✔ Test "codable round-trip" passed after 0.022 seconds.
+✔ Test "init without suite defaults to nil" passed after 0.021 seconds.
+✔ Test "fullyQualifiedName includes module and name" passed after 0.021 seconds.
+✔ Test "codable round-trip for failing with failure" passed after 0.021 seconds.
+✔ Test "codable round-trip for tag" passed after 0.022 seconds.
+✔ Test "a consistent expectation survives a JSON round trip" with 2 test cases passed after 0.021 seconds.
+✔ Test "Failure stores all fields" passed after 0.021 seconds.
+✔ Test "codable round-trip for passing" passed after 0.021 seconds.
+✔ Test "payload defaults to nil" passed after 0.021 seconds.
+✔ Test "failing expectation with failure" passed after 0.021 seconds.
+✔ Test "equal cases are equal" passed after 0.021 seconds.
+✔ Test "runStarted and runEnded kinds" passed after 0.021 seconds.
+✔ Test "init with kind only" passed after 0.021 seconds.
+✔ Test "caseStarted and caseEnded kinds" passed after 0.021 seconds.
+✔ Test "identifier is a lowercase version 4 uuid and parent is kept" passed after 0.021 seconds.
+✔ Test "Failure defaults optionals to nil" passed after 0.021 seconds.
+✔ Test "different ids make cases unequal" passed after 0.021 seconds.
+✔ Test "Kind equality" passed after 0.021 seconds.
+✔ Test "passing expectation" passed after 0.021 seconds.
+✔ Test "payload round-trip" passed after 0.021 seconds.
+✔ Test "expectationChecked kind" passed after 0.021 seconds.
+✔ Test "testStarted and testEnded kinds" passed after 0.021 seconds.
+✔ Test "issueRecorded kind" passed after 0.021 seconds.
+✔ Test "codable round-trip" passed after 0.021 seconds.
+✔ Test "Result cases" passed after 0.021 seconds.
+✔ Test "init with all parameters" passed after 0.021 seconds.
+✔ Test "codable round-trip" passed after 0.021 seconds.
+✔ Test "codable round-trip for event with payload" passed after 0.021 seconds.
+✔ Test "errorCaught kind" passed after 0.021 seconds.
+✔ Test "codable round-trip for expectationChecked kind" passed after 0.021 seconds.
+✔ Test "knownIssueNotRecorded kind" passed after 0.021 seconds.
+✔ Test "extensible kind via rawValue" passed after 0.021 seconds.
+✔ Test "timeLimitExceeded kind" passed after 0.020 seconds.
+✔ Test "system kind" passed after 0.020 seconds.
+✔ Test "unconditional kind" passed after 0.020 seconds.
+✔ Test "apiMisused kind" passed after 0.020 seconds.
+✔ Test "codable round-trip for simple kind" passed after 0.020 seconds.
+✔ Test "init with all parameters" passed after 0.020 seconds.
+✔ Test "expectationFailed kind" passed after 0.020 seconds.
+✔ Test "a warning keeps its severity and says so" passed after 0.020 seconds.
+✔ Test "codable round-trip for caseStarted kind" passed after 0.020 seconds.
+✔ Test "scope kinds keep the strings of their kinds" passed after 0.020 seconds.
+✔ Test "confirmationMiscounted kind" passed after 0.020 seconds.
+✔ Test "Result codable round-trip" passed after 0.020 seconds.
+✔ Test "Kind codable round-trip" passed after 0.020 seconds.
+✔ Test "codable round-trip for issueRecorded kind" passed after 0.020 seconds.
+✔ Test "codable round-trip for testSkipped kind" passed after 0.020 seconds.
+✔ Test "codable round-trip for extensible kind" passed after 0.020 seconds.
+✔ Test "description is non-empty for all cases" passed after 0.020 seconds.
+✔ Test "init with kind only" passed after 0.020 seconds.
+✔ Test "codable round-trip" passed after 0.019 seconds.
+✔ Test "init stores all properties" passed after 0.019 seconds.
+✔ Test "codable keeps the keys sourceCode and stringValue" passed after 0.020 seconds.
+✔ Test "decoding a failing expectation without a failure throws" passed after 0.022 seconds.
+✔ Test "decoding a passing expectation that carries a failure throws" passed after 0.023 seconds.
+✔ Test "Value init without label" passed after 0.019 seconds.
+✔ Test "Value capturing non-nil optional marks isNil false" passed after 0.019 seconds.
+✔ Test "Value init with label" passed after 0.019 seconds.
+✔ Test "allCases has four modes" passed after 0.019 seconds.
+✔ Test "init with values" passed after 0.019 seconds.
+✔ Test "Value capturing nil marks isNil" passed after 0.019 seconds.
+✔ Test "description is non-empty for all cases" passed after 0.019 seconds.
+✔ Test "codable round-trip for event with test ID" passed after 0.019 seconds.
+✔ Test "codable round-trip for all cases" passed after 0.019 seconds.
+✔ Test "init from rawValue" passed after 0.019 seconds.
+✔ Test "Value capturing init captures description" passed after 0.019 seconds.
+✔ Test "diff detects addition" passed after 0.019 seconds.
+✔ Test "rawValues match expected strings" passed after 0.019 seconds.
+✔ Test "diff detects replacement" passed after 0.019 seconds.
+✔ Test "diff detects removal" passed after 0.019 seconds.
+✔ Test "missingReference is failing" passed after 0.018 seconds.
+✔ Test "recordedInline is failing" passed after 0.018 seconds.
+✔ Test "counts counts correctly" passed after 0.019 seconds.
+✔ Test "recorded is passing" passed after 0.018 seconds.
+✔ Test "matched is passing" passed after 0.018 seconds.
+✔ Test "Diff styled produces styled text" passed after 0.019 seconds.
+✔ Test "diff identical sequences returns all both" passed after 0.019 seconds.
+✔ Test "diff from empty to non-empty" passed after 0.018 seconds.
+✔ Test "hunks generates patch marks" passed after 0.018 seconds.
+✔ Test "diff from non-empty to empty" passed after 0.018 seconds.
+✔ Test "completely different sequences" passed after 0.018 seconds.
+✔ Test "failed is failing" passed after 0.018 seconds.
+✔ Test "diff empty sequences" passed after 0.018 seconds.
+✔ Test "single point returns degenerate evidence" passed after 0.018 seconds.
+✔ Test "zero duration points are filtered" passed after 0.018 seconds.
+✔ Test "a single distinct size returns degenerate evidence" passed after 0.018 seconds.
+✔ Test "empty input returns degenerate evidence" passed after 0.018 seconds.
+✔ Test "the constant class fits the horizontal line through the mean" passed after 0.018 seconds.
+✔ Test "cubic data produces exponent near 3" passed after 0.018 seconds.
+✔ Test "linear data produces exponent near 1" passed after 0.018 seconds.
+✔ Test "candidates sorted by R squared descending" passed after 0.017 seconds.
+✔ Test "unsorted input is handled" passed after 0.017 seconds.
+✔ Test "metric CV is near zero for constant durations" passed after 0.017 seconds.
+✔ Test "collector starts empty" passed after 0.017 seconds.
+✔ Test "growth ratios are computed" passed after 0.017 seconds.
+✔ Test "init from string sets text content type" passed after 0.017 seconds.
+✔ Test "collector accumulates multiple attachments in order" passed after 0.017 seconds.
+✔ Test "init from string encodes as UTF-8" passed after 0.018 seconds.
+✔ Test "effective exponent for non-power-law classes" passed after 0.017 seconds.
+✔ Test "quadratic data produces exponent near 2" passed after 0.017 seconds.
+✔ Test "init from bytes defaults content type to nil" passed after 0.017 seconds.
+✔ Test "init from bytes stores name and bytes" passed after 0.017 seconds.
+✔ Test "collector drain clears storage" passed after 0.017 seconds.
+✔ Test "init from bytes stores content type" passed after 0.017 seconds.
+✔ Test "collector record and drain returns attachment" passed after 0.017 seconds.
+✔ Test "effective exponent matches theoretical for power laws" passed after 0.017 seconds.
+✔ Suite "Facets Tests" passed after 0.030 seconds.
+✔ Suite Unit passed after 0.029 seconds.
+✔ Suite "Edge Case" passed after 0.029 seconds.
+✔ Test "quadratic transform returns n squared" passed after 0.002 seconds.
+✔ Test "linear transform returns n" passed after 0.002 seconds.
+✔ Test "constant transform returns 1" passed after 0.002 seconds.
+✔ Test "non-power-law classes have nil exponent" passed after 0.002 seconds.
+✔ Suite Unit passed after 0.029 seconds.
+✔ Suite "Edge Case" passed after 0.029 seconds.
+✔ Suite Unit passed after 0.029 seconds.
+✔ Suite "Edge Case" passed after 0.029 seconds.
+✔ Suite "Edge Case" passed after 0.029 seconds.
+✔ Test "comparable ordering matches growth rate" passed after 0.002 seconds.
+✔ Suite Unit passed after 0.029 seconds.
+✔ Suite Unit passed after 0.029 seconds.
+✔ Suite "Edge Case" passed after 0.029 seconds.
+✔ Suite "Edge Case" passed after 0.029 seconds.
+✔ Suite Unit passed after 0.029 seconds.
+✔ Suite Unit passed after 0.029 seconds.
+✔ Suite "Edge Case" passed after 0.029 seconds.
+✔ Suite Unit passed after 0.029 seconds.
+✔ Suite "Edge Case" passed after 0.029 seconds.
+✔ Suite "Edge Case" passed after 0.029 seconds.
+✔ Suite Unit passed after 0.029 seconds.
+✔ Suite "Edge Case" passed after 0.029 seconds.
+✔ Suite Unit passed after 0.029 seconds.
+✔ Suite Unit passed after 0.029 seconds.
+✔ Suite "Edge Case" passed after 0.029 seconds.
+✔ Test "theoretical exponents for power laws" passed after 0.003 seconds.
+✔ Suite Unit passed after 0.029 seconds.
+✔ Suite "Edge Case" passed after 0.029 seconds.
+✔ Suite "Edge Case" passed after 0.029 seconds.
+✔ Suite Unit passed after 0.029 seconds.
+✔ Suite "Text Tests" passed after 0.031 seconds.
+✔ Suite Unit passed after 0.029 seconds.
+✔ Suite "Trait Tests" passed after 0.031 seconds.
+✔ Suite "ID Tests" passed after 0.031 seconds.
+✔ Suite "Case Tests" passed after 0.030 seconds.
+✔ Suite "Location Tests" passed after 0.031 seconds.
+✔ Suite "Expectation Tests" passed after 0.031 seconds.
+✔ Suite "Event Tests" passed after 0.031 seconds.
+✔ Suite "Expression Tests" passed after 0.030 seconds.
+✔ Suite "Result Tests" passed after 0.030 seconds.
+✔ Suite "Issue Tests" passed after 0.031 seconds.
+✔ Suite "Recording Tests" passed after 0.030 seconds.
+✔ Suite "Diff Tests" passed after 0.030 seconds.
+✔ Suite "Attachment Tests" passed after 0.030 seconds.
+✔ Suite Unit passed after 0.026 seconds.
+✔ Suite Text passed after 0.031 seconds.
+✔ Suite "Complexity Tests" passed after 0.030 seconds.
+✔ Suite ID passed after 0.031 seconds.
+✔ Suite Case passed after 0.031 seconds.
+✔ Suite Expectation passed after 0.031 seconds.
+✔ Suite Trait passed after 0.031 seconds.
+✔ Suite Event passed after 0.031 seconds.
+✔ Suite Location passed after 0.031 seconds.
+✔ Suite Result passed after 0.031 seconds.
+✔ Suite Issue passed after 0.031 seconds.
+✔ Suite Expression passed after 0.031 seconds.
+✔ Suite Diff passed after 0.031 seconds.
+✔ Suite Attachment passed after 0.031 seconds.
+✔ Suite "Class Tests" passed after 0.029 seconds.
+✔ Suite Recording passed after 0.031 seconds.
+✔ Suite Class passed after 0.031 seconds.
+✔ Suite Source passed after 0.032 seconds.
+✔ Suite Complexity passed after 0.031 seconds.
+✔ Suite Snapshot passed after 0.032 seconds.
+✔ Suite Benchmark passed after 0.032 seconds.
+✔ Suite Test passed after 0.032 seconds.
+✔ Test run with 156 tests in 64 suites passed after 0.033 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Optional Tests" started.
+◇ Suite Unit started.
+◇ Test "Bool? 2-tuple has 9 combinations" started.
+◇ Suite Bool started.
+◇ Test "Bool? 4-tuple has 81 combinations" started.
+◇ Test "Bool? 3-tuple has 27 combinations" started.
+◇ Test "Bool? allCases contains true false and nil" started.
+◇ Test "Bool? 6-tuple has 729 combinations" started.
+◇ Test "Bool? allCases has three elements" started.
+◇ Suite "Bool Tests" started.
+◇ Test "Bool? 5-tuple has 243 combinations" started.
+◇ Suite Unit started.
+✔ Test "Bool? 2-tuple has 9 combinations" passed after 0.001 seconds.
+✔ Test "Bool? allCases contains true false and nil" passed after 0.001 seconds.
+✔ Test "Bool? 3-tuple has 27 combinations" passed after 0.001 seconds.
+✔ Test "Bool? allCases has three elements" passed after 0.001 seconds.
+✔ Test "Bool? 5-tuple has 243 combinations" passed after 0.001 seconds.
+✔ Test "Bool? 4-tuple has 81 combinations" passed after 0.001 seconds.
+◇ Test "Bool 2-tuple has 4 combinations" started.
+◇ Test "Bool allCases has two elements" started.
+◇ Test "Bool 6-tuple has 64 combinations" started.
+◇ Test "Bool 3-tuple has 8 combinations" started.
+◇ Test "Bool 4-tuple has 16 combinations" started.
+◇ Test "Bool 5-tuple has 32 combinations" started.
+✔ Test "Bool 2-tuple has 4 combinations" passed after 0.001 seconds.
+✔ Test "Bool? 6-tuple has 729 combinations" passed after 0.001 seconds.
+✔ Test "Bool 3-tuple has 8 combinations" passed after 0.001 seconds.
+✔ Test "Bool 4-tuple has 16 combinations" passed after 0.001 seconds.
+✔ Test "Bool allCases has two elements" passed after 0.001 seconds.
+✔ Test "Bool 5-tuple has 32 combinations" passed after 0.001 seconds.
+✔ Suite Unit passed after 0.001 seconds.
+✔ Suite "Optional Tests" passed after 0.002 seconds.
+✔ Test "Bool 6-tuple has 64 combinations" passed after 0.001 seconds.
+✔ Suite Unit passed after 0.001 seconds.
+✔ Suite "Bool Tests" passed after 0.001 seconds.
+✔ Suite Bool passed after 0.002 seconds.
+✔ Test run with 13 tests in 5 suites passed after 0.002 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite Relation started.
+◇ Suite Test started.
+◇ Suite Unit started.
+◇ Suite Deadline started.
+◇ Test "source locations map without losing coordinates" started.
+◇ Test "an unconditional issue reads as its own text, as Swift Testing's own record does" started.
+◇ Test "a known neutral issue is recorded as a known Apple issue" started.
+◇ Test "a severity maps to the same Apple severity" started.
+◇ Test "an issue with no text records no comment, as Swift Testing's own record does" started.
+◇ Test "an issue without source or context falls back to the recorder source and the bare kind" started.
+◇ Test "a warning is recorded as a warning and does not fail the test" started.
+◇ Test "two direct recorder constructions fall back to their own call sites" started.
+◇ Test "a neutral attachment keeps its name and exact bytes" started.
+◇ Test "an issue with its own source and context records both on the current Apple test" started.
+━ Test "a known neutral issue is recorded as a known Apple issue" recorded a known issue at Test Apple Tests.swift:113:47: Issue recorded
+↳ System error: expected known adapter probe
+↳ System error: expected known adapter probe
+━ Test "an issue without source or context falls back to the recorder source and the bare kind" recorded a known issue at Fallback.swift:41:3: Issue recorded
+↳ API misuse: fallback probe
+⚠︎ Test "a warning is recorded as a warning and does not fail the test" recorded a warning at Test Apple Tests.swift:107:47: Issue recorded
+↳ System error: warning probe
+◇ Test "work that outlasts its deadline stops the process, although its thread is blocked" started.
+━ Test "two direct recorder constructions fall back to their own call sites" recorded a known issue at Test Apple Tests.swift:62:73: Issue recorded
+↳ System error: call-site probe
+⎙ Attached 'probe.txt' to "a neutral attachment keeps its name and exact bytes".
+◇ Test "a test under a deadline it keeps passes" started.
+━ Test "two direct recorder constructions fall back to their own call sites" recorded a known issue at Test Apple Tests.swift:63:82: Issue recorded
+↳ System error: call-site probe
+◇ Test "work that ends within its deadline leaves the process running, also once the deadline has passed" started.
+✔ Test "source locations map without losing coordinates" passed after 0.001 seconds.
+◇ Test "work that throws within its deadline throws what it threw, and the deadline is off" started.
+✔ Test "a severity maps to the same Apple severity" passed after 0.001 seconds.
+✔ Test "an issue with no text records no comment, as Swift Testing's own record does" passed after 0.001 seconds.
+━ Test "an issue with its own source and context records both on the current Apple test" recorded a known issue at Issue.swift:23:5: Issue recorded
+↳ System error: adapter probe: expected adapter context
+━ Test "a known neutral issue is recorded as a known Apple issue" passed after 0.001 seconds with 1 known issue.
+✔ Test "an unconditional issue reads as its own text, as Swift Testing's own record does" passed after 0.001 seconds.
+━ Test "an issue without source or context falls back to the recorder source and the bare kind" passed after 0.001 seconds with 1 known issue.
+✔ Test "a neutral attachment keeps its name and exact bytes" passed after 0.001 seconds.
+✔ Test "a warning is recorded as a warning and does not fail the test" passed after 0.001 seconds with 1 warning.
+━ Test "two direct recorder constructions fall back to their own call sites" passed after 0.001 seconds with 2 known issues.
+━ Test "an issue with its own source and context records both on the current Apple test" passed after 0.001 seconds with 1 known issue.
+✔ Test "a test under a deadline it keeps passes" passed after 0.003 seconds.
+━ Suite Unit passed after 0.006 seconds with 1 warning and 5 known issues.
+✔ Test "work that outlasts its deadline stops the process, although its thread is blocked" passed after 0.376 seconds.
+✔ Test "work that ends within its deadline leaves the process running, also once the deadline has passed" passed after 0.724 seconds.
+✔ Test "work that throws within its deadline throws what it threw, and the deadline is off" passed after 0.726 seconds.
+✔ Suite Deadline passed after 0.728 seconds.
+━ Suite Test passed after 0.728 seconds with 1 warning and 5 known issues.
+━ Suite Relation passed after 0.728 seconds with 1 warning and 5 known issues.
+━ Test run with 14 tests in 4 suites passed after 0.728 seconds with 1 warning and 5 known issues.
