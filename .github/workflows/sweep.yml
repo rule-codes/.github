@@ -889,6 +889,7 @@ jobs:
           out/census record --platform "${{ inputs.platform }}" --work work --sweeps work/sweeps --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           --started "${{ needs.heads.outputs.started }}" --rule "${{ needs.tool.outputs.sha }}"
           ${{ env.PARTIAL == 'true' && '--partial' || '' }} ${{ env.PROBE == 'true' && '--probe' || '' }} ${{ env.NARROW == 'true' && '--narrow' || '' }}
+      - name: Push the record
         run: tool/rule codes sweep keep --directory work/sweeps --branch sweeps --message "The ${{ inputs.platform }} sweep of ${{ needs.heads.outputs.started }}" --body "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
       # census record wrote the body to post beside the branch: the record with the sites of the lint findings, which
       # the branch does not keep. census post tries again while rule.codes does not answer or refuses with 401, 429
