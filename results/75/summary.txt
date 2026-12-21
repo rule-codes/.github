@@ -1,0 +1,13 @@
+===== SUMMARY (pkg rule-forks/pointfreeco-swift-snapshot-testing@2c167f078e21f34ce717ec8d01134574c4c13b57 --parallel, exit 1) =====
+rule-forks/pointfreeco-swift-snapshot-testing 2c167f0
+----- failed expectations -----
+----- error lines -----
+   |                                                                                `- error: cannot find type 'URLRequest' in scope
+   |                                           `- error: cannot find type 'URLRequest' in scope
+   |               `- error: cannot find type 'URL' in scope
+/Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/URLRequest.swift:47:80: error: cannot find type 'URLRequest' in scope
+/Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/URLRequest.swift:88:15: error: cannot find type 'URL' in scope
+/Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/URLRequest.swift:8:43: error: cannot find type 'URLRequest' in scope
+error: Build failed
+error: SwiftCompile normal arm64 failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: fatalError
