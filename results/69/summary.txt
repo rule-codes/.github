@@ -1,0 +1,15 @@
+===== SUMMARY (pkg rule-codes/kernel, exit 1) =====
+rule-codes/kernel 98a8c16
+----- failed expectations -----
+----- error lines -----
+    |                                                                                                                `- error: no type named 'Kernel' in module 'Darwin'
+    |                                                             `- error: no type named 'Kernel' in module 'Darwin'
+    |                                            `- error: no type named 'Kernel' in module 'Darwin'
+    |                                          `- error: module 'Darwin' has no member named 'Kernel'
+/Users/runner/work/_temp/w/src/kernel/Tests/Kernel Tests/Kernel.Thread.Spawn.Options Tests.swift:32:44: error: no type named 'Kernel' in module 'Darwin'
+/Users/runner/work/_temp/w/src/kernel/Tests/Kernel Tests/Kernel.Thread.Spawn.Options Tests.swift:33:42: error: module 'Darwin' has no member named 'Kernel'
+/Users/runner/work/_temp/w/src/kernel/Tests/Kernel Tests/Kernel.Thread.Spawn.Options Tests.swift:34:112: error: no type named 'Kernel' in module 'Darwin'
+/Users/runner/work/_temp/w/src/kernel/Tests/Kernel Tests/Kernel.Thread.Spawn.Options Tests.swift:34:61: error: no type named 'Kernel' in module 'Darwin'
+error: Build failed
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Tests/Kernel.Thread.Spawn.Options\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: fatalError
