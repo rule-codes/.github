@@ -7,7 +7,8 @@ name: macos
 # read with its owner's read-only token (the secrets MACOS_READ_RULE_CODES and MACOS_READ_RULE_WORKS, when set).
 # Nothing public names a private repository: the input `only` is read from the event file, never from a step's
 # env or the job's name, a private name is masked in the job log, which then shows the run id, exit status and
-# counts only, and such a run commits nothing to the branch `macos`.
+# counts only, and such a run commits nothing to the branch `macos`. `rule codes sweep macos` runs each task and
+# writes what it found; `rule codes sweep credential` is git's credential helper for the private repositories.
 #
 #   probe          toolchain facts of the runner
 #   pkg            `swift test` on `only`: owner/repo, owner/repo@branch (or a tag) or owner/repo@commit, optionally
@@ -46,120 +47,55 @@ jobs:
     runs-on: xcode-27
     timeout-minutes: 90
     steps:
+      # The results of earlier runs, where this run's go.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          path: self
-          persist-credentials: false
-
-      # A repository that git cannot read without a token is private: its name is masked from here on.
-      - name: Target
-        run: |
-          private=""
-          for w in $(jq -r '.inputs.only // ""' "$GITHUB_EVENT_PATH"); do
-            r=${w%%@*}; [[ "$r" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]] || continue
-            if ! GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 git -c credential.helper= ls-remote -q "https://github.com/$r" HEAD > /dev/null 2>&1; then
-              private=1; echo "::add-mask::$r"
-            fi
-          done
-          echo "PRIVATE=$private" >> "$GITHUB_ENV"
+          ref: macos
+          path: results
 
       - name: Xcode
-        run: |
-          sudo xcode-select -s "/Applications/Xcode_${XCODE_VERSION}.app"
-          W="$RUNNER_TEMP/w"; mkdir -p "$W/out" "$W/src"; echo "W=$W" >> "$GITHUB_ENV"
-          echo "rule=$(git ls-remote https://github.com/rule-codes/rule HEAD | cut -f1)" >> "$GITHUB_ENV"
-
-      # git asks macos/credential.sh for github.com, so clone.sh and swift package update both read private
-      # repositories with the secrets below. Public repositories need no token, and git asks nothing for them.
-      - name: Credentials
-        run: |
-          git config --global credential.helper "$PWD/self/macos/credential.sh"
-          git config --global credential.useHttpPath true
+        run: sudo xcode-select -s "/Applications/Xcode_${XCODE_VERSION}.app"
 
       # A release build of rule is kept for each commit of rule, so a run builds it only after rule moved.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        id: rule
+        with:
+          repository: rule-codes/rule
+          path: rule
+          persist-credentials: false
       - name: Take rule built from its head
         id: kept
-        if: inputs.task == 'rule-source' || inputs.task == 'fork-surface'
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: tool/rule
-          key: rule-release-macos-${{ env.rule }}
+          path: rule/.build/release/rule
+          key: rule-release-macos-${{ steps.rule.outputs.commit }}
       - name: Build rule
-        if: (inputs.task == 'rule-source' || inputs.task == 'fork-surface') && steps.kept.outputs.cache-hit != 'true'
-        run: |
-          set -e
-          git init -q rule && git -C rule fetch -q --depth 1 https://github.com/rule-codes/rule "$rule"
-          git -C rule checkout -q FETCH_HEAD
-          (cd rule && swift build -c release --product rule)
-          mkdir -p tool && cp "$(cd rule && swift build -c release --show-bin-path)/rule" tool/rule
+        if: steps.kept.outputs.cache-hit != 'true'
+        run: swift build -c release --product rule --package-path rule
       - name: Keep rule
-        if: (inputs.task == 'rule-source' || inputs.task == 'fork-surface') && steps.kept.outputs.cache-hit != 'true'
+        if: steps.kept.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: tool/rule
-          key: rule-release-macos-${{ env.rule }}
+          path: rule/.build/release/rule
+          key: rule-release-macos-${{ steps.rule.outputs.commit }}
 
+      # git asks rule for the token of a private repository of rule-codes or rule-works (credential.useHttpPath shows
+      # it the owner), so the clones and swift package update read them. Public repositories need no token.
       - name: Run
         env:
-          TASK: ${{ inputs.task }}
           MACOS_READ_RULE_CODES: ${{ secrets.MACOS_READ_RULE_CODES }}
           MACOS_READ_RULE_WORKS: ${{ secrets.MACOS_READ_RULE_WORKS }}
-        run: |
-          L="$W/log.txt"
-          ONLY=$(jq -r '.inputs.only // ""' "$GITHUB_EVENT_PATH"); export ONLY
-          case "$TASK" in
-            probe)
-              { sw_vers; xcodebuild -version; swift --version; sysctl -n hw.ncpu hw.memsize; df -h "$W"; } > "$L" 2>&1 ;;
-            pkg)
-              # Words after owner/repo go to swift test; every trait builds unless they name traits.
-              only="$ONLY" targs=""; case "$only" in *" "*) targs="${only#* }"; only="${only%% *}" ;; esac
-              case "$targs" in *trait*) ;; *) targs="--enable-all-traits $targs" ;; esac
-              name="${only%%@*}"; name="${name#*/}"; P="$W/src/$name"
-              { self/macos/clone.sh "$only" "$P" && (cd "$P" && swift package update && env -u MACOS_READ_RULE_CODES -u MACOS_READ_RULE_WORKS swift test $targs); } > "$L" 2>&1 ;;
-            rule-source)
-              echo "rule-codes/rule ${rule:0:7}" > "$W/out/rule.txt"
-              self/macos/rule-source.sh "$PWD/tool/rule" "$W" > "$L" 2>&1 ;;
-            fork-surface)
-              echo "rule-codes/rule ${rule:0:7}" > "$W/out/rule.txt"
-              self/macos/fork-surface.sh "$PWD/tool/rule" "$W" > "$L" 2>&1 ;;
-          esac
-          status=$?
-          sed -E 's/\x1b\[[0-9;]*m//g' "$L" > "$L.plain"
-          if [ -n "$PRIVATE" ]; then
-            rm -rf "$W/out"
-            echo "===== SUMMARY ($TASK, run $GITHUB_RUN_ID, exit $status; a private repository: counts only) ====="
-            echo "error lines: $(grep -cE '(^|[^a-z])error: ' "$L.plain")"
-            grep -oE '(Test run with|Executed) [0-9]+ tests' "$L.plain" | sort -u | head -5
-            exit $status
-          fi
-          # The build and test tasks keep their last 400 lines, the reporting tasks their whole log.
-          case "$TASK" in pkg) tail -400 "$L.plain" > "$W/out/log-tail.txt" ;; *) cp "$L.plain" "$W/out/log.txt" ;; esac
-          [ $status -ne 0 ] && grep -E '^/.*:[0-9]+:[0-9]+: error: ' "$L.plain" | sed -E "s#^$W/src/##" | sort -u > "$W/out/errors.txt"
-          [ -s "$W/out/errors.txt" ] || rm -f "$W/out/errors.txt"
-          { echo "===== SUMMARY ($TASK $ONLY, exit $status) ====="
-          grep -E 'error: .*(not found|could not|failed to)|Test run with|Executed [0-9]+ tests|^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+ [0-9a-f]+$|^lint --fix on |^clone failed: |^  fatal: |^rule codes (ci source|fork surface) exit|(✘|􀢄) +Test .* (failed|issue)' "$L.plain" | sort -u | head -30
-          echo "----- failed expectations -----"
-          grep -A4 -E "recorded an issue" "$L.plain" | cut -c1-400 | head -60
-          echo "----- error lines -----"
-          grep -E '(^|[^a-z])error: ' "$L.plain" | cut -c1-300 | sort -u | tail -15
-          } | tee "$W/out/summary.txt"
-          exit $status
+          GIT_CONFIG_COUNT: "2"
+          GIT_CONFIG_KEY_0: credential.helper
+          GIT_CONFIG_VALUE_0: "!${{ github.workspace }}/rule/.build/release/rule codes sweep credential"
+          GIT_CONFIG_KEY_1: credential.useHttpPath
+          GIT_CONFIG_VALUE_1: "true"
+        run: >-
+          rule/.build/release/rule codes sweep macos --task "${{ inputs.task }}" --work "$RUNNER_TEMP/w"
+          --into "results/results/${{ github.run_number }}${{ github.run_attempt != '1' && format('-{0}', github.run_attempt) || '' }}"
+          --built "${{ steps.rule.outputs.commit }}"
 
-      # The results go to the branch `macos`; a push that loses a race fetches the branch again and commits anew.
+      # The results go to the branch `macos`; a push that loses a race rebases on the branch and tries again.
       - name: Results
         if: always() && env.PRIVATE != '1'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          [ -d "$W/out" ] && [ -n "$(ls -A "$W/out")" ] || exit 0
-          d="results/${{ github.run_number }}"; [ "${{ github.run_attempt }}" = 1 ] || d="$d-${{ github.run_attempt }}"
-          git init -q res && cd res
-          git config user.name "Coen ten Thije Boonkkamp"; git config user.email coen@coenttb.com
-          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
-          for i in 1 2 3 4; do
-            if git fetch -q --depth 1 origin macos; then git checkout -q -B macos FETCH_HEAD; else git checkout -q --orphan macos; fi
-            rm -rf "$d"; mkdir -p "$d"; cp -R "$W/out/." "$d/"; git add "$d"
-            git commit -q -m "Results of run ${d#results/} (${{ inputs.task }})." && git push -q origin HEAD:macos && exit 0
-            sleep $((i * 3))
-          done
-          echo "results were not pushed"; exit 1
+        run: rule/.build/release/rule codes sweep keep --directory results --branch macos --message "Results of run ${{ github.run_number }} (${{ inputs.task }})."
