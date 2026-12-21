@@ -1,0 +1,399 @@
+◇ Test "every connection of the database sees the metadata" started.
+◇ Test "a fetched record keeps the local bytes" started.
+◇ Test "a refused save keeps the local bytes" started.
+◇ Test "a row deleted and inserted again in a later transaction is saved" started.
+◇ Test "a row inserted again after its delete was sent and before it was confirmed is saved" started.
+◇ Test "a row inserted again under a new parent is saved under it" started.
+◇ Test "a reinsert that is rolled back leaves the delete" started.
+◇ Test "deleting in a preview" started.
+◇ Test "changes sync automatically in previews" started.
+◇ Test "orders the synchronized tables so that parents precede their children" started.
+◇ Test "deferred callback delivers the latest records" started.
+◇ Test "deferred callback skips the deletion of a re-saved record" started.
+◇ Test "adding a nullable column keeps null when a new device syncs a null color" started.
+◇ Test "the new schema updates a record from the old schema" started.
+◇ Test "adds an asset column to reminders lists and redownloads the assets" started.
+◇ Test "adding a column syncs old records to the new schema" started.
+◇ Test "adds an asset column to reminders lists" started.
+◇ Test "syncs a new table" started.
+◇ Test "ignores an outside record" started.
+◇ Test "a row deleted and inserted again in one transaction is saved" started.
+◇ Test "a new table whose setup stopped halfway is registered and queued once" started.
+◇ Test "ignores an outside record with a colon" started.
+◇ Test "running with the new schema when the old schema saves a record and the new schema updates it" started.
+◇ Test "the old schema updates a record from the new schema" started.
+◇ Test "adding a nullable column uses the default when an old device syncs a missing color" started.
+◇ Test "a new table keeps a local edit that iCloud has not confirmed" started.
+◇ Test "adding a nullable column syncs old records to the new schema" started.
+◇ Test "signing in uploads local records to CloudKit" started.
+◇ Test "in-memory URLs are detected" started.
+◇ Test "an in-memory user database is rejected in the live context" started.
+◇ Test "an in-memory user database attaches the metadatabase" started.
+◇ Test "a metadatabase attached for another container is a schema error" started.
+◇ Test "in-memory user databases do not share a metadatabase" started.
+◇ Test "invoking isSynchronizing at trigger creation is a precondition failure" started.
+◇ Test "sends changes" started.
+◇ Test "generated columns" started.
+◇ Test "remote server record update with an old record" started.
+◇ Test "cascading deletion order" started.
+◇ Test "tears down and sets up again" started.
+◇ Test "remote server sends a record with no changes" started.
+◇ Test "set up records the record types" started.
+◇ Test "inserts, updates and deletes" started.
+◇ Test "adds and removes database functions" started.
+◇ Test "remote server record update" started.
+◇ Test "remote server record deleted" started.
+◇ Test "remote edit of an existing row passes a sync-aware append-only trigger" started.
+◇ Test "save transaction with a child and no parent" started.
+◇ Test "mutating record returned from shareMetadata does not mutate database" started.
+◇ Test "no account" started.
+◇ Test "saving a share without its root record" started.
+◇ Test "fetching a record in an unknown zone fails with zone not found" started.
+◇ Test "account not determined" started.
+◇ Test "saving a shared record without a parent" started.
+◇ Test "saving in an unknown zone" started.
+◇ Test "deleting an unknown record" started.
+◇ Test "delete transaction with the parent before the child" started.
+◇ Test "delete transaction deleting the parent but not the child" started.
+◇ Test "save transaction with the child before the parent" started.
+◇ Test "modifying records beyond the limit fails with limit exceeded" started.
+◇ Test "deleting a record in an unknown zone" started.
+◇ Test "mutating record returned from modifyRecords does not mutate database" started.
+◇ Test "saving a record that was previously deleted" started.
+◇ Test "assets use the temporary directory" started.
+◇ Test "fetching an unknown record fails with unknown item" started.
+◇ Test "outgoing save lookup includes a scoped-out row" started.
+◇ Test "restricted account" started.
+◇ Test "zone deletion removes a scoped-out row" started.
+◇ Test "saving a share with its root record, then saving the share alone" started.
+◇ Test "server modification merges a scoped-out row" started.
+◇ Test "deleting an unknown zone" started.
+◇ Test "server delete removes a scoped-out row" started.
+◇ Test "deleting a share owned by the current user deletes the share and not the associated data" started.
+◇ Test "encrypted data reset re-uploads a scoped-out row" started.
+◇ Test "account temporarily unavailable" started.
+◇ Test "deleting a share not owned by the current user deletes only the share and not the associated records" started.
+◇ Test "batch request failed" started.
+◇ Test "mutating record returned from non-atomic modifyRecords does not mutate database" started.
+◇ Test "fetching records beyond the limit fails with limit exceeded" started.
+◇ Test "deleting the sync engine zone after an encrypted data reset" started.
+◇ Test "deleting the sync engine zone" started.
+◇ Test "account change with the default implementation deletes local data" started.
+◇ Test "a deletion reaches every device, not only the first to fetch" started.
+◇ Test "more changes than one batch holds all reach the cloud in one send" started.
+◇ Test "fetching changes does not mutate database" started.
+◇ Test "adds a column to reminders and reminders lists" started.
+◇ Test "rows written before starting get metadata and are sent once started" started.
+◇ Test "a write, an edit and a delete survive a quit before the engine saved its state" started.
+◇ Test "deleting an owned shared record while stopped deletes it and its share on restart" started.
+◇ Test "a list edited while stopped is updated in CloudKit on restart" started.
+◇ Test "a save that fails is sent again after a relaunch" started.
+◇ Test "stopping and restarting sends changes written while stopped" started.
+◇ Test "an edit made while a save is under way stays unconfirmed" started.
+◇ Test "a write to a received shared record while stopped is sent on restart" started.
+◇ Test "deleting an external shared root record while stopped deletes only the share on restart" started.
+◇ Test "a list deleted while stopped is deleted from CloudKit on restart" started.
+✔ Test "an in-memory database gets a metadatabase of its own in a temporary file" passed after 0.037 seconds.
+✔ Test "a metadatabase made by upstream SQLiteData under other table names gets its own tables" passed after 0.037 seconds.
+✔ Test "all fields keep the change tag" passed after 0.025 seconds.
+✔ Test "the system fields keep the change tag" passed after 0.025 seconds.
+✔ Test "a metadatabase under the earlier names keeps its rows under the new names" passed after 0.037 seconds.
+✔ Suite Representation passed after 0.037 seconds.
+✔ Suite Archive passed after 0.037 seconds.
+✔ Test "records iCloud never confirmed become unconfirmed changes" passed after 0.058 seconds.
+✔ Test "a metadatabase made by GRDB is taken over as it is" passed after 0.058 seconds.
+✔ Test "preserves top-level constraints" passed after 0.046 seconds.
+✔ Test "migrates a primary key named unique" passed after 0.046 seconds.
+✔ Test "recreates indices and triggers" passed after 0.046 seconds.
+✔ Test "adds a primary key with a custom name" passed after 0.046 seconds.
+✔ Test "migrates integer primary keys, foreign keys and missing primary keys to UUIDs" passed after 0.046 seconds.
+✔ Test "preserves comments and newlines" passed after 0.046 seconds.
+✔ Test "preserves the rowid" passed after 0.046 seconds.
+✔ Test "migrates lowercase unquoted schemas" passed after 0.046 seconds.
+✔ Test "rejects a compound primary key" passed after 0.046 seconds.
+✔ Test "rejects a primary key that is already a UUID" passed after 0.046 seconds.
+✔ Suite "Metadatabase Tests" passed after 0.059 seconds.
+✔ Test "preserves column constraints" passed after 0.051 seconds.
+✔ Test "rejects a non-integer primary key" passed after 0.051 seconds.
+✔ Test "drops unique constraints" passed after 0.051 seconds.
+✔ Suite Rekeying passed after 0.064 seconds.
+✔ Suite Migration passed after 0.064 seconds.
+✔ Test "a sync engine for an in-memory database in the preview context" passed after 0.066 seconds.
+✔ Test "a sync engine for a temporary database in the test context" passed after 0.066 seconds.
+✔ Test "invoking isSynchronizing at trigger creation is a precondition failure" passed after 1.608 seconds.
+✔ Test "in-memory URLs are detected" passed after 5.082 seconds.
+✔ Test "an in-memory user database is rejected in the live context" passed after 5.089 seconds.
+✔ Test "rejects a table name containing a colon" passed after 7.997 seconds.
+✔ Test "a fetch observes rows written to a synchronized database" passed after 8.421 seconds.
+✔ Suite "Userland Tests" passed after 8.422 seconds.
+✔ Test "a metadatabase attached for another container is a schema error" passed after 11.030 seconds.
+✔ Test "rejects a foreign key to a table that is not synchronized" passed after 11.677 seconds.
+✔ Test "rejects a foreign key that restricts deletes" passed after 11.677 seconds.
+✔ Test "rejects a uniqueness constraint on a synchronized table" passed after 11.677 seconds.
+✔ Test "rejects a foreign key with no action on delete" passed after 12.116 seconds.
+✔ Test "starts on a database without an attached metadatabase" passed after 12.116 seconds.
+✔ Suite Unattached passed after 12.129 seconds.
+✔ Test "rejects a table that references itself" passed after 12.117 seconds.
+✔ Test "does not validate triggers on tables that are not synchronized" passed after 12.604 seconds.
+✔ Suite Validation passed after 12.618 seconds.
+✔ Test "an in-memory user database attaches the metadatabase" passed after 12.599 seconds.
+✔ Test "a deletion reaches every device, not only the first to fetch" passed after 13.425 seconds.
+✔ Test "in-memory user databases do not share a metadatabase" passed after 13.511 seconds.
+✔ Suite "Sync engine" passed after 13.524 seconds.
+✔ Test "existing data is not uploaded to CloudKit while signed out" passed after 25.271 seconds.
+✔ Suite "Account lifecycle when signed out with existing data" passed after 25.280 seconds.
+✔ Test "orders the synchronized tables so that parents precede their children" passed after 25.802 seconds.
+✔ Suite "Topological table sorting" passed after 25.815 seconds.
+✔ Test "sharing a record of a private table throws" passed after 25.833 seconds.
+✔ Test "sharing a record of an unsynchronized table throws" passed after 25.838 seconds.
+✔ Test "a state stored as an array of numbers still reads back" passed after 25.866 seconds.
+✔ Test "setting up records the schema of every synchronized table" passed after 25.876 seconds.
+✔ Test "a stored state reads back as the same state" passed after 25.877 seconds.
+✔ Test "set up records the record types" passed after 26.063 seconds.
+✔ Test "sharing a record before it is synchronized throws" passed after 26.102 seconds.
+✔ Test "saving a shared record without a parent" passed after 26.137 seconds.
+✔ Test "a large state is stored as about 4 characters per 3 bytes" passed after 26.142 seconds.
+✔ Suite "State serialization" passed after 26.154 seconds.
+✔ Test "an invalid record name is rejected" passed after 26.143 seconds.
+✔ Test "saving a share without its root record" passed after 26.169 seconds.
+✔ Test "deleting an unknown zone" passed after 26.168 seconds.
+✔ Test "assets use the temporary directory" passed after 26.290 seconds.
+✔ Test "mutating record returned from modifyRecords does not mutate database" passed after 26.290 seconds.
+✔ Test "mutating record returned from non-atomic modifyRecords does not mutate database" passed after 26.291 seconds.
+✔ Test "fetching a record in an unknown zone fails with zone not found" passed after 26.292 seconds.
+✔ Test "modifying records beyond the limit fails with limit exceeded" passed after 26.356 seconds.
+✔ Test "fetching an unknown record fails with unknown item" passed after 26.356 seconds.
+✔ Test "insert with a foreign key constraint failure" passed after 26.390 seconds.
+✔ Test "saving in an unknown zone" passed after 26.410 seconds.
+✔ Test "deleting a record in an unknown zone" passed after 26.410 seconds.
+✔ Test "saving a share with its root record, then saving the share alone" passed after 26.413 seconds.
+✔ Test "mutating record returned from shareMetadata does not mutate database" passed after 26.414 seconds.
+✔ Test "save transaction with the child before the parent" passed after 26.441 seconds.
+✔ Test "deleting an unknown record" passed after 26.442 seconds.
+✔ Test "sends changes" passed after 26.499 seconds.
+✔ Test "sends nothing for a record without metadata" passed after 26.526 seconds.
+✔ Test "delete transaction deleting the parent but not the child" passed after 26.609 seconds.
+✔ Test "delete transaction with the parent before the child" passed after 26.643 seconds.
+✔ Test "saving a record that was previously deleted" passed after 26.643 seconds.
+✔ Test "sends nothing for a non-existent table" passed after 26.655 seconds.
+✔ Test "syncing an invalid record ID" passed after 26.897 seconds.
+✔ Test "saves a record" passed after 26.913 seconds.
+✔ Test "ignores an outside record" passed after 26.932 seconds.
+✔ Test "batch request failed" passed after 26.940 seconds.
+✔ Test "records fetched in a cancelled task are stored" passed after 26.990 seconds.
+✔ Test "ignores an outside record with a colon" passed after 26.998 seconds.
+✔ Test "sends nothing for a metadata row with no corresponding record row" passed after 27.020 seconds.
+✔ Test "stores a received asset as bytes" passed after 27.022 seconds.
+✔ Test "receiving a record with a single-field primary key" passed after 27.107 seconds.
+✔ Test basics() passed after 27.132 seconds.
+✔ Test "deleting a share not owned by the current user deletes only the share and not the associated records" passed after 27.172 seconds.
+✔ Test "deleting a share owned by the current user deletes the share and not the associated data" passed after 27.174 seconds.
+✔ Test "sharing while the sync engine is stopped throws" passed after 27.253 seconds.
+✔ Test "no account" passed after 27.257 seconds.
+✔ Test "account temporarily unavailable" passed after 27.257 seconds.
+✔ Test "adds and removes database functions" passed after 27.316 seconds.
+✔ Test "restricted account" passed after 27.322 seconds.
+✔ Test "account not determined" passed after 27.329 seconds.
+✔ Test "fetching records beyond the limit fails with limit exceeded" passed after 27.359 seconds.
+✔ Test "unsharing a record that is not shared throws" passed after 27.412 seconds.
+✔ Test "a rolled-back transaction queues nothing" passed after 27.420 seconds.
+✔ Test "every connection of the database sees the metadata" passed after 27.484 seconds.
+✔ Suite "Attached metadatabase" passed after 27.497 seconds.
+✔ Test "save transaction with a child and no parent" passed after 27.526 seconds.
+✔ Suite "Mock cloud database" passed after 27.539 seconds.
+✔ Test "a cancelled batch leaves its records queued" passed after 27.572 seconds.
+✔ Test "inserting a record into a read-only shared reminders list is rejected" passed after 27.670 seconds.
+✔ Test "a migration updates only the migrated record type" passed after 27.781 seconds.
+✔ Test "installs, drops and reinstalls the synchronization triggers" passed after 27.790 seconds.
+✔ Suite "Trigger generation" passed after 27.802 seconds.
+✔ Test "sharing a non-root record throws" passed after 27.792 seconds.
+✔ Test "setting up again yields the same record types" passed after 27.793 seconds.
+✔ Test "saves a record with a parent" passed after 27.903 seconds.
+✔ Test "sends records created before the sync engine started" passed after 27.917 seconds.
+✔ Suite "New table sync" passed after 27.926 seconds.
+✔ Test "saves a private record" passed after 27.936 seconds.
+✔ Test "a save that fails is sent again after a relaunch" passed after 27.924 seconds.
+✔ Test "shares a record" passed after 28.036 seconds.
+✔ Test "synchronizes an asset received before its parent record" passed after 28.116 seconds.
+✔ Test "a batch asked for while a write is open loses nothing and the change is sent after the commit" passed after 28.120 seconds.
+✔ Test "records whose write failed once are applied at the next fetch event" passed after 28.144 seconds.
+✔ Test "accepts a share" passed after 28.154 seconds.
+✔ Test "account change calls the delegate" passed after 28.161 seconds.
+✔ Suite "Sync engine delegate" passed after 28.173 seconds.
+✔ Test "joining a table to its metadata" passed after 28.212 seconds.
+✔ Test "keeps the freshest of two received assets" passed after 28.224 seconds.
+✔ Test "deletes a record in an externally shared record" passed after 28.225 seconds.
+✔ Test "editing a reminder in a read-only shared reminders list is rejected" passed after 28.289 seconds.
+✔ Test "deleting a reminder in a read-only shared reminders list is rejected" passed after 28.367 seconds.
+✔ Test "the old schema updates a record from the new schema" passed after 28.373 seconds.
+✔ Test "outgoing save lookup includes a scoped-out row" passed after 28.373 seconds.
+✔ Test "CloudKit sending a non-existent table" passed after 28.380 seconds.
+✔ Test "creating a tag locally, then the same tag remotely" passed after 28.395 seconds.
+✔ Test "editing a record received from CloudKit" passed after 28.405 seconds.
+✔ Test "a rollback to a savepoint queues only what was kept" passed after 28.472 seconds.
+✔ Test "remote server record update with an old record" passed after 28.482 seconds.
+✔ Test "deferred callback skips the deletion of a re-saved record" passed after 28.483 seconds.
+✔ Test "remote server record update" passed after 28.502 seconds.
+✔ Test "remote server record deleted" passed after 28.506 seconds.
+✔ Test "accepts a share and creates a child record" passed after 28.517 seconds.
+✔ Test "tearing down erases the metadata" passed after 28.519 seconds.
+✔ Test "records of private tables are not shared" passed after 28.534 seconds.
+✔ Test "creates a record in an externally shared record" passed after 28.537 seconds.
+✔ Test "the new schema updates a record from the old schema" passed after 28.537 seconds.
+✔ Test "adding a nullable column keeps null when a new device syncs a null color" passed after 28.547 seconds.
+✔ Test "remote edit of an existing row passes a sync-aware append-only trigger" passed after 28.546 seconds.
+✔ Test "tears down and sets up again" passed after 28.550 seconds.
+✔ Test "adding a column syncs old records to the new schema" passed after 28.561 seconds.
+✔ Test "adding a nullable column syncs old records to the new schema" passed after 28.563 seconds.
+✔ Test "adding a nullable column uses the default when an old device syncs a missing color" passed after 28.578 seconds.
+✔ Test "a new table keeps a local edit that iCloud has not confirmed" passed after 28.599 seconds.
+✔ Test "syncs a new table" passed after 28.609 seconds.
+✔ Test "deferred callback delivers the latest records" passed after 28.610 seconds.
+✔ Suite "Modify records callback" passed after 28.623 seconds.
+✔ Test "receives a child record before its parent, then the child and parent together" passed after 28.617 seconds.
+✔ Test "a reinsert that is rolled back leaves the delete" passed after 28.616 seconds.
+✔ Test "zone deletion removes a scoped-out row" passed after 28.633 seconds.
+✔ Test "shares a record twice" passed after 28.656 seconds.
+✔ Test "stores a received asset over existing local bytes" passed after 28.678 seconds.
+✔ Test "no further send starts after the engine stops" passed after 28.676 seconds.
+✔ Test "account change with the default implementation deletes local data" passed after 28.676 seconds.
+✔ Suite "Sync engine delegate default implementation" passed after 28.690 seconds.
+✔ Test "generated columns" passed after 28.698 seconds.
+✔ Test "a server record that holds only the swiftsqlite_icloud times is applied" passed after 28.706 seconds.
+✔ Suite "Legacy modification key" passed after 28.718 seconds.
+✔ Test "an edit made while a save is under way stays unconfirmed" passed after 28.701 seconds.
+✔ Test "observes the shared state of metadata through the generated column" passed after 28.720 seconds.
+✔ Test "observes the shared state of metadata" passed after 28.720 seconds.
+✔ Suite "Sync metadata observation" passed after 28.732 seconds.
+✔ Test "server modification merges a scoped-out row" passed after 28.719 seconds.
+✔ Test "signing in uploads local records and skips records already in CloudKit" passed after 28.749 seconds.
+✔ Test "a record with the same date as the stored one replaces it" passed after 28.751 seconds.
+✔ Test "receives a share before its root record" passed after 28.764 seconds.
+✔ Test "server delete removes a scoped-out row" passed after 28.774 seconds.
+✔ Test "a fetched record keeps the local bytes" passed after 28.783 seconds.
+✔ Test "a fetched record keeps the local bytes" passed after 28.781 seconds.
+✔ Test "signing in uploads local records to CloudKit" passed after 28.781 seconds.
+✔ Suite "Account lifecycle when signed out" passed after 28.795 seconds.
+✔ Test "records with multiple foreign keys have no parent record" passed after 28.786 seconds.
+✔ Test "rows written before starting get metadata and are sent once started" passed after 28.788 seconds.
+✔ Suite "Not started immediately" passed after 28.805 seconds.
+✔ Test "shares a parent created before its child" passed after 28.806 seconds.
+✔ Test "sharee creates multiple child records" passed after 28.822 seconds.
+✔ Test "deletions whose write failed once are applied at the next fetch event" passed after 28.822 seconds.
+✔ Test "creating a record when local has permission but CloudKit does not" passed after 28.856 seconds.
+✔ Test "records of private tables stay in the private database" passed after 28.861 seconds.
+✔ Test "uploads bytes as an asset and re-uploads them when they change" passed after 28.864 seconds.
+✔ Suite "Asset synchronization" passed after 28.873 seconds.
+✔ Test "a row deleted and inserted again in one transaction is saved" passed after 28.880 seconds.
+✔ Test "editing a record when local has permission but CloudKit does not" passed after 28.886 seconds.
+✔ Suite "Sharing permissions" passed after 28.898 seconds.
+✔ Test "shares, unshares and shares a record again" passed after 28.912 seconds.
+✔ Test "an update is never sent with its old values" passed after 28.932 seconds.
+✔ Suite Commits passed after 28.941 seconds.
+✔ Test "changes the parent relationship to an unknown record" passed after 28.931 seconds.
+✔ Test "synchronizes a child record received before its parent" passed after 28.933 seconds.
+✔ Test "adds an asset column to reminders lists" passed after 28.931 seconds.
+✔ Test "receiving the deletion of a root shared record the current user does not own deletes the zone" passed after 28.935 seconds.
+✔ Test "a list edited while stopped is updated in CloudKit on restart" passed after 28.926 seconds.
+✔ Test "fetching changes does not mutate database" passed after 28.937 seconds.
+✔ Suite "Mock sync engine" passed after 28.953 seconds.
+✔ Test "a row deleted and inserted again in a later transaction is saved" passed after 28.942 seconds.
+✔ Test "receiving new records from CloudKit with the child before the parent" passed after 28.945 seconds.
+✔ Test "encrypted data reset re-uploads a scoped-out row" passed after 28.948 seconds.
+✔ Suite "Scoped table synchronization" passed after 28.963 seconds.
+✔ Test "a list deleted while stopped is deleted from CloudKit on restart" passed after 28.950 seconds.
+✔ Test "deletes a share" passed after 28.961 seconds.
+✔ Test "signing out clears the user database and the metadatabase" passed after 28.983 seconds.
+✔ Test "a shared record created while soft signed out is uploaded with its metadata on sign in" passed after 28.992 seconds.
+✔ Suite "Account lifecycle" passed after 29.001 seconds.
+✔ Test "remote server sends a record with no changes" passed after 28.993 seconds.
+✔ Test "the parent record name updates after moving a reminder to a different list" passed after 29.006 seconds.
+✔ Test "deleting a root shared record the current user owns deletes the share and its records" passed after 29.011 seconds.
+✔ Test "a record that iCloud refuses again with nothing saved asks for one further send only" passed after 29.022 seconds.
+✔ Test "remote creates records A, B and C, local receives A and C, remote deletes B and C" passed after 29.029 seconds.
+✔ Test "a new table whose setup stopped halfway is registered and queued once" passed after 29.029 seconds.
+✔ Test "stopping and restarting sends changes written while stopped" passed after 29.028 seconds.
+✔ Test "inserts, updates and deletes" passed after 29.040 seconds.
+✔ Test "editing between the batch and the sent record zone changes" passed after 29.051 seconds.
+✔ Suite "Next record zone change batch" passed after 29.060 seconds.
+✔ Test "creating a tag remotely, then the same tag locally" passed after 29.065 seconds.
+✔ Test "deleting a list the remote adds a reminder to is rejected when remote changes arrive first" passed after 29.073 seconds.
+✔ Test "deleting a list the remote adds a reminder to is rejected when local changes are sent first" passed after 29.075 seconds.
+✔ Test "merge when the server and the client edit different fields" passed after 29.114 seconds.
+✔ Test "a row inserted again after its delete was sent and before it was confirmed is saved" passed after 29.143 seconds.
+✔ Test "saves extra fields to the sync metadata" passed after 29.153 seconds.
+✔ Test "merge when the server record was edited after the client but processed before the client" passed after 29.155 seconds.
+✔ Test "merge when the server record was edited and processed before the client" passed after 29.182 seconds.
+✔ Test "deleting a root shared record the current user does not own does not cascade to child records" passed after 29.188 seconds.
+✔ Test "a send that iCloud refuses as changed is followed by a send that saves the merged record" passed after 29.190 seconds.
+✔ Suite Resends passed after 29.202 seconds.
+✔ Test "deleting multiple records" passed after 29.192 seconds.
+✔ Test "a write, an edit and a delete survive a quit before the engine saved its state" passed after 29.187 seconds.
+✔ Test "running with the new schema when the old schema saves a record and the new schema updates it" passed after 29.206 seconds.
+✔ Test "merge with nullable fields" passed after 29.213 seconds.
+✔ Test "a refused save keeps the local bytes" passed after 29.237 seconds.
+✔ Suite "Unreadable asset in a nullable column" passed after 29.247 seconds.
+✔ Test "a refused save keeps the local bytes" passed after 29.235 seconds.
+✔ Suite "Unreadable asset in a NOT NULL column" passed after 29.247 seconds.
+✔ Test "deleting the sync engine zone" passed after 29.288 seconds.
+✔ Test "deleting an external shared root record while stopped deletes only the share on restart" passed after 29.284 seconds.
+✔ Test "deleting a root shared record the current user does not own deletes only the share" passed after 29.295 seconds.
+✔ Test "a row inserted again under a new parent is saved under it" passed after 29.310 seconds.
+✔ Suite Reinserts passed after 29.323 seconds.
+✔ Test "deleting an owned shared record while stopped deletes it and its share on restart" passed after 29.307 seconds.
+✔ Test "an edit conflict and a deleted record" passed after 29.327 seconds.
+✔ Test "remote change of the parent relationship" passed after 29.325 seconds.
+✔ Test "receives a child, relaunches, then receives the parent" passed after 29.336 seconds.
+✔ Test "cascading deletes" passed after 29.342 seconds.
+✔ Test "an edit conflict and a new record" passed after 29.349 seconds.
+✔ Suite "Atomic zone changes" passed after 29.359 seconds.
+✔ Test "renaming a primary key" passed after 29.352 seconds.
+✔ Suite "SQLite.Fetch record zone changes" passed after 29.364 seconds.
+✔ Test "moves a child record from a shared parent to a private parent" passed after 29.373 seconds.
+✔ Test "merge when the server record was edited before the client but processed after the client" passed after 29.389 seconds.
+✔ Test "changes the parent relationship remotely then locally" passed after 29.396 seconds.
+✔ Test "an older record fetched after a newer one changes nothing" passed after 29.397 seconds.
+✔ Suite "Fetch order" passed after 29.409 seconds.
+✔ Test "adds an asset column to reminders lists and redownloads the assets" passed after 29.414 seconds.
+✔ Test "moving a reminder to a list the remote deletes deletes the reminder" passed after 29.420 seconds.
+✔ Test "merge when the client record was updated before the server record" passed after 29.426 seconds.
+✔ Test "moving a child to a parent the remote deletes sets the reference to null" passed after 29.437 seconds.
+✔ Test "a table added by a migration syncs once it is passed to the sync engine" passed after 29.436 seconds.
+✔ Suite "Record types" passed after 29.448 seconds.
+✔ Test "merge when the server record was updated before the client record" passed after 29.440 seconds.
+✔ Suite "Merge conflicts" passed after 29.452 seconds.
+✔ Test "adds a column to reminders and reminders lists" passed after 29.445 seconds.
+✔ Suite "Schema changes" passed after 29.458 seconds.
+✔ Test "a write to a received shared record while stopped is sent on restart" passed after 29.438 seconds.
+✔ Suite "Immediately started" passed after 29.455 seconds.
+✔ Suite "Sync engine lifecycle" passed after 29.458 seconds.
+✔ Test "moving a child to a parent the remote deletes sets the reference to its default" passed after 29.468 seconds.
+✔ Suite "Reference violations" passed after 29.477 seconds.
+✔ Test "changes the parent relationship remotely first and locally second, sends the batch, then receives from CloudKit" passed after 29.467 seconds.
+✔ Test "moves a child record from a private parent to a shared parent" passed after 29.473 seconds.
+✔ Test "moves a child record from a private parent to a shared parent receiving the delete before the save" passed after 29.486 seconds.
+✔ Test "metadata fields" passed after 29.490 seconds.
+✔ Suite "Sync metadata" passed after 29.502 seconds.
+✔ Test "moves a child record from a private parent to a shared parent while the sync engine is stopped" passed after 29.494 seconds.
+✔ Test "moves a child record from a private parent to a shared parent receiving the save before the delete" passed after 29.497 seconds.
+✔ Suite Sharing passed after 29.508 seconds.
+✔ Test "changes sync automatically in previews" passed after 29.495 seconds.
+✔ Test "deleting the sync engine zone after an encrypted data reset" passed after 29.508 seconds.
+✔ Suite "Fetched database changes" passed after 29.522 seconds.
+✔ Test "deleting in a preview" passed after 29.798 seconds.
+✔ Suite Previews passed after 29.811 seconds.
+✔ Test "more changes than one batch holds all reach the cloud in one send" passed after 30.422 seconds.
+✔ Suite Devices passed after 30.436 seconds.
+✔ Suite Mock passed after 30.447 seconds.
+✔ Suite Engine passed after 30.447 seconds.
+✔ Suite Sync passed after 30.447 seconds.
+✔ Suite SQLite passed after 30.447 seconds.
+✔ Test "batches associations" passed after 36.110 seconds.
+✔ Suite "Foreign key constraints" passed after 36.122 seconds.
+✔ Test "cascading deletion order" passed after 38.188 seconds.
+✔ Suite "CloudKit synchronization" passed after 38.201 seconds.
+✔ Suite Fixture passed after 38.212 seconds.
+✔ Suite Engine passed after 38.212 seconds.
+✔ Suite Sync passed after 38.213 seconds.
+✔ Suite SQLite passed after 38.214 seconds.
+✔ Test run with 245 tests in 58 suites passed after 38.214 seconds.
