@@ -1,0 +1,19 @@
+===== SUMMARY (pkg rule-codes/sqlite@verify-3558, exit 1) =====
+rule-codes/sqlite 7c192f0
+----- failed expectations -----
+----- error lines -----
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite CloudKit/Internal/UnreadAsset.swift:23:70: error: type 'UnreadAsset' does not conform to protocol 'SQL.Table'
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite CloudKit/Internal/UnreadAsset.swift:31:85: error: type 'UnreadAsset' does not conform to protocol 'SQL.Table'
+error: Build failed
+error: SwiftCompile normal arm64 failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: fatalError
+macro expansion @Table:17:44: error: type 'UnreadAsset.Definition.QueryValue' (aka 'UnreadAsset') does not conform to protocol 'SQL.Table'
+macro expansion @Table:1:28: error: type 'UnreadAsset.Definition' does not conform to protocol 'SQL.Definition'
+macro expansion @Table:1:28: error: type 'UnreadAsset.Definition.QueryValue' (aka 'UnreadAsset') does not conform to protocol 'SQL.Table'
+macro expansion @Table:30:28: error: type 'UnreadAsset.Selection' does not conform to protocol 'SQL.Selection'
+macro expansion @Table:30:28: error: type 'UnreadAsset.Selection.QueryValue' (aka 'UnreadAsset') does not conform to protocol 'SQL.Table'
+macro expansion @Table:3:62: error: type 'UnreadAsset.Definition.QueryValue' (aka 'UnreadAsset') does not conform to protocol 'SQL.Table'
+macro expansion @Table:4:60: error: type 'UnreadAsset.Definition.QueryValue' (aka 'UnreadAsset') does not conform to protocol 'SQL.Table'
+macro expansion @Table:5:61: error: type 'UnreadAsset.Definition.QueryValue' (aka 'UnreadAsset') does not conform to protocol 'SQL.Table'
+macro expansion @Table:6:61: error: type 'UnreadAsset.Definition.QueryValue' (aka 'UnreadAsset') does not conform to protocol 'SQL.Table'
+macro expansion @Table:8:39: error: type 'UnreadAsset.Definition.QueryValue' (aka 'UnreadAsset') does not conform to protocol 'SQL.Table'

@@ -1,0 +1,399 @@
+[5292 / 5560] Memory Mapping
+[5293 / 5564] Memory Mapping
+[5306 / 5564] Kernel System
+[5308 / 5568] Kernel System
+[5310 / 5568] Memory Mapping
+[5311 / 5568] Memory Mapping
+[5312 / 5568] Memory Mapping
+[5315 / 5568] Memory Mapping
+[5328 / 5568] Kernel System
+[5330 / 5568] Kernel System
+[5330 / 5568] Memory Mapping
+[5336 / 5571] SQLite SQL-product
+[5340 / 5583] Kernel Event
+[5340 / 5583] SQLite SQL-product
+[5343 / 5583] Kernel File
+[5357 / 5583] Environment
+[5362 / 5583] Kernel Event
+[5363 / 5583] Kernel File-product
+[5366 / 5583] Kernel File
+[5366 / 5583] Kernel File-product
+[5368 / 5583]
+[5370 / 5585] Console
+[5370 / 5585] Kernel
+[5373 / 5594] Kernel
+[5379 / 5594] Kernel Thread
+[5383 / 5594] Kernel Loader
+[5393 / 5594] Console
+[5396 / 5594] Kernel Thread
+[5398 / 5595] Synchronizer
+[5402 / 5595] Synchronizer
+[5404 / 5595] Synchronizer
+[5406 / 5596] Kernel Terminal
+[5408 / 5596] Environment Test
+[5412 / 5604] Kernel Completion
+[5413 / 5604] Environment Test
+[5425 / 5604] Kernel Completion-product
+[5427 / 5604] Environment Test
+[5428 / 5604] Kernel Completion
+[5429 / 5604] Environment Test
+[5433 / 5605]
+[5434 / 5606] Environment Test Apple
+[5436 / 5608] Thread
+[5438 / 5613] Thread
+[5440 / 5613] Environment Test Apple
+[5441 / 5613] Environment Test Apple
+[5452 / 5613] Thread-product
+[5453 / 5613] Thread-product
+[5455 / 5613]
+[5457 / 5615] File System
+[5457 / 5615] Environment Test Apple
+[5459 / 5626]
+[5462 / 5633]
+[5464 / 5633]
+[5465 / 5633]
+[5469 / 5633] Thread
+[5476 / 5633] SQLite
+[5483 / 5633] SQLite-product
+[5484 / 5633] SQLite-product
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite/Observation/SQLite.Observed.Store.swift:179:37: warning: capture of non-Sendable type 'Compared.Type' in an isolated closure [#SendableMetatypes]
+177 |             { old, new in
+178 |                 guard case .success(let old) = old, case .success(let new) = new else { return false }
+179 |                 guard let old = old as? Compared, let new = new as? Compared else { return false }
+    |                                     `- warning: capture of non-Sendable type 'Compared.Type' in an isolated closure [#SendableMetatypes]
+180 |                 return old == new
+181 |             }
+
+[#SendableMetatypes]: <https://docs.swift.org/compiler/documentation/diagnostics/sendable-metatypes>
+[5485 / 5633] SQLite Test
+[5486 / 5633] File System-product
+[5487 / 5633] File System-product
+[5488 / 5633] Test Runner
+[5489 / 5633] Test Runner
+[5492 / 5633]
+[5493 / 5635] SQLite Test
+[5495 / 5639] SQLite Test Support
+[5496 / 5639] SQLite SwiftUI
+[5497 / 5644] Test Runner
+[5498 / 5647] SQLite Test
+[5499 / 5651] SQLite Test Support
+[5500 / 5651] SQLite Test
+[5513 / 5651] SQLite CloudKit
+[5514 / 5651] Test Runner
+[5521 / 5694]
+[5526 / 5701]
+[5529 / 5701]
+[5533 / 5701]
+[5535 / 5701]
+[5537 / 5701]
+[5538 / 5701]
+[5540 / 5701]
+[5542 / 5701]
+[5544 / 5701]
+[5547 / 5701]
+[5548 / 5701]
+[5550 / 5701]
+[5553 / 5701] SQLite CloudKit
+[5556 / 5701]
+[5558 / 5701]
+[5560 / 5701] Test Runner
+[5561 / 5701] SQLite File System Integration
+[5563 / 5701] SQLite File System Integration
+[5564 / 5701] SQLite SwiftUI
+[5570 / 5701] SQLite File System Integration
+[5571 / 5701] SQLite SwiftUI
+[5576 / 5701] SQLite SwiftUI
+[5577 / 5701] Test Runner
+[5578 / 5701] Test Apple Testing Bridge
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite Test/Snapshot.Strategy where Output is Swift.String.swift:16:29: warning: capture of non-Sendable type 'Input.Type' in an isolated closure [#SendableMetatypes]
+14 |         .rows(
+15 |             { (statement: Input) throws(ISO.`9075`.Error) in
+16 |                 let query = statement.query
+   |                             `- warning: capture of non-Sendable type 'Input.Type' in an isolated closure [#SendableMetatypes]
+17 |                 return try database.read { (connection: borrowing SQLite.Connection) throws(ISO.`9075`.Error) in
+18 |                     Carried(try SQL.Expression(query, as: (repeat each V).self).fetch.all(connection))
+
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite Test/Snapshot.Strategy where Output is Swift.String.swift:33:29: warning: capture of non-Sendable type 'Input.Type' in an isolated closure [#SendableMetatypes]
+31 |         .rows(
+32 |             { (statement: Input) throws(ISO.`9075`.Error) in
+33 |                 let query = statement.query
+   |                             `- warning: capture of non-Sendable type 'Input.Type' in an isolated closure [#SendableMetatypes]
+34 |                 do throws(ISO.`9075`.Failure<ISO.`9075`.Error>) {
+35 |                     return try database.write(onCaller: {
+
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite Test/Snapshot.Strategy where Output is Swift.String.swift:54:29: warning: capture of non-Sendable type 'Input.Type' in an isolated closure [#SendableMetatypes]
+52 |         .rows(
+53 |             { (statement: Input) throws(ISO.`9075`.Error) in
+54 |                 let query = statement.star().query
+   |                             `- warning: capture of non-Sendable type 'Input.Type' in an isolated closure [#SendableMetatypes]
+55 |                 return try database.read { (connection: borrowing SQLite.Connection) throws(ISO.`9075`.Error) in
+56 |                     Carried(try SQL.Expression(query, as: (Input.From, repeat each J).self).fetch.all(connection))
+
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite Test/Snapshot.Strategy where Output is Swift.String.swift:70:29: warning: capture of non-Sendable type 'Input.Type' in an isolated closure [#SendableMetatypes]
+68 |         .rows(
+69 |             { (statement: Input) throws(ISO.`9075`.Error) in
+70 |                 let query = statement.star().query
+   |                             `- warning: capture of non-Sendable type 'Input.Type' in an isolated closure [#SendableMetatypes]
+71 |                 do throws(ISO.`9075`.Failure<ISO.`9075`.Error>) {
+72 |                     return try database.write(onCaller: {
+
+[#SendableMetatypes]: <https://docs.swift.org/compiler/documentation/diagnostics/sendable-metatypes>
+[5579 / 5701] SQLite Test Support
+[5580 / 5701] SQLite Test
+[5580 / 5701] SQLite Test-product
+[5583 / 5701] SQLite Test Support
+error: SwiftCompile normal arm64 failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+    
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite CloudKit/Internal/UnreadAsset.swift:12:13: error: 'field' is a member of every table and column; give the column another Swift name and keep its SQL name with @Column("field") (from macro 'Table')
+10 |             package let zone: String
+11 |             package let owner: String
+12 |             package let field: String
+   |             `- error: 'field' is a member of every table and column; give the column another Swift name and keep its SQL name with @Column("field") (from macro 'Table')
+13 |         }
+14 | 
+
+macro expansion @Table:3:62: error: type 'UnreadAsset.Definition.QueryValue' (aka 'UnreadAsset') does not conform to protocol 'SQL.Table'
+`- /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite CloudKit/Internal/UnreadAsset.swift:13:9: note: expanded code originates here
+ 5 |         import SQL_Macros
+ 6 | 
+ 7 |         @Table("rulecodes_icloud_unreadAssets")
+   |         `- note: in expansion of macro 'Table' on struct 'UnreadAsset' here
+ 8 |         package struct UnreadAsset: Equatable {
+ 9 |             package let record: String
+   :
+11 |             package let owner: String
+12 |             package let field: String
+13 |         }
+   +--- macro expansion @Table -----------------------------------------
+   | 1 | package nonisolated struct Definition: SQL::SQL.Definition {
+   | 2 |     package typealias QueryValue = UnreadAsset
+   | 3 |     @SQL_Macros::_ColumnDefinition package var record = SQL::_TableColumn<QueryValue, String>.for("record", keyPath: \QueryValue.record)
+   |   |                                                              `- error: type 'UnreadAsset.Definition.QueryValue' (aka 'UnreadAsset') does not conform to protocol 'SQL.Table'
+   | 4 |     @SQL_Macros::_ColumnDefinition package var zone = SQL::_TableColumn<QueryValue, String>.for("zone", keyPath: \QueryValue.zone)
+   | 5 |     @SQL_Macros::_ColumnDefinition package var owner = SQL::_TableColumn<QueryValue, String>.for("owner", keyPath: \QueryValue.owner)
+   +--------------------------------------------------------------------
+14 | 
+15 |         extension UnreadAsset {
+
+macro expansion @Table:4:60: error: type 'UnreadAsset.Definition.QueryValue' (aka 'UnreadAsset') does not conform to protocol 'SQL.Table'
+`- /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite CloudKit/Internal/UnreadAsset.swift:13:9: note: expanded code originates here
+ 5 |         import SQL_Macros
+ 6 | 
+ 7 |         @Table("rulecodes_icloud_unreadAssets")
+   |         `- note: in expansion of macro 'Table' on struct 'UnreadAsset' here
+ 8 |         package struct UnreadAsset: Equatable {
+ 9 |             package let record: String
+   :
+11 |             package let owner: String
+12 |             package let field: String
+13 |         }
+   +--- macro expansion @Table -----------------------------------------
+   | 2 |     package typealias QueryValue = UnreadAsset
+   | 3 |     @SQL_Macros::_ColumnDefinition package var record = SQL::_TableColumn<QueryValue, String>.for("record", keyPath: \QueryValue.record)
+   | 4 |     @SQL_Macros::_ColumnDefinition package var zone = SQL::_TableColumn<QueryValue, String>.for("zone", keyPath: \QueryValue.zone)
+   |   |                                                            `- error: type 'UnreadAsset.Definition.QueryValue' (aka 'UnreadAsset') does not conform to protocol 'SQL.Table'
+   | 5 |     @SQL_Macros::_ColumnDefinition package var owner = SQL::_TableColumn<QueryValue, String>.for("owner", keyPath: \QueryValue.owner)
+   | 6 |     @SQL_Macros::_ColumnDefinition package var field = SQL::_TableColumn<QueryValue, String>.for("field", keyPath: \QueryValue.field)
+   +--------------------------------------------------------------------
+14 | 
+15 |         extension UnreadAsset {
+
+macro expansion @Table:5:61: error: type 'UnreadAsset.Definition.QueryValue' (aka 'UnreadAsset') does not conform to protocol 'SQL.Table'
+`- /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite CloudKit/Internal/UnreadAsset.swift:13:9: note: expanded code originates here
+ 5 |         import SQL_Macros
+ 6 | 
+ 7 |         @Table("rulecodes_icloud_unreadAssets")
+   |         `- note: in expansion of macro 'Table' on struct 'UnreadAsset' here
+ 8 |         package struct UnreadAsset: Equatable {
+ 9 |             package let record: String
+   :
+11 |             package let owner: String
+12 |             package let field: String
+13 |         }
+   +--- macro expansion @Table -----------------------------------------
+   | 3 |     @SQL_Macros::_ColumnDefinition package var record = SQL::_TableColumn<QueryValue, String>.for("record", keyPath: \QueryValue.record)
+   | 4 |     @SQL_Macros::_ColumnDefinition package var zone = SQL::_TableColumn<QueryValue, String>.for("zone", keyPath: \QueryValue.zone)
+   | 5 |     @SQL_Macros::_ColumnDefinition package var owner = SQL::_TableColumn<QueryValue, String>.for("owner", keyPath: \QueryValue.owner)
+   |   |                                                             `- error: type 'UnreadAsset.Definition.QueryValue' (aka 'UnreadAsset') does not conform to protocol 'SQL.Table'
+   | 6 |     @SQL_Macros::_ColumnDefinition package var field = SQL::_TableColumn<QueryValue, String>.for("field", keyPath: \QueryValue.field)
+   | 7 |     @_optimize(none)
+   +--------------------------------------------------------------------
+14 | 
+15 |         extension UnreadAsset {
+
+macro expansion @Table:6:61: error: type 'UnreadAsset.Definition.QueryValue' (aka 'UnreadAsset') does not conform to protocol 'SQL.Table'
+`- /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite CloudKit/Internal/UnreadAsset.swift:13:9: note: expanded code originates here
+ 5 |         import SQL_Macros
+ 6 | 
+ 7 |         @Table("rulecodes_icloud_unreadAssets")
+   |         `- note: in expansion of macro 'Table' on struct 'UnreadAsset' here
+ 8 |         package struct UnreadAsset: Equatable {
+ 9 |             package let record: String
+   :
+11 |             package let owner: String
+12 |             package let field: String
+13 |         }
+   +--- macro expansion @Table -----------------------------------------
+   | 4 |     @SQL_Macros::_ColumnDefinition package var zone = SQL::_TableColumn<QueryValue, String>.for("zone", keyPath: \QueryValue.zone)
+   | 5 |     @SQL_Macros::_ColumnDefinition package var owner = SQL::_TableColumn<QueryValue, String>.for("owner", keyPath: \QueryValue.owner)
+   | 6 |     @SQL_Macros::_ColumnDefinition package var field = SQL::_TableColumn<QueryValue, String>.for("field", keyPath: \QueryValue.field)
+   |   |                                                             `- error: type 'UnreadAsset.Definition.QueryValue' (aka 'UnreadAsset') does not conform to protocol 'SQL.Table'
+   | 7 |     @_optimize(none)
+   | 8 |     package static var all: [SQL::SQL.Column<QueryValue>] {
+   +--------------------------------------------------------------------
+14 | 
+15 |         extension UnreadAsset {
+
+macro expansion @Table:8:39: error: type 'UnreadAsset.Definition.QueryValue' (aka 'UnreadAsset') does not conform to protocol 'SQL.Table'
+`- /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite CloudKit/Internal/UnreadAsset.swift:13:9: note: expanded code originates here
+ 5 |         import SQL_Macros
+ 6 | 
+ 7 |         @Table("rulecodes_icloud_unreadAssets")
+   |         `- note: in expansion of macro 'Table' on struct 'UnreadAsset' here
+ 8 |         package struct UnreadAsset: Equatable {
+ 9 |             package let record: String
+   :
+11 |             package let owner: String
+12 |             package let field: String
+13 |         }
+   +--- macro expansion @Table -----------------------------------------
+   | 6 |     @SQL_Macros::_ColumnDefinition package var field = SQL::_TableColumn<QueryValue, String>.for("field", keyPath: \QueryValue.field)
+   | 7 |     @_optimize(none)
+   | 8 |     package static var all: [SQL::SQL.Column<QueryValue>] {
+   |   |                                       `- error: type 'UnreadAsset.Definition.QueryValue' (aka 'UnreadAsset') does not conform to protocol 'SQL.Table'
+   | 9 |         var all: [SQL::SQL.Column<QueryValue>] = []
+   |10 |         all.append(contentsOf: QueryValue.columns.record._columns)
+   +--------------------------------------------------------------------
+14 | 
+15 |         extension UnreadAsset {
+
+macro expansion @Table:17:44: error: type 'UnreadAsset.Definition.QueryValue' (aka 'UnreadAsset') does not conform to protocol 'SQL.Table'
+`- /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite CloudKit/Internal/UnreadAsset.swift:13:9: note: expanded code originates here
+ 5 |         import SQL_Macros
+ 6 | 
+ 7 |         @Table("rulecodes_icloud_unreadAssets")
+   |         `- note: in expansion of macro 'Table' on struct 'UnreadAsset' here
+ 8 |         package struct UnreadAsset: Equatable {
+ 9 |             package let record: String
+   :
+11 |             package let owner: String
+12 |             package let field: String
+13 |         }
+   +--- macro expansion @Table -----------------------------------------
+   |15 |     }
+   |16 |     @_optimize(none)
+   |17 |     package static var writable: [SQL::SQL.Column<QueryValue>] {
+   |   |                                            `- error: type 'UnreadAsset.Definition.QueryValue' (aka 'UnreadAsset') does not conform to protocol 'SQL.Table'
+   |18 |         var writable: [SQL::SQL.Column<QueryValue>] = []
+   |19 |         writable.append(contentsOf: QueryValue.columns.record._writableColumns)
+   +--------------------------------------------------------------------
+14 | 
+15 |         extension UnreadAsset {
+
+macro expansion @Table:1:28: error: type 'UnreadAsset.Definition' does not conform to protocol 'SQL.Definition'
+`- /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite CloudKit/Internal/UnreadAsset.swift:13:9: note: expanded code originates here
+ 5 |         import SQL_Macros
+ 6 | 
+ 7 |         @Table("rulecodes_icloud_unreadAssets")
+   |         `- note: in expansion of macro 'Table' on struct 'UnreadAsset' here
+ 8 |         package struct UnreadAsset: Equatable {
+ 9 |             package let record: String
+   :
+11 |             package let owner: String
+12 |             package let field: String
+13 |         }
+   +--- macro expansion @Table -----------------------------------------
+   | 1 | package nonisolated struct Definition: SQL::SQL.Definition {
+   |   |                            `- error: type 'UnreadAsset.Definition' does not conform to protocol 'SQL.Definition'
+   | 2 |     package typealias QueryValue = UnreadAsset
+   | 3 |     @SQL_Macros::_ColumnDefinition package var record = SQL::_TableColumn<QueryValue, String>.for("record", keyPath: \QueryValue.record)
+   +--------------------------------------------------------------------
+14 | 
+15 |         extension UnreadAsset {
+
+macro expansion @Table:1:28: error: type 'UnreadAsset.Definition.QueryValue' (aka 'UnreadAsset') does not conform to protocol 'SQL.Table'
+`- /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite CloudKit/Internal/UnreadAsset.swift:13:9: note: expanded code originates here
+ 5 |         import SQL_Macros
+ 6 | 
+ 7 |         @Table("rulecodes_icloud_unreadAssets")
+   |         `- note: in expansion of macro 'Table' on struct 'UnreadAsset' here
+ 8 |         package struct UnreadAsset: Equatable {
+ 9 |             package let record: String
+   :
+11 |             package let owner: String
+12 |             package let field: String
+13 |         }
+   +--- macro expansion @Table -----------------------------------------
+   | 1 | package nonisolated struct Definition: SQL::SQL.Definition {
+   |   |                            `- error: type 'UnreadAsset.Definition.QueryValue' (aka 'UnreadAsset') does not conform to protocol 'SQL.Table'
+   | 2 |     package typealias QueryValue = UnreadAsset
+   | 3 |     @SQL_Macros::_ColumnDefinition package var record = SQL::_TableColumn<QueryValue, String>.for("record", keyPath: \QueryValue.record)
+   +--------------------------------------------------------------------
+14 | 
+15 |         extension UnreadAsset {
+
+macro expansion @Table:30:28: error: type 'UnreadAsset.Selection' does not conform to protocol 'SQL.Selection'
+`- /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite CloudKit/Internal/UnreadAsset.swift:13:9: note: expanded code originates here
+ 5 |         import SQL_Macros
+ 6 | 
+ 7 |         @Table("rulecodes_icloud_unreadAssets")
+   |         `- note: in expansion of macro 'Table' on struct 'UnreadAsset' here
+ 8 |         package struct UnreadAsset: Equatable {
+ 9 |             package let record: String
+   :
+11 |             package let owner: String
+12 |             package let field: String
+13 |         }
+   +--- macro expansion @Table -----------------------------------------
+   |28 | }
+   |29 | 
+   |30 | package nonisolated struct Selection: SQL::SQL.Selection {
+   |   |                            `- error: type 'UnreadAsset.Selection' does not conform to protocol 'SQL.Selection'
+   |31 |     package typealias QueryValue = UnreadAsset
+   |32 |     package let all: [ISO.`9075`.Fragment]
+   +--------------------------------------------------------------------
+14 | 
+15 |         extension UnreadAsset {
+
+macro expansion @Table:30:28: error: type 'UnreadAsset.Selection.QueryValue' (aka 'UnreadAsset') does not conform to protocol 'SQL.Table'
+`- /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite CloudKit/Internal/UnreadAsset.swift:13:9: note: expanded code originates here
+ 5 |         import SQL_Macros
+ 6 | 
+ 7 |         @Table("rulecodes_icloud_unreadAssets")
+   |         `- note: in expansion of macro 'Table' on struct 'UnreadAsset' here
+ 8 |         package struct UnreadAsset: Equatable {
+ 9 |             package let record: String
+   :
+11 |             package let owner: String
+12 |             package let field: String
+13 |         }
+   +--- macro expansion @Table -----------------------------------------
+   |28 | }
+   |29 | 
+   |30 | package nonisolated struct Selection: SQL::SQL.Selection {
+   |   |                            `- error: type 'UnreadAsset.Selection.QueryValue' (aka 'UnreadAsset') does not conform to protocol 'SQL.Table'
+   |31 |     package typealias QueryValue = UnreadAsset
+   |32 |     package let all: [ISO.`9075`.Fragment]
+   +--------------------------------------------------------------------
+14 | 
+15 |         extension UnreadAsset {
+
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite CloudKit/Internal/UnreadAsset.swift:23:70: error: type 'UnreadAsset' does not conform to protocol 'SQL.Table'
+21 |             }
+22 | 
+23 |             package static func find(_ recordID: CKRecord.ID) -> SQL.Where<UnreadAsset> {
+   |                                                                      `- error: type 'UnreadAsset' does not conform to protocol 'SQL.Table'
+24 |                 Self.where {
+25 |                     $0.record.eq(recordID.recordName)
+
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite CloudKit/Internal/UnreadAsset.swift:31:85: error: type 'UnreadAsset' does not conform to protocol 'SQL.Table'
+29 |             }
+30 | 
+31 |             package static func find(_ recordID: CKRecord.ID, field: String) -> SQL.Where<UnreadAsset> {
+   |                                                                                     `- error: type 'UnreadAsset' does not conform to protocol 'SQL.Table'
+32 |                 Self.where {
+33 |                     $0.record.eq(recordID.recordName)
+Failed frontend command:
+/Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -emit-module -experimental-skip-non-inlinable-function-bodies-without-types /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/Internal/CKDatabase.DatabaseChange.Deletion.Reason.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/Internal/CKDatabase.Scope.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/Internal/CKError.Code.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/Internal/CKRecord.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/Internal/CKRecordKeyValueSetting.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/Internal/CKSyncEngine+SyncEngineProtocol.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/Internal/CKSyncEngine.Event.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/Internal/CKSyncEngine.State+CKSyncEngineStateProtocol.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/Internal/CKSyncEngineStateProtocol.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/Internal/CloudContainer.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/Internal/CloudDatabase.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/Internal/CloudKitFunctions.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/Internal/Data.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/Internal/DescendantMetadata.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/Internal/ForeignKey.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/Internal/Logger.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/Internal/Metadatabase.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/Internal/RecordType.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/Internal/SQL.Table.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/Internal/SQLite.Sync.Change.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/Internal/SQLite.Sync.Engine.Event.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/Internal/SQLite.Sync.Engine.Pair.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/Internal/SQLite.Sync.Engine.State.Resend.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/Internal/SQLite.Sync.Engine.State.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/Internal/SQLite.Sync.Entry.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/Internal/SQLite.Sync.Registry.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/Internal/SQLite.Sync.Setup.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/Internal/SQLite.Sync.Table.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/Internal/SQLiteSchema.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/Internal/ShareMetadata.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/Internal/StateSerialization.Encoded.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/Internal/StateSerialization.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/Internal/SyncEngineProtocol.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/Internal/TableInfo.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/Internal/UnappliedDeletion.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/Internal/UnreadAsset.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/Internal/UnsyncedRecordID.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/Internal/UserDatabase.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/Internal/\[Byte\].swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/Internal/_SendableMetatype.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/Internal/__CKRecordObjCValue.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/SQL.Keyed.Table\ where\ Primary\ is\ Expression.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/SQLite.Pragma.Table.Info.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/SQLite.Sync.Archive.All.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/SQLite.Sync.Archive.System.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/SQLite.Sync.Archive.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/SQLite.Sync.Disk.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/SQLite.Sync.Engine.Abort.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/SQLite.Sync.Engine.Delegate.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/SQLite.Sync.Engine.Error.Memory.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/SQLite.Sync.Engine.Error.Sharing.Reason.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/SQLite.Sync.Engine.Error.Sharing.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/SQLite.Sync.Engine.Error.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/SQLite.Sync.Engine.Reset.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/SQLite.Sync.Engine.Schema.Error.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/SQLite.Sync.Engine.Schema.Reason.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/SQLite.Sync.Engine.Schema.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/SQLite.Sync.Engine.Shared.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/SQLite.Sync.Engine.Start.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/SQLite.Sync.Engine.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/SQLite.Sync.Files.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/SQLite.Sync.Identifier.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/SQLite.Sync.Memory.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/SQLite.Sync.Metadata.Rooted.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/SQLite.Sync.Metadata.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/SQLite.Sync.Migration.Error.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/SQLite.Sync.Migration.Uniqueness.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/SQLite.Sync.Migration.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/SQLite.Sync.Scope.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/SQLite.Sync.Share.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/SQLite.Sync.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/String.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/Substring.swift /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/Traits/Tagged+SQLite.Sync.Identifier.swift -target arm64-apple-macos27.0 -module-can-import-version CloudKit 2730.20 2730.20.0 -module-can-import-version CryptoKit 383.40.14 0 -module-can-import-version DeveloperToolsSupport 24.30.4 24.30.4 -module-can-import-version FoundationModels 2.2.12.2 0 -disable-cross-import-overlay-search -swift-module-cross-import SwiftData /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/System/Library/Frameworks/SwiftData.framework/Modules/SwiftData.swiftcrossimport/CoreData.swiftoverlay -swift-module-cross-import SwiftData /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/System/Library/Frameworks/SwiftData.framework/Modules/SwiftData.swiftcrossimport/SwiftUI.swiftoverlay -load-resolved-plugin /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libFoundationMacros.dylib\#/Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#FoundationMacros -load-resolved-plugin /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libObservationMacros.dylib\#/Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#ObservationMacros -load-resolved-plugin \#/Users/runner/work/_temp/w/src/sqlite/.build/out/Products/Debug/SQL\ Macros\ Implementation\#SQL_Macros_Implementation -load-resolved-plugin \#/Users/runner/work/_temp/w/src/sqlite/.build/out/Products/Debug/SQLite\ Macros\ Implementation\#SQLite_Macros_Implementation -load-resolved-plugin /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftDataMacros.dylib\#/Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#SwiftDataMacros -load-resolved-plugin /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#/Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#SwiftMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit-t.build/Objects-normal/arm64/SQLite_CloudKit-dependencies-1.json -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -I /Users/runner/work/_temp/w/src/sqlite/.build/out/Products/Debug -Isystem /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/runner/work/_temp/w/src/sqlite/.build/out/Products/Debug/PackageFrameworks -F /Users/runner/work/_temp/w/src/sqlite/.build/out/Products/Debug -F /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -module-cache-path /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -color-diagnostics -Xcc -fcolor-diagnostics -enable-testing -g -debug-info-format\=dwarf -dwarf-version\=5 -warnings-as-errors -Wwarning UnusedImportAccess -warnings-as-errors -Wwarning UnusedImportAccess -swift-version 6 -Onone -D SWIFT_PACKAGE -D DEBUG -D SWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -D CloudKit -D Dependencies -D Observation -D Tagged -D Test -D Xcode -serialize-debugging-options -load-plugin-executable /Users/runner/work/_temp/w/src/sqlite/.build/out/Products/Debug/SQL\ Macros\ Implementation\#SQL_Macros_Implementation -load-plugin-executable /Users/runner/work/_temp/w/src/sqlite/.build/out/Products/Debug/SQLite\ Macros\ Implementation\#SQLite_Macros_Implementation -enable-upcoming-feature ExistentialAny -enable-upcoming-feature InternalImportsByDefault -enable-upcoming-feature MemberImportVisibility -enable-upcoming-feature NonisolatedNonsendingByDefault -enable-upcoming-feature InferIsolatedConformances -enable-experimental-feature Lifetimes -enable-experimental-feature DebugDescriptionMacro -strict-memory-safety -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/runner/work/_temp/w/src/sqlite/.build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/runner/work/_temp/w/src -enable-anonymous-context-mangled-names -file-compilation-dir /Users/runner/work/_temp/w/src -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/cpu/Sources/CPU\ Shims/include/module.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/executor/Sources/Executor\ Shims/include/module.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/iso-9945/Sources/ISO\ 9945\ Process\ Shims/include/module.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/apple-darwin/Sources/Darwin\ Kernel\ Shims/include/module.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/iso-9945/Sources/ISO\ 9945\ Shims/include/module.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/GeneratedModuleMaps/SQLite\ Shims.modulemap -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -ivfsstatcache -Xcc /Users/runner/work/_temp/w/src/sqlite/.build/out/SDKStatCaches.noindex/macosx27.3-26C57-a0facfad118c1a7a18f0aad9463f6549008fdbce4333eae4a4cf0161b16a1204.sdkstatcache -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/cpu/Sources/CPU\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/executor/Sources/Executor\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/iso-9945/Sources/ISO\ 9945\ Process\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/apple-darwin/Sources/Darwin\ Kernel\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/checkouts/iso-9945/Sources/ISO\ 9945\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ Shims/include -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/out/Products/Debug/include -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit-t.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit-t.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -no-auto-bridging-header-chaining -module-name SQLite_CloudKit -package-name sqlite -const-gather-protocols-file /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit-t.build/Objects-normal/arm64/SQLite\ CloudKit_const_extract_protocols.json -disable-clang-spi -clang-target arm64-apple-macos27.3 -target-sdk-version 27.3 -target-sdk-name macosx27.3 -in-process-plugin-server-path /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -emit-module-doc-path /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit-t.build/Objects-normal/arm64/SQLite_CloudKit.swiftdoc -emit-module-source-info-path /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit-t.build/Objects-normal/arm64/SQLite_CloudKit.swiftsourceinfo -emit-objc-header-path /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit-t.build/Objects-normal/arm64/SQLite\ CloudKit-Swift.h -serialize-diagnostics-path /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit-t.build/Objects-normal/arm64/SQLite\ CloudKit-primary-emit-module.dia -emit-dependencies-path /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit-t.build/Objects-normal/arm64/SQLite\ CloudKit-primary-emit-module.d -parse-as-library -o /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit-t.build/Objects-normal/arm64/SQLite_CloudKit.swiftmodule -emit-abi-descriptor-path /Users/runner/work/_temp/w/src/sqlite/.build/out/Intermediates.noindex/sqlite.build/Debug/SQLite\ CloudKit-t.build/Objects-normal/arm64/SQLite_CloudKit.abi.json
+error: Build failed
+error: fatalError
