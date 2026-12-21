@@ -8,7 +8,7 @@ name: sweep
 # The jobs: `heads` reads every head once and plans the parts; `tool` builds rule; `part` builds and tests one
 # part at exactly those heads; `lint` lints one shard; `checks` runs the allocation count and the repository rules
 # of one shard, and reads which public names no dependent uses (`unused`) and posts them to rule.codes; `reports` reads the interface, coverage and conformances of one shard and posts them to rule.codes;
-# `settings` reads back the GitHub settings of one slice; `hops` counts the hops of one shard on macOS; `hidden` counts the hidden dependencies of one shard on Linux; `expectations` names the tests that the commits since the last Linux sweep loosened; `record` writes the record to the branch `sweeps` and posts it to rule.codes. The callers (sweep-linux.yml, sweep-macos.yml) hold the triggers and the one-at-a-time group.
+# `settings` sets the GitHub settings of one slice and reads them back; `hops` counts the hops of one shard on macOS; `hidden` counts the hidden dependencies of one shard on Linux; `expectations` names the tests that the commits since the last Linux sweep loosened; `record` writes the record to the branch `sweeps` and posts it to rule.codes. The callers (sweep-linux.yml, sweep-macos.yml) hold the triggers and the one-at-a-time group.
 # Each step is one command of `rule codes sweep` (fetch, graph, choose, plan, part, lint, checks, reports) or of census (settings among them).
 #
 # What each trait set checks (rule-codes/.github#219):
@@ -56,7 +56,7 @@ on:
         type: boolean
         default: false
       settings:
-        description: Read back the GitHub settings of one slice of the repositories, the fleet read in this many slices by the hour (UTC); 0 reads none.
+        description: Set the GitHub settings of one slice of the repositories, the fleet read in this many slices by the hour (UTC), and read them back; 0 reads none.
         type: number
         default: 0
       hops:
@@ -678,18 +678,24 @@ jobs:
           path: work
       # census asks GitHub: rule names no code host (rule-codes/Issues#189).
       - uses: ./.github/actions/census
-      # Four questions a reader of a public repository may ask GitHub, for one slice of the fleet each hour, so that
-      # the token's hourly limit holds and each repository is read once a day (rule-codes/Issues#134). The settings
-      # themselves are set elsewhere; this reads them back.
-      - name: Read back the settings
+      # Four questions about each repository of one slice of the fleet each hour, so that the hourly limit of each
+      # token holds (rule-codes/Issues#134). What a repository lacks is set first. A fine-grained token reaches one
+      # organization only, so each organization has its own. Only rule-codes may have rulesets of the organization;
+      # GitHub's free plan refuses them elsewhere. heads.json holds no rule-forks, so its repositories are listed.
+      - name: Set and read back the settings
         env:
           GH_TOKEN: ${{ github.token }}
+          SETTINGS_TOKEN_RULE_CODES: ${{ secrets.SETTINGS_TOKEN_RULE_CODES }}
+          SETTINGS_TOKEN_RULE_FORKS: ${{ secrets.SETTINGS_TOKEN_RULE_FORKS }}
+          SETTINGS_TOKEN_RULE_INTERFACES: ${{ secrets.SETTINGS_TOKEN_RULE_INTERFACES }}
+          SETTINGS_TOKEN_RULE_WORKS: ${{ secrets.SETTINGS_TOKEN_RULE_WORKS }}
         run: |
           only=()
           for n in ${{ inputs.only }}; do only+=(--only "$n"); done
-          docker run --rm -v "$PWD:/w" -w /w -e GH_TOKEN mirror.gcr.io/library/swift:6.4 bash -c '
+          docker run --rm -v "$PWD:/w" -w /w -e GH_TOKEN -e SETTINGS_TOKEN_RULE_CODES -e SETTINGS_TOKEN_RULE_FORKS \
+            -e SETTINGS_TOKEN_RULE_INTERFACES -e SETTINGS_TOKEN_RULE_WORKS mirror.gcr.io/library/swift:6.4 bash -c '
             apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
-            out/census settings --work work --owner "$0" --slice "$1" --slices "$2" "${@:3}"
+            out/census settings --apply --organization rule-codes --also rule-forks --work work --owner "$0" --slice "$1" --slices "$2" "${@:3}"
             chmod a+rw work/settings-1.jsonl' \
             "${{ github.repository_owner }}" "$((10#$(date -u +%H)))" "${{ inputs.settings }}" "${only[@]}"
       # Named checks-settings, so the record takes the lines with the checks.

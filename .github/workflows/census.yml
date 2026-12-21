@@ -100,6 +100,39 @@ jobs:
           CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
         run: out/census post --kind reading --census "$CENSUS" work/documents/
 
+  # The settings of each repository whose head moved, a new repository among them, so that a new one is protected from
+  # its first push on. A full reading leaves them to the sweep, which sets the whole fleet slice by slice.
+  settings:
+    name: Set the settings of what moved
+    needs: read
+    if: needs.read.outputs.moved != '0' && !inputs.all
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Take rule
+        uses: rule-codes/.github/.github/actions/rule@main
+      - name: Read every pushed head
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: tool/rule codes sweep heads --into work/heads.json
+      - name: Take the census command
+        uses: ./.github/actions/census
+        with:
+          image: ${{ env.SWIFT_IMAGE }}
+      - name: Set and read back the settings
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SETTINGS_TOKEN_RULE_CODES: ${{ secrets.SETTINGS_TOKEN_RULE_CODES }}
+          SETTINGS_TOKEN_RULE_FORKS: ${{ secrets.SETTINGS_TOKEN_RULE_FORKS }}
+          SETTINGS_TOKEN_RULE_INTERFACES: ${{ secrets.SETTINGS_TOKEN_RULE_INTERFACES }}
+          SETTINGS_TOKEN_RULE_WORKS: ${{ secrets.SETTINGS_TOKEN_RULE_WORKS }}
+          MOVED: ${{ needs.read.outputs.names }}
+        run: |
+          only=()
+          for repository in $(jq -r '.[]' <<< "$MOVED"); do only+=(--only "$repository"); done
+          out/census settings --apply --organization rule-codes --work work "${only[@]}"
+
   # Each sweep keeps its own rules (one at a time, every N hours, its window, only, force, relint); census set tells it
   # that census's run started it. server-static builds the server for static Linux at the newest heads.
   # Two tests are made here, so that a start that would do nothing is not made:

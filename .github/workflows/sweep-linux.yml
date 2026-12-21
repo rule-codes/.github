@@ -64,5 +64,6 @@ jobs:
       # The hour (UTC) from which the night's whole sweep is owed.
       night: 0
       relint: ${{ inputs.relint || false }}
-      # The GitHub settings of one slice of 24 each sweep, by the hour, so each repository is read about once a day.
-      settings: 24
+      # The GitHub settings of one slice of 6 each sweep, by the hour: a sweep does not start every hour, and with 24
+      # slices those of the hours without one were not read for days.
+      settings: 6
