@@ -1,0 +1,399 @@
+◇ Test "a one-frame jump amid even motion is flagged, and a cut is not" started.
+◇ Test "even motion and stillness are never flagged" started.
+◇ Test "the video rates are exact fractions in lowest terms" started.
+◇ Test "audio samples per frame never drift: five 29.97 frames hold exactly 8008 samples at 48 kHz" started.
+✔ Test "a frame's digest is the SHA-256 of its width, its height and its pixels' bytes" passed after 0.017 seconds.
+✔ Test "a changed head or index fails its check" passed after 0.018 seconds.
+✔ Test "a take refuses a frame of another size by its position" passed after 0.018 seconds.
+✔ Test "a damaged frame fails with its position and leaves the other frames readable" passed after 0.018 seconds.
+✔ Test "a frame made from compressed pixels is digested from them, and bytes that do not inflate to its size are refused" passed after 0.018 seconds.
+✔ Test "outside its frames a take shows nothing by default, and its nearest frame held when it extends" passed after 0.017 seconds.
+✔ Test "an instant shows the frame at the take's rate index of it, and none before zero or from the end on" passed after 0.018 seconds.
+✔ Test "frames of equal pixels are equal, and one differing pixel or another shape tells them apart" passed after 0.017 seconds.
+✔ Test "another version fails with that version, and foreign bytes as foreign" passed after 0.018 seconds.
+✔ Test "a frame compressed when it is made is the frame of its raster and writes the same bytes" passed after 0.017 seconds.
+✔ Test "a frame repeated in a take is written once and named again in the index" passed after 0.017 seconds.
+✔ Test "reading a take reads its head, index and foot and no frame; reading frame i reads frame i's bytes alone" passed after 0.017 seconds.
+✔ Test "bytes cut short anywhere after the signature fail as truncated, and before it as foreign" passed after 0.018 seconds.
+✔ Test "a take written and read back is equal, frame for frame, raster for raster, digest for digest" passed after 0.017 seconds.
+✔ Test "a rate the written form cannot hold is refused before anything is written" passed after 0.017 seconds.
+✔ Test "a frame whose bytes end early when it is read fails as truncated" passed after 0.017 seconds.
+✔ Test "the writer's own take is the take read back from its bytes" passed after 0.017 seconds.
+✔ Test "the render contract reports a frame whose size changes between renders" passed after 0.017 seconds.
+✔ Test "the check asks for exactly the frames it is given, each twice, and names the one that varies" passed after 0.017 seconds.
+✔ Test "two renders compare frame by frame: the same pictures, the lowest PSNR and where, sizes that changed, frames left over" passed after 0.017 seconds.
+✔ Test "the render contract catches a renderer that remembers the previous frame" passed after 0.017 seconds.
+✔ Test "a plan's shows are positions in its states, and a scene of no frames plans nothing" passed after 0.018 seconds.
+✔ Test "a one-frame jump amid even motion is flagged, and a cut is not" passed after 0.017 seconds.
+✔ Test "even motion and stillness are never flagged" passed after 0.017 seconds.
+✔ Test "the video rates are exact fractions in lowest terms" passed after 0.015 seconds.
+✔ Test "audio samples per frame never drift: five 29.97 frames hold exactly 8008 samples at 48 kHz" passed after 0.015 seconds.
+✔ Test "a scene renders each distinct state once, and every frame shows its state" passed after 0.018 seconds.
+✔ Suite "Render Tests" passed after 0.018 seconds.
+✔ Suite "Take Tests" passed after 0.018 seconds.
+✔ Suite "Scene Tests" passed after 0.018 seconds.
+✔ Suite "Rate Tests" passed after 0.018 seconds.
+✔ Test "a change is measured in the tile that changed most, so a small part counts" passed after 0.026 seconds.
+✔ Suite "Review Tests" passed after 0.026 seconds.
+✔ Test run with 28 tests in 5 suites passed after 0.026 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Recorder Tests" started.
+◇ Test "a damaged frame on disk fails with its position when read, a cut file as truncated, a missing one as unreadable" started.
+◇ Test "a take written to a path replaces the file there and reads back equal" started.
+◇ Test "a take recorded into a file and read from it is the take, frame for frame" started.
+◇ Test "a recorder let go of before it finishes leaves nothing behind" started.
+✔ Test "a take written to a path replaces the file there and reads back equal" passed after 0.027 seconds.
+✔ Test "a recorder let go of before it finishes leaves nothing behind" passed after 0.027 seconds.
+✔ Test "a take recorded into a file and read from it is the take, frame for frame" passed after 0.028 seconds.
+✔ Test "a damaged frame on disk fails with its position when read, a cut file as truncated, a missing one as unreadable" passed after 0.029 seconds.
+✔ Suite "Recorder Tests" passed after 0.029 seconds.
+✔ Test run with 4 tests in 1 suite passed after 0.029 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Cache Tests" started.
+◇ Suite "Clock Tests" started.
+◇ Suite "Wait Tests" started.
+◇ Suite "Screen Tests" started.
+◇ Test "a size AppKit cannot be told is nil, not a trap" started.
+◇ Test "a view's own state starts fresh in every frame" started.
+◇ Suite "Live Tests" started.
+◇ Test "the same view always renders the same raster, at the size asked" started.
+◇ Test "frames are counted from the origin given, and the clock still never runs backwards" started.
+◇ Test "a frame starts at its exact time cut to whole nanoseconds, so 30000 frames at 29.97 end at 1001 seconds" started.
+◇ Test "a capture that throws ends the frame there, with what it threw, and no further capture is taken" started.
+◇ Test "each frame advances the view's own animations by exactly one frame's duration, SwiftUI's and Core Animation's alike" started.
+✔ Test "a frame starts at its exact time cut to whole nanoseconds, so 30000 frames at 29.97 end at 1001 seconds" passed after 0.295 seconds.
+✔ Test "frames are counted from the origin given, and the clock still never runs backwards" passed after 0.295 seconds.
+✔ Suite "Clock Tests" passed after 0.295 seconds.
+✔ Test "a view's own state starts fresh in every frame" passed after 0.702 seconds.
+✔ Test "a size AppKit cannot be told is nil, not a trap" passed after 0.702 seconds.
+✔ Test "the same view always renders the same raster, at the size asked" passed after 0.702 seconds.
+✔ Test "a capture that throws ends the frame there, with what it threw, and no further capture is taken" passed after 0.702 seconds.
+✔ Suite "Wait Tests" passed after 0.703 seconds.
+✔ Suite "Cache Tests" passed after 0.703 seconds.
+✔ Test "each frame advances the view's own animations by exactly one frame's duration, SwiftUI's and Core Animation's alike" passed after 5.244 seconds.
+◇ Test "the wall time a frame takes changes nothing: a run that waits 60 ms a frame and one that waits 400 ms draw the same pictures" started.
+✔ Test "the wall time a frame takes changes nothing: a run that waits 60 ms a frame and one that waits 400 ms draw the same pictures" passed after 6.211 seconds.
+◇ Test "the same run draws the same pictures every time, an animation begun by a change included" started.
+✔ Test "the same run draws the same pictures every time, an animation begun by a change included" passed after 11.638 seconds.
+◇ Test "each frame of a take is the screenless draw of the view at that frame's position, never the frame before" started.
+✔ Test "each frame of a take is the screenless draw of the view at that frame's position, never the frame before" passed after 3.172 seconds.
+◇ Test "without the interposition library in the process the host refuses to start, and a closed host draws nothing" started.
+✔ Test "without the interposition library in the process the host refuses to start, and a closed host draws nothing" passed after 1.415 seconds.
+◇ Test "a size that is not whole points, too narrow or beyond the window server is refused before anything is shown" started.
+✔ Test "a size that is not whole points, too narrow or beyond the window server is refused before anything is shown" passed after 0.014 seconds.
+✔ Suite "Live Tests" passed after 27.697 seconds.
+◇ Suite "Window Tests" started.
+◇ Test "the same view always captures the same raster, at the size asked" started.
+✔ Test "the same view always captures the same raster, at the size asked" passed after 0.625 seconds.
+◇ Test "each capture shows its own frame, never the one before" started.
+✔ Test "each capture shows its own frame, never the one before" passed after 0.570 seconds.
+◇ Test "overlapping captures each get their own picture" started.
+✔ Test "overlapping captures each get their own picture" passed after 0.159 seconds.
+◇ Test "captures of one size reuse one window" started.
+✔ Test "captures of one size reuse one window" passed after 0.437 seconds.
+◇ Test "the picture is captured pixel for pixel: alternate one-pixel rows come back exact, to the last row" started.
+✔ Test "the picture is captured pixel for pixel: alternate one-pixel rows come back exact, to the last row" passed after 0.351 seconds.
+◇ Test "a size that is not whole points is refused, and at one pixel per point every size is whole" started.
+✔ Test "a size that is not whole points is refused, and at one pixel per point every size is whole" passed after 0.408 seconds.
+◇ Test "a size the window server cannot be told is nil, not a trap" started.
+✔ Test "a size the window server cannot be told is nil, not a trap" passed after 0.001 seconds.
+◇ Test "a live animation is frozen, so it captures the same raster every time" started.
+✔ Test "a live animation is frozen, so it captures the same raster every time" passed after 0.705 seconds.
+◇ Test "a view's own state starts fresh in every frame" started.
+✔ Test "a view's own state starts fresh in every frame" passed after 0.780 seconds.
+◇ Test "a live capture counts only when it has the picture's size and its band spells the frame's own number" started.
+✔ Test "a live capture counts only when it has the picture's size and its band spells the frame's own number" passed after 0.001 seconds.
+◇ Test "a live frame is the first capture that shows its number and is followed by the same picture; captures that never agree or never show it fail" started.
+✔ Test "a live frame is the first capture that shows its number and is followed by the same picture; captures that never agree or never show it fail" passed after 0.029 seconds.
+✔ Suite "Window Tests" passed after 4.070 seconds.
+✔ Suite "Screen Tests" passed after 31.768 seconds.
+✔ Test run with 23 tests in 6 suites passed after 31.769 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+➜ Suite "Timing Tests" skipped: "a measurement, run with MOTION_TIMING=1 in release"
+◇ Suite "Key Tests" started.
+◇ Suite "Reel Tests" started.
+◇ Suite "Buffers Tests" started.
+◇ Suite "Take Tests" started.
+◇ Suite "Instants Tests" started.
+➜ Test "the encoder's copy into a pixel buffer and the decoder's copy out of one" skipped: "a measurement, run with MOTION_TIMING=1 in release"
+➜ Test "drawing, and a frame kept in and read back from the store" skipped: "a measurement, run with MOTION_TIMING=1 in release"
+➜ Test "the store's key of a picture of 100,000 sprites" skipped: "a measurement, run with MOTION_TIMING=1 in release"
+➜ Test "the movie form compressed" skipped: "a measurement, run with MOTION_TIMING=1 in release"
+◇ Test "equal pictures built alike have equal keys" started.
+◇ Test "the numbered sequence and the movie's feed give every chosen frame in order, then nil" started.
+◇ Test "a draft at half the scale is half as wide and high and close to the full frame made smaller" started.
+◇ Test "a frame the GPU drew is kept in the store and read back from it as it was drawn" started.
+◇ Test "a proof prints pictures that are no frame alone at the reel's size, and overviews any frames" started.
+◇ Test "a layer built on demand is built once, by the first frame it is laid over, and draws as one drawn at once" started.
+◇ Test "a proof that asks for a frame beyond the frames printed fails before drawing" started.
+◇ Test "a reel's frames are its parts' own pictures drawn one by one, and a part chosen alone keeps its layers" started.
+◇ Test "a window keeps only those frames of the chosen parts, in order, and leaves out a place past them" started.
+◇ Test "a frame drawn for a call that a later call has passed is not kept as the last" started.
+◇ Test "a scene is a part drawn from its state at each frame's center" started.
+◇ Test "the frames still being kept stay bounded as the film grows" started.
+◇ Test "a layer's frames are those whose center falls in its lifetime, and a reel can drop its layers" started.
+◇ Test "a draft draws its images at its own scale, as an image that coarse drawn smaller would" started.
+◇ Test "a frame is kept on a keeper's thread, never on the cooperative pool, so a long keeping leaves the pool free" started.
+◇ Test "the positions of keys are every part with each key, the keys in the order given" started.
+◇ Test "a feed asked at once for places far apart gives each caller its own frame" started.
+◇ Test "a reel lasts the sum of its parts' frames" started.
+◇ Test "a scene's part built on demand draws as the scene's part drawn at once" started.
+◇ Test "a frame's PNG filtered by the row above holds the pixels the adaptive filter holds" started.
+◇ Test "an overview is one sheet of at most sixty frames, ten to a row, and the first, middle and last frames" started.
+◇ Test "a layer whose building fails fails the frames it is laid over with its key, and no other frame" started.
+◇ Test "a reel at scale one is the reel, frame for frame" started.
+◇ Test "each frame falls in its part, at the part's own frame, across every cut and at any rate" started.
+◇ Test "a part whose building fails fails the reel's drawing with its key and that failure, built once" started.
+◇ Test "a layer is laid over the frames whose center falls in its lifetime, and over no other" started.
+◇ Test "a printed sheet is the frames' sheet, and a still the frame at full size, each as a PNG, every frame drawn once" started.
+◇ Test "an instant of chosen parts is the reel's instant of its frame, at the same offset into it" started.
+◇ Test "a window of a draft still holds each frame from the last one drawn in its part" started.
+◇ Test "asking for frames of one part builds that part's drawing once and no other part's" started.
+◇ Test "every frame pixel becomes a working pixel and comes back as itself" started.
+◇ Test "a reel part showing a take at the identity draws the take's frames, pixel for pixel" started.
+◇ Test "a damaged frame of a take file drawn in a reel fails with the frame's position and the take's own reason" started.
+◇ Test "a take is empty before zero and from the end of its last frame on" started.
+◇ Test "a take read from its written form draws in a reel as the take it was written from, pixel for pixel" started.
+◇ Test "equal takes give equal pictures and one stored entry; one differing pixel gives another" started.
+◇ Test "a frame's raster as working pixels comes back as itself" started.
+◇ Test "a frame placed at twice its size at the nearest pixel shows each pixel as a square of four" started.
+◇ Test "a frame whose pixels cannot be read fails the frame drawing it" started.
+◇ Test "a reel's take drawn on the workers writes the bytes of the take of its rasters, from a store as when drawn" started.
+◇ Test "a reel's frames at instants are the frames its hosting draws, and nothing past its end" started.
+◇ Test "a take outside its frames holds its first and last frame when asked to extend, and an empty take shows nothing" started.
+✔ Test "equal pictures built alike have equal keys" passed after 27.971 seconds.
+✔ Suite "Key Tests" passed after 28.039 seconds.
+✔ Test "a proof that asks for a frame beyond the frames printed fails before drawing" passed after 28.065 seconds.
+✔ Test "a window keeps only those frames of the chosen parts, in order, and leaves out a place past them" passed after 28.066 seconds.
+✔ Test "a scene is a part drawn from its state at each frame's center" passed after 28.066 seconds.
+✔ Test "a frame the GPU drew is kept in the store and read back from it as it was drawn" passed after 28.066 seconds.
+✔ Test "a frame drawn for a call that a later call has passed is not kept as the last" passed after 28.066 seconds.
+✔ Test "the frames still being kept stay bounded as the film grows" passed after 28.066 seconds.
+✔ Test "the positions of keys are every part with each key, the keys in the order given" passed after 28.066 seconds.
+✔ Test "a reel lasts the sum of its parts' frames" passed after 28.066 seconds.
+✔ Test "a scene's part built on demand draws as the scene's part drawn at once" passed after 28.068 seconds.
+✔ Test "an overview is one sheet of at most sixty frames, ten to a row, and the first, middle and last frames" passed after 28.069 seconds.
+✔ Test "an instant of chosen parts is the reel's instant of its frame, at the same offset into it" passed after 28.071 seconds.
+✔ Test "a window of a draft still holds each frame from the last one drawn in its part" passed after 28.071 seconds.
+✔ Test "each frame falls in its part, at the part's own frame, across every cut and at any rate" passed after 28.072 seconds.
+✔ Test "a layer is laid over the frames whose center falls in its lifetime, and over no other" passed after 28.072 seconds.
+✔ Test "a take is empty before zero and from the end of its last frame on" passed after 28.072 seconds.
+✔ Test "a frame's raster as working pixels comes back as itself" passed after 28.073 seconds.
+✔ Test "a frame placed at twice its size at the nearest pixel shows each pixel as a square of four" passed after 28.073 seconds.
+✔ Test "a take outside its frames holds its first and last frame when asked to extend, and an empty take shows nothing" passed after 28.074 seconds.
+✔ Test "every frame pixel becomes a working pixel and comes back as itself" passed after 28.086 seconds.
+✔ Test "a frame is kept on a keeper's thread, never on the cooperative pool, so a long keeping leaves the pool free" passed after 28.087 seconds.
+✔ Test "a frame's PNG filtered by the row above holds the pixels the adaptive filter holds" passed after 28.103 seconds.
+✔ Test "asking for frames of one part builds that part's drawing once and no other part's" passed after 28.103 seconds.
+✔ Test "a layer whose building fails fails the frames it is laid over with its key, and no other frame" passed after 28.111 seconds.
+✔ Suite "Buffers Tests" passed after 28.115 seconds.
+✔ Test "a proof prints pictures that are no frame alone at the reel's size, and overviews any frames" passed after 28.115 seconds.
+✔ Test "a part whose building fails fails the reel's drawing with its key and that failure, built once" passed after 28.118 seconds.
+✔ Test "a reel's frames at instants are the frames its hosting draws, and nothing past its end" passed after 28.120 seconds.
+✔ Test "a frame whose pixels cannot be read fails the frame drawing it" passed after 28.133 seconds.
+✔ Test "a layer's frames are those whose center falls in its lifetime, and a reel can drop its layers" passed after 28.148 seconds.
+✔ Suite "Instants Tests" passed after 28.151 seconds.
+✔ Test "a feed asked at once for places far apart gives each caller its own frame" passed after 28.156 seconds.
+✔ Test "a layer built on demand is built once, by the first frame it is laid over, and draws as one drawn at once" passed after 28.159 seconds.
+✔ Test "a draft at half the scale is half as wide and high and close to the full frame made smaller" passed after 28.166 seconds.
+✔ Test "a reel part showing a take at the identity draws the take's frames, pixel for pixel" passed after 28.171 seconds.
+✔ Test "a take read from its written form draws in a reel as the take it was written from, pixel for pixel" passed after 28.171 seconds.
+✔ Test "a damaged frame of a take file drawn in a reel fails with the frame's position and the take's own reason" passed after 28.179 seconds.
+✔ Test "the numbered sequence and the movie's feed give every chosen frame in order, then nil" passed after 28.181 seconds.
+✔ Test "a reel at scale one is the reel, frame for frame" passed after 28.181 seconds.
+✔ Test "a draft draws its images at its own scale, as an image that coarse drawn smaller would" passed after 28.181 seconds.
+✔ Test "a reel's frames are its parts' own pictures drawn one by one, and a part chosen alone keeps its layers" passed after 28.187 seconds.
+✔ Test "a printed sheet is the frames' sheet, and a still the frame at full size, each as a PNG, every frame drawn once" passed after 28.189 seconds.
+✔ Suite "Reel Tests" passed after 28.190 seconds.
+✔ Test "equal takes give equal pictures and one stored entry; one differing pixel gives another" passed after 28.196 seconds.
+✔ Test "a reel's take drawn on the workers writes the bytes of the take of its rasters, from a store as when drawn" passed after 28.202 seconds.
+✔ Suite "Take Tests" passed after 28.202 seconds.
+✔ Test run with 46 tests in 6 suites passed after 28.203 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Preview Tests" started.
+◇ Test "jumping to a mark and seeking keep playing from the new frame" started.
+◇ Test "a replacing film takes the playhead to its attention, or keeps it there clamped to its length" started.
+◇ Test "stepping pauses and moves one frame, wrapping at either end" started.
+◇ Test "a player starts playing at the attention, pauses where it is, and plays on from there" started.
+◇ Test "the frame shown is the elapsed time in frames from where play began, looping over the film" started.
+◇ Test "the previous mark is the last that starts before the frame, the next the first after it and inside the film" started.
+◇ Test "each mark's cell in the strip is as wide as its share of the film, and a mark past the end has none" started.
+◇ Test "a point in the strip is the frame under it, and the playhead stands at the centre of its frame" started.
+◇ Test "a replaced film plays on from its landing, and a paused player stays paused there" started.
+◇ Test "the readout is the mark, the frame of the frames and the frame's start in seconds" started.
+◇ Test "at an inexact rate the frame shown never drifts from the exact frame starts" started.
+◇ Test "a frame falls in the last mark at or before it, and in none before the first" started.
+✔ Test "stepping pauses and moves one frame, wrapping at either end" passed after 0.005 seconds.
+✔ Test "a player starts playing at the attention, pauses where it is, and plays on from there" passed after 0.005 seconds.
+✔ Test "a replacing film takes the playhead to its attention, or keeps it there clamped to its length" passed after 0.006 seconds.
+✔ Test "the previous mark is the last that starts before the frame, the next the first after it and inside the film" passed after 0.005 seconds.
+✔ Test "each mark's cell in the strip is as wide as its share of the film, and a mark past the end has none" passed after 0.005 seconds.
+✔ Test "a point in the strip is the frame under it, and the playhead stands at the centre of its frame" passed after 0.005 seconds.
+✔ Test "the frame shown is the elapsed time in frames from where play began, looping over the film" passed after 0.006 seconds.
+✔ Test "at an inexact rate the frame shown never drifts from the exact frame starts" passed after 0.005 seconds.
+✔ Test "a replaced film plays on from its landing, and a paused player stays paused there" passed after 0.005 seconds.
+✔ Test "a frame falls in the last mark at or before it, and in none before the first" passed after 0.005 seconds.
+✔ Test "jumping to a mark and seeking keep playing from the new frame" passed after 0.006 seconds.
+✔ Test "the readout is the mark, the frame of the frames and the frame's start in seconds" passed after 0.007 seconds.
+✔ Suite "Preview Tests" passed after 0.007 seconds.
+✔ Test run with 12 tests in 1 suite passed after 0.008 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Picture Tests" started.
+◇ Suite "Pairs Tests" started.
+◇ Suite "Frames Tests" started.
+◇ Suite "Format Tests" started.
+◇ Test "no colour comes out above its alpha, whatever goes in" started.
+◇ Test "a picture's point is the frame's position, the first row on top: a red rectangle fills exactly its pixels" started.
+◇ Test "each colour is its own channel, encoded from linear light: linear 0.5 is sRGB level 188" started.
+◇ Test "thirty drawn frames are written as a movie of thirty frames at their size" started.
+◇ Test "the renderer is the one in the current context, its failure is thrown as it is, and equal pictures give equal frames" started.
+◇ Test "nothing is a clear pixel, opaque black and white are themselves, and every opaque grey of sRGB comes back as its own level" started.
+◇ Test "light brighter than white is white, less than none is none, and what is not a number is nothing" started.
+◇ Test "a sheet of two movies sets each pair side by side, two pairs to a row, and fills what a movie lacks" started.
+◇ Test "a colour under half alpha is encoded as its own colour and then halved: full red at half alpha is 128, 0, 0, 128" started.
+◇ Test "a label writes the instant in seconds with two decimals above its pair, in the font given" started.
+◇ Test "the instants are every step from zero before the end, in sheets of a count" started.
+◇ Test "a picture held over frames is drawn once, and each of its frames is made at its own position" started.
+◇ Test "a frame the renderer refuses fails the run with its position" started.
+◇ Test "a movie's frames are asked of the renderer as encoded pixels, and equal those it would encode on the CPU" started.
+◇ Test "a stretch asked while a stretch let go still draws its picture has every frame made" started.
+◇ Test "a sheet is the frames made smaller by the box filter and tiled, a row of columns at a time" started.
+◇ Test "a feed hands over every frame once asked in order, the same frame when asked again or out of order, and nothing past the end" started.
+◇ Test "frames kept in a store are read back as drawing gives them, in the form asked for" started.
+◇ Test "the foot is the middle of the bottom edge, raised by the rise, from the top left" started.
+◇ Test "frames drawn side by side are the frames drawn one by one, pixel for pixel, in the order asked, on any number of workers" started.
+◇ Test "a point is at fractions of the raster's size, from the top left" started.
+◇ Test "an empty picture is a frame of the background at the size asked, black unless another is given" started.
+◇ Test "the deflated movie form reads back the frame the raw one does, value for value, and refuses what is not its own" started.
+✔ Test "the foot is the middle of the bottom edge, raised by the rise, from the top left" passed after 0.103 seconds.
+✔ Test "a point is at fractions of the raster's size, from the top left" passed after 0.114 seconds.
+✔ Suite "Format Tests" passed after 0.642 seconds.
+✔ Test "no colour comes out above its alpha, whatever goes in" passed after 0.780 seconds.
+✔ Test "each colour is its own channel, encoded from linear light: linear 0.5 is sRGB level 188" passed after 0.780 seconds.
+✔ Test "nothing is a clear pixel, opaque black and white are themselves, and every opaque grey of sRGB comes back as its own level" passed after 0.779 seconds.
+✔ Test "light brighter than white is white, less than none is none, and what is not a number is nothing" passed after 0.779 seconds.
+✔ Test "a colour under half alpha is encoded as its own colour and then halved: full red at half alpha is 128, 0, 0, 128" passed after 0.779 seconds.
+✔ Test "a picture's point is the frame's position, the first row on top: a red rectangle fills exactly its pixels" passed after 0.780 seconds.
+✔ Test "the renderer is the one in the current context, its failure is thrown as it is, and equal pictures give equal frames" passed after 0.779 seconds.
+✔ Test "the instants are every step from zero before the end, in sheets of a count" passed after 0.779 seconds.
+IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
+✔ Test "an empty picture is a frame of the background at the size asked, black unless another is given" passed after 1.177 seconds.
+✔ Test "a label writes the instant in seconds with two decimals above its pair, in the font given" passed after 1.574 seconds.
+✔ Test "the deflated movie form reads back the frame the raw one does, value for value, and refuses what is not its own" passed after 2.184 seconds.
+✔ Test "a sheet is the frames made smaller by the box filter and tiled, a row of columns at a time" passed after 2.216 seconds.
+✔ Test "a movie's frames are asked of the renderer as encoded pixels, and equal those it would encode on the CPU" passed after 2.588 seconds.
+✔ Test "a picture held over frames is drawn once, and each of its frames is made at its own position" passed after 2.807 seconds.
+✔ Test "a frame the renderer refuses fails the run with its position" passed after 2.813 seconds.
+✔ Test "a feed hands over every frame once asked in order, the same frame when asked again or out of order, and nothing past the end" passed after 2.888 seconds.
+✔ Test "frames kept in a store are read back as drawing gives them, in the form asked for" passed after 3.098 seconds.
+✔ Test "a stretch asked while a stretch let go still draws its picture has every frame made" passed after 3.119 seconds.
+✔ Test "a sheet of two movies sets each pair side by side, two pairs to a row, and fills what a movie lacks" passed after 3.598 seconds.
+✔ Suite "Pairs Tests" passed after 3.608 seconds.
+✔ Test "frames drawn side by side are the frames drawn one by one, pixel for pixel, in the order asked, on any number of workers" passed after 4.611 seconds.
+✔ Suite "Frames Tests" passed after 4.615 seconds.
+✔ Test "thirty drawn frames are written as a movie of thirty frames at their size" passed after 5.340 seconds.
+✔ Suite "Picture Tests" passed after 5.343 seconds.
+✔ Test run with 23 tests in 4 suites passed after 5.344 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Encoding Tests" started.
+◇ Suite "Decoding Tests" started.
+◇ Test "the frames read back at their positions are what was written, within the codec's noise" started.
+IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
+✔ Test "the frames read back at their positions are what was written, within the codec's noise" passed after 0.779 seconds.
+◇ Test "an instant shows the last frame that starts at or before it, with no tolerance" started.
+✔ Test "an instant shows the last frame that starts at or before it, with no tolerance" passed after 0.269 seconds.
+◇ Test "a position beyond the movie's frames is refused before anything is decoded" started.
+✔ Test "a position beyond the movie's frames is refused before anything is decoded" passed after 0.129 seconds.
+✔ Suite "Decoding Tests" passed after 1.179 seconds.
+◇ Test "frames rendered in sRGB are tagged 1-13-1 at limited range" started.
+✔ Test "frames rendered in sRGB are tagged 1-13-1 at limited range" passed after 0.109 seconds.
+◇ Test "the timescale is the rate's own, so 29.97 frames last exactly 1001 ticks of 30000" started.
+✔ Test "the timescale is the rate's own, so 29.97 frames last exactly 1001 ticks of 30000" passed after 0.207 seconds.
+◇ Test "decoded frames match their rasters within encoder noise" started.
+✔ Test "decoded frames match their rasters within encoder noise" passed after 0.386 seconds.
+◇ Test "a movie reads back as what was written: codec, size, frames, exact length, colour tag and sound" started.
+✔ Test "a movie reads back as what was written: codec, size, frames, exact length, colour tag and sound" passed after 0.231 seconds.
+◇ Test "a file that is no movie fails to read back with a typed failure" started.
+✔ Test "a file that is no movie fails to read back with a typed failure" passed after 0.008 seconds.
+◇ Test "reading a movie hands back every frame in order, each within encoder noise of its raster" started.
+✔ Test "reading a movie hands back every frame in order, each within encoder noise of its raster" passed after 0.254 seconds.
+◇ Test "a held reader or writer is called on a queue of its own, never a thread of the cooperative pool" started.
+✔ Test "a held reader or writer is called on a queue of its own, never a thread of the cooperative pool" passed after 0.001 seconds.
+◇ Test "a signal AVFoundation cannot name is refused, not written untagged" started.
+✔ Test "a signal AVFoundation cannot name is refused, not written untagged" passed after 0.002 seconds.
+◇ Test "a frame that is missing or of another size stops the write and is named by its position" started.
+✔ Test "a frame that is missing or of another size stops the write and is named by its position" passed after 0.206 seconds.
+◇ Test "the bit rate is four bits per pixel per second unless given, and stops at the largest count" started.
+✔ Test "the bit rate is four bits per pixel per second unless given, and stops at the largest count" passed after 0.001 seconds.
+◇ Test "a size, bit rate or length AVFoundation cannot be told is refused before a frame is asked for" started.
+✔ Test "a size, bit rate or length AVFoundation cannot be told is refused before a frame is asked for" passed after 0.002 seconds.
+◇ Test "a side shorter than a macroblock is refused before a frame is asked for, and one of 16 reads back" started.
+✔ Test "a side shorter than a macroblock is refused before a frame is asked for, and one of 16 reads back" passed after 0.091 seconds.
+◇ Test "muxing a sound keeps the picture's colour tag, timescale and frame durations" started.
+◇ Test case passing 3 arguments rate → Rate(frequency: 30000/1001), timescale → 30000, ticks → 1001 to "muxing a sound keeps the picture's colour tag, timescale and frame durations" started.
+◇ Test case passing 3 arguments rate → Rate(frequency: 30), timescale → 30, ticks → 1 to "muxing a sound keeps the picture's colour tag, timescale and frame durations" started.
+✔ Test "muxing a sound keeps the picture's colour tag, timescale and frame durations" with 2 test cases passed after 1.146 seconds.
+◇ Suite "Pool Tests" started.
+◇ Test "a read whose samples cannot come while every thread of the pool is busy ends at its limit" started.
+✔ Test "a read whose samples cannot come while every thread of the pool is busy ends at its limit" passed after 1.244 seconds.
+◇ Test "a limit fires on time while every thread of the pool is busy" started.
+✔ Test "a limit fires on time while every thread of the pool is busy" passed after 0.004 seconds.
+◇ Test "more reads at once than the machine has processors, beside a write, all end well within the limit" started.
+✔ Test "more reads at once than the machine has processors, beside a write, all end well within the limit" passed after 0.864 seconds.
+✔ Suite "Pool Tests" passed after 2.114 seconds.
+◇ Suite "Score Tests" started.
+◇ Test "a scored movie has one picture of the same frames and one sound under it until the picture ends" started.
+◇ Test case passing 1 argument rate → Rate(frequency: 30000/1001) to "a scored movie has one picture of the same frames and one sound under it until the picture ends" started.
+◇ Test case passing 1 argument rate → Rate(frequency: 30) to "a scored movie has one picture of the same frames and one sound under it until the picture ends" started.
+✔ Test "a scored movie has one picture of the same frames and one sound under it until the picture ends" with 2 test cases passed after 1.337 seconds.
+◇ Test "a cue that enters after the picture ends, or starts after its sound ends, lays nothing and is refused" started.
+✔ Test "a cue that enters after the picture ends, or starts after its sound ends, lays nothing and is refused" passed after 0.488 seconds.
+◇ Test "a movie reduced for sharing fits its preset, keeps its shape and keeps its frames" started.
+✔ Test "a movie reduced for sharing fits its preset, keeps its shape and keeps its frames" passed after 0.827 seconds.
+◇ Test "a movie with two sound tracks is refused by both ways of reducing, and nothing is written" started.
+✔ Test "a movie with two sound tracks is refused by both ways of reducing, and nothing is written" passed after 0.390 seconds.
+◇ Test "a movie reduced to a smaller size is the triangle resampling of its decoded frames, edges held, within the stated difference" started.
+✔ Test "a movie reduced to a smaller size is the triangle resampling of its decoded frames, edges held, within the stated difference" passed after 9.416 seconds.
+◇ Test "a movie reduced to a limit is within it on file and keeps its shape, frames, rate, tag and sound" started.
+✔ Test "a movie reduced to a limit is within it on file and keeps its shape, frames, rate, tag and sound" passed after 2.311 seconds.
+◇ Test "a movie already within the limit is copied as it is" started.
+✔ Test "a movie already within the limit is copied as it is" passed after 1.507 seconds.
+◇ Test "a limit no movie can meet at the smallest size is refused with the fewest bytes written, and nothing is left" started.
+✔ Test "a limit no movie can meet at the smallest size is refused with the fewest bytes written, and nothing is left" passed after 1.751 seconds.
+✔ Suite "Score Tests" passed after 18.031 seconds.
+◇ Suite "Sound Tests" started.
+◇ Test "frames written with a longer sound are those frames with the sound under them, cut where the picture ends" started.
+✔ Test "frames written with a longer sound are those frames with the sound under them, cut where the picture ends" passed after 0.515 seconds.
+◇ Test "a sound shorter than the picture plays once, its track ending with it, and the picture plays on to its end" started.
+✔ Test "a sound shorter than the picture plays once, its track ending with it, and the picture plays on to its end" passed after 0.779 seconds.
+◇ Test "a sound plays at its gain, rises over its fade in and falls to silence over its fade out at the picture's end" started.
+✔ Test "a sound plays at its gain, rises over its fade in and falls to silence over its fade out at the picture's end" passed after 0.819 seconds.
+◇ Test "a cue that lays nothing, a sound that is no file and a file at the output are refused before any frame is asked for" started.
+✔ Test "a cue that lays nothing, a sound that is no file and a file at the output are refused before any frame is asked for" passed after 0.018 seconds.
+✔ Suite "Sound Tests" passed after 2.133 seconds.
+◇ Suite "Wait Tests" started.
+◇ Test "an answer within the limit is given, and the wait ends with it, not with the limit" started.
+✔ Test "an answer within the limit is given, and the wait ends with it, not with the limit" passed after 0.001 seconds.
+◇ Test "a call that blocks its thread past the limit fails at the limit, naming what was waited for, and is left behind" started.
+✔ Test "a call that blocks its thread past the limit fails at the limit, naming what was waited for, and is left behind" passed after 0.307 seconds.
+◇ Test "a limit of no time fails at once and starts nothing" started.
+✔ Test "a limit of no time fails at once and starts nothing" passed after 0.333 seconds.
+◇ Test "every read, inspection, score, reduction and write fails with unanswered when its waits have no time" started.
+✔ Test "every read, inspection, score, reduction and write fails with unanswered when its waits have no time" passed after 0.144 seconds.
+◇ Test "a decoding made in time fails with unanswered when its frames have no time" started.
+✔ Test "a decoding made in time fails with unanswered when its frames have no time" passed after 0.136 seconds.
+✔ Suite "Wait Tests" passed after 0.923 seconds.
+✔ Suite "Encoding Tests" passed after 27.032 seconds.
+✔ Test run with 36 tests in 6 suites passed after 27.033 seconds.
