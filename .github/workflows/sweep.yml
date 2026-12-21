@@ -917,8 +917,9 @@ jobs:
         uses: rule-codes/.github/.github/actions/rule@main
       - name: Push the record
         run: tool/rule codes sweep keep --directory work/sweeps --branch sweeps --message "The ${{ inputs.platform }} sweep of ${{ needs.heads.outputs.started }}" --body "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-      # census post tries again while rule.codes does not answer or refuses with 401, 429 or a 5xx, over ten
-      # minutes; with --strict it fails after the last try and says how to post the record again.
+      # census record wrote the body to post beside the branch: the record with the sites of the lint findings, which
+      # the branch does not keep. census post tries again while rule.codes does not answer or refuses with 401, 429
+      # or a 5xx, over ten minutes; with --strict it fails after the last try and says how to post the record again.
       - name: Post the record to rule.codes
         timeout-minutes: 45
         env:
@@ -926,4 +927,4 @@ jobs:
         run: |
           docker run --rm -v "$PWD:/w" -w /w -e CENSUS_READING_SECRET -e CENSUS_SITE mirror.gcr.io/library/swift:6.4 bash -c '
             apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
-            out/census post --strict work/sweeps/records/*/*-${{ github.run_id }}.json'
+            out/census post --strict work/post/records/*/*-${{ github.run_id }}.json'
