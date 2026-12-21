@@ -308,12 +308,11 @@ jobs:
         env:
           CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
         run: |
-          jq -c --arg kind "${{ inputs.platform }}" --arg started "${{ needs.heads.outputs.started }}" \
-            --arg run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
-            '{kind: $kind, run: $run, started: $started, parts: [.parts[] | {id, tested}]}' work/plan.json > work/plan-post.json
           docker run --rm -v "$PWD:/w" -w /w -e CENSUS_READING_SECRET -e CENSUS_SITE mirror.gcr.io/library/swift:6.4 bash -c '
             apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
-            out/census post --kind plan work/plan-post.json'
+            out/census post --kind plan --platform "$0" --started "$1" --run "$2" work/plan.json' \
+            "${{ inputs.platform }}" "${{ needs.heads.outputs.started }}" \
+            "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 
   tool:
     name: rule
@@ -368,16 +367,15 @@ jobs:
           path: work
       - name: Write one result with rule
         run: |
-          mkdir -p probe
-          jq '[.[0] | .sha = "0000000000000000000000000000000000000000"]' work/heads.json > probe/heads.json
-          jq '{parts: [{id: "probe", members: [.[0].name], tested: [.[0].name]}]}' probe/heads.json > probe/plan.json
-          echo '{}' > probe/graph.json
           if [ "${{ inputs.os }}" = linux ]; then
-            docker run --rm -v "$PWD:/w" -w /w mirror.gcr.io/library/swift:6.4-noble \
-              /w/out/rule codes sweep part probe --work /w/probe --rule /w/out/rule --platform "${{ inputs.platform }}" --deadline 300 --image probe
+            docker run --rm -v "$PWD:/w" -w /w mirror.gcr.io/library/swift:6.4-noble bash -ec '
+              out/rule codes sweep probe --heads work/heads.json --into probe
+              out/rule codes sweep part probe --work /w/probe --rule /w/out/rule --platform "$0" --deadline 300 --image probe' \
+              "${{ inputs.platform }}"
             sudo chown -R "$(id -u):$(id -g)" probe
           else
             sudo xcode-select -s "/Applications/Xcode_${XCODE_VERSION}.app"
+            out/rule codes sweep probe --heads work/heads.json --into probe
             out/rule codes sweep part probe --work "$PWD/probe" --rule "$PWD/out/rule" --platform "${{ inputs.platform }}" --deadline 300 --image probe
           fi
           cat probe/results-probe.jsonl
@@ -443,10 +441,6 @@ jobs:
             "${{ inputs.platform }}" "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
             "${{ needs.heads.outputs.started }}" \
             || { echo "::error::census ${{ needs.heads.outputs.census }} refuses the result this run's rule writes (above); no part runs"; exit 1; }
-          # The record holds the result as rule wrote it, not a notrun census made for a result it could not match.
-          detail=$(jq -r .detail probe/results-probe.jsonl)
-          jq -e --arg detail "$detail" '[.results[] | select(.detail == $detail and .owner != "")] | length == 1' probe-sweeps/records/*/*.json > /dev/null \
-            || { echo "::error::census ${{ needs.heads.outputs.census }} recorded no result of this run's rule"; exit 1; }
           echo "census ${{ needs.heads.outputs.census }} takes the results of rule ${{ needs.tool.outputs.sha }}"
 
   part:

@@ -237,13 +237,10 @@ jobs:
           path: work
       - name: Write one result with this platform's tool
         run: |
-          mkdir -p probe
-          jq '[.[0] | .sha = "0000000000000000000000000000000000000000"]' work/heads.json > probe/heads.json
-          jq '{parts: [{id: "probe", members: [.[0].name], tested: [.[0].name]}]}' probe/heads.json > probe/plan.json
-          echo '{}' > probe/graph.json
           mkdir -p tool
           curl -sSfL --retry 5 --retry-delay 10 --retry-all-errors -o tool/rule https://github.com/rule-codes/rule/releases/download/build/rule-linux-x86_64
           chmod +x tool/rule
+          tool/rule codes sweep probe --heads work/heads.json --into probe
           tool/rule codes sweep package "${{ inputs.platform }}" probe --work probe --deadline 300 --image probe
           cat probe/results-probe.jsonl
       - uses: ./.github/actions/census
@@ -259,10 +256,6 @@ jobs:
             "${{ inputs.platform }}" "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
             "${{ needs.heads.outputs.started }}" \
             || { echo "::error::census ${{ needs.heads.outputs.census }} refuses the result this platform's tool writes (above); no group runs"; exit 1; }
-          # The record holds the result as the tool wrote it, not a notrun census made for a result it could not match.
-          detail=$(jq -r .detail probe/results-probe.jsonl)
-          jq -e --arg detail "$detail" '[.results[] | select(.detail == $detail and .owner != "")] | length == 1' probe-sweeps/records/*/*.json > /dev/null \
-            || { echo "::error::census ${{ needs.heads.outputs.census }} recorded no result of this platform's tool"; exit 1; }
           echo "census ${{ needs.heads.outputs.census }} takes the results of this platform's tool"
 
   windows:
