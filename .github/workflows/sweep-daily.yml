@@ -262,23 +262,14 @@ jobs:
         with:
           name: plan
           path: work
-      - name: The machine
-        run: |
-          nproc; free -g; df -h /
-          # The images carry toolchains that a Swift build does not use; the build folder needs the room.
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
-          df -h /
+      # The images carry toolchains that a Swift build does not use; the build folder needs the room.
+      - name: Room for the build
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+      # In the Swift image, with the seccomp profile of the Linux sweep (sweep.yml); rule names the image by its digest.
       - name: Build and test
-        run: |
-          docker pull -q "$SWIFT_IMAGE" > /dev/null
-          image=$(docker image inspect --format '{{index .RepoDigests 0}}' "$SWIFT_IMAGE" 2>/dev/null || echo "$SWIFT_IMAGE")
-          docker run --rm --security-opt seccomp=.github/docker/seccomp.json -v "$PWD:/w" -w /w "$SWIFT_IMAGE" bash -c '
-              apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
-              git config --global --add safe.directory "*"
-              /w/tool/rule codes sweep package linux-default "$0" --work work --deadline "$2" --image "$1"' \
-            "${{ matrix.part }}" "$image" "$(( 70 * 60 - ($(date +%s) - STARTED) ))"
-          sudo chown -R "$(id -u):$(id -g)" work
-          mkdir -p out && cp work/results-*.jsonl work/timing-*.json work/toolchain-*.json out/
+        run: >-
+          tool/rule codes sweep package linux-default "${{ matrix.part }}" --work work --deadline "$(( 70 * 60 - ($(date +%s) - STARTED) ))"
+          --container "$SWIFT_IMAGE" --seccomp .github/docker/seccomp.json
       - name: Failing tests
         if: always()
         uses: ./.github/actions/failures
@@ -288,7 +279,10 @@ jobs:
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: results-${{ matrix.part }}
-          path: out
+          path: |
+            work/results-*.jsonl
+            work/timing-*.json
+            work/toolchain-*.json
           if-no-files-found: ignore
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -325,9 +319,7 @@ jobs:
           name: plan
           path: work
       - name: Build
-        run: |
-          tool/rule codes sweep package embedded "${{ matrix.part }}" --work work --deadline "$(( 70 * 60 - ($(date +%s) - STARTED) ))" --image "$EMBEDDED_IMAGE"
-          mkdir -p out && cp work/results-*.jsonl work/timing-*.json work/toolchain-*.json out/
+        run: tool/rule codes sweep package embedded "${{ matrix.part }}" --work work --deadline "$(( 70 * 60 - ($(date +%s) - STARTED) ))" --image "$EMBEDDED_IMAGE"
       - name: Failing tests
         if: always()
         uses: ./.github/actions/failures
@@ -337,7 +329,10 @@ jobs:
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: results-${{ matrix.part }}
-          path: out
+          path: |
+            work/results-*.jsonl
+            work/timing-*.json
+            work/toolchain-*.json
           if-no-files-found: ignore
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -359,45 +354,24 @@ jobs:
         part: ${{ fromJSON(needs.heads.outputs.parts) }}
     runs-on: xcode-27
     timeout-minutes: 80
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
     steps:
       # The job's own clock: the group's deadline is 70 minutes after the job's start, 10 before its timeout of 80.
       - name: Start the clock
         run: echo "STARTED=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Find rule's head
-        id: rule
-        run: echo "sha=$(git ls-remote https://github.com/rule-codes/rule HEAD | cut -f1)" >> "$GITHUB_OUTPUT"
-      # The release build of rule for macOS that the macOS sweep keeps for each commit of rule (sweep.yml).
-      - name: Take rule built from that head
-        id: kept
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: out/rule
-          key: rule-release-macos-${{ steps.rule.outputs.sha }}
-      - name: Build rule
-        if: steps.kept.outputs.cache-hit != 'true'
-        run: |
-          sudo xcode-select -s "/Applications/Xcode_${XCODE_VERSION}.app"
-          git init -q rule && git -C rule fetch -q --depth 1 https://github.com/rule-codes/rule "${{ steps.rule.outputs.sha }}"
-          git -C rule checkout -q FETCH_HEAD
-          mkdir -p out
-          cd rule && swift build -c release --product rule && cp "$(swift build -c release --show-bin-path)/rule" ../out/rule
-      - name: Keep rule
-        if: steps.kept.outputs.cache-hit != 'true'
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: out/rule
-          key: rule-release-macos-${{ steps.rule.outputs.sha }}
+      # The build of rule's main, as the other groups take it.
+      - name: Take rule
+        uses: rule-codes/.github/.github/actions/rule@main
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
           name: plan
           path: work
       - name: Build
-        run: |
-          sudo xcode-select -s "/Applications/Xcode_${XCODE_VERSION}.app"
-          out/rule codes sweep package "${{ inputs.platform }}" "${{ matrix.part }}" --work work --deadline "$(( 70 * 60 - ($(date +%s) - STARTED) ))" \
-            --image "Xcode $XCODE_VERSION on ${ImageOS:-macos} ${ImageVersion:-}"
-          mkdir -p results && cp work/results-*.jsonl work/timing-*.json work/toolchain-*.json results/
+        run: >-
+          tool/rule codes sweep package "${{ inputs.platform }}" "${{ matrix.part }}" --work work --deadline "$(( 70 * 60 - ($(date +%s) - STARTED) ))"
+          --image "Xcode $XCODE_VERSION on ${ImageOS:-macos} ${ImageVersion:-}"
       - name: Failing tests
         if: always()
         uses: ./.github/actions/failures
@@ -407,7 +381,10 @@ jobs:
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: results-${{ matrix.part }}
-          path: results
+          path: |
+            work/results-*.jsonl
+            work/timing-*.json
+            work/toolchain-*.json
           if-no-files-found: ignore
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1

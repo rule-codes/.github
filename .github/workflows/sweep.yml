@@ -229,6 +229,9 @@ jobs:
     if: needs.heads.outputs.skip != 'true'
     runs-on: ${{ inputs.os == 'linux' && 'ubuntu-latest' || 'xcode-27' }}
     timeout-minutes: 90
+    # On macOS, every swift of the job is the one of XCODE_VERSION.
+    env:
+      DEVELOPER_DIR: ${{ inputs.os != 'linux' && '/Applications/Xcode_27.3.app/Contents/Developer' || '' }}
     outputs:
       sha: ${{ needs.heads.outputs.rule }}
     steps:
@@ -240,25 +243,18 @@ jobs:
         with:
           path: out/rule
           key: rule-release-${{ inputs.os }}-${{ needs.heads.outputs.rule }}
-      # On Linux, the build of rule's main builds rule at the pinned head on the oldest image a Linux job runs it in
-      # (noble, the lint's), with the standard library inside it.
+      # The build of rule's main builds rule at the pinned head: on Linux in the oldest image a Linux job runs it in
+      # (noble, the lint's), with the standard library inside it; on macOS with the job's Xcode.
       - name: Take rule
-        if: steps.kept.outputs.cache-hit != 'true' && inputs.os == 'linux'
+        if: steps.kept.outputs.cache-hit != 'true'
         uses: rule-codes/.github/.github/actions/rule@main
         with:
           into: ""
       - name: Build rule
-        if: steps.kept.outputs.cache-hit != 'true' && inputs.os == 'linux'
-        run: rule codes sweep build --commit "${{ needs.heads.outputs.rule }}" --into out/rule --image mirror.gcr.io/library/swift:6.4-noble
-      # rule's release has no macOS build that could build rule here.
-      - name: Build rule on macOS
-        if: steps.kept.outputs.cache-hit != 'true' && inputs.os != 'linux'
-        run: |
-          git init -q rule && git -C rule fetch -q --depth 1 https://github.com/rule-codes/rule "${{ needs.heads.outputs.rule }}"
-          git -C rule checkout -q FETCH_HEAD
-          mkdir -p out
-          sudo xcode-select -s "/Applications/Xcode_${XCODE_VERSION}.app"
-          cd rule && swift --version && swift build -c release --product rule && cp "$(swift build -c release --show-bin-path)/rule" ../out/rule
+        if: steps.kept.outputs.cache-hit != 'true'
+        run: >-
+          rule codes sweep build --commit "${{ needs.heads.outputs.rule }}" --into out/rule
+          ${{ inputs.os == 'linux' && '--image mirror.gcr.io/library/swift:6.4-noble' || '' }}
       - name: Keep rule
         if: steps.kept.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -275,20 +271,12 @@ jobs:
         with:
           name: plan
           path: work
+      - name: Write the work of the probe
+        run: out/rule codes sweep probe --heads work/heads.json --into probe
       - name: Write one result with rule
-        run: |
-          if [ "${{ inputs.os }}" = linux ]; then
-            docker run --rm -v "$PWD:/w" -w /w mirror.gcr.io/library/swift:6.4-noble bash -ec '
-              out/rule codes sweep probe --heads work/heads.json --into probe
-              out/rule codes sweep part probe --work /w/probe --rule /w/out/rule --platform "$0" --deadline 300 --image probe' \
-              "${{ inputs.platform }}"
-            sudo chown -R "$(id -u):$(id -g)" probe
-          else
-            sudo xcode-select -s "/Applications/Xcode_${XCODE_VERSION}.app"
-            out/rule codes sweep probe --heads work/heads.json --into probe
-            out/rule codes sweep part probe --work "$PWD/probe" --rule "$PWD/out/rule" --platform "${{ inputs.platform }}" --deadline 300 --image probe
-          fi
-          cat probe/results-probe.jsonl
+        run: >-
+          out/rule codes sweep part probe --work "$PWD/probe" --rule "$PWD/out/rule" --platform "${{ inputs.platform }}" --deadline 300 --image probe
+          ${{ inputs.os == 'linux' && '--container mirror.gcr.io/library/swift:6.4-noble' || '' }}
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: probe
@@ -364,6 +352,8 @@ jobs:
     # A build or test that writes no output for 15 minutes (--silence) is stopped: a repository whose tests hang
     # is red, its detail naming the last test that started, and the part goes on with the rest.
     timeout-minutes: 80
+    env:
+      DEVELOPER_DIR: ${{ inputs.os != 'linux' && '/Applications/Xcode_27.3.app/Contents/Developer' || '' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
@@ -374,38 +364,23 @@ jobs:
         with:
           name: rule
           path: tool
-      - name: The machine
-        run: |
-          chmod +x tool/rule
-          if [ "${{ inputs.os }}" = linux ]; then
-            nproc; free -g; df -h /
-            # The images carry toolchains that a Swift build does not use; the build folder needs the room.
-            sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
-            df -h /
-          else
-            sysctl -n hw.ncpu hw.memsize; df -h /
-          fi
+      # An artifact keeps no file mode.
+      - name: Make rule runnable
+        run: chmod +x tool/rule
+      # The images carry toolchains that a Swift build does not use; the build folder needs the room.
+      - name: Room for the build
+        if: inputs.os == 'linux'
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+      # On Linux in the Swift image, with Docker's default seccomp profile plus io_uring_setup, io_uring_enter and
+      # io_uring_register (.github/docker/seccomp.json), so that the io_uring tests run in the container
+      # (rule-codes/.github#257); rule names the image by its digest.
       - name: Build and test
-        run: |
-          flags=(--platform "${{ inputs.platform }}" --configuration "${{ inputs.configuration }}" --deadline 3600 --silence 900)
-          for n in ${{ inputs.untested }}; do flags+=(--without-tests "$n"); done
-          for n in ${{ inputs.untraited }}; do flags+=(--without-traits "$n"); done
-          [ "${{ inputs.traits }}" = default ] && flags+=(--default-traits)
-          if [ "${{ inputs.os }}" = linux ]; then
-            # Docker's default seccomp profile plus io_uring_setup, io_uring_enter and io_uring_register (.github/docker/seccomp.json),
-            # so that the io_uring tests run in the container (rule-codes/.github#257).
-            docker pull -q "$SWIFT_IMAGE" > /dev/null
-            image=$(docker image inspect --format '{{index .RepoDigests 0}}' "$SWIFT_IMAGE" 2>/dev/null || echo "$SWIFT_IMAGE")
-            docker run --rm --security-opt seccomp=.github/docker/seccomp.json -v "$PWD:/w" -w /w "$SWIFT_IMAGE" bash -c '
-                apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
-                git config --global --add safe.directory "*"
-                /w/tool/rule codes sweep part "$@"' part "${{ matrix.part }}" --work work --rule /w/tool/rule --image "$image" "${flags[@]}"
-            sudo chown -R "$(id -u):$(id -g)" work
-          else
-            sudo xcode-select -s "/Applications/Xcode_${XCODE_VERSION}.app"
-            tool/rule codes sweep part "${{ matrix.part }}" --work work --rule "$PWD/tool/rule" \
-              --image "Xcode $XCODE_VERSION on ${ImageOS:-macos} ${ImageVersion:-}" "${flags[@]}"
-          fi
+        run: >-
+          tool/rule codes sweep part "${{ matrix.part }}" --work work --rule "$PWD/tool/rule"
+          --platform "${{ inputs.platform }}" --configuration "${{ inputs.configuration }}" --deadline 3600 --silence 900
+          --without-tests "${{ inputs.untested }}" --without-traits "${{ inputs.untraited }}"
+          ${{ inputs.traits == 'default' && '--default-traits' || '' }}
+          ${{ inputs.os == 'linux' && '--container "$SWIFT_IMAGE" --seccomp .github/docker/seccomp.json' || '--image "Xcode $XCODE_VERSION on ${ImageOS:-macos} ${ImageVersion:-}"' }}
       # A narrow sweep shows the logs of the repositories it was asked for in the job's log, where a session that
       # cannot download artifacts reads which tests ran and which were skipped. Tests run together in chunks, so
       # the chunk logs are shown too.
@@ -640,17 +615,17 @@ jobs:
           path: out
       # census interface, rule codes coverage and rule codes conformances, each repository at the sweep's head, in
       # the image the parts test in (rule-codes/Issues#134).
+      # An artifact keeps no file mode.
+      - name: Make the tools runnable
+        run: chmod +x tool/rule out/census
+      # The images carry toolchains that a Swift build does not use; the build folder needs the room.
+      - name: Room for the build
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
       - name: Read the interface, coverage and conformances
         id: read
-        run: |
-          chmod +x tool/rule out/census
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
-          docker run --rm -v "$PWD:/w" -w /w "$SWIFT_IMAGE" bash -c '
-              apt-get update -qq && apt-get install -y -qq libsqlite3-dev uuid-dev libssl-dev zlib1g-dev libcurl4-openssl-dev git > /dev/null
-              git config --global --add safe.directory "*"
-              /w/tool/rule codes sweep reports "$@"' reports "${{ matrix.shard }}" --work work --rule /w/tool/rule --census /w/out/census \
-            --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" --deadline 16200
-          sudo chown -R "$(id -u):$(id -g)" work
+        run: >-
+          tool/rule codes sweep reports "${{ matrix.shard }}" --work work --rule "$PWD/tool/rule" --census "$PWD/out/census"
+          --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" --deadline 16200 --container "$SWIFT_IMAGE"
       # census post tries each file again while rule.codes does not answer or refuses with 401, 429 or a 5xx. Each
       # kind is posted also when the post of another kind failed.
       - name: Post the interface records to rule.codes
@@ -736,6 +711,8 @@ jobs:
         shard: ${{ fromJSON(needs.heads.outputs.hops || '[]') }}
     runs-on: xcode-27
     timeout-minutes: 340
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
@@ -749,7 +726,6 @@ jobs:
       - name: Count the hops
         run: |
           chmod +x tool/rule
-          sudo xcode-select -s "/Applications/Xcode_${XCODE_VERSION}.app"
           tool/rule codes sweep checks "${{ matrix.shard }}" --hops --work work --rule "$PWD/tool/rule" --deadline 18000
       # Named checks-hops-*, so the record takes it with the checks.
       - if: always()

@@ -221,19 +221,21 @@ jobs:
         part: ${{ fromJSON(needs.heads.outputs.parts) }}
     runs-on: xcode-27
     timeout-minutes: 340
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
           name: plan
           path: work
+      # The build of rule's main builds rule at the harness's head of rule.
+      - name: Take rule
+        uses: rule-codes/.github/.github/actions/rule@main
+        with:
+          into: ""
       - name: Build rule
-        run: |
-          sudo xcode-select -s "/Applications/Xcode_27.3.app"
-          git init -q rule && git -C rule fetch -q --depth 1 https://github.com/rule-codes/rule "${{ needs.heads.outputs.rule }}"
-          git -C rule checkout -q FETCH_HEAD
-          (cd rule && swift build -c release --product rule)
-          mkdir -p tool && cp "$(cd rule && swift build -c release --show-bin-path)/rule" tool/rule
+        run: rule codes sweep build --commit "${{ needs.heads.outputs.rule }}" --into tool/rule
       - name: Uses
         run: |
           tool/rule codes sweep harness "${{ matrix.part }}" --tool uses --work work --rule "$PWD/tool/rule" --platform macos \
