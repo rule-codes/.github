@@ -24,16 +24,8 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: rule-codes/.github/.github/actions/install-system-deps@79e785c22c98fad94b3edf26fc6eacc9243d37fb
+      - uses: rule-codes/.github/.github/actions/install-system-deps@1d165acae2f828f8cd46d6e5be14f56671b9826f
+      # Release, every trait on: swift test where the manifest declares a test target, else swift build; then the
+      # package under Tests. Line by line, so a test that hangs leaves a line that names it.
       - name: Build and test
-        run: |
-          swift --version
-          # stdbuf keeps a test's output line by line, so a test that hangs leaves a line that names it.
-          test_package() { stdbuf -oL swift test -c release --enable-all-traits; }
-          # A repository may declare no root test target; then the build is the check.
-          if grep -q 'testTarget' Package.swift; then
-            test_package
-          else
-            swift build -c release --enable-all-traits
-          fi
-          if [ -f Tests/Package.swift ]; then (cd Tests && test_package); fi
+        run: rule codes test
