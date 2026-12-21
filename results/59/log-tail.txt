@@ -1,0 +1,399 @@
+✔ Test "exponent drift detected without class change" passed after 0.081 seconds.
+✔ Test "from linear result captures class and exponent" passed after 0.080 seconds.
+✔ Test "confidence degradation detected" passed after 0.080 seconds.
+✔ Test "a field that changes breaks the record schema" passed after 0.085 seconds.
+✔ Test "all confidence levels survive round trip" passed after 0.080 seconds.
+✔ Test "inconclusive baseline survives round trip" passed after 0.080 seconds.
+✔ Test "linear baseline survives round trip" passed after 0.080 seconds.
+✔ Test "all complexity classes survive round trip" passed after 0.080 seconds.
+✔ Test "regression baseline shows regression label" passed after 0.080 seconds.
+✔ Test "JSON block has null baseline when absent" passed after 0.080 seconds.
+✔ Test "JSON block includes baseline when present" passed after 0.080 seconds.
+✔ Test "linear diagnostic contains expected sections" passed after 0.080 seconds.
+✔ Test "JSON block contains required fields" passed after 0.080 seconds.
+✔ Test "inconclusive diagnostic shows inconclusive header" passed after 0.080 seconds.
+✔ Test "JSON block contains delimiters" passed after 0.080 seconds.
+✔ Test "baseline comparison appears in formatted output" passed after 0.080 seconds.
+✔ Test "stable values produce no significant trend" passed after 0.098 seconds.
+✔ Test "computes overall change correctly" passed after 0.098 seconds.
+✔ Test "reasons section appears when reasons exist" passed after 0.099 seconds.
+✔ Test "returns nil with fewer than 3 records" passed after 0.098 seconds.
+✔ Test "detects decreasing trend from improving records" passed after 0.098 seconds.
+✔ Test "earliest and latest values match temporal order" passed after 0.098 seconds.
+✔ Test "returns nil with empty records" passed after 0.099 seconds.
+✔ Test "detects increasing trend from degrading records" passed after 0.099 seconds.
+◇ Test "backslash Hash Paren Needs Two Hashes" started.
+◇ Test "backslash Hash Alone Needs Two Hashes" started.
+◇ Test "triple Quotes Need One Hash" started.
+◇ Test "backslash Double Hash N Newline Needs Three Hashes" started.
+◇ Test "backslash Hash N Newline Needs Two Hashes" started.
+◇ Test "backslash Double Hash Paren Needs Three Hashes" started.
+◇ Test "triple Quotes Followed By Two Hashes" started.
+◇ Test "triple Quote And Backslash Hash Take Maximum" started.
+◇ Test "empty String" started.
+◇ Test "triple Quote Hash And Backslash Take Maximum" started.
+◇ Test "single Quote" started.
+◇ Test "backslash Paren Needs One Hash" started.
+◇ Test "backslash Needs One Hash" started.
+◇ Test "two Consecutive Quotes" started.
+◇ Test "triple Quotes Followed By One Hash" started.
+◇ Test "plain Text" started.
+✔ Suite "JSON Tests" passed after 0.116 seconds.
+✔ Test "sorted orders entries by ID" passed after 0.095 seconds.
+✔ Test "filter by tags returns tagged entries" passed after 0.095 seconds.
+✔ Test "empty plan has isEmpty true and count zero" passed after 0.095 seconds.
+✔ Test "filter by module returns correct entries" passed after 0.095 seconds.
+✔ Test "plan count matches added entries" passed after 0.095 seconds.
+✔ Test "filter returns empty when nothing matches" passed after 0.096 seconds.
+✔ Test "serialize and deserialize preserves all fields" passed after 0.099 seconds.
+✔ Test "filter by predicate returns matching entries" passed after 0.100 seconds.
+✔ Test "features roundtrip correctly" passed after 0.100 seconds.
+✔ Test "sync factory creates synchronous body" passed after 0.101 seconds.
+✔ Test "async factory creates asynchronous body" passed after 0.102 seconds.
+✔ Test "optimization Matches Build Configuration" passed after 0.102 seconds.
+✔ Test "fingerprint Contains Architecture" passed after 0.102 seconds.
+✔ Test "capture Returns Non Zero Values" passed after 0.102 seconds.
+✔ Test "fingerprint Contains Optimization" passed after 0.102 seconds.
+✔ Test "O(sqrt n) with squareRoot in candidates classifies correctly" passed after 0.102 seconds.
+✔ Test "O(log n) logarithmic" passed after 0.102 seconds.
+✔ Test "linear vs linearithmic ambiguity is reported" passed after 0.102 seconds.
+✔ Test "O(n log n) linearithmic" passed after 0.102 seconds.
+✔ Test "noisy data with 5 percent jitter still classifies" passed after 0.101 seconds.
+✔ Test "quadratic classification robust to noise" with 5 test cases passed after 0.101 seconds.
+✔ Test "missing required key throws error" passed after 0.103 seconds.
+✔ Test "O(n) linear" passed after 0.101 seconds.
+✔ Test "O(n squared) quadratic" passed after 0.101 seconds.
+✔ Test "O(1) constant" passed after 0.101 seconds.
+✔ Test "O(n cubed) cubic" passed after 0.101 seconds.
+✔ Test "exponent cross-validation detects mismatch" passed after 0.101 seconds.
+✔ Test "O(sqrt n) square root with default policy flags inconsistency" passed after 0.101 seconds.
+✔ Suite Unit passed after 0.124 seconds.
+✔ Suite Unit passed after 0.124 seconds.
+✔ Test "init from rawValue round trips" passed after 0.082 seconds.
+✔ Test "rawValue matches case name" passed after 0.082 seconds.
+✔ Test "each case extracts correct field" passed after 0.082 seconds.
+✔ Test "each case extracts correct field from measurement" passed after 0.082 seconds.
+✔ Test "config without threshold" passed after 0.081 seconds.
+✔ Test "Equatable configs" passed after 0.081 seconds.
+━ Suite Unit passed after 0.124 seconds with 1 known issue.
+✔ Test "different configs are not equal" passed after 0.081 seconds.
+✔ Test "Hashable equal configs hash equally" passed after 0.081 seconds.
+✔ Test "default values match specification" passed after 0.081 seconds.
+✔ Test "custom init stores all values" passed after 0.081 seconds.
+✔ Test "p50 equals median" passed after 0.076 seconds.
+✔ Test "serialize and deserialize preserves durations" passed after 0.076 seconds.
+✔ Test "empty durations roundtrip" passed after 0.076 seconds.
+✔ Test "roundtrip with millisecond values" passed after 0.076 seconds.
+✔ Test "missing key throws error" passed after 0.076 seconds.
+✔ Test "max returns largest duration" passed after 0.076 seconds.
+✔ Test "percentiles at known indices" passed after 0.076 seconds.
+✔ Test "single duration roundtrip" passed after 0.076 seconds.
+✔ Test "standardDeviation is zero for identical durations" passed after 0.076 seconds.
+✔ Test "median returns middle value for odd count" passed after 0.076 seconds.
+✔ Test "min returns smallest duration" passed after 0.076 seconds.
+✔ Test "percentile with 100 values" passed after 0.076 seconds.
+✔ Test "min max median mean compute correctly" passed after 0.076 seconds.
+✔ Test "init stores durations" passed after 0.076 seconds.
+✔ Test "standardDeviation for known distribution" passed after 0.076 seconds.
+✔ Test "Comparable orders by median" passed after 0.076 seconds.
+✔ Test "mean computes average" passed after 0.076 seconds.
+✔ Test "percentile one returns maximum" passed after 0.076 seconds.
+✔ Test "single duration for all metrics" passed after 0.076 seconds.
+✔ Test "empty durations returns zero for all metrics" passed after 0.076 seconds.
+✔ Test "single duration returns that value for all metrics" passed after 0.076 seconds.
+✔ Test "standardDeviation returns zero for single element" passed after 0.076 seconds.
+✔ Test "percentile zero returns minimum" passed after 0.076 seconds.
+✔ Test "empty durations returns zero" passed after 0.076 seconds.
+✔ Suite Unit passed after 0.126 seconds.
+✔ Test "add increments count" passed after 0.076 seconds.
+✔ Test "components for suite omits empty name" passed after 0.076 seconds.
+✔ Test "add with async body closure" passed after 0.076 seconds.
+✔ Test "finalize produces plan with correct count" passed after 0.076 seconds.
+✔ Test "add with sync body closure" passed after 0.076 seconds.
+✔ Test "suite trait propagation via finalize" passed after 0.076 seconds.
+✔ Suite JSON passed after 0.127 seconds.
+✔ Test "init creates empty registry" passed after 0.076 seconds.
+✔ Test "empty Sequence" passed after 0.073 seconds.
+✔ Test "two Elements" passed after 0.073 seconds.
+✔ Test "description contains source location" passed after 0.073 seconds.
+✔ Test "flat Sequence" passed after 0.073 seconds.
+✔ Test "strictly Increasing" passed after 0.073 seconds.
+✔ Test "strictly Decreasing" passed after 0.073 seconds.
+✔ Test "init stores message and sourceLocation" passed after 0.073 seconds.
+✔ Test "random No Trend" passed after 0.073 seconds.
+✔ Test "description contains message text" passed after 0.073 seconds.
+✔ Test "default uses missing recording mode" passed after 0.072 seconds.
+✔ Test "init stores custom values" passed after 0.072 seconds.
+✔ Test "resolve returns explicit when provided" passed after 0.072 seconds.
+✔ Test "resolve returns missing as default fallback" passed after 0.072 seconds.
+✔ Test "snapshotDirectory defaults to nil" passed after 0.071 seconds.
+✔ Test "path uses subdirectory when provided" passed after 0.071 seconds.
+✔ Test "unnamed path uses function and counter" passed after 0.071 seconds.
+✔ Test "path uses custom snapshot directory when provided" passed after 0.071 seconds.
+✔ Test "path is flat under .snapshots by default" passed after 0.071 seconds.
+✔ Test "named path uses name directly without function prefix" passed after 0.071 seconds.
+✔ Suite Unit passed after 0.126 seconds.
+✔ Test "subdirectory combined with custom snapshot directory" passed after 0.071 seconds.
+✔ Test "key generates from filePath and function" passed after 0.063 seconds.
+✔ Test "reset for specific key clears only that key" passed after 0.063 seconds.
+✔ Test "reset clears all counters" passed after 0.063 seconds.
+✔ Test "next returns sequential values for same key" passed after 0.063 seconds.
+✔ Suite "Edge Case" passed after 0.126 seconds.
+✔ Suite "Edge Case" passed after 0.126 seconds.
+✔ Test "fresh counter returns 1 for first call" passed after 0.063 seconds.
+✔ Suite Unit passed after 0.126 seconds.
+✔ Suite Unit passed after 0.126 seconds.
+✔ Test "next returns independent sequences per key" passed after 0.063 seconds.
+✔ Suite Unit passed after 0.126 seconds.
+✔ Suite "Edge Case" passed after 0.126 seconds.
+✔ Suite "Edge Case" passed after 0.126 seconds.
+✔ Suite "Edge Case" passed after 0.126 seconds.
+✔ Suite Unit passed after 0.126 seconds.
+✔ Suite Unit passed after 0.126 seconds.
+✔ Suite "Edge Case" passed after 0.126 seconds.
+✔ Suite Unit passed after 0.126 seconds.
+✔ Suite Unit passed after 0.126 seconds.
+✔ Suite Integration passed after 0.126 seconds.
+✔ Suite Unit passed after 0.126 seconds.
+✔ Suite "Snapshot.Redaction+JSON Tests" passed after 0.128 seconds.
+✔ Suite Unit passed after 0.126 seconds.
+✔ Suite "Edge Case" passed after 0.126 seconds.
+━ Suite "expect Tests" passed after 0.128 seconds with 1 known issue.
+✔ Test "backslash Hash Paren Needs Two Hashes" passed after 0.012 seconds.
+✔ Test "backslash Hash Alone Needs Two Hashes" passed after 0.012 seconds.
+✔ Test "triple Quotes Need One Hash" passed after 0.012 seconds.
+✔ Test "backslash Double Hash N Newline Needs Three Hashes" passed after 0.012 seconds.
+✔ Test "backslash Hash N Newline Needs Two Hashes" passed after 0.012 seconds.
+✔ Test "backslash Double Hash Paren Needs Three Hashes" passed after 0.012 seconds.
+✔ Test "triple Quotes Followed By Two Hashes" passed after 0.012 seconds.
+✔ Test "triple Quote And Backslash Hash Take Maximum" passed after 0.012 seconds.
+✔ Test "empty String" passed after 0.012 seconds.
+✔ Test "triple Quote Hash And Backslash Take Maximum" passed after 0.012 seconds.
+✔ Test "single Quote" passed after 0.012 seconds.
+✔ Test "backslash Paren Needs One Hash" passed after 0.012 seconds.
+✔ Test "backslash Needs One Hash" passed after 0.012 seconds.
+✔ Test "two Consecutive Quotes" passed after 0.012 seconds.
+✔ Test "triple Quotes Followed By One Hash" passed after 0.012 seconds.
+✔ Test "plain Text" passed after 0.012 seconds.
+✔ Suite Unit passed after 0.126 seconds.
+✔ Suite "Edge Case" passed after 0.126 seconds.
+✔ Suite JSON passed after 0.126 seconds.
+✔ Suite Unit passed after 0.127 seconds.
+✔ Suite Unit passed after 0.126 seconds.
+✔ Suite Classify passed after 0.128 seconds.
+✔ Suite Test passed after 0.128 seconds.
+✔ Suite Test passed after 0.128 seconds.
+✔ Suite Test passed after 0.128 seconds.
+✔ Suite Test passed after 0.129 seconds.
+✔ Suite Test passed after 0.128 seconds.
+✔ Suite Test passed after 0.128 seconds.
+✔ Test "structural strategy captures JSON string" passed after 0.126 seconds.
+✔ Suite Test passed after 0.129 seconds.
+✔ Suite Unit passed after 0.126 seconds.
+✔ Suite Test passed after 0.129 seconds.
+✔ Test "tasks enqueued during the operation run in the order they were made" passed after 0.128 seconds.
+✔ Suite "Edge Case" passed after 0.126 seconds.
+✔ Suite Unit passed after 0.126 seconds.
+✔ Suite Unit passed after 0.126 seconds.
+✔ Suite JSON passed after 0.126 seconds.
+✔ Suite "Edge Case" passed after 0.126 seconds.
+✔ Suite Unit passed after 0.123 seconds.
+✔ Suite "Plan Tests" passed after 0.129 seconds.
+✔ Suite Unit passed after 0.122 seconds.
+✔ Suite Unit passed after 0.122 seconds.
+✔ Suite "Environment Tests" passed after 0.129 seconds.
+✔ Suite Unit passed after 0.122 seconds.
+✔ Suite "Edge Case" passed after 0.122 seconds.
+✔ Suite Unit passed after 0.122 seconds.
+✔ Suite Calibration passed after 0.129 seconds.
+✔ Suite "Edge Case" passed after 0.122 seconds.
+✔ Test "the JSON reporter writes an empty events array when nothing was sent" passed after 0.122 seconds.
+✔ Test "the JSON reporter writes each event before the run finishes" passed after 0.122 seconds.
+✔ Test "the structured reporter writes each record before the run finishes" passed after 0.122 seconds.
+✔ Suite Unit passed after 0.122 seconds.
+✔ Suite "Edge Case" passed after 0.122 seconds.
+✔ Suite "Test.Diagnostic Tests" passed after 0.130 seconds.
+✔ Suite "Test.Error Tests" passed after 0.130 seconds.
+✔ Test "an attachment is written to its own file named after its event and the record refers to it" passed after 0.122 seconds.
+✔ Suite "Test.Comparison Tests" passed after 0.130 seconds.
+✔ Test "append and load roundtrip preserves records" passed after 0.121 seconds.
+✔ Test "append accumulates multiple records" passed after 0.121 seconds.
+✔ Test "append creates parent directories" passed after 0.121 seconds.
+✔ Suite "Test.History.Record Tests" passed after 0.130 seconds.
+✔ Test "a document without events keeps to its schema" passed after 0.121 seconds.
+✔ Test "the document of the JSON reporter keeps to its schema" passed after 0.121 seconds.
+✔ Test "save and load roundtrip preserves durations" passed after 0.117 seconds.
+✔ Test "save creates parent directories" passed after 0.117 seconds.
+✔ Suite "Test.Baseline.Recording Tests" passed after 0.130 seconds.
+✔ Suite "Test.Complexity.Diagnostic Tests" passed after 0.130 seconds.
+✔ Suite "Metric Tests" passed after 0.129 seconds.
+✔ Test "HTML strategy renders a document through snapshot" passed after 0.115 seconds.
+✔ Test "each record of the structured reporter keeps to its schema" passed after 0.121 seconds.
+✔ Test "snapshot registers multiple expectations with collector" passed after 0.115 seconds.
+✔ Suite "Test.Complexity.Baseline Tests" passed after 0.130 seconds.
+✔ Test "record all passes for an inline snapshot as it does for a file-backed one" passed after 0.115 seconds.
+✔ Test "a missing inline snapshot is recorded and passes as a missing file-backed one does" passed after 0.115 seconds.
+✔ Test "a non-String file-backed snapshot is stored under the configured subdirectory" passed after 0.115 seconds.
+✔ Test "snapshot registers failing expectation with collector" passed after 0.115 seconds.
+✔ Suite "Test.History.Analysis Tests" passed after 0.130 seconds.
+✔ Suite "Configuration Tests" passed after 0.129 seconds.
+✔ Test "snapshot registers passing expectation with collector" passed after 0.115 seconds.
+✔ Suite "Measurement Tests" passed after 0.129 seconds.
+✔ Suite "Registry Tests" passed after 0.129 seconds.
+✔ Suite "Trend Tests" passed after 0.128 seconds.
+✔ Suite Unit passed after 0.111 seconds.
+✔ Suite "Failed Tests" passed after 0.129 seconds.
+✔ Suite Environment passed after 0.130 seconds.
+✔ Suite "Configuration Tests" passed after 0.129 seconds.
+✔ Test "async body run succeeds" passed after 0.109 seconds.
+✔ Test "sync body run succeeds" passed after 0.109 seconds.
+✔ Test "async body catches thrown error" passed after 0.109 seconds.
+✔ Suite "Storage Tests" passed after 0.129 seconds.
+✔ Test "sync body catches thrown error" passed after 0.109 seconds.
+✔ Test "caught error stores type and description" passed after 0.109 seconds.
+✔ Suite Test passed after 0.131 seconds.
+✔ Suite "Counter Tests" passed after 0.129 seconds.
+✔ Suite Integration passed after 0.130 seconds.
+✔ Suite "Serialized Tests" passed after 0.131 seconds.
+✔ Suite Metric passed after 0.130 seconds.
+✔ Suite Configuration passed after 0.130 seconds.
+✔ Test "snapshot registers passing expectation with collector" passed after 0.087 seconds.
+✔ Test "snapshot registers multiple expectations with collector" passed after 0.087 seconds.
+✔ Test "async snapshot registers with collector" passed after 0.087 seconds.
+✔ Test "snapshot registers failing expectation with collector" passed after 0.087 seconds.
+✔ Suite Registry passed after 0.130 seconds.
+✔ Suite Trend passed after 0.130 seconds.
+✔ Suite Failed passed after 0.130 seconds.
+✔ Suite Measurement passed after 0.130 seconds.
+✔ Suite "Rewriter Tests" passed after 0.128 seconds.
+✔ Suite Configuration passed after 0.130 seconds.
+✔ Suite Unit passed after 0.130 seconds.
+✔ Suite Unit passed after 0.130 seconds.
+✔ Suite Storage passed after 0.130 seconds.
+✔ Suite Unit passed after 0.130 seconds.
+✔ Suite Unit passed after 0.130 seconds.
+✔ Suite Counter passed after 0.131 seconds.
+✔ Suite "Snapshot.Comparison+JSON Tests" passed after 0.132 seconds.
+✔ Suite Sample passed after 0.132 seconds.
+✔ Suite Unit passed after 0.130 seconds.
+✔ Suite Benchmark passed after 0.132 seconds.
+✔ Suite Requirement passed after 0.132 seconds.
+✔ Suite Plan passed after 0.132 seconds.
+✔ Suite Rewriter passed after 0.130 seconds.
+✔ Suite Unit passed after 0.130 seconds.
+✔ Suite "Edge Case" passed after 0.130 seconds.
+✔ Suite Snapshot passed after 0.132 seconds.
+✔ Suite Test passed after 0.132 seconds.
+✔ Suite Test passed after 0.132 seconds.
+✔ Suite Test passed after 0.132 seconds.
+✔ Suite Test passed after 0.132 seconds.
+✔ Suite "Snapshot Tests" passed after 0.132 seconds.
+✔ Suite Unit passed after 0.129 seconds.
+✔ Suite Inline passed after 0.132 seconds.
+✔ Suite "Test.Reporter.JSON Tests" passed after 0.133 seconds.
+✔ Suite "Test.History.Storage Tests" passed after 0.133 seconds.
+✔ Suite "Body Tests" passed after 0.131 seconds.
+✔ Suite "Test.Reporter.Schema Tests" passed after 0.133 seconds.
+✔ Suite "Test.Baseline.Storage Tests" passed after 0.133 seconds.
+✔ Suite "Inline Tests" passed after 0.131 seconds.
+✔ Suite Snapshot passed after 0.133 seconds.
+✔ Test "failing require emits expectationChecked event" passed after 0.129 seconds.
+✔ Test "failing require causes test failure" passed after 0.129 seconds.
+✔ Suite Body passed after 0.132 seconds.
+✔ Test "failing require emits issueRecorded with expectationFailed" passed after 0.129 seconds.
+✔ Test "passing require records passing expectation" passed after 0.129 seconds.
+✔ Test "failing require does not emit redundant errorCaught" passed after 0.129 seconds.
+✔ Suite Inline passed after 0.132 seconds.
+✔ Suite Test passed after 0.133 seconds.
+✔ Test "failing expect causes test failure" passed after 0.111 seconds.
+✔ Suite Snapshot passed after 0.133 seconds.
+✔ Test "issueRecorded emitted for failing expectations" passed after 0.111 seconds.
+✔ Test "multiple failing expects all recorded" passed after 0.111 seconds.
+✔ Test "passing expect keeps test passing" passed after 0.111 seconds.
+✔ Test "mix of passing and failing tests" passed after 0.111 seconds.
+✔ Test "expectationChecked events are emitted" passed after 0.111 seconds.
+✔ Test "snapshots modifier installs its configuration under the default runner" passed after 0.111 seconds.
+✔ Test "every event of a run carries a wall-clock time and a monotonic time" passed after 0.112 seconds.
+✔ Test "events of a run form one tree" passed after 0.111 seconds.
+✔ Test "independent throw still emits errorCaught" passed after 0.130 seconds.
+✔ Suite Integration passed after 0.131 seconds.
+✔ Suite Integration passed after 0.132 seconds.
+✔ Suite "Runner Tests" passed after 0.132 seconds.
+✔ Suite "require Tests" passed after 0.133 seconds.
+✔ Suite Runner passed after 0.133 seconds.
+━ Suite Test passed after 0.134 seconds with 1 known issue.
+✔ Suite Test passed after 0.133 seconds.
+✔ Test "array sort is no worse than quadratic" passed after 0.954 seconds.
+◇ Test "linear scan is no worse than quadratic" started.
+COMPLEXITY ANALYSIS — LINEAR
+
+  Continuous Exponent:
+    k = 1.000  (T ≈ c·nᵏ)
+    R² = 1.0000
+
+  Best Candidate:
+    linear  R² = 1.0000
+    Confidence: LOW
+    Ambiguous with: linearithmic
+
+  Measurements:
+    n=1000  →  1 µs
+    n=3000  →  3 µs
+    n=10000  →  10 µs
+    n=30000  →  30 µs
+    n=100000  →  100 µs
+    n=300000  →  300 µs
+    n=1000000  →  1 ms
+    n=3000000  →  3 ms
+    n=10000000  →  10 ms
+    n=30000000  →  30 ms
+
+  Growth Ratios:
+    [3.00, 3.33, 3.00, 3.33, 3.00, 3.33, 3.00, 3.33, 3.00]
+
+  Top Candidates:
+    linear  R² = 1.0000
+    linearithmic  R² = 0.9995
+    quadratic  R² = 0.9496
+Linear scan sum: 449999985000000
+✔ Test "linear scan is no worse than quadratic" passed after 5.006 seconds.
+◇ Test "async linear scan is no worse than quadratic" started.
+COMPLEXITY ANALYSIS — LINEAR
+
+  Continuous Exponent:
+    k = 1.000  (T ≈ c·nᵏ)
+    R² = 1.0000
+
+  Best Candidate:
+    linear  R² = 1.0000
+    Confidence: LOW
+    Ambiguous with: linearithmic
+
+  Measurements:
+    n=1000  →  1 µs
+    n=3000  →  3 µs
+    n=10000  →  10 µs
+    n=30000  →  30 µs
+    n=100000  →  100 µs
+    n=300000  →  300 µs
+    n=1000000  →  1 ms
+    n=3000000  →  3 ms
+    n=10000000  →  10 ms
+    n=30000000  →  30 ms
+
+  Growth Ratios:
+    [3.00, 3.33, 3.00, 3.33, 3.00, 3.33, 3.00, 3.33, 3.00]
+
+  Top Candidates:
+    linear  R² = 1.0000
+    linearithmic  R² = 0.9995
+    quadratic  R² = 0.9496
+Linear scan sum: 449999985000000
+✔ Test "async linear scan is no worse than quadratic" passed after 4.957 seconds.
+◇ Test "matrix product is refused as no worse than quadratic" started.
+✔ Test "matrix product is refused as no worse than quadratic" passed after 2.216 seconds.
+✔ Suite Performance passed after 13.143 seconds.
+✔ Suite Smoke passed after 13.144 seconds.
+✔ Suite "Test.Complexity Tests" passed after 13.145 seconds.
+━ Test run with 295 tests in 132 suites passed after 13.146 seconds with 1 known issue.
+Warning: Failed to write inline snapshots from atexit: readFailed(path: "/tmp/swift-tests-unit/SnapshotInlineAll.swift", underlying: "left(Open failed: path: not found)")
