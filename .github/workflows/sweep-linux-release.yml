@@ -46,6 +46,7 @@ jobs:
       os: linux
       budget: 12000
       configuration: release
+      # Excepted: rule-codes/numeric#4 (traits, tests), rule-codes/sqlite#24 (tests).
       untested: numeric sqlite
       untraited: numeric
       only: ${{ inputs.only || '' }}

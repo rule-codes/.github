@@ -55,7 +55,7 @@ jobs:
       lint: true
       budget: 17500
       # The exceptions of rule-codes/rule#3 that are limits of the composition, not faults of a package:
-      # numeric's traits change an overload in galerkin; sqlite's test sees another module's Sequence.
+      # numeric's traits change an overload in galerkin (rule-codes/numeric#4); sqlite's test sees another module's Sequence (rule-codes/sqlite#24).
       # A package's own fault has no exception here: the sweep finds it.
       untested: numeric sqlite
       untraited: numeric
