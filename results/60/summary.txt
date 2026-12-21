@@ -1,0 +1,12 @@
+===== SUMMARY (pkg rule-codes/apple-darwin, exit 1) =====
+rule-codes/apple-darwin e1b4a0f
+----- failed expectations -----
+----- error lines -----
+    |                                 `- error: cannot convert value of type 'any Error' to expected argument type 'Apple.Darwin.Kernel.File.Attributes.Extended.Error'
+    |            `- error: public import of 'Plist' was not used in public declarations or inlinable code [#UnusedImportAccess]
+/Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple Darwin Metadata/Apple.Darwin.Metadata.Attribute+Extended.swift:28:33: error: cannot convert value of type 'any Error' to expected argument type 'Apple.Darwin.Kernel.File.Attributes.Extended.Error'
+/Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple Darwin Metadata/Apple.Darwin.Metadata.Attribute+Extended.swift:6:12: error: public import of 'Plist' was not used in public declarations or inlinable code [#UnusedImportAccess]
+/Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple Darwin Metadata/Apple.Darwin.Metadata.Attribute+Extended.swift:86:33: error: cannot convert value of type 'any Error' to expected argument type 'Apple.Darwin.Kernel.File.Attributes.Extended.Error'
+error: Build failed
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/apple-darwin/Sources/Apple\ Darwin\ Metadata/Apple.Darwin.Metadata.Attribute+Extended.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: fatalError
