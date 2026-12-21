@@ -221,6 +221,11 @@ jobs:
           tool/rule.exe codes sweep package windows "${{ matrix.part }}" --work C:/w --scratch C:/b --flag=--build-system --flag=native --deadline "$(( 70 * 60 - ($(date +%s) - STARTED) ))" --image "${ImageOS:-windows} ${ImageVersion:-}"
           mkdir -p out && cp C:/w/results-*.jsonl C:/w/timing-*.json C:/w/toolchain-*.json out/
           mkdir -p logs && cp C:/w/logs/*.log logs/
+      - name: Failing tests
+        if: always()
+        uses: ./.github/actions/failures
+        with:
+          folders: C:/w/logs
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
@@ -274,6 +279,11 @@ jobs:
             "${{ matrix.part }}" "$image" "$(( 70 * 60 - ($(date +%s) - STARTED) ))"
           sudo chown -R "$(id -u):$(id -g)" work
           mkdir -p out && cp work/results-*.jsonl work/timing-*.json work/toolchain-*.json out/
+      - name: Failing tests
+        if: always()
+        uses: ./.github/actions/failures
+        with:
+          folders: work/logs
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
@@ -318,6 +328,11 @@ jobs:
         run: |
           tool/rule codes sweep package embedded "${{ matrix.part }}" --work work --deadline "$(( 70 * 60 - ($(date +%s) - STARTED) ))" --image "$EMBEDDED_IMAGE"
           mkdir -p out && cp work/results-*.jsonl work/timing-*.json work/toolchain-*.json out/
+      - name: Failing tests
+        if: always()
+        uses: ./.github/actions/failures
+        with:
+          folders: work/logs
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
@@ -383,6 +398,11 @@ jobs:
           out/rule codes sweep package "${{ inputs.platform }}" "${{ matrix.part }}" --work work --deadline "$(( 70 * 60 - ($(date +%s) - STARTED) ))" \
             --image "Xcode $XCODE_VERSION on ${ImageOS:-macos} ${ImageVersion:-}"
           mkdir -p results && cp work/results-*.jsonl work/timing-*.json work/toolchain-*.json results/
+      - name: Failing tests
+        if: always()
+        uses: ./.github/actions/failures
+        with:
+          folders: work/logs
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
