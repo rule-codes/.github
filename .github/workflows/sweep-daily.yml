@@ -111,57 +111,18 @@ jobs:
           mkdir -p work
           # A head asked for (--at) takes the place of the pushed one.
           tool/rule codes sweep heads --into work/heads.json --at "${{ inputs.at }}"
+      # The night's whole sweep (Coen, 12 December 2026: "Yes, moved plus dependents"): a sweep census's run started
+      # is whole when no whole sweep of this platform started since the hour `night` last passed; whole sweeps on the
+      # same kind of runner start at least an hour apart (job 2225). A narrow sweep census started waits for its window
+      # and its hours, so the daily sweeps do not take the organization's hosted jobs at once.
       - name: Skip when no head moved
         id: skip
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          tool/rule codes sweep last --platform "${{ inputs.platform }}" --into work/last.json
-          skip=false
-          tool/rule codes sweep choose --work work --without-lint > work/choice.txt
-          value() { sed -n "s/^$1=//p" work/choice.txt; }
-          if [ "${{ inputs.force }}" != "true" ] && [ -z "${{ inputs.only }}" ] && [ "$(value moved)" = false ]; then
-            skip=true
-            echo "No head moved since the last sweep ($(value record))."
-          fi
-          # The night's whole sweep (Coen, 12 December 2026: "Yes, moved plus dependents"): a sweep census's run
-          # started is whole when no whole sweep of this platform started since the hour `night` last passed. The
-          # record job keeps that start in whole/<platform> on the branch sweeps. GitHub's schedule never started a
-          # run in this repository, so the night's sweep is the first one census's run starts from that hour, at any
-          # hour: a night in which census's runs start no sweep moves it to the next start. The window and the hours
-          # below hold only the narrow sweeps.
-          whole=false
-          if [ "$skip" = false ] && [ "${{ inputs.night }}" -ge 0 ] && [ "${{ github.event.inputs.census }}" = true ] && [ -z "${{ inputs.only }}" ]; then
-            night=$(date -u -d "$(date -u +%F) ${{ inputs.night }}:00:00" +%s)
-            [ "$night" -gt "$(date -u +%s)" ] && night=$((night - 86400))
-            last=$(gh api "repos/${{ github.repository }}/contents/whole/${{ inputs.platform }}?ref=sweeps" \
-              -H 'Accept: application/vnd.github.raw' 2>/dev/null) || last=""
-            if [ -z "$last" ] || [ "$(date -u -d "$last" +%s)" -lt "$night" ]; then
-              whole=true
-              echo "Whole: the last whole sweep started at ${last:-no known time}, before the night of $(date -u -d "@$night" +%FT%TZ)."
-              # Whole sweeps on the same kind of runner start at least an hour apart (job 2225): rule codes sweep claim
-              # claims this start on the branch sweeps, or says which whole sweep started less than an hour ago; this one
-              # then waits for a later census run. A claim that cannot be read or written does not stop the sweep.
-              if ! tool/rule codes sweep claim --kind "${{ inputs.platform == 'windows' && 'windows' || (contains(fromJSON('["ios", "tvos", "watchos", "visionos"]'), inputs.platform) && 'macos' || 'linux') }}" --platform "${{ inputs.platform }}"; then whole=false; skip=true; fi
-            fi
-          fi
-          # A daily platform, started after a push (by census's run, which rule.codes starts, with census set), waits for its day and
-          # its hours, so the daily sweeps do not take the organization's hosted jobs at once.
-          hour=$((10#$(date -u +%H)))
-          if [ "$skip" = false ] && [ "$whole" = false ] && [ "${{ inputs.window }}" -ge 0 ] && [ "${{ github.event.inputs.census }}" = true ] \
-            && [ $(( (hour - ${{ inputs.window }} + 24) % 24 )) -ge 3 ]; then
-            skip=true
-            echo "It is $hour:00 UTC; this sweep starts from ${{ inputs.window }}:00 to three hours later."
-          fi
-          if [ "$skip" = false ] && [ "$whole" = false ] && [ "${{ inputs.every }}" != 0 ] && [ "${{ github.event.inputs.census }}" = true ]; then
-            last=$(value started)
-            if [ -n "$last" ] && [ $(( $(date +%s) - $(date -u -d "$last" +%s) )) -lt $(( ${{ inputs.every }} * 3600 )) ]; then
-              skip=true
-              echo "The last sweep started at $last, less than ${{ inputs.every }} hours ago."
-            fi
-          fi
-          echo "whole=$whole" >> "$GITHUB_OUTPUT"
-          echo "skip=$skip" >> "$GITHUB_OUTPUT"
+        run: >-
+          tool/rule codes sweep skip --work work --platform "${{ inputs.platform }}" --kind "${{ inputs.platform == 'windows' && 'windows' || (contains(fromJSON('["ios", "tvos", "watchos", "visionos"]'), inputs.platform) && 'macos' || 'linux') }}"
+          --night=${{ inputs.night }} --window=${{ inputs.window }} --every=${{ inputs.every }} --only "${{ inputs.only }}"
+          ${{ inputs.force && '--force' || '' }} ${{ github.event.inputs.census == 'true' && '--census' || '' }}
       - name: Fetch every repository and read the graph
         if: steps.skip.outputs.skip != 'true'
         run: |
