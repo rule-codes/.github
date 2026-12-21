@@ -84,28 +84,14 @@ jobs:
         id: heads
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          echo "started=$(date -u +%FT%TZ)" >> "$GITHUB_OUTPUT"
-          rule="${{ inputs.rule }}"
-          [ -n "$rule" ] || rule=$(git ls-remote https://github.com/rule-codes/rule HEAD | cut -f1)
-          echo "rule=$rule" >> "$GITHUB_OUTPUT"
-          mkdir -p work
-          tool/rule codes sweep heads --into work/heads.json
-          echo "rule at $rule"
+        # rule's commit is the one asked for, or else its pushed head.
+        run: tool/rule codes sweep heads --into work/heads.json --output --pin "rule=${{ inputs.rule }}"
       - name: Fetch every repository and read the graph
-        run: |
-          tool/rule codes sweep fetch --heads work/heads.json --into fleet
-          # rule.codes' inventory is fetched with retries: one try without them failed when rule.codes timed out.
-          curl -sSfL --retry 5 --retry-all-errors --retry-delay 10 --max-time 60 \
-            -o work/inventory.json "$CENSUS_SITE/repositories/placement.json"
-          tool/rule codes sweep graph --fleet fleet --heads work/heads.json --inventory work/inventory.json > work/graph.json
+        # rule.codes' inventory is read with retries: one try without them failed when rule.codes timed out.
+        run: tool/rule codes sweep fetch --heads work/heads.json --into fleet --inventory work/inventory.json --graph work/graph.json
       - name: Plan the parts
         id: plan
-        run: |
-          flags=(--graph work/graph.json --budget 12000 --platform harness)
-          for n in ${{ inputs.only }}; do flags+=(--only "$n"); done
-          tool/rule codes sweep plan "${flags[@]}" > work/plan.json
-          echo "parts=$(tool/rule codes sweep plan "${flags[@]}" --ids)" >> "$GITHUB_OUTPUT"
+        run: tool/rule codes sweep plan --graph work/graph.json --budget 12000 --platform harness --only "${{ inputs.only }}" --into work/plan.json --output
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: plan

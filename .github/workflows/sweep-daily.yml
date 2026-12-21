@@ -86,7 +86,7 @@ jobs:
     outputs:
       skip: ${{ steps.skip.outputs.skip }}
       parts: ${{ steps.plan.outputs.parts }}
-      narrow: ${{ steps.plan.outputs.narrow }}
+      narrow: ${{ steps.choose.outputs.narrow }}
       started: ${{ steps.heads.outputs.started }}
       census: ${{ steps.heads.outputs.census }}
     steps:
@@ -101,16 +101,10 @@ jobs:
         id: heads
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          echo "started=$(date -u +%FT%TZ)" >> "$GITHUB_OUTPUT"
-          # census's commit, pinned at the start: the jobs take and record build this census, so the census that
-          # records the results is the one take checked them against. (rule here is its release build, not pinned.)
-          census=$(git ls-remote https://github.com/rule-codes/census HEAD | cut -f1)
-          echo "census at $census"
-          echo "census=$census" >> "$GITHUB_OUTPUT"
-          mkdir -p work
-          # A head asked for (--at) takes the place of the pushed one.
-          tool/rule codes sweep heads --into work/heads.json --at "${{ inputs.at }}"
+        # census's commit, pinned at the start: the jobs take and record build this census, so the census that
+        # records the results is the one take checked them against. (rule here is its release build, not pinned.)
+        # A head asked for (--at) takes the place of the pushed one.
+        run: tool/rule codes sweep heads --into work/heads.json --at "${{ inputs.at }}" --output --pin census
       # The night's whole sweep (Coen, 12 December 2026: "Yes, moved plus dependents"): a sweep census's run started
       # is whole when no whole sweep of this platform started since the hour `night` last passed; whole sweeps on the
       # same kind of runner start at least an hour apart (job 2225). A narrow sweep census started waits for its window
@@ -125,41 +119,25 @@ jobs:
           ${{ inputs.force && '--force' || '' }} ${{ github.event.inputs.census == 'true' && '--census' || '' }}
       - name: Fetch every repository and read the graph
         if: steps.skip.outputs.skip != 'true'
-        run: |
-          tool/rule codes sweep fetch --heads work/heads.json --into fleet
-          # rule.codes' inventory is fetched with retries: one try without them failed when rule.codes timed out.
-          curl -sSfL --retry 5 --retry-all-errors --retry-delay 10 --max-time 60 \
-            -o work/inventory.json "$CENSUS_SITE/repositories/placement.json"
-          tool/rule codes sweep graph --fleet fleet --heads work/heads.json --inventory work/inventory.json > work/graph.json
+        # rule.codes' inventory is read with retries: one try without them failed when rule.codes timed out.
+        run: tool/rule codes sweep fetch --heads work/heads.json --into fleet --inventory work/inventory.json --graph work/graph.json
+      # A sweep census's run started (after a push) is narrow: it builds the repositories whose head moved since
+      # the platform's last sweep and every repository that depends on them (Coen, 12 December 2026: "Yes,
+      # moved plus dependents"). The night's sweep, or one started by hand, is whole.
+      - name: Choose what to build
+        id: choose
+        if: steps.skip.outputs.skip != 'true'
+        run: >-
+          tool/rule codes sweep choose --work work --without-lint --output
+          ${{ github.event.inputs.census == 'true' && inputs.only == '' && steps.skip.outputs.whole != 'true' && '--narrow' || '' }}
+      # The excepted packages are recorded as such.
       - name: Plan the groups
         id: plan
         if: steps.skip.outputs.skip != 'true'
-        run: |
-          flags=(--graph work/graph.json --platform ${{ inputs.platform }} --budget ${{ inputs.budget }} --most ${{ inputs.most }})
-          for n in ${{ inputs.only }}; do flags+=(--only "$n"); done
-          # A sweep census's run started (after a push) is narrow: it builds the repositories whose head moved since
-          # the platform's last sweep and every repository that depends on them (Coen, 12 December 2026: "Yes,
-          # moved plus dependents"). The night's sweep, or one started by hand, is whole.
-          narrow=false
-          if [ "${{ github.event.inputs.census }}" = true ] && [ -z "${{ inputs.only }}" ] && [ "${{ steps.skip.outputs.whole }}" != true ]; then
-            tool/rule codes sweep choose --work work --without-lint --narrow > work/narrow.txt
-            narrow=$(sed -n 's/^narrow=//p' work/narrow.txt)
-          fi
-          echo "narrow=$narrow" >> "$GITHUB_OUTPUT"
-          if [ "$narrow" = true ]; then
-            tested=$(sed -n 's/^tested=//p' work/narrow.txt)
-            echo "Narrow: builds $(echo "$tested" | wc -w) repositories: $tested"
-            for n in $tested; do flags+=(--only "$n"); done
-            if [ -z "$tested" ]; then
-              echo '{"parts": []}' > work/plan.json
-              touch work/results-excepted.jsonl
-              echo "parts=[]" >> "$GITHUB_OUTPUT"
-              exit 0
-            fi
-          fi
-          # The excepted packages are recorded as such.
-          tool/rule codes sweep groups "${flags[@]}" --heads work/heads.json --results work/results-excepted.jsonl > work/plan.json
-          echo "parts=$(tool/rule codes sweep groups "${flags[@]}" --ids)" >> "$GITHUB_OUTPUT"
+        run: >-
+          tool/rule codes sweep groups --graph work/graph.json --platform ${{ inputs.platform }} --budget ${{ inputs.budget }}
+          --most ${{ inputs.most }} --only "${{ inputs.only }}" ${{ steps.choose.outputs.narrow == 'true' && '--tested work/tested.txt' || '' }}
+          --heads work/heads.json --results work/results-excepted.jsonl --into work/plan.json --output
       - if: steps.skip.outputs.skip != 'true'
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:

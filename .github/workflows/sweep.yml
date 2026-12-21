@@ -145,15 +145,9 @@ jobs:
         id: heads
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          echo "started=$(date -u +%FT%TZ)" >> "$GITHUB_OUTPUT"
-          # census's commit, pinned here as rule's is in the job tool: every job of the run builds this census, so
-          # the census that records the results is the one the job take checked them against.
-          census=$(git ls-remote https://github.com/rule-codes/census HEAD | cut -f1)
-          echo "census at $census"
-          echo "census=$census" >> "$GITHUB_OUTPUT"
-          mkdir -p work
-          tool/rule codes sweep heads --into work/heads.json
+        # census's commit, pinned here as rule's is in the job tool: every job of the run builds this census, so
+        # the census that records the results is the one the job take checked them against.
+        run: tool/rule codes sweep heads --into work/heads.json --output --pin census
       # The night's whole sweep (Coen, 12 December 2026: "Yes, moved plus dependents"): a sweep census's run started
       # is whole when no whole sweep of this platform started since the hour `night` last passed; whole sweeps on the
       # same kind of runner start at least an hour apart (job 2225). A narrow sweep census started waits for its window
@@ -168,15 +162,11 @@ jobs:
           ${{ inputs.lint && '--lint' || '' }} ${{ inputs.relint && '--relint' || '' }} ${{ inputs.force && '--force' || '' }} ${{ github.event.inputs.census == 'true' && '--census' || '' }}
       - name: Fetch every repository and read the graph
         if: steps.skip.outputs.skip != 'true'
-        run: |
+        # rule.codes' inventory and census's roles are read once here, with retries, and go to each lint shard
+        # in the plan: a fetch in each shard at once made rule.codes time out or answer 503.
+        run: >-
           tool/rule codes sweep fetch --heads work/heads.json --into fleet
-          # rule.codes' inventory and census's roles are fetched once here, with retries, and go to each lint shard
-          # in the plan: a fetch in each shard at once made rule.codes time out or answer 503.
-          for f in placement:inventory roles:roles; do
-            curl -sSfL --retry 5 --retry-all-errors --retry-delay 10 --max-time 60 \
-              -o "work/${f#*:}.json" "$CENSUS_SITE/repositories/${f%%:*}.json"
-          done
-          tool/rule codes sweep graph --fleet fleet --heads work/heads.json --inventory work/inventory.json > work/graph.json
+          --inventory work/inventory.json --roles work/roles.json --graph work/graph.json
       # Every repository whose head is not the commit its last lint read, in shards of about 25. With `relint`, every
       # repository; with `only`, those repositories. With `checks`, every repository (or those of `only`) gets the two
       # checks, in shards of about 25. With `hops`, each repository whose head, a dependency's head or the Xcode is not
