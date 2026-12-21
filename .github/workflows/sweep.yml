@@ -132,6 +132,7 @@ jobs:
       narrow: ${{ steps.lint.outputs.narrow }}
       started: ${{ steps.heads.outputs.started }}
       census: ${{ steps.heads.outputs.census }}
+      rule: ${{ steps.heads.outputs.rule }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # The heads job plans with rule as its last push to main built it (rule's release `build`); the parts and
@@ -142,9 +143,9 @@ jobs:
         id: heads
         env:
           GH_TOKEN: ${{ github.token }}
-        # census's commit, pinned here as rule's is in the job tool: every job of the run builds this census, so
-        # the census that records the results is the one the job take checked them against.
-        run: tool/rule codes sweep heads --into work/heads.json --output --pin census
+        # census's and rule's commits, pinned here: every job of the run builds this census, so the census that
+        # records the results is the one the job take checked them against, and the job tool builds this rule.
+        run: tool/rule codes sweep heads --into work/heads.json --output --pin census --pin rule
       # The night's whole sweep (Coen, 12 December 2026: "Yes, moved plus dependents"): a sweep census's run started
       # is whole when no whole sweep of this platform started since the hour `night` last passed; whole sweeps on the
       # same kind of runner start at least an hour apart (job 2225). A narrow sweep census started waits for its window
@@ -218,12 +219,9 @@ jobs:
       - name: Post the plan to rule.codes
         env:
           CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
-        run: |
-          docker run --rm -v "$PWD:/w" -w /w -e CENSUS_READING_SECRET -e CENSUS_SITE mirror.gcr.io/library/swift:6.4 bash -c '
-            apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
-            out/census post --kind plan --platform "$0" --started "$1" --run "$2" work/plan.json' \
-            "${{ inputs.platform }}" "${{ needs.heads.outputs.started }}" \
-            "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+        run: >-
+          out/census post --kind plan --platform "${{ inputs.platform }}" --started "${{ needs.heads.outputs.started }}"
+          --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" work/plan.json
 
   tool:
     name: rule
@@ -232,11 +230,8 @@ jobs:
     runs-on: ${{ inputs.os == 'linux' && 'ubuntu-latest' || 'xcode-27' }}
     timeout-minutes: 90
     outputs:
-      sha: ${{ steps.build.outputs.sha }}
+      sha: ${{ needs.heads.outputs.rule }}
     steps:
-      - name: Find rule's head
-        id: build
-        run: echo "sha=$(git ls-remote https://github.com/rule-codes/rule HEAD | cut -f1)" >> "$GITHUB_OUTPUT"
       # A release build of rule (the lint runs inside it, and a debug build lints far slower) is kept for each
       # commit of rule and each runner, so a sweep builds it only after rule moved.
       - name: Take rule built from that head
@@ -244,28 +239,32 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: out/rule
-          key: rule-release-${{ inputs.os }}-${{ steps.build.outputs.sha }}
+          key: rule-release-${{ inputs.os }}-${{ needs.heads.outputs.rule }}
+      # On Linux, the build of rule's main builds rule at the pinned head on the oldest image a Linux job runs it in
+      # (noble, the lint's), with the standard library inside it.
+      - name: Take rule
+        if: steps.kept.outputs.cache-hit != 'true' && inputs.os == 'linux'
+        uses: rule-codes/.github/.github/actions/rule@main
+        with:
+          into: ""
       - name: Build rule
-        if: steps.kept.outputs.cache-hit != 'true'
+        if: steps.kept.outputs.cache-hit != 'true' && inputs.os == 'linux'
+        run: rule codes sweep build --commit "${{ needs.heads.outputs.rule }}" --into out/rule --image mirror.gcr.io/library/swift:6.4-noble
+      # rule's release has no macOS build that could build rule here.
+      - name: Build rule on macOS
+        if: steps.kept.outputs.cache-hit != 'true' && inputs.os != 'linux'
         run: |
-          git init -q rule && git -C rule fetch -q --depth 1 https://github.com/rule-codes/rule "${{ steps.build.outputs.sha }}"
+          git init -q rule && git -C rule fetch -q --depth 1 https://github.com/rule-codes/rule "${{ needs.heads.outputs.rule }}"
           git -C rule checkout -q FETCH_HEAD
           mkdir -p out
-          if [ "${{ inputs.os }}" = linux ]; then
-            # On the oldest image a Linux job runs it in (noble, the lint's), with the standard library inside it.
-            docker run --rm -v "$PWD:/w" -w /w/rule mirror.gcr.io/library/swift:6.4-noble bash -c '
-              apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
-              swift --version && swift build -c release --product rule --static-swift-stdlib && cp "$(swift build -c release --show-bin-path)/rule" /w/out/rule'
-          else
-            sudo xcode-select -s "/Applications/Xcode_${XCODE_VERSION}.app"
-            cd rule && swift --version && swift build -c release --product rule && cp "$(swift build -c release --show-bin-path)/rule" ../out/rule
-          fi
+          sudo xcode-select -s "/Applications/Xcode_${XCODE_VERSION}.app"
+          cd rule && swift --version && swift build -c release --product rule && cp "$(swift build -c release --show-bin-path)/rule" ../out/rule
       - name: Keep rule
         if: steps.kept.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: out/rule
-          key: rule-release-${{ inputs.os }}-${{ steps.build.outputs.sha }}
+          key: rule-release-${{ inputs.os }}-${{ needs.heads.outputs.rule }}
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: rule
@@ -343,16 +342,10 @@ jobs:
         with:
           sha: ${{ needs.heads.outputs.census }}
       - name: Record the result with this run's census
-        run: |
-          mkdir -p probe-sweeps
-          docker run --rm -v "$PWD:/w" -w /w mirror.gcr.io/library/swift:6.4 bash -ec '
-            apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
-            out/census record --platform "$0" --work probe --sweeps probe-sweeps --run "$1" --started "$2" --probe
-            chmod -R a+rwX probe-sweeps' \
-            "${{ inputs.platform }}" "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
-            "${{ needs.heads.outputs.started }}" \
-            || { echo "::error::census ${{ needs.heads.outputs.census }} refuses the result this run's rule writes (above); no part runs"; exit 1; }
-          echo "census ${{ needs.heads.outputs.census }} takes the results of rule ${{ needs.tool.outputs.sha }}"
+        # A census that refuses the result fails this step with its reason, and no part runs.
+        run: >-
+          out/census record --platform "${{ inputs.platform }}" --work probe --sweeps probe-sweeps --probe
+          --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" --started "${{ needs.heads.outputs.started }}"
 
   part:
     name: Part
@@ -856,13 +849,10 @@ jobs:
       actions: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Take rule
+        uses: rule-codes/.github/.github/actions/rule@main
       - name: Check out the branch sweeps
-        run: |
-          if git ls-remote --exit-code origin refs/heads/sweeps > /dev/null; then
-            git fetch -q origin sweeps && git worktree add -q work/sweeps origin/sweeps && git -C work/sweeps switch -q -C sweeps
-          else
-            git worktree add -q --orphan -b sweeps work/sweeps
-          fi
+        run: tool/rule codes sweep checkout --directory work/sweeps --branch sweeps
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
           name: plan
@@ -892,30 +882,13 @@ jobs:
           PARTIAL: ${{ (needs.part.result != 'success' && needs.heads.outputs.parts != '[]') || needs.tool.result != 'success' }}
           PROBE: ${{ inputs.only != '' }}
           NARROW: ${{ needs.heads.outputs.narrow == 'true' }}
-        run: |
-          flags=()
-          [ "$PARTIAL" = true ] && flags+=(--partial)
-          [ "$PROBE" = true ] && flags+=(--probe)
-          [ "$NARROW" = true ] && flags+=(--narrow)
-          # The summary is made here, so the runner can read what the container writes into it.
-          touch summary.md
-          # bash -e: a census that refuses the record fails this step, so no whole sweep is marked and nothing is posted.
-          docker run --rm -v "$PWD:/w" -w /w -e GH_TOKEN -e GITHUB_STEP_SUMMARY=/w/summary.md mirror.gcr.io/library/swift:6.4 bash -ec '
-            apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
-            out/census record --platform "$0" --work work --sweeps work/sweeps --run "$1" --started "$2" --rule "$3" --lint-id "$(tr -d "[:space:]" < work/lintid)" "${@:4}"
-            chmod -R a+rwX work/sweeps' \
-            "${{ inputs.platform }}" "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
-            "${{ needs.heads.outputs.started }}" "${{ needs.tool.outputs.sha }}" "${flags[@]}"
-          # A whole sweep that was not a probe is the night's: the next sweeps after a push are narrow until the hour
-          # `night` passes again.
-          if [ "$NARROW" != true ] && [ "$PROBE" != true ]; then
-            mkdir -p work/sweeps/whole
-            echo "${{ needs.heads.outputs.started }}" > "work/sweeps/whole/${{ inputs.platform }}"
-          fi
-          cat summary.md >> "$GITHUB_STEP_SUMMARY"
-      - name: Take rule
-        uses: rule-codes/.github/.github/actions/rule@main
-      - name: Push the record
+        # A census that refuses the record fails this step, so nothing is pushed or posted. A whole sweep that is no
+        # probe is marked as the night's in whole/<platform>; the sweeps after a push are narrow until the hour `night`
+        # passes again.
+        run: >-
+          out/census record --platform "${{ inputs.platform }}" --work work --sweeps work/sweeps --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          --started "${{ needs.heads.outputs.started }}" --rule "${{ needs.tool.outputs.sha }}"
+          ${{ env.PARTIAL == 'true' && '--partial' || '' }} ${{ env.PROBE == 'true' && '--probe' || '' }} ${{ env.NARROW == 'true' && '--narrow' || '' }}
         run: tool/rule codes sweep keep --directory work/sweeps --branch sweeps --message "The ${{ inputs.platform }} sweep of ${{ needs.heads.outputs.started }}" --body "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
       # census record wrote the body to post beside the branch: the record with the sites of the lint findings, which
       # the branch does not keep. census post tries again while rule.codes does not answer or refuses with 401, 429
@@ -924,7 +897,4 @@ jobs:
         timeout-minutes: 45
         env:
           CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
-        run: |
-          docker run --rm -v "$PWD:/w" -w /w -e CENSUS_READING_SECRET -e CENSUS_SITE mirror.gcr.io/library/swift:6.4 bash -c '
-            apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
-            out/census post --strict work/post/records/*/*-${{ github.run_id }}.json'
+        run: out/census post --strict work/post/records/*/*-${{ github.run_id }}.json

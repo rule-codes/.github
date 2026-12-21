@@ -107,15 +107,14 @@ jobs:
         with:
           path: out/rule
           key: rule-release-linux-${{ needs.heads.outputs.rule }}
+      - name: Take rule
+        if: steps.kept.outputs.cache-hit != 'true'
+        uses: rule-codes/.github/.github/actions/rule@main
+        with:
+          into: ""
       - name: Build rule
         if: steps.kept.outputs.cache-hit != 'true'
-        run: |
-          git init -q rule && git -C rule fetch -q --depth 1 https://github.com/rule-codes/rule "${{ needs.heads.outputs.rule }}"
-          git -C rule checkout -q FETCH_HEAD
-          mkdir -p out
-          docker run --rm -v "$PWD:/w" -w /w/rule mirror.gcr.io/library/swift:6.4-noble bash -c '
-            apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
-            swift build -c release --product rule --static-swift-stdlib && cp "$(swift build -c release --show-bin-path)/rule" /w/out/rule'
+        run: rule codes sweep build --commit "${{ needs.heads.outputs.rule }}" --into out/rule --image mirror.gcr.io/library/swift:6.4-noble
       - name: Keep rule
         if: steps.kept.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -246,7 +245,7 @@ jobs:
 
   record:
     name: Record
-    needs: [heads, tool, part]
+    needs: [heads, part]
     if: always() && needs.heads.result == 'success' && inputs.tool != 'uses'
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -263,41 +262,26 @@ jobs:
         with:
           name: plan
           path: plan
-      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
-        with:
-          name: rule
-          path: tool
-      # Only a change whose repository's main still stands at the head it was proven on is pushed.
+      - name: Take rule
+        uses: rule-codes/.github/.github/actions/rule@main
+      # Only a change whose repository's main still stands at the head it was proven on is pushed. Each token pushes
+      # to one organization; without it, a kept change there is left with the refusal as its reason.
       - name: Push the kept changes
         if: inputs.push
         env:
           PUSH_TOKEN_RULE_CODES: ${{ secrets.HARNESS_PUSH_TOKEN_RULE_CODES }}
           PUSH_TOKEN_RULE_INTERFACES: ${{ secrets.HARNESS_PUSH_TOKEN_RULE_INTERFACES }}
           PUSH_TOKEN_RULE_WORKS: ${{ secrets.HARNESS_PUSH_TOKEN_RULE_WORKS }}
-        run: |
-          chmod +x tool/rule
-          cp plan/heads.json work/heads.json
-          for org in rule-codes rule-interfaces rule-works; do
-            name="PUSH_TOKEN_$(echo "$org" | tr 'a-z-' 'A-Z_')"
-            token="${!name:-}"
-            if [ -n "$token" ]; then
-              git config --global url."https://x-access-token:${token}@github.com/$org/".insteadOf "https://github.com/$org/"
-            else
-              echo "::warning::HARNESS_$name is not set: no kept change in $org can be pushed"
-            fi
-          done
-          tool/rule codes sweep push --work work \
-            --message "Apply the harness's ${{ inputs.tool }}, proven in ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+        run: >-
+          tool/rule codes sweep push --work work --heads plan/heads.json
+          --message "Apply the harness's ${{ inputs.tool }}, proven in ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: patches
           path: work/patches
           if-no-files-found: ignore
       - name: Check out the branch sweeps
-        run: |
-          git fetch -q origin sweeps
-          git worktree add -q work/sweeps origin/sweeps
-          chmod +x tool/rule
+        run: tool/rule codes sweep checkout --directory work/sweeps --branch sweeps
       - name: Write the record
         run: >-
           tool/rule codes sweep harness-record --work work --tool "${{ inputs.tool }}"
@@ -311,7 +295,4 @@ jobs:
       - name: Post the record to rule.codes
         env:
           CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
-        run: |
-          docker run --rm -v "$PWD:/w" -w /w -e CENSUS_READING_SECRET -e CENSUS_SITE mirror.gcr.io/library/swift:6.4 bash -c '
-            apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
-            out/census post --kind harness work/sweeps/harness/${{ inputs.tool }}/*-${{ github.run_id }}.json'
+        run: out/census post --kind harness work/sweeps/harness/${{ inputs.tool }}/*-${{ github.run_id }}.json

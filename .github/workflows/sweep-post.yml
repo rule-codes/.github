@@ -30,8 +30,10 @@ jobs:
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Take rule
+        uses: rule-codes/.github/.github/actions/rule@main
       - name: Check out the branch sweeps
-        run: git fetch -q origin sweeps && git worktree add -q work/sweeps origin/sweeps
+        run: tool/rule codes sweep checkout --directory work/sweeps --branch sweeps
       - uses: ./.github/actions/census
       - name: Post the records
         env:
