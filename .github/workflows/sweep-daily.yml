@@ -116,8 +116,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api "repos/${{ github.repository }}/contents/state/${{ inputs.platform }}.json?ref=sweeps" \
-            --jq .content 2>/dev/null | base64 -d > work/last.json || echo '{}' > work/last.json
+          tool/rule codes sweep last --platform "${{ inputs.platform }}" --into work/last.json
           skip=false
           tool/rule codes sweep choose --work work --without-lint > work/choice.txt
           value() { sed -n "s/^$1=//p" work/choice.txt; }

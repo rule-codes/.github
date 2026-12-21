@@ -91,7 +91,7 @@ jobs:
           echo "rule=$rule" >> "$GITHUB_OUTPUT"
           mkdir -p work
           tool/rule codes sweep heads --into work/heads.json
-          echo "$(jq length work/heads.json) public repositories; rule at $rule"
+          echo "rule at $rule"
       - name: Fetch every repository and read the graph
         run: |
           tool/rule codes sweep fetch --heads work/heads.json --into fleet
@@ -305,32 +305,6 @@ jobs:
           done
           tool/rule codes sweep push --work work \
             --message "Apply the harness's ${{ inputs.tool }}, proven in ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-      - name: Write the record
-        run: |
-          stamp=$(date -u -d "${{ needs.heads.outputs.started }}" +%Y-%m-%dT%H%M%SZ)
-          file="harness-${{ inputs.tool }}-$stamp-${{ github.run_id }}.json"
-          [ -f work/pushed.jsonl ] || : > work/pushed.jsonl
-          cat work/harness-*.jsonl 2> /dev/null | jq -s --slurpfile pushed <(jq -s . work/pushed.jsonl) \
-            --arg tool "${{ inputs.tool }}" --arg started "${{ needs.heads.outputs.started }}" \
-            --arg rule "${{ needs.heads.outputs.rule }}" --arg run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" '
-            ($pushed[0] | map({key: .name, value: {outcome, commit, reason}}) | from_entries) as $push |
-            map(. + (if $push[.name] then {push: $push[.name]} else {} end)) |
-            {tool: $tool, started: $started, finished: (now | todate), rule: $rule, run: $run,
-             totals: {repositories: length, kept: (map(select(.verdict == "kept")) | length),
-                      pushed: (map(select(.push.outcome == "pushed")) | length),
-                      left: (map(select(.push.outcome == "left")) | length),
-                      discarded: (map(select(.verdict == "discarded")) | length),
-                      unchanged: (map(select(.verdict == "unchanged")) | length),
-                      before: (map(.before) | add // 0), after: (map(.after) | add // 0)},
-             repositories: sort_by(.name)}' > "$file"
-          jq '.totals' "$file"
-          {
-            echo "## harness: ${{ inputs.tool }}"
-            jq -r '.totals | "\(.repositories) repositories: \(.kept) kept (\(.pushed) pushed, \(.left) left), \(.discarded) discarded, \(.unchanged) unchanged; findings \(.before) → \(.after)"' "$file"
-            echo
-            jq -r '.repositories[] | select(.verdict != "unchanged") | "- \(.verdict) \(.name): \(.before) → \(.after) (\(.reason))" + (if .push then "; \(.push.outcome): \(.push.reason)" else "" end)' "$file"
-          } >> "$GITHUB_STEP_SUMMARY"
-          echo "file=$file" >> "$GITHUB_ENV"
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: patches
@@ -340,9 +314,13 @@ jobs:
         run: |
           git fetch -q origin sweeps
           git worktree add -q work/sweeps origin/sweeps
-          mkdir -p "work/sweeps/harness/${{ inputs.tool }}"
-          mv "$file" "work/sweeps/harness/${{ inputs.tool }}/"
           chmod +x tool/rule
+      - name: Write the record
+        run: >-
+          tool/rule codes sweep harness-record --work work --tool "${{ inputs.tool }}"
+          --started "${{ needs.heads.outputs.started }}" --rule "${{ needs.heads.outputs.rule }}"
+          --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          --into "work/sweeps/harness/${{ inputs.tool }}"
       - name: Push the record to the branch sweeps
         run: tool/rule codes sweep keep --directory work/sweeps --branch sweeps --message "The harness (${{ inputs.tool }}) of ${{ needs.heads.outputs.started }}" --body "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
       - uses: ./.github/actions/census

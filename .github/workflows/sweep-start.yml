@@ -24,23 +24,16 @@ jobs:
     outputs:
       start: ${{ steps.start.outputs.start }}
     steps:
+      # An earlier run that has not completed, whatever it waits for: a runner, its group, or its own start.
+      # Of two runs that start at once, the earlier goes on and the later ends. Asked by status, because the
+      # newest runs of a sweep are mostly starts that ended here, and a long sweep is far behind them.
+      - name: Take rule
+        run: |
+          curl -sSfL --retry 5 --retry-delay 10 --retry-all-errors -o rule https://github.com/rule-codes/rule/releases/download/build/rule-linux-x86_64
+          chmod +x rule
       - id: start
         env:
           GH_TOKEN: ${{ github.token }}
-        shell: bash -euo pipefail {0}
-        run: |
-          start=true
-          if [ "${{ github.event.inputs.census }}" = true ]; then
-            # An earlier run that has not completed, whatever it waits for: a runner, its group, or its own start.
-            # Of two runs that start at once, the earlier goes on and the later ends. Asked by status, because the
-            # newest runs of a sweep are mostly starts that ended here, and a long sweep is far behind them.
-            going=$(for state in requested queued pending waiting in_progress; do
-                gh run list -R "${{ github.repository }}" --workflow "${{ github.workflow }}" --status "$state" --limit 100 \
-                  --json databaseId,url --jq '.[] | select(.databaseId < ${{ github.run_id }}) | .url'
-              done | sort -u | tr '\n' ' ')
-            if [ -n "$going" ]; then
-              start=false
-              echo "An earlier ${{ github.workflow }} is still going: $going. The next run of census that reads a moved head starts this sweep again."
-            fi
-          fi
-          echo "start=$start" >> "$GITHUB_OUTPUT"
+        run: >-
+          ./rule codes sweep going --repository "${{ github.repository }}" --workflow "${{ github.workflow }}"
+          --before "${{ github.run_id }}" --census "${{ github.event.inputs.census }}" --output "$GITHUB_OUTPUT"

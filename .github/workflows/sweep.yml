@@ -159,8 +159,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api "repos/${{ github.repository }}/contents/state/${{ inputs.platform }}.json?ref=sweeps" \
-            --jq .content 2>/dev/null | base64 -d > work/last.json || echo '{}' > work/last.json
+          tool/rule codes sweep last --platform "${{ inputs.platform }}" --into work/last.json
           skip=false
           # A lint is owed for a repository whose head moved, or whose last lint read another id of rule's lint rules
           # (job 2241): the id hashes the files that decide a finding, so a change to the lint lints the whole fleet
@@ -904,7 +903,7 @@ jobs:
 
   # The Linux sweep names each test expectation that the commits since the previous sweep removed or loosened
   # (rule-codes/Issues#171): for each repository whose head moved since the heads in state/linux.json, `rule codes
-  # sweep expectations` reads the commits between the two heads. A repository with no earlier head is not read.
+  # sweep loosened` reads the commits between the two heads. A repository with no earlier head is not read.
   expectations:
     name: Loosened tests
     needs: [heads, tool]
@@ -923,22 +922,7 @@ jobs:
       - name: Read the loosened tests of each moved repository
         run: |
           chmod +x tool/rule
-          jq -r --slurpfile last work/last.json '.[] | ($last[0].heads[.name] // "") as $was
-            | select($was != "" and $was != .sha) | "\(.name) \(.owner) \($was) \(.sha)"' work/heads.json > work/moved.txt
-          echo "$(wc -l < work/moved.txt) repositories moved since the last sweep"
-          [ -s work/moved.txt ] || exit 0
-          tool/rule codes sweep fetch --heads work/heads.json --into fleet $(cut -d' ' -f1 work/moved.txt) || true
-          failed=0
-          while read -r name owner was sha; do
-            if tool/rule codes sweep expectations "fleet/$name" "$was" "$sha" --output "work/found-$name.jsonl"; then
-              jq -c --arg name "$name" --arg owner "$owner" '{name: $name, owner: $owner} + .' "work/found-$name.jsonl" \
-                > "work/expectations-$name.jsonl"
-              [ -s "work/expectations-$name.jsonl" ] && echo "$name: $(wc -l < "work/expectations-$name.jsonl") loosened"
-            else
-              failed=$((failed + 1))
-            fi
-          done < work/moved.txt
-          echo "$failed repositories could not be read"
+          tool/rule codes sweep loosened --work work --fleet fleet
       # Named checks-expectations, so the record takes it with the checks.
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1

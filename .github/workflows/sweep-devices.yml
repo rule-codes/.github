@@ -33,18 +33,15 @@ jobs:
     outputs:
       platforms: ${{ steps.platforms.outputs.platforms }}
     steps:
-      - id: platforms
+      - name: Take rule
         run: |
-          set -euo pipefail
-          [ -n "$(echo '${{ inputs.repositories }}' | tr -d ' ')" ] || { echo "::error::name at least one repository"; exit 1; }
-          chosen=()
-          for p in ${{ inputs.platforms }}; do
-            case "$p" in
-              ios|tvos|watchos|visionos) chosen+=("$p") ;;
-              *) echo "::error::$p is none of ios, tvos, watchos and visionos"; exit 1 ;;
-            esac
-          done
-          echo "platforms=$(printf '%s\n' "${chosen[@]}" | jq -R . | jq -s -c .)" >> "$GITHUB_OUTPUT"
+          curl -sSfL --retry 5 --retry-delay 10 --retry-all-errors -o rule https://github.com/rule-codes/rule/releases/download/build/rule-linux-x86_64
+          chmod +x rule
+      - id: platforms
+        env:
+          REPOSITORIES: ${{ inputs.repositories }}
+          PLATFORMS: ${{ inputs.platforms }}
+        run: ./rule codes sweep devices --repositories "$REPOSITORIES" --platforms "$PLATFORMS" --output "$GITHUB_OUTPUT"
   sweep:
     needs: platforms
     strategy:
