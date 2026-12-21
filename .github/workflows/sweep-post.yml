@@ -39,12 +39,7 @@ jobs:
         env:
           CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
           RECORDS: ${{ inputs.records }}
-        run: |
-          shopt -s nullglob
-          # Oldest first by the time in each record's name, whatever its platform.
-          mapfile -t records < <(for record in work/sweeps/records/$RECORDS; do echo "$(basename "$record") $record"; done | sort | cut -d' ' -f2-)
-          echo "${#records[@]} records"
-          # census post tries each record again while rule.codes does not answer or refuses with 401, 429 or a 5xx.
-          docker run --rm -v "$PWD:/w" -w /w -e CENSUS_READING_SECRET -e CENSUS_SITE mirror.gcr.io/library/swift:6.4 bash -c '
-            apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
-            out/census post --strict "$@"' census "${records[@]}"
+        # Oldest first: census post sends the files a pattern matches in the order of their names, which begin with
+        # the sweep's time, whatever its platform. It tries each record again while rule.codes does not answer or
+        # refuses with 401, 429 or a 5xx.
+        run: out/census post --strict "work/sweeps/records/$RECORDS"

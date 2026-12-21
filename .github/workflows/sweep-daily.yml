@@ -451,15 +451,11 @@ jobs:
           path: work/logs
           merge-multiple: true
       # Each red result's detail becomes the reason its log states (`rule codes sweep reason`): the first compiler
-      # error, the failed tests, the test that ran when the process trapped, and the lines around them. It runs here,
-      # on Linux, as rule does not build on Windows yet. A result keeps its detail when this step fails.
+      # error, the failed tests, the test that ran when the process trapped, and the lines around them, for each file
+      # work/results-*.jsonl. It runs here, on Linux, for every platform. A result keeps its detail when this step fails.
       - name: Give each red result its reason
         continue-on-error: true
-        run: |
-          mkdir -p work/logs
-          shopt -s nullglob
-          files=(work/results-*.jsonl)
-          [ "${#files[@]}" -eq 0 ] || tool/rule codes sweep reason --logs work/logs "${files[@]}"
+        run: tool/rule codes sweep reason --logs work/logs work/
       - uses: ./.github/actions/census
         with:
           sha: ${{ needs.heads.outputs.census }}
