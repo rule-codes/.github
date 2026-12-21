@@ -1,0 +1,9 @@
+===== SUMMARY (pkg rule-codes/apple-darwin, exit 1) =====
+rule-codes/apple-darwin 61ef70d
+----- failed expectations -----
+----- error lines -----
+    |                      `- error: no unsafe operations occur within 'unsafe' expression [#UnnecessaryEffectMarker::UnnecessaryUnsafe]
+/Users/runner/work/_temp/w/src/apple-darwin/Tests/Apple Darwin Metadata Tests/Apple.Darwin.Metadata.Attribute.File Tests.swift:108:22: error: no unsafe operations occur within 'unsafe' expression [#UnnecessaryEffectMarker::UnnecessaryUnsafe]
+error: Build failed
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/apple-darwin/Tests/Apple\ Darwin\ Metadata\ Tests/Apple.Darwin.Metadata.Attribute.File\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: fatalError
