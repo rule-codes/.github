@@ -724,7 +724,7 @@ jobs:
           SETTINGS_TOKEN_RULE_INTERFACES: ${{ secrets.SETTINGS_TOKEN_RULE_INTERFACES }}
           SETTINGS_TOKEN_RULE_WORKS: ${{ secrets.SETTINGS_TOKEN_RULE_WORKS }}
         run: >-
-          tool/rule codes sweep within --image "$SWIFT_IMAGE" --environment GH_TOKEN --environment SETTINGS_TOKEN_RULE_CODES
+          tool/rule codes sweep within --image "$SWIFT_IMAGE" --environment CENSUS_SITE --environment GH_TOKEN --environment SETTINGS_TOKEN_RULE_CODES
           --environment SETTINGS_TOKEN_RULE_FORKS --environment SETTINGS_TOKEN_RULE_INTERFACES --environment SETTINGS_TOKEN_RULE_WORKS --
           out/census settings --apply --organization rule-codes --also rule-forks --work work --owner "${{ github.repository_owner }}"
           --slice "$((10#$(date -u +%H)))" --slices "${{ inputs.settings }}" --only "${{ inputs.only }}"
