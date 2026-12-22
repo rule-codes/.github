@@ -1,0 +1,399 @@
+◇ Test "a release moves only the server's own packages" started.
+◇ Test "a release without a package that is not the server's own stops before anything resolves" started.
+◇ Test "a release whose main moved, but not its pins, records them there without another build" started.
+◇ Test "a handover the host starts no deployment of is made once more, and a second silence fails with what the host said, unrecorded" started.
+◇ Test "founder mode ends an older release that builds, and waits for one that deploys" started.
+◇ Test "founder mode builds main's head on its own pins, and checks no image and says so" started.
+◇ Test "a dependency whose pushed head is not live yet stops the release before anything resolves" started.
+◇ Test "an own package that does not build stops the release, which names the order that leaves it out" started.
+◇ Test "a release whose own packages do not resolve stops, and moves no other package" started.
+◇ Test "a failed build names each pin that moved since the last release" started.
+◇ Test "a deployment the host stops fails with its id and state, and records nothing, because what ran before still runs" started.
+◇ Test "a push the registry refuses is not tried again" started.
+◇ Test "a rollback waits for a release that hands its image over at that moment" started.
+◇ Test "a release of a server with no package of its own builds the pins main holds" started.
+◇ Test "the host refusing the image fails with what it said, before anything is recorded" started.
+◇ Test "a put back that fails records the pins of what may still run" started.
+◇ Test "an image that fails its check is not pushed" started.
+◇ Test "each local change the clone discarded is named in the log" started.
+◇ Test "a rollback hands over the last healthy image that does not run, and marks it" started.
+◇ Test "a request after the deploy that answers as expected releases and records the pins" started.
+◇ Test "a release that was ended while its deployment runs puts nothing back" started.
+◇ Test "a commit is found in a live answer by its full id or an abbreviation of at least seven digits" started.
+◇ Test "an update runs the tests beside a throwaway database and removes it" started.
+◇ Test "a deployed server that is not healthy makes way for the image before it, unrecorded, in each mode" started.
+◇ Test "an update whose main moved with its pins records nothing more" started.
+◇ Test "an image built from this tree is pushed again without a build" started.
+◇ Test "a second handover that starts a deployment releases" started.
+◇ Test "a package that breaks while it is left out also names the own packages listed before it" started.
+◇ Test "a release without a package moves the others, and says what is not in it" started.
+◇ Test "a release whose build fails stops, and moves no other package" started.
+◇ Test "the pins of a resolution are read, and those that moved are named" started.
+◇ Test "founder mode names a migration the running server has not run, and goes on" started.
+◇ Test "an update whose main keeps moving stops trying" started.
+◇ Test "a dry run stops before the push, deploys and records nothing, and says so" started.
+◇ Test "a publication that fails is logged and the release stands" started.
+◇ Test "a request after the deploy that answers otherwise puts back what ran before" started.
+◇ Test "the time of each phase is logged" started.
+◇ Test "an older release that does not end is ended whole, and then named" started.
+◇ Test "founder mode moves only the packages it is given" started.
+◇ Test "an update moves every package, builds, tests, records the pins and deploys nothing" started.
+◇ Test "an own package that does not resolve is named the same way" started.
+◇ Test "a release that is not healthy publishes nothing" started.
+◇ Test "a rollback ends a release that builds or follows its deployment, and does not wait" started.
+◇ Test "a release whose main keeps moving deploys and says that it did not record" started.
+◇ Test "a healthy release builds once, pushes, deploys, records its pins once it answers, and keeps three images" started.
+◇ Test "a dependency that does not answer, or whose head cannot be read, stops the release" started.
+◇ Test "a normal release waits for an older one and ends none" started.
+◇ Test "an update that does not build on the newer main records nothing there" started.
+◇ Test "a release that was ended deploys and records nothing, and says why" started.
+◇ Test "a dependency that runs the head of its main lets the release go on" started.
+◇ Test "an update whose tests fail records no pins and names the pins that moved" started.
+◇ Test "a healthy release publishes what the released image prints, and one that names nothing publishes nothing" started.
+◇ Test "a push that fails on a short outage is tried again and releases" started.
+◇ Test "a missing token is one line, and the release goes on" started.
+◇ Test "a rollback with no other healthy image deploys nothing" started.
+◇ Test "an update whose build fails runs no test and records no pins" started.
+◇ Test "an update that moves nothing builds and records nothing" started.
+◇ Test "an update whose main moved with its manifest runs the tests again before it records" started.
+◇ Test "only an error blames a package, by its folder or as the one that asks" started.
+◇ Test "founder mode warns when it cannot read the migrations, and goes on" started.
+◇ Test "a health address that answers after a new instance's first 503s is waited for" started.
+◇ Test case passing 1 argument mode → .normal to "a deployed server that is not healthy makes way for the image before it, unrecorded, in each mode" started.
+◇ Test case passing 1 argument phase → .building to "a rollback ends a release that builds or follows its deployment, and does not wait" started.
+◇ Test case passing 1 argument phase → .following to "a rollback ends a release that builds or follows its deployment, and does not wait" started.
+◇ Test case passing 1 argument step → "prepare" to "a release that was ended deploys and records nothing, and says why" started.
+◇ Test case passing 1 argument step → "resolve coordination" to "a release that was ended deploys and records nothing, and says why" started.
+◇ Test case passing 1 argument step → "build" to "a release that was ended deploys and records nothing, and says why" started.
+◇ Test case passing 1 argument step → "push" to "a release that was ended deploys and records nothing, and says why" started.
+◇ Test case passing 1 argument step → "image" to "a release that was ended deploys and records nothing, and says why" started.
+◇ Test case passing 1 argument mode → .founder(newest: []) to "a deployed server that is not healthy makes way for the image before it, unrecorded, in each mode" started.
+✔ Test "a JSON post keeps a content type the server gives" passed after 0.028 seconds.
+✔ Test "a server not published on its port is reported so, unless it stopped" passed after 0.028 seconds.
+✔ Test "an image that answers every request as expected passes, and what the check started is removed before and after" passed after 0.028 seconds.
+✔ Test "a server that becomes healthy late is waited for, and one that stopped is not" passed after 0.028 seconds.
+✔ Test "migrations are unknown when the image before does not start, or no migration is found, and never passed over" passed after 0.028 seconds.
+✔ Test "a database is tried for until PostgreSQL takes it, and one that never comes starts no image" passed after 0.028 seconds.
+✔ Test "a request with another status than expected fails, names itself and the server's last lines" passed after 0.028 seconds.
+✔ Test "a check's names in Docker hold only what Docker takes" passed after 0.029 seconds.
+✔ Test "the image runs over the database that the image before it migrated, and the migrations it adds are named" passed after 0.029 seconds.
+✔ Test "each address the sitemap names is asked" passed after 0.029 seconds.
+✔ Test "a first release, with no pins on main, takes every package at its latest" passed after 0.029 seconds.
+✔ Test "a release whose main moved, but not its pins, records them there without another build" passed after 0.029 seconds.
+✔ Test "an update whose main moved, but not its pins, builds the newer main with them and records them there" passed after 0.029 seconds.
+✔ Test "a release without a package that is not the server's own stops before anything resolves" passed after 0.029 seconds.
+✔ Test "founder mode builds main's head on its own pins, and checks no image and says so" passed after 0.029 seconds.
+✔ Test "a dependency whose pushed head is not live yet stops the release before anything resolves" passed after 0.029 seconds.
+✔ Test "a failed build names each pin that moved since the last release" passed after 0.029 seconds.
+✔ Test "founder mode ends an older release that builds, and waits for one that deploys" passed after 0.029 seconds.
+✔ Test "a release moves only the server's own packages" passed after 0.029 seconds.
+✔ Test "an own package that does not build stops the release, which names the order that leaves it out" passed after 0.029 seconds.
+✔ Test "a handover the host starts no deployment of is made once more, and a second silence fails with what the host said, unrecorded" passed after 0.029 seconds.
+✔ Test "a push the registry refuses is not tried again" passed after 0.029 seconds.
+✔ Test "a rollback waits for a release that hands its image over at that moment" passed after 0.029 seconds.
+✔ Test "each local change the clone discarded is named in the log" passed after 0.029 seconds.
+✔ Test "the host refusing the image fails with what it said, before anything is recorded" passed after 0.029 seconds.
+✔ Test "a deployment the host stops fails with its id and state, and records nothing, because what ran before still runs" passed after 0.029 seconds.
+✔ Test "a release of a server with no package of its own builds the pins main holds" passed after 0.029 seconds.
+✔ Test "a rollback hands over the last healthy image that does not run, and marks it" passed after 0.029 seconds.
+✔ Test "a request after the deploy that answers as expected releases and records the pins" passed after 0.029 seconds.
+✔ Test "a commit is found in a live answer by its full id or an abbreviation of at least seven digits" passed after 0.029 seconds.
+✔ Test "a release that was ended while its deployment runs puts nothing back" passed after 0.029 seconds.
+✔ Test "a put back that fails records the pins of what may still run" passed after 0.029 seconds.
+✔ Test "an update runs the tests beside a throwaway database and removes it" passed after 0.029 seconds.
+✔ Test "a release whose own packages do not resolve stops, and moves no other package" passed after 0.029 seconds.
+✔ Test "an image that fails its check is not pushed" passed after 0.029 seconds.
+✔ Test "an image built from this tree is pushed again without a build" passed after 0.029 seconds.
+✔ Test "a deployed server that is not healthy makes way for the image before it, unrecorded, in each mode" with 2 test cases passed after 0.029 seconds.
+✔ Test "a release without a package moves the others, and says what is not in it" passed after 0.029 seconds.
+✔ Test "a package that breaks while it is left out also names the own packages listed before it" passed after 0.029 seconds.
+✔ Test "founder mode names a migration the running server has not run, and goes on" passed after 0.029 seconds.
+✔ Test "a second handover that starts a deployment releases" passed after 0.029 seconds.
+✔ Test "an update whose main moved with its pins records nothing more" passed after 0.029 seconds.
+✔ Test "the pins of a resolution are read, and those that moved are named" passed after 0.029 seconds.
+✔ Test "the time of each phase is logged" passed after 0.029 seconds.
+✔ Test "an older release that does not end is ended whole, and then named" passed after 0.029 seconds.
+✔ Test "a release whose build fails stops, and moves no other package" passed after 0.029 seconds.
+✔ Test "founder mode moves only the packages it is given" passed after 0.029 seconds.
+✔ Test "an update moves every package, builds, tests, records the pins and deploys nothing" passed after 0.029 seconds.
+✔ Test "an own package that does not resolve is named the same way" passed after 0.029 seconds.
+✔ Test "a request after the deploy that answers otherwise puts back what ran before" passed after 0.029 seconds.
+✔ Test "a dry run stops before the push, deploys and records nothing, and says so" passed after 0.029 seconds.
+✔ Test "a rollback ends a release that builds or follows its deployment, and does not wait" with 2 test cases passed after 0.028 seconds.
+✔ Test "a release that is not healthy publishes nothing" passed after 0.029 seconds.
+✔ Test "a release whose main keeps moving deploys and says that it did not record" passed after 0.029 seconds.
+✔ Test "a normal release waits for an older one and ends none" passed after 0.028 seconds.
+✔ Test "a dependency that does not answer, or whose head cannot be read, stops the release" passed after 0.028 seconds.
+✔ Test "an update that does not build on the newer main records nothing there" passed after 0.028 seconds.
+✔ Test "a dependency that runs the head of its main lets the release go on" passed after 0.028 seconds.
+✔ Test "a publication that fails is logged and the release stands" passed after 0.029 seconds.
+✔ Test "an update whose main keeps moving stops trying" passed after 0.029 seconds.
+✔ Test "a release that was ended deploys and records nothing, and says why" with 5 test cases passed after 0.028 seconds.
+✔ Test "a push that fails on a short outage is tried again and releases" passed after 0.028 seconds.
+✔ Test "a healthy release builds once, pushes, deploys, records its pins once it answers, and keeps three images" passed after 0.029 seconds.
+✔ Test "a healthy release publishes what the released image prints, and one that names nothing publishes nothing" passed after 0.028 seconds.
+✔ Test "an update whose build fails runs no test and records no pins" passed after 0.028 seconds.
+✔ Test "a missing token is one line, and the release goes on" passed after 0.028 seconds.
+✔ Test "an update that moves nothing builds and records nothing" passed after 0.028 seconds.
+✔ Test "a rollback with no other healthy image deploys nothing" passed after 0.028 seconds.
+✔ Test "only an error blames a package, by its folder or as the one that asks" passed after 0.028 seconds.
+✔ Test "an update whose tests fail records no pins and names the pins that moved" passed after 0.028 seconds.
+✔ Test "a health address that answers after a new instance's first 503s is waited for" passed after 0.028 seconds.
+✔ Test "an update whose main moved with its manifest runs the tests again before it records" passed after 0.028 seconds.
+✔ Suite "Release.Server.Check Tests" passed after 0.031 seconds.
+✔ Test "founder mode warns when it cannot read the migrations, and goes on" passed after 0.028 seconds.
+✔ Suite "Release.Server Tests" passed after 0.031 seconds.
+✔ Test run with 73 tests in 2 suites passed after 0.032 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Release.Server.Publisher Tests" started.
+◇ Suite "Release.Server.Command Tests" started.
+➜ Suite "Release.Server.Check Tests" skipped.
+◇ Test "without a token nothing is pushed" started.
+◇ Test "the command updates itself only when main of rule-codes/release moved from the commit it was built from" started.
+◇ Test "a refused push says why without the token, leaves no file that holds it, and the next release pushes" started.
+◇ Test "the command reads which commit of rule-codes/release a resolution pins" started.
+◇ Test "a file that changed makes one commit with the subject, and the next release makes none" started.
+◇ Test "a network fault is told from a fault of the packages" started.
+◇ Test "a full update that fails for a reason that is not the network starts from nothing, and one of some packages does not" started.
+◇ Test "files that did not change make no commit" started.
+◇ Test "a release takes no arguments and refuses any" started.
+◇ Test "what does not resolve on the fetched packages is fetched by SwiftPM itself" started.
+◇ Test "the end of a failed program's words names its errors, once and without colour" started.
+◇ Test "an image prints in a container of its own, by its program alone, without a network" started.
+◇ Test "pins made on an older main are put on the newer one, which keeps its own changes" started.
+◇ Test "the search path adds the standard tool directories without duplicates" started.
+◇ Test "the host's deployments are read by the application's id, from no folder" started.
+◇ Test "the command's package is three folders above its main file" started.
+◇ Test "a release clone fetches main by its full ref names" started.
+◇ Test "the processes under a release are found, and none when its number belongs to another program now" started.
+◇ Test "a release clone is named as its repository, not as its product" started.
+◇ Test "the help says what a release needs" started.
+➜ Test "a real image that stops at once fails without the wait, and nothing is left" skipped.
+◇ Test "the deploy repository names the image by its digest" started.
+◇ Test "a release builds with the server's own SDK, not any SDK for its triple" started.
+◇ Test "a release command that does not build after its update gets its pins back and says that it goes on" started.
+◇ Test "the resources of the targets are copied under both names a build gives them, and nothing else" started.
+➜ Test "a real image that a request ends fails with that request and its last lines, and nothing is left" skipped.
+◇ Test "an update that a signal ends is not tried again" started.
+➜ Test "a real image that answers as expected passes, and nothing of the check is left" skipped.
+◇ Test "packages fetched side by side are resolved without another fetch" started.
+◇ Test "a program runs in a folder with the search path and its output is kept" started.
+◇ Test "Clever's activity is read as deployments: OK runs, WIP deploys, any other state stopped it" started.
+◇ Test "of two who move one ticket from the same phase, one does" started.
+◇ Test "a release log is named for its clone, the time it began and its process, and the last line names it" started.
+◇ Test "the first argument is the order, and founder takes the packages that may move" started.
+◇ Test "an updated command starts again from the folder its build names" started.
+◇ Test "an update that meets network faults waits and tries again three times, and removes nothing" started.
+◇ Test "the help names the rollback" started.
+◇ Test "each failure says what was left behind" started.
+◇ Test "a ticket's file names its number and its phase" started.
+◇ Test case passing 1 argument fetched → true to "an update that a signal ends is not tried again" started.
+◇ Test case passing 1 argument fetched → false to "an update that a signal ends is not tried again" started.
+✔ Test "the command updates itself only when main of rule-codes/release moved from the commit it was built from" passed after 5.503 seconds.
+✔ Test "without a token nothing is pushed" passed after 5.503 seconds.
+✔ Test "the command reads which commit of rule-codes/release a resolution pins" passed after 5.503 seconds.
+✔ Test "a network fault is told from a fault of the packages" passed after 5.503 seconds.
+✔ Test "a full update that fails for a reason that is not the network starts from nothing, and one of some packages does not" passed after 5.503 seconds.
+✔ Test "files that did not change make no commit" passed after 5.503 seconds.
+✔ Test "a release takes no arguments and refuses any" passed after 5.503 seconds.
+✔ Test "what does not resolve on the fetched packages is fetched by SwiftPM itself" passed after 5.503 seconds.
+✔ Test "the end of a failed program's words names its errors, once and without colour" passed after 5.503 seconds.
+✔ Test "an image prints in a container of its own, by its program alone, without a network" passed after 5.503 seconds.
+✔ Test "a file that changed makes one commit with the subject, and the next release makes none" passed after 5.503 seconds.
+✔ Test "the search path adds the standard tool directories without duplicates" passed after 5.503 seconds.
+✔ Test "the host's deployments are read by the application's id, from no folder" passed after 5.503 seconds.
+✔ Test "the command's package is three folders above its main file" passed after 5.503 seconds.
+✔ Test "a release clone fetches main by its full ref names" passed after 5.503 seconds.
+✔ Test "the processes under a release are found, and none when its number belongs to another program now" passed after 5.503 seconds.
+✔ Test "a release clone is named as its repository, not as its product" passed after 5.503 seconds.
+✔ Test "the help says what a release needs" passed after 5.503 seconds.
+✔ Test "the deploy repository names the image by its digest" passed after 5.503 seconds.
+✔ Test "a release command that does not build after its update gets its pins back and says that it goes on" passed after 5.503 seconds.
+✔ Test "a release builds with the server's own SDK, not any SDK for its triple" passed after 5.503 seconds.
+✔ Test "the resources of the targets are copied under both names a build gives them, and nothing else" passed after 5.503 seconds.
+✔ Test "packages fetched side by side are resolved without another fetch" passed after 5.503 seconds.
+✔ Test "an update that a signal ends is not tried again" with 2 test cases passed after 5.503 seconds.
+✔ Test "a program runs in a folder with the search path and its output is kept" passed after 5.503 seconds.
+✔ Test "Clever's activity is read as deployments: OK runs, WIP deploys, any other state stopped it" passed after 5.503 seconds.
+✔ Test "of two who move one ticket from the same phase, one does" passed after 5.503 seconds.
+✔ Test "a release log is named for its clone, the time it began and its process, and the last line names it" passed after 5.503 seconds.
+✔ Test "the first argument is the order, and founder takes the packages that may move" passed after 5.503 seconds.
+✔ Test "an updated command starts again from the folder its build names" passed after 5.503 seconds.
+✔ Test "an update that meets network faults waits and tries again three times, and removes nothing" passed after 5.503 seconds.
+✔ Test "the help names the rollback" passed after 5.503 seconds.
+✔ Test "each failure says what was left behind" passed after 5.503 seconds.
+✔ Test "a ticket's file names its number and its phase" passed after 5.503 seconds.
+✔ Test "a refused push says why without the token, leaves no file that holds it, and the next release pushes" passed after 5.612 seconds.
+✔ Suite "Release.Server.Publisher Tests" passed after 5.613 seconds.
+✔ Test "pins made on an older main are put on the newer one, which keeps its own changes" passed after 6.534 seconds.
+✔ Suite "Release.Server.Command Tests" passed after 6.535 seconds.
+✔ Test run with 39 tests in 3 suites passed after 6.536 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Release.App.Claims Tests" started.
+◇ Suite "Release.App.Check Tests" started.
+◇ Suite "Release.App.Project Tests" started.
+◇ Suite "Release.App.Build Tests" started.
+◇ Suite "Release.App.Certificate Tests" started.
+◇ Suite "Release.App.Direct.Run Tests" started.
+◇ Test "a claims file reads back as its claims" started.
+◇ Test "a claim whose test is missing is not proven" started.
+◇ Test "a test that started and never ended proves nothing" started.
+◇ Test "a test that ended any other way than a pass proves nothing" started.
+◇ Test "the same test name in another suite proves nothing" started.
+◇ Test "a claims file that says less or other than it must is refused" started.
+◇ Test "every named test that ran and passed proves its claim" started.
+◇ Test "no test run at all proves nothing" started.
+◇ Test "a wrong build setting fails only its rule" started.
+◇ Test "a package declaring no macOS fails the deployment target, and the failure names both versions" started.
+◇ Test "only the rules that apply to the App Store are measured, and a Mac App Store build must be sandboxed" started.
+◇ Test "an xcconfig is read, leaving out comments and conditions" started.
+◇ Test "an unreadable project fails every rule instead of passing" started.
+◇ Test "an archive with the wrong numbers must not ship" started.
+◇ Test "a leaf holds the host, workspace, project and acknowledgements, and none without a leaf" started.
+◇ Test "only the publisher's forbidden strings are found in a shipped file" started.
+◇ Test "a missing deployment target or Package.resolved fails" started.
+◇ Test "a wrong Info.plist key fails only its rule" started.
+◇ Test "a workspace that pins its own packages, or none, fails; unreadable claims fail theirs" started.
+◇ Test "the deployment target must be the package's macOS" started.
+◇ Test "a correctly signed export may ship" started.
+◇ Test "a project meeting every rule passes every rule" started.
+◇ Test "get-task-allow or a wrong build refuses the export" started.
+◇ Test "a release needs a marketing version, and its build is its day" started.
+◇ Test "a project's build number is read whole, with its count or fix day" started.
+◇ Test "a later release the same day counts on from the builds already released" started.
+◇ Test "versioning sets both versions and leaves the rest" started.
+◇ Test "a project's build names the day of its features, also after a fix" started.
+◇ Test "a fix is versioned as its features' day and its own, and never fixes today's or later features" started.
+◇ Test "a signing defect refuses the export" started.
+◇ Test "the requirements say which Macs the build runs on" started.
+◇ Test "every form of project states the new numbers" started.
+◇ Test "an expired certificate refuses" started.
+◇ Test "another team's certificate does not count" started.
+◇ Test "a certificate with more than 30 days left passes" started.
+◇ Test "an unreadable expiry refuses rather than passes" started.
+◇ Test "a certificate with less than 30 days left refuses, and says when" started.
+◇ Test case passing 1 argument toml → "" to "a claims file that says less or other than it must is refused" started.
+◇ Test case passing 1 argument symbol → "fail" to "a test that ended any other way than a pass proves nothing" started.
+◇ Test case passing 1 argument toml → "id = "early"" to "a claims file that says less or other than it must is refused" started.
+◇ Test case passing 1 argument toml → "[[claim]]
+says = "x"
+tests = ["a/b"]" to "a claims file that says less or other than it must is refused" started.
+◇ Test case passing 1 argument symbol → "skip" to "a test that ended any other way than a pass proves nothing" started.
+◇ Test case passing 1 argument toml → "[[claim]]
+id = "x"
+tests = ["a/b"]" to "a claims file that says less or other than it must is refused" started.
+◇ Test case passing 1 argument toml → "[[claim]]
+id = "x"
+says = "y"" to "a claims file that says less or other than it must is refused" started.
+◇ Test case passing 1 argument toml → "[[claim]]
+id = "x"
+says = "y"
+tests = [
+]" to "a claims file that says less or other than it must is refused" started.
+◇ Test case passing 1 argument symbol → "passWithKnownIssue" to "a test that ended any other way than a pass proves nothing" started.
+◇ Test case passing 1 argument toml → "[[claim]]
+id = "x"
+says = "y"
+tests = [
+"a/b"" to "a claims file that says less or other than it must is refused" started.
+◇ Test case passing 1 argument toml → "[[claim]]
+id = "x"
+says = "y"
+tests = ["a/b"]
+[[claim]]
+id = "x"
+says = "y"
+tests = ["a/b"]" to "a claims file that says less or other than it must is refused" started.
+◇ Test case passing 1 argument toml → "[[claim]]
+id = "x"
+says = "a \"quote\""
+tests = ["a/b"]" to "a claims file that says less or other than it must is refused" started.
+◇ Test case passing 1 argument toml → "[[claim]]
+id = "x"
+said = "y"
+tests = ["a/b"]" to "a claims file that says less or other than it must is refused" started.
+◇ Test "the notary gate shows the notary tool's own error on an unlocked Mac" started.
+◇ Test "a later release is refused without notes, since updaters read them, and a first needs none" started.
+◇ Test "a release's archive goes beside the old ones and replaces the latest" started.
+◇ Test case passing 3 arguments key → "ENABLE_HARDENED_RUNTIME", value → "NO", rule → .hardenedRuntime to "a wrong build setting fails only its rule" started.
+◇ Test "the notary gate holds when the notary service answers, whatever the screen" started.
+◇ Test "the gates name what is wrong before anything changes" started.
+◇ Test "the notary gate says to unlock the Mac when the notary tool fails behind a locked screen" started.
+◇ Test "publishing an unprepared release pushes nothing" started.
+◇ Test case passing 3 arguments key → "DEVELOPMENT_TEAM", value → "AAAAAAAAAA", rule → .team to "a wrong build setting fails only its rule" started.
+◇ Test case passing 3 arguments key → "ENABLE_APP_SANDBOX", value → "YES", rule → .sandbox to "a wrong build setting fails only its rule" started.
+◇ Test case passing 3 arguments key → "SUFeedURL", value → Plist(raw: Plist.Plist.Value.string("http://example.com/example/appcast.xml")), rule → .feed to "a wrong Info.plist key fails only its rule" started.
+◇ Test case passing 3 arguments target → "27.2", platforms → ".macOS(.v27)", passes → false to "the deployment target must be the package's macOS" started.
+◇ Test case passing 3 arguments key → "SURequireSignedFeed", value → Plist(raw: Plist.Plist.Value.bool(false)), rule → .signedFeed to "a wrong Info.plist key fails only its rule" started.
+◇ Test case passing 3 arguments key → "SUVerifyUpdateBeforeExtraction", value → Plist(raw: Plist.Plist.Value.bool(false)), rule → .verifyBeforeExtraction to "a wrong Info.plist key fails only its rule" started.
+◇ Test case passing 3 arguments target → "27.1", platforms → ".macOS(.v27)", passes → false to "the deployment target must be the package's macOS" started.
+◇ Test case passing 3 arguments key → "SUPublicEDKey", value → Plist(raw: Plist.Plist.Value.string("SPARKLE_PUBLIC_KEY_NOT_SET")), rule → .publicKey to "a wrong Info.plist key fails only its rule" started.
+◇ Test case passing 3 arguments target → "26.0", platforms → ".macOS(.v27)", passes → false to "the deployment target must be the package's macOS" started.
+◇ Test case passing 3 arguments target → "27.0", platforms → ".macOS(.v27)", passes → true to "the deployment target must be the package's macOS" started.
+◇ Test case passing 3 arguments target → "27", platforms → ".macOS(.v27)", passes → true to "the deployment target must be the package's macOS" started.
+◇ Test case passing 3 arguments target → "27.2", platforms → ".macOS(.v27_2)", passes → true to "the deployment target must be the package's macOS" started.
+◇ Test case passing 2 arguments before → "MARKETING_VERSION = 1.0;
+CURRENT_PROJECT_VERSION = 20261104;", after → "MARKETING_VERSION = 1.1;
+CURRENT_PROJECT_VERSION = 20261105;" to "every form of project states the new numbers" started.
+◇ Test case passing 2 arguments before → "MARKETING_VERSION = 1.0
+CURRENT_PROJECT_VERSION = 20261104
+", after → "MARKETING_VERSION = 1.1
+CURRENT_PROJECT_VERSION = 20261105
+" to "every form of project states the new numbers" started.
+◇ Test case passing 3 arguments target → "27.2", platforms → ".macOS("27.2")", passes → true to "the deployment target must be the package's macOS" started.
+◇ Test case passing 3 arguments target → "27.2", platforms → ".iOS(.v27), .macOS("27.2.0")", passes → true to "the deployment target must be the package's macOS" started.
+✔ Test "a claims file reads back as its claims" passed after 0.014 seconds.
+✔ Test "a test that started and never ended proves nothing" passed after 0.014 seconds.
+✔ Test "a claim whose test is missing is not proven" passed after 0.014 seconds.
+✔ Test "the same test name in another suite proves nothing" passed after 0.014 seconds.
+✔ Test "every named test that ran and passed proves its claim" passed after 0.014 seconds.
+✔ Test "no test run at all proves nothing" passed after 0.014 seconds.
+✔ Test "a claims file that says less or other than it must is refused" with 10 test cases passed after 0.014 seconds.
+✔ Test "a test that ended any other way than a pass proves nothing" with 3 test cases passed after 0.014 seconds.
+✔ Test "an xcconfig is read, leaving out comments and conditions" passed after 0.014 seconds.
+✔ Test "only the rules that apply to the App Store are measured, and a Mac App Store build must be sandboxed" passed after 0.017 seconds.
+✔ Test "an unreadable project fails every rule instead of passing" passed after 0.017 seconds.
+✔ Test "a package declaring no macOS fails the deployment target, and the failure names both versions" passed after 0.017 seconds.
+✔ Test "a wrong build setting fails only its rule" with 3 test cases passed after 0.017 seconds.
+✔ Test "an archive with the wrong numbers must not ship" passed after 0.017 seconds.
+✔ Test "a leaf holds the host, workspace, project and acknowledgements, and none without a leaf" passed after 0.018 seconds.
+✔ Test "only the publisher's forbidden strings are found in a shipped file" passed after 0.018 seconds.
+✔ Test "a missing deployment target or Package.resolved fails" passed after 0.018 seconds.
+✔ Test "a correctly signed export may ship" passed after 0.018 seconds.
+✔ Test "a wrong Info.plist key fails only its rule" with 4 test cases passed after 0.018 seconds.
+✔ Test "a workspace that pins its own packages, or none, fails; unreadable claims fail theirs" passed after 0.018 seconds.
+✔ Test "a project meeting every rule passes every rule" passed after 0.018 seconds.
+✔ Test "the deployment target must be the package's macOS" with 8 test cases passed after 0.018 seconds.
+✔ Test "get-task-allow or a wrong build refuses the export" passed after 0.018 seconds.
+✔ Test "a release needs a marketing version, and its build is its day" passed after 0.018 seconds.
+✔ Test "a later release the same day counts on from the builds already released" passed after 0.018 seconds.
+✔ Test "a project's build number is read whole, with its count or fix day" passed after 0.018 seconds.
+✔ Test "a fix is versioned as its features' day and its own, and never fixes today's or later features" passed after 0.018 seconds.
+✔ Test "versioning sets both versions and leaves the rest" passed after 0.018 seconds.
+✔ Test "a signing defect refuses the export" passed after 0.018 seconds.
+✔ Test "the requirements say which Macs the build runs on" passed after 0.018 seconds.
+✔ Test "every form of project states the new numbers" with 2 test cases passed after 0.018 seconds.
+✔ Test "another team's certificate does not count" passed after 0.018 seconds.
+✔ Test "a project's build names the day of its features, also after a fix" passed after 0.018 seconds.
+✔ Test "an unreadable expiry refuses rather than passes" passed after 0.018 seconds.
+✔ Test "a certificate with more than 30 days left passes" passed after 0.018 seconds.
+✔ Test "an expired certificate refuses" passed after 0.018 seconds.
+✔ Test "a certificate with less than 30 days left refuses, and says when" passed after 0.017 seconds.
+✔ Test "the notary gate shows the notary tool's own error on an unlocked Mac" passed after 0.012 seconds.
+✔ Test "the notary gate holds when the notary service answers, whatever the screen" passed after 0.011 seconds.
+✔ Test "the notary gate says to unlock the Mac when the notary tool fails behind a locked screen" passed after 0.010 seconds.
+✔ Test "publishing an unprepared release pushes nothing" passed after 0.010 seconds.
+✔ Suite "Release.App.Claims Tests" passed after 0.020 seconds.
+✔ Suite "Release.App.Project Tests" passed after 0.020 seconds.
+✔ Suite "Release.App.Check Tests" passed after 0.020 seconds.
+✔ Test "a release's archive goes beside the old ones and replaces the latest" passed after 0.012 seconds.
+✔ Suite "Release.App.Build Tests" passed after 0.021 seconds.
+✔ Suite "Release.App.Certificate Tests" passed after 0.021 seconds.
+✔ Test "a later release is refused without notes, since updaters read them, and a first needs none" passed after 0.013 seconds.
+✔ Test "the gates name what is wrong before anything changes" passed after 0.012 seconds.
+✔ Suite "Release.App.Direct.Run Tests" passed after 0.022 seconds.
+✔ Test run with 44 tests in 6 suites passed after 0.022 seconds.
