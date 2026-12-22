@@ -1,0 +1,24 @@
+===== SUMMARY (pkg rule-codes/sqlite@process-cancellation, exit 1) =====
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+rule-codes/sqlite ac81fc9
+✔ Test run with 249 tests in 60 suites passed after 22.567 seconds.
+✔ Test run with 4 tests in 1 suite passed after 0.089 seconds.
+✔ Test run with 5 tests in 3 suites passed after 0.020 seconds.
+✘ Suite Test failed after 0.421 seconds with 2 issues.
+✘ Test "swift-sql's statements run on SQLite in a file as the laws expect" failed after 0.357 seconds with 1 issue.
+✘ Test "swift-sql's statements run on SQLite in a file as the laws expect" recorded an issue at Execution Law Tests.swift:20:9: Expectation failed: try await Laws.violations(of: SQLite.Database(path: Scratch.path())) == []
+✘ Test "swift-sql's statements run on SQLite in memory as the laws expect" failed after 0.358 seconds with 1 issue.
+✘ Test "swift-sql's statements run on SQLite in memory as the laws expect" recorded an issue at Execution Law Tests.swift:16:9: Expectation failed: try await Laws.violations(of: SQLite.Database()) == []
+✘ Test run with 219 tests in 65 suites failed after 2.349 seconds with 3 issues (including 1 known issue).
+----- failed expectations -----
+✘ Test "swift-sql's statements run on SQLite in memory as the laws expect" recorded an issue at Execution Law Tests.swift:16:9: Expectation failed: try await Laws.violations(of: SQLite.Database()) == []
+↳ try await Laws.violations(of: SQLite.Database()) == [] → false
+✔ Test "starts a sync engine and sends what it writes" passed after 0.419 seconds.
+✔ Suite "Consumer Tests" passed after 0.420 seconds.
+✔ Test "the laws find a database whose write commits when its body throws" passed after 0.357 seconds.
+✘ Test "swift-sql's statements run on SQLite in a file as the laws expect" recorded an issue at Execution Law Tests.swift:20:9: Expectation failed: try await Laws.violations(of: SQLite.Database(path: Scratch.path())) == []
+↳ try await Laws.violations(of: SQLite.Database(path: Scratch.path())) == [] → false
+✘ Test "swift-sql's statements run on SQLite in memory as the laws expect" failed after 0.358 seconds with 1 issue.
+✘ Test "swift-sql's statements run on SQLite in a file as the laws expect" failed after 0.357 seconds with 1 issue.
+✘ Suite Integration failed after 0.419 seconds with 2 issues.
+----- error lines -----
