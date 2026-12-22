@@ -1,0 +1,13 @@
+===== SUMMARY (pkg rule-codes/sqlite@job-1937 --filter Account, exit 1) =====
+rule-codes/sqlite 79db400
+✘ Test "forgetting keeps the rows and sends each of them again" failed after 0.383 seconds with 1 issue.
+✘ Test "forgetting keeps the rows and sends each of them again" recorded an issue at Account Lifecycle Tests.swift:640:14: Caught error: .diagnostic(SQLSTATE 23000 (1555): UNIQUE constraint failed: remindersLists.id)
+✘ Test run with 6 tests in 7 suites failed after 0.703 seconds with 1 issue.
+----- failed expectations -----
+✘ Test "forgetting keeps the rows and sends each of them again" recorded an issue at Account Lifecycle Tests.swift:640:14: Caught error: .diagnostic(SQLSTATE 23000 (1555): UNIQUE constraint failed: remindersLists.id)
+✘ Test "forgetting keeps the rows and sends each of them again" failed after 0.383 seconds with 1 issue.
+✘ Suite "Account lifecycle when signed out with existing data" failed after 0.383 seconds with 1 issue.
+✔ Test "signing in uploads local records to CloudKit" passed after 0.408 seconds.
+✔ Suite "Account lifecycle when signed out" passed after 0.408 seconds.
+----- error lines -----
+✘ Test "forgetting keeps the rows and sends each of them again" recorded an issue at Account Lifecycle Tests.swift:640:14: Caught error: .diagnostic(SQLSTATE 23000 (1555): UNIQUE constraint failed: remindersLists.id)
