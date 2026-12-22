@@ -50,7 +50,7 @@ jobs:
     # One sweep at a time; a sweep started by hand while one goes waits here.
     concurrency:
       # A run at a baseline has a group of its own, so that it replaces no sweep that waits.
-      group: ${{ inputs.at != '' && format('sweep-linux-{0}', inputs.at) || 'sweep-linux' }}
+      group: ${{ inputs.at != '' && format('sweep-linux-{0}', github.run_id) || 'sweep-linux' }}
       cancel-in-progress: false
     uses: ./.github/workflows/sweep.yml
     secrets: inherit
