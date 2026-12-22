@@ -621,8 +621,28 @@ jobs:
       # The images carry toolchains that a Swift build does not use; the build folder needs the room.
       - name: Room for the build
         run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+      # The live suites' server, on the runner's network, which rule gives the container too when POSTGRES_HOST is
+      # set (rule-codes/Issues#170). With POSTGRES_HOST set, a server that doesn't answer fails those suites instead
+      # of cancelling them, so what only they run is not counted as never run.
+      - name: Start the database
+        run: |
+          docker run -d --name database --network host \
+            -e POSTGRES_USER=swift -e POSTGRES_PASSWORD=swift -e POSTGRES_DB=swift_postgresql_test \
+            mirror.gcr.io/library/postgres:18
+          for _ in $(seq 60); do
+            docker exec database pg_isready -h localhost -U swift -d swift_postgresql_test && exit 0
+            sleep 1
+          done
+          docker logs database
+          exit 1
       - name: Read the interface, coverage and conformances
         id: read
+        env:
+          POSTGRES_HOST: localhost
+          POSTGRES_PORT: "5432"
+          POSTGRES_USER: swift
+          POSTGRES_PASSWORD: swift
+          POSTGRES_DB: swift_postgresql_test
         run: >-
           tool/rule codes sweep reports "${{ matrix.shard }}" --work work --rule "$PWD/tool/rule" --census "$PWD/out/census"
           --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" --deadline 16200 --container "$SWIFT_IMAGE"
