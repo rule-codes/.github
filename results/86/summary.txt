@@ -1,0 +1,11 @@
+===== SUMMARY (pkg rule-codes/apple-darwin@c1bc41aec3b0399269501762b20921dd355d73e5, exit 1) =====
+rule-codes/apple-darwin c1bc41a
+----- failed expectations -----
+----- error lines -----
+    |                                     `- error: 'p' cannot be captured by an escaping closure since it is a borrowed parameter
+    |                                     |- error: lifetime-dependent variable 'p' escapes its scope
+/Users/runner/work/_temp/w/src/apple-darwin/Tests/Apple Darwin Metadata Tests/Apple.Darwin.Metadata.Attribute.File Tests.swift:86:37: error: 'p' cannot be captured by an escaping closure since it is a borrowed parameter
+/Users/runner/work/_temp/w/src/apple-darwin/Tests/Apple Darwin Metadata Tests/Apple.Darwin.Metadata.Attribute.File Tests.swift:86:37: error: lifetime-dependent variable 'p' escapes its scope
+error: Build failed
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/apple-darwin/Tests/Apple\ Darwin\ Metadata\ Tests/Apple.Darwin.Metadata.Attribute.File\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: fatalError
