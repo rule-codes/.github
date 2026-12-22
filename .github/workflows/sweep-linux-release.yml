@@ -46,8 +46,6 @@ jobs:
       os: linux
       budget: 12000
       configuration: release
-      # Excepted: rule-codes/sqlite#24 (tests).
-      untested: sqlite
       only: ${{ inputs.only || '' }}
       force: ${{ inputs.force || false }}
       # The hour (UTC) from which the night's whole sweep is owed.

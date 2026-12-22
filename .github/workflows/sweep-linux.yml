@@ -54,10 +54,6 @@ jobs:
       os: linux
       lint: true
       budget: 17500
-      # The exception of rule-codes/rule#3 that is a limit of the composition, not a fault of a package:
-      # sqlite's test sees another module's Sequence (rule-codes/sqlite#24).
-      # A package's own fault has no exception here: the sweep finds it.
-      untested: sqlite
       only: ${{ inputs.only || '' }}
       force: ${{ inputs.force || false }}
       # The hour (UTC) from which the night's whole sweep is owed.
