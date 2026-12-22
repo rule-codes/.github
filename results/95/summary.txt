@@ -1,0 +1,13 @@
+===== SUMMARY (pkg rule-codes/sqlite, exit 1) =====
+rule-codes/sqlite fbad5c2
+----- failed expectations -----
+----- error lines -----
+     |                                                                            `- error: cannot convert value of type 'Path?' to expected argument type 'String'
+     |                                                                       `- error: cannot convert value of type 'Path?' to expected argument type 'String'
+     |                                              `- error: instance method 'appendInterpolation(bind:)' requires that 'Path' conform to 'SQL.Query.Bindable'
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite CloudKit/SQLite.Sync.Engine.swift:261:71: error: cannot convert value of type 'Path?' to expected argument type 'String'
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite CloudKit/SQLite.Sync.Engine.swift:268:76: error: cannot convert value of type 'Path?' to expected argument type 'String'
+/Users/runner/work/_temp/w/src/sqlite/Sources/SQLite CloudKit/SQLite.Sync.Engine.swift:281:46: error: instance method 'appendInterpolation(bind:)' requires that 'Path' conform to 'SQL.Query.Bindable'
+error: Build failed
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/sqlite/Sources/SQLite\ CloudKit/SQLite.Sync.Engine.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: fatalError
