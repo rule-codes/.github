@@ -71,6 +71,8 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Take rule
+        uses: rule-codes/.github/.github/actions/rule@main
       - name: Take the census command
         uses: ./.github/actions/census
         with:
@@ -78,12 +80,9 @@ jobs:
       - name: Read it
         env:
           AT: ${{ inputs.at }}
-        run: |
-          docker run --rm -e AT -v "$PWD:/w" -w /w "$SWIFT_IMAGE" bash -ec '
-            apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
-            out/census read --cache work/cache --at "$AT" --out work/documents --scratch work/scratch --jobs 4
-            # The container writes as root, and the next step reads as the runner.
-            chmod -R a+rX work/documents'
+        run: >-
+          tool/rule codes sweep within --image "$SWIFT_IMAGE" --
+          out/census read --cache work/cache --at "$AT" --out work/documents --scratch work/scratch --jobs 4
       - name: Send the document
         env:
           CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
@@ -120,12 +119,9 @@ jobs:
         run: out/census moved --heads work/heads.json ${{ !inputs.all && '--held work/held.json' || '' }} --output "$GITHUB_OUTPUT"
       - name: Read what moved
         if: steps.moved.outputs.count != '0'
-        run: |
-          docker run --rm -v "$PWD:/w" -w /w "$SWIFT_IMAGE" bash -ec '
-            apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
-            out/census read --cache work/cache --heads work/heads.json ${{ !inputs.all && '--held work/held.json' || '' }} --out work/documents --scratch work/scratch --jobs 4
-            # The container writes as root, and the next step reads as the runner.
-            chmod -R a+rX work/documents'
+        run: >-
+          tool/rule codes sweep within --image "$SWIFT_IMAGE" --
+          out/census read --cache work/cache --heads work/heads.json ${{ !inputs.all && '--held work/held.json' || '' }} --out work/documents --scratch work/scratch --jobs 4
       - name: Send the documents
         if: steps.moved.outputs.count != '0'
         env:
@@ -161,11 +157,8 @@ jobs:
           SETTINGS_TOKEN_RULE_FORKS: ${{ secrets.SETTINGS_TOKEN_RULE_FORKS }}
           SETTINGS_TOKEN_RULE_INTERFACES: ${{ secrets.SETTINGS_TOKEN_RULE_INTERFACES }}
           SETTINGS_TOKEN_RULE_WORKS: ${{ secrets.SETTINGS_TOKEN_RULE_WORKS }}
-          MOVED: ${{ needs.read.outputs.names }}
-        run: |
-          only=()
-          for repository in $(jq -r '.[]' <<< "$MOVED"); do only+=(--only "$repository"); done
-          out/census settings --apply --organization rule-codes --work work "${only[@]}"
+          MOVED: ${{ join(fromJSON(needs.read.outputs.names || '[]'), ' ') }}
+        run: out/census settings --apply --organization rule-codes --work work --only "$MOVED"
 
   # Each sweep keeps its own rules (one at a time, every N hours, its window, only, force, relint); census set tells it
   # that census's run started it. server-static builds the server for static Linux at the newest heads.
@@ -260,13 +253,9 @@ jobs:
         run: tool/rule codes fork grew --placement work/placement.json --marks work/compared --fork "$FORK" --into work/grew.txt --output "$GITHUB_OUTPUT"
       - name: Compare each fork with its upstream's newest tag
         if: steps.grew.outputs.count != '0'
-        run: |
-          docker run --rm -v "$PWD:/w" -w /w "$SWIFT_IMAGE" bash -ec '
-            apt-get update -qq && apt-get install -y -qq libsqlite3-dev git > /dev/null
-            git config --global --add safe.directory "*"
-            tool/rule codes fork upstreams --grew work/grew.txt --marks work/compared --work work --compared work/compared.txt
-            # The container writes as root, and the next steps read as the runner.
-            chmod -R a+rwX work'
+        run: >-
+          tool/rule codes sweep within --image "$SWIFT_IMAGE" --package git --
+          tool/rule codes fork upstreams --grew work/grew.txt --marks work/compared --work work --compared work/compared.txt
       - name: Keep the marks
         if: always() && steps.grew.outputs.count != '0'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0

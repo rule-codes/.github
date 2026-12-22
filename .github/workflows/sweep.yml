@@ -381,23 +381,14 @@ jobs:
           --without-tests "${{ inputs.untested }}" --without-traits "${{ inputs.untraited }}"
           ${{ inputs.traits == 'default' && '--default-traits' || '' }}
           ${{ inputs.os == 'linux' && '--container "$SWIFT_IMAGE" --seccomp .github/docker/seccomp.json' || '--image "Xcode $XCODE_VERSION on ${ImageOS:-macos} ${ImageVersion:-}"' }}
-      # A narrow sweep shows the logs of the repositories it was asked for in the job's log, where a session that
-      # cannot download artifacts reads which tests ran and which were skipped. Tests run together in chunks, so
-      # the chunk logs are shown too.
-      - name: The logs of the repositories asked for
-        if: always() && inputs.only != ''
-        run: |
-          for n in ${{ inputs.only }} test-chunk-; do
-            find work/logs work/composed/logs -type f -path "*$n*" -print0 2> /dev/null | while IFS= read -r -d '' f; do
-              echo "::group::$f"; cut -c1-400 "$f"; echo "::endgroup::"
-            done
-          done
-      # Every sweep, narrow or whole, shows the issue lines of its failing tests in the job's log.
+      # Every sweep, narrow or whole, shows the issue lines of its failing tests in the job's log, where a session that
+      # cannot download artifacts reads them. One started for named repositories shows their logs whole, so that it says
+      # which tests ran and which were skipped; tests run together in chunks, so the chunk logs are shown too.
       - name: Failing tests
         if: always()
-        uses: ./.github/actions/failures
-        with:
-          folders: work/logs work/composed/logs
+        run: >-
+          tool/rule codes sweep failures work/logs work/composed/logs
+          --whole "${{ inputs.only != '' && format('{0} test-chunk-', inputs.only) || '' }}"
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
@@ -453,14 +444,17 @@ jobs:
         with:
           name: rule
           path: tool
+      # An artifact keeps no file mode.
+      - name: Make rule runnable
+        if: steps.kept.outputs.cache-hit != 'true'
+        run: chmod +x tool/rule
+      - name: Fetch rule at the head the sweep builds
+        if: steps.kept.outputs.cache-hit != 'true'
+        run: tool/rule codes sweep fetch --heads work/heads.json --into subject rule
       - name: Build the tools
         if: steps.kept.outputs.cache-hit != 'true'
-        run: |
-          chmod +x tool/rule
-          git init -q subject && git -C subject fetch -q --depth 1 https://github.com/rule-codes/rule "${{ needs.tool.outputs.sha }}"
-          git -C subject checkout -q FETCH_HEAD && git -C subject remote add origin https://github.com/rule-codes/rule
-          cd subject && ../tool/rule codes lint --rules --inventory ../work/inventory.json --roles ../work/roles.json > /dev/null
-          du -sh ~/.cache/rule/source-tools
+        working-directory: subject/rule
+        run: ../../tool/rule codes lint --rules --inventory ../../work/inventory.json --roles ../../work/roles.json > /dev/null
       - name: Keep the tools
         if: steps.kept.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -504,11 +498,13 @@ jobs:
           path: ~/.cache/rule/source-tools
           key: rule-source-tools-${{ needs.tool.outputs.sha }}
           restore-keys: rule-source-tools-
+      # An artifact keeps no file mode.
+      - name: Make rule runnable
+        run: chmod +x tool/rule
       - name: Lint
-        run: |
-          chmod +x tool/rule
-          tool/rule codes sweep lint "${{ matrix.shard }}" --work work --rule "$PWD/tool/rule" \
-            --inventory work/inventory.json --roles work/roles.json --deadline 16200
+        run: >-
+          tool/rule codes sweep lint "${{ matrix.shard }}" --work work --rule "$PWD/tool/rule"
+          --inventory work/inventory.json --roles work/roles.json --deadline 16200
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
@@ -557,12 +553,14 @@ jobs:
         with:
           name: census
           path: out
+      # An artifact keeps no file mode.
+      - name: Make the tools runnable
+        run: chmod +x tool/rule out/census
       # rule codes unused runs beside the checks and census report writes its records (rule-codes/Issues#134).
       - name: Count allocations, run the repository rules and read the unused names
-        run: |
-          chmod +x tool/rule out/census
-          tool/rule codes sweep checks "${{ matrix.shard }}" --work work --rule "$PWD/tool/rule" --census "$PWD/out/census" \
-            --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" --deadline 18000
+        run: >-
+          tool/rule codes sweep checks "${{ matrix.shard }}" --work work --rule "$PWD/tool/rule" --census "$PWD/out/census"
+          --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" --deadline 18000
       - name: Post the unused names to rule.codes
         if: always()
         env:
@@ -625,16 +623,11 @@ jobs:
       # set (rule-codes/Issues#170). With POSTGRES_HOST set, a server that doesn't answer fails those suites instead
       # of cancelling them, so what only they run is not counted as never run.
       - name: Start the database
-        run: |
-          docker run -d --name database --network host \
-            -e POSTGRES_USER=swift -e POSTGRES_PASSWORD=swift -e POSTGRES_DB=swift_postgresql_test \
-            mirror.gcr.io/library/postgres:18
-          for _ in $(seq 60); do
-            docker exec database pg_isready -h localhost -U swift -d swift_postgresql_test && exit 0
-            sleep 1
-          done
-          docker logs database
-          exit 1
+        env:
+          POSTGRES_USER: swift
+          POSTGRES_PASSWORD: swift
+          POSTGRES_DB: swift_postgresql_test
+        run: tool/rule codes sweep database --image mirror.gcr.io/library/postgres:18
       - name: Read the interface, coverage and conformances
         id: read
         env:
@@ -696,6 +689,8 @@ jobs:
         with:
           name: plan
           path: work
+      - name: Take rule
+        uses: rule-codes/.github/.github/actions/rule@main
       # census asks GitHub: rule names no code host (rule-codes/Issues#189).
       - uses: ./.github/actions/census
       # Four questions about each repository of one slice of the fleet each hour, so that the hourly limit of each
@@ -709,15 +704,11 @@ jobs:
           SETTINGS_TOKEN_RULE_FORKS: ${{ secrets.SETTINGS_TOKEN_RULE_FORKS }}
           SETTINGS_TOKEN_RULE_INTERFACES: ${{ secrets.SETTINGS_TOKEN_RULE_INTERFACES }}
           SETTINGS_TOKEN_RULE_WORKS: ${{ secrets.SETTINGS_TOKEN_RULE_WORKS }}
-        run: |
-          only=()
-          for n in ${{ inputs.only }}; do only+=(--only "$n"); done
-          docker run --rm -v "$PWD:/w" -w /w -e GH_TOKEN -e SETTINGS_TOKEN_RULE_CODES -e SETTINGS_TOKEN_RULE_FORKS \
-            -e SETTINGS_TOKEN_RULE_INTERFACES -e SETTINGS_TOKEN_RULE_WORKS mirror.gcr.io/library/swift:6.4 bash -c '
-            apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
-            out/census settings --apply --organization rule-codes --also rule-forks --work work --owner "$0" --slice "$1" --slices "$2" "${@:3}"
-            chmod a+rw work/settings-1.jsonl' \
-            "${{ github.repository_owner }}" "$((10#$(date -u +%H)))" "${{ inputs.settings }}" "${only[@]}"
+        run: >-
+          tool/rule codes sweep within --image "$SWIFT_IMAGE" --environment GH_TOKEN --environment SETTINGS_TOKEN_RULE_CODES
+          --environment SETTINGS_TOKEN_RULE_FORKS --environment SETTINGS_TOKEN_RULE_INTERFACES --environment SETTINGS_TOKEN_RULE_WORKS --
+          out/census settings --apply --organization rule-codes --also rule-forks --work work --owner "${{ github.repository_owner }}"
+          --slice "$((10#$(date -u +%H)))" --slices "${{ inputs.settings }}" --only "${{ inputs.only }}"
       # Named checks-settings, so the record takes the lines with the checks.
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
@@ -749,10 +740,11 @@ jobs:
         with:
           name: rule
           path: tool
+      # An artifact keeps no file mode.
+      - name: Make rule runnable
+        run: chmod +x tool/rule
       - name: Count the hops
-        run: |
-          chmod +x tool/rule
-          tool/rule codes sweep checks "${{ matrix.shard }}" --hops --work work --rule "$PWD/tool/rule" --deadline 18000
+        run: tool/rule codes sweep checks "${{ matrix.shard }}" --hops --work work --rule "$PWD/tool/rule" --deadline 18000
       # Named checks-hops-*, so the record takes it with the checks.
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -795,12 +787,13 @@ jobs:
         with:
           name: rule
           path: tool
+      # An artifact keeps no file mode.
+      - name: Make rule runnable
+        run: chmod +x tool/rule
       # Each repository built in release with its default traits, so an integration behind a trait that is off by
       # default is not counted: only the load-bearing code is.
       - name: Count the hidden dependencies
-        run: |
-          chmod +x tool/rule
-          tool/rule codes sweep checks "${{ matrix.shard }}" --hidden --work work --rule "$PWD/tool/rule" --deadline 18000
+        run: tool/rule codes sweep checks "${{ matrix.shard }}" --hidden --work work --rule "$PWD/tool/rule" --deadline 18000
       # Named checks-hidden-*, so the record takes it with the checks.
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -834,10 +827,11 @@ jobs:
         with:
           name: rule
           path: tool
+      # An artifact keeps no file mode.
+      - name: Make rule runnable
+        run: chmod +x tool/rule
       - name: Read the loosened tests of each moved repository
-        run: |
-          chmod +x tool/rule
-          tool/rule codes sweep loosened --work work --fleet fleet
+        run: tool/rule codes sweep loosened --work work --fleet fleet
       # Named checks-expectations, so the record takes it with the checks.
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1

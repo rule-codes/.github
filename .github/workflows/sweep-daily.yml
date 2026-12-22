@@ -167,11 +167,10 @@ jobs:
           path: work
       - name: Take rule
         uses: rule-codes/.github/.github/actions/rule@main
+      - name: Write the work of the probe
+        run: tool/rule codes sweep probe --heads work/heads.json --into probe
       - name: Write one result with this platform's tool
-        run: |
-          tool/rule codes sweep probe --heads work/heads.json --into probe
-          tool/rule codes sweep package "${{ inputs.platform }}" probe --work probe --deadline 300 --image probe
-          cat probe/results-probe.jsonl
+        run: tool/rule codes sweep package "${{ inputs.platform }}" probe --work probe --deadline 300 --image probe
       - uses: ./.github/actions/census
         with:
           sha: ${{ needs.heads.outputs.census }}
@@ -200,10 +199,11 @@ jobs:
       - name: Start the clock
         run: echo "STARTED=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Short folders: Windows paths stay under their limit.
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
           name: plan
-          path: work
+          path: C:/w
       - uses: SwiftyLab/setup-swift@38f54a76b70d989321de9dc7c840618c08cf56e9 # v1.14.0
         with:
           swift-version: "6.4"
@@ -211,32 +211,31 @@ jobs:
           cache-snapshot: false
       - name: Take rule
         uses: rule-codes/.github/.github/actions/rule@main
+      - name: Let git write long paths
+        run: git config --global core.longpaths true
+      # The native build system: Swift Build passes every linked module as its own argument and can exceed Windows'
+      # command length (rule-codes/.github#498).
       - name: Build and test
-        run: |
-          git config --global core.longpaths true
-          swift --version
-          mkdir -p C:/w && cp work/*.json C:/w/
-          # Short folders: Windows paths stay under their limit. The native build system: Swift Build passes every
-          # linked module as its own argument and can exceed Windows' command length (rule-codes/.github#498).
-          tool/rule.exe codes sweep package windows "${{ matrix.part }}" --work C:/w --scratch C:/b --flag=--build-system --flag=native --deadline "$(( 230 * 60 - ($(date +%s) - STARTED) ))" --image "${ImageOS:-windows} ${ImageVersion:-}"
-          mkdir -p out && cp C:/w/results-*.jsonl C:/w/timing-*.json C:/w/toolchain-*.json out/
-          mkdir -p logs && cp C:/w/logs/*.log logs/
+        run: >-
+          tool/rule.exe codes sweep package windows "${{ matrix.part }}" --work C:/w --scratch C:/b --flag=--build-system --flag=native
+          --deadline 13800 --started "$STARTED" --image "${ImageOS:-windows} ${ImageVersion:-}"
       - name: Failing tests
         if: always()
-        uses: ./.github/actions/failures
-        with:
-          folders: C:/w/logs
+        run: tool/rule.exe codes sweep failures C:/w/logs
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: results-${{ matrix.part }}
-          path: out
+          path: |
+            C:/w/results-*.jsonl
+            C:/w/timing-*.json
+            C:/w/toolchain-*.json
           if-no-files-found: ignore
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: logs-${{ matrix.part }}
-          path: logs
+          path: C:/w/logs/*.log
           if-no-files-found: ignore
           retention-days: 14
 
@@ -268,13 +267,11 @@ jobs:
       # In the Swift image, with the seccomp profile of the Linux sweep (sweep.yml); rule names the image by its digest.
       - name: Build and test
         run: >-
-          tool/rule codes sweep package linux-default "${{ matrix.part }}" --work work --deadline "$(( 70 * 60 - ($(date +%s) - STARTED) ))"
+          tool/rule codes sweep package linux-default "${{ matrix.part }}" --work work --deadline 4200 --started "$STARTED"
           --container "$SWIFT_IMAGE" --seccomp .github/docker/seccomp.json
       - name: Failing tests
         if: always()
-        uses: ./.github/actions/failures
-        with:
-          folders: work/logs
+        run: tool/rule codes sweep failures work/logs
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
@@ -319,12 +316,10 @@ jobs:
           name: plan
           path: work
       - name: Build
-        run: tool/rule codes sweep package embedded "${{ matrix.part }}" --work work --deadline "$(( 70 * 60 - ($(date +%s) - STARTED) ))" --image "$EMBEDDED_IMAGE"
+        run: tool/rule codes sweep package embedded "${{ matrix.part }}" --work work --deadline 4200 --started "$STARTED" --image "$EMBEDDED_IMAGE"
       - name: Failing tests
         if: always()
-        uses: ./.github/actions/failures
-        with:
-          folders: work/logs
+        run: tool/rule codes sweep failures work/logs
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
@@ -370,13 +365,11 @@ jobs:
           path: work
       - name: Build
         run: >-
-          tool/rule codes sweep package "${{ inputs.platform }}" "${{ matrix.part }}" --work work --deadline "$(( 70 * 60 - ($(date +%s) - STARTED) ))"
+          tool/rule codes sweep package "${{ inputs.platform }}" "${{ matrix.part }}" --work work --deadline 4200 --started "$STARTED"
           --image "Xcode $XCODE_VERSION on ${ImageOS:-macos} ${ImageVersion:-}"
       - name: Failing tests
         if: always()
-        uses: ./.github/actions/failures
-        with:
-          folders: work/logs
+        run: tool/rule codes sweep failures work/logs
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:

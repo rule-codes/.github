@@ -91,36 +91,11 @@ jobs:
         uses: rule-codes/.github/.github/actions/rule@main
         with:
           into: ""
+      # With TLS, the server's key and certificate are made in tls, and POSTGRES_TLS_CA names the certificate.
       - name: Start the database
         env:
           IMAGE: ${{ inputs.service-image }}
-          TLS: ${{ matrix.tls }}
-        run: |
-          mkdir -p "$RUNNER_TEMP/tls"
-          args=()
-          if [ "$TLS" = true ]; then
-            mkdir -p "$RUNNER_TEMP/tls"
-            openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj "/CN=localhost" \
-              -addext "subjectAltName=DNS:localhost,IP:127.0.0.1" \
-              -keyout "$RUNNER_TEMP/tls/server.key" -out "$RUNNER_TEMP/tls/server.crt"
-            # The image's server runs as user 999 and refuses a key that others can read.
-            sudo chown 999:999 "$RUNNER_TEMP/tls/server.key" "$RUNNER_TEMP/tls/server.crt"
-            sudo chmod 600 "$RUNNER_TEMP/tls/server.key"
-            echo "POSTGRES_TLS_CA=$RUNNER_TEMP/tls/server.crt" >> "$GITHUB_ENV"
-            args=(-v "$RUNNER_TEMP/tls:/tls:ro" mirror.gcr.io/library/"$IMAGE" -c ssl=on
-                  -c ssl_cert_file=/tls/server.crt -c ssl_key_file=/tls/server.key)
-          else
-            args=(mirror.gcr.io/library/"$IMAGE")
-          fi
-          docker run -d --name database --network host \
-            -e POSTGRES_USER="$POSTGRES_USER" -e POSTGRES_DB="$POSTGRES_DB" -e POSTGRES_HOST_AUTH_METHOD=trust \
-            "${args[@]}"
-          for _ in $(seq 60); do
-            docker exec database pg_isready -U "$POSTGRES_USER" -d "$POSTGRES_DB" && exit 0
-            sleep 1
-          done
-          docker logs database
-          exit 1
+        run: rule codes sweep database --image "mirror.gcr.io/library/$IMAGE" ${{ matrix.tls && '--tls "$RUNNER_TEMP/tls"' || '' }}
       - name: Build and test
         run: |
           docker run --rm --network host -v "$PWD:/w" -w /w -v "$RUNNER_TEMP/rule:/rule:ro" \
