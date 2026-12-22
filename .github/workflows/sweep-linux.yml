@@ -23,6 +23,10 @@ on:
         description: Test only these repositories (separated by spaces); empty is the whole fleet.
         type: string
         default: ""
+      at:
+        description: Measure a fork at its baseline, as name@commit separated by spaces; name the same repositories in only.
+        type: string
+        default: ""
       force:
         description: Sweep even when no head moved since the last sweep.
         type: boolean
@@ -45,7 +49,8 @@ jobs:
     if: needs.start.outputs.start == 'true'
     # One sweep at a time; a sweep started by hand while one goes waits here.
     concurrency:
-      group: sweep-linux
+      # A run at a baseline has a group of its own, so that it replaces no sweep that waits.
+      group: ${{ inputs.at != '' && format('sweep-linux-{0}', inputs.at) || 'sweep-linux' }}
       cancel-in-progress: false
     uses: ./.github/workflows/sweep.yml
     secrets: inherit
@@ -55,6 +60,7 @@ jobs:
       lint: true
       budget: 17500
       only: ${{ inputs.only || '' }}
+      at: ${{ inputs.at || '' }}
       force: ${{ inputs.force || false }}
       # The hour (UTC) from which the night's whole sweep is owed.
       night: 0

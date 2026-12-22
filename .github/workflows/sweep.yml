@@ -84,6 +84,10 @@ on:
         description: Test only these repositories (separated by spaces); empty is the whole fleet.
         type: string
         default: ""
+      at:
+        description: Measure a fork at its baseline, as name@commit separated by spaces; name the same repositories in only.
+        type: string
+        default: ""
       force:
         description: Sweep even when no head moved since the last sweep.
         type: boolean
@@ -144,9 +148,15 @@ jobs:
         id: heads
         env:
           GH_TOKEN: ${{ github.token }}
+          AT: ${{ inputs.at }}
+          ONLY: ${{ inputs.only }}
         # census's and rule's commits, pinned here: every job of the run builds this census, so the census that
         # records the results is the one the job take checked them against, and the job tool builds this rule.
-        run: tool/rule codes sweep heads --forks --into work/heads.json --output --pin census --pin rule
+        # A head asked for (--at) takes the place of the pushed one: census keeps its results as the fork's baseline
+        # (rule-codes/.github#228). Such a run is a probe of the repositories in `only`, so it needs that list.
+        run: |
+          if [ -n "$AT" ] && [ -z "$ONLY" ]; then echo "at needs only: name the same repositories there"; exit 1; fi
+          tool/rule codes sweep heads --forks --into work/heads.json --at "$AT" --output --pin census --pin rule
       # The night's whole sweep (Coen, 12 December 2026: "Yes, moved plus dependents"): a sweep census's run started
       # is whole when no whole sweep of this platform started since the hour `night` last passed; whole sweeps on the
       # same kind of runner start at least an hour apart (job 2225). A narrow sweep census started waits for its window
@@ -158,7 +168,7 @@ jobs:
         run: >-
           tool/rule codes sweep skip --work work --platform "${{ inputs.platform }}" --kind "${{ inputs.os }}"
           --night=${{ inputs.night }} --window=${{ inputs.window }} --every=${{ inputs.every }} --only "${{ inputs.only }}"
-          ${{ inputs.lint && '--lint' || '' }} ${{ inputs.relint && '--relint' || '' }} ${{ inputs.force && '--force' || '' }} ${{ github.event.inputs.census == 'true' && '--census' || '' }}
+          ${{ inputs.lint && '--lint' || '' }} ${{ inputs.relint && '--relint' || '' }} ${{ (inputs.force || inputs.at != '') && '--force' || '' }} ${{ github.event.inputs.census == 'true' && '--census' || '' }}
       - name: Fetch every repository and read the graph
         if: steps.skip.outputs.skip != 'true'
         # rule.codes' inventory and census's roles are read once here, with retries, and go to each lint shard
@@ -681,7 +691,7 @@ jobs:
   answers:
     name: Answers
     needs: [heads, tool]
-    if: needs.heads.outputs.skip != 'true' && inputs.lint
+    if: needs.heads.outputs.skip != 'true' && inputs.lint && inputs.at == ''
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -700,7 +710,7 @@ jobs:
   settings:
     name: Settings
     needs: heads
-    if: needs.heads.outputs.skip != 'true' && inputs.settings > 0
+    if: needs.heads.outputs.skip != 'true' && inputs.settings > 0 && inputs.at == ''
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -835,7 +845,7 @@ jobs:
   expectations:
     name: Loosened tests
     needs: [heads, tool]
-    if: needs.heads.outputs.skip != 'true' && inputs.platform == 'linux'
+    if: needs.heads.outputs.skip != 'true' && inputs.platform == 'linux' && inputs.at == ''
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
