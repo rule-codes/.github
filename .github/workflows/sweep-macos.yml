@@ -51,11 +51,10 @@ jobs:
       hops: true
       # About five parts: the free plan runs five macOS jobs at a time (Coen, 2 December: "use about 5 parts").
       budget: 16000
-      # The exceptions of rule-codes/rule#3 that are limits of the composition, not faults of a package:
-      # numeric's traits change an overload in galerkin (rule-codes/numeric#4); sqlite's test sees another module's Sequence (rule-codes/sqlite#24).
+      # The exception of rule-codes/rule#3 that is a limit of the composition, not a fault of a package:
+      # sqlite's test sees another module's Sequence (rule-codes/sqlite#24).
       # A package's own fault has no exception here: the sweep finds it.
-      untested: numeric sqlite
-      untraited: numeric
+      untested: sqlite
       only: ${{ inputs.only || '' }}
       force: ${{ inputs.force || false }}
       # The hour (UTC) from which the night's whole sweep is owed.

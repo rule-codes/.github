@@ -184,7 +184,7 @@ jobs:
               git config --global --add safe.directory "*"
               /w/tool/rule codes sweep harness "$@"' harness "${{ matrix.part }}" --tool "${{ inputs.tool }}" \
             --work work --rule /w/tool/rule --platform linux $([ -f work/map.txt ] && echo --map /w/work/map.txt) \
-            --without-tests numeric --without-tests sqlite --without-traits numeric
+            --without-tests sqlite
           sudo chown -R "$(id -u):$(id -g)" work cache
       - if: inputs.tool == 'uses'
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -239,7 +239,7 @@ jobs:
       - name: Uses
         run: |
           tool/rule codes sweep harness "${{ matrix.part }}" --tool uses --work work --rule "$PWD/tool/rule" --platform macos \
-            --without-tests numeric --without-tests sqlite --without-traits numeric
+            --without-tests sqlite
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: uses-macos-${{ matrix.part }}
