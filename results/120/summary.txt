@@ -1,0 +1,19 @@
+===== SUMMARY (pkg rule-codes/release, exit 1) =====
+rule-codes/release 63310f9
+----- failed expectations -----
+----- error lines -----
+/Users/runner/work/_temp/w/src/release/.build/checkouts/dictionary/Sources/Dictionary/__Dictionary.swift:220:21: error: missing argument for parameter 'of' in call
+/Users/runner/work/_temp/w/src/release/.build/checkouts/dictionary/Sources/Dictionary/__Dictionary.swift:247:38: error: extra arguments at positions #1, #2, #3 in call
+/Users/runner/work/_temp/w/src/release/.build/checkouts/dictionary/Sources/Dictionary/__Dictionary.swift:248:17: error: missing argument for parameter 'of' in call
+/Users/runner/work/_temp/w/src/release/.build/checkouts/dictionary/Sources/Dictionary/__Dictionary.swift:274:43: error: extra arguments at positions #1, #2, #3 in call
+/Users/runner/work/_temp/w/src/release/.build/checkouts/dictionary/Sources/Dictionary/__Dictionary.swift:275:21: error: missing argument for parameter 'of' in call
+/Users/runner/work/_temp/w/src/release/.build/checkouts/dictionary/Sources/Dictionary/__Dictionary.swift:301:37: error: extra arguments at positions #2, #3 in call
+/Users/runner/work/_temp/w/src/release/.build/checkouts/dictionary/Sources/Dictionary/__Dictionary.swift:302:27: error: cannot convert value of type 'Hash.Value' (aka 'Tagged<Hash, Int>') to expected argument type '__DictionaryEntry<K, V>'
+/Users/runner/work/_temp/w/src/release/.build/checkouts/dictionary/Sources/Dictionary/__Dictionary.swift:327:42: error: extra arguments at positions #2, #3 in call
+/Users/runner/work/_temp/w/src/release/.build/checkouts/dictionary/Sources/Dictionary/__Dictionary.swift:328:31: error: cannot convert value of type 'Hash.Value' (aka 'Tagged<Hash, Int>') to expected argument type '__DictionaryEntry<K, V>'
+/Users/runner/work/_temp/w/src/release/.build/checkouts/dictionary/Sources/Dictionary/__Dictionary.swift:95:37: error: extra arguments at positions #1, #2, #3 in call
+/Users/runner/work/_temp/w/src/release/.build/checkouts/dictionary/Sources/Dictionary/__Dictionary.swift:96:13: error: missing argument for parameter 'of' in call
+error: Build failed
+error: SwiftCompile normal arm64 failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: fatalError
+warning: 'thread': skipping cache due to an error: The file “maintenance.lock” doesn’t exist.

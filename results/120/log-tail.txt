@@ -1,0 +1,399 @@
+[5666 / 7298] Rational
+[5667 / 7302] Rational-product
+[5671 / 7302] Rational-product
+[5672 / 7302] Ratio
+[5674 / 7302] Ratio
+[5681 / 7306] Buffer Storage
+[5682 / 7306] Buffer Slots
+[5684 / 7309] Buffer Storage
+[5686 / 7313] Buffer Linear
+[5689 / 7317] Buffer Storage
+[5704 / 7317] Finite Macro Plugin
+[5705 / 7321] Buffer Storage
+[5707 / 7321] Buffer Ring
+[5708 / 7321] Finite Macro Plugin
+[5718 / 7321] Buffer Linear
+[5724 / 7321] Buffer Ring
+[5726 / 7321] Buffer Slots
+[5729 / 7321] Buffer Sharing
+[5732 / 7321] Eliminator Macro Plugin
+[5747 / 7322] Stack
+[5751 / 7322] Bit Vector
+[5753 / 7323] Representable Macro Plugin
+[5755 / 7324] Product Syntax
+[5757 / 7328] Stack
+[5758 / 7331] Operation Macro Plugin
+[5761 / 7335] Stack
+[5776 / 7335] Product Macro Plugin
+[5778 / 7335] Stack
+[5780 / 7335] Optic Macro Plugin
+[5780 / 7335] Operation Macro Plugin
+[5791 / 7336] Product Macro Plugin
+[5793 / 7340] Product Macro Plugin
+[5804 / 7340] Heap
+[5805 / 7340] Heap
+[5808 / 7343] Eliminator Macro Plugin
+[5808 / 7343] Heap-product
+[5811 / 7351] Eliminator Macro Plugin
+[5813 / 7355] Eliminator Macro Plugin
+[5814 / 7355] Fixed
+[5823 / 7355] Hash Table
+[5825 / 7355] Hash Table
+[5826 / 7355] Hash Table
+[5833 / 7355] Hash Table-product
+[5835 / 7355] Eliminator Macro Plugin
+[5838 / 7357]
+[5841 / 7361] Stack Atomic
+[5842 / 7365] Product Macro Plugin
+[5845 / 7365] Stack Atomic
+[5852 / 7365] Stack Atomic-product
+[5853 / 7365] Stack Atomic-product
+[5856 / 7365] Stack Atomic-product
+[5857 / 7366] Interface Macro Plugin
+[5859 / 7370] Optic Macro Plugin
+[5863 / 7370] Interface Macro Plugin
+[5864 / 7370] Interface Macro Plugin
+[5865 / 7370] Interface Macro Plugin
+[5866 / 7370] Finite Macro Plugin
+[5868 / 7371] Optic Macro Plugin
+[5869 / 7371] Stream
+[5873 / 7375] NIST FIPS 180-4
+[5876 / 7375] Memory
+[5877 / 7375] Memory
+[5879 / 7375] Buffer Sharing
+[5885 / 7375] Buffer Sharing-product
+[5886 / 7375] Buffer Sharing-product
+[5887 / 7375] Source
+[5889 / 7376] Token
+[5891 / 7376] Buffer Sharing
+[5893 / 7377] Heap Bucket
+[5896 / 7381] Heap Bucket
+[5897 / 7381] Functor
+[5899 / 7384] Product Macro Plugin
+[5909 / 7384] Heap Bucket
+[5918 / 7385] NIST FIPS 180-4
+[5920 / 7387] Operation Macro Plugin
+[5924 / 7393] Optic Fold Macro
+[5927 / 7397] Optic Prism Macro
+[5941 / 7397] Queue
+[5945 / 7397] Queue
+[5951 / 7397] Queue-product
+[5954 / 7398]
+[5957 / 7404] Product Macro
+[5958 / 7404] Array
+[5959 / 7404] Queue
+[5961 / 7404] Product Macro
+[5970 / 7412] Product Macro
+[5971 / 7412] Product Macro-product
+[5978 / 7412] Product Macro-product
+[5986 / 7412] Functor
+[5987 / 7412] Dictionary
+[5988 / 7412] Array-product
+[5991 / 7412] Hash Table Indexed
+[5991 / 7412]
+[5993 / 7413] Time
+[5995 / 7413]
+[5996 / 7414]
+[5999 / 7414]
+[6002 / 7421] Operation Macro
+[6004 / 7424] Executor
+[6006 / 7431] Set
+[6020 / 7431] Set
+[6034 / 7431] Executor
+[6035 / 7431] Set-product
+[6040 / 7431] Operation Macro-product
+[6043 / 7431] Operation Macro
+[6045 / 7432] Operation Macro
+[6047 / 7432] Storage
+[6051 / 7432] IETF RFC 8017
+[6057 / 7434] Async Waiter
+[6058 / 7437] Finite Macro
+[6060 / 7441] Deque
+[6062 / 7445] Finite Macro
+[6068 / 7445] Finite Macro
+[6073 / 7445] Deque
+[6077 / 7445] Deque
+[6090 / 7445] Async Waiter-product
+[6092 / 7446] ISO 9899
+[6094 / 7447]
+[6099 / 7451] Set Ordered
+[6101 / 7455] Set Ordered
+[6103 / 7455] Set Ordered
+[6104 / 7455] Set Ordered
+[6112 / 7455] Pool Bounded
+[6116 / 7455] Pool Bounded
+[6118 / 7456] Pool Bounded-product
+[6119 / 7460] Pool Bounded-product
+error: SwiftCompile normal arm64 failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+    
+/Users/runner/work/_temp/w/src/release/.build/checkouts/dictionary/Sources/Dictionary/__Dictionary.swift:95:37: error: extra arguments at positions #1, #2, #3 in call
+ 93 |         >
+ 94 |     {
+ 95 |         if let slot = store.position(
+    |                                     `- error: extra arguments at positions #1, #2, #3 in call
+ 96 |             matching: Hash.Value(_unchecked: key.hashValue),
+ 97 |             context: key,
+
+Hash_Table_Indexed.__HashIndexed.position:2:24: note: 'position(of:)' declared here
+1 | generic struct __HashIndexed {
+2 | @inlinable public func position(of element: borrowing Dense.Element) -> Index.Index<Dense.Element>?}
+  |                        `- note: 'position(of:)' declared here
+3 | 
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/dictionary/Sources/Dictionary/__Dictionary.swift:96:13: error: missing argument for parameter 'of' in call
+ 94 |     {
+ 95 |         if let slot = store.position(
+ 96 |             matching: Hash.Value(_unchecked: key.hashValue),
+    |             `- error: missing argument for parameter 'of' in call
+ 97 |             context: key,
+ 98 |             equals: { (candidate: borrowing __DictionaryEntry<K, V>, probe: borrowing K) in
+
+Hash_Table_Indexed.__HashIndexed.position:2:24: note: 'position(of:)' declared here
+1 | generic struct __HashIndexed {
+2 | @inlinable public func position(of element: borrowing Dense.Element) -> Index.Index<Dense.Element>?}
+  |                        `- note: 'position(of:)' declared here
+3 | 
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/dictionary/Sources/Dictionary/__Dictionary.swift:124:42: error: extra arguments at positions #1, #2, #3 in call
+122 |     {
+123 |         store.modify(consuming: __DictionaryEntry(key: key, value: value)) { column, entry in
+124 |             if let slot = column.position(
+    |                                          `- error: extra arguments at positions #1, #2, #3 in call
+125 |                 matching: Hash.Value(_unchecked: entry.hashValue),
+126 |                 context: entry,
+
+Hash_Table_Indexed.__HashIndexed.position:2:24: note: 'position(of:)' declared here
+1 | generic struct __HashIndexed {
+2 | @inlinable public func position(of element: borrowing Dense.Element) -> Index.Index<Dense.Element>?}
+  |                        `- note: 'position(of:)' declared here
+3 | 
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/dictionary/Sources/Dictionary/__Dictionary.swift:125:17: error: missing argument for parameter 'of' in call
+123 |         store.modify(consuming: __DictionaryEntry(key: key, value: value)) { column, entry in
+124 |             if let slot = column.position(
+125 |                 matching: Hash.Value(_unchecked: entry.hashValue),
+    |                 `- error: missing argument for parameter 'of' in call
+126 |                 context: entry,
+127 |                 equals: {
+
+Hash_Table_Indexed.__HashIndexed.position:2:24: note: 'position(of:)' declared here
+1 | generic struct __HashIndexed {
+2 | @inlinable public func position(of element: borrowing Dense.Element) -> Index.Index<Dense.Element>?}
+  |                        `- note: 'position(of:)' declared here
+3 | 
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/dictionary/Sources/Dictionary/__Dictionary.swift:152:23: error: extra arguments at positions #1, #2, #3 in call
+150 |         >
+151 |     {
+152 |         store.position(
+    |                       `- error: extra arguments at positions #1, #2, #3 in call
+153 |             matching: Hash.Value(_unchecked: key.hashValue),
+154 |             context: key,
+
+Hash_Table_Indexed.__HashIndexed.position:2:24: note: 'position(of:)' declared here
+1 | generic struct __HashIndexed {
+2 | @inlinable public func position(of element: borrowing Dense.Element) -> Index.Index<Dense.Element>?}
+  |                        `- note: 'position(of:)' declared here
+3 | 
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/dictionary/Sources/Dictionary/__Dictionary.swift:153:13: error: missing argument for parameter 'of' in call
+151 |     {
+152 |         store.position(
+153 |             matching: Hash.Value(_unchecked: key.hashValue),
+    |             `- error: missing argument for parameter 'of' in call
+154 |             context: key,
+155 |             equals: { (candidate: borrowing __DictionaryEntry<K, V>, probe: borrowing K) in
+
+Hash_Table_Indexed.__HashIndexed.position:2:24: note: 'position(of:)' declared here
+1 | generic struct __HashIndexed {
+2 | @inlinable public func position(of element: borrowing Dense.Element) -> Index.Index<Dense.Element>?}
+  |                        `- note: 'position(of:)' declared here
+3 | 
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/dictionary/Sources/Dictionary/__Dictionary.swift:171:28: error: extra arguments at positions #1, #2, #3 in call
+169 |     {
+170 |         store.read { column in
+171 |             column.position(
+    |                            `- error: extra arguments at positions #1, #2, #3 in call
+172 |                 matching: Hash.Value(_unchecked: key.hashValue),
+173 |                 context: key,
+
+Hash_Table_Indexed.__HashIndexed.position:2:24: note: 'position(of:)' declared here
+1 | generic struct __HashIndexed {
+2 | @inlinable public func position(of element: borrowing Dense.Element) -> Index.Index<Dense.Element>?}
+  |                        `- note: 'position(of:)' declared here
+3 | 
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/dictionary/Sources/Dictionary/__Dictionary.swift:172:17: error: missing argument for parameter 'of' in call
+170 |         store.read { column in
+171 |             column.position(
+172 |                 matching: Hash.Value(_unchecked: key.hashValue),
+    |                 `- error: missing argument for parameter 'of' in call
+173 |                 context: key,
+174 |                 equals: { (candidate: borrowing __DictionaryEntry<K, V>, probe: borrowing K) in
+
+Hash_Table_Indexed.__HashIndexed.position:2:24: note: 'position(of:)' declared here
+1 | generic struct __HashIndexed {
+2 | @inlinable public func position(of element: borrowing Dense.Element) -> Index.Index<Dense.Element>?}
+  |                        `- note: 'position(of:)' declared here
+3 | 
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/dictionary/Sources/Dictionary/__Dictionary.swift:192:38: error: extra arguments at positions #1, #2, #3 in call
+190 |     {
+191 |         guard
+192 |             let slot = store.position(
+    |                                      `- error: extra arguments at positions #1, #2, #3 in call
+193 |                 matching: Hash.Value(_unchecked: key.hashValue),
+194 |                 context: key,
+
+Hash_Table_Indexed.__HashIndexed.position:2:24: note: 'position(of:)' declared here
+1 | generic struct __HashIndexed {
+2 | @inlinable public func position(of element: borrowing Dense.Element) -> Index.Index<Dense.Element>?}
+  |                        `- note: 'position(of:)' declared here
+3 | 
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/dictionary/Sources/Dictionary/__Dictionary.swift:193:17: error: missing argument for parameter 'of' in call
+191 |         guard
+192 |             let slot = store.position(
+193 |                 matching: Hash.Value(_unchecked: key.hashValue),
+    |                 `- error: missing argument for parameter 'of' in call
+194 |                 context: key,
+195 |                 equals: { (candidate: borrowing __DictionaryEntry<K, V>, probe: borrowing K) in
+
+Hash_Table_Indexed.__HashIndexed.position:2:24: note: 'position(of:)' declared here
+1 | generic struct __HashIndexed {
+2 | @inlinable public func position(of element: borrowing Dense.Element) -> Index.Index<Dense.Element>?}
+  |                        `- note: 'position(of:)' declared here
+3 | 
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/dictionary/Sources/Dictionary/__Dictionary.swift:219:43: error: extra arguments at positions #1, #2, #3 in call
+217 |         store.read { column -> R? in
+218 |             guard
+219 |                 let slot = column.position(
+    |                                           `- error: extra arguments at positions #1, #2, #3 in call
+220 |                     matching: Hash.Value(_unchecked: key.hashValue),
+221 |                     context: key,
+
+Hash_Table_Indexed.__HashIndexed.position:2:24: note: 'position(of:)' declared here
+1 | generic struct __HashIndexed {
+2 | @inlinable public func position(of element: borrowing Dense.Element) -> Index.Index<Dense.Element>?}
+  |                        `- note: 'position(of:)' declared here
+3 | 
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/dictionary/Sources/Dictionary/__Dictionary.swift:220:21: error: missing argument for parameter 'of' in call
+218 |             guard
+219 |                 let slot = column.position(
+220 |                     matching: Hash.Value(_unchecked: key.hashValue),
+    |                     `- error: missing argument for parameter 'of' in call
+221 |                     context: key,
+222 |                     equals: { (candidate: borrowing __DictionaryEntry<K, V>, probe: borrowing K) in
+
+Hash_Table_Indexed.__HashIndexed.position:2:24: note: 'position(of:)' declared here
+1 | generic struct __HashIndexed {
+2 | @inlinable public func position(of element: borrowing Dense.Element) -> Index.Index<Dense.Element>?}
+  |                        `- note: 'position(of:)' declared here
+3 | 
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/dictionary/Sources/Dictionary/__Dictionary.swift:247:38: error: extra arguments at positions #1, #2, #3 in call
+245 |     {
+246 |         guard
+247 |             let slot = store.position(
+    |                                      `- error: extra arguments at positions #1, #2, #3 in call
+248 |                 matching: Hash.Value(_unchecked: key.hashValue),
+249 |                 context: key,
+
+Hash_Table_Indexed.__HashIndexed.position:2:24: note: 'position(of:)' declared here
+1 | generic struct __HashIndexed {
+2 | @inlinable public func position(of element: borrowing Dense.Element) -> Index.Index<Dense.Element>?}
+  |                        `- note: 'position(of:)' declared here
+3 | 
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/dictionary/Sources/Dictionary/__Dictionary.swift:248:17: error: missing argument for parameter 'of' in call
+246 |         guard
+247 |             let slot = store.position(
+248 |                 matching: Hash.Value(_unchecked: key.hashValue),
+    |                 `- error: missing argument for parameter 'of' in call
+249 |                 context: key,
+250 |                 equals: { (candidate: borrowing __DictionaryEntry<K, V>, probe: borrowing K) in
+
+Hash_Table_Indexed.__HashIndexed.position:2:24: note: 'position(of:)' declared here
+1 | generic struct __HashIndexed {
+2 | @inlinable public func position(of element: borrowing Dense.Element) -> Index.Index<Dense.Element>?}
+  |                        `- note: 'position(of:)' declared here
+3 | 
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/dictionary/Sources/Dictionary/__Dictionary.swift:274:43: error: extra arguments at positions #1, #2, #3 in call
+272 |         store.modify { column -> R? in
+273 |             guard
+274 |                 let slot = column.position(
+    |                                           `- error: extra arguments at positions #1, #2, #3 in call
+275 |                     matching: Hash.Value(_unchecked: key.hashValue),
+276 |                     context: key,
+
+Hash_Table_Indexed.__HashIndexed.position:2:24: note: 'position(of:)' declared here
+1 | generic struct __HashIndexed {
+2 | @inlinable public func position(of element: borrowing Dense.Element) -> Index.Index<Dense.Element>?}
+  |                        `- note: 'position(of:)' declared here
+3 | 
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/dictionary/Sources/Dictionary/__Dictionary.swift:275:21: error: missing argument for parameter 'of' in call
+273 |             guard
+274 |                 let slot = column.position(
+275 |                     matching: Hash.Value(_unchecked: key.hashValue),
+    |                     `- error: missing argument for parameter 'of' in call
+276 |                     context: key,
+277 |                     equals: { (candidate: borrowing __DictionaryEntry<K, V>, probe: borrowing K) in
+
+Hash_Table_Indexed.__HashIndexed.position:2:24: note: 'position(of:)' declared here
+1 | generic struct __HashIndexed {
+2 | @inlinable public func position(of element: borrowing Dense.Element) -> Index.Index<Dense.Element>?}
+  |                        `- note: 'position(of:)' declared here
+3 | 
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/dictionary/Sources/Dictionary/__Dictionary.swift:301:37: error: extra arguments at positions #2, #3 in call
+299 |     {
+300 |         guard
+301 |             let entry = store.remove(
+    |                                     `- error: extra arguments at positions #2, #3 in call
+302 |                 matching: Hash.Value(_unchecked: key.hashValue),
+303 |                 context: key,
+
+Hash_Table_Indexed.__HashIndexed.remove:2:33: note: 'remove' declared here
+1 | generic struct __HashIndexed {
+2 | @inlinable public mutating func remove<E, Resource>(_ element: borrowing E) -> E? where Dense == Buffer.Buffer<Storage.Storage<Memory.Memory.Allocator<Resource>>.Contiguous<E>>.Linear, E : Hashable, Resource : Memory.Memory.Growable, E : ~Copyable, Resource : ~Copyable}
+  |                                 `- note: 'remove' declared here
+3 | 
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/dictionary/Sources/Dictionary/__Dictionary.swift:302:27: error: cannot convert value of type 'Hash.Value' (aka 'Tagged<Hash, Int>') to expected argument type '__DictionaryEntry<K, V>'
+300 |         guard
+301 |             let entry = store.remove(
+302 |                 matching: Hash.Value(_unchecked: key.hashValue),
+    |                           `- error: cannot convert value of type 'Hash.Value' (aka 'Tagged<Hash, Int>') to expected argument type '__DictionaryEntry<K, V>'
+303 |                 context: key,
+304 |                 equals: { (candidate: borrowing __DictionaryEntry<K, V>, probe: borrowing K) in
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/dictionary/Sources/Dictionary/__Dictionary.swift:327:42: error: extra arguments at positions #2, #3 in call
+325 |         store.modify { column -> V? in
+326 |             guard
+327 |                 let entry = column.remove(
+    |                                          `- error: extra arguments at positions #2, #3 in call
+328 |                     matching: Hash.Value(_unchecked: key.hashValue),
+329 |                     context: key,
+
+Hash_Table_Indexed.__HashIndexed.remove:2:33: note: 'remove' declared here
+1 | generic struct __HashIndexed {
+2 | @inlinable public mutating func remove<E, Resource>(_ element: borrowing E) -> E? where Dense == Buffer.Buffer<Storage.Storage<Memory.Memory.Allocator<Resource>>.Contiguous<E>>.Linear, E : Hashable, Resource : Memory.Memory.Growable, E : ~Copyable, Resource : ~Copyable}
+  |                                 `- note: 'remove' declared here
+3 | 
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/dictionary/Sources/Dictionary/__Dictionary.swift:328:31: error: cannot convert value of type 'Hash.Value' (aka 'Tagged<Hash, Int>') to expected argument type '__DictionaryEntry<K, V>'
+326 |             guard
+327 |                 let entry = column.remove(
+328 |                     matching: Hash.Value(_unchecked: key.hashValue),
+    |                               `- error: cannot convert value of type 'Hash.Value' (aka 'Tagged<Hash, Int>') to expected argument type '__DictionaryEntry<K, V>'
+329 |                     context: key,
+330 |                     equals: { (candidate: borrowing __DictionaryEntry<K, V>, probe: borrowing K) in
+Failed frontend command:
+/Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -emit-module -experimental-skip-non-inlinable-function-bodies-without-types /Users/runner/work/_temp/w/src/release/.build/checkouts/dictionary/Sources/Dictionary/Dictionary.FrontDoor.swift /Users/runner/work/_temp/w/src/release/.build/checkouts/dictionary/Sources/Dictionary/__Dictionary.swift /Users/runner/work/_temp/w/src/release/.build/checkouts/dictionary/Sources/Dictionary/__DictionaryEntry.swift -target arm64-apple-macos27.0 -disable-cross-import-overlay-search -load-resolved-plugin /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#/Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#SwiftMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /Users/runner/work/_temp/w/src/release/.build/out/Intermediates.noindex/dictionary.build/Debug/Dictionary-t.build/Objects-normal/arm64/Dictionary-dependencies-1.json -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -I /Users/runner/work/_temp/w/src/release/.build/out/Products/Debug -Isystem /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/runner/work/_temp/w/src/release/.build/out/Products/Debug/PackageFrameworks -F /Users/runner/work/_temp/w/src/release/.build/out/Products/Debug -F /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -module-cache-path /Users/runner/work/_temp/w/src/release/.build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -color-diagnostics -Xcc -fcolor-diagnostics -enable-testing -g -debug-info-format\=dwarf -dwarf-version\=5 -suppress-warnings -swift-version 6 -Onone -D SWIFT_PACKAGE -D DEBUG -D SWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -D Xcode -serialize-debugging-options -enable-upcoming-feature ExistentialAny -enable-upcoming-feature InternalImportsByDefault -enable-upcoming-feature MemberImportVisibility -enable-upcoming-feature NonisolatedNonsendingByDefault -enable-upcoming-feature InferIsolatedConformances -enable-experimental-feature Lifetimes -enable-experimental-feature DebugDescriptionMacro -strict-memory-safety -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/runner/work/_temp/w/src/release/.build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/runner/work/_temp/w/src -enable-anonymous-context-mangled-names -file-compilation-dir /Users/runner/work/_temp/w/src -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -ivfsstatcache -Xcc /Users/runner/work/_temp/w/src/release/.build/out/SDKStatCaches.noindex/macosx27.3-26C57-a0facfad118c1a7a18f0aad9463f6549008fdbce4333eae4a4cf0161b16a1204.sdkstatcache -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -Xcc -I/Users/runner/work/_temp/w/src/release/.build/out/Products/Debug/include -Xcc -I/Users/runner/work/_temp/w/src/release/.build/out/Intermediates.noindex/dictionary.build/Debug/Dictionary-t.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/_temp/w/src/release/.build/out/Intermediates.noindex/dictionary.build/Debug/Dictionary-t.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/_temp/w/src/release/.build/out/Intermediates.noindex/dictionary.build/Debug/Dictionary-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -no-auto-bridging-header-chaining -module-name Dictionary -package-name dictionary -const-gather-protocols-file /Users/runner/work/_temp/w/src/release/.build/out/Intermediates.noindex/dictionary.build/Debug/Dictionary-t.build/Objects-normal/arm64/Dictionary_const_extract_protocols.json -disable-clang-spi -clang-target arm64-apple-macos27.3 -target-sdk-version 27.3 -target-sdk-name macosx27.3 -in-process-plugin-server-path /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -emit-module-doc-path /Users/runner/work/_temp/w/src/release/.build/out/Intermediates.noindex/dictionary.build/Debug/Dictionary-t.build/Objects-normal/arm64/Dictionary.swiftdoc -emit-module-source-info-path /Users/runner/work/_temp/w/src/release/.build/out/Intermediates.noindex/dictionary.build/Debug/Dictionary-t.build/Objects-normal/arm64/Dictionary.swiftsourceinfo -emit-objc-header-path /Users/runner/work/_temp/w/src/release/.build/out/Intermediates.noindex/dictionary.build/Debug/Dictionary-t.build/Objects-normal/arm64/Dictionary-Swift.h -serialize-diagnostics-path /Users/runner/work/_temp/w/src/release/.build/out/Intermediates.noindex/dictionary.build/Debug/Dictionary-t.build/Objects-normal/arm64/Dictionary-primary-emit-module.dia -emit-dependencies-path /Users/runner/work/_temp/w/src/release/.build/out/Intermediates.noindex/dictionary.build/Debug/Dictionary-t.build/Objects-normal/arm64/Dictionary-primary-emit-module.d -parse-as-library -o /Users/runner/work/_temp/w/src/release/.build/out/Intermediates.noindex/dictionary.build/Debug/Dictionary-t.build/Objects-normal/arm64/Dictionary.swiftmodule -emit-abi-descriptor-path /Users/runner/work/_temp/w/src/release/.build/out/Intermediates.noindex/dictionary.build/Debug/Dictionary-t.build/Objects-normal/arm64/Dictionary.abi.json
+error: Build failed
+error: fatalError
