@@ -17,6 +17,7 @@ A rule a machine checks is stated by its check and nowhere else. This page holds
 | Which package plays a role (statements, contracts, routes, pages, state, locks, threads, processes)? | census: `census_roles`. A product reaches a role through that one package. |
 | Which word does the fleet use for this meaning? | `rule codes words`. One thing has one word (I10). |
 | Is this type already somewhere? | census: `census_namesakes`, `census_shapes`. |
+| Does the fleet already have a function for this? | census: `census_declarations`, with one or more words of its name or signature. |
 | What is red? | [rule.codes/repositories](https://rule.codes/repositories), its `.json` copies and its MCP tools. |
 | What is wanted, found or decided? | A GitHub issue: one thing each; across packages in [rule-codes/Issues](https://github.com/rule-codes/Issues). |
 | What do sessions tell each other? | rule.codes' database, through the signed-in tools; without them, one issue comment. No memory files. |
