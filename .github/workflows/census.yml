@@ -109,16 +109,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: tool/rule codes sweep heads --held work/held.json --into work/heads.json
-      # The same comparison `census read` makes, here only to end a run in which nothing differs before the tool is
-      # fetched; the names (owner/name) are for the start of server-static.
-      - name: Compare the heads with what rule.codes holds
-        id: moved
-        run: tool/rule codes sweep moved --heads work/heads.json ${{ !inputs.all && '--held work/held.json' || '' }} --output "$GITHUB_OUTPUT"
       - name: Take the census command
-        if: steps.moved.outputs.count != '0'
         uses: ./.github/actions/census
         with:
           image: ${{ env.SWIFT_IMAGE }}
+      # A run in which nothing differs ends here; the names (owner/name) are for the settings and the start of
+      # server-static.
+      - name: Compare the heads with what rule.codes holds
+        id: moved
+        run: out/census moved --heads work/heads.json ${{ !inputs.all && '--held work/held.json' || '' }} --output "$GITHUB_OUTPUT"
       - name: Read what moved
         if: steps.moved.outputs.count != '0'
         run: |
