@@ -1,0 +1,41 @@
+rule-codes/conformance 5073c1d
+$ swift package update
+Everything is already up-to-date
+$ env -u MACOS_READ_RULE_CODES -u MACOS_READ_RULE_WORKS swift test --enable-all-traits
+Building for debugging...
+[Computing dependencies]
+[Planning 1 / 98]
+[Planning deferred tasks]
+[28 / 52]
+[29 / 53] Conformance
+[31 / 58]
+[34 / 58] Conformance
+[42 / 58] Conformance
+[48 / 59] Conformance Tests-product
+[55 / 79]
+[57 / 79]
+[59 / 79]
+[61 / 79]
+[62 / 79]
+[64 / 79]
+[65 / 79]
+[68 / 79] Conformance Tests-product
+[73 / 79] Conformance Tests-product
+[75 / 79] Conformance Tests-product
+[77 / 79] Conformance Tests-product
+Build complete! (17.41 sec)
+Test Suite 'All tests' started at 2026-12-22 05:59:19.795.
+Test Suite 'All tests' passed at 2026-12-22 05:59:19.797.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Conformance.Equality Tests" started.
+◇ Test "an equality that holds one way round only is named" started.
+◇ Test "an equality that keeps the laws has no violation" started.
+◇ Test "an equality that is always true is named" started.
+✔ Test "an equality that keeps the laws has no violation" passed after 0.001 seconds.
+✔ Test "an equality that is always true is named" passed after 0.001 seconds.
+✔ Test "an equality that holds one way round only is named" passed after 0.001 seconds.
+✔ Suite "Conformance.Equality Tests" passed after 0.001 seconds.
+✔ Test run with 3 tests in 1 suite passed after 0.001 seconds.
