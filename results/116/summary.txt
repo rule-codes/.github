@@ -1,0 +1,11 @@
+===== SUMMARY (pkg rule-codes/sqlite@coenttb/engine-callback --enable-all-traits --filter SQLite_CloudKit_Tests, exit 1) =====
+rule-codes/sqlite 6b10b2c
+----- failed expectations -----
+----- error lines -----
+    |                                                                                                      `- error: 'currentUserRecordID' is inaccessible due to 'private' protection level
+    |                                                                   `- error: 'previousUserRecordID' is inaccessible due to 'private' protection level
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Sync Engine Delegate Tests.swift:273:102: error: 'currentUserRecordID' is inaccessible due to 'private' protection level
+/Users/runner/work/_temp/w/src/sqlite/Tests/SQLite CloudKit Tests/Sync Engine Delegate Tests.swift:273:67: error: 'previousUserRecordID' is inaccessible due to 'private' protection level
+error: Build failed
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/sqlite/Tests/SQLite\ CloudKit\ Tests/Sync\ Engine\ Delegate\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: fatalError
