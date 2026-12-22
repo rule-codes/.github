@@ -1,0 +1,399 @@
+ 6 | }
+ 7 | 
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.Parse.Attribute.swift:18:40: error: 'Parse' is not a member type of enum 'W3C.W3C.XML'
+16 | 
+17 |     public typealias Output = W3C.XML.Attribute
+18 |     public typealias Failure = W3C.XML.Parse.Error
+   |                                        `- error: 'Parse' is not a member type of enum 'W3C.W3C.XML'
+19 | 
+20 |     @inlinable
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.swift:5:17: note: 'XML' declared here
+ 3 | extension W3C {
+ 4 | 
+ 5 |     public enum XML {}
+   |                 `- note: 'XML' declared here
+ 6 | }
+ 7 | 
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.Parse.Attribute.swift:21:52: error: cannot find type 'Failure' in scope
+19 | 
+20 |     @inlinable
+21 |     public func parse(_ input: inout Input) throws(Failure) -> Output {
+   |                                                    `- error: cannot find type 'Failure' in scope
+22 | 
+23 |         let name = try W3C.XML.Parse.Name<Input>().parse(&input)
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.Parse.Attribute.swift:21:64: error: cannot find type 'Output' in scope
+19 | 
+20 |     @inlinable
+21 |     public func parse(_ input: inout Input) throws(Failure) -> Output {
+   |                                                                `- error: cannot find type 'Output' in scope
+22 | 
+23 |         let name = try W3C.XML.Parse.Name<Input>().parse(&input)
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.Parse.Attribute.swift:21:38: error: cannot find type 'Input' in scope
+19 | 
+20 |     @inlinable
+21 |     public func parse(_ input: inout Input) throws(Failure) -> Output {
+   |                                      `- error: cannot find type 'Input' in scope
+22 | 
+23 |         let name = try W3C.XML.Parse.Name<Input>().parse(&input)
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.Parse.Attribute.swift:40:61: error: cannot find type 'Failure' in scope
+38 | 
+39 |     @inlinable
+40 |     package func parseAttValue(_ input: inout Input) throws(Failure) -> String {
+   |                                                             `- error: cannot find type 'Failure' in scope
+41 |         guard let quote = input.xmlPeek(),
+42 |             quote == ASCII.Code.quotationMark.byte || quote == ASCII.Code.apostrophe.byte
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.Parse.Attribute.swift:40:47: error: cannot find type 'Input' in scope
+38 | 
+39 |     @inlinable
+40 |     package func parseAttValue(_ input: inout Input) throws(Failure) -> String {
+   |                                               `- error: cannot find type 'Input' in scope
+41 |         guard let quote = input.xmlPeek(),
+42 |             quote == ASCII.Code.quotationMark.byte || quote == ASCII.Code.apostrophe.byte
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.Parse.CDATASection.swift:18:40: error: 'Parse' is not a member type of enum 'W3C.W3C.XML'
+16 | 
+17 |     public typealias Output = String
+18 |     public typealias Failure = W3C.XML.Parse.Error
+   |                                        `- error: 'Parse' is not a member type of enum 'W3C.W3C.XML'
+19 | 
+20 |     @inlinable
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.swift:5:17: note: 'XML' declared here
+ 3 | extension W3C {
+ 4 | 
+ 5 |     public enum XML {}
+   |                 `- note: 'XML' declared here
+ 6 | }
+ 7 | 
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.Parse.CDATASection.swift:21:52: error: cannot find type 'Failure' in scope
+19 | 
+20 |     @inlinable
+21 |     public func parse(_ input: inout Input) throws(Failure) -> Output {
+   |                                                    `- error: cannot find type 'Failure' in scope
+22 | 
+23 |         try W3C.XML.Parse.expectLiteral(&input, "<![CDATA[")
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.Parse.CDATASection.swift:21:64: error: cannot find type 'Output' in scope
+19 | 
+20 |     @inlinable
+21 |     public func parse(_ input: inout Input) throws(Failure) -> Output {
+   |                                                                `- error: cannot find type 'Output' in scope
+22 | 
+23 |         try W3C.XML.Parse.expectLiteral(&input, "<![CDATA[")
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.Parse.CDATASection.swift:21:38: error: cannot find type 'Input' in scope
+19 | 
+20 |     @inlinable
+21 |     public func parse(_ input: inout Input) throws(Failure) -> Output {
+   |                                      `- error: cannot find type 'Input' in scope
+22 | 
+23 |         try W3C.XML.Parse.expectLiteral(&input, "<![CDATA[")
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.Parse.CharData.swift:21:48: error: cannot find type 'Output' in scope
+19 | 
+20 |     @inlinable
+21 |     public func parse(_ input: inout Input) -> Output {
+   |                                                `- error: cannot find type 'Output' in scope
+22 |         var bytes: [Byte] = []
+23 | 
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.Parse.CharData.swift:21:38: error: cannot find type 'Input' in scope
+19 | 
+20 |     @inlinable
+21 |     public func parse(_ input: inout Input) -> Output {
+   |                                      `- error: cannot find type 'Input' in scope
+22 |         var bytes: [Byte] = []
+23 | 
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.Parse.Comment.swift:18:40: error: 'Parse' is not a member type of enum 'W3C.W3C.XML'
+16 | 
+17 |     public typealias Output = String
+18 |     public typealias Failure = W3C.XML.Parse.Error
+   |                                        `- error: 'Parse' is not a member type of enum 'W3C.W3C.XML'
+19 | 
+20 |     @inlinable
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.swift:5:17: note: 'XML' declared here
+ 3 | extension W3C {
+ 4 | 
+ 5 |     public enum XML {}
+   |                 `- note: 'XML' declared here
+ 6 | }
+ 7 | 
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.Parse.Comment.swift:21:52: error: cannot find type 'Failure' in scope
+19 | 
+20 |     @inlinable
+21 |     public func parse(_ input: inout Input) throws(Failure) -> Output {
+   |                                                    `- error: cannot find type 'Failure' in scope
+22 | 
+23 |         try W3C.XML.Parse.expectLiteral(&input, "<!--")
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.Parse.Comment.swift:21:64: error: cannot find type 'Output' in scope
+19 | 
+20 |     @inlinable
+21 |     public func parse(_ input: inout Input) throws(Failure) -> Output {
+   |                                                                `- error: cannot find type 'Output' in scope
+22 | 
+23 |         try W3C.XML.Parse.expectLiteral(&input, "<!--")
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.Parse.Comment.swift:21:38: error: cannot find type 'Input' in scope
+19 | 
+20 |     @inlinable
+21 |     public func parse(_ input: inout Input) throws(Failure) -> Output {
+   |                                      `- error: cannot find type 'Input' in scope
+22 | 
+23 |         try W3C.XML.Parse.expectLiteral(&input, "<!--")
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.Parse.Doctype.swift:15:14: error: cannot find type 'Failure' in scope
+ 13 |         through terminator: [Byte],
+ 14 |         into bytes: inout [Byte]
+ 15 |     ) throws(Failure) {
+    |              `- error: cannot find type 'Failure' in scope
+ 16 |         let expected = String(decoding: terminator, as: UTF8.self)
+ 17 |         let start = bytes.count
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.Parse.Doctype.swift:12:24: error: cannot find type 'Input' in scope
+ 10 |     @inlinable
+ 11 |     package func copyBytes(
+ 12 |         _ input: inout Input,
+    |                        `- error: cannot find type 'Input' in scope
+ 13 |         through terminator: [Byte],
+ 14 |         into bytes: inout [Byte]
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.Parse.Doctype.swift:39:40: error: 'Parse' is not a member type of enum 'W3C.W3C.XML'
+ 37 | 
+ 38 |     public typealias Output = W3C.XML.Doctype
+ 39 |     public typealias Failure = W3C.XML.Parse.Error
+    |                                        `- error: 'Parse' is not a member type of enum 'W3C.W3C.XML'
+ 40 | 
+ 41 |     @inlinable
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.swift:5:17: note: 'XML' declared here
+ 3 | extension W3C {
+ 4 | 
+ 5 |     public enum XML {}
+   |                 `- note: 'XML' declared here
+ 6 | }
+ 7 | 
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.Parse.Doctype.swift:42:52: error: cannot find type 'Failure' in scope
+ 40 | 
+ 41 |     @inlinable
+ 42 |     public func parse(_ input: inout Input) throws(Failure) -> Output {
+    |                                                    `- error: cannot find type 'Failure' in scope
+ 43 | 
+ 44 |         try W3C.XML.Parse.expectLiteral(&input, "<!DOCTYPE")
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.Parse.Doctype.swift:42:64: error: cannot find type 'Output' in scope
+ 40 | 
+ 41 |     @inlinable
+ 42 |     public func parse(_ input: inout Input) throws(Failure) -> Output {
+    |                                                                `- error: cannot find type 'Output' in scope
+ 43 | 
+ 44 |         try W3C.XML.Parse.expectLiteral(&input, "<!DOCTYPE")
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.Parse.Doctype.swift:42:38: error: cannot find type 'Input' in scope
+ 40 | 
+ 41 |     @inlinable
+ 42 |     public func parse(_ input: inout Input) throws(Failure) -> Output {
+    |                                      `- error: cannot find type 'Input' in scope
+ 43 | 
+ 44 |         try W3C.XML.Parse.expectLiteral(&input, "<!DOCTYPE")
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.Parse.Doctype.swift:112:64: error: cannot find type 'Failure' in scope
+110 | 
+111 |     @inlinable
+112 |     package func parseQuotedValue(_ input: inout Input) throws(Failure) -> String {
+    |                                                                `- error: cannot find type 'Failure' in scope
+113 |         guard let quote = input.xmlPeek(),
+114 |             quote == ASCII.Code.quotationMark.byte || quote == ASCII.Code.apostrophe.byte
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.Parse.Doctype.swift:112:50: error: cannot find type 'Input' in scope
+110 | 
+111 |     @inlinable
+112 |     package func parseQuotedValue(_ input: inout Input) throws(Failure) -> String {
+    |                                                  `- error: cannot find type 'Input' in scope
+113 |         guard let quote = input.xmlPeek(),
+114 |             quote == ASCII.Code.quotationMark.byte || quote == ASCII.Code.apostrophe.byte
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.Parse.Doctype.swift:134:46: error: cannot find type 'Input' in scope
+132 | 
+133 |     @inlinable
+134 |     package func matchLiteral(_ input: inout Input, _ string: StaticString) -> Bool {
+    |                                              `- error: cannot find type 'Input' in scope
+135 |         let bytes = string.withUTF8Buffer { unsafe Swift::Array($0) }
+136 | 
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.Parse.End.swift:21:51: error: 'Parse' is not a member type of enum 'W3C.W3C.XML'
+19 | 
+20 |     @usableFromInline typealias Output = W3C.XML.Name
+21 |     @usableFromInline typealias Failure = W3C.XML.Parse.Error
+   |                                                   `- error: 'Parse' is not a member type of enum 'W3C.W3C.XML'
+22 | 
+23 |     @usableFromInline
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.swift:5:17: note: 'XML' declared here
+ 3 | extension W3C {
+ 4 | 
+ 5 |     public enum XML {}
+   |                 `- note: 'XML' declared here
+ 6 | }
+ 7 | 
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.Parse.End.swift:24:45: error: cannot find type 'Failure' in scope
+22 | 
+23 |     @usableFromInline
+24 |     func parse(_ input: inout Input) throws(Failure) -> W3C.XML.Name {
+   |                                             `- error: cannot find type 'Failure' in scope
+25 | 
+26 |         guard input.xmlPeek() == ASCII.Code.lessThanSign.byte else {
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.Parse.End.swift:24:31: error: cannot find type 'Input' in scope
+22 | 
+23 |     @usableFromInline
+24 |     func parse(_ input: inout Input) throws(Failure) -> W3C.XML.Name {
+   |                               `- error: cannot find type 'Input' in scope
+25 | 
+26 |         guard input.xmlPeek() == ASCII.Code.lessThanSign.byte else {
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.Parse.MachineElement.swift:11:23: error: cannot find type 'TextFailure' in scope
+  9 |     static func machineElement<Input: Cursor.`Protocol`>(
+ 10 |         depth: Int = 10000,
+ 11 |         text failure: TextFailure
+    |                       `- error: cannot find type 'TextFailure' in scope
+ 12 |     ) -> Parser.Machine.Prepared<Input, W3C.XML.Element, W3C.XML.Parse.Error>
+ 13 |     where Input: Sendable, Input.Element == Byte, Input.Failure == Never {
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.Parse.MachineElement.swift:12:66: error: 'Parse' is not a member type of enum 'W3C.W3C.XML'
+ 10 |         depth: Int = 10000,
+ 11 |         text failure: TextFailure
+ 12 |     ) -> Parser.Machine.Prepared<Input, W3C.XML.Element, W3C.XML.Parse.Error>
+    |                                                                  `- error: 'Parse' is not a member type of enum 'W3C.W3C.XML'
+ 13 |     where Input: Sendable, Input.Element == Byte, Input.Failure == Never {
+ 14 |         typealias Expr<T> = Parser.Machine.Expression<
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.swift:5:17: note: 'XML' declared here
+ 3 | extension W3C {
+ 4 | 
+ 5 |     public enum XML {}
+   |                 `- note: 'XML' declared here
+ 6 | }
+ 7 | 
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.Parse.MachineElement.swift:171:22: error: 'Parse' is not a member type of enum 'W3C.W3C.XML'
+169 |         _ input: inout ArraySlice<Byte>,
+170 |         depth: Int
+171 |     ) throws(W3C.XML.Parse.Error) -> W3C.XML.Element {
+    |                      `- error: 'Parse' is not a member type of enum 'W3C.W3C.XML'
+172 |         let failure = TextFailure()
+173 |         let parser =
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.swift:5:17: note: 'XML' declared here
+ 3 | extension W3C {
+ 4 | 
+ 5 |     public enum XML {}
+   |                 `- note: 'XML' declared here
+ 6 | }
+ 7 | 
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.Parse.Name.swift:20:40: error: 'Parse' is not a member type of enum 'W3C.W3C.XML'
+ 18 | 
+ 19 |     public typealias Output = W3C.XML.Name
+ 20 |     public typealias Failure = W3C.XML.Parse.Error
+    |                                        `- error: 'Parse' is not a member type of enum 'W3C.W3C.XML'
+ 21 | 
+ 22 |     @inlinable
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.swift:5:17: note: 'XML' declared here
+ 3 | extension W3C {
+ 4 | 
+ 5 |     public enum XML {}
+   |                 `- note: 'XML' declared here
+ 6 | }
+ 7 | 
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.Parse.Name.swift:23:52: error: cannot find type 'Failure' in scope
+ 21 | 
+ 22 |     @inlinable
+ 23 |     public func parse(_ input: inout Input) throws(Failure) -> Output {
+    |                                                    `- error: cannot find type 'Failure' in scope
+ 24 |         var bytes: [Byte] = []
+ 25 | 
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.Parse.Name.swift:23:64: error: cannot find type 'Output' in scope
+ 21 | 
+ 22 |     @inlinable
+ 23 |     public func parse(_ input: inout Input) throws(Failure) -> Output {
+    |                                                                `- error: cannot find type 'Output' in scope
+ 24 |         var bytes: [Byte] = []
+ 25 | 
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.Parse.Name.swift:23:38: error: cannot find type 'Input' in scope
+ 21 | 
+ 22 |     @inlinable
+ 23 |     public func parse(_ input: inout Input) throws(Failure) -> Output {
+    |                                      `- error: cannot find type 'Input' in scope
+ 24 |         var bytes: [Byte] = []
+ 25 | 
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.Parse.Name.swift:77:14: error: cannot find type 'Failure' in scope
+ 75 |         bytes: inout [Byte],
+ 76 |         checkStart: Bool
+ 77 |     ) throws(Failure) -> Unicode.Scalar {
+    |              `- error: cannot find type 'Failure' in scope
+ 78 |         guard let first = input.xmlPeek() else {
+ 79 |             throw .unexpectedEndOfInput(expected: "character")
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.Parse.Name.swift:74:24: error: cannot find type 'Input' in scope
+ 72 |     @inlinable
+ 73 |     package func consumeUTF8Scalar(
+ 74 |         _ input: inout Input,
+    |                        `- error: cannot find type 'Input' in scope
+ 75 |         bytes: inout [Byte],
+ 76 |         checkStart: Bool
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.Parse.NonEmptyTextContent.swift:21:51: error: 'Parse' is not a member type of enum 'W3C.W3C.XML'
+19 | 
+20 |     @usableFromInline typealias Output = String
+21 |     @usableFromInline typealias Failure = W3C.XML.Parse.Error
+   |                                                   `- error: 'Parse' is not a member type of enum 'W3C.W3C.XML'
+22 | 
+23 |     @usableFromInline
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.swift:5:17: note: 'XML' declared here
+ 3 | extension W3C {
+ 4 | 
+ 5 |     public enum XML {}
+   |                 `- note: 'XML' declared here
+ 6 | }
+ 7 | 
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.Parse.NonEmptyTextContent.swift:24:45: error: cannot find type 'Failure' in scope
+22 | 
+23 |     @usableFromInline
+24 |     func parse(_ input: inout Input) throws(Failure) -> String {
+   |                                             `- error: cannot find type 'Failure' in scope
+25 |         var result: [Byte] = []
+26 | 
+
+/Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C XML/W3C.XML.Parse.NonEmptyTextContent.swift:24:31: error: cannot find type 'Input' in scope
+22 | 
+23 |     @usableFromInline
+24 |     func parse(_ input: inout Input) throws(Failure) -> String {
+   |                               `- error: cannot find type 'Input' in scope
+25 |         var result: [Byte] = []
+26 | 
+Failed frontend command:
+/Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c /Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C\ XML/Input+Bridging.swift /Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C\ XML/W3C.XML.Attribute.swift /Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C\ XML/W3C.XML.Content.swift /Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C\ XML/W3C.XML.Declaration.Version.swift /Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C\ XML/W3C.XML.Declaration.swift /Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C\ XML/W3C.XML.Doctype.swift /Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C\ XML/W3C.XML.Document.swift /Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C\ XML/W3C.XML.Element.swift /Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C\ XML/W3C.XML.Encode.swift /Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C\ XML/W3C.XML.Encoder.swift /Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C\ XML/W3C.XML.Entity.Declarations.swift /Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C\ XML/W3C.XML.Entity.Expansion.swift /Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C\ XML/W3C.XML.Entity.Limits.swift /Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C\ XML/W3C.XML.Entity.swift -primary-file /Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C\ XML/W3C.XML.Instruction.swift -primary-file /Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C\ XML/W3C.XML.Name.swift -primary-file /Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C\ XML/W3C.XML.Namespace.swift -primary-file /Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C\ XML/W3C.XML.Options.swift -primary-file /Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C\ XML/W3C.XML.Parse.Attribute.swift -primary-file /Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C\ XML/W3C.XML.Parse.CDATASection.swift -primary-file /Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C\ XML/W3C.XML.Parse.CharData.swift -primary-file /Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C\ XML/W3C.XML.Parse.Comment.swift -primary-file /Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C\ XML/W3C.XML.Parse.Doctype.swift -primary-file /Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C\ XML/W3C.XML.Parse.End.swift -primary-file /Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C\ XML/W3C.XML.Parse.Error.swift -primary-file /Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C\ XML/W3C.XML.Parse.MachineElement.swift -primary-file /Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C\ XML/W3C.XML.Parse.Name.swift -primary-file /Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C\ XML/W3C.XML.Parse.NonEmptyTextContent.swift /Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C\ XML/W3C.XML.Parse.ProcessingInstruction.swift /Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C\ XML/W3C.XML.Parse.RecordedTextContent.swift /Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C\ XML/W3C.XML.Parse.Reference.swift /Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C\ XML/W3C.XML.Parse.RequiredWhitespace.swift /Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C\ XML/W3C.XML.Parse.Start.swift /Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C\ XML/W3C.XML.Parse.StartTagOutput.swift /Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C\ XML/W3C.XML.Parse.TextContent.swift /Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C\ XML/W3C.XML.Parse.TextFailure.swift /Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C\ XML/W3C.XML.Parse.Whitespace.swift /Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C\ XML/W3C.XML.Parse.XMLDeclaration.swift /Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C\ XML/W3C.XML.Parse.expectLiteral.swift /Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C\ XML/W3C.XML.parse.swift /Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C\ XML/W3C.XML.swift /Users/runner/work/_temp/w/src/release/.build/checkouts/w3c-xml/Sources/W3C\ XML/exports.swift -supplementary-output-file-map /Users/runner/work/_temp/w/src/release/.build/out/Intermediates.noindex/w3c-xml.build/Debug/W3C\ XML-t.build/Objects-normal/arm64/supplementaryOutputs-399 -target arm64-apple-macos27.0 -disable-cross-import-overlay-search -load-resolved-plugin /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#/Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#SwiftMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /Users/runner/work/_temp/w/src/release/.build/out/Intermediates.noindex/w3c-xml.build/Debug/W3C\ XML-t.build/Objects-normal/arm64/W3C_XML-dependencies-1.json -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -I /Users/runner/work/_temp/w/src/release/.build/out/Products/Debug -Isystem /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/runner/work/_temp/w/src/release/.build/out/Products/Debug/PackageFrameworks -F /Users/runner/work/_temp/w/src/release/.build/out/Products/Debug -F /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -module-cache-path /Users/runner/work/_temp/w/src/release/.build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -color-diagnostics -Xcc -fcolor-diagnostics -enable-testing -g -debug-info-format\=dwarf -dwarf-version\=5 -suppress-warnings -swift-version 6 -Onone -D SWIFT_PACKAGE -D DEBUG -D SWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -D Xcode -serialize-debugging-options -enable-upcoming-feature ExistentialAny -enable-upcoming-feature InternalImportsByDefault -enable-upcoming-feature MemberImportVisibility -enable-upcoming-feature NonisolatedNonsendingByDefault -enable-upcoming-feature InferIsolatedConformances -enable-experimental-feature Lifetimes -enable-experimental-feature DebugDescriptionMacro -strict-memory-safety -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/runner/work/_temp/w/src/release/.build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/runner/work/_temp/w/src -enable-anonymous-context-mangled-names -file-compilation-dir /Users/runner/work/_temp/w/src -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -ivfsstatcache -Xcc /Users/runner/work/_temp/w/src/release/.build/out/SDKStatCaches.noindex/macosx27.3-26C57-a0facfad118c1a7a18f0aad9463f6549008fdbce4333eae4a4cf0161b16a1204.sdkstatcache -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -Xcc -I/Users/runner/work/_temp/w/src/release/.build/out/Products/Debug/include -Xcc -I/Users/runner/work/_temp/w/src/release/.build/out/Intermediates.noindex/w3c-xml.build/Debug/W3C\ XML-t.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/_temp/w/src/release/.build/out/Intermediates.noindex/w3c-xml.build/Debug/W3C\ XML-t.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/_temp/w/src/release/.build/out/Intermediates.noindex/w3c-xml.build/Debug/W3C\ XML-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -no-auto-bridging-header-chaining -module-name W3C_XML -package-name w3c_xml -const-gather-protocols-file /Users/runner/work/_temp/w/src/release/.build/out/Intermediates.noindex/w3c-xml.build/Debug/W3C\ XML-t.build/Objects-normal/arm64/W3C\ XML_const_extract_protocols.json -disable-clang-spi -clang-target arm64-apple-macos27.3 -target-sdk-version 27.3 -target-sdk-name macosx27.3 -in-process-plugin-server-path /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -parse-as-library -o /Users/runner/work/_temp/w/src/release/.build/out/Intermediates.noindex/w3c-xml.build/Debug/W3C\ XML-t.build/Objects-normal/arm64/W3C.XML.Instruction.o -o /Users/runner/work/_temp/w/src/release/.build/out/Intermediates.noindex/w3c-xml.build/Debug/W3C\ XML-t.build/Objects-normal/arm64/W3C.XML.Name.o -o /Users/runner/work/_temp/w/src/release/.build/out/Intermediates.noindex/w3c-xml.build/Debug/W3C\ XML-t.build/Objects-normal/arm64/W3C.XML.Namespace.o -o /Users/runner/work/_temp/w/src/release/.build/out/Intermediates.noindex/w3c-xml.build/Debug/W3C\ XML-t.build/Objects-normal/arm64/W3C.XML.Options.o -o /Users/runner/work/_temp/w/src/release/.build/out/Intermediates.noindex/w3c-xml.build/Debug/W3C\ XML-t.build/Objects-normal/arm64/W3C.XML.Parse.Attribute.o -o /Users/runner/work/_temp/w/src/release/.build/out/Intermediates.noindex/w3c-xml.build/Debug/W3C\ XML-t.build/Objects-normal/arm64/W3C.XML.Parse.CDATASection.o -o /Users/runner/work/_temp/w/src/release/.build/out/Intermediates.noindex/w3c-xml.build/Debug/W3C\ XML-t.build/Objects-normal/arm64/W3C.XML.Parse.CharData.o -o /Users/runner/work/_temp/w/src/release/.build/out/Intermediates.noindex/w3c-xml.build/Debug/W3C\ XML-t.build/Objects-normal/arm64/W3C.XML.Parse.Comment.o -o /Users/runner/work/_temp/w/src/release/.build/out/Intermediates.noindex/w3c-xml.build/Debug/W3C\ XML-t.build/Objects-normal/arm64/W3C.XML.Parse.Doctype.o -o /Users/runner/work/_temp/w/src/release/.build/out/Intermediates.noindex/w3c-xml.build/Debug/W3C\ XML-t.build/Objects-normal/arm64/W3C.XML.Parse.End.o -o /Users/runner/work/_temp/w/src/release/.build/out/Intermediates.noindex/w3c-xml.build/Debug/W3C\ XML-t.build/Objects-normal/arm64/W3C.XML.Parse.Error.o -o /Users/runner/work/_temp/w/src/release/.build/out/Intermediates.noindex/w3c-xml.build/Debug/W3C\ XML-t.build/Objects-normal/arm64/W3C.XML.Parse.MachineElement.o -o /Users/runner/work/_temp/w/src/release/.build/out/Intermediates.noindex/w3c-xml.build/Debug/W3C\ XML-t.build/Objects-normal/arm64/W3C.XML.Parse.Name.o -o /Users/runner/work/_temp/w/src/release/.build/out/Intermediates.noindex/w3c-xml.build/Debug/W3C\ XML-t.build/Objects-normal/arm64/W3C.XML.Parse.NonEmptyTextContent.o -debug-module-path /Users/runner/work/_temp/w/src/release/.build/out/Intermediates.noindex/w3c-xml.build/Debug/W3C\ XML-t.build/Objects-normal/arm64/W3C_XML.swiftmodule -index-unit-output-path /w3c-xml.build/Debug/W3C\ XML-t.build/Objects-normal/arm64/W3C.XML.Instruction.o -index-unit-output-path /w3c-xml.build/Debug/W3C\ XML-t.build/Objects-normal/arm64/W3C.XML.Name.o -index-unit-output-path /w3c-xml.build/Debug/W3C\ XML-t.build/Objects-normal/arm64/W3C.XML.Namespace.o -index-unit-output-path /w3c-xml.build/Debug/W3C\ XML-t.build/Objects-normal/arm64/W3C.XML.Options.o -index-unit-output-path /w3c-xml.build/Debug/W3C\ XML-t.build/Objects-normal/arm64/W3C.XML.Parse.Attribute.o -index-unit-output-path /w3c-xml.build/Debug/W3C\ XML-t.build/Objects-normal/arm64/W3C.XML.Parse.CDATASection.o -index-unit-output-path /w3c-xml.build/Debug/W3C\ XML-t.build/Objects-normal/arm64/W3C.XML.Parse.CharData.o -index-unit-output-path /w3c-xml.build/Debug/W3C\ XML-t.build/Objects-normal/arm64/W3C.XML.Parse.Comment.o -index-unit-output-path /w3c-xml.build/Debug/W3C\ XML-t.build/Objects-normal/arm64/W3C.XML.Parse.Doctype.o -index-unit-output-path /w3c-xml.build/Debug/W3C\ XML-t.build/Objects-normal/arm64/W3C.XML.Parse.End.o -index-unit-output-path /w3c-xml.build/Debug/W3C\ XML-t.build/Objects-normal/arm64/W3C.XML.Parse.Error.o -index-unit-output-path /w3c-xml.build/Debug/W3C\ XML-t.build/Objects-normal/arm64/W3C.XML.Parse.MachineElement.o -index-unit-output-path /w3c-xml.build/Debug/W3C\ XML-t.build/Objects-normal/arm64/W3C.XML.Parse.Name.o -index-unit-output-path /w3c-xml.build/Debug/W3C\ XML-t.build/Objects-normal/arm64/W3C.XML.Parse.NonEmptyTextContent.o -index-store-path /Users/runner/work/_temp/w/src/release/.build/out -index-system-modules
+[6609 / 7653] POSIX Loader
+error: Build failed
+error: fatalError
