@@ -1,7 +1,8 @@
 name: census
 
-# census's reader. rule.codes holds a database of facts about every public repository of rule-codes and reads no
-# repository itself. This workflow reads them: it compares the pushed head of every repository with the head
+# census's reader. rule.codes holds a database of facts about every public repository of the organizations it names in
+# its answer (rule-codes, rule-forks, rule-interfaces and rule-works) and reads no repository itself. This workflow
+# reads them: it compares the pushed head of every repository with the head
 # rule.codes holds, reads the repositories that differ with `census read` (rule-codes/census, built from its main),
 # and posts each document to rule.codes, which stores it as a run. rule.codes starts it after every push and on a
 # timer. One run at a time for each kind of start: a start that waits is as good as any later start of its kind, because each
@@ -19,11 +20,16 @@ on:
         description: A fork (owner/name) to compare with its upstream's newest tag now, also when it matches that tag.
         type: string
         default: ""
+      at:
+        description: Read one fork alone at its baseline (owner/name@commit, the whole id), kept beside its head. State the baseline first.
+        type: string
+        default: ""
 
+# A reading at a named commit has a group of its own, so that it replaces no start that waits and none replaces it.
 # A full reading (all=true) has its own group, so that a start that reads only what moved never replaces a full
 # reading that waits. A waiting full reading is replaced only by another full reading, which reads the same.
 concurrency:
-  group: ${{ inputs.all && 'census-all' || 'census' }}
+  group: ${{ inputs.at != '' && format('census-{0}', inputs.at) || inputs.all && 'census-all' || 'census' }}
   cancel-in-progress: false
 
 # Every step stops on the first command that fails, also inside a pipeline.
@@ -57,8 +63,35 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: rule codes sweep expiry --secret FORKS_ISSUE_TOKEN --expires "$FORKS_ISSUE_TOKEN_EXPIRES"
 
+  # One repository at the commit `at` names. It says nothing of any head, so no other job follows it.
+  named:
+    name: Read a named commit
+    if: inputs.at != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Take the census command
+        uses: ./.github/actions/census
+        with:
+          image: ${{ env.SWIFT_IMAGE }}
+      - name: Read it
+        env:
+          AT: ${{ inputs.at }}
+        run: |
+          docker run --rm -e AT -v "$PWD:/w" -w /w "$SWIFT_IMAGE" bash -ec '
+            apt-get update -qq && apt-get install -y -qq libsqlite3-dev > /dev/null
+            out/census read --cache work/cache --at "$AT" --out work/documents --scratch work/scratch --jobs 4
+            # The container writes as root, and the next step reads as the runner.
+            chmod -R a+rX work/documents'
+      - name: Send the document
+        env:
+          CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
+        run: out/census post --kind reading --census "$CENSUS" work/documents/
+
   read:
     name: Read what moved
+    if: inputs.at == ''
     runs-on: ubuntu-latest
     timeout-minutes: 90
     outputs:
@@ -68,14 +101,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Take rule
         uses: rule-codes/.github/.github/actions/rule@main
+      # Its answer names the heads it holds and, from its next release, the organizations it reads.
+      - name: Ask rule.codes what it holds
+        run: curl -fsS --create-dirs --retry 5 --retry-all-errors -m 60 -o work/held.json "$CENSUS"
       # The head and the one line GitHub shows of each repository; the reader keeps the line with what it reads.
       - name: Read every pushed head
         env:
           GH_TOKEN: ${{ github.token }}
         run: tool/rule codes sweep heads --into work/heads.json
-      - name: Ask rule.codes what it holds
-        if: ${{ !inputs.all }}
-        run: curl -fsS --retry 5 --retry-all-errors -m 60 -o work/held.json "$CENSUS"
       # The same comparison `census read` makes, here only to end a run in which nothing differs before the tool is
       # fetched; the names (owner/name) are for the start of server-static.
       - name: Compare the heads with what rule.codes holds
@@ -112,6 +145,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Take rule
         uses: rule-codes/.github/.github/actions/rule@main
+      - name: Ask rule.codes what it holds
+        run: curl -fsS --create-dirs --retry 5 --retry-all-errors -m 60 -o work/held.json "$CENSUS"
       - name: Read every pushed head
         env:
           GH_TOKEN: ${{ github.token }}
