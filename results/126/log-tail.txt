@@ -1,0 +1,399 @@
+  1 | import Point
+    |        `- error: no such module 'Point'
+  2 | 
+  3 | let invalid = Point<3, Int>([1, 2])
+  
+↳ run.output.contains(expected) → false
+↳   run.output → "/Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidFixedComponentCount.swift:1:8: error: no such module 'Point'
+    1 | import Point
+      |        `- error: no such module 'Point'
+    2 | 
+    3 | let invalid = Point<3, Int>([1, 2])
+    "
+↳   expected → "expected '3' elements in inline array literal, but got '2'"
+✘ Test "The compiler enforces domain and dimension boundaries" recorded an issue at Compiler boundary Tests.swift:80:13: Expectation failed: run.resolved
+↳ InvalidNamedAxisDimension.swift:
+  /Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidNamedAxisDimension.swift:1:8: error: no such module 'Point'
+  1 | import Point
+    |        `- error: no such module 'Point'
+  2 | 
+  3 | let point = Point(x: 1, y: 2)
+  
+↳ run.resolved → false
+↳   run → Run(status: 1, signalled: false, output: "/Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidNamedAxisDimension.swift:1:8: error: no such module \'Point\'\n1 | import Point\n  |        `- error: no such module \'Point\'\n2 | \n3 | let point = Point(x: 1, y: 2)\n")
+↳     status → 1
+↳     signalled → false
+↳     output → "/Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidNamedAxisDimension.swift:1:8: error: no such module 'Point'
+      1 | import Point
+        |        `- error: no such module 'Point'
+      2 | 
+      3 | let point = Point(x: 1, y: 2)
+      "
+↳   resolved → false
+✘ Test "The compiler enforces domain and dimension boundaries" recorded an issue at Compiler boundary Tests.swift:81:13: Expectation failed: run.output.contains(expected)
+↳ InvalidNamedAxisDimension.swift:
+  /Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidNamedAxisDimension.swift:1:8: error: no such module 'Point'
+  1 | import Point
+    |        `- error: no such module 'Point'
+  2 | 
+  3 | let point = Point(x: 1, y: 2)
+  
+↳ run.output.contains(expected) → false
+↳   run.output → "/Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidNamedAxisDimension.swift:1:8: error: no such module 'Point'
+    1 | import Point
+      |        `- error: no such module 'Point'
+    2 | 
+    3 | let point = Point(x: 1, y: 2)
+    "
+↳   expected → "property 'z' requires the types '2' and '3' be equivalent"
+✘ Test "The compiler enforces domain and dimension boundaries" recorded an issue at Compiler boundary Tests.swift:80:13: Expectation failed: run.resolved
+↳ InvalidPointAddition.swift:
+  /Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidPointAddition.swift:1:8: error: no such module 'Point'
+  1 | import Point
+    |        `- error: no such module 'Point'
+  2 | import Vector
+  3 | 
+  
+↳ run.resolved → false
+↳   run → Run(status: 1, signalled: false, output: "/Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidPointAddition.swift:1:8: error: no such module \'Point\'\n1 | import Point\n  |        `- error: no such module \'Point\'\n2 | import Vector\n3 | \n")
+↳     status → 1
+↳     signalled → false
+↳     output → "/Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidPointAddition.swift:1:8: error: no such module 'Point'
+      1 | import Point
+        |        `- error: no such module 'Point'
+      2 | import Vector
+      3 | 
+      "
+↳   resolved → false
+✘ Test "The compiler enforces domain and dimension boundaries" recorded an issue at Compiler boundary Tests.swift:81:13: Expectation failed: run.output.contains(expected)
+↳ InvalidPointAddition.swift:
+  /Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidPointAddition.swift:1:8: error: no such module 'Point'
+  1 | import Point
+    |        `- error: no such module 'Point'
+  2 | import Vector
+  3 | 
+  
+↳ run.output.contains(expected) → false
+↳   run.output → "/Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidPointAddition.swift:1:8: error: no such module 'Point'
+    1 | import Point
+      |        `- error: no such module 'Point'
+    2 | import Vector
+    3 | 
+    "
+↳   expected → "binary operator '+' cannot be applied to two 'Point<2, Int>' operands"
+✘ Test "The compiler enforces domain and dimension boundaries" recorded an issue at Compiler boundary Tests.swift:80:13: Expectation failed: run.resolved
+↳ InvalidPointDomain.swift:
+  /Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidPointDomain.swift:1:8: error: no such module 'Point'
+  1 | import Point
+    |        `- error: no such module 'Point'
+  2 | import Tagged
+  3 | import Vector
+  
+↳ run.resolved → false
+↳   run → Run(status: 1, signalled: false, output: "/Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidPointDomain.swift:1:8: error: no such module \'Point\'\n1 | import Point\n  |        `- error: no such module \'Point\'\n2 | import Tagged\n3 | import Vector\n")
+↳     status → 1
+↳     signalled → false
+↳     output → "/Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidPointDomain.swift:1:8: error: no such module 'Point'
+      1 | import Point
+        |        `- error: no such module 'Point'
+      2 | import Tagged
+      3 | import Vector
+      "
+↳   resolved → false
+✘ Test "The compiler enforces domain and dimension boundaries" recorded an issue at Compiler boundary Tests.swift:81:13: Expectation failed: run.output.contains(expected)
+↳ InvalidPointDomain.swift:
+  /Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidPointDomain.swift:1:8: error: no such module 'Point'
+  1 | import Point
+    |        `- error: no such module 'Point'
+  2 | import Tagged
+  3 | import Vector
+  
+↳ run.output.contains(expected) → false
+↳   run.output → "/Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidPointDomain.swift:1:8: error: no such module 'Point'
+    1 | import Point
+      |        `- error: no such module 'Point'
+    2 | import Tagged
+    3 | import Vector
+    "
+↳   expected → "cannot assign value of type 'Tagged<UInt8, Point<2, Int>>' to type 'Tagged<UInt16, Point<2, Int>>'"
+✘ Test "The compiler enforces domain and dimension boundaries" recorded an issue at Compiler boundary Tests.swift:80:13: Expectation failed: run.resolved
+↳ InvalidPointOrdering.swift:
+  /Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidPointOrdering.swift:1:8: error: no such module 'Point'
+  1 | import Point
+    |        `- error: no such module 'Point'
+  2 | import Vector
+  3 | 
+  
+↳ run.resolved → false
+↳   run → Run(status: 1, signalled: false, output: "/Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidPointOrdering.swift:1:8: error: no such module \'Point\'\n1 | import Point\n  |        `- error: no such module \'Point\'\n2 | import Vector\n3 | \n")
+↳     status → 1
+↳     signalled → false
+↳     output → "/Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidPointOrdering.swift:1:8: error: no such module 'Point'
+      1 | import Point
+        |        `- error: no such module 'Point'
+      2 | import Vector
+      3 | 
+      "
+↳   resolved → false
+✘ Test "The compiler enforces domain and dimension boundaries" recorded an issue at Compiler boundary Tests.swift:81:13: Expectation failed: run.output.contains(expected)
+↳ InvalidPointOrdering.swift:
+  /Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidPointOrdering.swift:1:8: error: no such module 'Point'
+  1 | import Point
+    |        `- error: no such module 'Point'
+  2 | import Vector
+  3 | 
+  
+↳ run.output.contains(expected) → false
+↳   run.output → "/Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidPointOrdering.swift:1:8: error: no such module 'Point'
+    1 | import Point
+      |        `- error: no such module 'Point'
+    2 | import Vector
+    3 | 
+    "
+↳   expected → "global function 'ordered' requires that 'Point<2, Int>' conform to 'Comparable'"
+✘ Test "The compiler enforces domain and dimension boundaries" recorded an issue at Compiler boundary Tests.swift:80:13: Expectation failed: run.resolved
+↳ InvalidPointOrigin.swift:
+  /Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidPointOrigin.swift:1:8: error: no such module 'Point'
+  1 | import Point
+    |        `- error: no such module 'Point'
+  2 | import Vector
+  3 | 
+  
+↳ run.resolved → false
+↳   run → Run(status: 1, signalled: false, output: "/Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidPointOrigin.swift:1:8: error: no such module \'Point\'\n1 | import Point\n  |        `- error: no such module \'Point\'\n2 | import Vector\n3 | \n")
+↳     status → 1
+↳     signalled → false
+↳     output → "/Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidPointOrigin.swift:1:8: error: no such module 'Point'
+      1 | import Point
+        |        `- error: no such module 'Point'
+      2 | import Vector
+      3 | 
+      "
+↳   resolved → false
+✘ Test "The compiler enforces domain and dimension boundaries" recorded an issue at Compiler boundary Tests.swift:81:13: Expectation failed: run.output.contains(expected)
+↳ InvalidPointOrigin.swift:
+  /Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidPointOrigin.swift:1:8: error: no such module 'Point'
+  1 | import Point
+    |        `- error: no such module 'Point'
+  2 | import Vector
+  3 | 
+  
+↳ run.output.contains(expected) → false
+↳   run.output → "/Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidPointOrigin.swift:1:8: error: no such module 'Point'
+    1 | import Point
+      |        `- error: no such module 'Point'
+    2 | import Vector
+    3 | 
+    "
+↳   expected → "type 'Point<3, Int>' has no member 'origin'"
+✘ Test "The compiler enforces domain and dimension boundaries" recorded an issue at Compiler boundary Tests.swift:80:13: Expectation failed: run.resolved
+↳ InvalidPointScaling.swift:
+  /Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidPointScaling.swift:1:8: error: no such module 'Point'
+  1 | import Point
+    |        `- error: no such module 'Point'
+  2 | import Vector
+  3 | 
+  
+↳ run.resolved → false
+↳   run → Run(status: 1, signalled: false, output: "/Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidPointScaling.swift:1:8: error: no such module \'Point\'\n1 | import Point\n  |        `- error: no such module \'Point\'\n2 | import Vector\n3 | \n")
+↳     status → 1
+↳     signalled → false
+↳     output → "/Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidPointScaling.swift:1:8: error: no such module 'Point'
+      1 | import Point
+        |        `- error: no such module 'Point'
+      2 | import Vector
+      3 | 
+      "
+↳   resolved → false
+✘ Test "The compiler enforces domain and dimension boundaries" recorded an issue at Compiler boundary Tests.swift:81:13: Expectation failed: run.output.contains(expected)
+↳ InvalidPointScaling.swift:
+  /Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidPointScaling.swift:1:8: error: no such module 'Point'
+  1 | import Point
+    |        `- error: no such module 'Point'
+  2 | import Vector
+  3 | 
+  
+↳ run.output.contains(expected) → false
+↳   run.output → "/Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidPointScaling.swift:1:8: error: no such module 'Point'
+    1 | import Point
+      |        `- error: no such module 'Point'
+    2 | import Vector
+    3 | 
+    "
+↳   expected → "binary operator '*' cannot be applied to operands of type 'Point<2, Int>' and 'Int'"
+✘ Test "The compiler enforces domain and dimension boundaries" failed after 10.930 seconds with 21 issues.
+✘ Test run with 11 tests in 0 suites failed after 10.932 seconds with 21 issues.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Clock.Interposed Tests" started.
+◇ Test "the clock never runs backwards, counts whole nanoseconds, and a refused advance moves nothing" started.
+◇ Test "many sleeps at one deadline wake in the order they began, and a deadline already reached returns at once" started.
+◇ Test "a second handle is a handle on the same clock" started.
+◇ Test "without the library in the process there is no clock, and nothing is frozen" started.
+◇ Test "without the library there is no clock to sleep on" started.
+◇ Test "a cancelled sleep throws at once, moves nothing and is never woken" started.
+◇ Test "a library loaded after launch is refused as unhooked, and nothing is frozen" started.
+◇ Test "a sleep wakes only when the clock is advanced to it, earliest first, and never by the wall clock" started.
+◇ Test "until the clock is frozen the machine's clock runs through and it cannot be moved, and once frozen the four readings stand still while the wall clock runs" started.
+◇ Test "advancing moves all four readings by exactly the time advanced, and they hold there" started.
+✔ Test "a second handle is a handle on the same clock" passed after 2.309 seconds.
+✔ Test "without the library there is no clock to sleep on" passed after 2.309 seconds.
+✔ Test "the clock never runs backwards, counts whole nanoseconds, and a refused advance moves nothing" passed after 2.309 seconds.
+✔ Test "many sleeps at one deadline wake in the order they began, and a deadline already reached returns at once" passed after 2.309 seconds.
+✔ Test "a library loaded after launch is refused as unhooked, and nothing is frozen" passed after 2.309 seconds.
+✔ Test "a sleep wakes only when the clock is advanced to it, earliest first, and never by the wall clock" passed after 2.309 seconds.
+✔ Test "until the clock is frozen the machine's clock runs through and it cannot be moved, and once frozen the four readings stand still while the wall clock runs" passed after 2.309 seconds.
+✔ Test "without the library in the process there is no clock, and nothing is frozen" passed after 2.310 seconds.
+✔ Test "a cancelled sleep throws at once, moves nothing and is never woken" passed after 2.359 seconds.
+✔ Test "advancing moves all four readings by exactly the time advanced, and they hold there" passed after 2.612 seconds.
+✔ Suite "Clock.Interposed Tests" passed after 2.613 seconds.
+✔ Test run with 10 tests in 1 suite passed after 2.613 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Wall Tests" started.
+◇ Suite "Clock Tests" started.
+◇ Suite "Values Tests" started.
+◇ Test "test now is fixed" started.
+◇ Test "live suspending clock sleeps and the test one is immediate" started.
+◇ Test "an override fixes now" started.
+◇ Test "live now reads the system wall clock" started.
+◇ Suite Unit started.
+◇ Suite Integration started.
+◇ Suite "Edge Case" started.
+◇ Test "An overriding suspending clock receives the sleeps, and the continuous clock does not" started.
+◇ Test "The default continuous clock sleeps" started.
+◇ Test "An overriding clock receives the sleeps" started.
+◇ Test "Live, each key is the system's own clock of its name" started.
+◇ Test "test mode resolves the continuous clock to an immediate clock" started.
+◇ Test "a dependency read through a closure sees the override" started.
+◇ Test "withDependencies overrides the clock for the operation scope" started.
+◇ Test "test mode resolves the clock to an immediate clock" started.
+◇ Test "a sleeper suspended on the key's clock resumes when the test clock runs" started.
+◇ Test "sleeping for a zero duration returns immediately" started.
+◇ Test "the dependency trait overrides the clock for a test" started.
+✔ Test "live now reads the system wall clock" passed after 0.001 seconds.
+✔ Test "an override fixes now" passed after 0.001 seconds.
+✔ Test "test now is fixed" passed after 0.001 seconds.
+✔ Test "The default continuous clock sleeps" passed after 0.001 seconds.
+✔ Test "An overriding clock receives the sleeps" passed after 0.001 seconds.
+✔ Test "An overriding suspending clock receives the sleeps, and the continuous clock does not" passed after 0.001 seconds.
+✔ Test "Live, each key is the system's own clock of its name" passed after 0.001 seconds.
+✔ Test "test mode resolves the continuous clock to an immediate clock" passed after 0.001 seconds.
+✔ Test "test mode resolves the clock to an immediate clock" passed after 0.001 seconds.
+✔ Test "a dependency read through a closure sees the override" passed after 0.001 seconds.
+✔ Test "the dependency trait overrides the clock for a test" passed after 0.001 seconds.
+✔ Suite "Clock Tests" passed after 0.001 seconds.
+✔ Test "live suspending clock sleeps and the test one is immediate" passed after 0.001 seconds.
+✔ Test "sleeping for a zero duration returns immediately" passed after 0.001 seconds.
+✔ Suite "Wall Tests" passed after 0.001 seconds.
+✔ Suite "Edge Case" passed after 0.001 seconds.
+✔ Test "withDependencies overrides the clock for the operation scope" passed after 0.001 seconds.
+✔ Suite Unit passed after 0.001 seconds.
+✔ Test "a sleeper suspended on the key's clock resumes when the test clock runs" passed after 0.001 seconds.
+✔ Suite Integration passed after 0.001 seconds.
+✔ Suite "Values Tests" passed after 0.001 seconds.
+✔ Test run with 15 tests in 6 suites passed after 0.002 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Clock.Test Tests" started.
+◇ Suite "Clock.Immediate Tests" started.
+◇ Suite "Clock.Nonsending.within Tests" started.
+◇ Suite "Clock.Any Tests" started.
+◇ Suite "Clock.Nonsending Tests" started.
+◇ Suite "Clock.Hosted Tests" started.
+◇ Suite "Clock.Test.Suspensions Tests" started.
+◇ Suite "Clock.Test.Timeline Tests" started.
+◇ Suite "Clock.Immediate" started.
+◇ Suite "Clock.Test" started.
+◇ Suite Test started.
+◇ Suite "Clock.Test.Suspensions" started.
+◇ Suite "Clock.Test.Timeline" started.
+◇ Test "a deadline that has passed starts the work cancelled" started.
+◇ Test "work that ignores cancellation delays the return until it has stopped" started.
+◇ Test "work that ends first gives its value, and no sleep stays behind" started.
+◇ Test "at the deadline the work is cancelled, and it has stopped when the scope returns" started.
+◇ Test "a cancelled caller cancels the work, and that is not an expiry" started.
+◇ Test "without a deadline the work runs in the caller's own task" started.
+◇ Test "a failure before the deadline stays the work's own" started.
+◇ Test "an instant is before every later one, and not before itself" started.
+◇ Test "a pass that says more waits is followed at once, and any other after the interval" started.
+◇ Test "the work sees the caller's task-local values" started.
+◇ Test "a cancelled task makes no pass" started.
+◇ Test "the resolution is that of the wrapped clock, and zero when it states none" started.
+◇ Test "a fresh clock reports the instant it was created with" started.
+◇ Test "sleeping until a deadline adopts that deadline as now" started.
+◇ Test "sleeping for an earlier deadline never moves now backwards" started.
+◇ Test "advancing runs each woken sleeper on its actor until it sleeps again" started.
+◇ Test "a sleep until now returns at once" started.
+◇ Test "sleep(until:tolerance:) through some Clock.Nonsending wakes on the caller's actor" started.
+◇ Test "sleep(until:tolerance:) captures the caller's isolation" started.
+◇ Test "a deadline that has passed returns without a timer" started.
+◇ Test "a wait decides from now whether it returns at once, and waits at or before now when it does not" started.
+◇ Test "a cancelled wait is withdrawn and throws" started.
+◇ Test "a cancelled sleep throws once its timer fires" started.
+◇ Test "a sleep asks the host for a timer of the remaining time and wakes when it fires" started.
+◇ Test "an advance wakes the sleeps of any instant in deadline order, each on its actor" started.
+◇ Test "advancing takes the earliest deadline first and equal deadlines by place" started.
+◇ Test "removing withdraws the element and moves nothing" started.
+◇ Test "advancing with nothing due moves now to the target and keeps what is later" started.
+◇ Test "now follows the host's elapsed time" started.
+◇ Test "an element inserted at a reserved place keeps that place in line" started.
+◇ Test "now never moves backwards" started.
+◇ Test "inserting at a place replaces what waited there" started.
+◇ Test case passing 1 argument reach → .direct to "advancing runs each woken sleeper on its actor until it sleeps again" started.
+◇ Test case passing 1 argument reach → .existential to "advancing runs each woken sleeper on its actor until it sleeps again" started.
+◇ Test case passing 1 argument reach → .erased to "advancing runs each woken sleeper on its actor until it sleeps again" started.
+◇ Test case passing 1 argument reach → .direct to "sleep(until:tolerance:) through some Clock.Nonsending wakes on the caller's actor" started.
+◇ Test case passing 1 argument reach → .existential to "sleep(until:tolerance:) through some Clock.Nonsending wakes on the caller's actor" started.
+◇ Test case passing 1 argument reach → .erased to "sleep(until:tolerance:) through some Clock.Nonsending wakes on the caller's actor" started.
+✔ Test "advancing takes the earliest deadline first and equal deadlines by place" passed after 0.001 seconds.
+✔ Test "advancing with nothing due moves now to the target and keeps what is later" passed after 0.001 seconds.
+✔ Test "an element inserted at a reserved place keeps that place in line" passed after 0.001 seconds.
+✔ Test "now never moves backwards" passed after 0.001 seconds.
+✔ Test "inserting at a place replaces what waited there" passed after 0.001 seconds.
+✔ Test "removing withdraws the element and moves nothing" passed after 0.001 seconds.
+✔ Test "an instant is before every later one, and not before itself" passed after 0.001 seconds.
+✔ Test "the resolution is that of the wrapped clock, and zero when it states none" passed after 0.001 seconds.
+✔ Test "a fresh clock reports the instant it was created with" passed after 0.001 seconds.
+✔ Test "sleeping until a deadline adopts that deadline as now" passed after 0.001 seconds.
+✔ Test "a deadline that has passed returns without a timer" passed after 0.001 seconds.
+✔ Test "sleeping for an earlier deadline never moves now backwards" passed after 0.001 seconds.
+✔ Test "a cancelled task makes no pass" passed after 0.001 seconds.
+✔ Test "now follows the host's elapsed time" passed after 0.001 seconds.
+✔ Test "without a deadline the work runs in the caller's own task" passed after 0.001 seconds.
+✔ Suite "Clock.Any Tests" passed after 0.001 seconds.
+✔ Suite "Clock.Test.Timeline" passed after 0.001 seconds.
+✔ Suite "Clock.Immediate" passed after 0.001 seconds.
+✔ Suite "Clock.Test.Timeline Tests" passed after 0.002 seconds.
+✔ Suite "Clock.Immediate Tests" passed after 0.002 seconds.
+✔ Test "a sleep until now returns at once" passed after 0.001 seconds.
+✔ Test "a wait decides from now whether it returns at once, and waits at or before now when it does not" passed after 0.001 seconds.
+✔ Test "a deadline that has passed starts the work cancelled" passed after 0.002 seconds.
+✔ Test "a sleep asks the host for a timer of the remaining time and wakes when it fires" passed after 0.002 seconds.
+✔ Test "a cancelled sleep throws once its timer fires" passed after 0.002 seconds.
+✔ Test "a pass that says more waits is followed at once, and any other after the interval" passed after 0.002 seconds.
+✔ Suite Test passed after 0.002 seconds.
+✔ Suite "Clock.Nonsending Tests" passed after 0.002 seconds.
+✔ Suite "Clock.Hosted Tests" passed after 0.002 seconds.
+✔ Test "work that ignores cancellation delays the return until it has stopped" passed after 0.002 seconds.
+✔ Test "a cancelled wait is withdrawn and throws" passed after 0.002 seconds.
+✔ Test "a cancelled caller cancels the work, and that is not an expiry" passed after 0.002 seconds.
+✔ Test "work that ends first gives its value, and no sleep stays behind" passed after 0.002 seconds.
+✔ Test "the work sees the caller's task-local values" passed after 0.003 seconds.
+✔ Test "at the deadline the work is cancelled, and it has stopped when the scope returns" passed after 0.003 seconds.
+✔ Test "a failure before the deadline stays the work's own" passed after 0.003 seconds.
+✔ Suite "Clock.Nonsending.within Tests" passed after 0.003 seconds.
+✔ Test "an advance wakes the sleeps of any instant in deadline order, each on its actor" passed after 0.003 seconds.
+✔ Suite "Clock.Test.Suspensions" passed after 0.003 seconds.
+✔ Suite "Clock.Test.Suspensions Tests" passed after 0.004 seconds.
+✔ Test "advancing runs each woken sleeper on its actor until it sleeps again" with 3 test cases passed after 0.038 seconds.
+✔ Test "sleep(until:tolerance:) through some Clock.Nonsending wakes on the caller's actor" with 3 test cases passed after 0.048 seconds.
+✔ Test "sleep(until:tolerance:) captures the caller's isolation" passed after 0.065 seconds.
+✔ Suite "Clock.Test" passed after 0.065 seconds.
+✔ Suite "Clock.Test Tests" passed after 0.065 seconds.
+✔ Test run with 32 tests in 13 suites passed after 0.066 seconds.
+Note: Some test targets reported failures:
+  - Clock Tests (Swift Testing)

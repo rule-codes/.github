@@ -1,0 +1,90 @@
+===== SUMMARY (pkg rule-codes/clock, exit 1) =====
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+rule-codes/clock 9ec9f27
+✔ Test run with 10 tests in 1 suite passed after 2.613 seconds.
+✔ Test run with 15 tests in 6 suites passed after 0.002 seconds.
+✔ Test run with 32 tests in 13 suites passed after 0.066 seconds.
+✔ Test run with 7 tests in 3 suites passed after 13.077 seconds.
+✘ Test "The compiler enforces domain and dimension boundaries" failed after 10.930 seconds with 21 issues.
+✘ Test "The compiler enforces domain and dimension boundaries" recorded an issue at Compiler boundary Tests.swift:70:13: Expectation failed: run.succeeded
+✘ Test "The compiler enforces domain and dimension boundaries" recorded an issue at Compiler boundary Tests.swift:80:13: Expectation failed: run.resolved
+✘ Test "The compiler enforces domain and dimension boundaries" recorded an issue at Compiler boundary Tests.swift:81:13: Expectation failed: run.output.contains(expected)
+✘ Test run with 11 tests in 0 suites failed after 10.932 seconds with 21 issues.
+----- failed expectations -----
+✘ Test "The compiler enforces domain and dimension boundaries" recorded an issue at Compiler boundary Tests.swift:70:13: Expectation failed: run.succeeded
+↳ Valid client Valid.swift failed:
+  /Users/runner/work/_temp/w/src/clock/Tests/Typechecking/Valid.swift:3:8: error: no such module 'Displacement'
+   1 | import Clock
+   2 | import Coordinate
+✘ Test "The compiler enforces domain and dimension boundaries" recorded an issue at Compiler boundary Tests.swift:70:13: Expectation failed: run.succeeded
+↳ Valid client ValidDisplacementImport.swift failed:
+  /Users/runner/work/_temp/w/src/clock/Tests/Typechecking/ValidDisplacementImport.swift:1:8: error: no such module 'Displacement'
+  1 | import Displacement
+    |        `- error: no such module 'Displacement'
+✘ Test "The compiler enforces domain and dimension boundaries" recorded an issue at Compiler boundary Tests.swift:70:13: Expectation failed: run.succeeded
+↳ Valid client ValidPointImport.swift failed:
+  /Users/runner/work/_temp/w/src/clock/Tests/Typechecking/ValidPointImport.swift:1:8: error: no such module 'Point'
+  1 | import Point
+    |        `- error: no such module 'Point'
+✘ Test "The compiler enforces domain and dimension boundaries" recorded an issue at Compiler boundary Tests.swift:80:13: Expectation failed: run.resolved
+↳ InvalidCartesianScalar.swift:
+  /Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidCartesianScalar.swift:1:8: error: no such module 'Point'
+  1 | import Point
+    |        `- error: no such module 'Point'
+✘ Test "The compiler enforces domain and dimension boundaries" recorded an issue at Compiler boundary Tests.swift:81:13: Expectation failed: run.output.contains(expected)
+↳ InvalidCartesianScalar.swift:
+  /Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidCartesianScalar.swift:1:8: error: no such module 'Point'
+  1 | import Point
+    |        `- error: no such module 'Point'
+✘ Test "The compiler enforces domain and dimension boundaries" recorded an issue at Compiler boundary Tests.swift:80:13: Expectation failed: run.resolved
+↳ InvalidDisplacementDimension.swift:
+  /Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidDisplacementDimension.swift:1:8: error: no such module 'Displacement'
+  1 | import Displacement
+    |        `- error: no such module 'Displacement'
+✘ Test "The compiler enforces domain and dimension boundaries" recorded an issue at Compiler boundary Tests.swift:81:13: Expectation failed: run.output.contains(expected)
+↳ InvalidDisplacementDimension.swift:
+  /Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidDisplacementDimension.swift:1:8: error: no such module 'Displacement'
+  1 | import Displacement
+    |        `- error: no such module 'Displacement'
+✘ Test "The compiler enforces domain and dimension boundaries" recorded an issue at Compiler boundary Tests.swift:80:13: Expectation failed: run.resolved
+↳ InvalidFixedComponentCount.swift:
+  /Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidFixedComponentCount.swift:1:8: error: no such module 'Point'
+  1 | import Point
+    |        `- error: no such module 'Point'
+✘ Test "The compiler enforces domain and dimension boundaries" recorded an issue at Compiler boundary Tests.swift:81:13: Expectation failed: run.output.contains(expected)
+↳ InvalidFixedComponentCount.swift:
+  /Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidFixedComponentCount.swift:1:8: error: no such module 'Point'
+  1 | import Point
+    |        `- error: no such module 'Point'
+✘ Test "The compiler enforces domain and dimension boundaries" recorded an issue at Compiler boundary Tests.swift:80:13: Expectation failed: run.resolved
+↳ InvalidNamedAxisDimension.swift:
+  /Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidNamedAxisDimension.swift:1:8: error: no such module 'Point'
+  1 | import Point
+    |        `- error: no such module 'Point'
+✘ Test "The compiler enforces domain and dimension boundaries" recorded an issue at Compiler boundary Tests.swift:81:13: Expectation failed: run.output.contains(expected)
+↳ InvalidNamedAxisDimension.swift:
+  /Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidNamedAxisDimension.swift:1:8: error: no such module 'Point'
+  1 | import Point
+    |        `- error: no such module 'Point'
+✘ Test "The compiler enforces domain and dimension boundaries" recorded an issue at Compiler boundary Tests.swift:80:13: Expectation failed: run.resolved
+↳ InvalidPointAddition.swift:
+  /Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidPointAddition.swift:1:8: error: no such module 'Point'
+  1 | import Point
+    |        `- error: no such module 'Point'
+----- error lines -----
+↳   run → Run(status: 1, signalled: false, output: "/Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidPointOrdering.swift:1:8: error: no such module \'Point\'\n1 | import Point\n  |        `- error: no such module \'Point\'\n2 | import Vector\n3 | \n")
+↳   run → Run(status: 1, signalled: false, output: "/Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidPointOrigin.swift:1:8: error: no such module \'Point\'\n1 | import Point\n  |        `- error: no such module \'Point\'\n2 | import Vector\n3 | \n")
+↳   run → Run(status: 1, signalled: false, output: "/Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidPointScaling.swift:1:8: error: no such module \'Point\'\n1 | import Point\n  |        `- error: no such module \'Point\'\n2 | import Vector\n3 | \n")
+↳   run → Run(status: 1, signalled: false, output: "/Users/runner/work/_temp/w/src/clock/Tests/Typechecking/Valid.swift:3:8: error: no such module \'Displacement\'\n 1 | import Clock\n 2 | import Coordinate\n 3 | import Displacement\n   |        `- error: no such module \'Displacement\'\n 4 | import
+↳   run → Run(status: 1, signalled: false, output: "/Users/runner/work/_temp/w/src/clock/Tests/Typechecking/ValidDisplacementImport.swift:1:8: error: no such module \'Displacement\'\n1 | import Displacement\n  |        `- error: no such module \'Displacement\'\n2 | \n3 | let storage = Vector(x: 1, y
+↳   run → Run(status: 1, signalled: false, output: "/Users/runner/work/_temp/w/src/clock/Tests/Typechecking/ValidPointImport.swift:1:8: error: no such module \'Point\'\n1 | import Point\n  |        `- error: no such module \'Point\'\n2 | \n3 | let storage = Vector(x: 1, y: 2, z: 3)\n")
+↳   run.output → "/Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidCartesianScalar.swift:1:8: error: no such module 'Point'
+↳   run.output → "/Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidDisplacementDimension.swift:1:8: error: no such module 'Displacement'
+↳   run.output → "/Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidFixedComponentCount.swift:1:8: error: no such module 'Point'
+↳   run.output → "/Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidNamedAxisDimension.swift:1:8: error: no such module 'Point'
+↳   run.output → "/Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidPointAddition.swift:1:8: error: no such module 'Point'
+↳   run.output → "/Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidPointDomain.swift:1:8: error: no such module 'Point'
+↳   run.output → "/Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidPointOrdering.swift:1:8: error: no such module 'Point'
+↳   run.output → "/Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidPointOrigin.swift:1:8: error: no such module 'Point'
+↳   run.output → "/Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidPointScaling.swift:1:8: error: no such module 'Point'
