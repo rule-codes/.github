@@ -2,9 +2,9 @@ name: sweep-daily
 
 # The daily sweep of one platform the composed sweep (sweep.yml) does not cover: windows, linux-default or embedded;
 # or, only when asked (sweep-devices.yml), an Apple device platform: ios, tvos, watchos or visionos. Every public
-# repository of rule-codes at the head of its main, read once at the start, each package built on its own from
+# repository of rule-codes, rule-forks, rule-interfaces and rule-works at the head of its main, read once at the start, each package built on its own from
 # nothing, in groups. A composed build on these platforms is not proven, so each package resolves its own graph;
-# mirrors hold every repository of rule-codes at the head read at the start.
+# mirrors hold every one of those repositories at the head read at the start.
 #
 # Windows: every package, every trait on, build and tests, on hosted windows-latest. linux-default: every package,
 # build and tests on Linux with no trait flag, so each package has its own default traits and each dependency only
@@ -101,7 +101,7 @@ jobs:
         # census's commit, pinned at the start: the jobs take and record build this census, so the census that
         # records the results is the one take checked them against. (rule here is its release build, not pinned.)
         # A head asked for (--at) takes the place of the pushed one.
-        run: tool/rule codes sweep heads --into work/heads.json --at "${{ inputs.at }}" --output --pin census
+        run: tool/rule codes sweep heads --forks --into work/heads.json --at "${{ inputs.at }}" --output --pin census
       # The night's whole sweep (Coen, 12 December 2026: "Yes, moved plus dependents"): a sweep census's run started
       # is whole when no whole sweep of this platform started since the hour `night` last passed; whole sweeps on the
       # same kind of runner start at least an hour apart (job 2225). A narrow sweep census started waits for its window

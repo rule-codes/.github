@@ -1,7 +1,8 @@
 name: sweep
 
-# One sweep of the fleet on one platform: every public repository of rule-codes at the head of its main, built
-# and tested as composed packages written by `rule codes compose` (rule-codes/rule, built from its main). One
+# One sweep of the fleet on one platform: every public repository of rule-codes, rule-forks, rule-interfaces and
+# rule-works at the head of its main, built and tested as composed packages written by `rule codes compose`
+# (rule-codes/rule, built from its main). One
 # composition of the whole fleet needs more memory than a hosted runner has, so the fleet is built in parts: each
 # part tests some repositories of one layer group and holds everything they depend on, with those tests off.
 #
@@ -145,7 +146,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         # census's and rule's commits, pinned here: every job of the run builds this census, so the census that
         # records the results is the one the job take checked them against, and the job tool builds this rule.
-        run: tool/rule codes sweep heads --into work/heads.json --output --pin census --pin rule
+        run: tool/rule codes sweep heads --forks --into work/heads.json --output --pin census --pin rule
       # The night's whole sweep (Coen, 12 December 2026: "Yes, moved plus dependents"): a sweep census's run started
       # is whole when no whole sweep of this platform started since the hour `night` last passed; whole sweeps on the
       # same kind of runner start at least an hour apart (job 2225). A narrow sweep census started waits for its window
@@ -696,7 +697,7 @@ jobs:
       # Four questions about each repository of one slice of the fleet each hour, so that the hourly limit of each
       # token holds (rule-codes/Issues#134). What a repository lacks is set first. A fine-grained token reaches one
       # organization only, so each organization has its own. Only rule-codes may have rulesets of the organization;
-      # GitHub's free plan refuses them elsewhere. heads.json holds no rule-forks, so its repositories are listed.
+      # GitHub's free plan refuses them elsewhere.
       - name: Set and read back the settings
         env:
           GH_TOKEN: ${{ github.token }}
@@ -707,7 +708,7 @@ jobs:
         run: >-
           tool/rule codes sweep within --image "$SWIFT_IMAGE" --environment GH_TOKEN --environment SETTINGS_TOKEN_RULE_CODES
           --environment SETTINGS_TOKEN_RULE_FORKS --environment SETTINGS_TOKEN_RULE_INTERFACES --environment SETTINGS_TOKEN_RULE_WORKS --
-          out/census settings --apply --organization rule-codes --also rule-forks --work work --owner "${{ github.repository_owner }}"
+          out/census settings --apply --organization rule-codes --work work --owner "${{ github.repository_owner }}"
           --slice "$((10#$(date -u +%H)))" --slices "${{ inputs.settings }}" --only "${{ inputs.only }}"
       # Named checks-settings, so the record takes the lines with the checks.
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
