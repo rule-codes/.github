@@ -1,0 +1,399 @@
+/Users/runner/work/_temp/w/src/pointfreeco-swift-macro-testing/Tests/MacroTestingTests/MacroExamples/DiagnosticsAndFixitsEmitterMacro.swift:20:13: warning: deprecated default implementation is used to satisfy static method 'expansion(of:providingMembersOf:conformingTo:in:)' required by protocol 'MemberMacro': `MemberMacro` conformance should implement the `expansion` function that takes a `conformingTo` parameter [#DeprecatedDeclaration]
+18 | /// Emits two diagnostics, the first of which is a warning and has two fix-its, and
+19 | /// the second is a note and has no fix-its.
+20 | public enum DiagnosticsAndFixitsEmitterMacro: MemberMacro {
+   |             `- warning: deprecated default implementation is used to satisfy static method 'expansion(of:providingMembersOf:conformingTo:in:)' required by protocol 'MemberMacro': `MemberMacro` conformance should implement the `expansion` function that takes a `conformingTo` parameter [#DeprecatedDeclaration]
+21 |   public static func expansion(
+22 |     of node: AttributeSyntax,
+
+SwiftSyntaxMacros.MemberMacro.expansion:3:22: note: 'expansion(of:providingMembersOf:conformingTo:in:)' declared here
+1 | protocol MemberMacro {
+2 | @available(*, deprecated, message: "`MemberMacro` conformance should implement the `expansion` function that takes a `conformingTo` parameter")
+3 |   public static func expansion(of node: SwiftSyntax.AttributeSyntax, providingMembersOf declaration: some SwiftSyntax.DeclGroupSyntax, conformingTo protocols: [SwiftSyntax.TypeSyntax], in context: some SwiftSyntaxMacros.MacroExpansionContext) throws -> [SwiftSyntax.DeclSyntax]}
+  |                      `- note: 'expansion(of:providingMembersOf:conformingTo:in:)' declared here
+4 | 
+
+SwiftSyntaxMacros.MemberMacro.expansion:2:13: note: requirement 'expansion(of:providingMembersOf:conformingTo:in:)' declared here
+1 | protocol MemberMacro {
+2 | static func expansion(of node: SwiftSyntax.AttributeSyntax, providingMembersOf declaration: some SwiftSyntax.DeclGroupSyntax, conformingTo protocols: [SwiftSyntax.TypeSyntax], in context: some SwiftSyntaxMacros.MacroExpansionContext) throws -> [SwiftSyntax.DeclSyntax]}
+  |             `- note: requirement 'expansion(of:providingMembersOf:conformingTo:in:)' declared here
+3 | 
+
+/Users/runner/work/_temp/w/src/pointfreeco-swift-macro-testing/Tests/MacroTestingTests/MacroExamples/DictionaryIndirectionMacro.swift:18:1: warning: deprecated default implementation is used to satisfy static method 'expansion(of:providingMembersOf:conformingTo:in:)' required by protocol 'MemberMacro': `MemberMacro` conformance should implement the `expansion` function that takes a `conformingTo` parameter [#DeprecatedDeclaration]
+16 | public struct DictionaryStorageMacro {}
+17 | 
+18 | extension DictionaryStorageMacro: MemberMacro {
+   | `- warning: deprecated default implementation is used to satisfy static method 'expansion(of:providingMembersOf:conformingTo:in:)' required by protocol 'MemberMacro': `MemberMacro` conformance should implement the `expansion` function that takes a `conformingTo` parameter [#DeprecatedDeclaration]
+19 |   public static func expansion(
+20 |     of node: AttributeSyntax,
+
+SwiftSyntaxMacros.MemberMacro.expansion:3:22: note: 'expansion(of:providingMembersOf:conformingTo:in:)' declared here
+1 | protocol MemberMacro {
+2 | @available(*, deprecated, message: "`MemberMacro` conformance should implement the `expansion` function that takes a `conformingTo` parameter")
+3 |   public static func expansion(of node: SwiftSyntax.AttributeSyntax, providingMembersOf declaration: some SwiftSyntax.DeclGroupSyntax, conformingTo protocols: [SwiftSyntax.TypeSyntax], in context: some SwiftSyntaxMacros.MacroExpansionContext) throws -> [SwiftSyntax.DeclSyntax]}
+  |                      `- note: 'expansion(of:providingMembersOf:conformingTo:in:)' declared here
+4 | 
+
+SwiftSyntaxMacros.MemberMacro.expansion:2:13: note: requirement 'expansion(of:providingMembersOf:conformingTo:in:)' declared here
+1 | protocol MemberMacro {
+2 | static func expansion(of node: SwiftSyntax.AttributeSyntax, providingMembersOf declaration: some SwiftSyntax.DeclGroupSyntax, conformingTo protocols: [SwiftSyntax.TypeSyntax], in context: some SwiftSyntaxMacros.MacroExpansionContext) throws -> [SwiftSyntax.DeclSyntax]}
+  |             `- note: requirement 'expansion(of:providingMembersOf:conformingTo:in:)' declared here
+3 | 
+
+/Users/runner/work/_temp/w/src/pointfreeco-swift-macro-testing/Tests/MacroTestingTests/MacroExamples/MetaEnumMacro.swift:83:1: warning: deprecated default implementation is used to satisfy static method 'expansion(of:providingMembersOf:conformingTo:in:)' required by protocol 'MemberMacro': `MemberMacro` conformance should implement the `expansion` function that takes a `conformingTo` parameter [#DeprecatedDeclaration]
+ 81 | }
+ 82 | 
+ 83 | extension MetaEnumMacro: MemberMacro {
+    | `- warning: deprecated default implementation is used to satisfy static method 'expansion(of:providingMembersOf:conformingTo:in:)' required by protocol 'MemberMacro': `MemberMacro` conformance should implement the `expansion` function that takes a `conformingTo` parameter [#DeprecatedDeclaration]
+ 84 |   public static func expansion(
+ 85 |     of node: AttributeSyntax,
+
+SwiftSyntaxMacros.MemberMacro.expansion:3:22: note: 'expansion(of:providingMembersOf:conformingTo:in:)' declared here
+1 | protocol MemberMacro {
+2 | @available(*, deprecated, message: "`MemberMacro` conformance should implement the `expansion` function that takes a `conformingTo` parameter")
+3 |   public static func expansion(of node: SwiftSyntax.AttributeSyntax, providingMembersOf declaration: some SwiftSyntax.DeclGroupSyntax, conformingTo protocols: [SwiftSyntax.TypeSyntax], in context: some SwiftSyntaxMacros.MacroExpansionContext) throws -> [SwiftSyntax.DeclSyntax]}
+  |                      `- note: 'expansion(of:providingMembersOf:conformingTo:in:)' declared here
+4 | 
+
+SwiftSyntaxMacros.MemberMacro.expansion:2:13: note: requirement 'expansion(of:providingMembersOf:conformingTo:in:)' declared here
+1 | protocol MemberMacro {
+2 | static func expansion(of node: SwiftSyntax.AttributeSyntax, providingMembersOf declaration: some SwiftSyntax.DeclGroupSyntax, conformingTo protocols: [SwiftSyntax.TypeSyntax], in context: some SwiftSyntaxMacros.MacroExpansionContext) throws -> [SwiftSyntax.DeclSyntax]}
+  |             `- note: requirement 'expansion(of:providingMembersOf:conformingTo:in:)' declared here
+3 | 
+
+/Users/runner/work/_temp/w/src/pointfreeco-swift-macro-testing/Tests/MacroTestingTests/MacroExamples/NewTypeMacro.swift:19:1: warning: deprecated default implementation is used to satisfy static method 'expansion(of:providingMembersOf:conformingTo:in:)' required by protocol 'MemberMacro': `MemberMacro` conformance should implement the `expansion` function that takes a `conformingTo` parameter [#DeprecatedDeclaration]
+17 | public enum NewTypeMacro {}
+18 | 
+19 | extension NewTypeMacro: MemberMacro {
+   | `- warning: deprecated default implementation is used to satisfy static method 'expansion(of:providingMembersOf:conformingTo:in:)' required by protocol 'MemberMacro': `MemberMacro` conformance should implement the `expansion` function that takes a `conformingTo` parameter [#DeprecatedDeclaration]
+20 |   public static func expansion<Declaration, Context>(
+21 |     of node: AttributeSyntax,
+
+SwiftSyntaxMacros.MemberMacro.expansion:3:22: note: 'expansion(of:providingMembersOf:conformingTo:in:)' declared here
+1 | protocol MemberMacro {
+2 | @available(*, deprecated, message: "`MemberMacro` conformance should implement the `expansion` function that takes a `conformingTo` parameter")
+3 |   public static func expansion(of node: SwiftSyntax.AttributeSyntax, providingMembersOf declaration: some SwiftSyntax.DeclGroupSyntax, conformingTo protocols: [SwiftSyntax.TypeSyntax], in context: some SwiftSyntaxMacros.MacroExpansionContext) throws -> [SwiftSyntax.DeclSyntax]}
+  |                      `- note: 'expansion(of:providingMembersOf:conformingTo:in:)' declared here
+4 | 
+
+SwiftSyntaxMacros.MemberMacro.expansion:2:13: note: requirement 'expansion(of:providingMembersOf:conformingTo:in:)' declared here
+1 | protocol MemberMacro {
+2 | static func expansion(of node: SwiftSyntax.AttributeSyntax, providingMembersOf declaration: some SwiftSyntax.DeclGroupSyntax, conformingTo protocols: [SwiftSyntax.TypeSyntax], in context: some SwiftSyntaxMacros.MacroExpansionContext) throws -> [SwiftSyntax.DeclSyntax]}
+  |             `- note: requirement 'expansion(of:providingMembersOf:conformingTo:in:)' declared here
+3 | 
+
+/Users/runner/work/_temp/w/src/pointfreeco-swift-macro-testing/Tests/MacroTestingTests/MacroExamples/ObservableMacro.swift:31:15: warning: deprecated default implementation is used to satisfy static method 'expansion(of:providingMembersOf:conformingTo:in:)' required by protocol 'MemberMacro': `MemberMacro` conformance should implement the `expansion` function that takes a `conformingTo` parameter [#DeprecatedDeclaration]
+ 29 | }
+ 30 | 
+ 31 | public struct ObservableMacro: MemberMacro, MemberAttributeMacro {
+    |               `- warning: deprecated default implementation is used to satisfy static method 'expansion(of:providingMembersOf:conformingTo:in:)' required by protocol 'MemberMacro': `MemberMacro` conformance should implement the `expansion` function that takes a `conformingTo` parameter [#DeprecatedDeclaration]
+ 32 | 
+ 33 |   // MARK: - MemberMacro
+
+SwiftSyntaxMacros.MemberMacro.expansion:3:22: note: 'expansion(of:providingMembersOf:conformingTo:in:)' declared here
+1 | protocol MemberMacro {
+2 | @available(*, deprecated, message: "`MemberMacro` conformance should implement the `expansion` function that takes a `conformingTo` parameter")
+3 |   public static func expansion(of node: SwiftSyntax.AttributeSyntax, providingMembersOf declaration: some SwiftSyntax.DeclGroupSyntax, conformingTo protocols: [SwiftSyntax.TypeSyntax], in context: some SwiftSyntaxMacros.MacroExpansionContext) throws -> [SwiftSyntax.DeclSyntax]}
+  |                      `- note: 'expansion(of:providingMembersOf:conformingTo:in:)' declared here
+4 | 
+
+SwiftSyntaxMacros.MemberMacro.expansion:2:13: note: requirement 'expansion(of:providingMembersOf:conformingTo:in:)' declared here
+1 | protocol MemberMacro {
+2 | static func expansion(of node: SwiftSyntax.AttributeSyntax, providingMembersOf declaration: some SwiftSyntax.DeclGroupSyntax, conformingTo protocols: [SwiftSyntax.TypeSyntax], in context: some SwiftSyntaxMacros.MacroExpansionContext) throws -> [SwiftSyntax.DeclSyntax]}
+  |             `- note: requirement 'expansion(of:providingMembersOf:conformingTo:in:)' declared here
+3 | 
+
+/Users/runner/work/_temp/w/src/pointfreeco-swift-macro-testing/Tests/MacroTestingTests/MacroExamples/OptionSetMacro.swift:189:1: warning: deprecated default implementation is used to satisfy static method 'expansion(of:providingMembersOf:conformingTo:in:)' required by protocol 'MemberMacro': `MemberMacro` conformance should implement the `expansion` function that takes a `conformingTo` parameter [#DeprecatedDeclaration]
+187 | }
+188 | 
+189 | extension OptionSetMacro: MemberMacro {
+    | `- warning: deprecated default implementation is used to satisfy static method 'expansion(of:providingMembersOf:conformingTo:in:)' required by protocol 'MemberMacro': `MemberMacro` conformance should implement the `expansion` function that takes a `conformingTo` parameter [#DeprecatedDeclaration]
+190 |   public static func expansion(
+191 |     of attribute: AttributeSyntax,
+
+SwiftSyntaxMacros.MemberMacro.expansion:3:22: note: 'expansion(of:providingMembersOf:conformingTo:in:)' declared here
+1 | protocol MemberMacro {
+2 | @available(*, deprecated, message: "`MemberMacro` conformance should implement the `expansion` function that takes a `conformingTo` parameter")
+3 |   public static func expansion(of node: SwiftSyntax.AttributeSyntax, providingMembersOf declaration: some SwiftSyntax.DeclGroupSyntax, conformingTo protocols: [SwiftSyntax.TypeSyntax], in context: some SwiftSyntaxMacros.MacroExpansionContext) throws -> [SwiftSyntax.DeclSyntax]}
+  |                      `- note: 'expansion(of:providingMembersOf:conformingTo:in:)' declared here
+4 | 
+
+SwiftSyntaxMacros.MemberMacro.expansion:2:13: note: requirement 'expansion(of:providingMembersOf:conformingTo:in:)' declared here
+1 | protocol MemberMacro {
+2 | static func expansion(of node: SwiftSyntax.AttributeSyntax, providingMembersOf declaration: some SwiftSyntax.DeclGroupSyntax, conformingTo protocols: [SwiftSyntax.TypeSyntax], in context: some SwiftSyntaxMacros.MacroExpansionContext) throws -> [SwiftSyntax.DeclSyntax]}
+  |             `- note: requirement 'expansion(of:providingMembersOf:conformingTo:in:)' declared here
+3 | 
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+[3537 / 3546] MacroTestingTests-product
+[3540 / 3546] MacroTestingTests-product
+[3542 / 3546] MacroTestingTests-product
+[3543 / 3546] MacroTestingTests-product
+[3545 / 3546] MacroTestingTests-product
+Build complete! (176.02 sec)
+Test Suite 'All tests' started at 2026-12-23 16:09:24.502.
+Test Suite 'MacroTestingTests.xctest' started at 2026-12-23 16:09:24.503.
+Test Suite 'AddAsyncMacroTests' started at 2026-12-23 16:09:24.503.
+Test Case '-[MacroTestingTests.AddAsyncMacroTests testExpansionOnAsyncFunctionEmitsError]' started.
+Test Case '-[MacroTestingTests.AddAsyncMacroTests testExpansionOnAsyncFunctionEmitsError]' passed (0.021 seconds).
+Test Case '-[MacroTestingTests.AddAsyncMacroTests testExpansionOnStoredPropertyEmitsError]' started.
+Test Case '-[MacroTestingTests.AddAsyncMacroTests testExpansionOnStoredPropertyEmitsError]' passed (0.002 seconds).
+Test Case '-[MacroTestingTests.AddAsyncMacroTests testExpansionTransformsFunctionWithBoolCompletionToAsync]' started.
+Test Case '-[MacroTestingTests.AddAsyncMacroTests testExpansionTransformsFunctionWithBoolCompletionToAsync]' passed (0.010 seconds).
+Test Case '-[MacroTestingTests.AddAsyncMacroTests testExpansionTransformsFunctionWithResultCompletionToAsyncThrows]' started.
+Test Case '-[MacroTestingTests.AddAsyncMacroTests testExpansionTransformsFunctionWithResultCompletionToAsyncThrows]' passed (0.011 seconds).
+Test Suite 'AddAsyncMacroTests' passed at 2026-12-23 16:09:24.549.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.044 (0.045) seconds
+Test Suite 'AddBlockerTests' started at 2026-12-23 16:09:24.549.
+Test Case '-[MacroTestingTests.AddBlockerTests testExpansionPreservesSubtraction]' started.
+Test Case '-[MacroTestingTests.AddBlockerTests testExpansionPreservesSubtraction]' passed (0.002 seconds).
+Test Case '-[MacroTestingTests.AddBlockerTests testExpansionTransformsAdditionToSubtractionAndEmitsWarning]' started.
+Test Case '-[MacroTestingTests.AddBlockerTests testExpansionTransformsAdditionToSubtractionAndEmitsWarning]' passed (0.002 seconds).
+Test Suite 'AddBlockerTests' passed at 2026-12-23 16:09:24.553.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.004 (0.004) seconds
+Test Suite 'AddCompletionHandlerTests' started at 2026-12-23 16:09:24.553.
+Test Case '-[MacroTestingTests.AddCompletionHandlerTests testExpansionOnNonAsyncFunctionEmitsErrorWithFixItSuggestion]' started.
+Test Case '-[MacroTestingTests.AddCompletionHandlerTests testExpansionOnNonAsyncFunctionEmitsErrorWithFixItSuggestion]' passed (0.005 seconds).
+Test Case '-[MacroTestingTests.AddCompletionHandlerTests testExpansionOnStoredPropertyEmitsError]' started.
+Test Case '-[MacroTestingTests.AddCompletionHandlerTests testExpansionOnStoredPropertyEmitsError]' passed (0.001 seconds).
+Test Case '-[MacroTestingTests.AddCompletionHandlerTests testExpansionTransformsAsyncFunctionToCompletion]' started.
+Test Case '-[MacroTestingTests.AddCompletionHandlerTests testExpansionTransformsAsyncFunctionToCompletion]' passed (0.004 seconds).
+Test Suite 'AddCompletionHandlerTests' passed at 2026-12-23 16:09:24.564.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.011 (0.011) seconds
+Test Suite 'AssertMacroTests' started at 2026-12-23 16:09:24.564.
+Test Case '-[MacroTestingTests.AssertMacroTests testMacrosRequired]' started.
+XCTExpectFailure: matcher accepted Assertion Failure at AssertMacroTests.swift:8: failed - No macros configured for this assertion. Pass a mapping to this function, e.g.:
+
+    assertMacro(["stringify": StringifyMacro.self]) { … }
+
+Or wrap your assertion using 'withMacroTesting', e.g. in 'invokeTest':
+
+    class StringifyMacroTests: XCTestCase {
+      override func invokeTest() {
+        withMacroTesting(macros: ["stringify": StringifyMacro.self]) {
+          super.invokeTest()
+        }
+      }
+      …
+    }
+AssertMacroTests.swift:8: Expected failure in -[MacroTestingTests.AssertMacroTests testMacrosRequired]: failed - No macros configured for this assertion. Pass a mapping to this function, e.g.:
+
+    assertMacro(["stringify": StringifyMacro.self]) { … }
+
+Or wrap your assertion using 'withMacroTesting', e.g. in 'invokeTest':
+
+    class StringifyMacroTests: XCTestCase {
+      override func invokeTest() {
+        withMacroTesting(macros: ["stringify": StringifyMacro.self]) {
+          super.invokeTest()
+        }
+      }
+      …
+    }
+Test Case '-[MacroTestingTests.AssertMacroTests testMacrosRequired]' passed (1.701 seconds).
+Test Suite 'AssertMacroTests' passed at 2026-12-23 16:09:26.265.
+	 Executed 1 test, with 0 failures (0 unexpected) in 1.701 (1.701) seconds
+Test Suite 'CaseDetectionMacroTests' started at 2026-12-23 16:09:26.265.
+Test Case '-[MacroTestingTests.CaseDetectionMacroTests testExpansionAddsComputedProperties]' started.
+Test Case '-[MacroTestingTests.CaseDetectionMacroTests testExpansionAddsComputedProperties]' passed (0.007 seconds).
+Test Suite 'CaseDetectionMacroTests' passed at 2026-12-23 16:09:26.272.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.007 (0.007) seconds
+Test Suite 'CustomCodableMacroTests' started at 2026-12-23 16:09:26.272.
+Test Case '-[MacroTestingTests.CustomCodableMacroTests testExpansionAddsDefaultCodingKeys]' started.
+Test Case '-[MacroTestingTests.CustomCodableMacroTests testExpansionAddsDefaultCodingKeys]' passed (0.003 seconds).
+Test Case '-[MacroTestingTests.CustomCodableMacroTests testExpansionWithCodableKeyAddsCustomCodingKeys]' started.
+Test Case '-[MacroTestingTests.CustomCodableMacroTests testExpansionWithCodableKeyAddsCustomCodingKeys]' passed (0.004 seconds).
+Test Suite 'CustomCodableMacroTests' passed at 2026-12-23 16:09:26.280.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.007 (0.007) seconds
+Test Suite 'DefaultFatalErrorImplementationMacroTests' started at 2026-12-23 16:09:26.280.
+Test Case '-[MacroTestingTests.DefaultFatalErrorImplementationMacroTests testExpansionWhenAttachedToEmptyProtocolDoesNotAddExtension]' started.
+Test Case '-[MacroTestingTests.DefaultFatalErrorImplementationMacroTests testExpansionWhenAttachedToEmptyProtocolDoesNotAddExtension]' passed (0.001 seconds).
+Test Case '-[MacroTestingTests.DefaultFatalErrorImplementationMacroTests testExpansionWhenAttachedToProtocolExpandsCorrectly]' started.
+Test Case '-[MacroTestingTests.DefaultFatalErrorImplementationMacroTests testExpansionWhenAttachedToProtocolExpandsCorrectly]' passed (0.004 seconds).
+Test Case '-[MacroTestingTests.DefaultFatalErrorImplementationMacroTests testExpansionWhenNotAttachedToProtocolProducesDiagnostic]' started.
+Test Case '-[MacroTestingTests.DefaultFatalErrorImplementationMacroTests testExpansionWhenNotAttachedToProtocolProducesDiagnostic]' passed (0.001 seconds).
+Test Suite 'DefaultFatalErrorImplementationMacroTests' passed at 2026-12-23 16:09:26.287.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.007 (0.008) seconds
+Test Suite 'DiagnosticsAndFixitsEmitterMacroTests' started at 2026-12-23 16:09:26.287.
+Test Case '-[MacroTestingTests.DiagnosticsAndFixitsEmitterMacroTests testExpansionEmitsDiagnosticsAndFixits]' started.
+Test Case '-[MacroTestingTests.DiagnosticsAndFixitsEmitterMacroTests testExpansionEmitsDiagnosticsAndFixits]' passed (0.002 seconds).
+Test Suite 'DiagnosticsAndFixitsEmitterMacroTests' passed at 2026-12-23 16:09:26.290.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'DictionaryStorageMacroTests' started at 2026-12-23 16:09:26.290.
+Test Case '-[MacroTestingTests.DictionaryStorageMacroTests testExpansionConvertsStoredProperties]' started.
+Test Case '-[MacroTestingTests.DictionaryStorageMacroTests testExpansionConvertsStoredProperties]' passed (0.012 seconds).
+Test Case '-[MacroTestingTests.DictionaryStorageMacroTests testExpansionIgnoresComputedProperties]' started.
+Test Case '-[MacroTestingTests.DictionaryStorageMacroTests testExpansionIgnoresComputedProperties]' passed (0.003 seconds).
+Test Case '-[MacroTestingTests.DictionaryStorageMacroTests testExpansionWithoutInitializersEmitsError]' started.
+Test Case '-[MacroTestingTests.DictionaryStorageMacroTests testExpansionWithoutInitializersEmitsError]' passed (0.006 seconds).
+Test Suite 'DictionaryStorageMacroTests' passed at 2026-12-23 16:09:26.311.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.021 (0.022) seconds
+Test Suite 'EmptyParenthesisHighlightsMacroTests' started at 2026-12-23 16:09:26.311.
+Test Case '-[MacroTestingTests.EmptyParenthesisHighlightsMacroTests testEmptyParenthesisHighlightsMacro]' started.
+Test Case '-[MacroTestingTests.EmptyParenthesisHighlightsMacroTests testEmptyParenthesisHighlightsMacro]' passed (0.002 seconds).
+Test Suite 'EmptyParenthesisHighlightsMacroTests' passed at 2026-12-23 16:09:26.313.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'EntryMacroTests' started at 2026-12-23 16:09:26.313.
+Test Case '-[MacroTestingTests.EntryMacroTests testNotWithinEnvironmentValues]' started.
+Test Case '-[MacroTestingTests.EntryMacroTests testNotWithinEnvironmentValues]' passed (0.002 seconds).
+Test Case '-[MacroTestingTests.EntryMacroTests testWithinEnvironmentValues]' started.
+Test Case '-[MacroTestingTests.EntryMacroTests testWithinEnvironmentValues]' passed (0.002 seconds).
+Test Suite 'EntryMacroTests' passed at 2026-12-23 16:09:26.318.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+Test Suite 'EquatableExtensionMacroTests' started at 2026-12-23 16:09:26.318.
+Test Case '-[MacroTestingTests.EquatableExtensionMacroTests testExpansionAddsExtensionWithEquatableConformance]' started.
+Test Case '-[MacroTestingTests.EquatableExtensionMacroTests testExpansionAddsExtensionWithEquatableConformance]' passed (0.002 seconds).
+Test Suite 'EquatableExtensionMacroTests' passed at 2026-12-23 16:09:26.320.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'FixItTests' started at 2026-12-23 16:09:26.320.
+Test Case '-[MacroTestingTests.FixItTests testReplaceFirstMember]' started.
+Test Case '-[MacroTestingTests.FixItTests testReplaceFirstMember]' passed (0.003 seconds).
+Test Suite 'FixItTests' passed at 2026-12-23 16:09:26.324.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.003 (0.003) seconds
+Test Suite 'FontLiteralMacroTests' started at 2026-12-23 16:09:26.324.
+Test Case '-[MacroTestingTests.FontLiteralMacroTests testExpansionWithNamedArguments]' started.
+Test Case '-[MacroTestingTests.FontLiteralMacroTests testExpansionWithNamedArguments]' passed (0.002 seconds).
+Test Case '-[MacroTestingTests.FontLiteralMacroTests testExpansionWithUnlabeledFirstArgument]' started.
+Test Case '-[MacroTestingTests.FontLiteralMacroTests testExpansionWithUnlabeledFirstArgument]' passed (0.002 seconds).
+Test Suite 'FontLiteralMacroTests' passed at 2026-12-23 16:09:26.328.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+Test Suite 'FuncUniqueMacroTests' started at 2026-12-23 16:09:26.328.
+Test Case '-[MacroTestingTests.FuncUniqueMacroTests testExpansionCreatesDeclarationWithUniqueFunction]' started.
+Test Case '-[MacroTestingTests.FuncUniqueMacroTests testExpansionCreatesDeclarationWithUniqueFunction]' passed (0.002 seconds).
+Test Suite 'FuncUniqueMacroTests' passed at 2026-12-23 16:09:26.331.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'IndentationWidthTests' started at 2026-12-23 16:09:26.331.
+Test Case '-[MacroTestingTests.IndentationWidthTests testExpansionAddsMemberToEmptyStructUsingDefaultIndentation]' started.
+Test Case '-[MacroTestingTests.IndentationWidthTests testExpansionAddsMemberToEmptyStructUsingDefaultIndentation]' passed (0.001 seconds).
+Test Case '-[MacroTestingTests.IndentationWidthTests testExpansionAddsMemberToEmptyStructUsingTwoSpaceIndentation]' started.
+Test Case '-[MacroTestingTests.IndentationWidthTests testExpansionAddsMemberToEmptyStructUsingTwoSpaceIndentation]' passed (0.001 seconds).
+Test Case '-[MacroTestingTests.IndentationWidthTests testExpansionAddsMemberToEmptyStructUsingTwoSpaceIndentation_withMacroTesting]' started.
+Test Case '-[MacroTestingTests.IndentationWidthTests testExpansionAddsMemberToEmptyStructUsingTwoSpaceIndentation_withMacroTesting]' passed (0.001 seconds).
+Test Case '-[MacroTestingTests.IndentationWidthTests testExpansionAddsMemberUsingDetectedIndentation]' started.
+Test Case '-[MacroTestingTests.IndentationWidthTests testExpansionAddsMemberUsingDetectedIndentation]' passed (0.001 seconds).
+Test Case '-[MacroTestingTests.IndentationWidthTests testExpansionAddsMemberUsingMistchedIndentation]' started.
+Test Case '-[MacroTestingTests.IndentationWidthTests testExpansionAddsMemberUsingMistchedIndentation]' passed (0.001 seconds).
+Test Suite 'IndentationWidthTests' passed at 2026-12-23 16:09:26.338.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.006 (0.007) seconds
+Test Suite 'MacroNameTests' started at 2026-12-23 16:09:26.338.
+Test Case '-[MacroTestingTests.MacroNameTests testBasics]' started.
+Test Case '-[MacroTestingTests.MacroNameTests testBasics]' passed (0.000 seconds).
+Test Suite 'MacroNameTests' passed at 2026-12-23 16:09:26.338.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'MacroSpecTests' started at 2026-12-23 16:09:26.338.
+Test Case '-[MacroTestingTests.MacroSpecTests testAssertMacroWithSpecs]' started.
+Test Case '-[MacroTestingTests.MacroSpecTests testAssertMacroWithSpecs]' passed (0.002 seconds).
+Test Case '-[MacroTestingTests.MacroSpecTests testConformancesArePassedToExtensionMacro]' started.
+Test Case '-[MacroTestingTests.MacroSpecTests testConformancesArePassedToExtensionMacro]' passed (0.001 seconds).
+Test Suite 'MacroSpecTests' passed at 2026-12-23 16:09:26.342.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.004 (0.004) seconds
+Test Suite 'MemberDepreacatedMacroTests' started at 2026-12-23 16:09:26.342.
+Test Case '-[MacroTestingTests.MemberDepreacatedMacroTests testExpansionMarksMembersAsDeprecated]' started.
+Test Case '-[MacroTestingTests.MemberDepreacatedMacroTests testExpansionMarksMembersAsDeprecated]' passed (0.004 seconds).
+Test Suite 'MemberDepreacatedMacroTests' passed at 2026-12-23 16:09:26.347.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.004 (0.004) seconds
+Test Suite 'MetaEnumMacroTests' started at 2026-12-23 16:09:26.347.
+Test Case '-[MacroTestingTests.MetaEnumMacroTests testExpansionAddsNestedMetaEnum]' started.
+Test Case '-[MacroTestingTests.MetaEnumMacroTests testExpansionAddsNestedMetaEnum]' passed (0.009 seconds).
+Test Case '-[MacroTestingTests.MetaEnumMacroTests testExpansionAddsPublicNestedMetaEnum]' started.
+Test Case '-[MacroTestingTests.MetaEnumMacroTests testExpansionAddsPublicNestedMetaEnum]' passed (0.007 seconds).
+Test Case '-[MacroTestingTests.MetaEnumMacroTests testExpansionOnStructEmitsError]' started.
+Test Case '-[MacroTestingTests.MetaEnumMacroTests testExpansionOnStructEmitsError]' passed (0.001 seconds).
+Test Suite 'MetaEnumMacroTests' passed at 2026-12-23 16:09:26.365.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.018 (0.018) seconds
+Test Suite 'NewTypeMacroTests' started at 2026-12-23 16:09:26.365.
+Test Case '-[MacroTestingTests.NewTypeMacroTests testExpansionAddsStringRawType]' started.
+Test Case '-[MacroTestingTests.NewTypeMacroTests testExpansionAddsStringRawType]' passed (0.004 seconds).
+Test Case '-[MacroTestingTests.NewTypeMacroTests testExpansionOnClassEmitsError]' started.
+Test Case '-[MacroTestingTests.NewTypeMacroTests testExpansionOnClassEmitsError]' passed (0.001 seconds).
+Test Case '-[MacroTestingTests.NewTypeMacroTests testExpansionWithMissingRawTypeEmitsError]' started.
+Test Case '-[MacroTestingTests.NewTypeMacroTests testExpansionWithMissingRawTypeEmitsError]' passed (0.001 seconds).
+Test Case '-[MacroTestingTests.NewTypeMacroTests testExpansionWithPublicAddsPublicStringRawType]' started.
+Test Case '-[MacroTestingTests.NewTypeMacroTests testExpansionWithPublicAddsPublicStringRawType]' passed (0.004 seconds).
+Test Suite 'NewTypeMacroTests' passed at 2026-12-23 16:09:26.374.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.009 (0.009) seconds
+Test Suite 'ObservableMacroTests' started at 2026-12-23 16:09:26.374.
+Test Case '-[MacroTestingTests.ObservableMacroTests testExpansion]' started.
+Test Case '-[MacroTestingTests.ObservableMacroTests testExpansion]' passed (0.036 seconds).
+Test Suite 'ObservableMacroTests' passed at 2026-12-23 16:09:26.410.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.036 (0.036) seconds
+Test Suite 'OptionSetMacroTests' started at 2026-12-23 16:09:26.410.
+Test Case '-[MacroTestingTests.OptionSetMacroTests testExpansionFailsOnEnumType]' started.
+Test Case '-[MacroTestingTests.OptionSetMacroTests testExpansionFailsOnEnumType]' passed (0.002 seconds).
+Test Case '-[MacroTestingTests.OptionSetMacroTests testExpansionFailsWithoutNestedOptionsEnum]' started.
+Test Case '-[MacroTestingTests.OptionSetMacroTests testExpansionFailsWithoutNestedOptionsEnum]' passed (0.002 seconds).
+Test Case '-[MacroTestingTests.OptionSetMacroTests testExpansionFailsWithoutSpecifiedRawType]' started.
+Test Case '-[MacroTestingTests.OptionSetMacroTests testExpansionFailsWithoutSpecifiedRawType]' passed (0.001 seconds).
+Test Case '-[MacroTestingTests.OptionSetMacroTests testExpansionOnPublicStructWithExplicitOptionSetConformance]' started.
+Test Case '-[MacroTestingTests.OptionSetMacroTests testExpansionOnPublicStructWithExplicitOptionSetConformance]' passed (0.009 seconds).
+Test Case '-[MacroTestingTests.OptionSetMacroTests testExpansionOnStructWithNestedEnumAndStatics]' started.
+Test Case '-[MacroTestingTests.OptionSetMacroTests testExpansionOnStructWithNestedEnumAndStatics]' passed (0.012 seconds).
+Test Suite 'OptionSetMacroTests' passed at 2026-12-23 16:09:26.437.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.026 (0.027) seconds
+Test Suite 'PeerValueWithSuffixNameMacroTests' started at 2026-12-23 16:09:26.437.
+Test Case '-[MacroTestingTests.PeerValueWithSuffixNameMacroTests testExpansionAddsPeerValueToFunction]' started.
+Test Case '-[MacroTestingTests.PeerValueWithSuffixNameMacroTests testExpansionAddsPeerValueToFunction]' passed (0.002 seconds).
+Test Case '-[MacroTestingTests.PeerValueWithSuffixNameMacroTests testExpansionAddsPeerValueToPrivateActor]' started.
+Test Case '-[MacroTestingTests.PeerValueWithSuffixNameMacroTests testExpansionAddsPeerValueToPrivateActor]' passed (0.002 seconds).
+Test Case '-[MacroTestingTests.PeerValueWithSuffixNameMacroTests testExpansionIgnoresVariables]' started.
+Test Case '-[MacroTestingTests.PeerValueWithSuffixNameMacroTests testExpansionIgnoresVariables]' passed (0.001 seconds).
+Test Suite 'PeerValueWithSuffixNameMacroTests' passed at 2026-12-23 16:09:26.442.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+Test Suite 'StringifyMacroTests' started at 2026-12-23 16:09:26.442.
+Test Case '-[MacroTestingTests.StringifyMacroTests testExpansionWithBasicArithmeticExpression]' started.
+Test Case '-[MacroTestingTests.StringifyMacroTests testExpansionWithBasicArithmeticExpression]' passed (0.002 seconds).
+Test Case '-[MacroTestingTests.StringifyMacroTests testExpansionWithStringInterpolation]' started.
+Test Case '-[MacroTestingTests.StringifyMacroTests testExpansionWithStringInterpolation]' passed (0.002 seconds).
+Test Suite 'StringifyMacroTests' passed at 2026-12-23 16:09:26.446.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.004 (0.004) seconds
+Test Suite 'URLMacroTests' started at 2026-12-23 16:09:26.446.
+Test Case '-[MacroTestingTests.URLMacroTests testExpansionWithMalformedURLEmitsError]' started.
+Test Case '-[MacroTestingTests.URLMacroTests testExpansionWithMalformedURLEmitsError]' passed (0.002 seconds).
+Test Case '-[MacroTestingTests.URLMacroTests testExpansionWithStringInterpolationEmitsError]' started.
+Test Case '-[MacroTestingTests.URLMacroTests testExpansionWithStringInterpolationEmitsError]' passed (0.001 seconds).
+Test Case '-[MacroTestingTests.URLMacroTests testExpansionWithValidURL]' started.
+Test Case '-[MacroTestingTests.URLMacroTests testExpansionWithValidURL]' passed (0.001 seconds).
+Test Suite 'URLMacroTests' passed at 2026-12-23 16:09:26.451.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+Test Suite 'WarningMacroTests' started at 2026-12-23 16:09:26.451.
+Test Case '-[MacroTestingTests.WarningMacroTests testExpansionWithInvalidExpressionEmitsError]' started.
+Test Case '-[MacroTestingTests.WarningMacroTests testExpansionWithInvalidExpressionEmitsError]' passed (0.001 seconds).
+Test Case '-[MacroTestingTests.WarningMacroTests testExpansionWithStringInterpolationEmitsError]' started.
+Test Case '-[MacroTestingTests.WarningMacroTests testExpansionWithStringInterpolationEmitsError]' passed (0.001 seconds).
+Test Case '-[MacroTestingTests.WarningMacroTests testExpansionWithValidStringLiteralEmitsWarning]' started.
+Test Case '-[MacroTestingTests.WarningMacroTests testExpansionWithValidStringLiteralEmitsWarning]' passed (0.001 seconds).
+Test Suite 'WarningMacroTests' passed at 2026-12-23 16:09:26.454.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'WrapStoredPropertiesMacroTests' started at 2026-12-23 16:09:26.454.
+Test Case '-[MacroTestingTests.WrapStoredPropertiesMacroTests testExpansionAddsDeprecationAttribute]' started.
+Test Case '-[MacroTestingTests.WrapStoredPropertiesMacroTests testExpansionAddsDeprecationAttribute]' passed (0.002 seconds).
+Test Case '-[MacroTestingTests.WrapStoredPropertiesMacroTests testExpansionAddsPublished]' started.
+Test Case '-[MacroTestingTests.WrapStoredPropertiesMacroTests testExpansionAddsPublished]' passed (0.001 seconds).
+Test Case '-[MacroTestingTests.WrapStoredPropertiesMacroTests testExpansionIgnoresComputedProperty]' started.
+Test Case '-[MacroTestingTests.WrapStoredPropertiesMacroTests testExpansionIgnoresComputedProperty]' passed (0.001 seconds).
+Test Case '-[MacroTestingTests.WrapStoredPropertiesMacroTests testExpansionWithInvalidAttributeEmitsError]' started.
+Test Case '-[MacroTestingTests.WrapStoredPropertiesMacroTests testExpansionWithInvalidAttributeEmitsError]' passed (0.001 seconds).
+Test Suite 'WrapStoredPropertiesMacroTests' passed at 2026-12-23 16:09:26.460.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.006 (0.006) seconds
+Test Suite 'MacroTestingTests.xctest' passed at 2026-12-23 16:09:26.460.
+	 Executed 65 tests, with 0 failures (0 unexpected) in 1.945 (1.957) seconds
+Test Suite 'All tests' passed at 2026-12-23 16:09:26.460.
+	 Executed 65 tests, with 0 failures (0 unexpected) in 1.945 (1.958) seconds
+--------------- throwing @NewType can only be applied to a struct declarations.
+--------------- throwing @NewType requires the raw type as an argument, in the form "RawType.self".
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite MacroSpecSwiftTestingTests started.
+◇ Suite URLMacroSwiftTestingTests started.
+◇ Test conformancesArePassedToExtensionMacro() started.
+◇ Test expansionWithValidURL() started.
+◇ Test expansionWithStringInterpolationEmitsError() started.
+◇ Test expansionWithMalformedURLEmitsError() started.
+✔ Test expansionWithStringInterpolationEmitsError() passed after 0.015 seconds.
+✔ Test expansionWithValidURL() passed after 0.015 seconds.
+✔ Test conformancesArePassedToExtensionMacro() passed after 0.015 seconds.
+✔ Suite MacroSpecSwiftTestingTests passed after 0.016 seconds.
+✔ Test expansionWithMalformedURLEmitsError() passed after 0.016 seconds.
+✔ Suite URLMacroSwiftTestingTests passed after 0.017 seconds.
+✔ Test run with 4 tests in 2 suites passed after 0.017 seconds.
