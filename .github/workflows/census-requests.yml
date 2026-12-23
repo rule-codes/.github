@@ -1,17 +1,22 @@
 name: census requests
 
-# What census-server's requests allocate (rule-codes/Issues#129). census's suite `Request Growth Tests` fills a store
-# at two sizes and asks each page and each reading tool; this run measures rule-works/census at the head of its main,
-# in release on Linux against PostgreSQL, and posts one record to rule.codes, which shows each request with its growth
-# and its budget (census_counts, /repositories/counts). census-server/README.md, "What a request allocates", says how.
+# What the requests of the fleet's servers allocate (rule-codes/Issues#129). In each server below, the suite
+# `Request Growth Tests` fills a store at two sizes and makes each request; this run measures each server at the head
+# of its main, in release on Linux against PostgreSQL, and posts one record a server to rule.codes, which shows each
+# request with its growth and its budget (census_counts, /repositories/counts). "What a request allocates", in
+# rule-works/census, census-server/README.md, says how.
 #
-# The release build takes about 15 minutes and the measurement 2, on a free runner of a public repository: it runs
-# every six hours, when started by hand, and when this file changes.
+# A release build takes about 15 minutes and a measurement 2 to 10, on free runners of a public repository. census's
+# run starts it after it read a moved head, and it goes on once a day: GitHub's schedule never started a run in this
+# repository. It also runs when started by hand and when this file changes.
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "23 */6 * * *"
+    inputs:
+      census:
+        description: Started by census's run, which read a moved head; it goes on at most once a day.
+        type: boolean
+        default: false
   push:
     branches:
       - main
@@ -28,83 +33,142 @@ defaults:
 
 permissions:
   contents: read
+  actions: read
 
 env:
   SWIFT_IMAGE: "mirror.gcr.io/library/swift:6.4"
   CENSUS: https://rule.codes/hooks/census
-  # A request's budget is MEMORY divided by AT_ONCE.
+  # A request's budget is the memory the server's instance leaves free, INSTANCE_BYTES less the server's `idle`,
+  # divided by AT_ONCE.
   #
-  # MEMORY, in bytes, is what the server's instance leaves free. The instance is one Clever Cloud nano
-  # (rule-works/rule-codes-host#17, 15 December 2026), which Clever Cloud sells with 512 MB of memory:
-  # 536870912 bytes. Off that comes what the idle server holds, IDLE_BYTES: the resident memory of rule-codes-host@b4fc141
-  # after its start and requests of /health, /health/database, / and /repositories, 77072 kB (67476 kB before them),
-  # read from /proc on 23 December 2026. Measured in a glibc release build over an empty PostgreSQL 16 database, not on
-  # the deployed static build, whose runs may make it hold more.
+  # INSTANCE_BYTES is one Clever Cloud nano, which is sold with 512 MB of memory. rule.codes runs on one
+  # (rule-works/rule-codes-host#17, 15 December 2026) and answers the requests of census and coordination. delivery and
+  # guestbook are not deployed: they are held to the same instance.
   INSTANCE_BYTES: "536870912"
-  IDLE_BYTES: "78921728"
-  # AT_ONCE bounds the requests that read at once: the host's pool of connections,
-  # Rule_Codes.Host.Address.connections in rule-works/rule-codes-host. The HTTP server states no bound of its own.
+  # AT_ONCE bounds the requests that read at once: the pool of connections, 10 in each server
+  # (Rule_Codes.Host.Address.connections in rule-works/rule-codes-host; the default of PostgreSQL.Configuration in the
+  # others). The HTTP server states no bound of its own.
   AT_ONCE: "10"
 
 jobs:
+  start:
+    # A start by census's run goes on only when no earlier run of this workflow is still going.
+    uses: ./.github/workflows/sweep-start.yml
+  due:
+    name: Once a day
+    needs: start
+    if: needs.start.outputs.start == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      due: ${{ steps.due.outputs.due }}
+    steps:
+      # The mark is an artifact each measurement leaves at its start, so a red one is not repeated on every start.
+      - name: Compare the last measurement's start with now
+        id: due
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CENSUS_STARTED: ${{ inputs.census || false }}
+        run: |
+          last=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=requests-started&per_page=1" --jq '.artifacts[0].created_at // "1970-01-01T00:00:00Z"')
+          due=true
+          if [ "$CENSUS_STARTED" = true ] && [ $(($(date +%s) - $(date -d "$last" +%s))) -lt 72000 ]; then due=false; fi
+          echo "last measurement: $last, due: $due"
+          echo "due=$due" >> "$GITHUB_OUTPUT"
+          date -u > started
+      - name: Mark the start
+        if: steps.due.outputs.due == 'true'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: requests-started
+          path: started
+          retention-days: 3
+
   measure:
-    name: Measure census-server's requests
+    name: Measure ${{ matrix.name }}'s requests
+    needs: due
+    if: needs.due.outputs.due == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        # package: the folder of the server's package. growth: the variable that names the file of its lines.
+        # idle: the resident bytes of the idle server, where measured a glibc release build over an empty PostgreSQL 16 database,
+        # after its start and some requests, read from /proc on 23 December 2026.
+        include:
+          # rule-codes-host@b4fc141, after /health, /health/database, / and /repositories. The deployed static build
+          # may hold more.
+          - { name: census, package: census-server, growth: CENSUS_GROWTH, idle: 78921728 }
+          - { name: coordination, package: ., growth: COORDINATION_GROWTH, idle: 78921728, private: true }
+          # Not measured yet: the figure of rule-codes-host stands in.
+          - { name: delivery, package: delivery-server, growth: DELIVERY_GROWTH, idle: 78921728 }
+          - { name: guestbook, package: guestbook-server, growth: GUESTBOOK_GROWTH, idle: 78921728 }
     services:
       postgres:
         image: public.ecr.aws/docker/library/postgres:18@sha256:768da55bc59463b98ff61568830df30af8bd092a37cd58b96de65ce3ceb8b2a1
         env:
           POSTGRES_USER: swift
           POSTGRES_PASSWORD: swift
-          POSTGRES_DB: census_test
+          POSTGRES_DB: growth_test
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U swift -d census_test"
+          --health-cmd "pg_isready -U swift -d growth_test"
           --health-interval 2s
           --health-timeout 5s
           --health-retries 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      # In a folder named census: SwiftPM names census-server's path dependency after it.
+      # In a folder of the repository's name: SwiftPM names a server's path dependency after it.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: rule-works/census
+          repository: rule-works/${{ matrix.name }}
           ref: main
-          path: census
-      - name: Name the head
-        id: head
-        run: echo "sha=$(git -C census rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          path: ${{ matrix.name }}
+          token: ${{ matrix.private && secrets.RULE_WORKS_READING_TOKEN || github.token }}
+          persist-credentials: false
+      # The log of this repository is public: a private server's build and tests are not printed, so a red run says
+      # only that they failed. The command, run in its checkout, shows why.
       - name: Measure, in release
+        env:
+          NAME: ${{ matrix.name }}
+          PACKAGE: ${{ matrix.package }}
+          GROWTH: ${{ matrix.growth }}
+          PRIVATE: ${{ matrix.private || false }}
         run: |
           for attempt in 1 2 3 4 5 6; do
             docker pull "$SWIFT_IMAGE" && break
             sleep $((attempt * 30))
           done
-          docker run --rm --network host -v "$PWD/census:/census" -w /census/census-server \
+          if [ "$PRIVATE" = true ]; then exec > /dev/null 2>&1; fi
+          rm -f "$NAME/$PACKAGE/Package.resolved"
+          docker run --rm --network host -v "$PWD/$NAME:/$NAME" -w "/$NAME/$PACKAGE" \
             -e POSTGRES_HOST=localhost -e POSTGRES_PORT=5432 \
-            -e POSTGRES_USER=swift -e POSTGRES_PASSWORD=swift -e POSTGRES_DB=census_test \
-            -e CENSUS_GROWTH=/census/requests.jsonl \
+            -e POSTGRES_USER=swift -e POSTGRES_PASSWORD=swift -e POSTGRES_DB=growth_test \
+            -e "$GROWTH=/$NAME/requests.jsonl" \
             "$SWIFT_IMAGE" \
-            sh -c 'swift test -c release --filter "Request Growth Tests"; status=$?; chmod -R a+rwX /census; exit $status'
-          test -s census/requests.jsonl
+            sh -c 'swift test -c release --filter "Request Growth Tests"; status=$?; chmod -R a+rwX "$1"; exit $status' sh "/$NAME"
+          test -s "$NAME/requests.jsonl"
       - name: Take rule
         uses: rule-codes/.github/.github/actions/rule@main
       - name: Take the census command
         uses: ./.github/actions/census
         with:
           image: ${{ env.SWIFT_IMAGE }}
-          sha: ${{ steps.head.outputs.sha }}
       - name: Write the record
+        env:
+          NAME: ${{ matrix.name }}
+          IDLE_BYTES: ${{ matrix.idle }}
         run: >-
           out/census report --kind requests --memory "$((INSTANCE_BYTES - IDLE_BYTES))" --at-once "$AT_ONCE"
-          --repository rule-works/census --platform linux
+          --repository "rule-works/$NAME" --platform linux
           --run "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
-          --out record.json census census/requests.jsonl
+          --out record.json "$NAME" "$NAME/requests.jsonl"
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: ${{ !matrix.private }}
         with:
-          name: record
+          name: record-${{ matrix.name }}
           path: record.json
       - name: Send the record
         env:

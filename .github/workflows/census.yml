@@ -195,7 +195,7 @@ jobs:
           MOVED: ${{ needs.read.outputs.names }}
         run: >-
           tool/rule codes sweep start --repository "${{ github.repository }}" --ref "${{ github.ref_name }}"
-          --workflows "sweep-linux sweep-linux-default sweep-linux-release sweep-macos sweep-windows sweep-embedded"
+          --workflows "sweep-linux sweep-linux-default sweep-linux-release sweep-macos sweep-windows sweep-embedded census-requests"
           --moved "${MOVED:-[]}" --pins pins.resolved --server server-static
 
   # Only after a moved head, or a run that asks for every repository or one fork.
