@@ -1,0 +1,10 @@
+===== SUMMARY (pkg rule-forks/pointfreeco-swift-snapshot-testing, exit 1) =====
+rule-forks/pointfreeco-swift-snapshot-testing fe6b206
+----- failed expectations -----
+----- error lines -----
+   |                  |- error: 'curveTo' was deprecated in macOS 14.0: renamed to 'NSBezierPath.ElementType.cubicCurveTo' [#DeprecatedDeclaration]
+/Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/NSBezierPath.swift:41:18: error: 'curveTo' was deprecated in macOS 14.0: renamed to 'NSBezierPath.ElementType.cubicCurveTo' [#DeprecatedDeclaration]
+/Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/NSBezierPath.swift:48:18: error: 'curveTo' was deprecated in macOS 14.0: renamed to 'NSBezierPath.ElementType.cubicCurveTo' [#DeprecatedDeclaration]
+error: Build failed
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/NSBezierPath.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: fatalError
