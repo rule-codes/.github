@@ -1,0 +1,49 @@
+===== SUMMARY (pkg rule-codes/sqlite@job-1801, exit 1) =====
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+rule-codes/sqlite b89a7bc
+━ Test run with 318 tests in 81 suites passed after 2.908 seconds with 1 known issue.
+✔ Test run with 4 tests in 1 suite passed after 0.137 seconds.
+✔ Test run with 6 tests in 3 suites passed after 0.060 seconds.
+✘ Test "merge when the server record was edited after the client but processed before the client" failed after 35.153 seconds with 2 issues.
+✘ Test "merge when the server record was edited after the client but processed before the client" recorded an issue at Merge Conflict Tests.swift:462:31: Issue recorded
+✘ Test "merge when the server record was edited after the client but processed before the client" recorded an issue at Merge Conflict Tests.swift:478:31: Issue recorded
+✘ Test "the same row inserted on both devices" recorded an issue with 2 arguments arrival → .sendThenFetch, edits → Edits(local: 30, other: 30) at Fixture Tests.swift:183:29: Expectation failed: SQLite.Sync.Change.count().fetch.one(db) == 0
+✘ Test "the same row inserted on both devices" recorded an issue with 2 arguments arrival → .sendThenFetch, edits → Edits(local: 30, other: 60) at Fixture Tests.swift:183:29: Expectation failed: SQLite.Sync.Change.count().fetch.one(db) == 0
+✘ Test "the same row inserted on both devices" recorded an issue with 2 arguments arrival → .sendThenFetch, edits → Edits(local: 60, other: 30) at Fixture Tests.swift:183:29: Expectation failed: SQLite.Sync.Change.count().fetch.one(db) == 0
+✘ Test "the same row inserted on both devices" recorded an issue with 2 arguments arrival → .sendThenFetch, edits → Edits(local: 60, other: 30) at Merge Conflict Tests.swift:904:17: Expectation failed: record.encryptedValues["title"] as? String == title
+✘ Test "the same row inserted on both devices" with 6 test cases failed after 34.932 seconds with 4 issues.
+✘ Test run with 260 tests in 62 suites failed after 44.362 seconds with 6 issues.
+----- failed expectations -----
+✘ Test "the same row inserted on both devices" recorded an issue with 2 arguments arrival → .sendThenFetch, edits → Edits(local: 30, other: 30) at Fixture Tests.swift:183:29: Expectation failed: SQLite.Sync.Change.count().fetch.one(db) == 0
+↳ SQLite.Sync.Change.count().fetch.one(db) == 0 → false
+✘ Test "the same row inserted on both devices" recorded an issue with 2 arguments arrival → .sendThenFetch, edits → Edits(local: 30, other: 60) at Fixture Tests.swift:183:29: Expectation failed: SQLite.Sync.Change.count().fetch.one(db) == 0
+↳ SQLite.Sync.Change.count().fetch.one(db) == 0 → false
+✘ Test "the same row inserted on both devices" recorded an issue with 2 arguments arrival → .sendThenFetch, edits → Edits(local: 60, other: 30) at Merge Conflict Tests.swift:904:17: Expectation failed: record.encryptedValues["title"] as? String == title
+✘ Test "the same row inserted on both devices" recorded an issue with 2 arguments arrival → .sendThenFetch, edits → Edits(local: 30, other: 60) at Fixture Tests.swift:183:29: Expectation failed: SQLite.Sync.Change.count().fetch.one(db) == 0
+↳ SQLite.Sync.Change.count().fetch.one(db) == 0 → false
+✘ Test "the same row inserted on both devices" recorded an issue with 2 arguments arrival → .sendThenFetch, edits → Edits(local: 60, other: 30) at Merge Conflict Tests.swift:904:17: Expectation failed: record.encryptedValues["title"] as? String == title
+↳ record.encryptedValues["title"] as? String == title → false
+↳   record.encryptedValues["title"] as? String → "Buy milk"
+✘ Test "the same row inserted on both devices" recorded an issue with 2 arguments arrival → .sendThenFetch, edits → Edits(local: 60, other: 30) at Merge Conflict Tests.swift:904:17: Expectation failed: record.encryptedValues["title"] as? String == title
+↳ record.encryptedValues["title"] as? String == title → false
+↳   record.encryptedValues["title"] as? String → "Buy milk"
+↳     some → "Buy milk"
+↳   title → "Get milk"
+✘ Test "the same row inserted on both devices" recorded an issue with 2 arguments arrival → .sendThenFetch, edits → Edits(local: 60, other: 30) at Fixture Tests.swift:183:29: Expectation failed: SQLite.Sync.Change.count().fetch.one(db) == 0
+↳ SQLite.Sync.Change.count().fetch.one(db) == 0 → false
+✔ Test "a row deleted and inserted again in a later transaction is saved" passed after 34.880 seconds.
+✔ Test "remote creates records A, B and C, local receives A and C, remote deletes B and C" passed after 34.880 seconds.
+✔ Test "deleting a root shared record the current user owns deletes the share and its records" passed after 34.894 seconds.
+✘ Test "merge when the server record was edited after the client but processed before the client" recorded an issue at Merge Conflict Tests.swift:462:31: Issue recorded
+↳ Inline snapshot does not match.
+  1 removed, 1 added
+  
+  @@ -4,7 +4,7 @@
+✘ Test "merge when the server record was edited after the client but processed before the client" recorded an issue at Merge Conflict Tests.swift:478:31: Issue recorded
+↳ Inline snapshot does not match.
+  1 removed, 1 added
+  
+  @@ -17,7 +17,7 @@
+----- error lines -----
+warning: 'thread': skipping cache due to an error: The file “maintenance.lock” doesn’t exist.
