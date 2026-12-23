@@ -1,0 +1,13 @@
+===== SUMMARY (pkg rule-forks/pointfreeco-combine-schedulers, exit 1) =====
+rule-forks/pointfreeco-combine-schedulers e625793
+----- failed expectations -----
+----- error lines -----
+   |                `- error: public import of 'Combine' was not used in public declarations or inlinable code [#UnusedImportAccess]
+/Users/runner/work/_temp/w/src/pointfreeco-combine-schedulers/Sources/CombineSchedulers/Internal/AnyScheduler where SchedulerTimeType is DispatchQueue, OperationQueue, RunLoop.swift:3:16: error: public import of 'Combine' was not used in public declarations or inlinable code [#UnusedImportAccess]
+/Users/runner/work/_temp/w/src/pointfreeco-combine-schedulers/Sources/CombineSchedulers/Internal/DispatchQueue.swift:3:16: error: public import of 'Combine' was not used in public declarations or inlinable code [#UnusedImportAccess]
+/Users/runner/work/_temp/w/src/pointfreeco-combine-schedulers/Sources/CombineSchedulers/Internal/OperationQueue.swift:3:16: error: public import of 'Combine' was not used in public declarations or inlinable code [#UnusedImportAccess]
+error: Build failed
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/pointfreeco-combine-schedulers/Sources/CombineSchedulers/Internal/AnyScheduler\ where\ SchedulerTimeType\ is\ DispatchQueue,\ OperationQueue,\ RunLoop.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/pointfreeco-combine-schedulers/Sources/CombineSchedulers/Internal/DispatchQueue.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/pointfreeco-combine-schedulers/Sources/CombineSchedulers/Internal/OperationQueue.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: fatalError
