@@ -94,8 +94,9 @@ jobs:
       fail-fast: false
       matrix:
         # package: the folder of the server's package. growth: the variable that names the file of its lines.
-        # idle: the resident bytes of the idle server, where measured a glibc release build over an empty PostgreSQL 16 database,
-        # after its start and some requests, read from /proc on 23 December 2026.
+        # idle: the resident bytes of the idle server, where measured a glibc release build over an empty PostgreSQL 16
+        # database, after its start and some requests, read from /proc on 23 December 2026.
+        # private: the server, or a package it uses, is private.
         include:
           # rule-codes-host@b4fc141, after /health, /health/database, / and /repositories. The deployed static build
           # may hold more.
@@ -103,7 +104,7 @@ jobs:
           - { name: coordination, package: ., growth: COORDINATION_GROWTH, idle: 78921728, private: true }
           # Not measured yet: the figure of rule-codes-host stands in.
           - { name: delivery, package: delivery-server, growth: DELIVERY_GROWTH, idle: 78921728 }
-          - { name: guestbook, package: guestbook-server, growth: GUESTBOOK_GROWTH, idle: 78921728 }
+          - { name: guestbook, package: guestbook-server, growth: GUESTBOOK_GROWTH, idle: 78921728, private: true }
     services:
       postgres:
         image: public.ecr.aws/docker/library/postgres:18@sha256:768da55bc59463b98ff61568830df30af8bd092a37cd58b96de65ce3ceb8b2a1
@@ -128,10 +129,21 @@ jobs:
           path: ${{ matrix.name }}
           token: ${{ matrix.private && secrets.RULE_WORKS_READING_TOKEN || github.token }}
           persist-credentials: false
+      - name: Take rule
+        uses: rule-codes/.github/.github/actions/rule@main
       # The log of this repository is public: a private server's build and tests are not printed, so a red run says
       # only that they failed. The command, run in its checkout, shows why.
+      # git reads the private packages through rule codes sweep credential, which takes each organization's token from
+      # these variables; no file holds a token, and a public server's run gets none.
       - name: Measure, in release
         env:
+          GIT_CONFIG_COUNT: ${{ matrix.private && '2' || '0' }}
+          GIT_CONFIG_KEY_0: credential.helper
+          GIT_CONFIG_VALUE_0: "!rule codes sweep credential"
+          GIT_CONFIG_KEY_1: credential.useHttpPath
+          GIT_CONFIG_VALUE_1: "true"
+          MACOS_READ_RULE_CODES: ${{ matrix.private && secrets.RULE_CODES_READING_TOKEN || '' }}
+          MACOS_READ_RULE_WORKS: ${{ matrix.private && secrets.RULE_WORKS_READING_TOKEN || '' }}
           NAME: ${{ matrix.name }}
           PACKAGE: ${{ matrix.package }}
           GROWTH: ${{ matrix.growth }}
@@ -146,12 +158,12 @@ jobs:
           docker run --rm --network host -v "$PWD/$NAME:/$NAME" -w "/$NAME/$PACKAGE" \
             -e POSTGRES_HOST=localhost -e POSTGRES_PORT=5432 \
             -e POSTGRES_USER=swift -e POSTGRES_PASSWORD=swift -e POSTGRES_DB=growth_test \
-            -e "$GROWTH=/$NAME/requests.jsonl" \
+            -e "$GROWTH=/$NAME/requests.jsonl" -v "$PWD/tool:/rule:ro" \
+            -e GIT_CONFIG_COUNT -e GIT_CONFIG_KEY_0 -e GIT_CONFIG_VALUE_0 -e GIT_CONFIG_KEY_1 -e GIT_CONFIG_VALUE_1 \
+            -e MACOS_READ_RULE_CODES -e MACOS_READ_RULE_WORKS \
             "$SWIFT_IMAGE" \
-            sh -c 'swift test -c release --filter "Request Growth Tests"; status=$?; chmod -R a+rwX "$1"; exit $status' sh "/$NAME"
+            sh -c 'export PATH=/rule:$PATH; swift test -c release --filter "Request Growth Tests"; status=$?; chmod -R a+rwX "$1"; exit $status' sh "/$NAME"
           test -s "$NAME/requests.jsonl"
-      - name: Take rule
-        uses: rule-codes/.github/.github/actions/rule@main
       - name: Take the census command
         uses: ./.github/actions/census
         with:
