@@ -630,7 +630,8 @@ jobs:
           name: census-reports
           path: out
       # census interface, rule codes coverage and rule codes conformances, each repository at the sweep's head, in
-      # the image the parts test in (rule-codes/Issues#134).
+      # the image the parts test in (rule-codes/Issues#134), with their seccomp profile, so that coverage counts what
+      # the io_uring tests run.
       # An artifact keeps no file mode.
       - name: Make the tools runnable
         run: chmod +x tool/rule out/census
@@ -656,7 +657,7 @@ jobs:
           POSTGRES_DB: swift_postgresql_test
         run: >-
           tool/rule codes sweep reports "${{ matrix.shard }}" --work work --rule "$PWD/tool/rule" --census "$PWD/out/census"
-          --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" --deadline 16200 --container "$SWIFT_IMAGE"
+          --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" --deadline 16200 --container "$SWIFT_IMAGE" --seccomp .github/docker/seccomp.json
       # census post tries each file again while rule.codes does not answer or refuses with 401, 429 or a 5xx. Each
       # kind is posted also when the post of another kind failed.
       - name: Post the interface records to rule.codes
