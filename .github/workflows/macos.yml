@@ -30,6 +30,21 @@ on:
         description: "pkg and rule-source: owner/repo[@ref]; pkg may add arguments for swift test; fork-surface: owner/repo[@ref] ..."
         type: string
         default: ""
+  # Another organization's workflow with the same two inputs calls this one: its run takes that organization's runners,
+  # and commits its results to the branch `macos` of the repository that calls (rule-forks/.github).
+  workflow_call:
+    inputs:
+      task:
+        type: string
+        required: true
+      only:
+        type: string
+        default: ""
+    secrets:
+      MACOS_READ_RULE_CODES:
+        required: false
+      MACOS_READ_RULE_WORKS:
+        required: false
 
 defaults:
   run:
