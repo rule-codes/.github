@@ -1,0 +1,9 @@
+===== SUMMARY (pkg rule-forks/pointfreeco-swift-custom-dump, exit 1) =====
+rule-forks/pointfreeco-swift-custom-dump 4a220fd
+----- failed expectations -----
+----- error lines -----
+   |            `- error: public import of 'UserNotifications' was not used in public declarations or inlinable code [#UnusedImportAccess]
+/Users/runner/work/_temp/w/src/pointfreeco-swift-custom-dump/Sources/CustomDump/Conformances/UNNotificationInterruptionLevel+CustomDumpStringConvertible.swift:2:12: error: public import of 'UserNotifications' was not used in public declarations or inlinable code [#UnusedImportAccess]
+error: Build failed
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/pointfreeco-swift-custom-dump/Sources/CustomDump/Conformances/UNNotificationInterruptionLevel+CustomDumpStringConvertible.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: fatalError
