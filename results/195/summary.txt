@@ -1,0 +1,29 @@
+===== SUMMARY (pkg rule-forks/pointfreeco-swift-dependencies, exit 1) =====
+	 Executed 15 tests, with 0 failures (0 unexpected) in 0.322 (0.325) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.004 (0.004) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 2.028 (2.028) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 2.148 (2.149) seconds
+	 Executed 30 tests, with 0 failures (0 unexpected) in 0.295 (0.302) seconds
+	 Executed 32 tests, with 0 failures (0 unexpected) in 0.493 (0.500) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 1.739 (1.740) seconds
+	 Executed 43 tests, with 6 failures (3 unexpected) in 3.623 (3.631) seconds
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+	 Executed 81 tests, with 0 failures (0 unexpected) in 3.262 (3.280) seconds
+	 Executed 81 tests, with 0 failures (0 unexpected) in 3.262 (3.284) seconds
+	 Executed 81 tests, with 6 failures (3 unexpected) in 7.419 (7.434) seconds
+	 Executed 81 tests, with 6 failures (3 unexpected) in 7.419 (7.435) seconds
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.013 (0.014) seconds
+rule-forks/pointfreeco-swift-dependencies 9f7cbd6
+━ Test run with 31 tests in 12 suites passed after 0.658 seconds with 3 known issues.
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+----- failed expectations -----
+----- error lines -----
+/Users/runner/work/_temp/w/src/pointfreeco-swift-dependencies/Sources/Dependencies/DependencyValues/DependencyValues.WallKey.swift:22: error: -[DependenciesTests.DependencyValuesTests testPrepareDependencies_MultiplePreparesWithAccessBetween] : failed - @Dependency(\.date) has already been accessed 
+/Users/runner/work/_temp/w/src/pointfreeco-swift-dependencies/Sources/Dependencies/DependencyValues/DependencyValues.WallKey.swift:22: error: -[DependenciesTests.DependencyValuesTests testPrepareDependencies_MultiplePreparesWithNoAccessBetween] : failed - @Dependency(\.date) has already been accesse
+/Users/runner/work/_temp/w/src/pointfreeco-swift-dependencies/Sources/Dependencies/DependencyValues/DependencyValues.WallKey.swift:22: error: -[DependenciesTests.DependencyValuesTests testPrepareDependencies_alreadyCached] : failed - @Dependency(\.date) has already been accessed or prepared.
+/Users/runner/work/_temp/w/src/pointfreeco-swift-dependencies/Tests/DependenciesTests/DependencyValuesTests.swift:782: error: -[DependenciesTests.DependencyValuesTests testPrepareDependencies_MultiplePreparesWithNoAccessBetween] : Expected failure 'Currently this fails, but in the future we may allo
+/Users/runner/work/_temp/w/src/pointfreeco-swift-dependencies/Tests/DependenciesTests/DependencyValuesTests.swift:817: error: -[DependenciesTests.DependencyValuesTests testPrepareDependencies_MultiplePreparesWithAccessBetween] : Expected failure but none recorded
+/Users/runner/work/_temp/w/src/pointfreeco-swift-dependencies/Tests/DependenciesTests/DependencyValuesTests.swift:903: error: -[DependenciesTests.DependencyValuesTests testPrepareDependencies_alreadyCached] : Expected failure but none recorded
+━ Test failure() recorded a known issue at FireAndForget.swift:60:42: Caught error: Failure()
