@@ -18,35 +18,17 @@ outputs:
 runs:
   using: composite
   steps:
+    - uses: rule-codes/.github/.github/actions/rule@main
+      with:
+        into: ""
     - id: head
       shell: bash
-      env:
-        PINNED: ${{ inputs.sha }}
-      run: |
-        sha=$PINNED
-        if [ -z "$sha" ]; then
-          facts=Sources/Census/Census.Revision.Facts.swift
-          clone=$(mktemp -d)
-          git clone --quiet --filter=blob:none --no-checkout https://github.com/rule-works/census "$clone"
-          sha=$(git -C "$clone" rev-parse HEAD)
-          stored=$(curl --silent --fail --max-time 60 https://rule.codes/hooks/census | jq -r .reader || true)
-          for commit in $(git -C "$clone" rev-list --first-parent --max-count=200 HEAD); do
-            version=$(git -C "$clone" show "$commit:$facts" 2>/dev/null | sed -n 's/.*let version: Version = \([0-9]*\).*/\1/p' || true)
-            if [ -n "$version" ] && [ "$version" = "$stored" ]; then sha=$commit; break; fi
-          done
-          rm -rf "$clone"
-        fi
-        echo "census at $sha${PINNED:+ (pinned)}"
-        echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      run: rule codes sweep reader --commit "${{ inputs.sha }}"
     - id: cache
       uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: out/census
         key: census-static-${{ inputs.image }}-${{ steps.head.outputs.sha }}
-    - if: steps.cache.outputs.cache-hit != 'true'
-      uses: rule-codes/.github/.github/actions/rule@main
-      with:
-        into: ""
     - if: steps.cache.outputs.cache-hit != 'true'
       shell: bash
       run: >-
