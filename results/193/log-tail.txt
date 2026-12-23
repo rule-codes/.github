@@ -1,0 +1,399 @@
+• Conform 'ReuseClient' to the 'DependencyKey' protocol by providing a live implementation of your dependency, and make sure that the conformance is linked with this current application.
+
+• Override the implementation of 'ReuseClient' using 'withDependencies'. This is typically done at the entry point of your application, but can be done later too.
+DependencyValuesTests.swift:1038: Expected failure in -[DependenciesTests.DependencyValuesTests testUpdatingTestDependencyFromLiveContext_WhenUpdatingDependencies]: failed - @Dependency(\.reuseClient) has no live implementation, but was accessed from a live context.
+
+  Location:
+    DependenciesTests/DependencyValuesTests.swift:271
+  Dependency:
+    ReuseClient
+
+To fix you can do one of two things:
+
+• Conform 'ReuseClient' to the 'DependencyKey' protocol by providing a live implementation of your dependency, and make sure that the conformance is linked with this current application.
+
+• Override the implementation of 'ReuseClient' using 'withDependencies'. This is typically done at the entry point of your application, but can be done later too.
+Test Case '-[DependenciesTests.DependencyValuesTests testUpdatingTestDependencyFromLiveContext_WhenUpdatingDependencies]' passed (0.003 seconds).
+Test Case '-[DependenciesTests.DependencyValuesTests testWithTestValues]' started.
+Test Case '-[DependenciesTests.DependencyValuesTests testWithTestValues]' passed (0.000 seconds).
+Test Case '-[DependenciesTests.DependencyValuesTests testWithValue]' started.
+Test Case '-[DependenciesTests.DependencyValuesTests testWithValue]' passed (0.000 seconds).
+Test Case '-[DependenciesTests.DependencyValuesTests testWithValues]' started.
+Test Case '-[DependenciesTests.DependencyValuesTests testWithValues]' passed (0.000 seconds).
+Test Suite 'DependencyValuesTests' failed at 2026-12-23 17:25:55.324.
+	 Executed 43 tests, with 6 failures (3 unexpected) in 3.409 (3.418) seconds
+Test Suite 'FireAndForgetTests' started at 2026-12-23 17:25:55.324.
+Test Case '-[DependenciesTests.FireAndForgetTests testLiveContext_DependencyAccess]' started.
+Test Case '-[DependenciesTests.FireAndForgetTests testLiveContext_DependencyAccess]' passed (0.001 seconds).
+Test Case '-[DependenciesTests.FireAndForgetTests testLiveContext]' started.
+Test Case '-[DependenciesTests.FireAndForgetTests testLiveContext]' passed (0.617 seconds).
+Test Case '-[DependenciesTests.FireAndForgetTests testTestContext_Cancellation]' started.
+Test Case '-[DependenciesTests.FireAndForgetTests testTestContext_Cancellation]' passed (1.114 seconds).
+Test Case '-[DependenciesTests.FireAndForgetTests testTestContext]' started.
+Test Case '-[DependenciesTests.FireAndForgetTests testTestContext]' passed (0.117 seconds).
+Test Suite 'FireAndForgetTests' passed at 2026-12-23 17:25:57.174.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 1.849 (1.850) seconds
+Test Suite 'InvokeTestTests' started at 2026-12-23 17:25:57.174.
+Test Case '-[DependenciesTests.InvokeTestTests testOverride]' started.
+XCTExpectFailure: matcher accepted Assertion Failure at InvokeTestTests.swift:27: XCTAssertEqual failed: ("1.0") is not equal to ("2.0")
+InvokeTestTests.swift:27: Expected failure in -[DependenciesTests.InvokeTestTests testOverride]: XCTAssertEqual failed: ("1.0") is not equal to ("2.0")
+Test Case '-[DependenciesTests.InvokeTestTests testOverride]' passed (0.003 seconds).
+Test Suite 'InvokeTestTests' passed at 2026-12-23 17:25:57.178.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.003 (0.003) seconds
+Test Suite 'LocaleDependencyTests' started at 2026-12-23 17:25:57.178.
+Test Case '-[DependenciesTests.LocaleDependencyTests testOverriding_PreferredLocales]' started.
+Test Case '-[DependenciesTests.LocaleDependencyTests testOverriding_PreferredLocales]' passed (0.005 seconds).
+Test Suite 'LocaleDependencyTests' passed at 2026-12-23 17:25:57.183.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.005 (0.005) seconds
+Test Suite 'ResolutionTests' started at 2026-12-23 17:25:57.183.
+Test Case '-[DependenciesTests.ResolutionTests testClientWithDependency]' started.
+Test Case '-[DependenciesTests.ResolutionTests testClientWithDependency]' passed (0.002 seconds).
+Test Case '-[DependenciesTests.ResolutionTests testDependencyDependingOnDependency_Eager]' started.
+Test Case '-[DependenciesTests.ResolutionTests testDependencyDependingOnDependency_Eager]' passed (0.001 seconds).
+Test Case '-[DependenciesTests.ResolutionTests testDependencyDependingOnDependency_Lazy]' started.
+Test Case '-[DependenciesTests.ResolutionTests testDependencyDependingOnDependency_Lazy]' passed (0.001 seconds).
+Test Case '-[DependenciesTests.ResolutionTests testDependencyDependingOnDependency_Nested]' started.
+Test Case '-[DependenciesTests.ResolutionTests testDependencyDependingOnDependency_Nested]' passed (0.001 seconds).
+Test Case '-[DependenciesTests.ResolutionTests testDependencyDiamond]' started.
+Test Case '-[DependenciesTests.ResolutionTests testDependencyDiamond]' passed (0.002 seconds).
+Test Case '-[DependenciesTests.ResolutionTests testFirstAccessBehavior]' started.
+Test Case '-[DependenciesTests.ResolutionTests testFirstAccessBehavior]' passed (0.001 seconds).
+Test Case '-[DependenciesTests.ResolutionTests testParentChildScoping]' started.
+Test Case '-[DependenciesTests.ResolutionTests testParentChildScoping]' passed (0.001 seconds).
+Test Suite 'ResolutionTests' passed at 2026-12-23 17:25:57.195.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.009 (0.011) seconds
+Test Suite 'UUIDDependencyTests' started at 2026-12-23 17:25:57.195.
+Test Case '-[DependenciesTests.UUIDDependencyTests testIncrementing]' started.
+Test Case '-[DependenciesTests.UUIDDependencyTests testIncrementing]' passed (0.001 seconds).
+Test Case '-[DependenciesTests.UUIDDependencyTests testInitIntValue]' started.
+Test Case '-[DependenciesTests.UUIDDependencyTests testInitIntValue]' passed (0.001 seconds).
+Test Suite 'UUIDDependencyTests' passed at 2026-12-23 17:25:57.197.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'WithRandomNumberGeneratorDependencyTests' started at 2026-12-23 17:25:57.197.
+Test Case '-[DependenciesTests.WithRandomNumberGeneratorDependencyTests testWithRandomNumberGenerator]' started.
+Test Case '-[DependenciesTests.WithRandomNumberGeneratorDependencyTests testWithRandomNumberGenerator]' passed (0.001 seconds).
+Test Case '-[DependenciesTests.WithRandomNumberGeneratorDependencyTests testWithRandomNumberGeneratorThrowing]' started.
+Test Case '-[DependenciesTests.WithRandomNumberGeneratorDependencyTests testWithRandomNumberGeneratorThrowing]' passed (0.001 seconds).
+Test Suite 'WithRandomNumberGeneratorDependencyTests' passed at 2026-12-23 17:25:57.200.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'DependenciesTests.xctest' failed at 2026-12-23 17:25:57.200.
+	 Executed 81 tests, with 6 failures (3 unexpected) in 8.252 (8.273) seconds
+Test Suite 'All tests' failed at 2026-12-23 17:25:57.200.
+	 Executed 81 tests, with 6 failures (3 unexpected) in 8.252 (8.276) seconds
+Test Suite 'All tests' started at 2026-12-23 17:25:57.493.
+Test Suite 'DependenciesMacrosPluginTests.xctest' started at 2026-12-23 17:25:57.495.
+Test Suite 'DependencyClientMacroTests' started at 2026-12-23 17:25:57.495.
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testAvailability]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testAvailability]' passed (0.097 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testAvailability_NoMethod]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testAvailability_NoMethod]' passed (0.018 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testAvailability_WithDependencyEndpoint]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testAvailability_WithDependencyEndpoint]' passed (0.037 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testBasics]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testBasics]' passed (0.014 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testBooleanLiteral]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testBooleanLiteral]' passed (0.013 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testComments]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testComments]' passed (0.010 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testComputedProperty]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testComputedProperty]' passed (0.008 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testComputedPropertyGet]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testComputedPropertyGet]' passed (0.009 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testComputedPropertyWillSet]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testComputedPropertyWillSet]' passed (0.010 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testDefaultValue]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testDefaultValue]' passed (0.008 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testEndpointMacroAlreadyApplied]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testEndpointMacroAlreadyApplied]' passed (0.007 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testEndpointsBeforeNonEndpoints]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testEndpointsBeforeNonEndpoints]' passed (0.027 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testFatalError]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testFatalError]' passed (0.032 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testFloatLiteral]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testFloatLiteral]' passed (0.014 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testIntegerLiteral]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testIntegerLiteral]' passed (0.019 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testLet_WithDefault]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testLet_WithDefault]' passed (0.009 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testLet_WithoutDefault]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testLet_WithoutDefault]' passed (0.012 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testLetBinding]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testLetBinding]' passed (0.010 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testMissingTypeAnnotation]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testMissingTypeAnnotation]' passed (0.018 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testNonClosureDefault]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testNonClosureDefault]' passed (0.008 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testOptional]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testOptional]' passed (0.011 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testPackage]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testPackage]' passed (0.008 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testPrivate_WithDefault]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testPrivate_WithDefault]' passed (0.008 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testPrivate_WithoutDefault]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testPrivate_WithoutDefault]' passed (0.017 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testPublic_InternalProperties]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testPublic_InternalProperties]' passed (0.009 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testPublic_PublicProperties]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testPublic_PublicProperties]' passed (0.008 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testSendable]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testSendable]' passed (0.008 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testStaticVar]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testStaticVar]' passed (0.008 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testStringLiteral]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testStringLiteral]' passed (0.010 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testUninitializedEndpointDiagnostic]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testUninitializedEndpointDiagnostic]' passed (0.016 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testWithDependencyEndpointIgnored]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testWithDependencyEndpointIgnored]' passed (0.009 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testWithDependencyMacro]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientMacroTests testWithDependencyMacro]' passed (0.011 seconds).
+Test Suite 'DependencyClientMacroTests' passed at 2026-12-23 17:25:58.004.
+	 Executed 32 tests, with 0 failures (0 unexpected) in 0.502 (0.509) seconds
+Test Suite 'DependencyClientTests' started at 2026-12-23 17:25:58.004.
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientTests testUnimplementedEndpoint]' started.
+XCTExpectFailure: matcher accepted Assertion Failure at DependencyClientTests.swift:54: failed - Unimplemented: 'Client.fetch'
+DependencyClientTests.swift:54: Expected failure in -[DependenciesMacrosPluginTests.DependencyClientTests testUnimplementedEndpoint]: failed - Unimplemented: 'Client.fetch'
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientTests testUnimplementedEndpoint]' passed (2.083 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientTests testUnimplementedWithNonThrowingEndpoint]' started.
+XCTExpectFailure: matcher accepted Assertion Failure at DependencyClientTests.swift:59: failed - Unimplemented: 'ClientWithNonThrowingEndpoint.fetch'
+DependencyClientTests.swift:59: Expected failure in -[DependenciesMacrosPluginTests.DependencyClientTests testUnimplementedWithNonThrowingEndpoint]: failed - Unimplemented: 'ClientWithNonThrowingEndpoint.fetch'
+XCTExpectFailure: matcher accepted Assertion Failure at DependencyClientTests.swift:61: failed - Unimplemented: 'ClientWithNonThrowingEndpoint.fetchWithUnimplemented'
+DependencyClientTests.swift:61: Expected failure in -[DependenciesMacrosPluginTests.DependencyClientTests testUnimplementedWithNonThrowingEndpoint]: failed - Unimplemented: 'ClientWithNonThrowingEndpoint.fetchWithUnimplemented'
+XCTExpectFailure: matcher accepted Assertion Failure at DependencyClientTests.swift:61: failed - Unimplemented …
+
+  Defined in 'ClientWithNonThrowingEndpoint' at:
+    DependenciesMacrosPluginTests/DependencyClientTests.swift:61
+DependencyClientTests.swift:61: Expected failure in -[DependenciesMacrosPluginTests.DependencyClientTests testUnimplementedWithNonThrowingEndpoint]: failed - Unimplemented …
+
+  Defined in 'ClientWithNonThrowingEndpoint' at:
+    DependenciesMacrosPluginTests/DependencyClientTests.swift:61
+Test Case '-[DependenciesMacrosPluginTests.DependencyClientTests testUnimplementedWithNonThrowingEndpoint]' passed (0.012 seconds).
+Test Suite 'DependencyClientTests' passed at 2026-12-23 17:26:00.099.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 2.095 (2.095) seconds
+Test Suite 'DependencyEndpointMacroTests' started at 2026-12-23 17:26:00.099.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testAccessPackage]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testAccessPackage]' passed (0.006 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testAccessPackageWithMethodEquivalent]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testAccessPackageWithMethodEquivalent]' passed (0.008 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testAutoclosure]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testAutoclosure]' passed (0.012 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testBasics]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testBasics]' passed (0.005 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testComments]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testComments]' passed (0.005 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testEscapedIdentifier]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testEscapedIdentifier]' passed (0.011 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testEscapedIdentifier_ArgumentLabels]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testEscapedIdentifier_ArgumentLabels]' passed (0.008 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testExplicitOptionalReturnValue]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testExplicitOptionalReturnValue]' passed (0.008 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testFatalError]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testFatalError]' passed (0.015 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testFatalError_SilenceWarning]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testFatalError_SilenceWarning]' passed (0.012 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testInitialValue]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testInitialValue]' passed (0.007 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testInout]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testInout]' passed (0.011 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testInvalidName]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testInvalidName]' passed (0.004 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testKeywordName]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testKeywordName]' passed (0.008 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testLabeledArguments]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testLabeledArguments]' passed (0.011 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testMainActorSendableFunc]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testMainActorSendableFunc]' passed (0.008 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testMethodName]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testMethodName]' passed (0.007 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testMethodName_NoArguments]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testMethodName_NoArguments]' passed (0.006 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testMissingInitialValue]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testMissingInitialValue]' passed (0.012 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testMissingInitialValue_Arguments]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testMissingInitialValue_Arguments]' passed (0.020 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testMissingInitialValue_Throwing]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testMissingInitialValue_Throwing]' passed (0.010 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testMultilineClosure]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testMultilineClosure]' passed (0.008 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testNonClosureDefault]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testNonClosureDefault]' passed (0.002 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testNonStaticString]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testNonStaticString]' passed (0.004 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testOptionalReturnValue]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testOptionalReturnValue]' passed (0.006 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testSendableClosure]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testSendableClosure]' passed (0.010 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testSendableMethod]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testSendableMethod]' passed (0.009 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testTupleReturnValue]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testTupleReturnValue]' passed (0.008 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testVoidTupleReturnValue]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testVoidTupleReturnValue]' passed (0.005 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testWillSet]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointMacroTests testWillSet]' passed (0.007 seconds).
+Test Suite 'DependencyEndpointMacroTests' passed at 2026-12-23 17:26:00.358.
+	 Executed 30 tests, with 0 failures (0 unexpected) in 0.253 (0.259) seconds
+Test Suite 'DependencyEndpointTests' started at 2026-12-23 17:26:00.358.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointTests testUnimplemented]' started.
+XCTExpectFailure: matcher accepted Assertion Failure at DependencyEndpointTests.swift:11: failed - Unimplemented: 'Client.endpoint'
+DependencyEndpointTests.swift:11: Expected failure in -[DependenciesMacrosPluginTests.DependencyEndpointTests testUnimplemented]: failed - Unimplemented: 'Client.endpoint'
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointTests testUnimplemented]' passed (0.003 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointTests testUnimplementedWithDefault]' started.
+XCTExpectFailure: matcher accepted Assertion Failure at DependencyEndpointTests.swift:26: failed - Unimplemented: 'Client.endpoint'
+DependencyEndpointTests.swift:26: Expected failure in -[DependenciesMacrosPluginTests.DependencyEndpointTests testUnimplementedWithDefault]: failed - Unimplemented: 'Client.endpoint'
+Test Case '-[DependenciesMacrosPluginTests.DependencyEndpointTests testUnimplementedWithDefault]' passed (0.003 seconds).
+Test Suite 'DependencyEndpointTests' passed at 2026-12-23 17:26:00.365.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.006 (0.007) seconds
+Test Suite 'DependencyEntryMacroTests' started at 2026-12-23 17:26:00.365.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEntryMacroTests testInWrongExtension]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEntryMacroTests testInWrongExtension]' passed (0.004 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyEntryMacroTests testLiveValueAndTestValue]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEntryMacroTests testLiveValueAndTestValue]' passed (0.027 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyEntryMacroTests testLiveValuePreviewValueAndTestValue]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEntryMacroTests testLiveValuePreviewValueAndTestValue]' passed (0.029 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyEntryMacroTests testMissingInitializer]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEntryMacroTests testMissingInitializer]' passed (0.010 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyEntryMacroTests testMissingInitializerWithLiveValue]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEntryMacroTests testMissingInitializerWithLiveValue]' passed (0.019 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyEntryMacroTests testNotInExtension]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEntryMacroTests testNotInExtension]' passed (0.001 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyEntryMacroTests testPackageKeyName]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEntryMacroTests testPackageKeyName]' passed (0.015 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyEntryMacroTests testPreviewValueAndTestValue]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEntryMacroTests testPreviewValueAndTestValue]' passed (0.024 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyEntryMacroTests testPublicKeyName]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEntryMacroTests testPublicKeyName]' passed (0.028 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyEntryMacroTests testPublicPropertyDerivesPublicKeyName]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEntryMacroTests testPublicPropertyDerivesPublicKeyName]' passed (0.033 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyEntryMacroTests testPublicPropertyWithExplicitKeyNameAndTypeAnnotation]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEntryMacroTests testPublicPropertyWithExplicitKeyNameAndTypeAnnotation]' passed (0.016 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyEntryMacroTests testPublicPropertyWithImplicitKeyNameAndExistentialTypeAnnotation]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEntryMacroTests testPublicPropertyWithImplicitKeyNameAndExistentialTypeAnnotation]' passed (0.037 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyEntryMacroTests testPublicPropertyWithImplicitKeyNameAndTypeAnnotation]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEntryMacroTests testPublicPropertyWithImplicitKeyNameAndTypeAnnotation]' passed (0.028 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyEntryMacroTests testTestValueOnly]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEntryMacroTests testTestValueOnly]' passed (0.016 seconds).
+Test Case '-[DependenciesMacrosPluginTests.DependencyEntryMacroTests testWithTypeAnnotation]' started.
+Test Case '-[DependenciesMacrosPluginTests.DependencyEntryMacroTests testWithTypeAnnotation]' passed (0.024 seconds).
+Test Suite 'DependencyEntryMacroTests' passed at 2026-12-23 17:26:00.683.
+	 Executed 15 tests, with 0 failures (0 unexpected) in 0.313 (0.318) seconds
+Test Suite 'DependenciesMacrosPluginTests.xctest' passed at 2026-12-23 17:26:00.683.
+	 Executed 81 tests, with 0 failures (0 unexpected) in 3.168 (3.188) seconds
+Test Suite 'All tests' passed at 2026-12-23 17:26:00.684.
+	 Executed 81 tests, with 0 failures (0 unexpected) in 3.168 (3.191) seconds
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite NotificationCenterTests started.
+◇ Suite SwiftTestingTests started.
+◇ Suite AssertTests_SwiftTesting started.
+◇ Suite TestTraitTests started.
+◇ Suite PrepareDependenciesTests started.
+◇ Suite DependencyTestExtensionTests started.
+◇ Suite InnerSuite started.
+◇ Test failure() started.
+◇ Test basics() started.
+◇ Suite RootResettingTests started.
+◇ Test concurrent3() started.
+◇ Test concurrent1() started.
+◇ Suite FailedCast started.
+◇ Suite SuccessfulCast started.
+◇ Test parameterizedCachePollution(_:) started.
+◇ Test trait() started.
+◇ Test dependencyKeyTypeTrait() started.
+◇ Test cachePollution1() started.
+◇ Test concurrent2() started.
+◇ Test parameterizedCachePollution_ResetDependencies(_:) started.
+◇ Test repeatedTest() started.
+◇ Test dependencyKeyNonSendableValue() started.
+◇ Test statefulDependency3() started.
+◇ Test statefulDependency1() started.
+◇ Test isolation1() started.
+◇ Test assertDependency() started.
+◇ Test isolation2() started.
+◇ Test statefulDependency2() started.
+◇ Test uuid(value:) started.
+◇ Test cachePollution2() started.
+◇ Test isolation4() started.
+◇ Test isolation3() started.
+◇ Suite ResetsAtRootTests started.
+◇ Suite ResetsOnlyAtRootTests started.
+◇ Test case passing 1 argument argument → 1 to parameterizedCachePollution(_:) started.
+◇ Test traitOverridden() started.
+◇ Test traitInherited() started.
+◇ Test traitOverriddenWithDependencies() started.
+◇ Test case passing 1 argument argument → 1 to parameterizedCachePollution_ResetDependencies(_:) started.
+◇ Test case passing 1 argument argument → 2 to parameterizedCachePollution_ResetDependencies(_:) started.
+◇ Test case passing 1 argument argument → 3 to parameterizedCachePollution_ResetDependencies(_:) started.
+◇ Test case passing 1 argument argument → 4 to parameterizedCachePollution_ResetDependencies(_:) started.
+◇ Test case passing 1 argument argument → 5 to parameterizedCachePollution_ResetDependencies(_:) started.
+━ Test assertDependency() recorded a known issue at AssertTests.swift:49:1: Issue recorded
+◇ Test case passing 1 argument value → 1 to uuid(value:) started.
+━ Test assertDependency() recorded a known issue at AssertTests.swift:52:1: Issue recorded
+↳ This shouldn't happen.
+◇ Test keyPath() started.
+◇ Test key() started.
+◇ Test key() started.
+◇ Test keyPath() started.
+✔ Test basics() passed after 0.007 seconds.
+✔ Test dependencyKeyTypeTrait() passed after 0.007 seconds.
+✔ Test cachePollution1() passed after 0.007 seconds.
+✔ Test parameterizedCachePollution_ResetDependencies(_:) with 5 test cases passed after 0.007 seconds.
+✔ Test trait() passed after 0.007 seconds.
+✔ Test dependencyKeyNonSendableValue() passed after 0.007 seconds.
+✔ Test repeatedTest() passed after 0.007 seconds.
+✔ Test isolation2() passed after 0.007 seconds.
+✔ Test isolation1() passed after 0.007 seconds.
+━ Test assertDependency() passed after 0.007 seconds with 2 known issues.
+✔ Test cachePollution2() passed after 0.007 seconds.
+◇ Test freshDependencies(argument:) started.
+◇ Test date() started.
+✔ Test isolation4() passed after 0.007 seconds.
+━ Test failure() recorded a known issue at FireAndForget.swift:60:42: Caught error: Failure()
+◇ Test case passing 1 argument argument → 2 to parameterizedCachePollution(_:) started.
+✔ Test traitOverridden() passed after 0.004 seconds.
+✔ Test isolation3() passed after 0.008 seconds.
+✔ Test traitInherited() passed after 0.004 seconds.
+◇ Test case passing 1 argument value → 2 to uuid(value:) started.
+◇ Test case passing 1 argument argument → 1 to freshDependencies(argument:) started.
+◇ Test case passing 1 argument argument → 2 to freshDependencies(argument:) started.
+◇ Test case passing 1 argument argument → 3 to freshDependencies(argument:) started.
+✔ Test traitOverriddenWithDependencies() passed after 0.005 seconds.
+✔ Test key() passed after 0.002 seconds.
+✔ Test keyPath() passed after 0.002 seconds.
+━ Suite AssertTests_SwiftTesting passed after 0.010 seconds with 2 known issues.
+✔ Test freshDependencies(argument:) with 3 test cases passed after 0.002 seconds.
+✔ Test date() passed after 0.002 seconds.
+━ Test failure() passed after 0.010 seconds with 1 known issue.
+◇ Test case passing 1 argument argument → 3 to parameterizedCachePollution(_:) started.
+◇ Test case passing 1 argument value → 3 to uuid(value:) started.
+✔ Suite InnerSuite passed after 0.010 seconds.
+✔ Suite SuccessfulCast passed after 0.010 seconds.
+✔ Test uuid(value:) with 3 test cases passed after 0.010 seconds.
+✔ Suite ResetsAtRootTests passed after 0.010 seconds.
+✔ Suite ResetsOnlyAtRootTests passed after 0.010 seconds.
+◇ Test case passing 1 argument argument → 4 to parameterizedCachePollution(_:) started.
+✔ Suite RootResettingTests passed after 0.011 seconds.
+✔ Suite PrepareDependenciesTests passed after 0.011 seconds.
+◇ Test case passing 1 argument argument → 5 to parameterizedCachePollution(_:) started.
+✔ Test parameterizedCachePollution(_:) with 5 test cases passed after 0.011 seconds.
+✔ Suite SwiftTestingTests passed after 0.012 seconds.
+✔ Test key() passed after 0.128 seconds.
+✔ Test keyPath() passed after 0.134 seconds.
+✔ Suite FailedCast passed after 0.141 seconds.
+✔ Suite DependencyTestExtensionTests passed after 0.141 seconds.
+✔ Test concurrent1() passed after 0.680 seconds.
+✔ Test concurrent3() passed after 0.680 seconds.
+✔ Test concurrent2() passed after 0.684 seconds.
+✔ Test statefulDependency3() passed after 0.683 seconds.
+✔ Suite NotificationCenterTests passed after 0.684 seconds.
+✔ Test statefulDependency2() passed after 0.687 seconds.
+✔ Test statefulDependency1() passed after 0.687 seconds.
+✔ Suite TestTraitTests passed after 0.688 seconds.
+━ Test run with 31 tests in 12 suites passed after 0.688 seconds with 3 known issues.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+Note: Some test targets reported failures:
+  - DependenciesTests (XCTest)
