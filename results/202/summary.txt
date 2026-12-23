@@ -1,0 +1,34 @@
+===== SUMMARY (pkg rule-codes/sqlite@385c4ebf1df819de8471b5b9c2ece4bd3c65cd15, exit 1) =====
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.007) seconds
+rule-codes/sqlite 385c4eb
+━ Test run with 319 tests in 81 suites passed after 3.767 seconds with 1 known issue.
+✔ Test run with 13 tests in 1 suite passed after 0.051 seconds.
+✔ Test run with 4 tests in 1 suite passed after 0.125 seconds.
+✔ Test run with 6 tests in 3 suites passed after 0.044 seconds.
+✘ Test "a metadatabase made by GRDB is taken over as it is" failed after 1.085 seconds with 1 issue.
+✘ Test "a metadatabase made by GRDB is taken over as it is" recorded an issue at Metadatabase Tests.swift:182:10: Caught error: .database(SQLite error 1: duplicate column name: record)
+✘ Test "a metadatabase made by upstream SQLiteData under other table names gets its own tables" failed after 1.096 seconds with 1 issue.
+✘ Test "a metadatabase made by upstream SQLiteData under other table names gets its own tables" recorded an issue at Metadatabase Tests.swift:239:13: Expectation failed: counts == [1, 1, 7]
+✘ Test "remote creates records A, B and C, local receives A and C, remote deletes B and C" failed after 37.611 seconds with 1 issue.
+✘ Test "remote creates records A, B and C, local receives A and C, remote deletes B and C" recorded an issue at Foreign Key Constraint Tests.swift:164:31: Issue recorded
+✘ Test run with 253 tests in 63 suites failed after 54.516 seconds with 3 issues.
+----- failed expectations -----
+✘ Test "a metadatabase made by upstream SQLiteData under other table names gets its own tables" recorded an issue at Metadatabase Tests.swift:239:13: Expectation failed: counts == [1, 1, 7]
+↳ counts == [1, 1, 7] → false
+↳   counts → [Optional(1), Optional(1), Optional(8)]
+↳   [1, 1, 7] → [Optional(1), Optional(1), Optional(7)]
+✔ Test "an in-memory database gets a metadatabase of its own in a temporary file" passed after 0.794 seconds.
+✘ Test "a metadatabase made by GRDB is taken over as it is" recorded an issue at Metadatabase Tests.swift:182:10: Caught error: .database(SQLite error 1: duplicate column name: record)
+✔ Test "a metadatabase under the earlier names keeps its rows under the new names" passed after 1.085 seconds.
+✘ Test "a metadatabase made by GRDB is taken over as it is" failed after 1.085 seconds with 1 issue.
+✔ Test "a modification time is stored as nanoseconds since 1970 and read back as the same instant" passed after 1.085 seconds.
+✔ Test "the system fields keep the change tag" passed after 0.337 seconds.
+✘ Test "remote creates records A, B and C, local receives A and C, remote deletes B and C" recorded an issue at Foreign Key Constraint Tests.swift:164:31: Issue recorded
+↳ Inline snapshot does not match.
+  16 removed, 18 added
+  
+  @@ -1,16 +1,18 @@
+----- error lines -----
+✘ Test "a metadatabase made by GRDB is taken over as it is" recorded an issue at Metadatabase Tests.swift:182:10: Caught error: .database(SQLite error 1: duplicate column name: record)
