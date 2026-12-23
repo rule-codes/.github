@@ -1,0 +1,10 @@
+===== SUMMARY (pkg rule-forks/pointfreeco-swift-custom-dump, exit 1) =====
+rule-forks/pointfreeco-swift-custom-dump e7fbc5b
+----- failed expectations -----
+----- error lines -----
+    |             `- error: global function 'expectFailureThrew(file:line:)' is private and cannot be referenced from a '@_transparent' function
+/Users/runner/work/_temp/w/src/pointfreeco-swift-custom-dump/.build/checkouts/pointfreeco-swift-issue-reporting/Sources/IssueReporting/Internal/_XCTExpectedFailure.swift:111:13: error: global function 'expectFailureThrew(file:line:)' is private and cannot be referenced from a '@_transparent' functio
+error: Build failed
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/pointfreeco-swift-custom-dump/.build/checkouts/pointfreeco-swift-issue-reporting/Sources/IssueReporting/Internal/_XCTExpectedFailure.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: SwiftCompile normal arm64 failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: fatalError
