@@ -1,0 +1,9 @@
+===== SUMMARY (pkg rule-codes/sqlite@98c3b89c804bfa1e22a1ef2305ac28e84dffd3a3 --enable-all-traits, exit 1) =====
+rule-codes/sqlite 98c3b89
+----- failed expectations -----
+----- error lines -----
+     |   |                           |- error: type 'SQLite.Sync.Engine.$s10SQLite_SQL0A0V0A9_CloudKitE4SyncO6EngineC15isSynchronizing16DatabaseFunctionfMp_15isSynchronizingfMu_' does not conform to protocol 'SQLite.Function.Scalar'
+error: Build failed
+error: SwiftCompile normal arm64 failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: fatalError
+macro expansion @DatabaseFunction:19:27: error: type 'SQLite.Sync.Engine.$s10SQLite_SQL0A0V0A9_CloudKitE4SyncO6EngineC15isSynchronizing16DatabaseFunctionfMp_15isSynchronizingfMu_' does not conform to protocol 'SQLite.Function.Scalar'
