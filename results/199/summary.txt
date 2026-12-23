@@ -1,0 +1,26 @@
+===== SUMMARY (pkg rule-forks/pointfreeco-swift-issue-reporting@acc47941d54f9c36294b2bef68beccf6033b628e, exit 0) =====
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.004) seconds
+	 Executed 12 tests, with 0 failures (0 unexpected) in 3.568 (3.571) seconds
+	 Executed 12 tests, with 0 failures (0 unexpected) in 3.568 (3.572) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.046 (0.048) seconds
+	 Executed 8 tests, with 0 failures (0 unexpected) in 3.522 (3.523) seconds
+rule-forks/pointfreeco-swift-issue-reporting acc4794
+━ Test run with 39 tests in 4 suites passed after 0.009 seconds with 32 known issues.
+━ Test run with 6 tests in 1 suite passed after 0.028 seconds with 9 known issues.
+----- failed expectations -----
+----- error lines -----
+━ Test _withKnownIssue_throw() recorded a known issue at SwiftTestingTests.swift:87:23: Caught error: Failure()
+━ Test asyncAwaitAfterThrows() recorded a known issue at WithExpectedIssueTests.swift:42:29: Caught error: SomeError()
+━ Test asyncAwaitBeforeThrows() recorded a known issue at WithExpectedIssueTests.swift:34:29: Caught error: SomeError()
+━ Test basics() recorded a known issue at WithErrorReportingTests.swift:17:27: Caught error: SomeError()
+━ Test basics() recorded a known issue at WithErrorReportingTests.swift:9:28: Caught error: SomeError()
+━ Test mainActor() recorded a known issue at UnimplementedTests.swift:135:28: Caught error: UnimplementedFailure(description: "")
+━ Test overload() recorded a known issue at WithErrorReportingTests.swift:27:34: Caught error: SomeError()
+━ Test overload() recorded a known issue at WithErrorReportingTests.swift:35:33: Caught error: SomeError()
+━ Test reportError_CustomMessage() recorded a known issue at SwiftTestingTests.swift:51:20: Caught error: Failure()
+━ Test reportError_NoMessage() recorded a known issue at SwiftTestingTests.swift:29:20: Caught error: Failure()
+━ Test squashOptionalAsync() recorded a known issue at WithErrorReportingTests.swift:55:48: Caught error: SomeError()
+━ Test squashOptionalSync() recorded a known issue at WithErrorReportingTests.swift:45:42: Caught error: SomeError()
+━ Test syncThrows() recorded a known issue at WithExpectedIssueTests.swift:13:23: Caught error: SomeError()
+━ Test throwing() recorded a known issue at UnimplementedTests.swift:106:28: Caught error: UnimplementedFailure(description: "")
+━ Test unimplemented_ThrowingFunction() recorded a known issue at UnimplementedTests.swift:80:26: Caught error: UnimplementedFailure(description: "")
