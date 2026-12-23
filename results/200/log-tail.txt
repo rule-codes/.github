@@ -1,0 +1,399 @@
+[2955 / 3195] POSIX Kernel Thread
+[2969 / 3195] POSIX Kernel Thread-product
+[2972 / 3197] Test
+[2974 / 3197]
+[2976 / 3202] POSIX Kernel File
+[2978 / 3210] POSIX Kernel Process
+[2980 / 3214] POSIX Kernel Signal
+[2996 / 3218] POSIX Kernel Identity
+[3005 / 3226] POSIX Kernel File
+[3018 / 3226] ISO 9945 Kernel Lock
+[3025 / 3230] POSIX Kernel Signal-product
+[3030 / 3230] ISO 9945 Kernel Lock
+[3033 / 3230] POSIX Kernel Process
+[3040 / 3230] POSIX Kernel File
+[3042 / 3230] POSIX Kernel Identity-product
+[3044 / 3230] POSIX Kernel Identity
+[3047 / 3230] POSIX Kernel Descriptor
+[3051 / 3230] POSIX Kernel Environment
+[3052 / 3230] POSIX Kernel Environment
+[3055 / 3230] POSIX Kernel Descriptor
+[3056 / 3231] Test Apple
+[3057 / 3232]
+[3062 / 3242]
+[3066 / 3246] IETF RFC 768
+[3079 / 3246] POSIX Kernel Terminal
+[3082 / 3246] Apple Darwin Loader
+[3084 / 3246] Apple Darwin Loader
+[3093 / 3247]
+[3096 / 3250] POSIX Kernel Lock
+[3098 / 3253] POSIX Kernel Poll
+[3101 / 3265] POSIX Kernel Directory
+[3121 / 3265] POSIX Kernel Poll-product
+[3125 / 3265] POSIX Kernel Memory
+[3127 / 3265] POSIX Kernel Lock
+[3130 / 3265] POSIX Kernel Directory
+[3135 / 3265]
+[3144 / 3266] ISO 9945
+[3146 / 3266] POSIX Kernel Directory
+[3153 / 3266] ISO 9945 Kernel Poll
+[3163 / 3270] ISO 9945 Kernel Socket Address
+[3163 / 3270] POSIX
+[3164 / 3270] ISO 9945 Kernel Socket Address
+[3165 / 3270] ISO 9945 Kernel Socket Address
+[3172 / 3271] ISO 9945 Kernel Socket
+[3173 / 3271]
+[3177 / 3275] POSIX Loader
+[3185 / 3275] ISO 9945 Kernel Socket
+[3186 / 3275] ISO 9945 Kernel Socket
+[3192 / 3276] POSIX Kernel Signal
+[3195 / 3276] ISO 9945 Kernel Identity
+[3200 / 3276] ISO 9945 Kernel Clock-product
+[3204 / 3277] ISO 9945 Kernel Socket
+[3208 / 3281] POSIX Kernel Socket
+[3209 / 3285] POSIX Kernel Socket
+[3211 / 3285] POSIX Kernel Socket
+[3217 / 3285] POSIX Kernel Socket
+[3221 / 3285] Apple Darwin Kernel
+[3226 / 3285] Apple Darwin Kernel
+[3228 / 3286] Apple Darwin Kernel System
+[3232 / 3290] Apple Darwin Kernel
+[3240 / 3290]
+[3240 / 3290] Apple Darwin Kernel System-product
+[3243 / 3291] Darwin Kernel
+[3247 / 3295] Darwin Kernel
+[3256 / 3296] Kernel Loader
+[3261 / 3301] Kernel Loader
+[3270 / 3302] IssueReporting
+[3274 / 3306] IssueReporting
+[3275 / 3306] IssueReporting
+[3281 / 3307] IssueReporting
+[3283 / 3307] CustomDump
+[3287 / 3343]
+[3289 / 3343]
+[3294 / 3343]
+[3296 / 3343]
+[3297 / 3343]
+[3299 / 3343]
+[3305 / 3343]
+[3306 / 3343]
+[3309 / 3343]
+[3310 / 3343]
+[3311 / 3343]
+[3313 / 3343]
+[3317 / 3343] CustomDump
+[3318 / 3343] CustomDump
+[3319 / 3343] CustomDump
+[3320 / 3343] CustomDump
+[3325 / 3343] CustomDump
+[3327 / 3343] CustomDump
+[3333 / 3344]
+[3333 / 3344] CustomDump-product
+[3333 / 3344] CustomDumpTests-product
+[3334 / 3349]
+[3338 / 3349] CustomDumpTests-product
+[3339 / 3349] CustomDumpTests-product
+[3343 / 3349] CustomDumpTests-product
+/Users/runner/work/_temp/w/src/pointfreeco-swift-custom-dump/Tests/CustomDumpTests/DumpTests.swift:871:26: warning: use of protocol 'Error' as a type must be written 'any Error'; this will be an error in a future Swift language mode [#ExistentialAny]
+ 869 |     var dump = ""
+ 870 |     customDump(
+ 871 |       Result<Result<Int, Error>, Error>.success(.success(42)),
+     |                          `- warning: use of protocol 'Error' as a type must be written 'any Error'; this will be an error in a future Swift language mode [#ExistentialAny]
+ 872 |       to: &dump
+ 873 |     )
+
+/Users/runner/work/_temp/w/src/pointfreeco-swift-custom-dump/Tests/CustomDumpTests/DumpTests.swift:871:34: warning: use of protocol 'Error' as a type must be written 'any Error'; this will be an error in a future Swift language mode [#ExistentialAny]
+ 869 |     var dump = ""
+ 870 |     customDump(
+ 871 |       Result<Result<Int, Error>, Error>.success(.success(42)),
+     |                                  `- warning: use of protocol 'Error' as a type must be written 'any Error'; this will be an error in a future Swift language mode [#ExistentialAny]
+ 872 |       to: &dump
+ 873 |     )
+
+[#ExistentialAny]: <https://docs.swift.org/compiler/documentation/diagnostics/existential-any>
+[3345 / 3349] CustomDumpTests-product
+[3347 / 3349] CustomDumpTests-product
+Build complete! (141.08 sec)
+Test Suite 'All tests' started at 2026-12-23 18:25:18.460.
+Test Suite 'CustomDumpTests.xctest' started at 2026-12-23 18:25:18.462.
+Test Suite 'CoreImageTests' started at 2026-12-23 18:25:18.462.
+Test Case '-[CustomDumpTests.CoreImageTests testCIQRCodeDescriptor]' started.
+Test Case '-[CustomDumpTests.CoreImageTests testCIQRCodeDescriptor]' passed (0.003 seconds).
+Test Suite 'CoreImageTests' passed at 2026-12-23 18:25:18.466.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.003 (0.004) seconds
+Test Suite 'CoreLocationTests' started at 2026-12-23 18:25:18.466.
+Test Case '-[CustomDumpTests.CoreLocationTests testCLFloor]' started.
+Test Case '-[CustomDumpTests.CoreLocationTests testCLFloor]' passed (0.014 seconds).
+Test Case '-[CustomDumpTests.CoreLocationTests testCLLocation]' started.
+Test Case '-[CustomDumpTests.CoreLocationTests testCLLocation]' passed (0.014 seconds).
+Test Suite 'CoreLocationTests' passed at 2026-12-23 18:25:18.494.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.027 (0.028) seconds
+Test Suite 'DiffTests' started at 2026-12-23 18:25:18.494.
+Test Case '-[CustomDumpTests.DiffTests testAny]' started.
+Test Case '-[CustomDumpTests.DiffTests testAny]' passed (0.001 seconds).
+Test Case '-[CustomDumpTests.DiffTests testAnyHashable]' started.
+Test Case '-[CustomDumpTests.DiffTests testAnyHashable]' passed (0.009 seconds).
+Test Case '-[CustomDumpTests.DiffTests testAnyType]' started.
+Test Case '-[CustomDumpTests.DiffTests testAnyType]' passed (0.004 seconds).
+Test Case '-[CustomDumpTests.DiffTests testClass]' started.
+Test Case '-[CustomDumpTests.DiffTests testClass]' passed (0.033 seconds).
+Test Case '-[CustomDumpTests.DiffTests testClass_Repeated]' started.
+Test Case '-[CustomDumpTests.DiffTests testClass_Repeated]' passed (0.015 seconds).
+Test Case '-[CustomDumpTests.DiffTests testCollection]' started.
+Test Case '-[CustomDumpTests.DiffTests testCollection]' passed (0.004 seconds).
+Test Case '-[CustomDumpTests.DiffTests testCollectionCollapsing]' started.
+Test Case '-[CustomDumpTests.DiffTests testCollectionCollapsing]' passed (0.011 seconds).
+Test Case '-[CustomDumpTests.DiffTests testCustomDictionary]' started.
+Test Case '-[CustomDumpTests.DiffTests testCustomDictionary]' passed (0.006 seconds).
+Test Case '-[CustomDumpTests.DiffTests testCustomDumpRepresentableCollapsing]' started.
+Test Case '-[CustomDumpTests.DiffTests testCustomDumpRepresentableCollapsing]' passed (0.002 seconds).
+Test Case '-[CustomDumpTests.DiffTests testCustomMirror]' started.
+Test Case '-[CustomDumpTests.DiffTests testCustomMirror]' passed (0.002 seconds).
+Test Case '-[CustomDumpTests.DiffTests testCustomOverride]' started.
+Test Case '-[CustomDumpTests.DiffTests testCustomOverride]' passed (0.002 seconds).
+Test Case '-[CustomDumpTests.DiffTests testDeeplyNested]' started.
+Test Case '-[CustomDumpTests.DiffTests testDeeplyNested]' passed (0.005 seconds).
+Test Case '-[CustomDumpTests.DiffTests testDictionary]' started.
+Test Case '-[CustomDumpTests.DiffTests testDictionary]' passed (0.010 seconds).
+Test Case '-[CustomDumpTests.DiffTests testDictionaryCollapsing]' started.
+Test Case '-[CustomDumpTests.DiffTests testDictionaryCollapsing]' passed (0.210 seconds).
+Test Case '-[CustomDumpTests.DiffTests testDiffableObject]' started.
+Test Case '-[CustomDumpTests.DiffTests testDiffableObject]' passed (0.014 seconds).
+Test Case '-[CustomDumpTests.DiffTests testDiffableObjectCollectionIdentityAcrossGraphs]' started.
+Test Case '-[CustomDumpTests.DiffTests testDiffableObjectCollectionIdentityAcrossGraphs]' passed (0.001 seconds).
+Test Case '-[CustomDumpTests.DiffTests testDiffableObjectNestedIdentity]' started.
+Test Case '-[CustomDumpTests.DiffTests testDiffableObjectNestedIdentity]' passed (0.003 seconds).
+Test Case '-[CustomDumpTests.DiffTests testDiffableObjectNestedIdentityAcrossGraphs]' started.
+Test Case '-[CustomDumpTests.DiffTests testDiffableObjectNestedIdentityAcrossGraphs]' passed (0.003 seconds).
+Test Case '-[CustomDumpTests.DiffTests testDiffableObjectSingleValueContainer]' started.
+Test Case '-[CustomDumpTests.DiffTests testDiffableObjectSingleValueContainer]' passed (0.001 seconds).
+Test Case '-[CustomDumpTests.DiffTests testDifferentTypes]' started.
+Test Case '-[CustomDumpTests.DiffTests testDifferentTypes]' passed (0.004 seconds).
+Test Case '-[CustomDumpTests.DiffTests testEnum]' started.
+Test Case '-[CustomDumpTests.DiffTests testEnum]' passed (0.016 seconds).
+Test Case '-[CustomDumpTests.DiffTests testEnumCollapsing]' started.
+Test Case '-[CustomDumpTests.DiffTests testEnumCollapsing]' passed (0.002 seconds).
+Test Case '-[CustomDumpTests.DiffTests testInterleavedIndices]' started.
+Test Case '-[CustomDumpTests.DiffTests testInterleavedIndices]' passed (0.001 seconds).
+Test Case '-[CustomDumpTests.DiffTests testMultilineString]' started.
+Test Case '-[CustomDumpTests.DiffTests testMultilineString]' passed (0.003 seconds).
+Test Case '-[CustomDumpTests.DiffTests testNamespacedTypes]' started.
+Test Case '-[CustomDumpTests.DiffTests testNamespacedTypes]' passed (0.016 seconds).
+Test Case '-[CustomDumpTests.DiffTests testNestedCustomMirror]' started.
+Test Case '-[CustomDumpTests.DiffTests testNestedCustomMirror]' passed (0.007 seconds).
+Test Case '-[CustomDumpTests.DiffTests testObservationRegistrarFiltered]' started.
+Test Case '-[CustomDumpTests.DiffTests testObservationRegistrarFiltered]' passed (0.001 seconds).
+Test Case '-[CustomDumpTests.DiffTests testOptional]' started.
+Test Case '-[CustomDumpTests.DiffTests testOptional]' passed (0.003 seconds).
+Test Case '-[CustomDumpTests.DiffTests testRecursion]' started.
+Test Case '-[CustomDumpTests.DiffTests testRecursion]' passed (0.001 seconds).
+Test Case '-[CustomDumpTests.DiffTests testSet]' started.
+Test Case '-[CustomDumpTests.DiffTests testSet]' passed (0.002 seconds).
+Test Case '-[CustomDumpTests.DiffTests testSetCollapsing]' started.
+Test Case '-[CustomDumpTests.DiffTests testSetCollapsing]' passed (0.153 seconds).
+Test Case '-[CustomDumpTests.DiffTests testSingleValue]' started.
+Test Case '-[CustomDumpTests.DiffTests testSingleValue]' passed (0.000 seconds).
+Test Case '-[CustomDumpTests.DiffTests testStruct]' started.
+Test Case '-[CustomDumpTests.DiffTests testStruct]' passed (0.010 seconds).
+Test Case '-[CustomDumpTests.DiffTests testTuple]' started.
+Test Case '-[CustomDumpTests.DiffTests testTuple]' passed (0.002 seconds).
+Test Suite 'DiffTests' passed at 2026-12-23 18:25:19.058.
+	 Executed 34 tests, with 0 failures (0 unexpected) in 0.557 (0.564) seconds
+Test Suite 'DumpTests' started at 2026-12-23 18:25:19.058.
+Test Case '-[CustomDumpTests.DumpTests testAnyHashable]' started.
+Test Case '-[CustomDumpTests.DumpTests testAnyHashable]' passed (0.002 seconds).
+Test Case '-[CustomDumpTests.DumpTests testAnyType]' started.
+Test Case '-[CustomDumpTests.DumpTests testAnyType]' passed (0.027 seconds).
+Test Case '-[CustomDumpTests.DumpTests testClass]' started.
+Test Case '-[CustomDumpTests.DumpTests testClass]' passed (0.011 seconds).
+Test Case '-[CustomDumpTests.DumpTests testCollection]' started.
+Test Case '-[CustomDumpTests.DumpTests testCollection]' passed (0.006 seconds).
+Test Case '-[CustomDumpTests.DumpTests testCoreGraphics]' started.
+Test Case '-[CustomDumpTests.DumpTests testCoreGraphics]' passed (0.005 seconds).
+Test Case '-[CustomDumpTests.DumpTests testCustomMirror]' started.
+Test Case '-[CustomDumpTests.DumpTests testCustomMirror]' passed (0.002 seconds).
+Test Case '-[CustomDumpTests.DumpTests testCustomOverride]' started.
+Test Case '-[CustomDumpTests.DumpTests testCustomOverride]' passed (0.000 seconds).
+Test Case '-[CustomDumpTests.DumpTests testDictionary]' started.
+Test Case '-[CustomDumpTests.DumpTests testDictionary]' passed (0.008 seconds).
+Test Case '-[CustomDumpTests.DumpTests testDictionary_Nested]' started.
+Test Case '-[CustomDumpTests.DumpTests testDictionary_Nested]' passed (0.002 seconds).
+Test Case '-[CustomDumpTests.DumpTests testDiffableObject]' started.
+Test Case '-[CustomDumpTests.DumpTests testDiffableObject]' passed (0.015 seconds).
+Test Case '-[CustomDumpTests.DumpTests testDiffableObject_Primitive]' started.
+Test Case '-[CustomDumpTests.DumpTests testDiffableObject_Primitive]' passed (0.006 seconds).
+Test Case '-[CustomDumpTests.DumpTests testDuration]' started.
+Test Case '-[CustomDumpTests.DumpTests testDuration]' passed (0.003 seconds).
+Test Case '-[CustomDumpTests.DumpTests testEnum]' started.
+Test Case '-[CustomDumpTests.DumpTests testEnum]' passed (0.006 seconds).
+Test Case '-[CustomDumpTests.DumpTests testExplicitFilteredPropertyPreserved]' started.
+Test Case '-[CustomDumpTests.DumpTests testExplicitFilteredPropertyPreserved]' passed (0.004 seconds).
+Test Case '-[CustomDumpTests.DumpTests testGenerics]' started.
+Test Case '-[CustomDumpTests.DumpTests testGenerics]' passed (0.001 seconds).
+Test Case '-[CustomDumpTests.DumpTests testKeyPath]' started.
+Test Case '-[CustomDumpTests.DumpTests testKeyPath]' passed (0.007 seconds).
+Test Case '-[CustomDumpTests.DumpTests testLayersOfInheritance]' started.
+Test Case '-[CustomDumpTests.DumpTests testLayersOfInheritance]' passed (0.003 seconds).
+Test Case '-[CustomDumpTests.DumpTests testMultilineString]' started.
+Test Case '-[CustomDumpTests.DumpTests testMultilineString]' passed (0.001 seconds).
+Test Case '-[CustomDumpTests.DumpTests testNamespacedTypes]' started.
+Test Case '-[CustomDumpTests.DumpTests testNamespacedTypes]' passed (0.004 seconds).
+Test Case '-[CustomDumpTests.DumpTests testObservationRegistrarFiltered]' started.
+Test Case '-[CustomDumpTests.DumpTests testObservationRegistrarFiltered]' passed (0.004 seconds).
+Test Case '-[CustomDumpTests.DumpTests testOptional]' started.
+Test Case '-[CustomDumpTests.DumpTests testOptional]' passed (0.001 seconds).
+Test Case '-[CustomDumpTests.DumpTests testRecursion]' started.
+Test Case '-[CustomDumpTests.DumpTests testRecursion]' passed (0.027 seconds).
+Test Case '-[CustomDumpTests.DumpTests testRepetition]' started.
+Test Case '-[CustomDumpTests.DumpTests testRepetition]' passed (0.032 seconds).
+Test Case '-[CustomDumpTests.DumpTests testSet]' started.
+Test Case '-[CustomDumpTests.DumpTests testSet]' passed (0.000 seconds).
+Test Case '-[CustomDumpTests.DumpTests testSingleValue]' started.
+Test Case '-[CustomDumpTests.DumpTests testSingleValue]' passed (0.000 seconds).
+Test Case '-[CustomDumpTests.DumpTests testStandardLibrary]' started.
+Test Case '-[CustomDumpTests.DumpTests testStandardLibrary]' passed (0.001 seconds).
+Test Case '-[CustomDumpTests.DumpTests testString]' started.
+Test Case '-[CustomDumpTests.DumpTests testString]' passed (0.000 seconds).
+Test Case '-[CustomDumpTests.DumpTests testStruct]' started.
+Test Case '-[CustomDumpTests.DumpTests testStruct]' passed (0.006 seconds).
+Test Case '-[CustomDumpTests.DumpTests testSuperclass]' started.
+Test Case '-[CustomDumpTests.DumpTests testSuperclass]' passed (0.006 seconds).
+Test Case '-[CustomDumpTests.DumpTests testSwiftUI]' started.
+Test Case '-[CustomDumpTests.DumpTests testSwiftUI]' passed (0.015 seconds).
+Test Case '-[CustomDumpTests.DumpTests testTuple]' started.
+Test Case '-[CustomDumpTests.DumpTests testTuple]' passed (0.000 seconds).
+Test Case '-[CustomDumpTests.DumpTests testUnknownContexts]' started.
+Test Case '-[CustomDumpTests.DumpTests testUnknownContexts]' passed (0.002 seconds).
+Test Suite 'DumpTests' passed at 2026-12-23 18:25:19.273.
+	 Executed 32 tests, with 0 failures (0 unexpected) in 0.209 (0.215) seconds
+Test Suite 'FoundationTests' started at 2026-12-23 18:25:19.273.
+Test Case '-[CustomDumpTests.FoundationTests testAttributedString]' started.
+Test Case '-[CustomDumpTests.FoundationTests testAttributedString]' passed (0.000 seconds).
+Test Case '-[CustomDumpTests.FoundationTests testCFNumber]' started.
+Test Case '-[CustomDumpTests.FoundationTests testCFNumber]' passed (0.000 seconds).
+Test Case '-[CustomDumpTests.FoundationTests testDate]' started.
+Test Case '-[CustomDumpTests.FoundationTests testDate]' passed (0.002 seconds).
+Test Case '-[CustomDumpTests.FoundationTests testDecimal]' started.
+Test Case '-[CustomDumpTests.FoundationTests testDecimal]' passed (0.001 seconds).
+Test Case '-[CustomDumpTests.FoundationTests testNSArray]' started.
+Test Case '-[CustomDumpTests.FoundationTests testNSArray]' passed (0.001 seconds).
+Test Case '-[CustomDumpTests.FoundationTests testNSAttributedString]' started.
+Test Case '-[CustomDumpTests.FoundationTests testNSAttributedString]' passed (0.001 seconds).
+Test Case '-[CustomDumpTests.FoundationTests testNSCalendar]' started.
+Test Case '-[CustomDumpTests.FoundationTests testNSCalendar]' passed (0.006 seconds).
+Test Case '-[CustomDumpTests.FoundationTests testNSCountedSet]' started.
+Test Case '-[CustomDumpTests.FoundationTests testNSCountedSet]' passed (0.001 seconds).
+Test Case '-[CustomDumpTests.FoundationTests testNSData]' started.
+Test Case '-[CustomDumpTests.FoundationTests testNSData]' passed (0.001 seconds).
+Test Case '-[CustomDumpTests.FoundationTests testNSDataLargeByteCount]' started.
+Test Case '-[CustomDumpTests.FoundationTests testNSDataLargeByteCount]' passed (0.000 seconds).
+Test Case '-[CustomDumpTests.FoundationTests testNSDate]' started.
+Test Case '-[CustomDumpTests.FoundationTests testNSDate]' passed (0.001 seconds).
+Test Case '-[CustomDumpTests.FoundationTests testNSDictionary]' started.
+Test Case '-[CustomDumpTests.FoundationTests testNSDictionary]' passed (0.001 seconds).
+Test Case '-[CustomDumpTests.FoundationTests testNSError]' started.
+Test Case '-[CustomDumpTests.FoundationTests testNSError]' passed (0.009 seconds).
+Test Case '-[CustomDumpTests.FoundationTests testNSException]' started.
+Test Case '-[CustomDumpTests.FoundationTests testNSException]' passed (0.003 seconds).
+Test Case '-[CustomDumpTests.FoundationTests testNSExpression]' started.
+Test Case '-[CustomDumpTests.FoundationTests testNSExpression]' passed (0.000 seconds).
+Test Case '-[CustomDumpTests.FoundationTests testNSIndexPath]' started.
+Test Case '-[CustomDumpTests.FoundationTests testNSIndexPath]' passed (0.001 seconds).
+Test Case '-[CustomDumpTests.FoundationTests testNSIndexSet]' started.
+Test Case '-[CustomDumpTests.FoundationTests testNSIndexSet]' passed (0.004 seconds).
+Test Case '-[CustomDumpTests.FoundationTests testNSLocale]' started.
+Test Case '-[CustomDumpTests.FoundationTests testNSLocale]' passed (0.001 seconds).
+Test Case '-[CustomDumpTests.FoundationTests testNSMeasurement]' started.
+Test Case '-[CustomDumpTests.FoundationTests testNSMeasurement]' passed (0.003 seconds).
+Test Case '-[CustomDumpTests.FoundationTests testNSNotification]' started.
+Test Case '-[CustomDumpTests.FoundationTests testNSNotification]' passed (0.004 seconds).
+Test Case '-[CustomDumpTests.FoundationTests testNSNull]' started.
+Test Case '-[CustomDumpTests.FoundationTests testNSNull]' passed (0.003 seconds).
+Test Case '-[CustomDumpTests.FoundationTests testNSNumber]' started.
+Test Case '-[CustomDumpTests.FoundationTests testNSNumber]' passed (0.001 seconds).
+Test Case '-[CustomDumpTests.FoundationTests testNSOrderedSet]' started.
+Test Case '-[CustomDumpTests.FoundationTests testNSOrderedSet]' passed (0.001 seconds).
+Test Case '-[CustomDumpTests.FoundationTests testNSRange]' started.
+Test Case '-[CustomDumpTests.FoundationTests testNSRange]' passed (0.001 seconds).
+Test Case '-[CustomDumpTests.FoundationTests testNSSet]' started.
+Test Case '-[CustomDumpTests.FoundationTests testNSSet]' passed (0.001 seconds).
+Test Case '-[CustomDumpTests.FoundationTests testNSTimeZone]' started.
+Test Case '-[CustomDumpTests.FoundationTests testNSTimeZone]' passed (0.002 seconds).
+Test Case '-[CustomDumpTests.FoundationTests testNSURL]' started.
+Test Case '-[CustomDumpTests.FoundationTests testNSURL]' passed (0.001 seconds).
+Test Case '-[CustomDumpTests.FoundationTests testNSURLComponents]' started.
+Test Case '-[CustomDumpTests.FoundationTests testNSURLComponents]' passed (0.006 seconds).
+Test Case '-[CustomDumpTests.FoundationTests testNSURLQueryItem]' started.
+Test Case '-[CustomDumpTests.FoundationTests testNSURLQueryItem]' passed (0.001 seconds).
+Test Case '-[CustomDumpTests.FoundationTests testNSUUID]' started.
+Test Case '-[CustomDumpTests.FoundationTests testNSUUID]' passed (0.001 seconds).
+Test Case '-[CustomDumpTests.FoundationTests testURL]' started.
+Test Case '-[CustomDumpTests.FoundationTests testURL]' passed (0.001 seconds).
+Test Suite 'FoundationTests' passed at 2026-12-23 18:25:19.335.
+	 Executed 31 tests, with 0 failures (0 unexpected) in 0.056 (0.061) seconds
+Test Suite 'SwiftTests' started at 2026-12-23 18:25:19.335.
+Test Case '-[CustomDumpTests.SwiftTests testAnyHashable]' started.
+Test Case '-[CustomDumpTests.SwiftTests testAnyHashable]' passed (0.002 seconds).
+Test Case '-[CustomDumpTests.SwiftTests testCharacter]' started.
+Test Case '-[CustomDumpTests.SwiftTests testCharacter]' passed (0.000 seconds).
+Test Case '-[CustomDumpTests.SwiftTests testObjectIdentifier]' started.
+Test Case '-[CustomDumpTests.SwiftTests testObjectIdentifier]' passed (0.002 seconds).
+Test Case '-[CustomDumpTests.SwiftTests testSIMD]' started.
+Test Case '-[CustomDumpTests.SwiftTests testSIMD]' passed (0.005 seconds).
+Test Case '-[CustomDumpTests.SwiftTests testStaticString]' started.
+Test Case '-[CustomDumpTests.SwiftTests testStaticString]' passed (0.001 seconds).
+Test Case '-[CustomDumpTests.SwiftTests testUnicodeScalar]' started.
+Test Case '-[CustomDumpTests.SwiftTests testUnicodeScalar]' passed (0.001 seconds).
+Test Suite 'SwiftTests' passed at 2026-12-23 18:25:19.347.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.011 (0.012) seconds
+Test Suite 'UniformTypeIdentifiersTests' started at 2026-12-23 18:25:19.347.
+Test Case '-[CustomDumpTests.UniformTypeIdentifiersTests testUniformTypeIdentifiers]' started.
+Test Case '-[CustomDumpTests.UniformTypeIdentifiersTests testUniformTypeIdentifiers]' passed (0.001 seconds).
+Test Suite 'UniformTypeIdentifiersTests' passed at 2026-12-23 18:25:19.348.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'UserNotificationsTests' started at 2026-12-23 18:25:19.348.
+Test Case '-[CustomDumpTests.UserNotificationsTests testUNAuthorizationOptions]' started.
+Test Case '-[CustomDumpTests.UserNotificationsTests testUNAuthorizationOptions]' passed (0.001 seconds).
+Test Suite 'UserNotificationsTests' passed at 2026-12-23 18:25:19.349.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'CustomDumpTests.xctest' passed at 2026-12-23 18:25:19.349.
+	 Executed 108 tests, with 0 failures (0 unexpected) in 0.865 (0.887) seconds
+Test Suite 'All tests' passed at 2026-12-23 18:25:19.349.
+	 Executed 108 tests, with 0 failures (0 unexpected) in 0.865 (0.890) seconds
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ExpectDifferenceTests started.
+◇ Suite ExpectNoDifferenceTests started.
+◇ Test failure() started.
+◇ Test nonExhaustive() started.
+◇ Test basics() started.
+◇ Test basics() started.
+✔ Test nonExhaustive() passed after 0.001 seconds.
+✔ Test basics() passed after 0.001 seconds.
+━ Test failure() recorded a known issue at ExpectDifferenceTests.swift:36:25: Issue recorded
+↳ Difference: …
+  
+      User(
+    −   id: 44,
+    +   id: 43,
+        name: "Blob"
+      )
+  
+  (Expected: −, Actual: +)
+━ Test basics() recorded a known issue at ExpectNoDifferenceTests.swift:23:27: Issue recorded
+↳ Difference: …
+  
+      ExpectNoDifferenceTests.User(
+        id: UUID(DEADBEEF-DEAD-BEEF-DEAD-BEEFDEADBEEF),
+    −   name: "Blob",
+    +   name: "Blob Jr.",
+        bio: "Blobbed around the world."
+      )
+  
+  (First: −, Second: +)
+━ Test failure() passed after 0.013 seconds with 1 known issue.
+━ Test basics() passed after 0.013 seconds with 1 known issue.
+━ Suite ExpectNoDifferenceTests passed after 0.014 seconds with 1 known issue.
+━ Suite ExpectDifferenceTests passed after 0.014 seconds with 1 known issue.
+━ Test run with 4 tests in 2 suites passed after 0.015 seconds with 2 known issues.
