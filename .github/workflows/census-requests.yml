@@ -38,13 +38,7 @@ permissions:
 env:
   SWIFT_IMAGE: "mirror.gcr.io/library/swift:6.4"
   CENSUS: https://rule.codes/hooks/census
-  # A request's budget is the memory the server's instance leaves free, INSTANCE_BYTES less the server's `idle`,
-  # divided by AT_ONCE.
-  #
-  # INSTANCE_BYTES is one Clever Cloud nano, which is sold with 512 MB of memory. rule.codes runs on one
-  # (rule-works/rule-codes-host#17, 15 December 2026) and answers the requests of census and coordination. delivery and
-  # guestbook are not deployed: they are held to the same instance.
-  INSTANCE_BYTES: "536870912"
+  # A request's budget is the memory the server's instance leaves free, `instance` less `held`, divided by AT_ONCE.
   # AT_ONCE bounds the requests that read at once: the pool of connections, 10 in each server
   # (Rule_Codes.Host.Address.connections in rule-works/rule-codes-host; the default of PostgreSQL.Configuration in the
   # others). The HTTP server states no bound of its own.
@@ -94,21 +88,23 @@ jobs:
       fail-fast: false
       matrix:
         # package: the folder of the server's package. growth: the variable that names the file of its lines.
-        # idle: the resident bytes of the idle server, a glibc release build over an empty PostgreSQL 16 database,
-        # after its start and some requests, read from /proc on 23 December 2026.
+        # instance: the memory of the server's instance, in bytes. held: what the server itself holds of it, resident.
         # private: the server, or a package it uses, is private.
         include:
-          # rule-codes-host@b4fc141, after /health, /health/database, / and /repositories. The deployed static build
-          # may hold more.
-          - { name: census, package: census-server, growth: CENSUS_GROWTH, idle: 78921728 }
-          - { name: coordination, package: ., growth: COORDINATION_GROWTH, idle: 78921728, private: true }
-          # delivery@d27f734: 30200 kB after 100 requests (28332 kB before them). guestbook@1f1bfe0: 28212 kB after 50
-          # (26824 kB before them).
-          - { name: delivery, package: delivery-server, growth: DELIVERY_GROWTH, idle: 30924800 }
-          - { name: guestbook, package: guestbook-server, growth: GUESTBOOK_GROWTH, idle: 28889088, private: true }
+          # rule.codes answers the requests of census and coordination, on one Clever Cloud instance of size S, 2 GB. It
+          # held at most 1082 MiB in 24 hours of its log, to 23 December 2026 15:47 UTC (rule-works/rule-codes-host#17).
+          # Both change with the deployment: a repair of what it holds, or another size, moves them here.
+          - { name: census, package: census-server, growth: CENSUS_GROWTH, instance: 2147483648, held: 1134559232 }
+          - { name: coordination, package: ., growth: COORDINATION_GROWTH, instance: 2147483648, held: 1134559232, private: true }
+          # Not deployed, so this is an assumption: one nano, 512 MB. Each `held` is a glibc release build over an empty
+          # PostgreSQL 16 database, read from /proc on 23 December 2026: delivery@d27f734 30200 kB after 100 requests
+          # (28332 kB before them), guestbook@1f1bfe0 28212 kB after 50 (26824 kB before them).
+          - { name: delivery, package: delivery-server, growth: DELIVERY_GROWTH, instance: 536870912, held: 30924800 }
+          - { name: guestbook, package: guestbook-server, growth: GUESTBOOK_GROWTH, instance: 536870912, held: 28889088, private: true }
     services:
       postgres:
-        image: public.ecr.aws/docker/library/postgres:18@sha256:768da55bc59463b98ff61568830df30af8bd092a37cd58b96de65ce3ceb8b2a1
+        # Google's mirror of Docker Hub: ECR refused pulls on 23 December 2026 ("Data limit exceeded").
+        image: mirror.gcr.io/library/postgres:18@sha256:768da55bc59463b98ff61568830df30af8bd092a37cd58b96de65ce3ceb8b2a1
         env:
           POSTGRES_USER: swift
           POSTGRES_PASSWORD: swift
@@ -172,9 +168,10 @@ jobs:
       - name: Write the record
         env:
           NAME: ${{ matrix.name }}
-          IDLE_BYTES: ${{ matrix.idle }}
+          MEMORY: ${{ matrix.instance }}
+          HELD: ${{ matrix.held }}
         run: >-
-          out/census report --kind requests --memory "$((INSTANCE_BYTES - IDLE_BYTES))" --at-once "$AT_ONCE"
+          out/census report --kind requests --memory "$((MEMORY - HELD))" --at-once "$AT_ONCE"
           --repository "rule-works/$NAME" --platform linux
           --run "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           --out record.json "$NAME" "$NAME/requests.jsonl"
