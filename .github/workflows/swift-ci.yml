@@ -24,6 +24,15 @@ name: Swift CI (reusable)
 #   windows           true: adds the leg "Build · Windows": the package built and tested on windows-2022 with
 #                     `rule codes test` (the image that the Windows sweep uses, for the same reason: see
 #                     sweep-daily.yml). Default false.
+#   private           true: a private repository opts in to this run. Without it every leg skips a private
+#                     repository, whose runs use its account's Actions minutes. Such a repository runs one leg
+#                     fewer: with service-image, "Service" runs the same tests, so the standard leg is left out.
+#                     It is built at the newest heads: a Package.resolved it commits holds its last release's pins.
+#
+# SECRETS. A private repository whose graph holds other private repositories passes a token that reads their
+# contents, one per organization, since a fine-grained token reaches one owner: read-rule-codes and
+# read-rule-works. git takes them through `rule codes sweep credential`; no file holds a token. The caller names each
+# one, since `secrets: inherit` does not reach another organization's workflow.
 #
 # A ci.yml with inputs is still one hop: `uses: rule-codes/.github/.github/workflows/swift-ci.yml@main` and `with:`.
 
@@ -48,21 +57,46 @@ on:
       windows:
         type: boolean
         default: false
+      private:
+        type: boolean
+        default: false
+    secrets:
+      read-rule-codes:
+        required: false
+      read-rule-works:
+        required: false
 
 permissions:
   contents: read
 
+# git asks rule for the token of a private repository (credential.useHttpPath shows it the owner). Only a private
+# repository that opted in sets this; elsewhere the count is 0 and git reads none of it.
+env:
+  GIT_CONFIG_COUNT: ${{ inputs.private && '2' || '0' }}
+  GIT_CONFIG_KEY_0: credential.helper
+  GIT_CONFIG_VALUE_0: "!rule codes sweep credential"
+  GIT_CONFIG_KEY_1: credential.useHttpPath
+  GIT_CONFIG_VALUE_1: "true"
+
 jobs:
   linux:
     name: Build · Linux
-    if: ${{ !github.event.repository.private }}
+    if: ${{ !github.event.repository.private || (inputs.private && inputs.service-image == '') }}
     runs-on: ubuntu-latest
     # Images come from mirror.gcr.io, Google's mirror of Docker Hub: on 16 December 2026 Docker Hub refused
     # pulls from GitHub's runners ("too many failed login attempts"), and every workflow that pulled from it failed.
     container: mirror.gcr.io/library/swift:6.4
     timeout-minutes: 40
+    env:
+      MACOS_READ_RULE_CODES: ${{ secrets.read-rule-codes }}
+      MACOS_READ_RULE_WORKS: ${{ secrets.read-rule-works }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # A committed Package.resolved holds the pins of the last release; a run on main is at the newest heads.
+      - name: Take the newest heads
+        if: inputs.private
+        shell: bash
+        run: rm -f Package.resolved
       - uses: rule-codes/.github/.github/actions/install-system-deps@1d165acae2f828f8cd46d6e5be14f56671b9826f
       # Release, every trait on: swift test where the manifest declares a test target, else swift build; then the
       # package under Tests. Line by line, so a test that hangs leaves a line that names it.
@@ -71,7 +105,7 @@ jobs:
 
   service:
     name: ${{ matrix.tls && 'Service · TLS' || 'Service' }}
-    if: ${{ !github.event.repository.private && inputs.service-image != '' }}
+    if: ${{ (!github.event.repository.private || inputs.private) && inputs.service-image != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     strategy:
@@ -85,8 +119,15 @@ jobs:
       POSTGRES_USER: swift
       POSTGRES_DB: ${{ inputs.service-database }}
       POSTGRES_TLS: ${{ matrix.tls && 'require' || 'disable' }}
+      MACOS_READ_RULE_CODES: ${{ secrets.read-rule-codes }}
+      MACOS_READ_RULE_WORKS: ${{ secrets.read-rule-works }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # A committed Package.resolved holds the pins of the last release; a run on main is at the newest heads.
+      - name: Take the newest heads
+        if: inputs.private
+        shell: bash
+        run: rm -f Package.resolved
       - name: Take rule
         uses: rule-codes/.github/.github/actions/rule@main
         with:
@@ -100,18 +141,28 @@ jobs:
         run: |
           docker run --rm --network host -v "$PWD:/w" -w /w -v "$RUNNER_TEMP/rule:/rule:ro" \
             -e POSTGRES_HOST -e POSTGRES_PORT -e POSTGRES_USER -e POSTGRES_DB -e POSTGRES_TLS \
+            -e GIT_CONFIG_COUNT -e GIT_CONFIG_KEY_0 -e GIT_CONFIG_VALUE_0 -e GIT_CONFIG_KEY_1 -e GIT_CONFIG_VALUE_1 \
+            -e MACOS_READ_RULE_CODES -e MACOS_READ_RULE_WORKS \
             -e POSTGRES_TLS_CA -v "$RUNNER_TEMP/tls:$RUNNER_TEMP/tls:ro" \
             mirror.gcr.io/library/swift:6.4 \
             bash -c 'export PATH=/rule:$PATH && rule codes libraries && rule codes test'
 
   extra:
     name: Extra · ${{ inputs.extra-name }}
-    if: ${{ !github.event.repository.private && inputs.extra-command != '' }}
+    if: ${{ (!github.event.repository.private || inputs.private) && inputs.extra-command != '' }}
     runs-on: ubuntu-latest
     container: mirror.gcr.io/library/swift:6.4
     timeout-minutes: 40
+    env:
+      MACOS_READ_RULE_CODES: ${{ secrets.read-rule-codes }}
+      MACOS_READ_RULE_WORKS: ${{ secrets.read-rule-works }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # A committed Package.resolved holds the pins of the last release; a run on main is at the newest heads.
+      - name: Take the newest heads
+        if: inputs.private
+        shell: bash
+        run: rm -f Package.resolved
       - uses: rule-codes/.github/.github/actions/install-system-deps@1d165acae2f828f8cd46d6e5be14f56671b9826f
       - name: Run
         env:
@@ -120,12 +171,20 @@ jobs:
 
   windows:
     name: Build · Windows
-    if: ${{ !github.event.repository.private && inputs.windows }}
+    if: ${{ (!github.event.repository.private || inputs.private) && inputs.windows }}
     # windows-2022, not windows-latest: see sweep-daily.yml (rule-codes/Issues#175).
     runs-on: windows-2022
     timeout-minutes: 60
+    env:
+      MACOS_READ_RULE_CODES: ${{ secrets.read-rule-codes }}
+      MACOS_READ_RULE_WORKS: ${{ secrets.read-rule-works }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # A committed Package.resolved holds the pins of the last release; a run on main is at the newest heads.
+      - name: Take the newest heads
+        if: inputs.private
+        shell: bash
+        run: rm -f Package.resolved
       - uses: SwiftyLab/setup-swift@38f54a76b70d989321de9dc7c840618c08cf56e9 # v1.14.0
         with:
           swift-version: "6.4"
