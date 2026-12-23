@@ -8,7 +8,7 @@ name: sweep
 #
 # The jobs: `heads` reads every head once and plans the parts; `tool` builds rule; `part` builds and tests one
 # part at exactly those heads; `lint` lints one shard; `checks` runs the allocation count and the repository rules
-# of one shard, and reads which public names no dependent uses (`unused`) and posts them to rule.codes; `reports` reads the interface, coverage and conformances of one shard and posts them to rule.codes;
+# of one shard, and reads which public names no dependent uses (`unused`) and posts them to rule.codes; `reports` reads the interface, coverage and conformances of one shard, counts the tests of the packages in scope of rule-codes/Issues#270, and posts them to rule.codes;
 # `settings` sets the GitHub settings of one slice and reads them back; `hops` counts the hops of one shard on macOS; `hidden` counts the hidden dependencies of one shard on Linux; `expectations` names the tests that the commits since the last Linux sweep loosened; `record` writes the record to the branch `sweeps` and posts it to rule.codes. The callers (sweep-linux.yml, sweep-macos.yml) hold the triggers and the one-at-a-time group.
 # Each step is one command of `rule codes sweep` (fetch, graph, choose, plan, part, lint, checks, reports) or of census (settings among them).
 #
@@ -631,7 +631,8 @@ jobs:
           path: out
       # census interface, rule codes coverage and rule codes conformances, each repository at the sweep's head, in
       # the image the parts test in (rule-codes/Issues#134), with their seccomp profile, so that coverage counts what
-      # the io_uring tests run.
+      # the io_uring tests run. --tests names the four trial packages of rule-codes/Issues#270: their tests and those of
+      # the packages below them are counted on the build coverage made. A failed count or post turns nothing red.
       # An artifact keeps no file mode.
       - name: Make the tools runnable
         run: chmod +x tool/rule out/census
@@ -658,6 +659,7 @@ jobs:
         run: >-
           tool/rule codes sweep reports "${{ matrix.shard }}" --work work --rule "$PWD/tool/rule" --census "$PWD/out/census"
           --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" --deadline 16200 --container "$SWIFT_IMAGE" --seccomp .github/docker/seccomp.json
+          --tests "either ietf-rfc-4648 html-render guestbook"
       # census post tries each file again while rule.codes does not answer or refuses with 401, 429 or a 5xx. Each
       # kind is posted also when the post of another kind failed.
       - name: Post the interface records to rule.codes
@@ -678,6 +680,13 @@ jobs:
         env:
           CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
         run: out/census post --kind conformances --strict work/reports/conformances/
+      - name: Post the test records to rule.codes
+        if: ${{ !cancelled() && steps.read.outcome == 'success' && hashFiles('work/reports/tests/*.json') != '' }}
+        continue-on-error: true
+        timeout-minutes: 20
+        env:
+          CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
+        run: out/census post --kind tests --strict work/reports/tests/
       # Named checks-reports-*, so the record takes the lines with the checks.
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
