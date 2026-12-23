@@ -1,0 +1,15 @@
+===== SUMMARY (pkg rule-forks/pointfreeco-swift-custom-dump, exit 1) =====
+rule-forks/pointfreeco-swift-custom-dump 9c67c41
+----- failed expectations -----
+----- error lines -----
+    |                                                                   `- error: 'alert' was deprecated in macOS 11.0 [#DeprecatedDeclaration]
+   |                         `- error: 'PeriodUnit' was deprecated in macOS 15.0: Use Product.SubscriptionPeriod.Unit. [#DeprecatedDeclaration]
+   |               `- error: 'SKPaymentTransactionState' was deprecated in macOS 15.0: Use PurchaseResult from Product.purchase(confirmIn:options:). [#DeprecatedDeclaration]
+   |               `- error: 'SKProduct' was deprecated in macOS 15.0: Use Product. [#DeprecatedDeclaration]
+/Users/runner/work/_temp/w/src/pointfreeco-swift-custom-dump/Sources/CustomDump/Conformances/StoreKit.swift:29:15: error: 'SKProduct' was deprecated in macOS 15.0: Use Product. [#DeprecatedDeclaration]
+/Users/runner/work/_temp/w/src/pointfreeco-swift-custom-dump/Sources/CustomDump/Conformances/StoreKit.swift:29:25: error: 'PeriodUnit' was deprecated in macOS 15.0: Use Product.SubscriptionPeriod.Unit. [#DeprecatedDeclaration]
+/Users/runner/work/_temp/w/src/pointfreeco-swift-custom-dump/Sources/CustomDump/Conformances/UserNotifications.swift:175:67: error: 'alert' was deprecated in macOS 11.0 [#DeprecatedDeclaration]
+[3317 / 3341] CustomDump/Users/runner/work/_temp/w/src/pointfreeco-swift-custom-dump/Sources/CustomDump/Conformances/StoreKit.swift:4:15: error: 'SKPaymentTransactionState' was deprecated in macOS 15.0: Use PurchaseResult from Product.purchase(confirmIn:options:). [#DeprecatedDeclaration]
+error: Build failed
+error: SwiftCompile normal arm64 failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: fatalError
