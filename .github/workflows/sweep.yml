@@ -356,11 +356,14 @@ jobs:
       matrix:
         part: ${{ fromJSON(needs.heads.outputs.parts) }}
     runs-on: ${{ inputs.os == 'linux' && 'ubuntu-latest' || 'xcode-27' }}
-    # A part ends after 60 minutes (--deadline 3600) and still writes its results; what it did not reach is notrun.
-    # The job's timeout is 80 minutes: 20 more, for the steps before the build and the uploads.
+    # A part ends at its --deadline and still writes its results; what it did not reach is notrun, and the next sweep
+    # tests it first (rule-codes/Issues#119). On Linux that is 60 minutes, with a job timeout of 80: 20 more, for the
+    # steps before the build and the uploads. A macOS part gets 210 minutes, so that every repository has its turn
+    # after a build of up to 45 minutes: one whose tests run alone is not cut by the deadline (30 minutes at most), so
+    # the job's timeout is 270.
     # A build or test that writes no output for 15 minutes (--silence) is stopped: a repository whose tests hang
     # is red, its detail naming the last test that started, and the part goes on with the rest.
-    timeout-minutes: 80
+    timeout-minutes: ${{ inputs.os == 'linux' && 80 || 270 }}
     env:
       DEVELOPER_DIR: ${{ inputs.os != 'linux' && '/Applications/Xcode_27.3.app/Contents/Developer' || '' }}
     steps:
@@ -386,7 +389,7 @@ jobs:
       - name: Build and test
         run: >-
           tool/rule codes sweep part "${{ matrix.part }}" --work work --rule "$PWD/tool/rule"
-          --platform "${{ inputs.platform }}" --configuration "${{ inputs.configuration }}" --deadline 3600 --silence 900
+          --platform "${{ inputs.platform }}" --configuration "${{ inputs.configuration }}" --deadline ${{ inputs.os == 'linux' && 3600 || 12600 }} --silence 900
           --without-tests "${{ inputs.untested }}" --without-traits "${{ inputs.untraited }}"
           ${{ inputs.traits == 'default' && '--default-traits' || '' }}
           ${{ inputs.os == 'linux' && '--container "$SWIFT_IMAGE" --seccomp .github/docker/seccomp.json' || '--image "Xcode $XCODE_VERSION on ${ImageOS:-macos} ${ImageVersion:-}"' }}
