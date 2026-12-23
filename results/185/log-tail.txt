@@ -1,0 +1,399 @@
+[3452 / 3476] InlineSnapshotTesting
+[3457 / 3481] InlineSnapshotTesting
+[3462 / 3481] InlineSnapshotTesting
+[3465 / 3481] InlineSnapshotTesting
+[3471 / 3482] InlineSnapshotTesting-product
+[3471 / 3482] InlineSnapshotTestingTests-product
+[3475 / 3511]
+[3479 / 3511]
+[3482 / 3511]
+[3485 / 3511]
+[3486 / 3511]
+[3487 / 3511]
+[3489 / 3511]
+[3491 / 3511]
+[3493 / 3511]
+[3494 / 3511]
+[3496 / 3511]
+[3500 / 3511] InlineSnapshotTestingTests-product
+[3505 / 3511] InlineSnapshotTestingTests-product
+[3507 / 3511] InlineSnapshotTestingTests-product
+[3508 / 3511] InlineSnapshotTestingTests-product
+[3509 / 3511] InlineSnapshotTestingTests-product
+Build complete! (220.05 sec)
+Test Suite 'All tests' started at 2026-12-23 16:16:31.199.
+Test Suite 'SnapshotTestingTests.xctest' started at 2026-12-23 16:16:31.200.
+Test Suite 'DeprecationTests' started at 2026-12-23 16:16:31.201.
+Test Case '-[SnapshotTestingTests.DeprecationTests testIsRecordingProxy]' started.
+Test Case '-[SnapshotTestingTests.DeprecationTests testIsRecordingProxy]' passed (0.002 seconds).
+Test Suite 'DeprecationTests' passed at 2026-12-23 16:16:31.204.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+Test Suite 'RecordTests' started at 2026-12-23 16:16:31.204.
+Test Case '-[SnapshotTestingTests.RecordTests testRecordAll_Fresh]' started.
+XCTExpectFailure: matcher accepted Assertion Failure at RecordTests.swift:105: failed - Record mode is on. Automatically recorded snapshot: …
+
+open "file:///Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Tests/SnapshotTestingTests/__Snapshots__/RecordTests/testRecordAll_Fresh.1.json"
+
+Turn record mode off and re-run "testRecordAll_Fresh" to assert against the newly-recorded snapshot
+RecordTests.swift:105: Expected failure in -[SnapshotTestingTests.RecordTests testRecordAll_Fresh]: failed - Record mode is on. Automatically recorded snapshot: …
+
+open "file:///Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Tests/SnapshotTestingTests/__Snapshots__/RecordTests/testRecordAll_Fresh.1.json"
+
+Turn record mode off and re-run "testRecordAll_Fresh" to assert against the newly-recorded snapshot
+Test Case '-[SnapshotTestingTests.RecordTests testRecordAll_Fresh]' passed (0.278 seconds).
+Test Case '-[SnapshotTestingTests.RecordTests testRecordAll_Overwrite]' started.
+XCTExpectFailure: matcher accepted Assertion Failure at RecordTests.swift:127: failed - Record mode is on. Automatically recorded snapshot: …
+
+open "file:///Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Tests/SnapshotTestingTests/__Snapshots__/RecordTests/testRecordAll_Overwrite.1.json"
+
+Turn record mode off and re-run "testRecordAll_Overwrite" to assert against the newly-recorded snapshot
+RecordTests.swift:127: Expected failure in -[SnapshotTestingTests.RecordTests testRecordAll_Overwrite]: failed - Record mode is on. Automatically recorded snapshot: …
+
+open "file:///Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Tests/SnapshotTestingTests/__Snapshots__/RecordTests/testRecordAll_Overwrite.1.json"
+
+Turn record mode off and re-run "testRecordAll_Overwrite" to assert against the newly-recorded snapshot
+Test Case '-[SnapshotTestingTests.RecordTests testRecordAll_Overwrite]' passed (0.003 seconds).
+Test Case '-[SnapshotTestingTests.RecordTests testRecordFailed_MissingFile]' started.
+XCTExpectFailure: matcher accepted Assertion Failure at RecordTests.swift:193: failed - No reference was found on disk. Automatically recorded snapshot: …
+
+open "file:///Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Tests/SnapshotTestingTests/__Snapshots__/RecordTests/testRecordFailed_MissingFile.1.json"
+
+Re-run "testRecordFailed_MissingFile" to assert against the newly-recorded snapshot.
+RecordTests.swift:193: Expected failure in -[SnapshotTestingTests.RecordTests testRecordFailed_MissingFile]: failed - No reference was found on disk. Automatically recorded snapshot: …
+
+open "file:///Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Tests/SnapshotTestingTests/__Snapshots__/RecordTests/testRecordFailed_MissingFile.1.json"
+
+Re-run "testRecordFailed_MissingFile" to assert against the newly-recorded snapshot.
+Test Case '-[SnapshotTestingTests.RecordTests testRecordFailed_MissingFile]' passed (0.002 seconds).
+Test Case '-[SnapshotTestingTests.RecordTests testRecordFailed_NoFailure]' started.
+Test Case '-[SnapshotTestingTests.RecordTests testRecordFailed_NoFailure]' passed (0.002 seconds).
+Test Case '-[SnapshotTestingTests.RecordTests testRecordFailed_WhenFailure]' started.
+XCTExpectFailure: matcher accepted Assertion Failure at RecordTests.swift:149: failed - Snapshot does not match reference. A new snapshot was automatically recorded.
+
+ksdiff "/Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Tests/SnapshotTestingTests/__Snapshots__/RecordTests/testRecordFailed_WhenFailure.1.json" "/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/RecordTests/testRecordFailed_WhenFailure.1.json"
+
+@@ −1,1 +1,1 @@
+−999
++42
+RecordTests.swift:149: Expected failure in -[SnapshotTestingTests.RecordTests testRecordFailed_WhenFailure]: failed - Snapshot does not match reference. A new snapshot was automatically recorded.
+
+ksdiff "/Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Tests/SnapshotTestingTests/__Snapshots__/RecordTests/testRecordFailed_WhenFailure.1.json" "/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/RecordTests/testRecordFailed_WhenFailure.1.json"
+
+@@ −1,1 +1,1 @@
+−999
++42
+Test Case '-[SnapshotTestingTests.RecordTests testRecordFailed_WhenFailure]' passed (0.004 seconds).
+Test Case '-[SnapshotTestingTests.RecordTests testRecordMissing]' started.
+XCTExpectFailure: matcher accepted Assertion Failure at RecordTests.swift:63: failed - No reference was found on disk. Automatically recorded snapshot: …
+
+open "file:///Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Tests/SnapshotTestingTests/__Snapshots__/RecordTests/testRecordMissing.1.json"
+
+Re-run "testRecordMissing" to assert against the newly-recorded snapshot.
+RecordTests.swift:63: Expected failure in -[SnapshotTestingTests.RecordTests testRecordMissing]: failed - No reference was found on disk. Automatically recorded snapshot: …
+
+open "file:///Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Tests/SnapshotTestingTests/__Snapshots__/RecordTests/testRecordMissing.1.json"
+
+Re-run "testRecordMissing" to assert against the newly-recorded snapshot.
+Test Case '-[SnapshotTestingTests.RecordTests testRecordMissing]' passed (0.001 seconds).
+Test Case '-[SnapshotTestingTests.RecordTests testRecordMissing_ExistingFile]' started.
+XCTExpectFailure: matcher accepted Assertion Failure at RecordTests.swift:85: failed - Snapshot does not match reference.
+
+ksdiff "/Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Tests/SnapshotTestingTests/__Snapshots__/RecordTests/testRecordMissing_ExistingFile.1.json" "/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/RecordTests/testRecordMissing_ExistingFile.1.json"
+
+@@ −1,1 +1,1 @@
+−999
++42
+RecordTests.swift:85: Expected failure in -[SnapshotTestingTests.RecordTests testRecordMissing_ExistingFile]: failed - Snapshot does not match reference.
+
+ksdiff "/Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Tests/SnapshotTestingTests/__Snapshots__/RecordTests/testRecordMissing_ExistingFile.1.json" "/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/RecordTests/testRecordMissing_ExistingFile.1.json"
+
+@@ −1,1 +1,1 @@
+−999
++42
+Test Case '-[SnapshotTestingTests.RecordTests testRecordMissing_ExistingFile]' passed (0.002 seconds).
+Test Case '-[SnapshotTestingTests.RecordTests testRecordNever]' started.
+XCTExpectFailure: matcher accepted Assertion Failure at RecordTests.swift:44: failed - No reference was found on disk. New snapshot was not recorded because recording is disabled
+RecordTests.swift:44: Expected failure in -[SnapshotTestingTests.RecordTests testRecordNever]: failed - No reference was found on disk. New snapshot was not recorded because recording is disabled
+Test Case '-[SnapshotTestingTests.RecordTests testRecordNever]' passed (0.001 seconds).
+Test Suite 'RecordTests' passed at 2026-12-23 16:16:31.498.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.293 (0.294) seconds
+Test Suite 'SnapshotTestingTests' started at 2026-12-23 16:16:31.498.
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testAny]' started.
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testAny]' passed (0.004 seconds).
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testAnyAsJson]' started.
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testAnyAsJson]' passed (0.001 seconds).
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testAnySnapshotStringConvertible]' started.
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testAnySnapshotStringConvertible]' passed (0.005 seconds).
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testAssertMultipleSnapshot]' started.
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testAssertMultipleSnapshot]' passed (0.000 seconds).
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testAutolayout]' started.
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testAutolayout]' passed (0.000 seconds).
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testCALayer]' started.
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testCALayer]' passed (0.000 seconds).
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testCALayerWithGradient]' started.
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testCALayerWithGradient]' passed (0.000 seconds).
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testCaseIterable]' started.
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testCaseIterable]' passed (0.001 seconds).
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testCGPath]' started.
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testCGPath]' passed (0.002 seconds).
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testCollectionViewsWithMultipleScreenSizes]' started.
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testCollectionViewsWithMultipleScreenSizes]' passed (0.000 seconds).
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testData]' started.
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testData]' passed (0.001 seconds).
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testDeterministicDictionaryAndSetSnapshots]' started.
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testDeterministicDictionaryAndSetSnapshots]' passed (0.002 seconds).
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testEmbeddedWebView]' started.
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testEmbeddedWebView]' passed (0.000 seconds).
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testEncodable]' started.
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testEncodable]' passed (0.002 seconds).
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testImagePrecision]' started.
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testImagePrecision]' passed (0.115 seconds).
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testMixedViews]' started.
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testMixedViews]' passed (0.000 seconds).
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testMultipleSnapshots]' started.
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testMultipleSnapshots]' passed (0.002 seconds).
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testNamedAssertion]' started.
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testNamedAssertion]' passed (0.001 seconds).
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testNSBezierPath]' started.
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testNSBezierPath]' passed (0.002 seconds).
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testNSView]' started.
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testNSView]' passed (0.268 seconds).
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testNSViewWithLayer]' started.
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testNSViewWithLayer]' passed (0.001 seconds).
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testPrecision]' started.
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testPrecision]' passed (0.003 seconds).
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testRecursion]' started.
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testRecursion]' passed (0.003 seconds).
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testSCNView]' started.
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testSCNView]' passed (0.000 seconds).
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testSKView]' started.
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testSKView]' passed (0.000 seconds).
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testTableViewController]' started.
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testTableViewController]' passed (0.000 seconds).
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testTraits]' started.
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testTraits]' passed (0.000 seconds).
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testTraitsEmbeddedInTabNavigation]' started.
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testTraitsEmbeddedInTabNavigation]' passed (0.000 seconds).
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testTraitsWithView]' started.
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testTraitsWithView]' passed (0.000 seconds).
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testTraitsWithViewController]' started.
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testTraitsWithViewController]' passed (0.000 seconds).
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testUIBezierPath]' started.
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testUIBezierPath]' passed (0.000 seconds).
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testUIView]' started.
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testUIView]' passed (0.000 seconds).
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testUIViewControllerLifeCycle]' started.
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testUIViewControllerLifeCycle]' passed (0.000 seconds).
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testURLRequest]' started.
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testURLRequest]' passed (0.007 seconds).
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testViewAgainstEmptyImage]' started.
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testViewAgainstEmptyImage]' passed (0.000 seconds).
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testViewControllerHierarchy]' started.
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testViewControllerHierarchy]' passed (0.000 seconds).
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testViewWithZeroHeightOrWidth]' started.
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testViewWithZeroHeightOrWidth]' passed (0.000 seconds).
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testWebView]' started.
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testWebView]' passed (1.323 seconds).
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testWebViewWithCancellingNavigationDelegate]' started.
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testWebViewWithCancellingNavigationDelegate]' passed (0.045 seconds).
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testWebViewWithManipulatingNavigationDelegate]' started.
+Test Case '-[SnapshotTestingTests.SnapshotTestingTests testWebViewWithManipulatingNavigationDelegate]' passed (0.040 seconds).
+Test Suite 'SnapshotTestingTests' passed at 2026-12-23 16:16:33.337.
+	 Executed 40 tests, with 0 failures (0 unexpected) in 1.833 (1.839) seconds
+Test Suite 'WaitTests' started at 2026-12-23 16:16:33.337.
+Test Case '-[SnapshotTestingTests.WaitTests testWait]' started.
+Test Case '-[SnapshotTestingTests.WaitTests testWait]' passed (1.537 seconds).
+Test Suite 'WaitTests' passed at 2026-12-23 16:16:34.874.
+	 Executed 1 test, with 0 failures (0 unexpected) in 1.537 (1.537) seconds
+Test Suite 'WithSnapshotTestingTests' started at 2026-12-23 16:16:34.874.
+Test Case '-[SnapshotTestingTests.WithSnapshotTestingTests testNesting]' started.
+Test Case '-[SnapshotTestingTests.WithSnapshotTestingTests testNesting]' passed (0.000 seconds).
+Test Suite 'WithSnapshotTestingTests' passed at 2026-12-23 16:16:34.875.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'SnapshotTestingTests.xctest' passed at 2026-12-23 16:16:34.875.
+	 Executed 51 tests, with 0 failures (0 unexpected) in 3.665 (3.675) seconds
+Test Suite 'All tests' passed at 2026-12-23 16:16:34.875.
+	 Executed 51 tests, with 0 failures (0 unexpected) in 3.665 (3.676) seconds
+Test Suite 'All tests' started at 2026-12-23 16:16:35.105.
+Test Suite 'InlineSnapshotTestingTests.xctest' started at 2026-12-23 16:16:35.107.
+Test Suite 'InlineSnapshotTestingTests' started at 2026-12-23 16:16:35.107.
+Test Case '-[InlineSnapshotTestingTests.InlineSnapshotTestingTests testArgumentlessInlineSnapshot]' started.
+Test Case '-[InlineSnapshotTestingTests.InlineSnapshotTestingTests testArgumentlessInlineSnapshot]' passed (0.018 seconds).
+Test Case '-[InlineSnapshotTestingTests.InlineSnapshotTestingTests testAsyncThrowing]' started.
+Test Case '-[InlineSnapshotTestingTests.InlineSnapshotTestingTests testAsyncThrowing]' passed (0.001 seconds).
+Test Case '-[InlineSnapshotTestingTests.InlineSnapshotTestingTests testCarriageReturnInlineSnapshot]' started.
+Test Case '-[InlineSnapshotTestingTests.InlineSnapshotTestingTests testCarriageReturnInlineSnapshot]' passed (0.001 seconds).
+Test Case '-[InlineSnapshotTestingTests.InlineSnapshotTestingTests testCarriageReturnRawInlineSnapshot]' started.
+Test Case '-[InlineSnapshotTestingTests.InlineSnapshotTestingTests testCarriageReturnRawInlineSnapshot]' passed (0.001 seconds).
+Test Case '-[InlineSnapshotTestingTests.InlineSnapshotTestingTests testCustomInlineSnapshot]' started.
+Test Case '-[InlineSnapshotTestingTests.InlineSnapshotTestingTests testCustomInlineSnapshot]' passed (0.001 seconds).
+Test Case '-[InlineSnapshotTestingTests.InlineSnapshotTestingTests testCustomInlineSnapshot_Multiline]' started.
+Test Case '-[InlineSnapshotTestingTests.InlineSnapshotTestingTests testCustomInlineSnapshot_Multiline]' passed (0.001 seconds).
+Test Case '-[InlineSnapshotTestingTests.InlineSnapshotTestingTests testCustomInlineSnapshot_MultilineSingleTrailingClosure]' started.
+Test Case '-[InlineSnapshotTestingTests.InlineSnapshotTestingTests testCustomInlineSnapshot_MultilineSingleTrailingClosure]' passed (0.001 seconds).
+Test Case '-[InlineSnapshotTestingTests.InlineSnapshotTestingTests testCustomInlineSnapshot_NoTrailingClosure]' started.
+Test Case '-[InlineSnapshotTestingTests.InlineSnapshotTestingTests testCustomInlineSnapshot_NoTrailingClosure]' passed (0.001 seconds).
+Test Case '-[InlineSnapshotTestingTests.InlineSnapshotTestingTests testCustomInlineSnapshot_SingleTrailingClosure]' started.
+Test Case '-[InlineSnapshotTestingTests.InlineSnapshotTestingTests testCustomInlineSnapshot_SingleTrailingClosure]' passed (0.001 seconds).
+Test Case '-[InlineSnapshotTestingTests.InlineSnapshotTestingTests testInlineSnapshot]' started.
+Test Case '-[InlineSnapshotTestingTests.InlineSnapshotTestingTests testInlineSnapshot]' passed (0.001 seconds).
+Test Case '-[InlineSnapshotTestingTests.InlineSnapshotTestingTests testInlineSnapshot_Escaping]' started.
+Test Case '-[InlineSnapshotTestingTests.InlineSnapshotTestingTests testInlineSnapshot_Escaping]' passed (0.001 seconds).
+Test Case '-[InlineSnapshotTestingTests.InlineSnapshotTestingTests testInlineSnapshot_NamedTrailingClosure]' started.
+Test Case '-[InlineSnapshotTestingTests.InlineSnapshotTestingTests testInlineSnapshot_NamedTrailingClosure]' passed (0.001 seconds).
+Test Case '-[InlineSnapshotTestingTests.InlineSnapshotTestingTests testMultipleInlineSnapshots]' started.
+Test Case '-[InlineSnapshotTestingTests.InlineSnapshotTestingTests testMultipleInlineSnapshots]' passed (0.001 seconds).
+Test Case '-[InlineSnapshotTestingTests.InlineSnapshotTestingTests testNestedInClosureFunction]' started.
+Test Case '-[InlineSnapshotTestingTests.InlineSnapshotTestingTests testNestedInClosureFunction]' passed (0.001 seconds).
+Test Case '-[InlineSnapshotTestingTests.InlineSnapshotTestingTests testRecordFailed_IncorrectExpectation]' started.
+XCTExpectFailure: matcher accepted Assertion Failure at InlineSnapshotTestingTests.swift:291: failed - Snapshot did not match. Difference: …
+
+  @@ −1,1 +1,1 @@
+  −4
+  +42
+
+A new snapshot was automatically recorded.
+InlineSnapshotTestingTests.swift:291: Expected failure in -[InlineSnapshotTestingTests.InlineSnapshotTestingTests testRecordFailed_IncorrectExpectation]: failed - Snapshot did not match. Difference: …
+
+  @@ −1,1 +1,1 @@
+  −4
+  +42
+
+A new snapshot was automatically recorded.
+Test Case '-[InlineSnapshotTestingTests.InlineSnapshotTestingTests testRecordFailed_IncorrectExpectation]' passed (2.245 seconds).
+Test Case '-[InlineSnapshotTestingTests.InlineSnapshotTestingTests testRecordFailed_MissingExpectation]' started.
+XCTExpectFailure: matcher accepted Assertion Failure at InlineSnapshotTestingTests.swift:327: failed - Automatically recorded a new snapshot. Difference: …
+
+  @@ −1,1 +1,1 @@
+  −
+  +42
+
+Re-run "testRecordFailed_MissingExpectation()" to assert against the newly-recorded snapshot.
+InlineSnapshotTestingTests.swift:327: Expected failure in -[InlineSnapshotTestingTests.InlineSnapshotTestingTests testRecordFailed_MissingExpectation]: failed - Automatically recorded a new snapshot. Difference: …
+
+  @@ −1,1 +1,1 @@
+  −
+  +42
+
+Re-run "testRecordFailed_MissingExpectation()" to assert against the newly-recorded snapshot.
+Test Case '-[InlineSnapshotTestingTests.InlineSnapshotTestingTests testRecordFailed_MissingExpectation]' passed (0.001 seconds).
+Test Suite 'InlineSnapshotTestingTests' passed at 2026-12-23 16:16:37.385.
+	 Executed 16 tests, with 0 failures (0 unexpected) in 2.273 (2.278) seconds
+Test Suite 'InlineSnapshotTestingTests.xctest' passed at 2026-12-23 16:16:37.385.
+	 Executed 16 tests, with 0 failures (0 unexpected) in 2.273 (2.279) seconds
+Test Suite 'All tests' passed at 2026-12-23 16:16:37.385.
+	 Executed 16 tests, with 0 failures (0 unexpected) in 2.273 (2.281) seconds
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Number signs" started.
+◇ Suite BaseSuite started.
+◇ Test "a closing delimiter needs one more number sign than it has" started.
+◇ Suite SwiftTestingTests started.
+◇ Test "a run past the character count in UTF-16 is counted" started.
+◇ Suite MainActorTests started.
+◇ Suite SnapshotsTraitTests started.
+◇ Suite AssertSnapshotTests started.
+◇ Suite OverrideDiffTool started.
+◇ Test dump() started.
+◇ Test testSnapshot() started.
+◇ Test testDiffTool() started.
+◇ Suite OverrideRecord started.
+✔ Test "a run past the character count in UTF-16 is counted" passed after 0.001 seconds.
+✔ Test "a closing delimiter needs one more number sign than it has" passed after 0.001 seconds.
+◇ Test testDiffToolOverride() started.
+◇ Test dump() started.
+◇ Suite OverrideDiffToolAndRecord started.
+◇ Test config() started.
+✔ Suite "Number signs" passed after 0.001 seconds.
+✔ Test testDiffToolOverride() passed after 0.001 seconds.
+✔ Test testDiffTool() passed after 0.001 seconds.
+◇ Test config() started.
+✔ Test config() passed after 0.001 seconds.
+✔ Test config() passed after 0.001 seconds.
+✔ Suite OverrideDiffToolAndRecord passed after 0.001 seconds.
+✔ Suite OverrideRecord passed after 0.001 seconds.
+✔ Suite OverrideDiffTool passed after 0.001 seconds.
+✔ Suite SnapshotsTraitTests passed after 0.001 seconds.
+✔ Test dump() passed after 0.007 seconds.
+✔ Test dump() passed after 0.007 seconds.
+✔ Suite MainActorTests passed after 0.007 seconds.
+✔ Suite AssertSnapshotTests passed after 0.007 seconds.
+━ Test testSnapshot() recorded a known issue at SwiftTestingTests.swift:19:25: Issue recorded
+↳ Snapshot "snap" does not match reference.
+  
+  ksdiff "/Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Tests/SnapshotTestingTests/__Snapshots__/SwiftTestingTests/testSnapshot.snap.txt" "/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/SwiftTestingTests/testSnapshot.snap.txt"
+  
+  @@ −1,4 +1,4 @@
+   ▿ 2 elements
+  −  - "Hello"
+  +  - "Goodbye"
+     - "World"
+━ Test testSnapshot() passed after 0.010 seconds with 1 known issue.
+➜ Test testNSImage() skipped.
+━ Suite SwiftTestingTests passed after 0.011 seconds with 1 known issue.
+━ Suite BaseSuite passed after 0.011 seconds with 1 known issue.
+━ Test run with 10 tests in 9 suites passed after 0.011 seconds with 1 known issue.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite BaseSuite started.
+◇ Suite CustomDumpSnapshotTests started.
+◇ Test basics() started.
+◇ Suite AssertInlineSnapshotTests started.
+◇ Test nestedInClosureFunction() started.
+◇ Test conditionalInlineSnapshot_Goodbye_NoTrailingClosure() started.
+◇ Test inlineSnapshot() started.
+◇ Test asyncThrowing() started.
+◇ Test carriageReturnInlineSnapshot() started.
+◇ Test customInlineSnapshot_SingleTrailingClosure() started.
+◇ Test customInlineSnapshot_Multiline() started.
+◇ Test carriageReturnRawInlineSnapshot() started.
+◇ Test customInlineSnapshot() started.
+◇ Test inlineSnapshotFailure() started.
+◇ Test customInlineSnapshot_MultilineSingleTrailingClosure() started.
+◇ Test conditionalInlineSnapshot_Hello() started.
+◇ Test inlineSnapshot_Escaping() started.
+◇ Test customInlineSnapshot_NoTrailingClosure() started.
+━ Test conditionalInlineSnapshot_Goodbye_NoTrailingClosure() recorded a known issue at AssertInlineSnapshotSwiftTests.swift:133:42: Issue recorded
+↳ No expected value to assert against.
+◇ Test argumentlessInlineSnapshot() started.
+◇ Test multipleInlineSnapshots() started.
+◇ Test inlineSnapshot_NamedTrailingClosure() started.
+◇ Test conditionalInlineSnapshot_Hello_NoTrailingClosure() started.
+━ Test conditionalInlineSnapshot_Goodbye_NoTrailingClosure() passed after 0.006 seconds with 1 known issue.
+✔ Test nestedInClosureFunction() passed after 0.006 seconds.
+✔ Test basics() passed after 0.007 seconds.
+✔ Test asyncThrowing() passed after 0.006 seconds.
+✔ Test inlineSnapshot() passed after 0.006 seconds.
+✔ Test customInlineSnapshot_SingleTrailingClosure() passed after 0.006 seconds.
+✔ Test carriageReturnInlineSnapshot() passed after 0.006 seconds.
+✔ Test carriageReturnRawInlineSnapshot() passed after 0.006 seconds.
+✔ Test customInlineSnapshot() passed after 0.006 seconds.
+✔ Test customInlineSnapshot_Multiline() passed after 0.006 seconds.
+✔ Test customInlineSnapshot_MultilineSingleTrailingClosure() passed after 0.006 seconds.
+✔ Test conditionalInlineSnapshot_Hello() passed after 0.006 seconds.
+✔ Test inlineSnapshot_Escaping() passed after 0.006 seconds.
+✔ Test customInlineSnapshot_NoTrailingClosure() passed after 0.006 seconds.
+✔ Test argumentlessInlineSnapshot() passed after 0.001 seconds.
+✔ Test inlineSnapshot_NamedTrailingClosure() passed after 0.001 seconds.
+✔ Test multipleInlineSnapshots() passed after 0.001 seconds.
+✔ Suite CustomDumpSnapshotTests passed after 0.007 seconds.
+━ Test conditionalInlineSnapshot_Hello_NoTrailingClosure() recorded a known issue at AssertInlineSnapshotSwiftTests.swift:141:42: Issue recorded
+↳ No expected value to assert against. Actual: …
+  
+    - "Hello"
+  
+━ Test conditionalInlineSnapshot_Hello_NoTrailingClosure() passed after 0.002 seconds with 1 known issue.
+━ Test inlineSnapshotFailure() recorded a known issue at AssertInlineSnapshotSwiftTests.swift:23:31: Issue recorded
+↳ Snapshot did not match. Difference: …
+  
+    @@ −1,3 +1,4 @@
+     ▿ 2 elements
+       - "Hello"
+    +  - "World"
+     
+━ Test inlineSnapshotFailure() passed after 0.044 seconds with 1 known issue.
+━ Suite AssertInlineSnapshotTests passed after 0.045 seconds with 3 known issues.
+━ Suite BaseSuite passed after 0.045 seconds with 3 known issues.
+━ Test run with 19 tests in 3 suites passed after 0.045 seconds with 3 known issues.
