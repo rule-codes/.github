@@ -404,6 +404,7 @@ jobs:
           name: results-${{ matrix.part }}
           path: |
             work/results-*.jsonl
+            work/measures-*.jsonl
             work/timing-*.json
             work/toolchain-*.json
           if-no-files-found: ignore
