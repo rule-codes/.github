@@ -1,0 +1,9 @@
+===== SUMMARY (pkg rule-forks/pointfreeco-swift-dependencies@4e87c42d2c38471448acc31a90779b7800b7a5ae, exit 1) =====
+rule-forks/pointfreeco-swift-dependencies 4e87c42
+----- failed expectations -----
+----- error lines -----
+  |            `- error: public import of 'SwiftUI' was not used in public declarations or inlinable code [#UnusedImportAccess]
+/Users/runner/work/_temp/w/src/pointfreeco-swift-dependencies/Sources/Dependencies/_HasInitialValues.swift:2:12: error: public import of 'SwiftUI' was not used in public declarations or inlinable code [#UnusedImportAccess]
+error: Build failed
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/pointfreeco-swift-dependencies/Sources/Dependencies/_HasInitialValues.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: fatalError
