@@ -1,0 +1,11 @@
+===== SUMMARY (pkg rule-forks/pointfreeco-swift-snapshot-testing@fade27e5727466cabcdfda596ddc8ce5fed17175, exit 1) =====
+rule-forks/pointfreeco-swift-snapshot-testing fade27e
+----- failed expectations -----
+----- error lines -----
+   |                                                        `- error: non-Sendable 'NSBitmapImageRep?'-typed result can not be returned from main actor-isolated instance method 'bitmapImageRepForCachingDisplay(in:)' to nonisolated context [#RegionIsolation]
+   |                                  |- error: sending 'bitmapRep' risks causing data races [#RegionIsolation::SendingRisksDataRace]
+/Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/Snapshotting where Value is NSView.swift:27:56: error: non-Sendable 'NSBitmapImageRep?'-typed result can not be returned from main actor-isolated instance method 'bitmapImageRepForCachingDisplay(in
+/Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/Snapshotting where Value is NSView.swift:30:34: error: sending 'bitmapRep' risks causing data races [#RegionIsolation::SendingRisksDataRace]
+error: Build failed
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/Snapshotting\ where\ Value\ is\ NSView.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: fatalError

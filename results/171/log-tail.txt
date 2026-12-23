@@ -1,0 +1,399 @@
+ 87 | @property (nullable, readonly, unsafe_unretained) NSView *superview;
+    |                                                           `- note: property declared here
+ 88 | @property (copy) NSArray<__kindof NSView *> *subviews;
+ 89 | - (BOOL)isDescendantOf:(NSView *)view;
+
+/Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Common/View.swift:857:21: warning: main actor-isolated property 'subviews' can not be referenced from a nonisolated autoclosure
+ 855 |                 ]
+ 856 |             }
+ 857 |             ?? view.subviews.flatMap(addImagesForRenderedViews)
+     |                     `- warning: main actor-isolated property 'subviews' can not be referenced from a nonisolated autoclosure
+ 858 |     }
+ 859 | 
+
+/Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSView.h:88:46: note: property declared here
+ 86 | @property (nullable, readonly, unsafe_unretained) NSWindow *window;
+ 87 | @property (nullable, readonly, unsafe_unretained) NSView *superview;
+ 88 | @property (copy) NSArray<__kindof NSView *> *subviews;
+    |                                              `- note: property declared here
+ 89 | - (BOOL)isDescendantOf:(NSView *)view;
+ 90 | - (nullable NSView *)ancestorSharedWithView:(NSView *)view;
+
+/Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Common/View.swift:927:37: warning: capture of 'work' with non-Sendable type '() -> ()' in a '@Sendable' closure [#SendableClosureCaptures]
+ 925 |                                 subscription = nil
+ 926 |                                 if change.newValue == false {
+ 927 |                                     work()
+     |                                     |- warning: capture of 'work' with non-Sendable type '() -> ()' in a '@Sendable' closure [#SendableClosureCaptures]
+     |                                     `- note: a function type must be marked '@Sendable' to conform to 'Sendable'
+ 928 |                                 }
+ 929 |                             }
+
+/Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Common/View.swift:924:33: warning: reference to captured var 'subscription' in concurrently-executing code [#SendableClosureCaptures]
+ 922 |                             var subscription: NSKeyValueObservation?
+ 923 |                             subscription = wkWebView.observe(\.isLoading, options: [.initial, .new]) { _, change in
+ 924 |                                 subscription?.invalidate()
+     |                                 `- warning: reference to captured var 'subscription' in concurrently-executing code [#SendableClosureCaptures]
+ 925 |                                 subscription = nil
+ 926 |                                 if change.newValue == false {
+
+/Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Common/View.swift:925:33: warning: mutation of captured var 'subscription' in concurrently-executing code [#SendableClosureCaptures]
+ 923 |                             subscription = wkWebView.observe(\.isLoading, options: [.initial, .new]) { _, change in
+ 924 |                                 subscription?.invalidate()
+ 925 |                                 subscription = nil
+     |                                 `- warning: mutation of captured var 'subscription' in concurrently-executing code [#SendableClosureCaptures]
+ 926 |                                 if change.newValue == false {
+ 927 |                                     work()
+
+[#ActorIsolatedCall]: <https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call>
+[#SendableClosureCaptures]: <https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures>
+[1520 / 2663] Bit-product
+[1524 / 2663] Append-product
+[1528 / 2663] Algebra
+[1529 / 2663] Algebra-product
+[1531 / 2663] SwiftSyntax604
+[1534 / 2663] SwiftSyntax601
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/Snapshotting\ where\ Value\ is\ NSView.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+    builtin-SwiftPerFileCompile Snapshotting\ where\ Value\ is\ NSView.swift
+/Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/Snapshotting where Value is NSView.swift:19:40: warning: main actor-isolated property 'frame' can not be referenced from a nonisolated context
+17 |                 perceptualPrecision: perceptualPrecision
+18 |             ).asyncPullback { view in
+19 |                 let initialSize = view.frame.size
+   |                                        `- warning: main actor-isolated property 'frame' can not be referenced from a nonisolated context
+20 |                 if let size { view.frame.size = size }
+21 |                 guard view.frame.width > 0, view.frame.height > 0 else {
+
+/Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSView.h:129:18: note: property declared here
+127 | - (void)setFrameOrigin:(NSPoint)newOrigin;
+128 | - (void)setFrameSize:(NSSize)newSize;
+129 | @property NSRect frame;
+    |                  `- note: property declared here
+130 | @property CGFloat frameRotation;
+131 | @property CGFloat frameCenterRotation API_AVAILABLE(macos(10.5));
+
+/Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/Snapshotting where Value is NSView.swift:20:36: warning: main actor-isolated property 'frame' can not be mutated from a nonisolated context
+18 |             ).asyncPullback { view in
+19 |                 let initialSize = view.frame.size
+20 |                 if let size { view.frame.size = size }
+   |                                    `- warning: main actor-isolated property 'frame' can not be mutated from a nonisolated context
+21 |                 guard view.frame.width > 0, view.frame.height > 0 else {
+22 |                     viewNotRenderable(size: view.frame.size)
+
+/Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSView.h:129:18: note: mutation of this property is only permitted within the actor
+127 | - (void)setFrameOrigin:(NSPoint)newOrigin;
+128 | - (void)setFrameSize:(NSSize)newSize;
+129 | @property NSRect frame;
+    |                  `- note: mutation of this property is only permitted within the actor
+130 | @property CGFloat frameRotation;
+131 | @property CGFloat frameCenterRotation API_AVAILABLE(macos(10.5));
+
+/Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/Snapshotting where Value is NSView.swift:21:28: warning: main actor-isolated property 'frame' can not be referenced from a nonisolated context
+19 |                 let initialSize = view.frame.size
+20 |                 if let size { view.frame.size = size }
+21 |                 guard view.frame.width > 0, view.frame.height > 0 else {
+   |                            `- warning: main actor-isolated property 'frame' can not be referenced from a nonisolated context
+22 |                     viewNotRenderable(size: view.frame.size)
+23 |                 }
+
+/Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSView.h:129:18: note: property declared here
+127 | - (void)setFrameOrigin:(NSPoint)newOrigin;
+128 | - (void)setFrameSize:(NSSize)newSize;
+129 | @property NSRect frame;
+    |                  `- note: property declared here
+130 | @property CGFloat frameRotation;
+131 | @property CGFloat frameCenterRotation API_AVAILABLE(macos(10.5));
+
+/Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/Snapshotting where Value is NSView.swift:21:50: warning: main actor-isolated property 'frame' can not be referenced from a nonisolated context
+19 |                 let initialSize = view.frame.size
+20 |                 if let size { view.frame.size = size }
+21 |                 guard view.frame.width > 0, view.frame.height > 0 else {
+   |                                                  `- warning: main actor-isolated property 'frame' can not be referenced from a nonisolated context
+22 |                     viewNotRenderable(size: view.frame.size)
+23 |                 }
+
+/Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSView.h:129:18: note: property declared here
+127 | - (void)setFrameOrigin:(NSPoint)newOrigin;
+128 | - (void)setFrameSize:(NSSize)newSize;
+129 | @property NSRect frame;
+    |                  `- note: property declared here
+130 | @property CGFloat frameRotation;
+131 | @property CGFloat frameCenterRotation API_AVAILABLE(macos(10.5));
+
+/Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/Snapshotting where Value is NSView.swift:22:50: warning: main actor-isolated property 'frame' can not be referenced from a nonisolated context
+20 |                 if let size { view.frame.size = size }
+21 |                 guard view.frame.width > 0, view.frame.height > 0 else {
+22 |                     viewNotRenderable(size: view.frame.size)
+   |                                                  `- warning: main actor-isolated property 'frame' can not be referenced from a nonisolated context
+23 |                 }
+24 |                 return view.snapshot
+
+/Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSView.h:129:18: note: property declared here
+127 | - (void)setFrameOrigin:(NSPoint)newOrigin;
+128 | - (void)setFrameSize:(NSSize)newSize;
+129 | @property NSRect frame;
+    |                  `- note: property declared here
+130 | @property CGFloat frameRotation;
+131 | @property CGFloat frameCenterRotation API_AVAILABLE(macos(10.5));
+
+/Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/Snapshotting where Value is NSView.swift:24:29: warning: main actor-isolated property 'snapshot' can not be referenced from a nonisolated context
+22 |                     viewNotRenderable(size: view.frame.size)
+23 |                 }
+24 |                 return view.snapshot
+   |                             `- warning: main actor-isolated property 'snapshot' can not be referenced from a nonisolated context
+25 |                     ?? Async { callback in
+26 |                         addImagesForRenderedViews(view).sequence().run { views in
+
+/Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Common/View.swift:861:13: note: property declared here
+ 859 | 
+ 860 |     extension View {
+ 861 |         var snapshot: Async<Image>? {
+     |             `- note: property declared here
+ 862 |             func inWindow<T>(_ perform: () -> T) -> T {
+ 863 |                 #if os(macOS)
+
+/Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/Snapshotting where Value is NSView.swift:27:56: warning: call to main actor-isolated instance method 'bitmapImageRepForCachingDisplay(in:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+25 |                     ?? Async { callback in
+26 |                         addImagesForRenderedViews(view).sequence().run { views in
+27 |                             guard let bitmapRep = view.bitmapImageRepForCachingDisplay(in: view.bounds) else {
+   |                                                        `- warning: call to main actor-isolated instance method 'bitmapImageRepForCachingDisplay(in:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+28 |                                 preconditionFailure("The view gave no bitmap to cache its display in.")
+29 |                             }
+
+/Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSView.h:209:1: note: calls to instance method 'bitmapImageRepForCachingDisplay(in:)' from outside of its actor context are implicitly asynchronous
+207 | - (void)displayRectIgnoringOpacity:(NSRect)rect inContext:(NSGraphicsContext *)context;
+208 | 
+209 | - (nullable NSBitmapImageRep *)bitmapImageRepForCachingDisplayInRect:(NSRect)rect;
+    | |- note: calls to instance method 'bitmapImageRepForCachingDisplay(in:)' from outside of its actor context are implicitly asynchronous
+    | `- note: main actor isolation inferred from inheritance from class 'NSResponder'
+210 | - (void)cacheDisplayInRect:(NSRect)rect toBitmapImageRep:(NSBitmapImageRep *)bitmapImageRep;
+211 | - (void)viewWillDraw API_AVAILABLE(macos(10.5));
+
+/Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/Snapshotting where Value is NSView.swift:27:97: warning: main actor-isolated property 'bounds' can not be referenced from a nonisolated context
+25 |                     ?? Async { callback in
+26 |                         addImagesForRenderedViews(view).sequence().run { views in
+27 |                             guard let bitmapRep = view.bitmapImageRepForCachingDisplay(in: view.bounds) else {
+   |                                                                                                 `- warning: main actor-isolated property 'bounds' can not be referenced from a nonisolated context
+28 |                                 preconditionFailure("The view gave no bitmap to cache its display in.")
+29 |                             }
+
+/Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSView.h:139:18: note: property declared here
+137 | - (void)scaleUnitSquareToSize:(NSSize)newUnitSize;
+138 | - (void)rotateByAngle:(CGFloat)angle;
+139 | @property NSRect bounds;
+    |                  `- note: property declared here
+140 | 
+141 | @property (getter=isFlipped, readonly) BOOL flipped;
+
+/Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/Snapshotting where Value is NSView.swift:30:34: warning: call to main actor-isolated instance method 'cacheDisplay(in:to:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+28 |                                 preconditionFailure("The view gave no bitmap to cache its display in.")
+29 |                             }
+30 |                             view.cacheDisplay(in: view.bounds, to: bitmapRep)
+   |                                  `- warning: call to main actor-isolated instance method 'cacheDisplay(in:to:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+31 |                             let image = NSImage(size: view.bounds.size)
+32 |                             image.addRepresentation(bitmapRep)
+
+/Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSView.h:210:1: note: calls to instance method 'cacheDisplay(in:to:)' from outside of its actor context are implicitly asynchronous
+208 | 
+209 | - (nullable NSBitmapImageRep *)bitmapImageRepForCachingDisplayInRect:(NSRect)rect;
+210 | - (void)cacheDisplayInRect:(NSRect)rect toBitmapImageRep:(NSBitmapImageRep *)bitmapImageRep;
+    | |- note: calls to instance method 'cacheDisplay(in:to:)' from outside of its actor context are implicitly asynchronous
+    | `- note: main actor isolation inferred from inheritance from class 'NSResponder'
+211 | - (void)viewWillDraw API_AVAILABLE(macos(10.5));
+212 | 
+
+/Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/Snapshotting where Value is NSView.swift:30:56: warning: main actor-isolated property 'bounds' can not be referenced from a nonisolated context
+28 |                                 preconditionFailure("The view gave no bitmap to cache its display in.")
+29 |                             }
+30 |                             view.cacheDisplay(in: view.bounds, to: bitmapRep)
+   |                                                        `- warning: main actor-isolated property 'bounds' can not be referenced from a nonisolated context
+31 |                             let image = NSImage(size: view.bounds.size)
+32 |                             image.addRepresentation(bitmapRep)
+
+/Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSView.h:139:18: note: property declared here
+137 | - (void)scaleUnitSquareToSize:(NSSize)newUnitSize;
+138 | - (void)rotateByAngle:(CGFloat)angle;
+139 | @property NSRect bounds;
+    |                  `- note: property declared here
+140 | 
+141 | @property (getter=isFlipped, readonly) BOOL flipped;
+
+/Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/Snapshotting where Value is NSView.swift:31:60: warning: main actor-isolated property 'bounds' can not be referenced from a nonisolated context
+29 |                             }
+30 |                             view.cacheDisplay(in: view.bounds, to: bitmapRep)
+31 |                             let image = NSImage(size: view.bounds.size)
+   |                                                            `- warning: main actor-isolated property 'bounds' can not be referenced from a nonisolated context
+32 |                             image.addRepresentation(bitmapRep)
+33 |                             callback(image)
+
+/Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSView.h:139:18: note: property declared here
+137 | - (void)scaleUnitSquareToSize:(NSSize)newUnitSize;
+138 | - (void)rotateByAngle:(CGFloat)angle;
+139 | @property NSRect bounds;
+    |                  `- note: property declared here
+140 | 
+141 | @property (getter=isFlipped, readonly) BOOL flipped;
+
+/Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/Snapshotting where Value is NSView.swift:34:48: warning: call to main actor-isolated instance method 'removeFromSuperview()' in a synchronous nonisolated context [#ActorIsolatedCall]
+32 |                             image.addRepresentation(bitmapRep)
+33 |                             callback(image)
+34 |                             views.forEach { $0.removeFromSuperview() }
+   |                                                `- warning: call to main actor-isolated instance method 'removeFromSuperview()' in a synchronous nonisolated context [#ActorIsolatedCall]
+35 |                             view.frame.size = initialSize
+36 |                         }
+
+/Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSView.h:115:1: note: calls to instance method 'removeFromSuperview()' from outside of its actor context are implicitly asynchronous
+113 | - (void)willRemoveSubview:(NSView *)subview;
+114 | 
+115 | - (void)removeFromSuperview;
+    | |- note: calls to instance method 'removeFromSuperview()' from outside of its actor context are implicitly asynchronous
+    | `- note: main actor isolation inferred from inheritance from class 'NSResponder'
+116 | - (void)replaceSubview:(NSView *)oldView with:(NSView *)newView;
+117 | - (void)removeFromSuperviewWithoutNeedingDisplay;
+
+/Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/Snapshotting where Value is NSView.swift:35:34: warning: main actor-isolated property 'frame' can not be mutated from a nonisolated context
+33 |                             callback(image)
+34 |                             views.forEach { $0.removeFromSuperview() }
+35 |                             view.frame.size = initialSize
+   |                                  `- warning: main actor-isolated property 'frame' can not be mutated from a nonisolated context
+36 |                         }
+37 |                     }
+
+/Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSView.h:129:18: note: mutation of this property is only permitted within the actor
+127 | - (void)setFrameOrigin:(NSPoint)newOrigin;
+128 | - (void)setFrameSize:(NSSize)newSize;
+129 | @property NSRect frame;
+    |                  `- note: mutation of this property is only permitted within the actor
+130 | @property CGFloat frameRotation;
+131 | @property CGFloat frameCenterRotation API_AVAILABLE(macos(10.5));
+
+/Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/Snapshotting where Value is NSViewController.swift:19:29: warning: main actor-isolated property 'view' can not be referenced from a nonisolated context
+17 |                 perceptualPrecision: perceptualPrecision,
+18 |                 size: size
+19 |             ).pullback { $0.view }
+   |                             `- warning: main actor-isolated property 'view' can not be referenced from a nonisolated context
+20 |         }
+21 |     }
+
+/Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSViewController.h:78:37: note: property declared here
+ 76 | /* The default implementation of the getter first invokes [self loadView] if the view hasn't been set yet. After -loadView is called, -viewDidLoad will be called. The setter can be used to assign a view that's created in a different manner than what -view's default implementation would do.
+ 77 | */
+ 78 | @property (strong) IBOutlet NSView *view;
+    |                                     `- note: property declared here
+ 79 | 
+ 80 | /* Returns the view controller's view, or nil if the view has not been loaded.
+
+/Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/Snapshotting where Value is NSViewController.swift:25:84: warning: main actor-isolated property 'view' can not be referenced from a nonisolated context
+23 |     extension Snapshotting where Value == NSViewController, Format == String {
+24 |         public static var recursiveDescription: Snapshotting {
+25 |             return Snapshotting<NSView, String>.recursiveDescription.pullback { $0.view }
+   |                                                                                    `- warning: main actor-isolated property 'view' can not be referenced from a nonisolated context
+26 |         }
+27 |     }
+
+/Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSViewController.h:78:37: note: property declared here
+ 76 | /* The default implementation of the getter first invokes [self loadView] if the view hasn't been set yet. After -loadView is called, -viewDidLoad will be called. The setter can be used to assign a view that's created in a different manner than what -view's default implementation would do.
+ 77 | */
+ 78 | @property (strong) IBOutlet NSView *view;
+    |                                     `- note: property declared here
+ 79 | 
+ 80 | /* Returns the view controller's view, or nil if the view has not been loaded.
+
+/Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/Snapshotting where Value is SCNScene.swift:47:28: warning: call to main actor-isolated initializer 'init(frame:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+45 |                 perceptualPrecision: perceptualPrecision
+46 |             ).pullback { scene in
+47 |                 let view = SCNView(frame: .init(x: 0, y: 0, width: size.width, height: size.height))
+   |                            `- warning: call to main actor-isolated initializer 'init(frame:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+48 |                 view.scene = scene
+49 |                 return view
+
+/Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSView.h:83:1: note: calls to initializer 'init(frame:)' from outside of its actor context are implicitly asynchronous
+ 81 | @interface NSView : NSResponder <NSAnimatablePropertyContainer, NSUserInterfaceItemIdentification, NSDraggingDestination, NSAppearanceCustomization, NSAccessibilityElement, NSAccessibility>
+ 82 | 
+ 83 | - (instancetype)initWithFrame:(NSRect)frameRect NS_DESIGNATED_INITIALIZER;
+    | |- note: calls to initializer 'init(frame:)' from outside of its actor context are implicitly asynchronous
+    | `- note: main actor isolation inferred from inheritance from class 'NSView'
+ 84 | - (nullable instancetype)initWithCoder:(NSCoder *)coder NS_DESIGNATED_INITIALIZER;
+ 85 | 
+
+/Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/Snapshotting where Value is SCNScene.swift:48:22: warning: main actor-isolated property 'scene' can not be mutated from a nonisolated context
+46 |             ).pullback { scene in
+47 |                 let view = SCNView(frame: .init(x: 0, y: 0, width: size.width, height: size.height))
+48 |                 view.scene = scene
+   |                      `- warning: main actor-isolated property 'scene' can not be mutated from a nonisolated context
+49 |                 return view
+50 |             }
+
+/Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/System/Library/Frameworks/SceneKit.framework/Headers/SCNView.h:72:50: note: mutation of this property is only permitted within the actor
+ 70 |  @abstract Specifies the scene of the receiver
+ 71 |  */
+ 72 | @property(nonatomic, retain, nullable) SCNScene *scene;
+    |                                                  `- note: mutation of this property is only permitted within the actor
+ 73 | 
+ 74 | /*!
+
+/Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/Snapshotting where Value is SKScene.swift:47:28: warning: call to main actor-isolated initializer 'init(frame:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+45 |                 perceptualPrecision: perceptualPrecision
+46 |             ).pullback { scene in
+47 |                 let view = SKView(frame: .init(x: 0, y: 0, width: size.width, height: size.height))
+   |                            `- warning: call to main actor-isolated initializer 'init(frame:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+48 |                 view.presentScene(scene)
+49 |                 return view
+
+/Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSView.h:83:1: note: calls to initializer 'init(frame:)' from outside of its actor context are implicitly asynchronous
+ 81 | @interface NSView : NSResponder <NSAnimatablePropertyContainer, NSUserInterfaceItemIdentification, NSDraggingDestination, NSAppearanceCustomization, NSAccessibilityElement, NSAccessibility>
+ 82 | 
+ 83 | - (instancetype)initWithFrame:(NSRect)frameRect NS_DESIGNATED_INITIALIZER;
+    | |- note: calls to initializer 'init(frame:)' from outside of its actor context are implicitly asynchronous
+    | `- note: main actor isolation inferred from inheritance from class 'NSView'
+ 84 | - (nullable instancetype)initWithCoder:(NSCoder *)coder NS_DESIGNATED_INITIALIZER;
+ 85 | 
+
+/Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/Snapshotting where Value is SKScene.swift:48:22: warning: call to main actor-isolated instance method 'presentScene' in a synchronous nonisolated context [#ActorIsolatedCall]
+46 |             ).pullback { scene in
+47 |                 let view = SKView(frame: .init(x: 0, y: 0, width: size.width, height: size.height))
+48 |                 view.presentScene(scene)
+   |                      `- warning: call to main actor-isolated instance method 'presentScene' in a synchronous nonisolated context [#ActorIsolatedCall]
+49 |                 return view
+50 |             }
+
+/Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/System/Library/Frameworks/SpriteKit.framework/Headers/SKView.h:110:1: note: calls to instance method 'presentScene' from outside of its actor context are implicitly asynchronous
+108 |  @param scene the scene to present.
+109 |  */
+110 | - (void)presentScene:(nullable SKScene *)scene;
+    | |- note: calls to instance method 'presentScene' from outside of its actor context are implicitly asynchronous
+    | `- note: main actor isolation inferred from inheritance from class 'NSView'
+111 | 
+112 | /**
+
+/Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/Snapshotting where Value is NSView.swift:30:34: error: sending 'bitmapRep' risks causing data races [#RegionIsolation::SendingRisksDataRace]
+28 |                                 preconditionFailure("The view gave no bitmap to cache its display in.")
+29 |                             }
+30 |                             view.cacheDisplay(in: view.bounds, to: bitmapRep)
+   |                                  |- error: sending 'bitmapRep' risks causing data races [#RegionIsolation::SendingRisksDataRace]
+   |                                  `- note: sending 'bitmapRep' to main actor-isolated instance method 'cacheDisplay(in:to:)' risks causing data races between main actor-isolated and local nonisolated uses
+31 |                             let image = NSImage(size: view.bounds.size)
+32 |                             image.addRepresentation(bitmapRep)
+   |                                   `- note: access can happen concurrently
+33 |                             callback(image)
+34 |                             views.forEach { $0.removeFromSuperview() }
+
+/Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/Snapshotting where Value is NSView.swift:27:56: error: non-Sendable 'NSBitmapImageRep?'-typed result can not be returned from main actor-isolated instance method 'bitmapImageRepForCachingDisplay(in:)' to nonisolated context [#RegionIsolation]
+25 |                     ?? Async { callback in
+26 |                         addImagesForRenderedViews(view).sequence().run { views in
+27 |                             guard let bitmapRep = view.bitmapImageRepForCachingDisplay(in: view.bounds) else {
+   |                                                        `- error: non-Sendable 'NSBitmapImageRep?'-typed result can not be returned from main actor-isolated instance method 'bitmapImageRepForCachingDisplay(in:)' to nonisolated context [#RegionIsolation]
+28 |                                 preconditionFailure("The view gave no bitmap to cache its display in.")
+29 |                             }
+
+Swift.Optional:1:21: note: generic enum 'Optional' does not conform to the 'Sendable' protocol
+1 | @frozen public enum Optional<Wrapped> : ~Copyable, ~Escapable where Wrapped : ~Copyable, Wrapped : ~Escapable {
+  |                     `- note: generic enum 'Optional' does not conform to the 'Sendable' protocol
+2 |     case none
+3 |     case some(Wrapped)
+
+[#ActorIsolatedCall]: <https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call>
+[#RegionIsolation]: <https://docs.swift.org/compiler/documentation/diagnostics/region-isolation>
+[#SendingRisksDataRace]: <https://docs.swift.org/compiler/documentation/diagnostics/sending-risks-data-race>
+Failed frontend command:
+/Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Async.swift /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/CleanCounterBetweenTestCases.swift /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Common/Internal.swift /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Common/PropertyListDecoder.swift /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Common/PropertyListEncoder.swift /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Common/View.swift /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Common/ViewImageConfig.Orientation.swift /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Common/ViewImageConfig.TabletOrientation.LandscapeSplits.swift /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Common/ViewImageConfig.TabletOrientation.PortraitSplits.swift /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Common/ViewImageConfig.TabletOrientation.swift /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Common/XCTAttachment.swift /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Common/_PlistKey.swift /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/DiffAttachment.swift /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Difference.Which.swift /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Difference.swift /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Diffing.swift /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Extensions/Snapshotting.\`wait\`.swift /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/File.Counter.swift /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Hunk.swift /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Internal/Context.swift /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Internal/RecordIssue.swift /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/SnapshotTestingConfiguration.DiffTool.swift /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/SnapshotTestingConfiguration.Record.swift /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/SnapshotTestingConfiguration.swift /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting.swift /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/AnySnapshotStringConvertible.swift /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/Diffing\ where\ Value\ is\ NSImage.swift /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/Diffing\ where\ Value\ is\ String.swift /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/Snapshotting\ where\ Value\ is\ CALayer.swift /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/Snapshotting\ where\ Value\ is\ CGPath.swift /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/Snapshotting\ where\ Value\ is\ CaseIterable,\ Format\ is\ String.swift /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/Snapshotting\ where\ Value\ is\ Data,\ Format\ is\ Data.swift /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/Snapshotting\ where\ Value\ is\ Encodable,\ Format\ is\ String.swift -primary-file /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/Snapshotting\ where\ Value\ is\ NSBezierPath.swift -primary-file /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/Snapshotting\ where\ Value\ is\ NSImage.swift -primary-file /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/Snapshotting\ where\ Value\ is\ NSView.swift -primary-file /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/Snapshotting\ where\ Value\ is\ NSViewController.swift -primary-file /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/Snapshotting\ where\ Value\ is\ SCNScene.swift -primary-file /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/Snapshotting\ where\ Value\ is\ SKScene.swift -primary-file /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/Snapshotting\ where\ Value\ is\ String.swift -primary-file /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/Snapshotting\ where\ Value\ is\ UIBezierPath.swift -primary-file /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/Snapshotting\ where\ Value\ is\ UIView.swift -primary-file /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/Snapshotting\ where\ Value\ is\ UIViewController.swift -primary-file /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/Snapshotting\ where\ Value\ is\ URLRequest.swift -primary-file /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/String.swift -primary-file /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/SwiftUISnapshotLayout.swift -primary-file /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/ThresholdImageProcessorKernel.swift -primary-file /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Snapshotting/URL.swift -primary-file /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/_SnapshotsTestTrait.swift -supplementary-output-file-map /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/.build/out/Intermediates.noindex/pointfreeco-swift-snapshot-testing.build/Debug/SnapshotTesting-t.build/Objects-normal/arm64/supplementaryOutputs-18 -target arm64-apple-macos27.0 -module-can-import-version AppKit 2775.30.113 2775.30.113 -module-can-import-version ObjectiveC 973.2 0 -module-can-import-version SwiftUI 8.2.11.1 8.2.11 -module-can-import-version Testing 2503 0 -disable-cross-import-overlay-search -swift-module-cross-import SceneKit /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/SceneKit.framework/Modules/SceneKit.swiftcrossimport/SwiftUI.swiftoverlay -swift-module-cross-import SpriteKit /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/SpriteKit.framework/Modules/SpriteKit.swiftcrossimport/SwiftUI.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/AppKit.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreGraphics.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreImage.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreTransferable.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/Foundation.swiftoverlay -swift-module-cross-import WebKit /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/System/Library/Frameworks/WebKit.framework/Modules/WebKit.swiftcrossimport/SwiftUI.swiftoverlay -swift-module-cross-import WebKit /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Cryptexes/OS/System/Library/Frameworks/WebKit.framework/Modules/WebKit.swiftcrossimport/SwiftUI.swiftoverlay -load-resolved-plugin /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libFoundationMacros.dylib\#/Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#FoundationMacros -load-resolved-plugin /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libObservationMacros.dylib\#/Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#ObservationMacros -load-resolved-plugin /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libPreviewsMacros.dylib\#/Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#PreviewsMacros -load-resolved-plugin /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#/Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#SwiftMacros -load-resolved-plugin /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftUIMacros.dylib\#/Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#SwiftUIMacros -load-resolved-plugin /Applications/Xcode_27.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing/libTestingMacros.dylib\#\#TestingMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/.build/out/Intermediates.noindex/pointfreeco-swift-snapshot-testing.build/Debug/SnapshotTesting-t.build/Objects-normal/arm64/SnapshotTesting-dependencies-1.json -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -I /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/.build/out/Products/Debug -Isystem /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/.build/out/Products/Debug -F /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -module-cache-path /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/.build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -color-diagnostics -Xcc -fcolor-diagnostics -enable-testing -g -debug-info-format\=dwarf -dwarf-version\=5 -warnings-as-errors -warnings-as-errors -swift-version 6 -Onone -D SWIFT_PACKAGE -D DEBUG -D SWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -D Xcode -serialize-debugging-options -enable-upcoming-feature ExistentialAny -enable-upcoming-feature InternalImportsByDefault -enable-upcoming-feature MemberImportVisibility -enable-upcoming-feature NonisolatedNonsendingByDefault -enable-upcoming-feature InferIsolatedConformances -enable-experimental-feature Lifetimes -enable-experimental-feature DebugDescriptionMacro -strict-memory-safety -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/.build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/runner/work/_temp/w/src -enable-anonymous-context-mangled-names -file-compilation-dir /Users/runner/work/_temp/w/src -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -ivfsstatcache -Xcc /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/.build/out/SDKStatCaches.noindex/macosx27.3-26C57-a0facfad118c1a7a18f0aad9463f6549008fdbce4333eae4a4cf0161b16a1204.sdkstatcache -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -Xcc -I/Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/.build/out/Products/Debug/include -Xcc -I/Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/.build/out/Intermediates.noindex/pointfreeco-swift-snapshot-testing.build/Debug/SnapshotTesting-t.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/.build/out/Intermediates.noindex/pointfreeco-swift-snapshot-testing.build/Debug/SnapshotTesting-t.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/.build/out/Intermediates.noindex/pointfreeco-swift-snapshot-testing.build/Debug/SnapshotTesting-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -no-auto-bridging-header-chaining -module-name SnapshotTesting -package-name pointfreeco_swift_snapshot_testing -const-gather-protocols-file /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/.build/out/Intermediates.noindex/pointfreeco-swift-snapshot-testing.build/Debug/SnapshotTesting-t.build/Objects-normal/arm64/SnapshotTesting_const_extract_protocols.json -disable-clang-spi -clang-target arm64-apple-macos27.3 -target-sdk-version 27.3 -target-sdk-name macosx27.3 -in-process-plugin-server-path /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -parse-as-library -o /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/.build/out/Intermediates.noindex/pointfreeco-swift-snapshot-testing.build/Debug/SnapshotTesting-t.build/Objects-normal/arm64/Snapshotting\ where\ Value\ is\ NSBezierPath.o -o /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/.build/out/Intermediates.noindex/pointfreeco-swift-snapshot-testing.build/Debug/SnapshotTesting-t.build/Objects-normal/arm64/Snapshotting\ where\ Value\ is\ NSImage.o -o /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/.build/out/Intermediates.noindex/pointfreeco-swift-snapshot-testing.build/Debug/SnapshotTesting-t.build/Objects-normal/arm64/Snapshotting\ where\ Value\ is\ NSView.o -o /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/.build/out/Intermediates.noindex/pointfreeco-swift-snapshot-testing.build/Debug/SnapshotTesting-t.build/Objects-normal/arm64/Snapshotting\ where\ Value\ is\ NSViewController.o -o /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/.build/out/Intermediates.noindex/pointfreeco-swift-snapshot-testing.build/Debug/SnapshotTesting-t.build/Objects-normal/arm64/Snapshotting\ where\ Value\ is\ SCNScene.o -o /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/.build/out/Intermediates.noindex/pointfreeco-swift-snapshot-testing.build/Debug/SnapshotTesting-t.build/Objects-normal/arm64/Snapshotting\ where\ Value\ is\ SKScene.o -o /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/.build/out/Intermediates.noindex/pointfreeco-swift-snapshot-testing.build/Debug/SnapshotTesting-t.build/Objects-normal/arm64/Snapshotting\ where\ Value\ is\ String.o -o /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/.build/out/Intermediates.noindex/pointfreeco-swift-snapshot-testing.build/Debug/SnapshotTesting-t.build/Objects-normal/arm64/Snapshotting\ where\ Value\ is\ UIBezierPath.o -o /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/.build/out/Intermediates.noindex/pointfreeco-swift-snapshot-testing.build/Debug/SnapshotTesting-t.build/Objects-normal/arm64/Snapshotting\ where\ Value\ is\ UIView.o -o /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/.build/out/Intermediates.noindex/pointfreeco-swift-snapshot-testing.build/Debug/SnapshotTesting-t.build/Objects-normal/arm64/Snapshotting\ where\ Value\ is\ UIViewController.o -o /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/.build/out/Intermediates.noindex/pointfreeco-swift-snapshot-testing.build/Debug/SnapshotTesting-t.build/Objects-normal/arm64/Snapshotting\ where\ Value\ is\ URLRequest.o -o /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/.build/out/Intermediates.noindex/pointfreeco-swift-snapshot-testing.build/Debug/SnapshotTesting-t.build/Objects-normal/arm64/String.o -o /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/.build/out/Intermediates.noindex/pointfreeco-swift-snapshot-testing.build/Debug/SnapshotTesting-t.build/Objects-normal/arm64/SwiftUISnapshotLayout.o -o /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/.build/out/Intermediates.noindex/pointfreeco-swift-snapshot-testing.build/Debug/SnapshotTesting-t.build/Objects-normal/arm64/ThresholdImageProcessorKernel.o -o /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/.build/out/Intermediates.noindex/pointfreeco-swift-snapshot-testing.build/Debug/SnapshotTesting-t.build/Objects-normal/arm64/URL.o -o /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/.build/out/Intermediates.noindex/pointfreeco-swift-snapshot-testing.build/Debug/SnapshotTesting-t.build/Objects-normal/arm64/_SnapshotsTestTrait.o -debug-module-path /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/.build/out/Intermediates.noindex/pointfreeco-swift-snapshot-testing.build/Debug/SnapshotTesting-t.build/Objects-normal/arm64/SnapshotTesting.swiftmodule -index-unit-output-path /pointfreeco-swift-snapshot-testing.build/Debug/SnapshotTesting-t.build/Objects-normal/arm64/Snapshotting\ where\ Value\ is\ NSBezierPath.o -index-unit-output-path /pointfreeco-swift-snapshot-testing.build/Debug/SnapshotTesting-t.build/Objects-normal/arm64/Snapshotting\ where\ Value\ is\ NSImage.o -index-unit-output-path /pointfreeco-swift-snapshot-testing.build/Debug/SnapshotTesting-t.build/Objects-normal/arm64/Snapshotting\ where\ Value\ is\ NSView.o -index-unit-output-path /pointfreeco-swift-snapshot-testing.build/Debug/SnapshotTesting-t.build/Objects-normal/arm64/Snapshotting\ where\ Value\ is\ NSViewController.o -index-unit-output-path /pointfreeco-swift-snapshot-testing.build/Debug/SnapshotTesting-t.build/Objects-normal/arm64/Snapshotting\ where\ Value\ is\ SCNScene.o -index-unit-output-path /pointfreeco-swift-snapshot-testing.build/Debug/SnapshotTesting-t.build/Objects-normal/arm64/Snapshotting\ where\ Value\ is\ SKScene.o -index-unit-output-path /pointfreeco-swift-snapshot-testing.build/Debug/SnapshotTesting-t.build/Objects-normal/arm64/Snapshotting\ where\ Value\ is\ String.o -index-unit-output-path /pointfreeco-swift-snapshot-testing.build/Debug/SnapshotTesting-t.build/Objects-normal/arm64/Snapshotting\ where\ Value\ is\ UIBezierPath.o -index-unit-output-path /pointfreeco-swift-snapshot-testing.build/Debug/SnapshotTesting-t.build/Objects-normal/arm64/Snapshotting\ where\ Value\ is\ UIView.o -index-unit-output-path /pointfreeco-swift-snapshot-testing.build/Debug/SnapshotTesting-t.build/Objects-normal/arm64/Snapshotting\ where\ Value\ is\ UIViewController.o -index-unit-output-path /pointfreeco-swift-snapshot-testing.build/Debug/SnapshotTesting-t.build/Objects-normal/arm64/Snapshotting\ where\ Value\ is\ URLRequest.o -index-unit-output-path /pointfreeco-swift-snapshot-testing.build/Debug/SnapshotTesting-t.build/Objects-normal/arm64/String.o -index-unit-output-path /pointfreeco-swift-snapshot-testing.build/Debug/SnapshotTesting-t.build/Objects-normal/arm64/SwiftUISnapshotLayout.o -index-unit-output-path /pointfreeco-swift-snapshot-testing.build/Debug/SnapshotTesting-t.build/Objects-normal/arm64/ThresholdImageProcessorKernel.o -index-unit-output-path /pointfreeco-swift-snapshot-testing.build/Debug/SnapshotTesting-t.build/Objects-normal/arm64/URL.o -index-unit-output-path /pointfreeco-swift-snapshot-testing.build/Debug/SnapshotTesting-t.build/Objects-normal/arm64/_SnapshotsTestTrait.o -index-store-path /Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/.build/out -index-system-modules
+error: Build failed
+error: fatalError
