@@ -23,7 +23,7 @@ runs:
         sudo=""; [ "$(id -u)" = 0 ] || sudo=sudo
         { command -v curl && command -v xz; } > /dev/null || { $sudo apt-get update -qq && $sudo apt-get install -y -qq --no-install-recommends curl ca-certificates xz-utils; }
         # The compressed copy, about a sixth of the size.
-        curl -sSfL --create-dirs --retry 5 --retry-delay 10 --retry-all-errors -o "$INTO/rule.xz" \
+        curl -sSfL --create-dirs --retry 20 --retry-delay 15 --retry-all-errors -o "$INTO/rule.xz" \
           https://github.com/rule-codes/rule/releases/download/build/rule-linux-x86_64.xz
         xz -df "$INTO/rule.xz"
         chmod +x "$INTO/rule"
@@ -35,7 +35,7 @@ runs:
         INTO: ${{ inputs.into }}
       run: |
         INTO="${INTO:-$RUNNER_TEMP/rule}"
-        curl -sSfL --create-dirs --retry 5 --retry-delay 10 --retry-all-errors -o "$INTO/rule.gz" \
+        curl -sSfL --create-dirs --retry 20 --retry-delay 15 --retry-all-errors -o "$INTO/rule.gz" \
           https://github.com/rule-codes/rule/releases/download/build/rule-macos-arm64.gz
         gunzip -f "$INTO/rule.gz"
         chmod +x "$INTO/rule"
@@ -47,6 +47,6 @@ runs:
         INTO: ${{ inputs.into }}
       run: |
         INTO="${INTO:-$RUNNER_TEMP/rule}"
-        curl -sSfL --create-dirs --retry 5 --retry-delay 10 --retry-all-errors -o "$INTO/rule.exe" \
+        curl -sSfL --create-dirs --retry 20 --retry-delay 15 --retry-all-errors -o "$INTO/rule.exe" \
           https://github.com/rule-codes/rule/releases/download/build/rule-windows-x86_64.exe
         cygpath -w "$(realpath "$INTO")" >> "$GITHUB_PATH"
