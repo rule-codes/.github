@@ -1,0 +1,44 @@
+===== SUMMARY (pkg rule-codes/sqlite@6d4ee5b0bf1a3811f1b19c3f6676443846a72c8f, exit 1) =====
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.003) seconds
+rule-codes/sqlite 6d4ee5b
+━ Test run with 319 tests in 81 suites passed after 3.789 seconds with 1 known issue.
+✔ Test run with 4 tests in 1 suite passed after 0.135 seconds.
+✔ Test run with 6 tests in 3 suites passed after 0.037 seconds.
+✘ Test "an invalid record name is rejected" failed after 30.906 seconds with 2 issues.
+✘ Test "an invalid record name is rejected" recorded an issue at Fetch Record Zone Changes Tests.swift:852:35: Expectation failed: expected error of type Error, but "body((extension in ISO_9075_Call_Level_Interface):(extension in ISO_9075):ISO.ISO.`9075`.Error.diagnostic(SQLSTATE 23000 (1811): codes.rule.SQLite.CloudKit.invalid-record-name-error))" of type Failure<Error> was thrown instead
+✘ Test "an invalid record name is rejected" recorded an issue at Fetch Record Zone Changes Tests.swift:857:17: Expectation failed: error.map { SQLite.Error($0) }?.message == SQLite.Sync.Engine.Abort.name
+✘ Test "rejects a compound primary key" failed after 0.338 seconds with 1 issue.
+✘ Test "rejects a compound primary key" recorded an issue at Primary Key Migration Tests.swift:841:31: Issue recorded
+✘ Test "rejects a non-integer primary key" failed after 0.338 seconds with 1 issue.
+✘ Test "rejects a non-integer primary key" recorded an issue at Primary Key Migration Tests.swift:789:31: Issue recorded
+✘ Test "rejects a primary key that is already a UUID" failed after 0.338 seconds with 1 issue.
+✘ Test "rejects a primary key that is already a UUID" recorded an issue at Primary Key Migration Tests.swift:247:31: Issue recorded
+✘ Test run with 256 tests in 62 suites failed after 43.368 seconds with 5 issues.
+----- failed expectations -----
+✘ Test "rejects a non-integer primary key" recorded an issue at Primary Key Migration Tests.swift:789:31: Issue recorded
+↳ Inline snapshot does not match.
+  1 removed, 1 added
+  
+  @@ -1,1 +1,1 @@
+✘ Test "rejects a primary key that is already a UUID" recorded an issue at Primary Key Migration Tests.swift:247:31: Issue recorded
+↳ Inline snapshot does not match.
+  1 removed, 1 added
+  
+  @@ -1,1 +1,1 @@
+✘ Test "rejects a compound primary key" recorded an issue at Primary Key Migration Tests.swift:841:31: Issue recorded
+↳ Inline snapshot does not match.
+  1 removed, 1 added
+  
+  @@ -1,1 +1,1 @@
+✘ Test "an invalid record name is rejected" recorded an issue at Fetch Record Zone Changes Tests.swift:852:35: Expectation failed: expected error of type Error, but "body((extension in ISO_9075_Call_Level_Interface):(extension in ISO_9075):ISO.ISO.`9075`.Error.diagnostic(SQLSTATE 23000 (1811): codes.rule.SQLite.CloudKit.invalid-record-name-error))" of type Failure<Error> was thrown instead
+↳ ISO.`9075`.Error.self → body((extension in ISO_9075_Call_Level_Interface):(extension in ISO_9075):ISO.ISO.`9075`.Error.diagnostic(SQLSTATE 23000 (1811): codes.rule.SQLite.CloudKit.invalid-record-name-error))
+↳   body → .diagnostic(SQLSTATE 23000 (1811): codes.rule.SQLite.CloudKit.invalid-record-name-error)
+↳     diagnostic → SQLSTATE 23000 (1811): codes.rule.SQLite.CloudKit.invalid-record-name-error
+↳       state → 23000
+✘ Test "an invalid record name is rejected" recorded an issue at Fetch Record Zone Changes Tests.swift:857:17: Expectation failed: error.map { SQLite.Error($0) }?.message == SQLite.Sync.Engine.Abort.name
+↳ error.map { SQLite.Error($0) }?.message == SQLite.Sync.Engine.Abort.name → false
+↳   error.map { SQLite.Error($0) }?.message → nil
+↳   SQLite.Sync.Engine.Abort.name → "codes.rule.SQLite.CloudKit.invalid-record-name-error"
+✘ Test "an invalid record name is rejected" failed after 30.906 seconds with 2 issues.
+----- error lines -----
