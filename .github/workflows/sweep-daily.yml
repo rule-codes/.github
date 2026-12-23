@@ -41,6 +41,10 @@ on:
         description: Heads to build in place of the pushed ones, as name@commit separated by spaces.
         type: string
         default: ""
+      again:
+        description: The sweep runs checks again for the repositories in `only` (again.yml); its record is posted and changes no state.
+        type: boolean
+        default: false
       force:
         description: Sweep even when no head moved since the last sweep.
         type: boolean
@@ -442,7 +446,7 @@ jobs:
         run: >-
           out/census record --platform "${{ inputs.platform }}" --work work --sweeps work/sweeps --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           --started "${{ needs.heads.outputs.started }}" --rule ""
-          ${{ env.PARTIAL == 'true' && '--partial' || '' }} ${{ inputs.at != '' && '--baseline' || env.PROBE == 'true' && '--probe' || '' }} ${{ env.NARROW == 'true' && '--narrow' || '' }}
+          ${{ env.PARTIAL == 'true' && '--partial' || '' }} ${{ inputs.at != '' && '--baseline' || inputs.again && '--again' || env.PROBE == 'true' && '--probe' || '' }} ${{ env.NARROW == 'true' && '--narrow' || '' }}
       - name: Push the record
         run: tool/rule codes sweep keep --directory work/sweeps --branch sweeps --message "The ${{ inputs.platform }} sweep of ${{ needs.heads.outputs.started }}" --body "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
       - name: Post the record to rule.codes

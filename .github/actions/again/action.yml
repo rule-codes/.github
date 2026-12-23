@@ -1,0 +1,57 @@
+# The checks to run again (rule-codes/Issues#288): those census shows red at an older commit than the head it holds,
+# of public repositories pushed in the last `hours`. `census again` (rule-works/census) chooses them. The answer is
+# read anew each time, so a start that another one replaced loses nothing: the next one finds the same checks.
+name: again
+description: For each platform's sweep, the repositories whose red checks are to be run again.
+inputs:
+  image:
+    description: The Swift image census is built in.
+    default: "mirror.gcr.io/library/swift:6.4"
+  sha:
+    description: The commit of census; empty is the newest one the live server accepts.
+    default: ""
+  token:
+    description: A token that lists the public repositories.
+    required: true
+  hours:
+    description: The checks of a repository pushed within this many hours are run again.
+    default: "6"
+outputs:
+  linux-release:
+    description: The repositories for linux-release, separated by spaces.
+    value: ${{ steps.again.outputs.linux-release }}
+  linux-default:
+    description: The repositories for linux-default, separated by spaces.
+    value: ${{ steps.again.outputs.linux-default }}
+  windows:
+    description: The repositories for windows, separated by spaces.
+    value: ${{ steps.again.outputs.windows }}
+  embedded:
+    description: The repositories for embedded, separated by spaces.
+    value: ${{ steps.again.outputs.embedded }}
+runs:
+  using: composite
+  steps:
+    - uses: ./.github/actions/census
+      with:
+        image: ${{ inputs.image }}
+        sha: ${{ inputs.sha }}
+    - name: Read what rule.codes holds and which repositories were pushed
+      shell: bash -euo pipefail {0}
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        HOURS: ${{ inputs.hours }}
+      run: |
+        curl -fsS --create-dirs --retry 5 --retry-all-errors -m 120 -o again/held.json https://rule.codes/hooks/census
+        curl -fsS --retry 5 --retry-all-errors -m 300 -o again/checks.json https://rule.codes/repositories/checks.json
+        since=$(date -u -d "$HOURS hours ago" +%Y-%m-%dT%H:%M:%SZ)
+        : > again/pushed.txt
+        for owner in $(jq -r '.owners[]' again/held.json); do
+          gh api --paginate "orgs/$owner/repos?type=public&per_page=100" \
+            --jq ".[] | select(.pushed_at > \"$since\") | .full_name" >> again/pushed.txt
+        done
+        echo "$(wc -l < again/pushed.txt) repositories pushed since $since"
+    - id: again
+      name: Choose the checks to run again
+      shell: bash -euo pipefail {0}
+      run: out/census again --checks again/checks.json --held again/held.json --pushed again/pushed.txt --output "$GITHUB_OUTPUT"

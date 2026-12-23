@@ -7,7 +7,8 @@ name: census
 # and posts each document to rule.codes, which stores it as a run. rule.codes starts it after every push and on a
 # timer. One run at a time for each kind of start: a start that waits is as good as any later start of its kind, because each
 # run reads whatever differs when it runs; a full reading and a partial one may run at the same time. A run in which nothing differs takes seconds. A run that read at least one head that moved starts the
-# sweeps (sweep-*.yml) at its end; a run that read nothing starts none.
+# sweeps (sweep-*.yml) at its end; a run that read nothing starts none, and after them
+# again.yml for each platform with a red check of a repository pushed lately.
 
 on:
   workflow_dispatch:
@@ -176,10 +177,12 @@ jobs:
     needs: [read, place]
     if: needs.read.outputs.moved != '0'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 30
     permissions:
       actions: write
+      contents: read
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Take rule
         uses: rule-codes/.github/.github/actions/rule@main
       # A server whose pins cannot be read is started: rule codes sweep start says so.
@@ -197,6 +200,28 @@ jobs:
           tool/rule codes sweep start --repository "${{ github.repository }}" --ref "${{ github.ref_name }}"
           --workflows "sweep-linux sweep-linux-default sweep-linux-release sweep-macos sweep-windows sweep-embedded census-requests"
           --moved "${MOVED:-[]}" --pins pins.resolved --server server-static
+      # A check that a push leaves unmeasured until the next whole sweep, red at an older commit, is run again for the
+      # pushed repositories alone (rule-codes/Issues#288).
+      - name: Choose the checks to run again
+        id: again
+        uses: ./.github/actions/again
+        with:
+          image: ${{ env.SWIFT_IMAGE }}
+          sha: ${{ needs.read.outputs.census }}
+          token: ${{ github.token }}
+      - name: Run them again
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LINUX_RELEASE: ${{ steps.again.outputs.linux-release }}
+          LINUX_DEFAULT: ${{ steps.again.outputs.linux-default }}
+          WINDOWS: ${{ steps.again.outputs.windows }}
+          EMBEDDED: ${{ steps.again.outputs.embedded }}
+        run: |
+          for pair in "linux-release=$LINUX_RELEASE" "linux-default=$LINUX_DEFAULT" "windows=$WINDOWS" "embedded=$EMBEDDED"; do
+            if [ -n "${pair#*=}" ]; then
+              gh workflow run again.yml --repo "${{ github.repository }}" --ref "${{ github.ref_name }}" -f platform="${pair%%=*}"
+            fi
+          done
 
   # Only after a moved head, or a run that asks for every repository or one fork.
   place:

@@ -1,0 +1,68 @@
+name: again
+
+# The red checks of repositories pushed lately, run again on one platform (rule-codes/Issues#288: a repair is measured
+# within 2 hours of its push). census.yml starts it after a push for each platform that has such a check. Only free
+# runners: Linux and Windows, never macOS. Linux itself and the lint are measured after every push by sweep-linux.
+#
+# It is not a sweep of its own name, so that a sweep's start never waits for it (sweep-start.yml). One run at a time
+# for each platform, and one that waits: it chooses when it starts, so it holds every push since the run before.
+# Its record is posted as the platform's and changes no state of it (census record --again).
+
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: The platform whose red checks are run again.
+        type: choice
+        required: true
+        options: [linux-release, linux-default, windows, embedded]
+
+concurrency:
+  group: again-${{ inputs.platform }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  choose:
+    name: Choose
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      names: ${{ steps.again.outputs[inputs.platform] }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: again
+        uses: ./.github/actions/again
+        with:
+          token: ${{ github.token }}
+
+  release:
+    needs: choose
+    if: inputs.platform == 'linux-release' && needs.choose.outputs.names != ''
+    uses: ./.github/workflows/sweep.yml
+    secrets: inherit
+    with:
+      platform: linux-release
+      os: linux
+      budget: 12000
+      configuration: release
+      only: ${{ needs.choose.outputs.names }}
+      again: true
+      checks: true
+      reports: true
+      hidden: true
+
+  daily:
+    needs: choose
+    if: inputs.platform != 'linux-release' && needs.choose.outputs.names != ''
+    uses: ./.github/workflows/sweep-daily.yml
+    secrets: inherit
+    with:
+      platform: ${{ inputs.platform }}
+      budget: 30000
+      most: ${{ inputs.platform == 'embedded' && 20 || 40 }}
+      only: ${{ needs.choose.outputs.names }}
+      again: true
