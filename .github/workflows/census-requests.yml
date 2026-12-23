@@ -1,0 +1,112 @@
+name: census requests
+
+# What census-server's requests allocate (rule-codes/Issues#129). census's suite `Request Growth Tests` fills a store
+# at two sizes and asks each page and each reading tool; this run measures rule-works/census at the head of its main,
+# in release on Linux against PostgreSQL, and posts one record to rule.codes, which shows each request with its growth
+# and its budget (census_counts, /repositories/counts). census-server/README.md, "What a request allocates", says how.
+#
+# The release build takes about 15 minutes and the measurement 2, on a free runner of a public repository: it runs
+# every six hours, when started by hand, and when this file changes.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 */6 * * *"
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/census-requests.yml
+
+concurrency:
+  group: census-requests
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash -euo pipefail {0}
+
+permissions:
+  contents: read
+
+env:
+  SWIFT_IMAGE: "mirror.gcr.io/library/swift:6.4"
+  CENSUS: https://rule.codes/hooks/census
+  # A request's budget is MEMORY divided by AT_ONCE.
+  #
+  # MEMORY, in bytes, is what the server's instance leaves free. The instance is one Clever Cloud nano
+  # (rule-works/rule-codes-host#17, 15 December 2026), which Clever Cloud sells with 512 MB of memory:
+  # 536870912 bytes. Off that comes what the idle server holds, IDLE_BYTES: the resident memory of rule-codes-host@b4fc141
+  # after its start and requests of /health, /health/database, / and /repositories, 77072 kB (67476 kB before them),
+  # read from /proc on 23 December 2026. Measured in a glibc release build over an empty PostgreSQL 16 database, not on
+  # the deployed static build, whose runs may make it hold more.
+  INSTANCE_BYTES: "536870912"
+  IDLE_BYTES: "78921728"
+  # AT_ONCE bounds the requests that read at once: the host's pool of connections,
+  # Rule_Codes.Host.Address.connections in rule-works/rule-codes-host. The HTTP server states no bound of its own.
+  AT_ONCE: "10"
+
+jobs:
+  measure:
+    name: Measure census-server's requests
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    services:
+      postgres:
+        image: public.ecr.aws/docker/library/postgres:18@sha256:768da55bc59463b98ff61568830df30af8bd092a37cd58b96de65ce3ceb8b2a1
+        env:
+          POSTGRES_USER: swift
+          POSTGRES_PASSWORD: swift
+          POSTGRES_DB: census_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U swift -d census_test"
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # In a folder named census: SwiftPM names census-server's path dependency after it.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: rule-works/census
+          ref: main
+          path: census
+      - name: Name the head
+        id: head
+        run: echo "sha=$(git -C census rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Measure, in release
+        run: |
+          for attempt in 1 2 3 4 5 6; do
+            docker pull "$SWIFT_IMAGE" && break
+            sleep $((attempt * 30))
+          done
+          docker run --rm --network host -v "$PWD/census:/census" -w /census/census-server \
+            -e POSTGRES_HOST=localhost -e POSTGRES_PORT=5432 \
+            -e POSTGRES_USER=swift -e POSTGRES_PASSWORD=swift -e POSTGRES_DB=census_test \
+            -e CENSUS_GROWTH=/census/requests.jsonl \
+            "$SWIFT_IMAGE" \
+            sh -c 'swift test -c release --filter "Request Growth Tests"; status=$?; chmod -R a+rwX /census; exit $status'
+          test -s census/requests.jsonl
+      - name: Take rule
+        uses: rule-codes/.github/.github/actions/rule@main
+      - name: Take the census command
+        uses: ./.github/actions/census
+        with:
+          image: ${{ env.SWIFT_IMAGE }}
+          sha: ${{ steps.head.outputs.sha }}
+      - name: Write the record
+        run: >-
+          out/census report --kind requests --memory "$((INSTANCE_BYTES - IDLE_BYTES))" --at-once "$AT_ONCE"
+          --repository rule-works/census --platform linux
+          --run "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          --out record.json census census/requests.jsonl
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: record
+          path: record.json
+      - name: Send the record
+        env:
+          CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
+        run: out/census post --kind requests --census "$CENSUS" record.json
