@@ -57,7 +57,7 @@ on:
         type: boolean
         default: false
       settings:
-        description: Set the GitHub settings of one slice of the repositories, the fleet read in this many slices by the hour (UTC), and read them back; 0 reads none.
+        description: Set the GitHub settings of one slice of the repositories, the fleet read in this many slices by the number of the run, and read them back; 0 reads none.
         type: number
         default: 0
       hops:
@@ -748,7 +748,7 @@ jobs:
         uses: rule-codes/.github/.github/actions/rule@main
       # census asks GitHub: rule names no code host (rule-codes/Issues#189).
       - uses: ./.github/actions/census
-      # Four questions about each repository of one slice of the fleet each hour, so that the hourly limit of each
+      # Four questions about each repository of one slice of the fleet each run, so that the hourly limit of each
       # token holds (rule-codes/Issues#134). What a repository lacks is set first. A fine-grained token reaches one
       # organization only, so each organization has its own. Only rule-codes may have rulesets of the organization;
       # GitHub's free plan refuses them elsewhere.
@@ -763,7 +763,7 @@ jobs:
           tool/rule codes sweep within --image "$SWIFT_IMAGE" --environment CENSUS_SITE --environment GH_TOKEN --environment SETTINGS_TOKEN_RULE_CODES
           --environment SETTINGS_TOKEN_RULE_FORKS --environment SETTINGS_TOKEN_RULE_INTERFACES --environment SETTINGS_TOKEN_RULE_WORKS --
           out/census settings --apply --organization rule-codes --work work --owner "${{ github.repository_owner }}"
-          --slice "$((10#$(date -u +%H)))" --slices "${{ inputs.settings }}" --only "${{ inputs.only }}"
+          --slice "${{ github.run_number }}" --slices "${{ inputs.settings }}" --only "${{ inputs.only }}"
       # Named checks-settings, so the record takes the lines with the checks.
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
