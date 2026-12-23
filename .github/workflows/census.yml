@@ -96,6 +96,8 @@ jobs:
     outputs:
       moved: ${{ steps.moved.outputs.count }}
       names: ${{ steps.moved.outputs.names }}
+      # The jobs after this one take the census built here from the cache; a push in between made each build its own.
+      census: ${{ steps.census.outputs.sha }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Take rule
@@ -109,6 +111,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: tool/rule codes sweep heads --held work/held.json --into work/heads.json
       - name: Take the census command
+        id: census
         uses: ./.github/actions/census
         with:
           image: ${{ env.SWIFT_IMAGE }}
@@ -135,7 +138,7 @@ jobs:
     needs: read
     if: needs.read.outputs.moved != '0' && !inputs.all
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Take rule
@@ -150,6 +153,7 @@ jobs:
         uses: ./.github/actions/census
         with:
           image: ${{ env.SWIFT_IMAGE }}
+          sha: ${{ needs.read.outputs.census }}
       - name: Set and read back the settings
         env:
           GH_TOKEN: ${{ github.token }}
@@ -207,6 +211,7 @@ jobs:
         uses: ./.github/actions/census
         with:
           image: ${{ env.SWIFT_IMAGE }}
+          sha: ${{ needs.read.outputs.census }}
       # Where each public repository of the owners census's inventory holds is held. The listing states nothing of
       # any repository, so what the inventory states stays; it removes none, since it does not see the private ones.
       - name: List where they are held
