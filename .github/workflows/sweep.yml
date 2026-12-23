@@ -142,6 +142,7 @@ jobs:
       started: ${{ steps.heads.outputs.started }}
       census: ${{ steps.heads.outputs.census }}
       rule: ${{ steps.heads.outputs.rule }}
+      image: ${{ steps.image.outputs.image }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # The heads job plans with rule as its last push to main built it (rule's release `build`); the parts and
@@ -171,6 +172,14 @@ jobs:
           tool/rule codes sweep skip --work work --platform "${{ inputs.platform }}" --kind "${{ inputs.os }}"
           --night=${{ inputs.night }} --window=${{ inputs.window }} --every=${{ inputs.every }} --only "${{ inputs.only }}"
           ${{ inputs.lint && '--lint' || '' }} ${{ inputs.relint && '--relint' || '' }} ${{ (inputs.force || inputs.at != '') && '--force' || '' }} ${{ github.event.inputs.census == 'true' && '--census' || '' }}
+      # The checks and the hidden-dependency count run in this image by its digest, which each of their lines keeps in
+      # its measurement (rule-codes/Issues#119). When the registry does not answer, the tag stands in.
+      - name: Name the checks' image by its digest
+        id: image
+        if: steps.skip.outputs.skip != 'true' && inputs.os == 'linux' && (inputs.checks || inputs.hidden)
+        run: |
+          digest="$(docker buildx imagetools inspect "$SWIFT_IMAGE-noble" --format '{{.Manifest.Digest}}' || true)"
+          case "$digest" in sha256:*) echo "image=${SWIFT_IMAGE%:*}@$digest" ;; *) echo "image=$SWIFT_IMAGE-noble" ;; esac >> "$GITHUB_OUTPUT"
       - name: Fetch every repository and read the graph
         if: steps.skip.outputs.skip != 'true'
         # rule.codes' inventory and census's roles are read once here, with retries, and go to each lint shard
@@ -546,7 +555,7 @@ jobs:
         shard: ${{ fromJSON(needs.heads.outputs.checks || '[]') }}
     runs-on: ubuntu-latest
     # The image the parts test in, on noble, where rule was built.
-    container: mirror.gcr.io/library/swift:6.4-noble
+    container: ${{ needs.heads.outputs.image || 'mirror.gcr.io/library/swift:6.4-noble' }}
     timeout-minutes: 340
     env:
       # The repository rules read the repository through `gh api`.
@@ -578,6 +587,7 @@ jobs:
         run: >-
           tool/rule codes sweep checks "${{ matrix.shard }}" --work work --rule "$PWD/tool/rule" --census "$PWD/out/census"
           --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" --deadline 18000
+          --image "${{ needs.heads.outputs.image }}"
       - name: Post the unused names to rule.codes
         if: always()
         env:
@@ -799,7 +809,7 @@ jobs:
       - name: Make rule runnable
         run: chmod +x tool/rule
       - name: Count the hops
-        run: tool/rule codes sweep checks "${{ matrix.shard }}" --hops --work work --rule "$PWD/tool/rule" --deadline 18000
+        run: tool/rule codes sweep checks "${{ matrix.shard }}" --hops --work work --rule "$PWD/tool/rule" --deadline 18000 --image "Xcode $XCODE_VERSION on ${ImageOS:-macos} ${ImageVersion:-}"
       # Named checks-hops-*, so the record takes it with the checks.
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -825,7 +835,7 @@ jobs:
         shard: ${{ fromJSON(needs.heads.outputs.hidden || '[]') }}
     runs-on: ubuntu-latest
     # The image the parts test in, on noble, where rule was built.
-    container: mirror.gcr.io/library/swift:6.4-noble
+    container: ${{ needs.heads.outputs.image || 'mirror.gcr.io/library/swift:6.4-noble' }}
     timeout-minutes: 340
     steps:
       - name: Tools
@@ -848,7 +858,7 @@ jobs:
       # Each repository built in release with its default traits, so an integration behind a trait that is off by
       # default is not counted: only the load-bearing code is.
       - name: Count the hidden dependencies
-        run: tool/rule codes sweep checks "${{ matrix.shard }}" --hidden --work work --rule "$PWD/tool/rule" --deadline 18000
+        run: tool/rule codes sweep checks "${{ matrix.shard }}" --hidden --work work --rule "$PWD/tool/rule" --deadline 18000 --image "${{ needs.heads.outputs.image }}"
       # Named checks-hidden-*, so the record takes it with the checks.
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
