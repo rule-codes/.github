@@ -71,7 +71,7 @@ jobs:
           key: rule-release-macos-${{ steps.rule.outputs.commit }}
       - name: Build rule
         if: steps.kept.outputs.cache-hit != 'true'
-        run: swift build -c release --product rule --package-path rule
+        run: swift build --enable-all-traits -c release --product rule --package-path rule
       - name: Keep rule
         if: steps.kept.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
