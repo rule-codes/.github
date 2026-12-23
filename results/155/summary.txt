@@ -1,0 +1,11 @@
+===== SUMMARY (pkg rule-forks/pointfreeco-swift-macro-testing, exit 1) =====
+rule-forks/pointfreeco-swift-macro-testing 5261b07
+----- failed expectations -----
+----- error lines -----
+    |                                                                       |- error: sending 'snapshotting' risks causing data races [#RegionIsolation::SendingRisksDataRace]
+    |                                 |- error: sending 'attachments' risks causing data races [#RegionIsolation::SendingRisksDataRace]
+/Users/runner/work/_temp/w/src/pointfreeco-swift-macro-testing/.build/checkouts/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/CleanCounterBetweenTestCases.swift:316:71: error: sending 'snapshotting' risks causing data races [#RegionIsolation::SendingRisksDataRace]
+/Users/runner/work/_temp/w/src/pointfreeco-swift-macro-testing/.build/checkouts/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/CleanCounterBetweenTestCases.swift:419:33: error: sending 'attachments' risks causing data races [#RegionIsolation::SendingRisksDataRace]
+error: Build failed
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/pointfreeco-swift-macro-testing/.build/checkouts/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/CleanCounterBetweenTestCases.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: fatalError
