@@ -82,7 +82,8 @@ env:
 jobs:
   linux:
     name: Build · Linux
-    if: ${{ !github.event.repository.private || (inputs.private && inputs.service-image == '') }}
+    # inputs.private comes first: a scheduled run's event may not name the repository, and would then read as public.
+    if: ${{ inputs.private && inputs.service-image == '' || !inputs.private && !github.event.repository.private }}
     runs-on: ubuntu-latest
     # Images come from mirror.gcr.io, Google's mirror of Docker Hub: on 16 December 2026 Docker Hub refused
     # pulls from GitHub's runners ("too many failed login attempts"), and every workflow that pulled from it failed.
