@@ -1,0 +1,31 @@
+===== SUMMARY (pkg rule-codes/sync, exit 1) =====
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+rule-codes/sync c6093fb
+✔ Test run with 15 tests in 5 suites passed after 1.328 seconds.
+✘ Test "every connection reads a row beside what the store knows of it" failed after 0.054 seconds with 1 issue.
+✘ Test "every connection reads a row beside what the store knows of it" recorded an issue at Sync.Database Tests.swift:84:10: Caught error: SQLite error 14: unable to open database file
+✘ Test "the store of a file is a file beside it, and an unsent change survives a restart" failed after 0.053 seconds with 1 issue.
+✘ Test "the store of a file is a file beside it, and an unsent change survives a restart" recorded an issue at Sync.Database Tests.swift:31:10: Caught error: SQLite error 14: unable to open database file
+✘ Test "two processes write the same files, and each waits for the other" failed after 0.053 seconds with 1 issue.
+✘ Test "two processes write the same files, and each waits for the other" recorded an issue at Sync.Database Tests.swift:50:10: Caught error: SQLite error 14: unable to open database file
+✘ Test run with 48 tests in 9 suites failed after 6.956 seconds with 3 issues.
+----- failed expectations -----
+✘ Test "the store of a file is a file beside it, and an unsent change survives a restart" recorded an issue at Sync.Database Tests.swift:31:10: Caught error: SQLite error 14: unable to open database file
+✘ Test "two processes write the same files, and each waits for the other" recorded an issue at Sync.Database Tests.swift:50:10: Caught error: SQLite error 14: unable to open database file
+◇ Test case passing 1 argument statement → "UPDATE item SET listID = 'a' WHERE id = 'own'" to "a write under a root shared to read is refused, and changes nothing" started.
+◇ Test case passing 1 argument statement → "UPDATE item SET listID = 'mine' WHERE id = 'b'" to "a write under a root shared to read is refused, and changes nothing" started.
+◇ Test case passing 1 argument statement → "UPDATE item SET listID = NULL WHERE id = 'b'" to "a write under a root shared to read is refused, and changes nothing" started.
+✘ Test "two processes write the same files, and each waits for the other" recorded an issue at Sync.Database Tests.swift:50:10: Caught error: SQLite error 14: unable to open database file
+◇ Test case passing 1 argument statement → "UPDATE item SET listID = 'a' WHERE id = 'own'" to "a write under a root shared to read is refused, and changes nothing" started.
+◇ Test case passing 1 argument statement → "UPDATE item SET listID = 'mine' WHERE id = 'b'" to "a write under a root shared to read is refused, and changes nothing" started.
+◇ Test case passing 1 argument statement → "UPDATE item SET listID = NULL WHERE id = 'b'" to "a write under a root shared to read is refused, and changes nothing" started.
+◇ Test case passing 1 argument statement → "UPDATE list SET id = 'z' WHERE id = 'a'" to "a write under a root shared to read is refused, and changes nothing" started.
+✘ Test "every connection reads a row beside what the store knows of it" recorded an issue at Sync.Database Tests.swift:84:10: Caught error: SQLite error 14: unable to open database file
+✔ Test "a record is named by its key and its table" passed after 0.051 seconds.
+◇ Test case passing 1 argument seed → 25 to "devices end the same after random edits, moves, deletions and shares" started.
+✘ Test "the store of a file is a file beside it, and an unsent change survives a restart" failed after 0.053 seconds with 1 issue.
+✘ Test "two processes write the same files, and each waits for the other" failed after 0.053 seconds with 1 issue.
+----- error lines -----
+✘ Test "every connection reads a row beside what the store knows of it" recorded an issue at Sync.Database Tests.swift:84:10: Caught error: SQLite error 14: unable to open database file
+✘ Test "the store of a file is a file beside it, and an unsent change survives a restart" recorded an issue at Sync.Database Tests.swift:31:10: Caught error: SQLite error 14: unable to open database file
+✘ Test "two processes write the same files, and each waits for the other" recorded an issue at Sync.Database Tests.swift:50:10: Caught error: SQLite error 14: unable to open database file
