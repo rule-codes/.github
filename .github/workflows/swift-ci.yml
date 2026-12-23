@@ -28,6 +28,7 @@ name: Swift CI (reusable)
 #                     repository, whose runs use its account's Actions minutes. Such a repository runs one leg
 #                     fewer: with service-image, "Service" runs the same tests, so the standard leg is left out.
 #                     It is built at the newest heads: a Package.resolved it commits holds its last release's pins.
+#                     Its limit is 60 minutes, not 40, since a private repository's runner has half the cores.
 #
 # SECRETS. A private repository whose graph holds other private repositories passes a token that reads their
 # contents, one per organization, since a fine-grained token reaches one owner: read-rule-codes and
@@ -86,7 +87,7 @@ jobs:
     # Images come from mirror.gcr.io, Google's mirror of Docker Hub: on 16 December 2026 Docker Hub refused
     # pulls from GitHub's runners ("too many failed login attempts"), and every workflow that pulled from it failed.
     container: mirror.gcr.io/library/swift:6.4
-    timeout-minutes: 40
+    timeout-minutes: ${{ inputs.private && 60 || 40 }}
     env:
       MACOS_READ_RULE_CODES: ${{ secrets.read-rule-codes }}
       MACOS_READ_RULE_WORKS: ${{ secrets.read-rule-works }}
@@ -107,7 +108,7 @@ jobs:
     name: ${{ matrix.tls && 'Service · TLS' || 'Service' }}
     if: ${{ (!github.event.repository.private || inputs.private) && inputs.service-image != '' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: ${{ inputs.private && 60 || 40 }}
     strategy:
       fail-fast: false
       matrix:
@@ -152,7 +153,7 @@ jobs:
     if: ${{ (!github.event.repository.private || inputs.private) && inputs.extra-command != '' }}
     runs-on: ubuntu-latest
     container: mirror.gcr.io/library/swift:6.4
-    timeout-minutes: 40
+    timeout-minutes: ${{ inputs.private && 60 || 40 }}
     env:
       MACOS_READ_RULE_CODES: ${{ secrets.read-rule-codes }}
       MACOS_READ_RULE_WORKS: ${{ secrets.read-rule-works }}
