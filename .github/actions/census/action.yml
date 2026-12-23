@@ -1,6 +1,7 @@
-# The `census` command (rule-works/census, its census-server leaf), built from the commit `sha` (census's head when it
+# The `census` command (rule-works/census, its census-server leaf), built from the commit `sha` (chosen when it
 # is empty) in the image `image` with the Swift standard library inside it, and kept in the cache for that commit, at
-# out/census. It runs on the runner itself: `out/census ...`.
+# out/census. It runs on the runner itself: `out/census ...`. With `sha` empty it is the newest commit whose reader
+# version is the one the live server stores: the server refuses any other, so a raised version waits for its release.
 name: census
 description: The census command built from rule-codes/census's head, at out/census.
 inputs:
@@ -8,7 +9,7 @@ inputs:
     description: The Swift image the command is built and run in.
     default: "mirror.gcr.io/library/swift:6.4"
   sha:
-    description: The commit of census to build; empty is its head. A sweep pins it at its start, so that the census that reads its results is the one it checked them against.
+    description: The commit of census to build; empty is the newest one the live server accepts. A sweep pins it at its start, so that the census that reads its results is the one it checked them against.
     default: ""
 outputs:
   sha:
@@ -22,7 +23,19 @@ runs:
       env:
         PINNED: ${{ inputs.sha }}
       run: |
-        sha=${PINNED:-$(git ls-remote https://github.com/rule-works/census HEAD | cut -f1)}
+        sha=$PINNED
+        if [ -z "$sha" ]; then
+          facts=Sources/Census/Census.Revision.Facts.swift
+          clone=$(mktemp -d)
+          git clone --quiet --filter=blob:none --no-checkout https://github.com/rule-works/census "$clone"
+          sha=$(git -C "$clone" rev-parse HEAD)
+          stored=$(curl --silent --fail --max-time 60 https://rule.codes/hooks/census | jq -r .reader || true)
+          for commit in $(git -C "$clone" rev-list --first-parent --max-count=200 HEAD); do
+            version=$(git -C "$clone" show "$commit:$facts" 2>/dev/null | sed -n 's/.*let version: Version = \([0-9]*\).*/\1/p' || true)
+            if [ -n "$version" ] && [ "$version" = "$stored" ]; then sha=$commit; break; fi
+          done
+          rm -rf "$clone"
+        fi
         echo "census at $sha${PINNED:+ (pinned)}"
         echo "sha=$sha" >> "$GITHUB_OUTPUT"
     - id: cache
