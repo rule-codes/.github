@@ -1,0 +1,48 @@
+===== SUMMARY (pkg rule-forks/opencombine-opencombine, exit 1) =====
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.003 (0.004) seconds
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.006 (0.007) seconds
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.003 (0.004) seconds
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.006 (0.007) seconds
+	 Executed 12 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+	 Executed 13 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+	 Executed 13 tests, with 0 failures (0 unexpected) in 0.004 (0.006) seconds
+	 Executed 13 tests, with 0 failures (0 unexpected) in 0.004 (0.007) seconds
+	 Executed 13 tests, with 0 failures (0 unexpected) in 0.005 (0.007) seconds
+	 Executed 13 tests, with 0 failures (0 unexpected) in 0.017 (0.019) seconds
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.003 (0.005) seconds
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.004 (0.006) seconds
+	 Executed 1496 tests, with 26 failures (0 unexpected) in 45.377 (45.586) seconds
+	 Executed 1496 tests, with 26 failures (0 unexpected) in 45.377 (45.588) seconds
+	 Executed 15 tests, with 0 failures (0 unexpected) in 0.003 (0.005) seconds
+	 Executed 15 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+	 Executed 16 tests, with 0 failures (0 unexpected) in 0.003 (0.005) seconds
+	 Executed 16 tests, with 0 failures (0 unexpected) in 0.005 (0.007) seconds
+	 Executed 16 tests, with 0 failures (0 unexpected) in 0.007 (0.009) seconds
+	 Executed 16 tests, with 0 failures (0 unexpected) in 0.023 (0.026) seconds
+	 Executed 17 tests, with 0 failures (0 unexpected) in 0.011 (0.016) seconds
+	 Executed 17 tests, with 0 failures (0 unexpected) in 5.714 (5.721) seconds
+	 Executed 18 tests, with 0 failures (0 unexpected) in 0.004 (0.006) seconds
+	 Executed 19 tests, with 0 failures (0 unexpected) in 0.004 (0.006) seconds
+	 Executed 19 tests, with 0 failures (0 unexpected) in 0.005 (0.007) seconds
+	 Executed 19 tests, with 0 failures (0 unexpected) in 0.006 (0.008) seconds
+----- failed expectations -----
+----- error lines -----
+/Users/runner/work/_temp/w/src/opencombine-opencombine/Tests/OpenCombineTests/DispatchTests/DispatchQueueSchedulerTests.swift:193: error: -[OpenCombineTests.DispatchQueueSchedulerTests testStrideFromUnknownDispatchTimeIntervalCase] : XCTAssertEqual failed: ("0") is not equal to ("17")
+/Users/runner/work/_temp/w/src/opencombine-opencombine/Tests/OpenCombineTests/DispatchTests/DispatchQueueSchedulerTests.swift:194: error: -[OpenCombineTests.DispatchQueueSchedulerTests testStrideFromUnknownDispatchTimeIntervalCase] : XCTAssertEqual failed: ("0") is not equal to ("33")
+/Users/runner/work/_temp/w/src/opencombine-opencombine/Tests/OpenCombineTests/DispatchTests/DispatchQueueSchedulerTests.swift:195: error: -[OpenCombineTests.DispatchQueueSchedulerTests testStrideFromUnknownDispatchTimeIntervalCase] : XCTAssertEqual failed: ("42") is not equal to ("57")
+/Users/runner/work/_temp/w/src/opencombine-opencombine/Tests/OpenCombineTests/DispatchTests/DispatchQueueSchedulerTests.swift:196: error: -[OpenCombineTests.DispatchQueueSchedulerTests testStrideFromUnknownDispatchTimeIntervalCase] : XCTAssertEqual failed: ("125") is not equal to ("128")
+/Users/runner/work/_temp/w/src/opencombine-opencombine/Tests/OpenCombineTests/DispatchTests/DispatchQueueSchedulerTests.swift:197: error: -[OpenCombineTests.DispatchQueueSchedulerTests testStrideFromUnknownDispatchTimeIntervalCase] : XCTAssertEqual failed: ("3192705705065114667") is not equal to ("3
+/Users/runner/work/_temp/w/src/opencombine-opencombine/Tests/OpenCombineTests/DispatchTests/DispatchQueueSchedulerTests.swift:40: error: -[OpenCombineTests.DispatchQueueSchedulerTests testSchedulerTimeTypeDistance] : XCTAssertEqual failed: ("Stride(_nanoseconds: 458)") is not equal to ("Stride(_nano
+/Users/runner/work/_temp/w/src/opencombine-opencombine/Tests/OpenCombineTests/DispatchTests/DispatchQueueSchedulerTests.swift:41: error: -[OpenCombineTests.DispatchQueueSchedulerTests testSchedulerTimeTypeDistance] : XCTAssertEqual failed: ("Stride(_nanoseconds: -458)") is not equal to ("Stride(_nan
+/Users/runner/work/_temp/w/src/opencombine-opencombine/Tests/OpenCombineTests/DispatchTests/DispatchQueueSchedulerTests.swift:53: error: -[OpenCombineTests.DispatchQueueSchedulerTests testSchedulerTimeTypeDistance] : XCTAssertEqual failed: ("Stride(_nanoseconds: 9223372036854775807)") is not equal t
+/Users/runner/work/_temp/w/src/opencombine-opencombine/Tests/OpenCombineTests/DispatchTests/DispatchQueueSchedulerTests.swift:54: error: -[OpenCombineTests.DispatchQueueSchedulerTests testSchedulerTimeTypeDistance] : XCTAssertEqual failed: ("Stride(_nanoseconds: 9223372036854775807)") is not equal t
+/Users/runner/work/_temp/w/src/opencombine-opencombine/Tests/OpenCombineTests/DispatchTests/DispatchQueueSchedulerTests.swift:55: error: -[OpenCombineTests.DispatchQueueSchedulerTests testSchedulerTimeTypeDistance] : XCTAssertEqual failed: ("Stride(_nanoseconds: 9223372036854775807)") is not equal t
+/Users/runner/work/_temp/w/src/opencombine-opencombine/Tests/OpenCombineTests/DispatchTests/DispatchQueueSchedulerTests.swift:56: error: -[OpenCombineTests.DispatchQueueSchedulerTests testSchedulerTimeTypeDistance] : XCTAssertEqual failed: ("Stride(_nanoseconds: 9223372036854775807)") is not equal t
+/Users/runner/work/_temp/w/src/opencombine-opencombine/Tests/OpenCombineTests/DispatchTests/DispatchQueueSchedulerTests.swift:70: error: -[OpenCombineTests.DispatchQueueSchedulerTests testSchedulerTimeTypeAdvanced] : XCTAssertEqual failed: ("SchedulerTimeType(dispatchTime: Dispatch.DispatchTime(rawV
+122 |                 completionHandler: { self.handleResponse(data: $0, response: $1, error: $2) }
+receive error: (failure)
+👉: receive error: (failure)
