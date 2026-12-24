@@ -1,6 +1,6 @@
 # rule.codes
 
-One stack of Swift packages, from the smallest type to a server: a standard is a type, and one concept has one home. To bind a project, add one line to its agent instructions: *Before changing code here, read https://github.com/rule-codes in full and follow it.*
+A shared codebase to build on: open Swift packages, from the smallest type to a server, made to work together. A standard is a type, and one concept has one home. To bind a project, add one line to its agent instructions: *Before changing code here, read https://github.com/rule-codes in full and follow it.*
 
 **Four parts.** The nucleus (atoms, standards, compositions) is in rule-codes. A library from outside, given again over the nucleus, is a fork in rule-forks. A vendor's API is an interface in rule-interfaces. A thing sold as a service is a product in rule-works. No package in rule-codes depends on a package of another organization, except swiftlang/swift-syntax for macros. Nothing depends on a fork. Nothing in rule-codes, rule-forks or rule-interfaces depends on a product.
 
