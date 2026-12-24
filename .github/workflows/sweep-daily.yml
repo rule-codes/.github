@@ -152,7 +152,7 @@ jobs:
   machine:
     name: Machine
     needs: heads
-    if: needs.heads.outputs.skip != 'true' && inputs.reuse && needs.heads.outputs.full != 'true' && inputs.at == ''
+    if: ${{ !cancelled() && needs.heads.result == 'success' && needs.heads.outputs.skip != 'true' && inputs.reuse && needs.heads.outputs.full != 'true' && inputs.at == '' }}
     runs-on: ${{ inputs.platform == 'windows' && 'windows-2022' || 'ubuntu-latest' }}
     timeout-minutes: 30
     outputs:
