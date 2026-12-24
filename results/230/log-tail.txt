@@ -1,0 +1,229 @@
+rule-codes/shared 3ecaa86
+$ swift package update
+Fetching https://github.com/rule-codes/lock from cache
+Fetched https://github.com/rule-codes/lock from cache (0.70s)
+Fetching https://github.com/rule-codes/optic from cache
+Fetched https://github.com/rule-codes/optic from cache (0.48s)
+Fetching https://github.com/rule-codes/either from cache
+Fetched https://github.com/rule-codes/either from cache (0.50s)
+Creating working copy for https://github.com/rule-codes/lock
+Working copy of https://github.com/rule-codes/lock resolved at main (7b17313)
+Creating working copy for https://github.com/rule-codes/optic
+Working copy of https://github.com/rule-codes/optic resolved at main (af49c37)
+Creating working copy for https://github.com/rule-codes/either
+Working copy of https://github.com/rule-codes/either resolved at main (0818555)
+$ env -u MACOS_READ_RULE_CODES -u MACOS_READ_RULE_WORKS swift test --enable-all-traits
+Updating https://github.com/rule-codes/lock
+Updated https://github.com/rule-codes/lock (0.64s)
+Fetching https://github.com/rule-codes/observer
+[1/275] Fetching observer
+Fetched https://github.com/rule-codes/observer (0.69s)
+Updating https://github.com/rule-codes/optic
+Updated https://github.com/rule-codes/optic (0.45s)
+Fetching https://github.com/rule-codes/tagged from cache
+Fetched https://github.com/rule-codes/tagged from cache (0.43s)
+Fetching https://github.com/rule-codes/ownership from cache
+Fetched https://github.com/rule-codes/ownership from cache (0.43s)
+Updating https://github.com/rule-codes/either
+Updated https://github.com/rule-codes/either (0.47s)
+Fetching https://github.com/rule-codes/carrier from cache
+Fetched https://github.com/rule-codes/carrier from cache (0.42s)
+Fetching https://github.com/rule-codes/standard-library-extensions from cache
+Fetched https://github.com/rule-codes/standard-library-extensions from cache (0.41s)
+Fetching https://github.com/swiftlang/swift-syntax.git from cache
+Fetched https://github.com/swiftlang/swift-syntax.git from cache (0.86s)
+Computing version for https://github.com/swiftlang/swift-syntax.git
+Computed https://github.com/swiftlang/swift-syntax.git at 604.0.0 (2.00s)
+Creating working copy for https://github.com/rule-codes/observer
+Working copy of https://github.com/rule-codes/observer resolved at main (a384286)
+Creating working copy for https://github.com/swiftlang/swift-syntax.git
+Working copy of https://github.com/swiftlang/swift-syntax.git resolved at 604.0.0
+Creating working copy for https://github.com/rule-codes/ownership
+Working copy of https://github.com/rule-codes/ownership resolved at main (220be1a)
+Creating working copy for https://github.com/rule-codes/carrier
+Working copy of https://github.com/rule-codes/carrier resolved at main (2f3ae34)
+Creating working copy for https://github.com/rule-codes/standard-library-extensions
+Working copy of https://github.com/rule-codes/standard-library-extensions resolved at main (8fc28bc)
+Creating working copy for https://github.com/rule-codes/tagged
+Working copy of https://github.com/rule-codes/tagged resolved at main (95e1cf6)
+Building for debugging...
+[Computing dependencies]
+[Provisioning 2 / 45]
+[Pre-planning 1 / 981]
+[Planning deferred tasks]
+[113 / 446] SwiftDiagnostics
+[192 / 446]
+[198 / 463] SwiftSyntax600
+[203 / 473] Either
+[205 / 481]
+[206 / 485]
+[208 / 485]
+[211 / 503] SwiftSyntax602
+[222 / 503] SwiftSyntax603
+[249 / 503] SwiftSyntax510
+[263 / 503] Standard Library Extensions Span
+[276 / 503] Carrier
+[288 / 503] SwiftSyntax602
+[290 / 503]
+[292 / 503]
+[296 / 503] SwiftSyntax604
+[306 / 503] SwiftSyntax
+[313 / 503] Either-product
+[316 / 503] Either
+[320 / 503] Lock
+[322 / 503] Lock
+[334 / 504] SwiftSyntax600
+[341 / 505]
+[345 / 514] Optic
+[360 / 519] Tagged-product
+[363 / 519] SwiftSyntax
+[367 / 519] SwiftSyntax
+[372 / 519] SwiftSyntax
+[373 / 519] SwiftSyntax-product
+[374 / 519] Optic-product
+[377 / 521] SwiftDiagnostics
+[378 / 525] SwiftParser
+[379 / 529] SwiftDiagnostics
+[380 / 529] SwiftParser
+[392 / 529] SwiftParser
+[393 / 529] SwiftParser
+[394 / 529] SwiftDiagnostics
+[396 / 529] SwiftParser
+[397 / 529] SwiftParser
+[397 / 529] SwiftOperators
+[399 / 530]
+[402 / 534] SwiftOperators
+[405 / 534] SwiftOperators
+[411 / 535] SwiftBasicFormat
+[413 / 539] SwiftBasicFormat
+[417 / 539] SwiftBasicFormat
+[422 / 539] SwiftBasicFormat
+[425 / 541]
+[427 / 549] Ownership
+[430 / 549] Ownership
+[431 / 549] Ownership
+[442 / 549] SwiftSyntaxBuilder
+[443 / 549] SwiftSyntaxBuilder
+[444 / 549] Ownership-product
+[445 / 549] Ownership-product
+[449 / 550] Carrier
+[451 / 550] Ownership
+[451 / 550] SwiftSyntaxBuilder
+[454 / 563]
+[455 / 563]
+[456 / 563]
+[457 / 563]
+[458 / 563]
+[459 / 563]
+[460 / 563]
+[463 / 563] SwiftSyntaxBuilder
+[464 / 563] SwiftSyntaxBuilder
+[466 / 563] SwiftSyntaxBuilder
+[471 / 564]
+[472 / 564] SwiftIfConfig
+[475 / 568] SwiftIfConfig
+[476 / 568] SwiftIfConfig
+[478 / 568] SwiftIfConfig
+[483 / 569]
+[487 / 573] SwiftSyntaxMacros
+[488 / 573] SwiftSyntaxMacros
+[490 / 573] SwiftSyntaxMacros
+[496 / 574] SwiftSyntaxMacroExpansion
+[499 / 578] SwiftSyntaxMacroExpansion
+[500 / 578] SwiftSyntaxMacroExpansion
+[502 / 578] SwiftSyntaxMacroExpansion
+[506 / 578] SwiftSyntaxMacroExpansion
+[508 / 578] SwiftCompilerPluginMessageHandling
+[509 / 579]
+[511 / 579] SwiftParser
+[513 / 579] SwiftDiagnostics-product
+[515 / 579] SwiftSyntaxBuilder
+[517 / 579] SwiftSyntaxMacros
+[517 / 579] SwiftCompilerPluginMessageHandling
+[520 / 583] SwiftCompilerPluginMessageHandling
+[524 / 583] SwiftCompilerPluginMessageHandling
+[529 / 583] SwiftCompilerPlugin
+[530 / 584]
+[532 / 586] SwiftCompilerPlugin
+[538 / 586] SwiftCompilerPlugin
+[539 / 586] SwiftCompilerPluginMessageHandling
+[542 / 586] SwiftCompilerPlugin
+[550 / 587] Observer Macros
+[554 / 591] Observer Macros
+[555 / 591] Observer Macros
+[557 / 591] Observer Macros
+[558 / 591] Observer Macros
+[560 / 592] Observer
+[564 / 596] Observer
+[565 / 596] Observer
+[571 / 597] Shared
+[574 / 601] Shared
+[575 / 601] Shared
+[583 / 601] Shared-product
+[585 / 601] Shared
+[591 / 602] Shared Tests-product
+[592 / 607]
+[596 / 607] Shared Tests-product
+[601 / 607] Shared Tests-product
+[603 / 607] Shared Tests-product
+[604 / 607] Shared Tests-product
+Build complete! (59.07 sec)
+Test Suite 'All tests' started at 2026-12-24 01:01:47.773.
+Test Suite 'All tests' passed at 2026-12-24 01:01:47.776.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Shared Tests" started.
+◇ Suite "Shared.Reader Tests" started.
+◇ Suite "Shared.Partial Tests" started.
+◇ Suite "Registrar Tests" started.
+◇ Suite "Shared.Recorder Tests" started.
+◇ Test "The whole is freed with its last holder" started.
+◇ Test "An element is followed by its identity and not by its position" started.
+◇ Test "A body that throws passes its error on and keeps what it changed" started.
+◇ Test "A lens reaches a part that is computed" started.
+◇ Test "A part that goes away while it is held is absent and cannot be brought back through it" started.
+◇ Test "Many tasks lose no change" started.
+◇ Test "Equality compares values and identity compares the whole they live in" started.
+◇ Test "Every copy sees the same value" started.
+◇ Test "An optional in an optional is present only where both are" started.
+◇ Test "One case of an enum is held only while it is the case" started.
+◇ Test "A change gives back what its body gives" started.
+◇ Test "A stored property is read and changed in the whole" started.
+◇ Test "Two prisms and a lens in a row reach through each" started.
+◇ Test "A reader of a part follows the whole" started.
+◇ Test "An element is reached through a part that can be absent" started.
+◇ Test "Two absent parts are equal" started.
+◇ Test "A change through a part tells who reads the whole, a part or a reader" started.
+◇ Test "One change tells an observer once, and it can read the new value at once" started.
+◇ Test "A change of a part that is absent tells nobody" started.
+◇ Test "The value from before a change stays until the change is confirmed" started.
+◇ Test "A recorder of a part does not see a change beside it" started.
+✔ Test "The whole is freed with its last holder" passed after 0.001 seconds.
+✔ Test "An element is followed by its identity and not by its position" passed after 0.001 seconds.
+✔ Test "A lens reaches a part that is computed" passed after 0.001 seconds.
+✔ Test "A part that goes away while it is held is absent and cannot be brought back through it" passed after 0.010 seconds.
+✔ Test "Equality compares values and identity compares the whole they live in" passed after 0.016 seconds.
+✔ Test "Every copy sees the same value" passed after 0.017 seconds.
+✔ Test "An optional in an optional is present only where both are" passed after 0.017 seconds.
+✔ Test "A change gives back what its body gives" passed after 0.017 seconds.
+✔ Test "A stored property is read and changed in the whole" passed after 0.017 seconds.
+✔ Test "One case of an enum is held only while it is the case" passed after 0.017 seconds.
+✔ Test "Two prisms and a lens in a row reach through each" passed after 0.017 seconds.
+✔ Test "An element is reached through a part that can be absent" passed after 0.017 seconds.
+✔ Test "Two absent parts are equal" passed after 0.017 seconds.
+✔ Test "A reader of a part follows the whole" passed after 0.017 seconds.
+✔ Test "A body that throws passes its error on and keeps what it changed" passed after 0.018 seconds.
+✔ Test "A change of a part that is absent tells nobody" passed after 0.017 seconds.
+✔ Test "A change through a part tells who reads the whole, a part or a reader" passed after 0.017 seconds.
+✔ Test "One change tells an observer once, and it can read the new value at once" passed after 0.017 seconds.
+✔ Test "The value from before a change stays until the change is confirmed" passed after 0.016 seconds.
+✔ Test "A recorder of a part does not see a change beside it" passed after 0.016 seconds.
+✔ Test "Many tasks lose no change" passed after 0.018 seconds.
+✔ Suite "Shared.Partial Tests" passed after 0.018 seconds.
+✔ Suite "Shared.Reader Tests" passed after 0.018 seconds.
+✔ Suite "Shared.Recorder Tests" passed after 0.018 seconds.
+✔ Suite "Registrar Tests" passed after 0.018 seconds.
+✔ Suite "Shared Tests" passed after 0.018 seconds.
+✔ Test run with 21 tests in 5 suites passed after 0.018 seconds.
