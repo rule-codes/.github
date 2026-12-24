@@ -1,0 +1,251 @@
+rule-codes/residue bd69f07
+$ swift package update
+Fetching https://github.com/rule-codes/cpu
+[1/250] Fetching cpu
+Fetched https://github.com/rule-codes/cpu (0.54s)
+Fetching https://github.com/rule-codes/integer
+[1/223] Fetching integer
+Fetched https://github.com/rule-codes/integer (0.87s)
+Fetching https://github.com/rule-codes/cardinal
+[1/477] Fetching cardinal
+Fetched https://github.com/rule-codes/cardinal (0.59s)
+Fetching https://github.com/rule-codes/ordinal
+[1/268] Fetching ordinal
+Fetched https://github.com/rule-codes/ordinal (0.58s)
+Fetching https://github.com/rule-codes/tagged
+[1/180] Fetching tagged
+Fetched https://github.com/rule-codes/tagged (0.44s)
+Fetching https://github.com/rule-codes/magnitude
+[1/149] Fetching magnitude
+Fetched https://github.com/rule-codes/magnitude (0.42s)
+Fetching https://github.com/rule-codes/addition
+[1/119] Fetching addition
+Fetched https://github.com/rule-codes/addition (0.82s)
+Fetching https://github.com/rule-codes/subtraction
+[1/118] Fetching subtraction
+Fetched https://github.com/rule-codes/subtraction (0.46s)
+Fetching https://github.com/rule-codes/carrier
+[1/226] Fetching carrier
+Fetched https://github.com/rule-codes/carrier (0.52s)
+Fetching https://github.com/rule-codes/property
+[1/270] Fetching property
+Fetched https://github.com/rule-codes/property (0.43s)
+Fetching https://github.com/rule-codes/difference
+[1/182] Fetching difference
+Fetched https://github.com/rule-codes/difference (0.43s)
+Fetching https://github.com/rule-codes/polarity
+[1/71] Fetching polarity
+Fetched https://github.com/rule-codes/polarity (0.37s)
+Fetching https://github.com/rule-codes/ownership
+[1/287] Fetching ownership
+Fetched https://github.com/rule-codes/ownership (0.50s)
+Fetching https://github.com/rule-codes/pair
+[1/91] Fetching pair
+Fetched https://github.com/rule-codes/pair (0.37s)
+Fetching https://github.com/rule-codes/standard-library-extensions
+[1/805] Fetching standard-library-extensions
+Fetched https://github.com/rule-codes/standard-library-extensions (0.53s)
+Creating working copy for https://github.com/rule-codes/magnitude
+Working copy of https://github.com/rule-codes/magnitude resolved at main (8b50419)
+Creating working copy for https://github.com/rule-codes/tagged
+Working copy of https://github.com/rule-codes/tagged resolved at main (95e1cf6)
+Creating working copy for https://github.com/rule-codes/subtraction
+Working copy of https://github.com/rule-codes/subtraction resolved at main (52e12ad)
+Creating working copy for https://github.com/rule-codes/cardinal
+Working copy of https://github.com/rule-codes/cardinal resolved at main (b3ce48c)
+Creating working copy for https://github.com/rule-codes/ordinal
+Working copy of https://github.com/rule-codes/ordinal resolved at main (27b2d67)
+Creating working copy for https://github.com/rule-codes/addition
+Working copy of https://github.com/rule-codes/addition resolved at main (a69ba08)
+Creating working copy for https://github.com/rule-codes/pair
+Working copy of https://github.com/rule-codes/pair resolved at main (15a7e0a)
+Creating working copy for https://github.com/rule-codes/ownership
+Working copy of https://github.com/rule-codes/ownership resolved at main (220be1a)
+Creating working copy for https://github.com/rule-codes/cpu
+Working copy of https://github.com/rule-codes/cpu resolved at main (7cbd067)
+Creating working copy for https://github.com/rule-codes/property
+Working copy of https://github.com/rule-codes/property resolved at main (71581c3)
+Creating working copy for https://github.com/rule-codes/integer
+Working copy of https://github.com/rule-codes/integer resolved at main (e63afe9)
+Creating working copy for https://github.com/rule-codes/polarity
+Working copy of https://github.com/rule-codes/polarity resolved at main (b3c976c)
+Creating working copy for https://github.com/rule-codes/difference
+Working copy of https://github.com/rule-codes/difference resolved at main (f3936aa)
+Creating working copy for https://github.com/rule-codes/carrier
+Working copy of https://github.com/rule-codes/carrier resolved at main (2f3ae34)
+Creating working copy for https://github.com/rule-codes/standard-library-extensions
+Working copy of https://github.com/rule-codes/standard-library-extensions resolved at main (507f967)
+$ env -u MACOS_READ_RULE_CODES -u MACOS_READ_RULE_WORKS swift test --enable-all-traits
+Building for debugging...
+[Computing dependencies]
+[Constructing description]
+[Pre-planning 1 / 594]
+[Planning deferred tasks]
+[94 / 266] Carrier
+[120 / 266]
+[124 / 270] Integer
+[128 / 282] CPU Shims
+[132 / 286] Pair
+[133 / 286] Standard Library Extensions Span
+[152 / 286] Standard Library Extensions Span-product
+[154 / 286] Integer
+[163 / 286] Integer
+[166 / 286] Integer-product
+[168 / 286] Carrier-product
+[173 / 287]
+[176 / 291] Polarity
+[177 / 291] Polarity
+[179 / 291] Polarity
+[188 / 292] Addition
+[191 / 296] Addition
+[194 / 296] Addition
+[204 / 316] Subtraction
+[206 / 319]
+[208 / 319]
+[213 / 319] Subtraction
+[220 / 319] Subtraction-product
+[222 / 319]
+[225 / 319]
+[227 / 319]
+[231 / 319] Tagged
+[232 / 319] Tagged
+[239 / 321]
+[244 / 329] Tagged
+[258 / 329] Ownership
+[259 / 329] Ownership-product
+[263 / 330]
+[266 / 330] Property
+[270 / 334] Property
+[277 / 335] Property
+[283 / 339] Cardinal
+[290 / 340]
+[290 / 340] Difference
+[293 / 344] Difference
+[302 / 344] Difference
+[303 / 345]
+[306 / 349] Ordinal
+[307 / 349] Ordinal
+[308 / 349] Ordinal
+[315 / 349]
+[316 / 350] CPU
+[320 / 356]
+[324 / 356] CPU
+[325 / 356] CPU
+[331 / 357] CPU
+[333 / 357] Residue
+[338 / 362] Residue
+[346 / 362] Residue
+[352 / 363]
+[352 / 363] Residue Tests-product
+[353 / 370]
+[354 / 370]
+[355 / 370]
+[359 / 370] Residue Tests-product
+[364 / 370] Residue Tests-product
+[366 / 370] Residue Tests-product
+[368 / 370] Residue Tests-product
+Build complete! (37.08 sec)
+Test Suite 'All tests' started at 2026-12-24 13:15:35.272.
+Test Suite 'All tests' passed at 2026-12-24 13:15:35.277.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.004) seconds
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Residue Tests" started.
+◇ Suite "Residue.Modulus Tests" started.
+◇ Test "a sum, a difference, a product and a square equal those of Integer" started.
+◇ Suite "Residue.Condition Tests" started.
+◇ Test "zero, one and the modulus minus one keep the laws of the ring" started.
+◇ Test "an exponent of all ones equals that of Integer" started.
+◇ Test "bytes shorter and longer than the modulus are reduced" started.
+◇ Test "bytes made into a residue come back reduced by the modulus" started.
+◇ Test "a power equals that of Integer, up to 2048 bits with an exponent as wide as the modulus" started.
+◇ Test "powers with short exponents equal those of Integer" started.
+◇ Test "an exponent of all zeros gives one" started.
+◇ Test case passing 1 argument width → 256 to "a sum, a difference, a product and a square equal those of Integer" started.
+◇ Test case passing 1 argument width → 1024 to "a sum, a difference, a product and a square equal those of Integer" started.
+◇ Test "zero, one and the modulus minus one have their known powers" started.
+◇ Test case passing 1 argument width → 2048 to "a sum, a difference, a product and a square equal those of Integer" started.
+◇ Test case passing 1 argument width → 3072 to "a sum, a difference, a product and a square equal those of Integer" started.
+◇ Test case passing 1 argument width → 4096 to "a sum, a difference, a product and a square equal those of Integer" started.
+◇ Test case passing 1 argument width → 256 to "zero, one and the modulus minus one keep the laws of the ring" started.
+◇ Test case passing 1 argument width → 1024 to "zero, one and the modulus minus one keep the laws of the ring" started.
+◇ Test case passing 1 argument width → 2048 to "zero, one and the modulus minus one keep the laws of the ring" started.
+◇ Test case passing 1 argument width → 3072 to "zero, one and the modulus minus one keep the laws of the ring" started.
+◇ Test case passing 1 argument width → 256 to "an exponent of all ones equals that of Integer" started.
+◇ Test case passing 1 argument width → 4096 to "zero, one and the modulus minus one keep the laws of the ring" started.
+◇ Test "moduli are equal when their bytes are" started.
+◇ Test case passing 1 argument width → 1024 to "an exponent of all ones equals that of Integer" started.
+◇ Test "a modulus of any count of bytes gives residues of that count" started.
+◇ Test "an even modulus is refused" started.
+◇ Test case passing 1 argument width → 2048 to "an exponent of all ones equals that of Integer" started.
+◇ Test case passing 1 argument width → 3072 to "an exponent of all ones equals that of Integer" started.
+◇ Test case passing 1 argument width → 4096 to "an exponent of all ones equals that of Integer" started.
+◇ Test "the modulus one is refused" started.
+◇ Test case passing 1 argument count → 0 to "bytes shorter and longer than the modulus are reduced" started.
+◇ Test case passing 1 argument count → 1 to "bytes shorter and longer than the modulus are reduced" started.
+◇ Test case passing 1 argument count → 31 to "bytes shorter and longer than the modulus are reduced" started.
+◇ Test case passing 1 argument count → 33 to "bytes shorter and longer than the modulus are reduced" started.
+◇ Test case passing 1 argument count → 64 to "bytes shorter and longer than the modulus are reduced" started.
+◇ Test case passing 1 argument width → 256 to "bytes made into a residue come back reduced by the modulus" started.
+◇ Test case passing 1 argument count → 100 to "bytes shorter and longer than the modulus are reduced" started.
+◇ Test case passing 1 argument width → 1024 to "bytes made into a residue come back reduced by the modulus" started.
+◇ Test case passing 1 argument width → 2048 to "bytes made into a residue come back reduced by the modulus" started.
+◇ Test case passing 1 argument width → 3072 to "bytes made into a residue come back reduced by the modulus" started.
+◇ Test case passing 1 argument width → 4096 to "bytes made into a residue come back reduced by the modulus" started.
+◇ Test case passing 1 argument width → 256 to "a power equals that of Integer, up to 2048 bits with an exponent as wide as the modulus" started.
+◇ Test case passing 1 argument width → 1024 to "a power equals that of Integer, up to 2048 bits with an exponent as wide as the modulus" started.
+◇ Test case passing 1 argument width → 2048 to "a power equals that of Integer, up to 2048 bits with an exponent as wide as the modulus" started.
+◇ Test case passing 1 argument width → 3072 to "a power equals that of Integer, up to 2048 bits with an exponent as wide as the modulus" started.
+◇ Test case passing 1 argument width → 4096 to "a power equals that of Integer, up to 2048 bits with an exponent as wide as the modulus" started.
+◇ Test case passing 1 argument width → 256 to "an exponent of all zeros gives one" started.
+◇ Test case passing 1 argument width → 1024 to "an exponent of all zeros gives one" started.
+◇ Test case passing 1 argument width → 2048 to "an exponent of all zeros gives one" started.
+◇ Test case passing 1 argument width → 3072 to "an exponent of all zeros gives one" started.
+◇ Test case passing 1 argument width → 4096 to "an exponent of all zeros gives one" started.
+◇ Test "equal residues hold and choose the first, others choose the second" started.
+◇ Test "a difference in one bit of any word is seen" started.
+◇ Test case passing 1 argument width → 256 to "zero, one and the modulus minus one have their known powers" started.
+◇ Test case passing 1 argument width → 1024 to "zero, one and the modulus minus one have their known powers" started.
+◇ Test case passing 1 argument width → 2048 to "zero, one and the modulus minus one have their known powers" started.
+◇ Test case passing 1 argument width → 3072 to "zero, one and the modulus minus one have their known powers" started.
+◇ Test case passing 1 argument width → 4096 to "zero, one and the modulus minus one have their known powers" started.
+✔ Test "a sum, a difference, a product and a square equal those of Integer" with 5 test cases passed after 11.588 seconds.
+✔ Test "zero, one and the modulus minus one keep the laws of the ring" with 5 test cases passed after 11.589 seconds.
+✔ Test "an exponent of all ones equals that of Integer" with 5 test cases passed after 11.589 seconds.
+◇ Test case passing 1 argument bytes → [3] to "a modulus of any count of bytes gives residues of that count" started.
+◇ Test case passing 1 argument bytes → [0, 0, 3] to "a modulus of any count of bytes gives residues of that count" started.
+◇ Test case passing 1 argument bytes → [1, 0, 1] to "a modulus of any count of bytes gives residues of that count" started.
+◇ Test case passing 1 argument bytes → [255, 255, 255, 255, 255, 255, 255, 255, 255] to "a modulus of any count of bytes gives residues of that count" started.
+◇ Test case passing 1 argument bytes → [] to "an even modulus is refused" started.
+◇ Test case passing 1 argument bytes → [0] to "an even modulus is refused" started.
+◇ Test case passing 1 argument bytes → [2] to "an even modulus is refused" started.
+◇ Test case passing 1 argument bytes → [1, 0, 0, 0, 0, 0, 0, 0, 0] to "an even modulus is refused" started.
+◇ Test case passing 1 argument bytes → [1] to "the modulus one is refused" started.
+◇ Test case passing 1 argument bytes → [0, 0, 0, 0, 0, 0, 0, 0, 1] to "the modulus one is refused" started.
+✔ Test "bytes shorter and longer than the modulus are reduced" with 6 test cases passed after 11.592 seconds.
+✔ Test "bytes made into a residue come back reduced by the modulus" with 5 test cases passed after 11.592 seconds.
+✔ Test "powers with short exponents equal those of Integer" passed after 11.592 seconds.
+✔ Test "an exponent of all zeros gives one" with 5 test cases passed after 11.592 seconds.
+◇ Test case passing 1 argument width → 256 to "equal residues hold and choose the first, others choose the second" started.
+◇ Test case passing 1 argument width → 1024 to "equal residues hold and choose the first, others choose the second" started.
+◇ Test case passing 1 argument width → 2048 to "equal residues hold and choose the first, others choose the second" started.
+◇ Test case passing 1 argument width → 3072 to "equal residues hold and choose the first, others choose the second" started.
+◇ Test case passing 1 argument width → 4096 to "equal residues hold and choose the first, others choose the second" started.
+◇ Test case passing 1 argument width → 256 to "a difference in one bit of any word is seen" started.
+◇ Test case passing 1 argument width → 1024 to "a difference in one bit of any word is seen" started.
+◇ Test case passing 1 argument width → 2048 to "a difference in one bit of any word is seen" started.
+◇ Test case passing 1 argument width → 3072 to "a difference in one bit of any word is seen" started.
+◇ Test case passing 1 argument width → 4096 to "a difference in one bit of any word is seen" started.
+✔ Test "zero, one and the modulus minus one have their known powers" with 5 test cases passed after 12.657 seconds.
+✔ Test "moduli are equal when their bytes are" passed after 11.975 seconds.
+✔ Test "a modulus of any count of bytes gives residues of that count" with 4 test cases passed after 11.649 seconds.
+✔ Test "an even modulus is refused" with 4 test cases passed after 11.649 seconds.
+✔ Test "the modulus one is refused" with 2 test cases passed after 10.358 seconds.
+✔ Test "equal residues hold and choose the first, others choose the second" with 5 test cases passed after 2.007 seconds.
+✔ Suite "Residue.Modulus Tests" passed after 12.657 seconds.
+✔ Test "a difference in one bit of any word is seen" with 5 test cases passed after 2.469 seconds.
+✔ Suite "Residue.Condition Tests" passed after 13.119 seconds.
+✔ Test "a power equals that of Integer, up to 2048 bits with an exponent as wide as the modulus" with 5 test cases passed after 13.502 seconds.
+✔ Suite "Residue Tests" passed after 13.503 seconds.
+✔ Test run with 15 tests in 3 suites passed after 13.503 seconds.
