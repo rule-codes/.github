@@ -1,0 +1,399 @@
+✔ Test "can replace outer override" passed after 0.090 seconds.
+✔ Test "inherits outer override" passed after 0.090 seconds.
+✔ Test "can add additional override" passed after 0.090 seconds.
+✔ Test "Delegates to Dependency.Scope.with" passed after 0.090 seconds.
+✔ Test "Nested scopes work correctly" passed after 0.091 seconds.
+✔ Test "Return value passes through" passed after 0.090 seconds.
+✔ Test "Empty modification preserves existing values" passed after 0.090 seconds.
+✔ Test "Merging with overlap uses latter container" passed after 0.090 seconds.
+✔ Test "Multiple noncopyable keys are independent" passed after 0.091 seconds.
+✔ Test "withValue works with Copyable values too" passed after 0.091 seconds.
+✔ Test "Merging preserves noncopyable values from both containers" passed after 0.090 seconds.
+✔ Test "Noncopyable withValue falls through to prepared store" passed after 0.091 seconds.
+✔ Test "withValue resolves previewValue in preview mode" passed after 0.090 seconds.
+✔ Test "withValue resolves testValue in test mode" passed after 0.090 seconds.
+✔ Test "set replaces previously stored noncopyable value" passed after 0.090 seconds.
+✔ Test "set overrides default for all modes" passed after 0.090 seconds.
+✔ Test "Preparation store withValue accesses prepared noncopyable value" passed after 0.090 seconds.
+✔ Test "Preparation store withValue returns nil when not prepared" passed after 0.090 seconds.
+✔ Test "Key provides mode-based resolution" passed after 0.091 seconds.
+✔ Test "Copyable Preparation Store get still works" passed after 0.090 seconds.
+✔ Test "set stores noncopyable value" passed after 0.090 seconds.
+✔ Test "withValue returns closure result" passed after 0.090 seconds.
+✔ Test "withValue respects preview mode" passed after 0.090 seconds.
+✔ Test "withValue resolves liveValue by default" passed after 0.090 seconds.
+✔ Test "The nonescapable withValue overload reads the default, not a scope override" passed after 0.090 seconds.
+✔ Test "withValue respects test mode" passed after 0.090 seconds.
+✔ Test "Context scope with noncopyable override via set" passed after 0.090 seconds.
+✔ Test "Scoped override overhead" passed after 0.090 seconds.
+✔ Test "Synchronous with operation works" passed after 0.090 seconds.
+✔ Test "withValue resolves noncopyable from current context" passed after 0.090 seconds.
+✔ Test "Copyable Preparation Store remove still works" passed after 0.091 seconds.
+✔ Test "Test mode with noncopyable key resolves testValue" passed after 0.090 seconds.
+✔ Test "Preview mode with noncopyable key resolves previewValue" passed after 0.090 seconds.
+✔ Test "Nested context scopes with noncopyable override" passed after 0.090 seconds.
+✔ Test "Mode override combined with explicit set" passed after 0.091 seconds.
+✔ Test "Escaped is the type of an escaped scope" passed after 0.091 seconds.
+✔ Test "Multiple continuations are independent" passed after 0.091 seconds.
+✔ Suite "A root has a mode" passed after 0.101 seconds.
+✔ Suite "Keys distinguish dependencies" passed after 0.101 seconds.
+✔ Test "Continuation captures current dependencies" passed after 0.091 seconds.
+✔ Suite "A type that is its own key" passed after 0.101 seconds.
+✔ Test "Mode-aware override works" passed after 0.084 seconds.
+✔ Test "Basic override works" passed after 0.084 seconds.
+✔ Test "Typed throws preserved" passed after 0.060 seconds.
+✔ Suite "Values preserve explicit overrides" passed after 0.101 seconds.
+✔ Test "Dependency with closure value" passed after 0.062 seconds.
+✔ Test "Dependency in computed property" passed after 0.063 seconds.
+✔ Test "Dependency with type-based subscript access" passed after 0.062 seconds.
+✔ Test "Empty withDependencies scope" passed after 0.062 seconds.
+✔ Test "Multiple dependencies in single access" passed after 0.062 seconds.
+✔ Test "Eager dependency with override" passed after 0.062 seconds.
+✔ Test "Lazy dependency with override" passed after 0.062 seconds.
+✔ Test "Throws preservation in sync context" passed after 0.063 seconds.
+✔ Test "Deeply nested model hierarchy" passed after 0.062 seconds.
+✔ Test "Deep nesting preserves overrides" passed after 0.062 seconds.
+✔ Test "Multiple dependencies resolved together" passed after 0.062 seconds.
+✔ Test "Resolution with mode switching" passed after 0.062 seconds.
+✔ Test "Dependency access outside scope uses defaults" passed after 0.062 seconds.
+✔ Test "Dependency with struct key and value" passed after 0.063 seconds.
+✔ Test "Eager dependency resolution" passed after 0.062 seconds.
+✔ Suite "Value Outside Sendable" passed after 0.105 seconds.
+✔ Test "Mode isolation across scopes" passed after 0.062 seconds.
+✔ Test "Nested scopes maintain correct hierarchy" passed after 0.062 seconds.
+✔ Test "Each test starts with clean context (duplicate)" passed after 0.062 seconds.
+✔ Test "Continuation preserves isolation" passed after 0.062 seconds.
+✔ Test "Each test starts with clean context" passed after 0.062 seconds.
+✔ Test "withDependencies creates isolated scope" passed after 0.062 seconds.
+✔ Test "Values container stores and retrieves values" passed after 0.062 seconds.
+✔ Test "Values container overwrites existing values" passed after 0.062 seconds.
+✔ Test "Lazy dependency resolution" passed after 0.063 seconds.
+✔ Test "Context mode affects default resolution" passed after 0.062 seconds.
+✔ Test "Values container allows multiple keys" passed after 0.062 seconds.
+✔ Test "withDependencies returns operation result" passed after 0.063 seconds.
+✔ Test "Empty modification preserves existing values" passed after 0.062 seconds.
+✔ Test "Nil-like values can be stored" passed after 0.062 seconds.
+✔ Test "Reference types share identity" passed after 0.062 seconds.
+✔ Test "withDependencies propagates errors" passed after 0.063 seconds.
+✔ Suite "Single Dependency Override" passed after 0.106 seconds.
+✔ Suite "Trait Isolation" passed after 0.107 seconds.
+✔ Suite "Mode Resolution with Traits" passed after 0.106 seconds.
+✔ Test "Scope isolation - changes don't leak" passed after 0.063 seconds.
+✔ Suite "Dependency Test Traits" passed after 0.107 seconds.
+✔ Suite "Test Key Value Override" passed after 0.107 seconds.
+✔ Test "outer scope sees the outer L1-only override" passed after 0.062 seconds.
+✔ Test "Value types are copied correctly" passed after 0.063 seconds.
+✔ Suite "Edge Case" passed after 0.107 seconds.
+✔ Suite Integration passed after 0.106 seconds.
+✔ Suite "Edge Case" passed after 0.108 seconds.
+✔ Suite Integration passed after 0.108 seconds.
+✔ Suite "Edge Case" passed after 0.108 seconds.
+✔ Suite Unit passed after 0.108 seconds.
+✔ Suite Integration passed after 0.108 seconds.
+✔ Suite Unit passed after 0.108 seconds.
+✔ Test "inner scope sees its own L1-only override, not the outer one" passed after 0.011 seconds.
+✔ Suite Integration passed after 0.108 seconds.
+✔ Suite Unit passed after 0.108 seconds.
+✔ Suite "Edge Case" passed after 0.108 seconds.
+✔ Suite "Edge Case" passed after 0.108 seconds.
+✔ Test "A test with the trait that writes dependencies is not warned" passed after 0.108 seconds.
+✔ Test "A test without the trait that writes to the process root is warned" passed after 0.109 seconds.
+✔ Suite Unit passed after 0.113 seconds.
+✔ Test "a captured scope runs an async operation with its values" passed after 0.116 seconds.
+✔ Test "an async operation runs with the prepared values in reach" passed after 0.116 seconds.
+✔ Suite Unit passed after 0.139 seconds.
+✔ Suite "Edge Case" passed after 0.139 seconds.
+✔ Suite Unit passed after 0.139 seconds.
+✔ Suite Test passed after 0.142 seconds.
+✔ Suite Unit passed after 0.139 seconds.
+✔ Suite Unit passed after 0.139 seconds.
+✔ Test "dependencies closure can override witness types" passed after 0.139 seconds.
+✔ Test "Copyable key defaults still chain through liveValue" passed after 0.139 seconds.
+✔ Test "Key provides live and test values" passed after 0.139 seconds.
+✔ Test "Default testValue falls back to liveValue" passed after 0.139 seconds.
+✔ Test "Key works with zero id" passed after 0.139 seconds.
+✔ Test "Key works with large id" passed after 0.139 seconds.
+✔ Suite "Nested Suite Traits" passed after 0.142 seconds.
+✔ Test "Key works with negative id" passed after 0.139 seconds.
+✔ Test "Context delegates to Dependency.Scope" passed after 0.139 seconds.
+✔ Test "Current returns default values outside scope" passed after 0.138 seconds.
+✔ Test "Property wrapper preserves context across await" passed after 0.138 seconds.
+✔ Test "A held Sendable key path reads the dependency" passed after 0.138 seconds.
+✔ Test "Async preparation runs without error" passed after 0.138 seconds.
+✔ Test "Multiple property wrappers work independently" passed after 0.137 seconds.
+✔ Suite "Dependency.Key.Strict Tests" passed after 0.144 seconds.
+✔ Test "Multiple keys can be set" passed after 0.136 seconds.
+✔ Suite "Edge Case" passed after 0.136 seconds.
+✔ Test "Subscript get uses context" passed after 0.136 seconds.
+✔ Test "Key with complex value type" passed after 0.136 seconds.
+✔ Test "Context preserved across await points" passed after 0.136 seconds.
+✔ Test "Async with mode works" passed after 0.136 seconds.
+✔ Test "Async variant works" passed after 0.136 seconds.
+✔ Test "Overwriting a value replaces it" passed after 0.136 seconds.
+✔ Test "Multiple different keys are independent" passed after 0.135 seconds.
+✔ Test "Default init creates live context" passed after 0.135 seconds.
+✔ Test "Copyable subscript get still works" passed after 0.135 seconds.
+✔ Test "Test mode returns testValue by default" passed after 0.135 seconds.
+✔ Test "Copyable subscript set still works" passed after 0.135 seconds.
+✔ Test "Values container stores and retrieves witnesses" passed after 0.135 seconds.
+✔ Test "Nested scopes override correctly" passed after 0.135 seconds.
+✔ Test "Empty modification preserves values" passed after 0.135 seconds.
+✔ Test "Live mode returns liveValue by default" passed after 0.135 seconds.
+✔ Test "Test context with additional overrides" passed after 0.135 seconds.
+✔ Test "Values read through current respect test mode" passed after 0.135 seconds.
+✔ Test "A prepared value resolves through the context" passed after 0.135 seconds.
+✔ Test "Context scoped override" passed after 0.135 seconds.
+✔ Test "Current returns default values outside scope" passed after 0.135 seconds.
+✔ Test "Copyable Context subscript still works" passed after 0.135 seconds.
+◇ Test "Current access" started.
+✔ Test "A scoped override wins over a prepared value" passed after 0.135 seconds.
+✔ Test "Copyable and noncopyable keys coexist in same context" passed after 0.135 seconds.
+✔ Test "Continuation with nested scopes" passed after 0.135 seconds.
+✔ Test "Continuation preserves mode" passed after 0.135 seconds.
+✔ Test "Continuation with async work" passed after 0.135 seconds.
+✔ Test "A write outside a test is not warned" passed after 0.143 seconds.
+✔ Test "escape provides continuation" passed after 0.135 seconds.
+✔ Test "Continuation works outside original scope" passed after 0.135 seconds.
+✔ Test "The root of the process is the root where none is bound" passed after 0.143 seconds.
+✔ Test "A test only key read in live mode without an override stops a debug build" passed after 0.142 seconds.
+✔ Test "A default that reads its own key stops the program" passed after 0.143 seconds.
+✔ Test "Asynchronous typed results and failures restore the parent after suspension" with 2 test cases passed after 0.142 seconds.
+✔ Test "an async escape carries the values past a detached task" passed after 0.142 seconds.
+✔ Test "Subscript access" passed after 0.136 seconds.
+✔ Test "Test context provides testValue" passed after 0.135 seconds.
+✔ Test "Readers at the same time evaluate a default once" passed after 0.142 seconds.
+✔ Test "Actor with dependencies" passed after 0.102 seconds.
+✔ Test "Async resolution preserves context" passed after 0.102 seconds.
+✔ Test "Throws preservation in async context" passed after 0.102 seconds.
+✔ Test "A strict key read in test mode without an override stops the program" passed after 0.143 seconds.
+✔ Test "Async sequence isolation" passed after 0.101 seconds.
+✔ Test "Async withDependencies propagates errors" passed after 0.101 seconds.
+✔ Test "Async withDependencies returns operation result" passed after 0.101 seconds.
+✔ Suite "Multiple Dependencies Override" passed after 0.145 seconds.
+✔ Suite "Nested L1 Override" passed after 0.141 seconds.
+✔ Suite Unit passed after 0.145 seconds.
+✔ Suite "Edge Case" passed after 0.145 seconds.
+✔ Suite Integration passed after 0.153 seconds.
+✔ Suite Unit passed after 0.154 seconds.
+✔ Suite Integration passed after 0.154 seconds.
+✔ Suite Unit passed after 0.154 seconds.
+✔ Suite Unit passed after 0.154 seconds.
+✔ Suite "Edge Case" passed after 0.154 seconds.
+✔ Suite "Edge Case" passed after 0.154 seconds.
+✔ Suite "Dependency.Test.Trait Tests" passed after 0.155 seconds.
+✔ Suite "Edge Case" passed after 0.154 seconds.
+✔ Suite Unit passed after 0.154 seconds.
+✔ Suite "Edge Case" passed after 0.154 seconds.
+✔ Suite Test passed after 0.155 seconds.
+✔ Suite Integration passed after 0.154 seconds.
+✔ Suite "Edge Case" passed after 0.154 seconds.
+✔ Suite Unit passed after 0.154 seconds.
+✔ Suite "Edge Case" passed after 0.154 seconds.
+✔ Suite Unit passed after 0.154 seconds.
+✔ Test "Current access" passed after 0.010 seconds.
+✔ Test "Async operation preserves context across await" passed after 0.146 seconds.
+✔ Suite Integration passed after 0.154 seconds.
+✔ Suite "Process Root" passed after 0.155 seconds.
+✔ Suite Unit passed after 0.154 seconds.
+✔ Suite "Edge Case" passed after 0.154 seconds.
+✔ Suite "A scope says which mode was set" passed after 0.156 seconds.
+✔ Suite Test passed after 0.156 seconds.
+✔ Suite Test passed after 0.156 seconds.
+✔ Suite "The program stops where a dependency has no value to give" passed after 0.156 seconds.
+✔ Test "Structured child tasks inherit bindings across suspension" passed after 0.153 seconds.
+✔ Test "Detached tasks start with defaults even inside a testing scope" passed after 0.153 seconds.
+✔ Suite "A root keeps defaults" passed after 0.156 seconds.
+✔ Test "Concurrent access to same dependency" passed after 0.117 seconds.
+✔ Suite Integration passed after 0.157 seconds.
+✔ Test "Concurrent scopes are isolated" passed after 0.117 seconds.
+✔ Suite "Edge Case" passed after 0.157 seconds.
+✔ Test "Task isolation with TaskGroup" passed after 0.117 seconds.
+✔ Test "Context propagates through Task boundaries" passed after 0.117 seconds.
+✔ Test "Context propagates through detached tasks with continuation" passed after 0.117 seconds.
+✔ Test "Async scope isolation" passed after 0.117 seconds.
+✔ Suite "L1 Scope" passed after 0.161 seconds.
+✔ Suite Test passed after 0.161 seconds.
+✔ Suite Test passed after 0.161 seconds.
+✔ Suite Continuation passed after 0.161 seconds.
+✔ Suite "Prepare Tests" passed after 0.162 seconds.
+✔ Test "Concurrent child overrides stay isolated while all scopes are active" passed after 0.159 seconds.
+✔ Test "Global actor isolated dependencies" passed after 0.119 seconds.
+✔ Suite Test passed after 0.161 seconds.
+✔ Suite __DependencyTestTrait passed after 0.163 seconds.
+✔ Suite "Dependency.Key Tests" passed after 0.162 seconds.
+✔ Suite "Scope Tests" passed after 0.162 seconds.
+✔ Suite Integration passed after 0.161 seconds.
+✔ Suite Test passed after 0.162 seconds.
+◇ Test "Subscript write" started.
+✔ Suite Integration passed after 0.159 seconds.
+✔ Suite Resolution passed after 0.162 seconds.
+✔ Suite "Edge Case" passed after 0.159 seconds.
+✔ Suite Integration passed after 0.159 seconds.
+✔ Suite Integration passed after 0.159 seconds.
+✔ Suite "Edge Case" passed after 0.159 seconds.
+✔ Suite "__DependencyContext Tests" passed after 0.163 seconds.
+✔ Suite "Scopes isolate dependency bindings" passed after 0.163 seconds.
+✔ Suite Test passed after 0.165 seconds.
+✔ Suite "Resolution Tests" passed after 0.167 seconds.
+✔ Suite Test passed after 0.166 seconds.
+✔ Suite Comprehensive passed after 0.166 seconds.
+◇ Test "Context withValue noncopyable" started.
+✔ Test "Subscript write" passed after 0.004 seconds.
+✔ Suite "Edge Cases" passed after 0.167 seconds.
+✔ Suite Isolation passed after 0.167 seconds.
+✔ Suite Test passed after 0.167 seconds.
+✔ Suite "Edge Cases Tests" passed after 0.169 seconds.
+✔ Suite "Isolation Tests" passed after 0.169 seconds.
+✔ Suite "__DependencyValues Tests" passed after 0.169 seconds.
+✔ Test "Context withValue noncopyable" passed after 0.001 seconds.
+✔ Suite Performance passed after 0.167 seconds.
+◇ Test "withValue access" started.
+✔ Suite Test passed after 0.168 seconds.
+✔ Suite Scope passed after 0.170 seconds.
+✔ Test "withValue access" passed after 0.001 seconds.
+◇ Test "set noncopyable value" started.
+✔ Test "set noncopyable value" passed after 0.001 seconds.
+✔ Suite Performance passed after 0.169 seconds.
+✔ Suite Test passed after 0.170 seconds.
+✔ Suite Values passed after 0.171 seconds.
+✔ Suite __Dependency passed after 0.171 seconds.
+✔ Test "a default asked for while it is evaluated is waited for and evaluated once" passed after 0.966 seconds.
+✔ Suite "Every entry point reaches its values" passed after 0.969 seconds.
+✔ Suite "Dependency Tests" passed after 0.970 seconds.
+✔ Test run with 250 tests in 105 suites passed after 0.971 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Access Tests" started.
+◇ Suite "Capture Tests" started.
+◇ Suite "Preparation Tests" started.
+◇ Suite "Propagation Tests" started.
+◇ Suite "Resolution Tests" started.
+◇ Suite "Escaping Tests" started.
+◇ Suite "Scoping Tests" started.
+◇ Test "The subscript and the key path address the same storage" started.
+◇ Test "Type form and key path form resolve the same value" started.
+◇ Test "The update closure reads back its own writes" started.
+◇ Test "The update closure starts from the enclosing values" started.
+◇ Test "A chained key path reads a member of the value" started.
+◇ Test "A write through a key path is visible inside the operation" started.
+◇ Test "A key path property wrapper reads the key's value" started.
+◇ Test "A throwing update closure propagates its error and runs no operation" started.
+◇ Test "A dependency created in a scope keeps it in a later task" started.
+◇ Test "A dependency keeps the values in scope where it was created" started.
+◇ Test "The preparation closure reads earlier prepared values" started.
+◇ Test "A scope override wins over a prepared value and restores it" started.
+◇ Test "A test root starts unprepared" started.
+◇ Test "A scope at the read still wins over the values a dependency was created with" started.
+◇ Test "A prepared value is read afterwards" started.
+◇ Test "Preparation returns the closure result" started.
+◇ Test "A throwing preparation propagates its error" started.
+◇ Test "A child task sees prepared values" started.
+◇ Test "A scope entered after preparation sees the prepared values" started.
+◇ Test "A stream element is produced in the consumer's scope unless escaped" started.
+◇ Test "Task group children override independently" started.
+◇ Test "Task group children inherit the scope" started.
+◇ Test "A detached task does not inherit the scope" started.
+◇ Test "Async let children inherit the scope" started.
+◇ Test "An unstructured task inherits the context" started.
+◇ Test "Successive preparations accumulate and the latest value wins" started.
+◇ Test "An unstructured task keeps its scope after the scope has ended" started.
+◇ Test "Async let children see a scope entered inside them" started.
+◇ Test "An unstructured task inherits the scope it was created in" started.
+◇ Test "The context is readable as a dependency value" started.
+◇ Test "A live only key serves its live value in every context" started.
+◇ Test "A test value defaults to the preview value" started.
+◇ Test "An explicit value wins over every context" started.
+◇ Test "A detached task can adopt a scope through an escaped continuation" started.
+◇ Test "A fully specified key resolves the value of the context" started.
+◇ Test "Without a scope the context is live" started.
+◇ Test "Reads in the update closure follow a context set earlier in it" started.
+◇ Test "Setting the context in the update closure selects that context" started.
+◇ Test "A test only key serves its test value in previews" started.
+◇ Test "A continuation is usable from an async yield" started.
+◇ Test "The operation result of the escape is returned" started.
+◇ Test "An escaped continuation carries values into a later task" started.
+◇ Test "A continuation restores the captured context" started.
+◇ Test "A continuation replaces the values at the yield site" started.
+◇ Test "An object keeps the dependencies it was created with" started.
+◇ Test "A continuation restores the captured values after the scope has ended" started.
+◇ Test "The dependencies trait enters the test context" started.
+◇ Test case passing 1 argument mode → .live to "The context is readable as a dependency value" started.
+◇ Test case passing 1 argument mode → .test to "The context is readable as a dependency value" started.
+◇ Test case passing 1 argument mode → .preview to "The context is readable as a dependency value" started.
+◇ Test "Nested async scopes override and restore across suspension points" started.
+◇ Test "A nested scope keeps the outer overrides of other keys" started.
+◇ Test "A typed error passes through unchanged" started.
+◇ Test "A nested scope overrides and then restores the outer value" started.
+◇ Test "The operation result is returned" started.
+◇ Test "A mode scope keeps explicit overrides from the enclosing scope" started.
+◇ Test "Sibling scopes do not see each other" started.
+◇ Test case passing 2 arguments mode → .live, expected → "live greeting" to "A fully specified key resolves the value of the context" started.
+◇ Test case passing 2 arguments mode → .test, expected → "test greeting" to "A fully specified key resolves the value of the context" started.
+◇ Test case passing 2 arguments mode → .preview, expected → "preview greeting" to "A fully specified key resolves the value of the context" started.
+◇ Test "A scope is restored after its operation throws" started.
+◇ Test "An async closure sets the values of a scope" started.
+✔ Test "The subscript and the key path address the same storage" passed after 0.004 seconds.
+✔ Test "The update closure reads back its own writes" passed after 0.004 seconds.
+✔ Test "A chained key path reads a member of the value" passed after 0.004 seconds.
+✔ Test "Type form and key path form resolve the same value" passed after 0.004 seconds.
+✔ Test "A write through a key path is visible inside the operation" passed after 0.004 seconds.
+✔ Test "A key path property wrapper reads the key's value" passed after 0.004 seconds.
+✔ Test "The preparation closure reads earlier prepared values" passed after 0.003 seconds.
+✔ Test "A dependency keeps the values in scope where it was created" passed after 0.003 seconds.
+✔ Test "A test root starts unprepared" passed after 0.004 seconds.
+✔ Test "A prepared value is read afterwards" passed after 0.003 seconds.
+✔ Test "A throwing update closure propagates its error and runs no operation" passed after 0.004 seconds.
+✔ Test "A scope override wins over a prepared value and restores it" passed after 0.004 seconds.
+✔ Test "A scope at the read still wins over the values a dependency was created with" passed after 0.004 seconds.
+✔ Test "A scope entered after preparation sees the prepared values" passed after 0.003 seconds.
+✔ Test "A throwing preparation propagates its error" passed after 0.003 seconds.
+✔ Test "The update closure starts from the enclosing values" passed after 0.004 seconds.
+✔ Test "The context is readable as a dependency value" with 3 test cases passed after 0.003 seconds.
+✔ Test "A live only key serves its live value in every context" passed after 0.003 seconds.
+✔ Test "A test value defaults to the preview value" passed after 0.003 seconds.
+✔ Test "Preparation returns the closure result" passed after 0.004 seconds.
+✔ Test "An explicit value wins over every context" passed after 0.003 seconds.
+✔ Test "Reads in the update closure follow a context set earlier in it" passed after 0.003 seconds.
+✔ Test "A fully specified key resolves the value of the context" with 3 test cases passed after 0.003 seconds.
+✔ Test "Setting the context in the update closure selects that context" passed after 0.003 seconds.
+✔ Test "Successive preparations accumulate and the latest value wins" passed after 0.004 seconds.
+✔ Test "A test only key serves its test value in previews" passed after 0.003 seconds.
+✔ Test "The operation result of the escape is returned" passed after 0.003 seconds.
+✔ Test "A continuation restores the captured context" passed after 0.003 seconds.
+✔ Test "A continuation replaces the values at the yield site" passed after 0.003 seconds.
+✔ Test "The dependencies trait enters the test context" passed after 0.003 seconds.
+✔ Test "An object keeps the dependencies it was created with" passed after 0.003 seconds.
+✔ Test "A continuation restores the captured values after the scope has ended" passed after 0.003 seconds.
+✔ Test "A nested scope keeps the outer overrides of other keys" passed after 0.002 seconds.
+✔ Test "A typed error passes through unchanged" passed after 0.002 seconds.
+✔ Test "A nested scope overrides and then restores the outer value" passed after 0.002 seconds.
+✔ Test "The operation result is returned" passed after 0.002 seconds.
+✔ Test "A mode scope keeps explicit overrides from the enclosing scope" passed after 0.002 seconds.
+✔ Test "Sibling scopes do not see each other" passed after 0.002 seconds.
+✔ Test "A scope is restored after its operation throws" passed after 0.001 seconds.
+✔ Suite "Access Tests" passed after 0.006 seconds.
+✔ Test "A stream element is produced in the consumer's scope unless escaped" passed after 0.005 seconds.
+✔ Test "A continuation is usable from an async yield" passed after 0.004 seconds.
+✔ Test "A dependency created in a scope keeps it in a later task" passed after 0.006 seconds.
+✔ Test "An async closure sets the values of a scope" passed after 0.002 seconds.
+✔ Test "Nested async scopes override and restore across suspension points" passed after 0.003 seconds.
+✔ Test "A detached task does not inherit the scope" passed after 0.005 seconds.
+✔ Test "An unstructured task inherits the context" passed after 0.005 seconds.
+✔ Test "Async let children inherit the scope" passed after 0.005 seconds.
+✔ Test "An unstructured task keeps its scope after the scope has ended" passed after 0.005 seconds.
+✔ Test "Task group children override independently" passed after 0.005 seconds.
+✔ Test "A detached task can adopt a scope through an escaped continuation" passed after 0.005 seconds.
+✔ Test "Async let children see a scope entered inside them" passed after 0.005 seconds.
+✔ Test "Without a scope the context is live" passed after 0.005 seconds.
+✔ Test "An escaped continuation carries values into a later task" passed after 0.005 seconds.
+✔ Test "An unstructured task inherits the scope it was created in" passed after 0.005 seconds.
+✔ Test "A child task sees prepared values" passed after 0.006 seconds.
+✔ Suite "Capture Tests" passed after 0.007 seconds.
+✔ Suite "Resolution Tests" passed after 0.007 seconds.
+✔ Suite "Scoping Tests" passed after 0.006 seconds.
+✔ Suite "Escaping Tests" passed after 0.007 seconds.
+✔ Suite "Preparation Tests" passed after 0.007 seconds.
+✔ Test "Task group children inherit the scope" passed after 0.005 seconds.
+✔ Suite "Propagation Tests" passed after 0.007 seconds.
+✔ Test run with 56 tests in 7 suites passed after 0.008 seconds.
