@@ -1,0 +1,106 @@
+rule-codes/slug aecf836
+$ swift package update
+Everything is already up-to-date
+$ env -u MACOS_READ_RULE_CODES -u MACOS_READ_RULE_WORKS swift test --enable-all-traits
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 98]
+[Planning deferred tasks]
+[25 / 52] Slug Tests-product
+[28 / 52]
+[29 / 53] Slug
+[35 / 59] Slug
+[43 / 59] Slug
+[49 / 60] Slug Tests-product
+[55 / 81]
+[58 / 81]
+[60 / 81]
+[61 / 81]
+[63 / 81]
+[65 / 81]
+[66 / 81]
+[70 / 81] Slug Tests-product
+[71 / 81] Slug Tests-product
+[75 / 81] Slug Tests-product
+[77 / 81] Slug Tests-product
+[79 / 81] Slug Tests-product
+Build complete! (25.87 sec)
+Test Suite 'All tests' started at 2026-12-24 13:08:03.654.
+Test Suite 'All tests' passed at 2026-12-24 13:08:03.655.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite Slug started.
+◇ Suite Fold started.
+◇ Suite Test started.
+◇ Suite Test started.
+◇ Suite Unit started.
+◇ Suite "Edge Case" started.
+◇ Suite Unit started.
+◇ Suite "Edge Case" started.
+◇ Test "taken slug gives the first free number" started.
+◇ Test "free slug stays" started.
+◇ Test "text that breaks the rules fails" started.
+◇ Test "slug of a label is a valid slug" started.
+◇ Test "full stop and apostrophe are dropped" started.
+◇ Test "label gives its slug" started.
+◇ Test "text of a slug makes that slug" started.
+◇ Test "label that leaves nothing gives the fallback" started.
+◇ Test "every decomposition equals its scalar and is whole" started.
+◇ Test "hyphens at the ends and in runs are dropped" started.
+◇ Test "slug of the text of a slug is that slug" started.
+◇ Test "mark that is not nonspacing splits the slug" started.
+◇ Test "canonically equal texts fold alike" started.
+◇ Test "nonspacing marks are dropped" started.
+◇ Test "capital dotted i gives plain i" started.
+◇ Test "whitespace runs become one space" started.
+◇ Test "folding twice gives the same as folding once" started.
+◇ Test "letters that do not decompose give plain ones" started.
+◇ Test "text is lowercased" started.
+◇ Test "every plain letter is reached and is plain" started.
+◇ Test "nonspacing marks are dropped in every script, vowels written as marks included" started.
+◇ Test "hangul syllables decompose" started.
+◇ Test "marks that a starter decomposes into are put in canonical order" started.
+◇ Test "a fold is not a normalization form" started.
+◇ Test "mark after whitespace does not keep the space apart" started.
+◇ Test "marks are put in canonical order" started.
+◇ Test "a run of marks longer than the inline storage is put in canonical order" started.
+◇ Test "capital dotted i gives plain i" started.
+✔ Test "text that breaks the rules fails" passed after 5.916 seconds.
+✔ Test "free slug stays" passed after 5.916 seconds.
+✔ Test "taken slug gives the first free number" passed after 5.916 seconds.
+✔ Test "full stop and apostrophe are dropped" passed after 5.916 seconds.
+✔ Test "label gives its slug" passed after 5.916 seconds.
+✔ Test "text of a slug makes that slug" passed after 5.917 seconds.
+✔ Test "label that leaves nothing gives the fallback" passed after 5.917 seconds.
+✔ Test "hyphens at the ends and in runs are dropped" passed after 5.917 seconds.
+✔ Test "every decomposition equals its scalar and is whole" passed after 5.917 seconds.
+✔ Test "mark that is not nonspacing splits the slug" passed after 5.917 seconds.
+✔ Test "canonically equal texts fold alike" passed after 5.917 seconds.
+✔ Test "nonspacing marks are dropped" passed after 5.917 seconds.
+✔ Test "capital dotted i gives plain i" passed after 5.917 seconds.
+✔ Test "whitespace runs become one space" passed after 5.917 seconds.
+✔ Test "slug of a label is a valid slug" passed after 5.917 seconds.
+✔ Test "letters that do not decompose give plain ones" passed after 5.917 seconds.
+✔ Test "text is lowercased" passed after 5.917 seconds.
+✔ Test "every plain letter is reached and is plain" passed after 5.917 seconds.
+✔ Test "nonspacing marks are dropped in every script, vowels written as marks included" passed after 5.916 seconds.
+✔ Test "hangul syllables decompose" passed after 5.916 seconds.
+✔ Test "marks that a starter decomposes into are put in canonical order" passed after 5.916 seconds.
+✔ Test "a fold is not a normalization form" passed after 5.916 seconds.
+✔ Test "mark after whitespace does not keep the space apart" passed after 5.916 seconds.
+✔ Test "marks are put in canonical order" passed after 5.916 seconds.
+✔ Test "a run of marks longer than the inline storage is put in canonical order" passed after 5.916 seconds.
+✔ Test "capital dotted i gives plain i" passed after 5.916 seconds.
+✔ Suite "Edge Case" passed after 5.917 seconds.
+✔ Suite "Edge Case" passed after 5.917 seconds.
+✔ Test "slug of the text of a slug is that slug" passed after 8.716 seconds.
+✔ Suite Unit passed after 8.716 seconds.
+✔ Suite Test passed after 8.716 seconds.
+✔ Test "folding twice gives the same as folding once" passed after 8.762 seconds.
+✔ Suite Unit passed after 8.762 seconds.
+✔ Suite Test passed after 8.762 seconds.
+✔ Suite Fold passed after 8.762 seconds.
+✔ Suite Slug passed after 8.763 seconds.
+✔ Test run with 28 tests in 8 suites passed after 8.763 seconds.
