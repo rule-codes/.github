@@ -1,0 +1,386 @@
+rule-codes/cpu 7cbd067
+$ swift package update
+Fetching https://github.com/rule-codes/cardinal
+[1/477] Fetching cardinal
+Fetched https://github.com/rule-codes/cardinal (0.91s)
+Fetching https://github.com/rule-codes/ordinal
+[1/268] Fetching ordinal
+Fetched https://github.com/rule-codes/ordinal (0.64s)
+Fetching https://github.com/rule-codes/tagged
+[1/180] Fetching tagged
+Fetched https://github.com/rule-codes/tagged (0.64s)
+Fetching https://github.com/rule-codes/magnitude
+[1/149] Fetching magnitude
+Fetched https://github.com/rule-codes/magnitude (0.62s)
+Fetching https://github.com/rule-codes/addition
+[1/119] Fetching addition
+Fetched https://github.com/rule-codes/addition (0.77s)
+Fetching https://github.com/rule-codes/subtraction
+[1/118] Fetching subtraction
+Fetched https://github.com/rule-codes/subtraction (0.68s)
+Fetching https://github.com/rule-codes/carrier
+[1/226] Fetching carrier
+Fetched https://github.com/rule-codes/carrier (0.65s)
+Fetching https://github.com/rule-codes/property
+[1/270] Fetching property
+Fetched https://github.com/rule-codes/property (0.65s)
+Fetching https://github.com/rule-codes/difference
+[1/182] Fetching difference
+Fetched https://github.com/rule-codes/difference (0.66s)
+Fetching https://github.com/rule-codes/polarity
+[1/71] Fetching polarity
+Fetched https://github.com/rule-codes/polarity (0.59s)
+Fetching https://github.com/rule-codes/ownership
+[1/287] Fetching ownership
+Fetched https://github.com/rule-codes/ownership (0.66s)
+Fetching https://github.com/rule-codes/pair
+[1/91] Fetching pair
+Fetched https://github.com/rule-codes/pair (0.63s)
+Fetching https://github.com/rule-codes/standard-library-extensions
+[1/728] Fetching standard-library-extensions
+Fetched https://github.com/rule-codes/standard-library-extensions (0.75s)
+Creating working copy for https://github.com/rule-codes/ordinal
+Working copy of https://github.com/rule-codes/ordinal resolved at main (27b2d67)
+Creating working copy for https://github.com/rule-codes/subtraction
+Working copy of https://github.com/rule-codes/subtraction resolved at main (52e12ad)
+Creating working copy for https://github.com/rule-codes/property
+Working copy of https://github.com/rule-codes/property resolved at main (71581c3)
+Creating working copy for https://github.com/rule-codes/polarity
+Working copy of https://github.com/rule-codes/polarity resolved at main (b3c976c)
+Creating working copy for https://github.com/rule-codes/magnitude
+Working copy of https://github.com/rule-codes/magnitude resolved at main (8b50419)
+Creating working copy for https://github.com/rule-codes/carrier
+Working copy of https://github.com/rule-codes/carrier resolved at main (2f3ae34)
+Creating working copy for https://github.com/rule-codes/ownership
+Working copy of https://github.com/rule-codes/ownership resolved at main (220be1a)
+Creating working copy for https://github.com/rule-codes/addition
+Working copy of https://github.com/rule-codes/addition resolved at main (a69ba08)
+Creating working copy for https://github.com/rule-codes/cardinal
+Working copy of https://github.com/rule-codes/cardinal resolved at main (b3ce48c)
+Creating working copy for https://github.com/rule-codes/standard-library-extensions
+Working copy of https://github.com/rule-codes/standard-library-extensions resolved at main (8fc28bc)
+Creating working copy for https://github.com/rule-codes/difference
+Working copy of https://github.com/rule-codes/difference resolved at main (f3936aa)
+Creating working copy for https://github.com/rule-codes/pair
+Working copy of https://github.com/rule-codes/pair resolved at main (15a7e0a)
+Creating working copy for https://github.com/rule-codes/tagged
+Working copy of https://github.com/rule-codes/tagged resolved at main (95e1cf6)
+$ env -u MACOS_READ_RULE_CODES -u MACOS_READ_RULE_WORKS swift test --enable-all-traits
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 532]
+[Planning deferred tasks]
+[108 / 238]
+[112 / 241] Carrier
+[115 / 253]
+[120 / 253] Standard Library Extensions Span
+[139 / 253] Standard Library Extensions Span-product
+[143 / 253] Tagged
+[149 / 255]
+[152 / 258] Polarity
+[160 / 258] Polarity
+[166 / 263] Addition
+[173 / 263]
+[179 / 268] Subtraction
+[190 / 286]
+[195 / 286]
+[199 / 286]
+[201 / 286]
+[202 / 286]
+[206 / 286] Tagged
+[214 / 288]
+[219 / 296] Tagged
+[234 / 296] Ownership-product
+[236 / 296] Magnitude-product
+[239 / 297] Magnitude
+[244 / 301] Magnitude
+[252 / 302] Property
+[258 / 306] Cardinal
+[265 / 307]
+[265 / 307] Difference
+[269 / 311] Difference
+[278 / 312]
+[278 / 312] Ordinal
+[282 / 316] Ordinal
+[291 / 317]
+[292 / 323]
+[298 / 323] Ordinal
+[303 / 323] CPU
+[307 / 323] CPU
+[313 / 324] CPU Tests-product
+[319 / 348]
+[320 / 348]
+[323 / 348]
+[324 / 348]
+[326 / 348]
+[329 / 348]
+[330 / 348]
+[331 / 348]
+[332 / 348]
+[337 / 348] CPU Tests-product
+[338 / 348] CPU Tests-product
+[342 / 348] CPU Tests-product
+[344 / 348] CPU Tests-product
+[347 / 348] CPU Tests-product
+Build complete! (20.30 sec)
+Test Suite 'All tests' started at 2026-12-24 08:09:57.234.
+Test Suite 'All tests' passed at 2026-12-24 08:09:57.235.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "CPU.Logical Tests" started.
+◇ Suite "CPU.Barrier Tests" started.
+◇ Suite "CPU.Atomic.Flag Tests" started.
+◇ Suite "CPU.Cache.Padded Tests" started.
+◇ Suite "CPU.Spin Tests" started.
+◇ Suite "CPU.Atomic Tests" started.
+◇ Suite "CPU.Timestamp Tests" started.
+◇ Suite "CPU.Value Tests" started.
+◇ Suite "CPU.Cache Tests" started.
+◇ Suite "CPU.Secret Tests" started.
+◇ Suite "CPU.Atomic.Update Tests" started.
+◇ Suite "CPU.NUMA Tests" started.
+◇ Suite "CPU.Integrity.Cyclic.Castagnoli Tests" started.
+◇ Suite "Edge Case" started.
+◇ Suite "Hardware Tests" started.
+◇ Suite "Compiler Tests" started.
+◇ Suite Integration started.
+◇ Suite Unit started.
+✔ Suite "Edge Case" passed after 0.001 seconds.
+✔ Suite Unit passed after 0.001 seconds.
+✔ Suite Integration passed after 0.001 seconds.
+◇ Suite Test started.
+◇ Suite "Edge Case" started.
+◇ Suite Integration started.
+✔ Suite "Edge Case" passed after 0.001 seconds.
+◇ Suite Unit started.
+✔ Suite Integration passed after 0.001 seconds.
+✔ Suite Unit passed after 0.001 seconds.
+◇ Suite Unit started.
+✔ Suite Unit passed after 0.001 seconds.
+◇ Suite "Edge Case" started.
+◇ Suite Integration started.
+✔ Suite "Edge Case" passed after 0.001 seconds.
+✔ Suite Integration passed after 0.001 seconds.
+◇ Suite "Store Ordering Tests" started.
+◇ Suite Unit started.
+◇ Suite "Load Ordering Tests" started.
+✔ Suite Unit passed after 0.001 seconds.
+◇ Suite "UInt32 Tests" started.
+◇ Suite Integration started.
+◇ Suite "UInt8 Tests" started.
+✔ Suite Integration passed after 0.001 seconds.
+◇ Suite "UInt64 Tests" started.
+◇ Suite "UInt16 Tests" started.
+◇ Suite "Edge Case" started.
+◇ Suite "Edge Case" started.
+✔ Suite "Edge Case" passed after 0.001 seconds.
+✔ Suite "Edge Case" passed after 0.001 seconds.
+◇ Suite Integration started.
+✔ Suite Integration passed after 0.001 seconds.
+◇ Suite Unit started.
+✔ Suite Unit passed after 0.001 seconds.
+◇ Suite Integration started.
+✔ Suite Integration passed after 0.001 seconds.
+◇ Suite Unit started.
+◇ Suite "Prefetch Tests" started.
+✔ Suite Unit passed after 0.001 seconds.
+◇ Suite Unit started.
+◇ Suite "Edge Case" started.
+✔ Suite "Edge Case" passed after 0.001 seconds.
+◇ Test "count and identifier have distinct roles" started.
+◇ Test "core count converts to int" started.
+◇ Test "compiler barrier alone does not synchronize threads" started.
+◇ Suite Integration started.
+✔ Suite Integration passed after 0.001 seconds.
+◇ Suite Test started.
+◇ Suite Unit started.
+✔ Suite Unit passed after 0.001 seconds.
+◇ Suite "Edge Case" started.
+✔ Suite "Edge Case" passed after 0.001 seconds.
+◇ Test "hint can be called repeatedly" started.
+◇ Test "hint completes without error" started.
+◇ Suite Unit started.
+◇ Test "hint from concurrent tasks" started.
+◇ Test "storage address is 128-byte aligned" started.
+◇ Test "two padded atomics on different cache lines" started.
+◇ Test "wraps a larger struct and reads fields back" started.
+◇ Test "wraps Atomic<Int> and atomic operations work through accessor" started.
+◇ Test "wraps a trivial value and reads it back" started.
+◇ Test "byte count is at least 128 for small T" started.
+◇ Test "byte count matches stride for T larger than 128 bytes" started.
+◇ Test "Store namespace exists" started.
+◇ Test "Atomic namespace exists" started.
+◇ Test "Load namespace exists" started.
+◇ Test "read from concurrent tasks" started.
+◇ Test "an exchange of every width returns the previous value and stores the new one" started.
+◇ Test "read returns a value" started.
+◇ Test "a padded value is changed in place" started.
+◇ Test "a byte compare-exchange stores only over the expected value" started.
+◇ Test "successive reads generally increase" started.
+◇ Test "checksums and timestamps keep their raw value and checksums order by it" started.
+◇ Test "read can be called repeatedly" started.
+◇ Test "compare-exchange on a padded value fails and returns the present value when it does not match" started.
+◇ Test "exchange returns the old value" started.
+◇ Test "compare-exchange on a padded value succeeds when the expected value matches" started.
+◇ Test "weak compare-exchange succeeds within a retry loop" started.
+◇ Test "node keeps its processors" started.
+◇ Test "compute known test vector" started.
+◇ Test "eight threads that each add 100000 by compare-exchange end at 800000" started.
+◇ Test "compute with empty data returns seed" started.
+◇ Test "compute returns consistent results" started.
+◇ Test "compute large data" started.
+◇ Test "compute different data produces different CRC" started.
+◇ Suite "Edge Case" started.
+◇ Suite Unit started.
+◇ Test "load barrier completes without error" started.
+◇ Test "barriers can be called in sequence" started.
+◇ Test "compute with seed chains correctly" started.
+◇ Test "full barrier completes without error" started.
+◇ Test "store barrier completes without error" started.
+◇ Test "compiler barrier can be called repeatedly" started.
+◇ Test "compiler barrier completes without error" started.
+◇ Test "Ordering is Sendable" started.
+◇ Test "relaxed and releasing are distinct" started.
+◇ Test "relaxed and acquiring are distinct" started.
+◇ Test "Ordering is Sendable" started.
+◇ Test "store relaxed" started.
+◇ Test "load acquiring" started.
+◇ Test "load relaxed" started.
+◇ Test "zero and max values" started.
+◇ Test "sequential stores visible" started.
+◇ Test "load acquiring" started.
+◇ Test "store releasing" started.
+◇ Test "load does not modify original" started.
+◇ Test "store releasing" started.
+◇ Test "load relaxed" started.
+◇ Test "store relaxed" started.
+◇ Test "orderings produce same result single-threaded" started.
+◇ Test "store then load round-trips" started.
+◇ Test "store releasing" started.
+◇ Test "load relaxed" started.
+◇ Test "load acquiring" started.
+◇ Test "store relaxed" started.
+◇ Test "load acquiring" started.
+◇ Test "store releasing then load relaxed" started.
+◇ Test "prefetch can be called on array elements" started.
+◇ Test "prefetch read completes without error" started.
+◇ Test "prefetch write completes without error" started.
+◇ Test "marking or releasing bytes leaves them as they are" started.
+◇ Test "marking or releasing a word gives the same word" started.
+✔ Test "compiler barrier alone does not synchronize threads" passed after 0.001 seconds.
+✔ Test "count and identifier have distinct roles" passed after 0.001 seconds.
+✔ Test "core count converts to int" passed after 0.002 seconds.
+◇ Test "set defaults isSet to false until called" started.
+◇ Test "initial value true starts isSet as set" started.
+✔ Test "hint completes without error" passed after 0.003 seconds.
+◇ Test "concurrent set and isSet on a shared instance never trap under exclusivity enforcement" started.
+✔ Test "storage address is 128-byte aligned" passed after 0.003 seconds.
+✔ Test "two padded atomics on different cache lines" passed after 0.003 seconds.
+✔ Test "wraps a larger struct and reads fields back" passed after 0.003 seconds.
+✔ Test "wraps Atomic<Int> and atomic operations work through accessor" passed after 0.003 seconds.
+✔ Test "hint can be called repeatedly" passed after 0.003 seconds.
+✔ Test "wraps a trivial value and reads it back" passed after 0.003 seconds.
+✔ Test "byte count is at least 128 for small T" passed after 0.003 seconds.
+✔ Test "byte count matches stride for T larger than 128 bytes" passed after 0.003 seconds.
+✔ Test "Store namespace exists" passed after 0.003 seconds.
+✔ Test "Atomic namespace exists" passed after 0.003 seconds.
+✔ Test "Load namespace exists" passed after 0.003 seconds.
+✔ Test "read returns a value" passed after 0.003 seconds.
+✔ Test "a padded value is changed in place" passed after 0.003 seconds.
+✔ Test "an exchange of every width returns the previous value and stores the new one" passed after 0.003 seconds.
+✔ Test "a byte compare-exchange stores only over the expected value" passed after 0.003 seconds.
+✔ Test "checksums and timestamps keep their raw value and checksums order by it" passed after 0.003 seconds.
+◇ Test case passing 1 argument word → 0 to "marking or releasing a word gives the same word" started.
+◇ Test case passing 1 argument word → 1 to "marking or releasing a word gives the same word" started.
+◇ Test case passing 1 argument word → 9223372036854775808 to "marking or releasing a word gives the same word" started.
+◇ Test case passing 1 argument word → 18446744073709551615 to "marking or releasing a word gives the same word" started.
+✔ Test "compare-exchange on a padded value fails and returns the present value when it does not match" passed after 0.003 seconds.
+✔ Test "exchange returns the old value" passed after 0.003 seconds.
+✔ Test "compare-exchange on a padded value succeeds when the expected value matches" passed after 0.003 seconds.
+✔ Test "weak compare-exchange succeeds within a retry loop" passed after 0.003 seconds.
+✔ Test "node keeps its processors" passed after 0.003 seconds.
+✔ Test "compute known test vector" passed after 0.003 seconds.
+✔ Test "read can be called repeatedly" passed after 0.003 seconds.
+✔ Test "compute with empty data returns seed" passed after 0.003 seconds.
+✔ Test "compute returns consistent results" passed after 0.003 seconds.
+✔ Test "successive reads generally increase" passed after 0.003 seconds.
+✔ Test "compute different data produces different CRC" passed after 0.003 seconds.
+◇ Test "software fallback chains seed the same way as a single pass" started.
+◇ Test "software fallback agrees with the hardware path on this host" started.
+◇ Test "software fallback matches known CRC-32C test vector" started.
+✔ Test "load barrier completes without error" passed after 0.003 seconds.
+✔ Test "barriers can be called in sequence" passed after 0.003 seconds.
+✔ Test "compute with seed chains correctly" passed after 0.003 seconds.
+✔ Test "full barrier completes without error" passed after 0.003 seconds.
+✔ Test "store barrier completes without error" passed after 0.003 seconds.
+✔ Test "compute large data" passed after 0.003 seconds.
+✔ Test "compiler barrier can be called repeatedly" passed after 0.003 seconds.
+✔ Test "compiler barrier completes without error" passed after 0.003 seconds.
+✔ Test "Ordering is Sendable" passed after 0.003 seconds.
+✔ Test "relaxed and releasing are distinct" passed after 0.003 seconds.
+✔ Test "relaxed and acquiring are distinct" passed after 0.003 seconds.
+✔ Test "Ordering is Sendable" passed after 0.003 seconds.
+✔ Test "store relaxed" passed after 0.003 seconds.
+✔ Test "load acquiring" passed after 0.003 seconds.
+✔ Test "load relaxed" passed after 0.003 seconds.
+✔ Test "zero and max values" passed after 0.003 seconds.
+✔ Test "load acquiring" passed after 0.003 seconds.
+✔ Test "load does not modify original" passed after 0.003 seconds.
+✔ Test "store releasing" passed after 0.003 seconds.
+✔ Test "store releasing" passed after 0.003 seconds.
+✔ Test "load relaxed" passed after 0.003 seconds.
+✔ Test "store relaxed" passed after 0.003 seconds.
+✔ Test "orderings produce same result single-threaded" passed after 0.003 seconds.
+✔ Test "store then load round-trips" passed after 0.003 seconds.
+✔ Test "store releasing" passed after 0.003 seconds.
+✔ Test "load relaxed" passed after 0.003 seconds.
+✔ Test "load acquiring" passed after 0.003 seconds.
+✔ Test "store relaxed" passed after 0.003 seconds.
+✔ Test "load acquiring" passed after 0.003 seconds.
+✔ Test "prefetch can be called on array elements" passed after 0.012 seconds.
+✔ Test "prefetch read completes without error" passed after 0.012 seconds.
+✔ Test "prefetch write completes without error" passed after 0.012 seconds.
+✔ Test "marking or releasing bytes leaves them as they are" passed after 0.012 seconds.
+✔ Test "marking or releasing a word gives the same word" with 4 test cases passed after 0.012 seconds.
+✔ Suite "CPU.Logical Tests" passed after 0.014 seconds.
+✔ Test "set defaults isSet to false until called" passed after 0.010 seconds.
+✔ Test "initial value true starts isSet as set" passed after 0.010 seconds.
+✔ Suite "CPU.Cache.Padded Tests" passed after 0.014 seconds.
+✔ Test "sequential stores visible" passed after 0.012 seconds.
+✔ Suite "CPU.Value Tests" passed after 0.014 seconds.
+✔ Suite "CPU.NUMA Tests" passed after 0.014 seconds.
+✔ Test "software fallback chains seed the same way as a single pass" passed after 0.009 seconds.
+✔ Test "software fallback agrees with the hardware path on this host" passed after 0.009 seconds.
+✔ Test "software fallback matches known CRC-32C test vector" passed after 0.009 seconds.
+✔ Suite "Hardware Tests" passed after 0.014 seconds.
+✔ Suite "Compiler Tests" passed after 0.014 seconds.
+✔ Test "store releasing then load relaxed" passed after 0.003 seconds.
+✔ Suite "Store Ordering Tests" passed after 0.123 seconds.
+✔ Suite "Load Ordering Tests" passed after 0.124 seconds.
+✔ Suite "UInt8 Tests" passed after 0.124 seconds.
+✔ Suite "UInt64 Tests" passed after 0.124 seconds.
+✔ Suite "Prefetch Tests" passed after 0.123 seconds.
+✔ Suite Unit passed after 0.124 seconds.
+✔ Suite "CPU.Barrier Tests" passed after 0.124 seconds.
+✔ Test "eight threads that each add 100000 by compare-exchange end at 800000" passed after 0.123 seconds.
+✔ Suite "UInt32 Tests" passed after 0.124 seconds.
+✔ Suite "CPU.Cache Tests" passed after 0.124 seconds.
+✔ Suite "CPU.Secret Tests" passed after 0.124 seconds.
+✔ Suite "Edge Case" passed after 0.123 seconds.
+✔ Suite Unit passed after 0.123 seconds.
+✔ Suite "UInt16 Tests" passed after 0.124 seconds.
+✔ Suite "CPU.Atomic Tests" passed after 0.124 seconds.
+✔ Suite Test passed after 0.124 seconds.
+✔ Suite "CPU.Atomic.Update Tests" passed after 0.124 seconds.
+✔ Test "hint from concurrent tasks" passed after 0.124 seconds.
+✔ Test "read from concurrent tasks" passed after 0.124 seconds.
+✔ Suite "CPU.Integrity.Cyclic.Castagnoli Tests" passed after 0.124 seconds.
+✔ Suite "CPU.Spin Tests" passed after 0.125 seconds.
+✔ Suite "CPU.Timestamp Tests" passed after 0.125 seconds.
+✔ Test "concurrent set and isSet on a shared instance never trap under exclusivity enforcement" passed after 0.124 seconds.
+✔ Suite Unit passed after 0.127 seconds.
+✔ Suite Test passed after 0.127 seconds.
+✔ Suite "CPU.Atomic.Flag Tests" passed after 0.128 seconds.
+✔ Test run with 76 tests in 49 suites passed after 0.128 seconds.
