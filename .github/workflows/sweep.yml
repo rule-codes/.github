@@ -1029,10 +1029,14 @@ jobs:
 
   # A check that does not measure says so in one issue of this repository, which the next run that measures closes
   # (rule-codes/Issues#119). The workflow's own token writes it; when it cannot, the alarm is in the run's summary.
+  # Only a run that counts speaks: a probe (`only` without `again`) and a run at a baseline (`at`) measure some
+  # packages, not the check, and leave the issue as it is.
   alarm:
     name: Alarm
     needs: [heads, control, record]
-    if: always() && needs.heads.result == 'success' && needs.heads.outputs.skip != 'true'
+    if: >-
+      always() && needs.heads.result == 'success' && needs.heads.outputs.skip != 'true' &&
+      inputs.at == '' && (inputs.again || inputs.only == '')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
