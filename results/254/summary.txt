@@ -1,0 +1,14 @@
+===== SUMMARY (pkg rule-codes/kernel@ce93fdb9dd3b50e66bb31dc92ffb65223edaa2c0, exit 1) =====
+rule-codes/kernel ce93fdb
+----- failed expectations -----
+----- error lines -----
+    |   |                                             `- error: expression uses unsafe constructs but is not marked with 'unsafe' [#StrictMemorySafety]
+    |   |                                   |- error: expression uses unsafe constructs but is not marked with 'unsafe' [#StrictMemorySafety]
+    |   |                     |- error: for-in loop uses unsafe constructs but is not marked with 'unsafe' [#StrictMemorySafety]
+error: Build failed
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/kernel/Tests/Kernel\ Memory\ Object\ Tests/Memory.Object.Count\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: fatalError
+macro expansion #expect:5:35: error: expression uses unsafe constructs but is not marked with 'unsafe' [#StrictMemorySafety]
+macro expansion #expect:6:21: error: for-in loop uses unsafe constructs but is not marked with 'unsafe' [#StrictMemorySafety]
+macro expansion #expect:6:35: error: expression uses unsafe constructs but is not marked with 'unsafe' [#StrictMemorySafety]
+macro expansion #expect:6:45: error: expression uses unsafe constructs but is not marked with 'unsafe' [#StrictMemorySafety]
