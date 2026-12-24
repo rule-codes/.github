@@ -171,6 +171,19 @@ jobs:
             pin="rule=${commits%%$'\n'*}"
           fi
           tool/rule codes sweep heads --forks --into work/heads.json --at "$AT" --only "$ONLY" --output --pin census --pin "$pin"
+      # The binary of that release, kept now: the job tool may wait hours for a runner, and the release then holds a
+      # newer build, which would make it build this commit itself.
+      - name: Keep the release's build of rule
+        run: |
+          mkdir -p released
+          asset="${{ inputs.os == 'linux' && 'rule-linux-x86_64.xz' || 'rule-macos-arm64.gz' }}"
+          curl -sSfL --retry 5 --retry-all-errors -o "released/$asset" "https://github.com/rule-codes/rule/releases/download/build/$asset"
+          case "$asset" in *.xz) xz -d "released/$asset" ;; *) gzip -d "released/$asset" ;; esac
+          mv released/rule-* released/rule
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: released
+          path: released/rule
       # The night's whole sweep (Coen, 12 December 2026: "Yes, moved plus dependents"): a sweep census's run started
       # is whole when no whole sweep of this platform started since the hour `night` last passed; whole sweeps on the
       # same kind of runner start at least an hour apart (job 2225). A narrow sweep census started waits for its window
@@ -357,13 +370,19 @@ jobs:
         uses: rule-codes/.github/.github/actions/rule@main
         with:
           into: ""
-      # The release's own build is of the pinned commit, unless a newer one was published since.
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        if: steps.kept.outputs.cache-hit != 'true'
+        with:
+          name: released
+          path: released
+      # The job heads kept the release's build of the commit it pinned; only a commit that `at` names is built here.
       - name: Use the build of that head
         id: same
         if: steps.kept.outputs.cache-hit != 'true'
         run: |
-          if [[ "$(rule version)" == "rule ${{ needs.heads.outputs.rule }}"* ]]; then
-            mkdir -p out && cp "$(command -v rule)" out/rule && echo "taken=true" >> "$GITHUB_OUTPUT"
+          chmod +x released/rule
+          if [[ "$(released/rule version)" == "rule ${{ needs.heads.outputs.rule }}"* ]]; then
+            mkdir -p out && cp released/rule out/rule && echo "taken=true" >> "$GITHUB_OUTPUT"
           fi
       - name: Build rule
         if: steps.kept.outputs.cache-hit != 'true' && steps.same.outputs.taken != 'true'
