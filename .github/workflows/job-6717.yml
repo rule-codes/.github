@@ -1,0 +1,66 @@
+name: Trial of job 6717
+on:
+  push:
+    branches: [job-6717-census]
+env:
+  CENSUS_SITE: https://rule.codes
+  SWIFT_IMAGE: "mirror.gcr.io/library/swift:6.4"
+  CENSUS: https://rule.codes/hooks/census
+jobs:
+  # Each fork's own check (fork-ci.yml) leaves the counts of the original's tests as a notice of its green run. The
+  # server takes a post from this repository's workflows alone, so this job states them in census's inventory: of each
+  # fork whose checks at main's head are all green, Linux's counts, else macOS's, where they differ from what is held.
+  forks:
+    name: State the counts of the forks' own checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      # census post asks GitHub for the run's identity token, which rule.codes checks.
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # One question for every fork, not two per fork: the token's hourly limit is shared with the sweeps.
+      - name: Read the notices of the green runs
+        id: counts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p work/forks
+          curl -fsS --retry 5 --retry-all-errors -m 60 -o work/placement.json https://rule.codes/repositories/placement.json
+          gh api graphql --paginate -f query='query($endCursor: String) {
+            organization(login: "rule-forks") {
+              repositories(first: 50, after: $endCursor, isArchived: false) {
+                pageInfo { hasNextPage endCursor }
+                nodes { nameWithOwner defaultBranchRef { target { ... on Commit { statusCheckRollup {
+                  state contexts(first: 20) { nodes { ... on CheckRun { annotations(first: 20) { nodes { title message } } } } }
+                } } } } }
+              }
+            }
+          }' > work/checks.json
+          head -c 1500 work/checks.json; echo
+          jq -rs --slurpfile held work/placement.json '
+            ($held[0].placement | map(select(.class == "fork") | {key: (.repository | ascii_downcase), value: .}) | from_entries) as $held
+            | .[].data.organization.repositories.nodes[]
+            | $held[.nameWithOwner | ascii_downcase] as $fork
+            | select($fork != null) | .defaultBranchRef.target.statusCheckRollup
+            | select(. != null)
+            | [.contexts.nodes[].annotations.nodes[]? | select((.title // "") | startswith("upstream tests on ")) | {title} + (.message | fromjson)]
+            | (map(select(.title | endswith("linux"))) + .)[0]
+            | select(. != null and (.tests != $fork["upstream-tests"] or .passing != $fork["upstream-passing"]))
+            | "\($fork.repository) \(.tests) \(.passing)"' work/checks.json | tee work/counts.txt
+          echo "count=$(wc -l < work/counts.txt)" >> "$GITHUB_OUTPUT"
+      - name: Take the census command
+        if: steps.counts.outputs.count != '0'
+        uses: ./.github/actions/census
+        with:
+          image: ${{ env.SWIFT_IMAGE }}
+          sha: ""
+      - name: State them
+        if: steps.counts.outputs.count != '0'
+        run: |
+          while read -r fork tests passing; do
+            out/census fork --repository "$fork" --tests "$tests" --passing "$passing" --out "work/forks/${fork#*/}.json"
+          done < work/counts.txt
+          cat work/forks/*.json
+
