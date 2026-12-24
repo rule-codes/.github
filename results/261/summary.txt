@@ -1,0 +1,20 @@
+===== SUMMARY (pkg rule-codes/apple-darwin, exit 1) =====
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.003) seconds
+rule-codes/apple-darwin 7ca2857
+✔ Test run with 43 tests in 44 suites passed after 0.012 seconds.
+✔ Test run with 5 tests in 3 suites passed after 0.001 seconds.
+✔ Test run with 6 tests in 3 suites passed after 0.001 seconds.
+✔ Test run with 73 tests in 46 suites passed after 0.213 seconds.
+✔ Test run with 9 tests in 4 suites passed after 0.028 seconds.
+✘ Suite Test failed after 0.004 seconds with 1 issue.
+✘ Test "bytes in use grow while an allocation is held" failed after 0.003 seconds with 1 issue.
+✘ Test "bytes in use grow while an allocation is held" recorded an issue at Apple.Darwin.Memory.Allocation.Statistics Tests.swift:31:17: Expectation failed: during.bytesInUse > before.bytesInUse
+✘ Test run with 7 tests in 6 suites failed after 0.004 seconds with 1 issue.
+----- failed expectations -----
+✘ Test "bytes in use grow while an allocation is held" recorded an issue at Apple.Darwin.Memory.Allocation.Statistics Tests.swift:31:17: Expectation failed: during.bytesInUse > before.bytesInUse
+↳ during.bytesInUse > before.bytesInUse → false
+↳   during.bytesInUse → 1618304
+↳     rawValue → 1618304
+↳   before.bytesInUse → 1793328
+----- error lines -----
