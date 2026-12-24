@@ -365,7 +365,8 @@ jobs:
       fail-fast: false
       # Hosted macOS gave no runner to a fifth part in three sweeps ("not acquired … after multiple attempts") while
       # four ran; a part held here waits for one of the four instead.
-      max-parallel: ${{ inputs.os == 'linux' && 20 || 4 }}
+      # A run of again.yml keeps to 8 of the organization's 20 hosted jobs, 2 for each kind of job.
+      max-parallel: ${{ inputs.again && 2 || inputs.os == 'linux' && 20 || 4 }}
       matrix:
         part: ${{ fromJSON(needs.heads.outputs.parts) }}
     runs-on: ${{ inputs.os == 'linux' && 'ubuntu-latest' || 'xcode-27' }}
@@ -551,6 +552,8 @@ jobs:
     if: needs.heads.outputs.skip != 'true' && inputs.checks && needs.heads.outputs.checks != '[]'
     strategy:
       fail-fast: false
+      # 2 for a run of again.yml, as the parts; 256 is GitHub's own limit.
+      max-parallel: ${{ inputs.again && 2 || 256 }}
       matrix:
         shard: ${{ fromJSON(needs.heads.outputs.checks || '[]') }}
     runs-on: ubuntu-latest
@@ -625,6 +628,8 @@ jobs:
     if: needs.heads.outputs.skip != 'true' && inputs.reports && inputs.os == 'linux' && needs.heads.outputs.checks != '[]'
     strategy:
       fail-fast: false
+      # 2 for a run of again.yml, as the parts; 256 is GitHub's own limit.
+      max-parallel: ${{ inputs.again && 2 || 256 }}
       matrix:
         shard: ${{ fromJSON(needs.heads.outputs.checks || '[]') }}
     runs-on: ubuntu-latest
@@ -826,6 +831,8 @@ jobs:
     if: needs.heads.outputs.skip != 'true' && inputs.hidden && inputs.os == 'linux' && needs.heads.outputs.hidden != '[]'
     strategy:
       fail-fast: false
+      # 2 for a run of again.yml, as the parts; 256 is GitHub's own limit.
+      max-parallel: ${{ inputs.again && 2 || 256 }}
       matrix:
         shard: ${{ fromJSON(needs.heads.outputs.hidden || '[]') }}
     runs-on: ubuntu-latest
