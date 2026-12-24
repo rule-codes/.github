@@ -650,6 +650,7 @@ jobs:
       # the image the parts test in (rule-codes/Issues#134), with their seccomp profile, so that coverage counts what
       # the io_uring tests run. --tests names the four trial packages of rule-codes/Issues#270: their tests and those of
       # the packages below them are counted on the build coverage made. A failed count or post turns nothing red.
+      # html-render's code is in whatwg-html now.
       # An artifact keeps no file mode.
       - name: Make the tools runnable
         run: chmod +x tool/rule out/census
@@ -676,7 +677,7 @@ jobs:
         run: >-
           tool/rule codes sweep reports "${{ matrix.shard }}" --work work --rule "$PWD/tool/rule" --census "$PWD/out/census"
           --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" --deadline 16200 --container "$SWIFT_IMAGE" --seccomp .github/docker/seccomp.json
-          --tests "either ietf-rfc-4648 html-render guestbook"
+          --tests "either ietf-rfc-4648 whatwg-html guestbook"
       # census post tries each file again while rule.codes does not answer or refuses with 401, 429 or a 5xx. Each
       # kind is posted also when the post of another kind failed.
       - name: Post the interface records to rule.codes
