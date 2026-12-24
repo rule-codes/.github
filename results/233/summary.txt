@@ -1,0 +1,60 @@
+===== SUMMARY (pkg rule-codes/posix@73d90d5f92742e177e95e41ae75e31b7d525dc26, exit 1) =====
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.003) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.004) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.005) seconds
+rule-codes/posix 73d90d5
+✔ Test run with 1 test in 1 suite passed after 0.001 seconds.
+✔ Test run with 1 test in 5 suites passed after 1.322 seconds.
+✔ Test run with 1 test in 6 suites passed after 0.001 seconds.
+✔ Test run with 13 tests in 9 suites passed after 0.005 seconds.
+✔ Test run with 2 tests in 1 suite passed after 0.009 seconds.
+✔ Test run with 2 tests in 1 suite passed after 0.145 seconds.
+✔ Test run with 23 tests in 6 suites passed after 0.031 seconds.
+✔ Test run with 3 tests in 1 suite passed after 0.001 seconds.
+✔ Test run with 4 tests in 1 suite passed after 0.001 seconds.
+✔ Test run with 4 tests in 1 suite passed after 0.111 seconds.
+✔ Test run with 6 tests in 1 suite passed after 0.002 seconds.
+✘ Test "a blocked signal that is raised is pending" failed after 0.001 seconds with 1 issue.
+✘ Test "a blocked signal that is raised is pending" recorded an issue at POSIX.Kernel.Signal Tests.swift:28:13: Expectation failed: try pending.contains(.urgent)
+✘ Test "a pseudoterminal is a terminal with a size and attributes" failed after 0.027 seconds with 2 issues.
+✘ Test "a pseudoterminal is a terminal with a size and attributes" recorded an issue at POSIX.Kernel.TTY Tests.swift:31:13: Expectation failed: an error was thrown when none was expected: "ioctl(TIOCGWINSZ): posix(25) at query(fd:) (ISO_9945_Kernel_Terminal/ISO.9945.Kernel.TTY.swift:25)" of type Error
+✘ Test "a pseudoterminal is a terminal with a size and attributes" recorded an issue at POSIX.Kernel.TTY Tests.swift:32:13: Expectation failed: an error was thrown when none was expected: "tcgetattr: posix(25) at get(fd:) (ISO_9945_Kernel_Terminal/ISO.9945.Kernel.Termios.swift:13)" of type Error
+✘ Test "memory is locked and unlocked, one range and all of it where the limit allows" failed after 0.001 seconds with 1 issue.
+✘ Test "memory is locked and unlocked, one range and all of it where the limit allows" recorded an issue at POSIX.Kernel.Memory Tests.swift:60:10: Caught error: munlockall failed: posix(78)
+✘ Test "the typed IPv4 connect and the started connect reach a listener" failed after 0.004 seconds with 1 issue.
+✘ Test "the typed IPv4 connect and the started connect reach a listener" recorded an issue at POSIX.Kernel.Socket Tests.swift:46:10: Caught error: posix(54)
+✘ Test run with 2 tests in 1 suite failed after 0.028 seconds with 2 issues.
+✘ Test run with 3 tests in 1 suite failed after 0.001 seconds with 1 issue.
+✘ Test run with 4 tests in 1 suite failed after 0.002 seconds with 1 issue.
+✘ Test run with 6 tests in 1 suite failed after 75.005 seconds with 1 issue.
+----- failed expectations -----
+✘ Test "a pseudoterminal is a terminal with a size and attributes" recorded an issue at POSIX.Kernel.TTY Tests.swift:31:13: Expectation failed: an error was thrown when none was expected: "ioctl(TIOCGWINSZ): posix(25) at query(fd:) (ISO_9945_Kernel_Terminal/ISO.9945.Kernel.TTY.swift:25)" of type Error
+↳ Never.self → false
+↳   Never → <not evaluated>
+↳   self → <not evaluated>
+✘ Test "a pseudoterminal is a terminal with a size and attributes" recorded an issue at POSIX.Kernel.TTY Tests.swift:32:13: Expectation failed: an error was thrown when none was expected: "tcgetattr: posix(25) at get(fd:) (ISO_9945_Kernel_Terminal/ISO.9945.Kernel.Termios.swift:13)" of type Error
+✘ Test "a pseudoterminal is a terminal with a size and attributes" recorded an issue at POSIX.Kernel.TTY Tests.swift:32:13: Expectation failed: an error was thrown when none was expected: "tcgetattr: posix(25) at get(fd:) (ISO_9945_Kernel_Terminal/ISO.9945.Kernel.Termios.swift:13)" of type Error
+↳ Never.self → false
+↳   Never → <not evaluated>
+↳   self → <not evaluated>
+✘ Test "a pseudoterminal is a terminal with a size and attributes" failed after 0.027 seconds with 2 issues.
+✘ Test "the typed IPv4 connect and the started connect reach a listener" recorded an issue at POSIX.Kernel.Socket Tests.swift:46:10: Caught error: posix(54)
+✘ Test "the typed IPv4 connect and the started connect reach a listener" failed after 0.004 seconds with 1 issue.
+✔ Test "a started connect passes a refusal on" passed after 75.004 seconds.
+✘ Suite "POSIX.Kernel.Socket Tests" failed after 75.004 seconds with 1 issue.
+✘ Test run with 6 tests in 1 suite failed after 75.005 seconds with 1 issue.
+✘ Test "a blocked signal that is raised is pending" recorded an issue at POSIX.Kernel.Signal Tests.swift:28:13: Expectation failed: try pending.contains(.urgent)
+↳ try pending.contains(.urgent) → false
+✘ Test "a blocked signal that is raised is pending" failed after 0.001 seconds with 1 issue.
+✘ Suite "POSIX.Kernel.Signal Tests" failed after 0.001 seconds with 1 issue.
+✘ Test run with 3 tests in 1 suite failed after 0.001 seconds with 1 issue.
+✘ Test "memory is locked and unlocked, one range and all of it where the limit allows" recorded an issue at POSIX.Kernel.Memory Tests.swift:60:10: Caught error: munlockall failed: posix(78)
+✔ Test "a mapping made with flags is unmapped by address" passed after 0.001 seconds.
+✘ Test "memory is locked and unlocked, one range and all of it where the limit allows" failed after 0.001 seconds with 1 issue.
+✔ Test "a shared object is opened and unlinked by name" passed after 0.001 seconds.
+✘ Suite "POSIX.Kernel.Memory Tests" failed after 0.001 seconds with 1 issue.
+----- error lines -----
+✘ Test "memory is locked and unlocked, one range and all of it where the limit allows" recorded an issue at POSIX.Kernel.Memory Tests.swift:60:10: Caught error: munlockall failed: posix(78)
+✘ Test "the typed IPv4 connect and the started connect reach a listener" recorded an issue at POSIX.Kernel.Socket Tests.swift:46:10: Caught error: posix(54)
