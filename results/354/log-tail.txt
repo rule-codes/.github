@@ -1,0 +1,399 @@
+✔ Test "composing two prisms returns nil when inner fails" passed after 0.122 seconds.
+✔ Test "appending is equivalent to composing" passed after 0.122 seconds.
+✔ Test "composing two prisms embeds correctly" passed after 0.122 seconds.
+✔ Test "matching after embedding is identity" passed after 0.122 seconds.
+✔ Test "embedding after a successful match is identity" passed after 0.122 seconds.
+✔ Test "matching a focus preserves its source value" passed after 0.122 seconds.
+✔ Test "pattern matching with prism returns true for matching case" passed after 0.122 seconds.
+✔ Test "modify inout allows complex in-place mutation" passed after 0.122 seconds.
+✔ Test "failurePrism extract returns nil from success" passed after 0.121 seconds.
+✔ Test "extract returns value for matching case" passed after 0.121 seconds.
+✔ Test "embedding a replacement constructs the target" passed after 0.121 seconds.
+✔ Test "nonmatching source reconstructs the transformed target" passed after 0.121 seconds.
+✔ Test "matches returns false for non-matching case" passed after 0.121 seconds.
+✔ Test "successPrism embed creates success result" passed after 0.121 seconds.
+✔ Test "pattern matching with prism returns false for non-matching case" passed after 0.121 seconds.
+✔ Test "pattern matching works in switch statement" passed after 0.121 seconds.
+✔ Test "modify inout transforms matching case in place" passed after 0.121 seconds.
+✔ Test "embed creates correct value" passed after 0.121 seconds.
+✔ Test "extract returns nil for non-matching case" passed after 0.121 seconds.
+✔ Test "successPrism extract returns nil from failure" passed after 0.121 seconds.
+✔ Test "modify inout does nothing for non-matching case" passed after 0.122 seconds.
+✔ Test "noncopyable source is consumed into either branch" passed after 0.121 seconds.
+✔ Test "roundtrip preserves value" passed after 0.121 seconds.
+✔ Test "successPrism extract returns value from success" passed after 0.121 seconds.
+✔ Test "pattern matching distinguishes between cases" passed after 0.121 seconds.
+✔ Test "matches returns true for matching case" passed after 0.121 seconds.
+✔ Test "reusable law suite validates matching and embedding" passed after 0.121 seconds.
+✔ Test "failurePrism embed creates failure result" passed after 0.121 seconds.
+✔ Test "modify transforms matching case" passed after 0.121 seconds.
+✔ Test "failurePrism extract returns error from failure" passed after 0.121 seconds.
+✔ Test "modify returns original for non-matching case" passed after 0.121 seconds.
+✔ Test "nonescapable input sorts are consumed into escapable result sorts" passed after 0.121 seconds.
+✔ Test "somePrism extract returns value from some" passed after 0.121 seconds.
+✔ Test "somePrism extract returns nil from none" passed after 0.121 seconds.
+✔ Test "somePrism embed creates optional" passed after 0.121 seconds.
+✔ Test "identity extract returns same value" passed after 0.121 seconds.
+✔ Test "identity embed returns same value" passed after 0.121 seconds.
+✔ Test "A sendable prism as a prism embeds and extracts the same" passed after 0.120 seconds.
+✔ Test "The identity prism is a left and a right unit of composition" passed after 0.120 seconds.
+✔ Test "A composed lens gets and sets through both" passed after 0.120 seconds.
+✔ Test "A sendable lens as a lens gets and sets the same" passed after 0.120 seconds.
+✔ Test "The identity lens is a unit and composition of lenses is associative" passed after 0.120 seconds.
+✔ Test "Composition of prisms is associative" passed after 0.120 seconds.
+✔ Test "folds compose through borrowed focuses" passed after 0.120 seconds.
+✔ Test "a noncopyable source is visited without being consumed" passed after 0.120 seconds.
+✔ Test "a lens and an affine weaken to folds" passed after 0.120 seconds.
+✔ Test "a nonescapable focus is lent to the visitor" passed after 0.120 seconds.
+✔ Test "a composed fold reports a visit when any outer focus matches, not only the last" passed after 0.120 seconds.
+✔ Test "a prism weakens to a fold that agrees with its match" passed after 0.120 seconds.
+✔ Test "extract keeps the last focus visited" passed after 0.120 seconds.
+✔ Test "identity set ignores whole and returns part" passed after 0.120 seconds.
+✔ Test "modify preserves lens laws" passed after 0.120 seconds.
+✔ Test "SetSet law: second set wins" passed after 0.120 seconds.
+✔ Test "identity get returns same value" passed after 0.120 seconds.
+✔ Test "viewing after setting returns the new part" passed after 0.120 seconds.
+✔ Test "A composed prism embeds through both and extracts what it embedded, for values that cannot be copied" passed after 0.120 seconds.
+✔ Test "polymorphic lens changes focus and structure types" passed after 0.120 seconds.
+✔ Test "SetGet law: set with get value is identity" passed after 0.120 seconds.
+✔ Test "modify transforms focused value" passed after 0.120 seconds.
+✔ Test "set replaces value" passed after 0.120 seconds.
+✔ Test "setting the viewed part is identity" passed after 0.120 seconds.
+✔ Test "GetSet law: get after set returns the set value" passed after 0.120 seconds.
+✔ Test "get extracts value" passed after 0.120 seconds.
+✔ Test "an initializer accepts closures that break the optic laws" passed after 0.120 seconds.
+✔ Test "modify inout transforms in place" passed after 0.120 seconds.
+✔ Test "set preserves other fields" passed after 0.120 seconds.
+✔ Test "lens from iso satisfies GetSet law" passed after 0.120 seconds.
+✔ Test "composing two lenses set works correctly" passed after 0.120 seconds.
+✔ Test "later setting supersedes earlier setting" passed after 0.120 seconds.
+✔ Test "composing two lenses get works correctly" passed after 0.120 seconds.
+✔ Test "appending is equivalent to composing" passed after 0.120 seconds.
+✔ Suite Unit passed after 0.260 seconds.
+✔ Suite Unit passed after 0.260 seconds.
+✔ Suite Integration passed after 0.260 seconds.
+✔ Suite "Edge Case" passed after 0.260 seconds.
+✔ Suite Unit passed after 0.260 seconds.
+✔ Suite Integration passed after 0.260 seconds.
+✔ Suite "Edge Case" passed after 0.260 seconds.
+✔ Suite Integration passed after 0.260 seconds.
+✔ Suite Unit passed after 0.260 seconds.
+✔ Suite "Edge Case" passed after 0.260 seconds.
+✔ Suite Integration passed after 0.260 seconds.
+✔ Suite "Case Tests" passed after 0.261 seconds.
+✔ Test "Applying an isomorphism backward then forward restores each part value" passed after 0.257 seconds.
+✔ Test "Applying an isomorphism forward then backward restores each whole value" passed after 0.257 seconds.
+✔ Test "reversed swaps forward and backward" passed after 0.257 seconds.
+✔ Test "forward transforms Whole to Part" passed after 0.257 seconds.
+✔ Test "backward transforms Part to Whole" passed after 0.257 seconds.
+✔ Suite "Adapter Tests" passed after 0.261 seconds.
+✔ Suite "Sendable Tests" passed after 0.261 seconds.
+✔ Suite "Fold Tests" passed after 0.261 seconds.
+✔ Test "a fixed prism refuses a value that is unequal to itself" passed after 0.261 seconds.
+✔ Test "a traversal whose modify skips a focus stops the program" passed after 0.257 seconds.
+✔ Test "get returns one focus for each element" passed after 0.258 seconds.
+✔ Test "appending chains isos" passed after 0.258 seconds.
+✔ Test "Traversal construction preserves the source lens focus behavior" passed after 0.258 seconds.
+✔ Test "Traversal construction preserves the source affine focus behavior" passed after 0.259 seconds.
+✔ Test "composing chains two traversals" passed after 0.258 seconds.
+✔ Test "Composed traversals modify every word in nested arrays" passed after 0.258 seconds.
+✔ Test "appending chains traversals" passed after 0.258 seconds.
+✔ Test "each focuses on all array elements" passed after 0.258 seconds.
+✔ Test "Traversal construction preserves the source prism focus behavior" passed after 0.258 seconds.
+✔ Test "get extracts all focused values" passed after 0.258 seconds.
+✔ Test "identity focuses on the single whole value" passed after 0.258 seconds.
+✔ Test "set sets all focused values to the same value" passed after 0.258 seconds.
+✔ Test "isEmpty returns true when no focused elements" passed after 0.258 seconds.
+✔ Test "modify transforms all focused values" passed after 0.258 seconds.
+✔ Test "identity passes values through unchanged" passed after 0.258 seconds.
+✔ Test "modify applies transformation via iso" passed after 0.258 seconds.
+✔ Test "An isomorphism updates the original value through its transformed representation" passed after 0.258 seconds.
+✔ Test "Traversal construction preserves the source isomorphism focus behavior" passed after 0.258 seconds.
+✔ Test "composing chains two isos" passed after 0.258 seconds.
+✔ Test "extract optionally extracts Part from Whole" passed after 0.258 seconds.
+✔ Test "composing chains two affines" passed after 0.258 seconds.
+✔ Test "Affine construction preserves the source isomorphism focus behavior" passed after 0.258 seconds.
+✔ Test "set replaces Part in Whole when present" passed after 0.258 seconds.
+✔ Test "modify transforms the part if present" passed after 0.258 seconds.
+✔ Test "set returns Whole unchanged when absent" passed after 0.258 seconds.
+✔ Test "Extracting after setting a present affine focus returns the replacement" passed after 0.258 seconds.
+✔ Test "Composing a lens with a prism produces an affine focus" passed after 0.258 seconds.
+✔ Test "Composing a prism with a lens produces an affine focus" passed after 0.258 seconds.
+✔ Test "Affine construction preserves the source prism focus behavior" passed after 0.258 seconds.
+✔ Test "modify returns whole unchanged when absent" passed after 0.258 seconds.
+✔ Test "appending chains affines" passed after 0.258 seconds.
+✔ Test "identity focuses on the whole value" passed after 0.259 seconds.
+✔ Test "Affine construction preserves the source lens focus behavior" passed after 0.259 seconds.
+✔ Test "An affine traversal updates its present focus in place" passed after 0.259 seconds.
+✔ Test "isPresent returns true when extraction succeeds" passed after 0.259 seconds.
+✔ Test "Setting an absent affine focus preserves the whole value" passed after 0.259 seconds.
+✔ Test "A matching prism selects its switch case" passed after 0.258 seconds.
+✔ Test "composing chains two prisms" passed after 0.258 seconds.
+✔ Test "A prism updates its matching payload in place" passed after 0.258 seconds.
+✔ Test "Embedding a successfully extracted prism payload restores the whole" passed after 0.258 seconds.
+✔ Test "matches returns true when extraction succeeds" passed after 0.258 seconds.
+✔ Test "Prism construction preserves the source isomorphism focus behavior" passed after 0.258 seconds.
+✔ Test "modify transforms the part if present" passed after 0.258 seconds.
+✔ Test "appending chains prisms" passed after 0.258 seconds.
+✔ Test "extract optionally extracts Part from Whole" passed after 0.258 seconds.
+✔ Test "modify returns whole unchanged when extraction fails" passed after 0.258 seconds.
+✔ Test "Extracting an embedded prism payload restores the payload" passed after 0.258 seconds.
+✔ Test "embed constructs Whole from Part" passed after 0.258 seconds.
+✔ Test "identity passes values through unchanged" passed after 0.258 seconds.
+✔ Test "setter on multi-element array transforms each" passed after 0.257 seconds.
+✔ Test "setter on single-element behaves like singleton transform" passed after 0.257 seconds.
+✔ Test "setter on empty array is identity-shape" passed after 0.257 seconds.
+✔ Test "Setter composes with Setter via appending" passed after 0.257 seconds.
+✔ Test "Setter composes with Setter via operator" passed after 0.257 seconds.
+✔ Test "a Lens composes with a Setter once it is converted to one" passed after 0.258 seconds.
+✔ Test "over with inout mutates in place" passed after 0.257 seconds.
+✔ Test "set with inout mutates in place" passed after 0.257 seconds.
+✔ Test "set replaces focused part with constant" passed after 0.257 seconds.
+✔ Test "Setter constructed from Traversal applies to all elements" passed after 0.257 seconds.
+✔ Test "Setter constructed from Prism applies only when extract succeeds" passed after 0.257 seconds.
+✔ Test "composition law: sequential over equals composed transform" passed after 0.257 seconds.
+✔ Test "Setter constructed from Isomorphism preserves transformation" passed after 0.257 seconds.
+✔ Test "Setter constructed from Lens behaves equivalently" passed after 0.257 seconds.
+✔ Test "over applies transform to focused part" passed after 0.257 seconds.
+✔ Test "The identity setter applies its transformation to the whole value" passed after 0.257 seconds.
+✔ Test "identity law: over with id is identity" passed after 0.257 seconds.
+✔ Test "composing chains two lenses" passed after 0.257 seconds.
+✔ Test "identity passes values through unchanged" passed after 0.257 seconds.
+✔ Test "Lens construction preserves the source isomorphism focus behavior" passed after 0.257 seconds.
+✔ Test "A lens updates its focus in place and preserves other fields" passed after 0.257 seconds.
+✔ Test "set replaces Part in Whole" passed after 0.257 seconds.
+✔ Test "appending chains lenses" passed after 0.257 seconds.
+✔ Test "A second lens replacement supersedes the first replacement" passed after 0.257 seconds.
+✔ Test "modify transforms the focused part" passed after 0.257 seconds.
+✔ Test "get extracts Part from Whole" passed after 0.257 seconds.
+✔ Test "Reading a lens after replacement returns the new focus" passed after 0.257 seconds.
+✔ Test "Replacing a lens focus with its current value preserves the whole" passed after 0.257 seconds.
+✔ Suite Unit passed after 0.267 seconds.
+✔ Suite Unit passed after 0.267 seconds.
+✔ Suite Unit passed after 0.267 seconds.
+✔ Suite Unit passed after 0.267 seconds.
+✔ Suite "Edge Case" passed after 0.267 seconds.
+✔ Suite Integration passed after 0.267 seconds.
+✔ Suite Unit passed after 0.267 seconds.
+✔ Suite Unit passed after 0.267 seconds.
+✔ Suite "Traversal Tests" passed after 0.268 seconds.
+✔ Suite "Isomorphism Tests" passed after 0.268 seconds.
+✔ Suite "Affine Tests" passed after 0.268 seconds.
+✔ Suite "Prism Tests" passed after 0.268 seconds.
+✔ Suite "Setter Tests" passed after 0.269 seconds.
+✔ Suite "Lens Tests" passed after 0.269 seconds.
+✔ Test "Adapter failure axes and ownership compile exactly" passed after 7.880 seconds.
+✔ Test "relaxing either result position loses nonescapable inputs" passed after 8.140 seconds.
+✔ Suite Integration passed after 8.143 seconds.
+✔ Suite "Optic Tests" passed after 8.144 seconds.
+✔ Test run with 231 tests in 31 suites passed after 8.144 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Prism Tests" started.
+◇ Test "a single case with an uninhabited payload has a prism" started.
+◇ Test "existing properties take precedence over dynamic extraction" started.
+◇ Test "generic and nested enums retain dynamic member access" started.
+◇ Test "prism derivation does not opt into dynamic lookup or copyability" started.
+◇ Test "prism derivation diagnoses a non enum attachment" started.
+◇ Test "a single case matches and embeds" started.
+◇ Test "derivation respects an existing accessibility conformance" started.
+◇ Test "derived affine traversal transforms a generic family" started.
+◇ Test "prism derivation diagnoses a case named prisms" started.
+◇ Test "derived prism carries a noncopyable tuple payload" started.
+◇ Test "derived accessibility composes without opting into instance lookup" started.
+◇ Test "derived prisms embed extract and reject other cases" started.
+◇ Test "prism derivation adds accessibility and preserves explicit dynamic lookup" started.
+◇ Test "recursive, renamed and escaped enums derive prisms" started.
+◇ Test "a raw enum's raw-value prism comes from RawRepresentable" started.
+◇ Test "noncopyable derivation retains consuming extraction and accessibility" started.
+◇ Test "dynamic member key paths convert to extraction functions" started.
+◇ Test "derived affine traversal updates only its matching case" started.
+◇ Test "type changing prism distinguishes a generic reference from a member name" started.
+◇ Test "derived prism transforms a generic family" started.
+◇ Test "dynamic members extract matching cases and preserve their source" started.
+◇ Test "accessibility does not constrain a noncopyable generic payload" started.
+◇ Test "prism derivation diagnoses two cases of one name" started.
+◇ Test "prism match and embed obey partial round trip laws" started.
+◇ Test "an accessible enum reports its case and modifies the payload in place" started.
+◇ Test "prisms of a main-actor enum are reached from nonisolated code" started.
+◇ Suite Integration started.
+✔ Test "a single case with an uninhabited payload has a prism" passed after 0.025 seconds.
+✔ Test "existing properties take precedence over dynamic extraction" passed after 0.025 seconds.
+✔ Test "generic and nested enums retain dynamic member access" passed after 0.025 seconds.
+✔ Test "derivation respects an existing accessibility conformance" passed after 0.025 seconds.
+✔ Test "a single case matches and embeds" passed after 0.025 seconds.
+✔ Test "derived affine traversal transforms a generic family" passed after 0.025 seconds.
+✔ Test "prism derivation diagnoses a non enum attachment" passed after 0.025 seconds.
+✔ Test "derived prism carries a noncopyable tuple payload" passed after 0.025 seconds.
+✔ Test "derived accessibility composes without opting into instance lookup" passed after 0.025 seconds.
+✔ Test "derived prisms embed extract and reject other cases" passed after 0.025 seconds.
+✔ Test "prism derivation diagnoses a case named prisms" passed after 0.025 seconds.
+✔ Test "recursive, renamed and escaped enums derive prisms" passed after 0.025 seconds.
+✔ Test "a raw enum's raw-value prism comes from RawRepresentable" passed after 0.025 seconds.
+✔ Test "noncopyable derivation retains consuming extraction and accessibility" passed after 0.024 seconds.
+✔ Test "dynamic member key paths convert to extraction functions" passed after 0.024 seconds.
+✔ Test "derived affine traversal updates only its matching case" passed after 0.024 seconds.
+✔ Test "type changing prism distinguishes a generic reference from a member name" passed after 0.025 seconds.
+✔ Test "dynamic members extract matching cases and preserve their source" passed after 0.025 seconds.
+✔ Test "derived prism transforms a generic family" passed after 0.025 seconds.
+✔ Test "accessibility does not constrain a noncopyable generic payload" passed after 0.025 seconds.
+✔ Test "prism derivation diagnoses two cases of one name" passed after 0.025 seconds.
+✔ Test "an accessible enum reports its case and modifies the payload in place" passed after 0.025 seconds.
+✔ Test "prism match and embed obey partial round trip laws" passed after 0.025 seconds.
+✔ Test "prisms of a main-actor enum are reached from nonisolated code" passed after 0.025 seconds.
+◇ Test "public consumers preserve syntax access and ownership boundaries" started.
+✔ Test "prism derivation does not opt into dynamic lookup or copyability" passed after 0.033 seconds.
+✔ Test "prism derivation adds accessibility and preserves explicit dynamic lookup" passed after 0.046 seconds.
+✔ Test "public consumers preserve syntax access and ownership boundaries" passed after 2.306 seconds.
+✔ Suite Integration passed after 2.331 seconds.
+✔ Suite "Prism Tests" passed after 2.332 seconds.
+✔ Test run with 27 tests in 2 suites passed after 2.333 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Test "a wrapper without a wrapped value initializer keeps its lens" started.
+◇ Test "a type-changing lens needs no other member to mention the parameter" started.
+◇ Test "a type-changing lens needs a member whose type is the parameter or an array of it" started.
+◇ Test "a type-changing lens accepts a parameter constrained to Sendable and no other constraint" started.
+◇ Test "an isolated struct derives isolated lenses" started.
+◇ Test "a type-changing lens needs one generic parameter and no where clause" started.
+◇ Test "lens derivation diagnoses an inferred stored property type" started.
+◇ Test "lens derivation diagnoses initialized constant storage" started.
+◇ Test "derived lenses include stored instance properties only" started.
+◇ Test "public generic derivation exposes its type changing lens" started.
+◇ Test "a lens is no wider than the setter of its property" started.
+◇ Test "derived lens obeys get set and set set" started.
+◇ Test "derived lens transforms a generic family" started.
+◇ Test "lens derivation diagnoses a custom initializer" started.
+◇ Test "implicitly unwrapped and generic dependent members derive lenses" started.
+✔ Test "a wrapper without a wrapped value initializer keeps its lens" passed after 0.021 seconds.
+✔ Test "a type-changing lens accepts a parameter constrained to Sendable and no other constraint" passed after 0.021 seconds.
+✔ Test "a type-changing lens needs a member whose type is the parameter or an array of it" passed after 0.021 seconds.
+✔ Test "a type-changing lens needs no other member to mention the parameter" passed after 0.021 seconds.
+✔ Test "derived lenses include stored instance properties only" passed after 0.021 seconds.
+✔ Test "lens derivation diagnoses an inferred stored property type" passed after 0.021 seconds.
+✔ Test "public generic derivation exposes its type changing lens" passed after 0.021 seconds.
+✔ Test "lens derivation diagnoses initialized constant storage" passed after 0.021 seconds.
+✔ Test "derived lens obeys get set and set set" passed after 0.021 seconds.
+✔ Test "derived lens transforms a generic family" passed after 0.021 seconds.
+✔ Test "lens derivation diagnoses a custom initializer" passed after 0.021 seconds.
+✔ Test "implicitly unwrapped and generic dependent members derive lenses" passed after 0.021 seconds.
+✔ Test "an isolated struct derives isolated lenses" passed after 0.021 seconds.
+✔ Test "a lens is no wider than the setter of its property" passed after 0.024 seconds.
+✔ Test "a type-changing lens needs one generic parameter and no where clause" passed after 0.024 seconds.
+✔ Test run with 15 tests in 0 suites passed after 0.025 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Test "isomorphism derivation diagnoses an inferred stored property type" started.
+◇ Test "the memberwise isomorphism is no wider than the narrowest property" started.
+◇ Test "derived isomorphism transforms a generic family" started.
+◇ Test "derived isomorphism round trips both representations" started.
+◇ Test "derived isomorphism projects stored instance properties only" started.
+◇ Test "isomorphism derivation diagnoses a custom initializer" started.
+◇ Test "a type-changing isomorphism needs an unconstrained parameter that one property has exactly" started.
+◇ Test "empty, recursive and escaped structs derive isomorphisms" started.
+◇ Test "public generic derivation exposes its type changing projection" started.
+◇ Test "isomorphism derivation diagnoses initialized constant storage" started.
+✔ Test "derived isomorphism transforms a generic family" passed after 0.021 seconds.
+✔ Test "derived isomorphism round trips both representations" passed after 0.021 seconds.
+✔ Test "derived isomorphism projects stored instance properties only" passed after 0.021 seconds.
+✔ Test "isomorphism derivation diagnoses an inferred stored property type" passed after 0.021 seconds.
+✔ Test "empty, recursive and escaped structs derive isomorphisms" passed after 0.021 seconds.
+✔ Test "isomorphism derivation diagnoses a custom initializer" passed after 0.021 seconds.
+✔ Test "isomorphism derivation diagnoses initialized constant storage" passed after 0.021 seconds.
+✔ Test "public generic derivation exposes its type changing projection" passed after 0.021 seconds.
+✔ Test "the memberwise isomorphism is no wider than the narrowest property" passed after 0.022 seconds.
+✔ Test "a type-changing isomorphism needs an unconstrained parameter that one property has exactly" passed after 0.033 seconds.
+✔ Test run with 10 tests in 0 suites passed after 0.034 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Test "derived folds visit their own case and reject the others" started.
+◇ Test "fold derivation diagnoses two cases of one name" started.
+◇ Test "derived fold lends a noncopyable payload without consuming its source" started.
+◇ Test "fold derivation diagnoses a non enum attachment" started.
+✔ Test "derived fold lends a noncopyable payload without consuming its source" passed after 0.001 seconds.
+✔ Test "derived folds visit their own case and reject the others" passed after 0.001 seconds.
+✔ Test "fold derivation diagnoses a non enum attachment" passed after 0.019 seconds.
+✔ Test "fold derivation diagnoses two cases of one name" passed after 0.020 seconds.
+✔ Test run with 4 tests in 0 suites passed after 0.021 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Test "derived fields are numbered in declaration order" started.
+◇ Test "field derivation gives members inside #if a separate position space" started.
+◇ Test "a struct isolated to a global actor derives fields with the same isolation" started.
+◇ Test "field derivation numbers stored variables and skips what is not stored" started.
+◇ Test "a constant keeps its position and a computed or static property takes none" started.
+◇ Test "escaped and attributed properties are fields" started.
+◇ Test "a generic struct derives a field for its parameter" started.
+◇ Test "a change through a field runs the property's observers once" started.
+◇ Test "derived fields compose across types" started.
+◇ Test "field derivation diagnoses a pattern that binds several names" started.
+◇ Test "a derived field needs no written type and changes its property in place" started.
+◇ Test "a property with an attribute gets no field and keeps its position" started.
+◇ Test "a lazy property takes no position" started.
+◇ Test "generic code takes a part as a function of the namespace" started.
+◇ Test "field derivation diagnoses a noncopyable struct" started.
+◇ Test "a public struct derives public fields" started.
+◇ Test "a key path to a stored variable names the same field as the namespace" started.
+◇ Test "field derivation diagnoses a declaration that is not a struct" started.
+◇ Test "a derived field's lens sets through a copy" started.
+◇ Test "a key path to a stored variable gives the variable's name" started.
+✔ Test "derived fields are numbered in declaration order" passed after 0.022 seconds.
+✔ Test "a constant keeps its position and a computed or static property takes none" passed after 0.022 seconds.
+✔ Test "escaped and attributed properties are fields" passed after 0.022 seconds.
+✔ Test "a generic struct derives a field for its parameter" passed after 0.022 seconds.
+✔ Test "a change through a field runs the property's observers once" passed after 0.022 seconds.
+✔ Test "derived fields compose across types" passed after 0.022 seconds.
+✔ Test "field derivation diagnoses a pattern that binds several names" passed after 0.022 seconds.
+✔ Test "a derived field needs no written type and changes its property in place" passed after 0.022 seconds.
+✔ Test "a property with an attribute gets no field and keeps its position" passed after 0.022 seconds.
+✔ Test "a lazy property takes no position" passed after 0.022 seconds.
+✔ Test "generic code takes a part as a function of the namespace" passed after 0.022 seconds.
+✔ Test "field derivation diagnoses a noncopyable struct" passed after 0.022 seconds.
+✔ Test "a public struct derives public fields" passed after 0.022 seconds.
+✔ Test "a key path to a stored variable names the same field as the namespace" passed after 0.022 seconds.
+✔ Test "field derivation diagnoses a declaration that is not a struct" passed after 0.022 seconds.
+✔ Test "a derived field's lens sets through a copy" passed after 0.022 seconds.
+✔ Test "a key path to a stored variable gives the variable's name" passed after 0.022 seconds.
+✔ Test "a struct isolated to a global actor derives fields with the same isolation" passed after 0.022 seconds.
+✔ Test "field derivation numbers stored variables and skips what is not stored" passed after 0.049 seconds.
+✔ Test "field derivation gives members inside #if a separate position space" passed after 0.126 seconds.
+✔ Test run with 20 tests in 0 suites passed after 0.126 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Test "a case without a payload focuses Void and a payload of several values keeps its labels" started.
+◇ Test "a derived case pairs its prism with its fold" started.
+◇ Test "a derived case lends a noncopyable payload and embeds one" started.
+◇ Test "cases inside conditional compilation blocks have prisms folds and cases" started.
+◇ Test "an isolated enum derives cases" started.
+◇ Test "case derivation diagnoses a missing prisms derivation" started.
+✔ Test "a case without a payload focuses Void and a payload of several values keeps its labels" passed after 0.001 seconds.
+✔ Test "a derived case lends a noncopyable payload and embeds one" passed after 0.001 seconds.
+✔ Test "a derived case pairs its prism with its fold" passed after 0.001 seconds.
+✔ Test "cases inside conditional compilation blocks have prisms folds and cases" passed after 0.001 seconds.
+✔ Test "an isolated enum derives cases" passed after 0.001 seconds.
+✔ Test "case derivation diagnoses a missing prisms derivation" passed after 0.022 seconds.
+✔ Test run with 6 tests in 0 suites passed after 0.022 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Test "lens and isomorphism laws transport the chosen algebra" started.
+◇ Test "prism and affine rebuild preserve cases" started.
+◇ Test "traversal identity composition and reconstruction arity" started.
+◇ Test "sum units and associativity round trip both directions" started.
+◇ Test "named isomorphisms reuse existing products and sums" started.
+◇ Test "the unit and zero isomorphisms of two empty sides have one name each" started.
+◇ Test "transporting gives a lawful monoid only through a lawful isomorphism" started.
+✔ Test "lens and isomorphism laws transport the chosen algebra" passed after 0.001 seconds.
+✔ Test "prism and affine rebuild preserve cases" passed after 0.001 seconds.
+✔ Test "named isomorphisms reuse existing products and sums" passed after 0.001 seconds.
+✔ Test "traversal identity composition and reconstruction arity" passed after 0.001 seconds.
+✔ Test "the unit and zero isomorphisms of two empty sides have one name each" passed after 0.001 seconds.
+✔ Test "sum units and associativity round trip both directions" passed after 0.001 seconds.
+✔ Test "transporting gives a lawful monoid only through a lawful isomorphism" passed after 0.001 seconds.
+✔ Test run with 7 tests in 0 suites passed after 0.001 seconds.
