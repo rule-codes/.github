@@ -1013,6 +1013,7 @@ jobs:
     outputs:
       reason: ${{ steps.measured.outputs.reason }}
       differences: ${{ steps.remember.outputs.differences }}
+      machine: ${{ steps.settle.outputs.machine }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
     permissions:
@@ -1050,6 +1051,12 @@ jobs:
       - name: Judge whether the sweep measured
         id: measured
         run: tool/rule codes sweep judge --check "${{ inputs.platform }}" --work work --measured
+      # A test that failed and passed on the same content is unstable: its repository is red until its content, or that
+      # beneath it, changes, whatever a later run finds (rule-codes/Issues#119). The branch sweeps keeps in attempts/
+      # what each repository did under its last key. A run at a baseline keeps nothing.
+      - name: Hold the results against the runs before
+        id: settle
+        run: tool/rule codes sweep settle --work work --sweeps work/sweeps --platform "${{ inputs.platform }}" ${{ inputs.at != '' && '--aside' || '' }}
       - uses: ./.github/actions/census
         with:
           sha: ${{ needs.heads.outputs.census }}
@@ -1119,6 +1126,10 @@ jobs:
           CONTROL: ${{ needs.control.result }}
           REASON: ${{ needs.control.outputs.reason || needs.record.outputs.reason }}
           MEASURED: ${{ (needs.control.result == 'success' || needs.plan.outputs.idle == 'true') && needs.record.result == 'success' }}
+          # The machine or the network failed a repository three times in a row: an issue of its own, so that it neither
+          # hides nor closes the check's.
+          RECORDED: ${{ needs.record.result }}
+          MACHINE: ${{ needs.record.outputs.machine }}
           ALLOCATIONS: ${{ needs.control.outputs.allocations }}
           CHECKS: ${{ inputs.checks }}
         run: |
@@ -1131,4 +1142,9 @@ jobs:
             if [ -n "$REASON" ] || [ -z "$ALLOCATIONS" ]; then alarm --check "$PLATFORM" --reason "${REASON:-the package that must fail was not measured}"; fi
           elif [ -n "$REASON" ]; then
             alarm --check "$PLATFORM" --reason "$REASON"
+          fi
+          if [ -n "$MACHINE" ]; then
+            alarm --check "$PLATFORM" --machine --reason "$MACHINE"
+          elif [ "$RECORDED" = success ]; then
+            alarm --check "$PLATFORM" --machine --measured
           fi
