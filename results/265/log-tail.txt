@@ -1,0 +1,399 @@
+✔ Test "createIntermediates is independent of Options" passed after 0.431 seconds.
+✔ Test "createIntermediates creates multiple levels of directories" passed after 0.430 seconds.
+✔ Test "a string written on a pool is at the path" passed after 0.460 seconds.
+✔ Test "createIntermediates allows subsequent file creation in same directory" passed after 0.430 seconds.
+✔ Test "extendedAttributes preservation carries the replaced file's attributes" passed after 0.430 seconds.
+✔ Test "Write empty file" passed after 0.430 seconds.
+✔ Test "Async write and read back" passed after 0.430 seconds.
+✔ Test "Replace with explicit replaceExisting strategy" passed after 0.430 seconds.
+✔ Test "Invalid path - contains control characters" passed after 0.430 seconds.
+✔ Test "NoClobber allows writing to new file" passed after 0.430 seconds.
+✔ Test "Invalid path - empty" passed after 0.430 seconds.
+✔ Test "Write binary data" passed after 0.430 seconds.
+✔ Test "NoClobber strategy prevents overwrite" passed after 0.430 seconds.
+✔ Test "Write large file" passed after 0.430 seconds.
+✔ Test "Replace existing file (default strategy)" passed after 0.430 seconds.
+✔ Test "Async write with options" passed after 0.430 seconds.
+✔ Test "Write and read back bytes" passed after 0.430 seconds.
+✔ Suite "File.System.Write.Streaming.Direct.Options Tests" passed after 0.484 seconds.
+✔ Test "isDirectoryNotEmpty semantic accessor" passed after 0.430 seconds.
+✔ Test "isNotFound semantic accessor" passed after 0.430 seconds.
+✔ Test "A free write takes the first free numbered name and replaces nothing" passed after 0.430 seconds.
+✔ Test "Delete directory with options variant" passed after 0.430 seconds.
+✔ Test "Delete non-empty directory without recursive throws" passed after 0.430 seconds.
+✔ Test "Delete existing file" passed after 0.430 seconds.
+✔ Test "Delete file variant" passed after 0.430 seconds.
+✔ Test "Delete non-empty directory with recursive option" passed after 0.430 seconds.
+✔ Test "Recursive delete of tree containing symlinks removes links not targets" passed after 0.430 seconds.
+✔ Test "Delete symlink to directory without recursive also leaves target intact" passed after 0.430 seconds.
+✔ Test "Delete dangling symlink succeeds" passed after 0.430 seconds.
+✔ Test "Delete empty directory" passed after 0.430 seconds.
+✔ Test "Delete non-existing file throws pathNotFound" passed after 0.429 seconds.
+✔ Suite "File.System.Write.Atomic.Commit Tests" passed after 0.484 seconds.
+✔ Test "Delete symlink to directory leaves target contents intact" passed after 0.430 seconds.
+✔ Suite "File.System.Write.Atomic.Error Tests" passed after 0.484 seconds.
+✔ Test "Set permissions of non-existent file throws error with isNotFound" passed after 0.428 seconds.
+✔ Test "Walk iterate infers Never" passed after 0.427 seconds.
+✔ Suite "File.Path.Temporary Tests" passed after 0.485 seconds.
+✔ Test "Contents iterate infers Never" passed after 0.427 seconds.
+✔ Test "Get permissions of non-existent file throws error with isNotFound" passed after 0.427 seconds.
+✔ Test "Read full infers Never" passed after 0.427 seconds.
+✔ Test "Permissions roundtrip" passed after 0.427 seconds.
+✔ Test "Contents list surfaces the directory error" passed after 0.427 seconds.
+✔ Test "Contents iterate propagates the closure error" passed after 0.427 seconds.
+✔ Test "Get permissions of file" passed after 0.427 seconds.
+✔ Test "Set permissions of file" passed after 0.427 seconds.
+✔ Test "throwing body in nested directory stops the entire walk, not just its level" passed after 0.427 seconds.
+✔ Test "Walk iterate propagates the closure error" passed after 0.427 seconds.
+✔ Test "break at depth 1 stops the entire walk, not just its level" passed after 0.427 seconds.
+✔ Test "Walk filters keep their concrete error type" passed after 0.427 seconds.
+✔ Test "Walk surfaces the traversal error" passed after 0.427 seconds.
+✔ Test "skip on a file is the same as continue" passed after 0.427 seconds.
+✔ Test "Read full propagates the closure error" passed after 0.427 seconds.
+✔ Test "walk returns entries for non-empty directory" passed after 0.427 seconds.
+✔ Test "walk on file throws notADirectory" passed after 0.427 seconds.
+✔ Test "Options.depth limits recursion" passed after 0.427 seconds.
+✔ Test "skip leaves a subdirectory out and the walk goes on" passed after 0.427 seconds.
+✔ Test "walk recurses into subdirectories" passed after 0.427 seconds.
+✔ Test "walk empty directory returns empty array" passed after 0.427 seconds.
+✔ Test "Options.includeHidden filters hidden files" passed after 0.427 seconds.
+✔ Test "Create directory with options variant" passed after 0.427 seconds.
+✔ Test "Create directory variant" passed after 0.427 seconds.
+✔ Test "Create directory at path" passed after 0.427 seconds.
+✔ Test "Create directory throws if parent doesn't exist" passed after 0.427 seconds.
+✔ Test "Create directory with createIntermediates" passed after 0.427 seconds.
+✔ Test "Create directory throws if already exists" passed after 0.427 seconds.
+✔ Test "Create directory without createIntermediates fails for nested path" passed after 0.427 seconds.
+✔ Test "close is idempotent" passed after 0.426 seconds.
+✔ Test "Create directory with custom permissions" passed after 0.427 seconds.
+✔ Test "open on valid directory succeeds" passed after 0.426 seconds.
+✔ Suite "File.System.Write.Atomic.Commit.Phase Tests" passed after 0.485 seconds.
+✔ Test "next returns nil for empty directory" passed after 0.426 seconds.
+✔ Test "iterator skips . and .. entries" passed after 0.426 seconds.
+✔ Test "next returns entries for non-empty directory" passed after 0.427 seconds.
+✔ Test "open on non-existent directory throws pathNotFound" passed after 0.426 seconds.
+✔ Suite "File.Directory.Walk.Undecodable Tests" passed after 0.485 seconds.
+✔ Test "open on file throws notADirectory" passed after 0.426 seconds.
+✔ Suite "File.System.Create Tests" passed after 0.485 seconds.
+✔ Test "The whole file reads as its bytes, and a missing one fails as not found" passed after 0.425 seconds.
+✔ Test "Read binary data" passed after 0.425 seconds.
+✔ Test "Read directory throws isDirectory" passed after 0.425 seconds.
+✔ Test "Read non-existing file throws pathNotFound" passed after 0.425 seconds.
+✔ Test "Read file with text content" passed after 0.425 seconds.
+✔ Test "Async read empty file" passed after 0.425 seconds.
+✔ Test "Read empty file" passed after 0.425 seconds.
+✔ Test "Read larger file" passed after 0.425 seconds.
+✔ Test "Read file with various byte values" passed after 0.425 seconds.
+✔ Test "Read small file" passed after 0.425 seconds.
+✔ Test "Async read file" passed after 0.425 seconds.
+✔ Test "Throwing-body read where body throws surfaces as Either right" passed after 0.425 seconds.
+✔ Test "Throwing-body read returning nil preserves the Optional injection" passed after 0.425 seconds.
+✔ Test "Read target of symlink to directory" passed after 0.425 seconds.
+✔ Test "Read target of symlink to file" passed after 0.425 seconds.
+✔ Test "Read target of directory throws error with isNotASymlink" passed after 0.425 seconds.
+✔ Test "Read target of regular file throws error with isNotASymlink" passed after 0.425 seconds.
+✔ Test "Read target of relative symlink" passed after 0.425 seconds.
+✔ Test "Read target of non-existent path throws error with isNotFound" passed after 0.425 seconds.
+✔ Suite "File.System.Write.Streaming.Direct.Strategy Tests" passed after 0.485 seconds.
+✔ Suite "File.System.Write.Atomic.Options Tests" passed after 0.485 seconds.
+✔ Suite "File.System.Write.Streaming.Atomic.Options Tests" passed after 0.485 seconds.
+✔ Suite "File.System.Write Tests" passed after 0.485 seconds.
+✔ Suite "Path Tests" passed after 0.485 seconds.
+✔ Test "Read directory reports isDirectory, not an open failure" passed after 0.425 seconds.
+✔ Suite "File.System.Write.Atomic.Strategy Tests" passed after 0.485 seconds.
+✔ Suite "File.System.Read Tests" passed after 0.485 seconds.
+✔ Test "Read target of dangling symlink" passed after 0.425 seconds.
+✔ Test "Async non-throwing closure infers Never" passed after 0.446 seconds.
+✔ Test "advance shortWrite carries the written and expected byte counts" passed after 0.421 seconds.
+✔ Test "advance accumulates progress when a syscall reports bytes written" passed after 0.421 seconds.
+✔ Test "advance throws shortWrite when a syscall reports zero progress" passed after 0.421 seconds.
+✔ Test "Append empty data" passed after 0.421 seconds.
+✔ Test "Append creates file if not exists" passed after 0.421 seconds.
+✔ Test "Multiple appends" passed after 0.421 seconds.
+✔ Test "Append to empty file" passed after 0.421 seconds.
+✔ Test "Append creates a new file with the permissions asked for" passed after 0.421 seconds.
+✔ Test "Append large data" passed after 0.421 seconds.
+✔ Test "Append to directory throws error" passed after 0.421 seconds.
+✔ Test "Append leaves an existing file's permissions as they are" passed after 0.421 seconds.
+✔ Test "Append to existing file" passed after 0.422 seconds.
+✔ Test "Reading answered by a value touches no file" passed after 0.420 seconds.
+✔ Test "in an async context the synchronous create and delete keep their meaning" passed after 0.422 seconds.
+✔ Test "Reading and writing answered by the file system give what the file system holds" passed after 0.421 seconds.
+✔ Suite "File.System.Write.Durability Tests" passed after 0.490 seconds.
+✔ Suite Test passed after 0.490 seconds.
+✔ Suite Test passed after 0.490 seconds.
+✔ Test "after an atomic write the watch goes on with the new file" passed after 0.484 seconds.
+✔ Suite "File.System.Copy.recursive" passed after 0.490 seconds.
+✔ Test "Error is Sendable" passed after 0.467 seconds.
+✔ Suite "File Read Overload Resolution" passed after 0.489 seconds.
+✔ Suite "Edge Case" passed after 0.489 seconds.
+✔ Suite Test passed after 0.490 seconds.
+✔ Test "open → stat → close via blocking strategy" passed after 0.452 seconds.
+✔ Test "default() chain returns a working IO on the host" passed after 0.452 seconds.
+✔ Suite Unit passed after 0.490 seconds.
+✔ Test "Match with multiple include patterns" passed after 0.358 seconds.
+✔ Test "Match.isDirectory returns true for directories" passed after 0.359 seconds.
+✔ Test "Match with exclusion pattern" passed after 0.358 seconds.
+✔ Test "Match literal pattern" passed after 0.359 seconds.
+✔ Test "Dotfiles always policy includes hidden files" passed after 0.358 seconds.
+✔ Test "Glob namespace is accessible via directory.glob" passed after 0.358 seconds.
+✔ Test "files() recursive finds all swift files" passed after 0.358 seconds.
+✔ Test "Match with multiple exclude patterns" passed after 0.358 seconds.
+✔ Test "Match double star finds all md files" passed after 0.359 seconds.
+✔ Test "Match question mark wildcard" passed after 0.359 seconds.
+✔ Test "Match double star recursive" passed after 0.359 seconds.
+✔ Test "Match returns empty for no matches" passed after 0.359 seconds.
+✔ Test "Match with path segments" passed after 0.359 seconds.
+✔ Test "files() returns only files" passed after 0.359 seconds.
+✔ Test "Match.isFile returns true for files" passed after 0.359 seconds.
+✔ Test "Deterministic ordering sorts results" passed after 0.359 seconds.
+✔ Test "directories() returns only directories" passed after 0.359 seconds.
+✔ Test "directories() recursive finds all subdirectories" passed after 0.359 seconds.
+✔ Test "Match simple wildcard pattern" passed after 0.359 seconds.
+✔ Test "Dotfiles explicit policy excludes hidden files" passed after 0.359 seconds.
+✔ Test "Match empty pattern" passed after 0.359 seconds.
+✔ Test "Match.path returns absolute path" passed after 0.359 seconds.
+✔ Test "Match pattern with only star" passed after 0.359 seconds.
+✔ Test "Match Equatable conformance" passed after 0.359 seconds.
+✔ Test "Match Hashable conformance" passed after 0.359 seconds.
+✔ Test "the descriptor limit a watch counts against is readable through Kernel" passed after 0.359 seconds.
+✔ Test "Decode.Error is Sendable" passed after 0.450 seconds.
+✔ Suite Unit passed after 0.491 seconds.
+✔ Suite Integration passed after 0.491 seconds.
+✔ Suite Unit passed after 0.491 seconds.
+✔ Suite "Edge Case" passed after 0.491 seconds.
+✔ Suite Unit passed after 0.491 seconds.
+✔ Suite Unit passed after 0.491 seconds.
+✔ Suite Unit passed after 0.490 seconds.
+✔ Suite Unit passed after 0.490 seconds.
+✔ Test "Ownership is sendable" passed after 0.447 seconds.
+✔ Suite "Edge Case" passed after 0.490 seconds.
+✔ Suite "Edge Case" passed after 0.490 seconds.
+✔ Suite Integration passed after 0.490 seconds.
+✔ Suite "File.Stat Tests" passed after 0.495 seconds.
+✔ Suite Unit passed after 0.490 seconds.
+✔ Suite Unit passed after 0.490 seconds.
+✔ Suite "Edge Case" passed after 0.490 seconds.
+✔ Suite Unit passed after 0.490 seconds.
+✔ Suite "File.Read Tests" passed after 0.495 seconds.
+✔ Test "Policy is Sendable" passed after 0.442 seconds.
+✔ Suite Unit passed after 0.489 seconds.
+✔ Suite Unit passed after 0.490 seconds.
+✔ Suite Unit passed after 0.489 seconds.
+✔ Test "Racing noClobber writers never overwrite the destination" passed after 0.441 seconds.
+✔ Suite Test passed after 0.493 seconds.
+✔ Suite Unit passed after 0.488 seconds.
+✔ Suite Unit passed after 0.489 seconds.
+✔ Suite "Edge Case" passed after 0.488 seconds.
+✔ Test "Info is sendable" passed after 0.440 seconds.
+✔ Test "FileType is sendable" passed after 0.440 seconds.
+✔ Suite Unit passed after 0.488 seconds.
+✔ Suite "File.System.Copy.Recursive Tests" passed after 0.495 seconds.
+✔ Suite "Non Throwing Closure" passed after 0.488 seconds.
+✔ Test "Permissions is Sendable" passed after 0.438 seconds.
+✔ Test "Error is Sendable" passed after 0.438 seconds.
+✔ Suite "Never Elimination" passed after 0.488 seconds.
+✔ Suite "Throwing Closure" passed after 0.488 seconds.
+✔ Test "Policy can be passed across actor boundaries" passed after 0.443 seconds.
+✔ Suite "Edge Case" passed after 0.488 seconds.
+✔ Suite Unit passed after 0.487 seconds.
+✔ Test "Error is Sendable" passed after 0.437 seconds.
+✔ Suite Unit passed after 0.487 seconds.
+✔ Suite "Edge Case" passed after 0.487 seconds.
+✔ Suite Unit passed after 0.487 seconds.
+✔ Test "Entry is Sendable" passed after 0.435 seconds.
+✔ Suite Unit passed after 0.487 seconds.
+✔ Test "Context is Sendable" passed after 0.432 seconds.
+✔ Suite "File.Read Overload Resolution Tests" passed after 0.495 seconds.
+✔ Test "File.Name is Sendable" passed after 0.431 seconds.
+✔ Suite Unit passed after 0.487 seconds.
+✔ Suite "Edge Case" passed after 0.485 seconds.
+✔ Test "write → stat via blocking strategy" passed after 0.455 seconds.
+✔ Suite Write passed after 0.495 seconds.
+✔ Suite Unit passed after 0.485 seconds.
+✔ Test "a file that does not exist yet is reported when it is created" passed after 0.489 seconds.
+✔ Test "cancellation ends the sequence and closes every descriptor" passed after 0.489 seconds.
+✔ Test "a created file has the permissions asked, less the mask" with 1 test case passed after 0.487 seconds.
+✔ Suite Test passed after 0.495 seconds.
+✔ Suite Test passed after 0.486 seconds.
+✔ Suite Test passed after 0.496 seconds.
+✔ Suite Test passed after 0.496 seconds.
+✔ Suite Test passed after 0.496 seconds.
+✔ Suite Test passed after 0.495 seconds.
+✔ Suite Test passed after 0.495 seconds.
+✔ Suite Test passed after 0.495 seconds.
+✔ Suite Test passed after 0.495 seconds.
+✔ Suite Test passed after 0.496 seconds.
+✔ Suite Test passed after 0.496 seconds.
+✔ Suite Test passed after 0.495 seconds.
+✔ Suite "File.Usage Tests" passed after 0.497 seconds.
+✔ Suite Test passed after 0.496 seconds.
+✔ Suite Test passed after 0.495 seconds.
+✔ Suite "Free Test" passed after 0.495 seconds.
+✔ Suite Test passed after 0.495 seconds.
+✔ Suite Test passed after 0.495 seconds.
+✔ Suite "Overload Resolution" passed after 0.495 seconds.
+✔ Suite Test passed after 0.495 seconds.
+✔ Suite "Bytes Test" passed after 0.495 seconds.
+✔ Suite Test passed after 0.495 seconds.
+✔ Suite Test passed after 0.495 seconds.
+✔ Suite "File.System.IO — smoke tests" passed after 0.495 seconds.
+✔ Suite Test passed after 0.495 seconds.
+✔ Suite Unit passed after 0.456 seconds.
+✔ Suite "File.System Tests" passed after 0.498 seconds.
+✔ Suite "Edge Case" passed after 0.456 seconds.
+✔ Suite Reading passed after 0.495 seconds.
+✔ Test "the thread pool forms create and delete on the pool they are given" passed after 0.431 seconds.
+✔ Suite Unit passed after 0.494 seconds.
+✔ Suite "File.System.Write.Streaming Tests" passed after 0.498 seconds.
+✔ Suite "File.System.Canonical Tests" passed after 0.498 seconds.
+✔ Suite "File.Directory.Contents Tests" passed after 0.498 seconds.
+✔ Suite "File.Descriptor Tests" passed after 0.498 seconds.
+✔ Suite "File.System.Metadata.Attributes Tests" passed after 0.498 seconds.
+✔ Suite Unit passed after 0.494 seconds.
+✔ Suite "File.System.Move Tests" passed after 0.498 seconds.
+✔ Suite "File.System.Write.Streaming.Commit.Policy Tests" passed after 0.498 seconds.
+✔ Suite "File.Handle Tests" passed after 0.498 seconds.
+✔ Suite Unit passed after 0.492 seconds.
+✔ Suite "File.System.Stat Tests" passed after 0.498 seconds.
+✔ Suite "File.System.Link.Symbolic Tests" passed after 0.498 seconds.
+✔ Suite Integration passed after 0.492 seconds.
+✔ Suite "File.System.Link.Hard Tests" passed after 0.498 seconds.
+✔ Suite "File.System.Delete Tests" passed after 0.498 seconds.
+✔ Suite Unit passed after 0.491 seconds.
+✔ Suite "Path.Error Tests" passed after 0.498 seconds.
+✔ Suite Unit passed after 0.491 seconds.
+✔ Suite "File.System.Create.Directory Tests" passed after 0.498 seconds.
+✔ Suite "Overload Resolution Tests" passed after 0.498 seconds.
+✔ Suite Unit passed after 0.491 seconds.
+✔ Suite "File.Directory.Iterator Tests" passed after 0.498 seconds.
+✔ Suite "Edge Case" passed after 0.490 seconds.
+✔ Suite "File.System.Read.Full Tests" passed after 0.498 seconds.
+✔ Suite Unit passed after 0.488 seconds.
+✔ Suite Unit passed after 0.488 seconds.
+✔ Suite "File.System.Link.Read.Target Tests" passed after 0.498 seconds.
+✔ Suite "File.System.IO Tests" passed after 0.498 seconds.
+✔ Suite "File.System.Write.Append Tests" passed after 0.498 seconds.
+✔ Suite Test passed after 0.488 seconds.
+✔ Suite System passed after 0.498 seconds.
+✔ Test "passing the limit throws" passed after 0.364 seconds.
+✔ Suite Test passed after 0.498 seconds.
+✔ Test "iteration first yields every watched directory and leaves out hidden and descended-against ones" passed after 0.363 seconds.
+✔ Suite Test passed after 0.498 seconds.
+✔ Suite Test passed after 0.497 seconds.
+✔ Suite Test passed after 0.497 seconds.
+✔ Suite Test passed after 0.497 seconds.
+✔ Suite Test passed after 0.497 seconds.
+✔ Suite Test passed after 0.497 seconds.
+✔ Suite Test passed after 0.496 seconds.
+✔ Suite Test passed after 0.496 seconds.
+✔ Suite Test passed after 0.497 seconds.
+✔ Test "a rename and a deletion are reported" passed after 0.492 seconds.
+✔ Suite Glob passed after 0.497 seconds.
+✔ Suite File passed after 0.500 seconds.
+✔ Suite Test passed after 0.489 seconds.
+✔ Suite "File.Name.Decode.Error Tests" passed after 0.500 seconds.
+✔ Suite "File.System.Metadata.Ownership Tests" passed after 0.500 seconds.
+✔ Suite "File.Directory.Walk.Undecodable.Policy Tests" passed after 0.499 seconds.
+✔ Test "a sibling of the file is not reported" passed after 0.492 seconds.
+✔ Suite "File.System.Metadata.Info Tests" passed after 0.499 seconds.
+✔ Suite "File.System.Write.Atomic Tests" passed after 0.499 seconds.
+✔ Suite "File.System.Metadata.Permissions Tests" passed after 0.499 seconds.
+✔ Suite "File.Directory.Entry Tests" passed after 0.499 seconds.
+✔ Suite "File.Directory.Walk.Undecodable.Context Tests" passed after 0.499 seconds.
+✔ Suite "File.Name Tests" passed after 0.499 seconds.
+✔ Suite "File.Directory.Walk Tests" passed after 0.500 seconds.
+✔ Suite Create passed after 0.498 seconds.
+✔ Test "an unreadable subfolder is left out and the watch goes on" passed after 0.366 seconds.
+✔ Test "removing the watched directory throws" passed after 0.366 seconds.
+✔ Test "a file created in a nested subfolder reports that subfolder" passed after 0.366 seconds.
+✔ Test "truncate empties a file and append writes at its end" with 1 test case passed after 0.492 seconds.
+✔ Suite "IO where Capabilities is File.System.IO.Capabilities Tests" passed after 0.501 seconds.
+✔ Test "a cancelled next closes every descriptor while the iterator lives on" passed after 0.366 seconds.
+✔ Test "cancelling the consuming task closes every descriptor" passed after 0.367 seconds.
+✔ Test "a new subfolder is watched and a file in it is reported" passed after 0.368 seconds.
+✔ Test "a removed subfolder is dropped and its parent reported" passed after 0.368 seconds.
+✔ Suite Unit passed after 0.461 seconds.
+✔ Test "a subfolder renamed within the tree is watched under its new name" passed after 0.369 seconds.
+✔ Suite "Edge Case" passed after 0.462 seconds.
+✔ Test "Large file copy uses clone on APFS" passed after 0.613 seconds.
+✔ Suite "Edge Case" passed after 0.660 seconds.
+✔ Suite Test passed after 0.665 seconds.
+✔ Suite "File.System.Copy Tests" passed after 0.667 seconds.
+✔ Test "latency gives one element for a burst of writes" passed after 0.785 seconds.
+✔ Suite "File.Watch Tests" passed after 0.793 seconds.
+✔ Test "latency reports a burst of changes in a directory once" passed after 1.603 seconds.
+✔ Suite Integration passed after 1.697 seconds.
+✔ Suite Test passed after 1.728 seconds.
+✔ Suite Watch passed after 1.736 seconds.
+✔ Suite Directory passed after 1.738 seconds.
+✔ Suite File passed after 1.740 seconds.
+✔ Test run with 933 tests in 378 suites passed after 1.741 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite File started.
+◇ Suite File started.
+◇ Suite Bookmark started.
+◇ Suite Ubiquitous started.
+◇ Suite System started.
+◇ Suite Test started.
+◇ Suite Test started.
+◇ Suite Trash started.
+◇ Suite Unit started.
+◇ Suite Status started.
+◇ Suite Test started.
+◇ Suite Unit started.
+◇ Suite Unit started.
+◇ Suite Test started.
+◇ Test "a container that is not the app's is not given" started.
+◇ Test "a file outside iCloud has no conflict, and settling it writes nothing" started.
+◇ Test "a coordinated move to a taken name takes the first free numbered name and replaces nothing" started.
+◇ Suite Unit started.
+◇ Suite Integration started.
+◇ Test "a plain file outside iCloud is local, and downloading it returns at once" started.
+◇ Suite "Edge Case" started.
+◇ Test "trashing a missing file fails as missing" started.
+◇ Test "a resolved folder is bookmarked again, and its scope opens and closes under a key" started.
+◇ Test "a folder's bookmark resolves to the folder, not stale" started.
+◇ Test "a file moves to the trash with its bytes, and is no longer where it was" started.
+◇ Test "a bookmark made from a URL resolves to the item it names" started.
+◇ Test "an upload error names a full account, unreachable servers, or something else" started.
+◇ Test "the files are followed off the main thread, at most once a second" started.
+◇ Test "the status comes at once, and a container is available only to a signed-in account" started.
+◇ Test "a missing folder cannot be bookmarked" started.
+◇ Test "bytes that are no bookmark do not resolve" started.
+◇ Test "a URL that names nothing cannot be bookmarked" started.
+✔ Test "an upload error names a full account, unreachable servers, or something else" passed after 0.097 seconds.
+✔ Test "the files are followed off the main thread, at most once a second" passed after 0.098 seconds.
+✔ Test "a container that is not the app's is not given" passed after 0.103 seconds.
+✔ Suite Unit passed after 0.103 seconds.
+✔ Test "a coordinated move to a taken name takes the first free numbered name and replaces nothing" passed after 0.103 seconds.
+✔ Test "trashing a missing file fails as missing" passed after 0.102 seconds.
+✔ Test "a plain file outside iCloud is local, and downloading it returns at once" passed after 0.102 seconds.
+✔ Test "a folder's bookmark resolves to the folder, not stale" passed after 0.102 seconds.
+✔ Test "a bookmark made from a URL resolves to the item it names" passed after 0.102 seconds.
+✔ Test "a missing folder cannot be bookmarked" passed after 0.027 seconds.
+✔ Test "bytes that are no bookmark do not resolve" passed after 0.027 seconds.
+✔ Test "a URL that names nothing cannot be bookmarked" passed after 0.027 seconds.
+✔ Suite "Edge Case" passed after 0.103 seconds.
+✔ Test "a resolved folder is bookmarked again, and its scope opens and closes under a key" passed after 0.123 seconds.
+✔ Suite Unit passed after 0.124 seconds.
+✔ Suite Test passed after 0.124 seconds.
+✔ Suite Bookmark passed after 0.124 seconds.
+✔ Test "a file outside iCloud has no conflict, and settling it writes nothing" passed after 0.126 seconds.
+✔ Suite Unit passed after 0.126 seconds.
+✔ Suite Test passed after 0.127 seconds.
+✔ Test "the status comes at once, and a container is available only to a signed-in account" passed after 0.168 seconds.
+✔ Suite Integration passed after 0.170 seconds.
+✔ Suite Test passed after 0.170 seconds.
+✔ Suite Status passed after 0.171 seconds.
+✔ Suite Ubiquitous passed after 0.171 seconds.
+✔ Suite File passed after 0.171 seconds.
+✔ Test "a file moves to the trash with its bytes, and is no longer where it was" passed after 0.215 seconds.
+✔ Suite Unit passed after 0.215 seconds.
+✔ Suite Test passed after 0.216 seconds.
+✔ Suite Trash passed after 0.216 seconds.
+✔ Suite System passed after 0.216 seconds.
+✔ Suite File passed after 0.216 seconds.
+✔ Test run with 15 tests in 17 suites passed after 0.216 seconds.
