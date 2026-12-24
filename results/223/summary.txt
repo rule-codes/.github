@@ -1,0 +1,11 @@
+===== SUMMARY (pkg rule-codes/keychain@job-5985, exit 1) =====
+rule-codes/keychain b2bcf74
+----- failed expectations -----
+----- error lines -----
+   |                                                        `- error: no unsafe operations occur within 'unsafe' expression [#UnnecessaryEffectMarker::UnnecessaryUnsafe]
+   |                          `- error: no unsafe operations occur within 'unsafe' expression [#UnnecessaryEffectMarker::UnnecessaryUnsafe]
+/Users/runner/work/_temp/w/src/keychain/Sources/Keychain Security/Keychain.Item.swift:28:26: error: no unsafe operations occur within 'unsafe' expression [#UnnecessaryEffectMarker::UnnecessaryUnsafe]
+/Users/runner/work/_temp/w/src/keychain/Sources/Keychain Security/Keychain.Item.swift:51:56: error: no unsafe operations occur within 'unsafe' expression [#UnnecessaryEffectMarker::UnnecessaryUnsafe]
+error: Build failed
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/keychain/Sources/Keychain\ Security/Keychain.Item.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: fatalError
