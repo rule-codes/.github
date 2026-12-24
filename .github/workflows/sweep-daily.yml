@@ -517,8 +517,6 @@ jobs:
       - name: Push the record
         run: tool/rule codes sweep keep --directory work/sweeps --branch sweeps --message "The ${{ inputs.platform }} sweep of ${{ needs.heads.outputs.started }}" --body "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
       - name: Post the record to rule.codes
-        env:
-          CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
         run: out/census post --kind sweep work/sweeps/records/*/*-${{ github.run_id }}.json
 
   # A check that does not measure says so in one issue of this repository, which the next run that measures closes

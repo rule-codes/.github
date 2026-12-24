@@ -243,8 +243,6 @@ jobs:
         with:
           sha: ${{ needs.heads.outputs.census }}
       - name: Post the plan to rule.codes
-        env:
-          CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
         run: >-
           out/census post --kind plan --platform "${{ inputs.platform }}" --started "${{ needs.heads.outputs.started }}"
           --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" work/plan.json
@@ -652,16 +650,12 @@ jobs:
           --image "${{ needs.heads.outputs.image }}"
       - name: Post the unused names to rule.codes
         if: always()
-        env:
-          CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
         run: out/census post --kind unused work/reports/unused/
       # The growth of each target since the count census held before (rule-codes/Issues#264).
       # A count that is not taken leaves the growth unmeasured, never the sweep red.
       - name: Post the growth of the targets to rule.codes
         if: always()
         continue-on-error: true
-        env:
-          CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
         run: out/census post --kind growth work/reports/growth/
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -751,27 +745,19 @@ jobs:
       - name: Post the interface records to rule.codes
         if: ${{ !cancelled() && steps.read.outcome == 'success' }}
         timeout-minutes: 20
-        env:
-          CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
         run: out/census post --kind interface --strict work/reports/interface/
       - name: Post the coverage records to rule.codes
         if: ${{ !cancelled() && steps.read.outcome == 'success' }}
         timeout-minutes: 20
-        env:
-          CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
         run: out/census post --kind coverage --strict work/reports/coverage/
       - name: Post the conformances records to rule.codes
         if: ${{ !cancelled() && steps.read.outcome == 'success' }}
         timeout-minutes: 20
-        env:
-          CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
         run: out/census post --kind conformances --strict work/reports/conformances/
       - name: Post the test records to rule.codes
         if: ${{ !cancelled() && steps.read.outcome == 'success' && hashFiles('work/reports/tests/*.json') != '' }}
         continue-on-error: true
         timeout-minutes: 20
-        env:
-          CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
         run: out/census post --kind tests --strict work/reports/tests/
       # Named checks-reports-*, so the record takes the lines with the checks.
       - if: always()
@@ -1039,8 +1025,6 @@ jobs:
       # or a 5xx, over ten minutes; with --strict it fails after the last try and says how to post the record again.
       - name: Post the record to rule.codes
         timeout-minutes: 45
-        env:
-          CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
         run: out/census post --strict work/post/records/*/*-${{ github.run_id }}.json
 
   # A check that does not measure says so in one issue of this repository, which the next run that measures closes

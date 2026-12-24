@@ -89,8 +89,6 @@ jobs:
           tool/rule codes sweep within --image "$SWIFT_IMAGE" --
           out/census read --cache work/cache --at "$AT" --out work/documents --scratch work/scratch --jobs 4
       - name: Send the document
-        env:
-          CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
         run: out/census post --kind reading --census "$CENSUS" work/documents/
 
   read:
@@ -136,8 +134,6 @@ jobs:
           out/census read --cache work/cache --heads work/heads.json ${{ !inputs.all && '--held work/held.json' || '' }} --out work/documents --scratch work/scratch --jobs 4
       - name: Send the documents
         if: steps.moved.outputs.count != '0'
-        env:
-          CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
         run: out/census post --kind reading --census "$CENSUS" work/documents/
 
   # Each sweep keeps its own rules (one at a time, every N hours, its window, only, force, relint); census set tells it
@@ -224,16 +220,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: out/census place --public --out work/placement.json
       - name: Send where they are held
-        env:
-          CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
         run: out/census post --kind placement --census "$CENSUS" work/placement.json
       # The newest version tag of each fork's upstream, stated as `latest`; census's rule stale fork finds a fork
       # that matches an older one.
       - name: Read the newest version of each fork's upstream
         run: out/census latest --out work/latest.json
       - name: State it
-        env:
-          CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
         run: out/census post --kind placement --census "$CENSUS" work/latest.json
 
   upstreams:

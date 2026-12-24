@@ -186,6 +186,4 @@ jobs:
           name: record-${{ matrix.name }}
           path: record.json
       - name: Send the record
-        env:
-          CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
         run: out/census post --kind requests --census "$CENSUS" record.json
