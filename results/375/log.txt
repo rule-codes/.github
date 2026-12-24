@@ -1,0 +1,16 @@
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		27.0.1
+BuildVersion:		26A434
+$ xcodebuild -version
+Xcode 27.3
+Build version 27C47
+$ swift --version
+swift-driver version: 1.168.6 Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)
+Target: arm64-apple-macosx27.0.0
+$ sysctl -n hw.ncpu hw.memsize
+3
+7516192768
+$ df -h /Users/runner/work/_temp/w
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk2s5   190Gi   123Gi    42Gi    75%    1.6M  443M    0%   /System/Volumes/Data
