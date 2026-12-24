@@ -1,0 +1,13 @@
+===== SUMMARY (pkg rule-works/guestbook@918dd326b49c8dab15b8cf35d73f23debc7546b8 --package-path guestbook-app -c release, exit 1) =====
+rule-works/guestbook 918dd32
+----- failed expectations -----
+----- error lines -----
+   |                                                 `- error: branches have mismatching types 'some View' (result of 'Self.padding') and 'some View' (result of 'Self.padding')
+   |             `- error: branches have mismatching types 'Guestbook.Book.Panel' and 'some View'
+/Users/runner/work/_temp/w/src/guestbook/guestbook-app/Sources/Guestbook SwiftUI/Guestbook.Book.Opening.swift:22:13: error: branches have mismatching types 'Guestbook.Book.Panel' and 'some View'
+/Users/runner/work/_temp/w/src/guestbook/guestbook-app/Sources/Guestbook SwiftUI/Guestbook.Book.Opening.swift:24:49: error: branches have mismatching types 'some View' (result of 'Self.padding') and 'some View' (result of 'Self.padding')
+error: Build failed
+error: SwiftCompile normal arm64 failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src/guestbook
+error: fatalError
+warning: 'sqlite': skipping cache due to an error: The file “maintenance.lock” doesn’t exist.
+warning: 'swift-syntax': skipping cache due to an error: The file “maintenance.lock” doesn’t exist.
