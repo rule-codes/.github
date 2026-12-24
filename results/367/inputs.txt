@@ -1,0 +1,25 @@
+arguments: --enable-all-traits
+682c32ce97d7a9002bf184bf8b0dd08cca04533e
+
+Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)
+Target: arm64-apple-macosx27.0.0
+
+ProductName:		macOS
+ProductVersion:		27.0.1
+BuildVersion:		26A434
+
+{
+  "originHash" : "f93ef83313f7f41d796103df06191f744ef1db67852cfc90e3d4289e86bdb112",
+  "pins" : [
+    {
+      "identity" : "compiler",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/compiler",
+      "state" : {
+        "branch" : "main",
+        "revision" : "1ca469a26c8499e2377a1ec8f0d6c447a85b9e6b"
+      }
+    }
+  ],
+  "version" : 3
+}
