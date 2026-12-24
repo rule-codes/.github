@@ -9,7 +9,7 @@ name: sweep
 # The jobs: `heads` reads every head once and plans the parts; `tool` builds rule; `part` builds and tests one
 # part at exactly those heads; `lint` lints one shard; `checks` runs the allocation count and the repository rules
 # of one shard, and reads which public names no dependent uses (`unused`) and posts them to rule.codes; `reports` reads the interface, coverage and conformances of one shard and checks each README against that interface, counts the tests of the packages in scope of rule-codes/Issues#270, and posts them to rule.codes;
-# `settings` reads the description and ci.yml of the repositories of one slice; `hops` counts the hops of one shard on macOS; `hidden` counts the hidden dependencies of one shard on Linux; `expectations` names the tests that the commits since the last Linux sweep loosened; `record` writes the record to the branch `sweeps` and posts it to rule.codes. The callers (sweep-linux.yml, sweep-macos.yml) hold the triggers and the one-at-a-time group.
+# `settings` reads the description and ci.yml of the repositories of one slice; `hops` counts the hops of one shard on macOS; `hidden` counts the hidden dependencies of one shard on Linux; `expectations` names the tests that the commits since the last Linux sweep loosened; `record` writes the record to the branch `sweeps` and posts it to rule.codes. `control` comes before every job that measures: a package that must fail is measured first, and `alarm` opens or closes the issue of a check that did not measure. The callers (sweep-linux.yml, sweep-macos.yml) hold the triggers and the one-at-a-time group.
 # Each step is one command of `rule codes sweep` (fetch, graph, choose, plan, part, lint, checks, reports) or of census (settings among them).
 #
 # What each trait set checks (rule-codes/.github#219):
@@ -361,9 +361,56 @@ jobs:
           out/census record --platform "${{ inputs.platform }}" --work probe --sweeps probe-sweeps --probe
           --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" --started "${{ needs.heads.outputs.started }}"
 
+  # A run counts only when a package that must fail does fail, measured as the run measures the fleet: the same rule,
+  # runner, image, configuration and flags (rule-codes/Issues#119). When it does not, no part, lint or check runs and
+  # nothing is recorded, so all of the run's work stays owed.
+  control:
+    name: Fails as it must
+    needs: [heads, tool, take]
+    if: needs.heads.outputs.skip != 'true'
+    runs-on: ${{ inputs.os == 'linux' && 'ubuntu-latest' || 'xcode-27' }}
+    timeout-minutes: 90
+    env:
+      DEVELOPER_DIR: ${{ inputs.os != 'linux' && '/Applications/Xcode_27.3.app/Contents/Developer' || '' }}
+    outputs:
+      reason: ${{ steps.judge.outputs.reason }}
+      allocations: ${{ steps.allocations.outputs.reason }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: rule
+          path: tool
+      # An artifact keeps no file mode.
+      - name: Make rule runnable
+        run: chmod +x tool/rule
+      - name: Room for the build
+        if: inputs.os == 'linux'
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+      - name: Write the package that must fail
+        run: tool/rule codes sweep fixture --check "${{ inputs.platform }}" --into fixture
+      - name: Measure it
+        run: >-
+          tool/rule codes sweep part fixture --work fixture --rule "$PWD/tool/rule"
+          --platform "${{ inputs.platform }}" --configuration "${{ inputs.configuration }}" --deadline 3600 --silence 900
+          ${{ inputs.traits == 'default' && '--default-traits' || '' }}
+          ${{ inputs.os == 'linux' && '--container "$SWIFT_IMAGE" --seccomp .github/docker/seccomp.json' || '--image "Xcode $XCODE_VERSION on ${ImageOS:-macos} ${ImageVersion:-}"' }}
+      - name: Judge it
+        id: judge
+        run: tool/rule codes sweep judge --check "${{ inputs.platform }}" --work fixture
+      - name: Count an allocation over its limit and judge it
+        id: allocations
+        if: ${{ !cancelled() && inputs.checks && inputs.os == 'linux' }}
+        env:
+          IMAGE: ${{ needs.heads.outputs.image || 'mirror.gcr.io/library/swift:6.4-noble' }}
+        run: |
+          tool/rule codes sweep fixture --check allocations --into allocations
+          tool/rule codes sweep within --image "$IMAGE" -- tool/rule codes sweep checks 1 --work allocations --rule "$PWD/tool/rule" --deadline 3600 --image "$IMAGE"
+          tool/rule codes sweep judge --check allocations --work allocations
+
   part:
     name: Part
-    needs: [heads, tool, take]
+    needs: [heads, tool, take, control]
     if: needs.heads.outputs.skip != 'true' && needs.heads.outputs.parts != '[]'
     strategy:
       fail-fast: false
@@ -447,7 +494,7 @@ jobs:
   # and 70 of restoring against 99 of linting.) `rule codes lint --rules` prepares the tools and lints nothing.
   lint-tools:
     name: Lint tools
-    needs: [heads, tool, take]
+    needs: [heads, tool, take, control]
     if: needs.heads.outputs.skip != 'true' && inputs.lint && needs.heads.outputs.lint != '[]'
     runs-on: ubuntu-latest
     container: mirror.gcr.io/library/swift:6.4.4-noble
@@ -497,7 +544,7 @@ jobs:
 
   lint:
     name: Lint
-    needs: [heads, tool, take, lint-tools]
+    needs: [heads, tool, take, control, lint-tools]
     if: needs.heads.outputs.skip != 'true' && inputs.lint && needs.heads.outputs.lint != '[]'
     strategy:
       fail-fast: false
@@ -556,7 +603,7 @@ jobs:
 
   checks:
     name: Checks
-    needs: [heads, tool, take]
+    needs: [heads, tool, take, control]
     if: needs.heads.outputs.skip != 'true' && inputs.checks && needs.heads.outputs.checks != '[]'
     strategy:
       fail-fast: false
@@ -636,7 +683,7 @@ jobs:
 
   reports:
     name: Reports
-    needs: [heads, tool, take]
+    needs: [heads, tool, take, control]
     if: needs.heads.outputs.skip != 'true' && inputs.reports && inputs.os == 'linux' && needs.heads.outputs.checks != '[]'
     strategy:
       fail-fast: false
@@ -799,7 +846,7 @@ jobs:
 
   hops:
     name: Hops
-    needs: [heads, tool, take]
+    needs: [heads, tool, take, control]
     if: needs.heads.outputs.skip != 'true' && inputs.hops && inputs.os == 'macos' && needs.heads.outputs.hops != '[]'
     strategy:
       fail-fast: false
@@ -843,7 +890,7 @@ jobs:
 
   hidden:
     name: Hidden dependencies
-    needs: [heads, tool, take]
+    needs: [heads, tool, take, control]
     if: needs.heads.outputs.skip != 'true' && inputs.hidden && inputs.os == 'linux' && needs.heads.outputs.hidden != '[]'
     strategy:
       fail-fast: false
@@ -925,9 +972,12 @@ jobs:
 
   record:
     name: Record
-    needs: [heads, tool, take, part, lint, checks, reports, settings, hops, hidden, expectations]
-    # Not after a census that refused the run's results: that record would hold only notrun.
-    if: always() && needs.heads.result == 'success' && needs.heads.outputs.skip != 'true' && needs.take.result == 'success'
+    needs: [heads, tool, take, control, part, lint, checks, reports, settings, hops, hidden, expectations]
+    # Not after a census that refused the run's results (that record would hold only notrun), nor after a package that
+    # must fail did not.
+    if: always() && needs.heads.result == 'success' && needs.heads.outputs.skip != 'true' && needs.take.result == 'success' && needs.control.result == 'success'
+    outputs:
+      reason: ${{ steps.measured.outputs.reason }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
     permissions:
@@ -961,6 +1011,10 @@ jobs:
           pattern: checks-*
           path: work
           merge-multiple: true
+      # A sweep that gives no green and no red measured nothing (rule-codes/.github#244): nothing is recorded.
+      - name: Judge whether the sweep measured
+        id: measured
+        run: tool/rule codes sweep judge --check "${{ inputs.platform }}" --work work --measured
       - uses: ./.github/actions/census
         with:
           sha: ${{ needs.heads.outputs.census }}
@@ -988,3 +1042,37 @@ jobs:
         env:
           CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
         run: out/census post --strict work/post/records/*/*-${{ github.run_id }}.json
+
+  # A check that does not measure says so in one issue of rule-codes/Issues, which the next run that measures closes
+  # (rule-codes/Issues#119). ISSUES_TOKEN_RULE_CODES writes those issues; while it is not set, the alarm is in the
+  # run's summary.
+  alarm:
+    name: Alarm
+    needs: [heads, control, record]
+    if: always() && needs.heads.result == 'success' && needs.heads.outputs.skip != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Take rule
+        uses: rule-codes/.github/.github/actions/rule@main
+      - name: Raise or close the alarm
+        env:
+          GH_TOKEN: ${{ secrets.ISSUES_TOKEN_RULE_CODES }}
+          PLATFORM: ${{ inputs.platform }}
+          CONTROL: ${{ needs.control.result }}
+          REASON: ${{ needs.control.outputs.reason || needs.record.outputs.reason }}
+          MEASURED: ${{ needs.control.result == 'success' && needs.record.result == 'success' }}
+          ALLOCATIONS: ${{ needs.control.outputs.allocations }}
+          CHECKS: ${{ inputs.checks }}
+        run: |
+          alarm() { tool/rule codes sweep alarm --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" --summary "$GITHUB_STEP_SUMMARY" "$@"; }
+          if [ "$MEASURED" = true ]; then
+            alarm --check "$PLATFORM" --measured
+            if [ "$CHECKS" = true ]; then alarm --check allocations --measured; fi
+          elif [ "$CONTROL" = failure ]; then
+            if [ -n "$ALLOCATIONS" ]; then alarm --check allocations --reason "$ALLOCATIONS" || true; fi
+            if [ -n "$REASON" ] || [ -z "$ALLOCATIONS" ]; then alarm --check "$PLATFORM" --reason "${REASON:-the package that must fail was not measured}"; fi
+          elif [ -n "$REASON" ]; then
+            alarm --check "$PLATFORM" --reason "$REASON"
+          fi

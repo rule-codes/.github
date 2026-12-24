@@ -184,9 +184,68 @@ jobs:
           out/census record --platform "${{ inputs.platform }}" --work probe --sweeps probe-sweeps --probe
           --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" --started "${{ needs.heads.outputs.started }}"
 
+  # A run counts only when a package that must fail does fail, measured as the groups measure: the same rule, runner,
+  # image and flags (rule-codes/Issues#119). When it does not, no group runs and nothing is recorded, so all of the
+  # run's work stays owed.
+  control:
+    name: Fails as it must
+    needs: [heads, take]
+    if: needs.heads.outputs.skip != 'true' && needs.heads.outputs.parts != '[]'
+    runs-on: ${{ inputs.platform == 'windows' && 'windows-2022' || contains(fromJSON('["ios", "tvos", "watchos", "visionos"]'), inputs.platform) && 'xcode-27' || 'ubuntu-latest' }}
+    container: ${{ inputs.platform == 'embedded' && 'mirror.gcr.io/swiftlang/swift@sha256:0b99a1af4bca83951e44c0939e77d3e44d2390177dc950374113fdd9e50707d9' || '' }}
+    timeout-minutes: 90
+    env:
+      DEVELOPER_DIR: ${{ contains(fromJSON('["ios", "tvos", "watchos", "visionos"]'), inputs.platform) && '/Applications/Xcode_27.3.app/Contents/Developer' || '' }}
+    outputs:
+      reason: ${{ steps.judge.outputs.reason }}
+    steps:
+      - name: Start the clock
+        run: echo "STARTED=$(date +%s)" >> "$GITHUB_ENV"
+      - name: Tools
+        if: inputs.platform == 'embedded'
+        run: apt-get update -qq && apt-get install -y -qq git curl > /dev/null && git config --global --add safe.directory "*"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: SwiftyLab/setup-swift@38f54a76b70d989321de9dc7c840618c08cf56e9 # v1.14.0
+        if: inputs.platform == 'windows'
+        with:
+          swift-version: "6.4"
+          cache-snapshot: false
+      - name: Take rule
+        uses: rule-codes/.github/.github/actions/rule@main
+      - name: Let git write long paths
+        if: inputs.platform == 'windows'
+        run: git config --global core.longpaths true
+      - name: Write the package that must fail
+        run: |
+          work=fixture
+          if [ "${{ inputs.platform }}" = windows ]; then work=C:/f; fi
+          echo "FIXTURE=$work" >> "$GITHUB_ENV"
+          tool/rule codes sweep fixture --check "${{ inputs.platform }}" --into "$work"
+      - name: Measure it on Windows
+        if: inputs.platform == 'windows'
+        run: >-
+          tool/rule codes sweep package windows fixture --work "$FIXTURE" --scratch C:/b --flag=--build-system --flag=native
+          --deadline 3600 --started "$STARTED" --image "${ImageOS:-windows} ${ImageVersion:-}"
+      - name: Measure it with default traits on Linux
+        if: inputs.platform == 'linux-default'
+        run: >-
+          tool/rule codes sweep package linux-default fixture --work "$FIXTURE" --deadline 3600 --started "$STARTED"
+          --container "$SWIFT_IMAGE" --seccomp .github/docker/seccomp.json
+      - name: Measure it in Embedded Swift
+        if: inputs.platform == 'embedded'
+        run: tool/rule codes sweep package embedded fixture --work "$FIXTURE" --deadline 3600 --started "$STARTED" --image "$EMBEDDED_IMAGE"
+      - name: Measure it for the device platform
+        if: contains(fromJSON('["ios", "tvos", "watchos", "visionos"]'), inputs.platform)
+        run: >-
+          tool/rule codes sweep package "${{ inputs.platform }}" fixture --work "$FIXTURE" --deadline 3600 --started "$STARTED"
+          --image "Xcode $XCODE_VERSION on ${ImageOS:-macos} ${ImageVersion:-}"
+      - name: Judge it
+        id: judge
+        run: tool/rule codes sweep judge --check "${{ inputs.platform }}" --work "$FIXTURE"
+
   windows:
     name: Group
-    needs: [heads, take]
+    needs: [heads, take, control]
     if: needs.heads.outputs.skip != 'true' && needs.heads.outputs.parts != '[]' && inputs.platform == 'windows'
     strategy:
       fail-fast: false
@@ -245,7 +304,7 @@ jobs:
 
   linux:
     name: Group
-    needs: [heads, take]
+    needs: [heads, take, control]
     if: needs.heads.outputs.skip != 'true' && needs.heads.outputs.parts != '[]' && inputs.platform == 'linux-default'
     strategy:
       fail-fast: false
@@ -295,7 +354,7 @@ jobs:
 
   embedded:
     name: Group
-    needs: [heads, take]
+    needs: [heads, take, control]
     if: needs.heads.outputs.skip != 'true' && needs.heads.outputs.parts != '[]' && inputs.platform == 'embedded'
     strategy:
       fail-fast: false
@@ -343,7 +402,7 @@ jobs:
 
   devices:
     name: Group
-    needs: [heads, take]
+    needs: [heads, take, control]
     if: needs.heads.outputs.skip != 'true' && needs.heads.outputs.parts != '[]' && contains(fromJSON('["ios", "tvos", "watchos", "visionos"]'), inputs.platform)
     strategy:
       fail-fast: false
@@ -393,10 +452,12 @@ jobs:
 
   record:
     name: Record
-    needs: [heads, take, windows, linux, embedded, devices]
+    needs: [heads, take, control, windows, linux, embedded, devices]
     # Not after a census that refused the run's results: that record would hold only notrun. A narrow sweep with no
     # group has no take, and records its excepted results.
-    if: always() && needs.heads.result == 'success' && needs.heads.outputs.skip != 'true' && (needs.take.result == 'success' || needs.heads.outputs.parts == '[]')
+    if: always() && needs.heads.result == 'success' && needs.heads.outputs.skip != 'true' && (needs.take.result == 'success' && needs.control.result == 'success' || needs.heads.outputs.parts == '[]')
+    outputs:
+      reason: ${{ steps.measured.outputs.reason }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -432,6 +493,10 @@ jobs:
       - name: Give each red result its reason
         continue-on-error: true
         run: tool/rule codes sweep reason --logs work/logs work/
+      # A sweep that gives no green and no red measured nothing (rule-codes/.github#244): nothing is recorded.
+      - name: Judge whether the sweep measured
+        id: measured
+        run: tool/rule codes sweep judge --check "${{ inputs.platform }}" --work work --measured
       - uses: ./.github/actions/census
         with:
           sha: ${{ needs.heads.outputs.census }}
@@ -455,3 +520,33 @@ jobs:
         env:
           CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
         run: out/census post --kind sweep work/sweeps/records/*/*-${{ github.run_id }}.json
+
+  # A check that does not measure says so in one issue of rule-codes/Issues, which the next run that measures closes
+  # (rule-codes/Issues#119). ISSUES_TOKEN_RULE_CODES writes those issues; while it is not set, the alarm is in the
+  # run's summary.
+  alarm:
+    name: Alarm
+    needs: [heads, control, record]
+    if: always() && needs.heads.result == 'success' && needs.heads.outputs.skip != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Take rule
+        uses: rule-codes/.github/.github/actions/rule@main
+      - name: Raise or close the alarm
+        env:
+          GH_TOKEN: ${{ secrets.ISSUES_TOKEN_RULE_CODES }}
+          PLATFORM: ${{ inputs.platform }}
+          CONTROL: ${{ needs.control.result }}
+          REASON: ${{ needs.control.outputs.reason || needs.record.outputs.reason }}
+          MEASURED: ${{ needs.control.result == 'success' && needs.record.result == 'success' }}
+        run: |
+          alarm() { tool/rule codes sweep alarm --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" --summary "$GITHUB_STEP_SUMMARY" "$@"; }
+          if [ "$MEASURED" = true ]; then
+            alarm --check "$PLATFORM" --measured
+          elif [ "$CONTROL" = failure ]; then
+            alarm --check "$PLATFORM" --reason "${REASON:-the package that must fail was not measured}"
+          elif [ -n "$REASON" ]; then
+            alarm --check "$PLATFORM" --reason "$REASON"
+          fi
