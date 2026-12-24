@@ -1,0 +1,140 @@
+name: Fork CI (reusable)
+
+# The check of a fork of rule-forks on each push to its main: the proof that the judgement text rule-codes-forks asks
+# (F3, F5), at the pushed commit, on Linux and on macOS. Every fork's ci.yml calls this file in one hop:
+#
+#   uses: rule-codes/.github/.github/workflows/fork-ci.yml@main
+#
+# On each platform it runs
+#
+#   rule codes fork oracle    the original's test targets against the fork. A test that fails in the untouched original
+#                             too, at the tag the fork matches and on the same platform, does not make the run red;
+#                             the summary names it.
+#   rule codes fork surface   the fork's public API beside the original's at that tag.
+#
+# Both read the accepted differences in the fork's README. A gap that the README does not list, and a listed one that
+# is gone, each make the run red, and each is named as an error of the run and in its summary. Census's inventory names
+# the original and the version it matches; a fork that it states for Apple's platforms alone runs on macOS only.
+#
+# A run leaves the counts of the original's tests as a notice, "upstream tests on <platform>". The workflow census.yml
+# reads the notices of the forks' green runs and states them in census's inventory: rule.codes takes a post only from
+# a workflow of this repository, so a fork's own run cannot state them.
+#
+# The runners are GitHub's hosted ones, of the organization of the fork; they cost nothing for a public repository, and
+# a private one is skipped.
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  platforms:
+    name: Platforms
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      platforms: ${{ steps.read.outputs.platforms }}
+    steps:
+      - name: Read the fork in census's inventory
+        id: read
+        run: |
+          curl -fsS --retry 5 --retry-all-errors -m 60 -o placement.json https://rule.codes/repositories/placement.json
+          jq -c --arg fork "$GITHUB_REPOSITORY" '
+            [.placement[] | select((.repository | ascii_downcase) == ($fork | ascii_downcase) and .class == "fork")][0]
+            | if . == null then empty
+              elif (.platforms // []) == ["apple"] then ["macos"]
+              else ["linux", "macos"] end' placement.json > platforms.json
+          if [ ! -s platforms.json ]; then
+            echo "::error title=no fork::census's inventory states no fork $GITHUB_REPOSITORY"
+            exit 1
+          fi
+          echo "platforms=$(cat platforms.json)" >> "$GITHUB_OUTPUT"
+
+  proof:
+    name: Proof · ${{ matrix.platform }}
+    needs: platforms
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: ${{ fromJSON(needs.platforms.outputs.platforms) }}
+    runs-on: ${{ matrix.platform == 'linux' && 'ubuntu-latest' || 'xcode-27' }}
+    # The mirror, not Docker Hub: see swift-ci.yml. An empty image is no container.
+    container: ${{ matrix.platform == 'linux' && 'mirror.gcr.io/library/swift:6.4' || '' }}
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Xcode
+        if: matrix.platform == 'macos'
+        run: sudo xcode-select -s "/Applications/Xcode_27.3.app"
+      - name: Take rule
+        uses: rule-codes/.github/.github/actions/rule@main
+        with:
+          into: ""
+      # The checkout belongs to the runner's user and the container runs as root, which git would refuse to read.
+      - name: Take the system libraries
+        if: matrix.platform == 'linux'
+        run: |
+          git config --global --add safe.directory '*'
+          rule codes libraries
+          apt-get install -y -qq --no-install-recommends jq
+      - name: Run the original's tests
+        env:
+          PLATFORM: ${{ matrix.platform }}
+        run: |
+          found="$RUNNER_TEMP/tests"
+          mkdir -p "$found"
+          status=0
+          rule codes fork oracle --work "$found" --output "$found/gaps.jsonl" . 2>&1 | tee "$found/log.txt" || status=${PIPESTATUS[0]}
+          touch "$found/gaps.jsonl"
+          same="$(sed -n 's/^test fails at .* so it is no gap of the fork: //p' "$found/log.txt")"
+          line="$(grep '^rule codes fork oracle: .* upstream tests and ' "$found/log.txt" || true)"
+          {
+            echo "### The original's tests, on $PLATFORM: $([ "$status" = 0 ] && echo green || echo red)"
+            echo
+            echo "${line:-No result: $(tail -1 "$found/log.txt")}"
+            if [ -n "$same" ]; then printf '\nFail in the untouched original too:\n\n'; sed 's/^/- /' <<< "$same"; fi
+            jq -rs 'map(select(.kind != "unchecked") | "- \(.kind) `\(.symbol)`\(if .listed == true then " (listed in the README)" else "" end): \(.message)")
+              | if length > 0 then "\nGaps:\n\n" + join("\n") else empty end' "$found/gaps.jsonl"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$status" = 0 ]; then
+            # Of a green run every failed test fails in the original too, or is listed in the README.
+            sed -nE "s/.* ([0-9]+) upstream tests and [0-9]+ of the fork's own run, ([0-9]+) failed, .*/\1 \2/p" <<< "$line" | {
+              read -r tests failed
+              echo "::notice title=upstream tests on $PLATFORM::{\"tests\":$tests,\"passing\":$((tests - failed))}"
+            }
+            exit 0
+          fi
+          jq -r 'select(.kind != "unchecked" and .listed != true)
+            | "::error title=the original'"'"'s tests on \(env.PLATFORM)::\(.kind) \(.symbol): \(.message)" | gsub("%"; "%25") | gsub("\r?\n"; " ")' "$found/gaps.jsonl"
+          if [ ! -s "$found/gaps.jsonl" ]; then echo "::error title=the original's tests on $PLATFORM::$(tail -1 "$found/log.txt")"; fi
+          exit "$status"
+      - name: Compare the public API
+        if: ${{ !cancelled() }}
+        env:
+          PLATFORM: ${{ matrix.platform }}
+        run: |
+          found="$RUNNER_TEMP/api"
+          mkdir -p "$found"
+          status=0
+          rule codes fork surface --work "$found" --output "$found/gaps.jsonl" . 2>&1 | tee "$found/log.txt" || status=${PIPESTATUS[0]}
+          touch "$found/gaps.jsonl"
+          {
+            echo "### The public API, on $PLATFORM: $([ "$status" = 0 ] && echo green || echo red)"
+            echo
+            if [ "$status" = 2 ]; then echo "No result: $(tail -1 "$found/log.txt")"; fi
+            sed -n 's/^rule codes fork surface: rule-forks.*/&\n/p' "$found/log.txt"
+            jq -rs 'map(select(.kind != "unchecked" and .listed != true) | "- \(.kind) `\(if (.module // "") == "" then "" else .module + "." end)\(.symbol)`: \(.message)")
+              | if length > 0 then "\nDifferences that the README does not list, and items without one:\n\n" + join("\n") else empty end' "$found/gaps.jsonl"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$status" = 0 ]; then exit 0; fi
+          # What only the fork has (added) makes no run red.
+          jq -r 'select(.kind != "unchecked" and .kind != "added" and .listed != true)
+            | "::error title=the public API on \(env.PLATFORM)::\(.kind) \(if (.module // "") == "" then "" else .module + "." end)\(.symbol): \(.message)" | gsub("%"; "%25") | gsub("\r?\n"; " ")' "$found/gaps.jsonl"
+          if [ ! -s "$found/gaps.jsonl" ]; then echo "::error title=the public API on $PLATFORM::$(tail -1 "$found/log.txt")"; fi
+          exit "$status"
