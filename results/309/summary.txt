@@ -1,0 +1,15 @@
+===== SUMMARY (pkg rule-works/guestbook@7c6a18377a0cf6cb474b095032c0b6fa99e537d1 --package-path guestbook-app -c release, exit 1) =====
+rule-works/guestbook 7c6a183
+----- failed expectations -----
+----- error lines -----
+   |                                                 `- error: branches have mismatching types 'some View' (result of 'Self.padding') and 'some View' (result of 'Self.padding')
+   |                                          `- error: type alias 'Store' is not available due to missing import of defining module 'Feature' [#MemberImportVisibility]
+   |                                  `- error: type alias 'Store' is not available due to missing import of defining module 'Feature' [#MemberImportVisibility]
+   |             `- error: branches have mismatching types 'Guestbook.Book.Panel' and 'some View'
+/Users/runner/work/_temp/w/src/guestbook/guestbook-app/Sources/Guestbook SwiftUI/Guestbook.Book.Opening.swift:11:42: error: type alias 'Store' is not available due to missing import of defining module 'Feature' [#MemberImportVisibility]
+/Users/runner/work/_temp/w/src/guestbook/guestbook-app/Sources/Guestbook SwiftUI/Guestbook.Book.Opening.swift:21:13: error: branches have mismatching types 'Guestbook.Book.Panel' and 'some View'
+/Users/runner/work/_temp/w/src/guestbook/guestbook-app/Sources/Guestbook SwiftUI/Guestbook.Book.Opening.swift:23:49: error: branches have mismatching types 'some View' (result of 'Self.padding') and 'some View' (result of 'Self.padding')
+/Users/runner/work/_temp/w/src/guestbook/guestbook-app/Sources/Guestbook SwiftUI/Guestbook.Book.Opening.swift:8:34: error: type alias 'Store' is not available due to missing import of defining module 'Feature' [#MemberImportVisibility]
+error: Build failed
+error: SwiftCompile normal arm64 failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src/guestbook
+error: fatalError
