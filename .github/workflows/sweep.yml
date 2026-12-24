@@ -6,10 +6,10 @@ name: sweep
 # composition of the whole fleet needs more memory than a hosted runner has, so the fleet is built in parts: each
 # part tests some repositories of one layer group and holds everything they depend on, with those tests off.
 #
-# The jobs: `heads` reads every head once and plans the parts; `tool` builds rule; `part` builds and tests one
+# The jobs: `heads` reads every head once; `tool` also names the image and compiler; `plan` leaves out what a stored result answers and plans the parts; `tool` builds rule; `part` builds and tests one
 # part at exactly those heads; `lint` lints one shard; `checks` runs the allocation count and the repository rules
 # of one shard, and reads which public names no dependent uses (`unused`) and posts them to rule.codes; `reports` reads the interface, coverage and conformances of one shard and checks each README against that interface, counts the tests of the packages in scope of rule-codes/Issues#270, and posts them to rule.codes;
-# `settings` reads the description and ci.yml of the repositories of one slice; `hops` counts the hops of one shard on macOS; `hidden` counts the hidden dependencies of one shard on Linux; `expectations` names the tests that the commits since the last Linux sweep loosened; `record` writes the record to the branch `sweeps` and posts it to rule.codes. `control` comes before every job that measures: a package that must fail is measured first, and `alarm` opens or closes the issue of a check that did not measure. The callers (sweep-linux.yml, sweep-macos.yml) hold the triggers and the one-at-a-time group.
+# `settings` reads the description and ci.yml of the repositories of one slice; `hidden` counts the hidden dependencies of one shard on Linux, and its hops on the same build; `expectations` names the tests that the commits since the last Linux sweep loosened; `record` writes the record to the branch `sweeps` and posts it to rule.codes. `control` comes before every job that measures: a package that must fail is measured first, and `alarm` opens or closes the issue of a check that did not measure. The callers (sweep-linux.yml, sweep-macos.yml) hold the triggers and the one-at-a-time group.
 # Each step is one command of `rule codes sweep` (fetch, graph, choose, plan, part, lint, checks, reports) or of census (settings among them).
 #
 # What each trait set checks (rule-codes/.github#219):
@@ -60,10 +60,6 @@ on:
         description: Read the description and ci.yml of one slice of the repositories, the fleet read in this many slices by the number of the run; 0 reads none.
         type: number
         default: 0
-      hops:
-        description: Count the functions of each repository's release build that can change executor (macOS only).
-        type: boolean
-        default: false
       hidden:
         description: Count the functions of each repository's release build, with default traits, that read state they are not given (Linux only).
         type: boolean
@@ -90,6 +86,14 @@ on:
         default: ""
       again:
         description: The sweep runs checks again for the repositories in `only` (again.yml); its record is posted and changes no state.
+        type: boolean
+        default: false
+      reuse:
+        description: Count a stored result whose measurement key is unchanged, and run only the rest (rule-codes/Issues#119).
+        type: boolean
+        default: false
+      full:
+        description: Measure everything and reuse no stored result.
         type: boolean
         default: false
       force:
@@ -125,7 +129,7 @@ env:
 
 jobs:
   heads:
-    name: Heads and parts
+    name: Heads
     runs-on: ubuntu-latest
     timeout-minutes: 30
     # The claim of a whole sweep's start is pushed to the branch sweeps.
@@ -133,10 +137,9 @@ jobs:
       contents: write
     outputs:
       skip: ${{ steps.skip.outputs.skip }}
-      parts: ${{ steps.plan.outputs.parts }}
+      full: ${{ inputs.full || steps.skip.outputs.full == 'true' }}
       lint: ${{ steps.lint.outputs.shards }}
       checks: ${{ steps.lint.outputs.checks }}
-      hops: ${{ steps.lint.outputs.hops }}
       hidden: ${{ steps.lint.outputs.hidden }}
       narrow: ${{ steps.lint.outputs.narrow }}
       started: ${{ steps.heads.outputs.started }}
@@ -159,7 +162,14 @@ jobs:
         # records the results is the one the job take checked them against, and the job tool builds this rule.
         # A head asked for (--at) takes the place of the pushed one: census keeps its results as the fork's baseline
         # (rule-codes/.github#228). Such a run is a probe of the repositories in `only`, so it needs that list.
-        run: tool/rule codes sweep heads --forks --into work/heads.json --at "$AT" --only "$ONLY" --output --pin census --pin rule
+        # On macOS rule is the newest commit whose macOS build its release holds, so that no sweep builds it there.
+        run: |
+          pin=rule
+          if [ "${{ inputs.os }}" = macos ]; then
+            commits="$(curl -sSfL --retry 5 --retry-all-errors https://github.com/rule-codes/rule/releases/download/build/rule-macos-arm64.commits)"
+            pin="rule=${commits%%$'\n'*}"
+          fi
+          tool/rule codes sweep heads --forks --into work/heads.json --at "$AT" --only "$ONLY" --output --pin census --pin "$pin"
       # The night's whole sweep (Coen, 12 December 2026: "Yes, moved plus dependents"): a sweep census's run started
       # is whole when no whole sweep of this platform started since the hour `night` last passed; whole sweeps on the
       # same kind of runner start at least an hour apart (job 2225). A narrow sweep census started waits for its window
@@ -189,9 +199,8 @@ jobs:
           --inventory work/inventory.json --roles work/roles.json --graph work/graph.json
       # Every repository whose head is not the commit its last lint read, in shards of about 25. With `relint`, every
       # repository; with `only`, those repositories. With `checks`, every repository (or those of `only`) gets the two
-      # checks, in shards of about 25. With `hops`, each repository whose head, a dependency's head or the Xcode is not
-      # what its last hop count read (or those of `only`) is counted. With `hidden`, the same for the hidden-dependency
-      # count on Linux, keyed by the Swift image. A sweep census's run started (after a push) is narrow: it tests the
+      # checks, in shards of about 25. With `hidden`, each repository whose head, a dependency's head or the Swift
+      # image is not what its last count read (or those of `only`) gets the hidden-dependency count and the hop count. A sweep census's run started (after a push) is narrow: it tests the
       # repositories whose head moved since the platform's last sweep and every repository that depends on them, and
       # checks those only (Coen, 12 December 2026: "Yes, moved plus dependents"). The night's sweep, or one started by
       # hand, is whole.
@@ -202,29 +211,84 @@ jobs:
           tool/rule codes sweep choose --work work --output --only "${{ inputs.only }}"
           ${{ github.event.inputs.census == 'true' && inputs.only == '' && steps.skip.outputs.whole != 'true' && '--narrow' || '' }}
           ${{ !inputs.lint && '--without-lint' || '' }} ${{ inputs.relint && '--relint' || '' }} ${{ inputs.checks && '--checks' || '' }}
-          ${{ inputs.hops && '--hops --toolchain "Xcode $XCODE_VERSION"' || '' }}
           ${{ inputs.hidden && '--hidden --toolchain "$SWIFT_IMAGE-noble"' || '' }}
-      # A narrow sweep in which only a lint is owed (rule moved) has no part.
-      - name: Plan the parts
-        id: plan
-        if: steps.skip.outputs.skip != 'true'
-        run: >-
-          tool/rule codes sweep plan --graph work/graph.json --budget ${{ inputs.budget }} --platform ${{ inputs.platform }}
-          --only "${{ inputs.only }}" ${{ steps.lint.outputs.narrow == 'true' && '--tested work/tested.txt' || '' }}
-          --into work/plan.json --output
       - if: steps.skip.outputs.skip != 'true'
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: plan
           path: |
             work/*.json
+            work/*.txt
             work/lintid
+
+  # Which repositories run, in parts. With `reuse`, a repository whose present measurement key a stored result has is
+  # not run: that result counts, with its own run and date. Nor is one that an earlier run still measures on the same code.
+  plan:
+    name: Parts
+    needs: [heads, tool]
+    if: "!cancelled() && needs.tool.result == 'success'"
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      parts: ${{ steps.plan.outputs.parts }}
+      # Nothing is left to measure, so no job of the runner under test starts.
+      idle: ${{ steps.plan.outputs.parts == '[]' && !inputs.checks && !inputs.reports && !inputs.hidden && (!inputs.lint || needs.heads.outputs.lint == '[]') }}
+    steps:
+      - name: Take rule
+        uses: rule-codes/.github/.github/actions/rule@main
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: plan
+          path: work
+      - name: Read what earlier runs still measure
+        if: inputs.reuse && inputs.at == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p open
+          for status in in_progress queued pending waiting; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/workflows/sweep-${{ inputs.platform }}.yml/runs?status=$status&per_page=50" --jq ".workflow_runs[] | select(.id < $GITHUB_RUN_ID) | .id"
+          done | sort -u | while read -r run; do
+            gh run download "$run" --repo "$GITHUB_REPOSITORY" --name plan --dir "open/$run" || rm -rf "open/$run"
+          done
+      - name: Reuse what is unchanged
+        if: inputs.reuse && inputs.at == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MACHINE: ${{ needs.tool.outputs.machine }}
+          COMPILER: ${{ needs.tool.outputs.compiler }}
+        run: >-
+          tool/rule codes sweep reuse --work work --platform "${{ inputs.platform }}" --configuration "${{ inputs.configuration }}"
+          --machine "$MACHINE" --compiler "$COMPILER" --rule-commit "${{ needs.heads.outputs.rule }}" --open open --only "${{ inputs.only }}"
+          --without-traits "${{ inputs.untraited }}" ${{ inputs.traits == 'default' && '--default-traits' || '' }} ${{ needs.heads.outputs.narrow == 'true' && '--narrow' || '' }} ${{ needs.heads.outputs.full == 'true' && '--full' || '' }}
+      # A narrow sweep in which only a lint is owed (rule moved) has no part.
+      - name: Plan the parts
+        id: plan
+        run: >-
+          tool/rule codes sweep plan --graph work/graph.json --budget ${{ inputs.budget }} --platform ${{ inputs.platform }}
+          ${{ inputs.reuse && inputs.at == '' && '--tested work/run.txt --reused work/results-reused.jsonl' || format('--only "{0}" {1}', inputs.only, needs.heads.outputs.narrow == 'true' && '--tested work/tested.txt' || '') }}
+          --into work/plan.json --output
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: plan
+          overwrite: true
+          path: |
+            work/*.json
+            work/lintid
+      - if: inputs.reuse && inputs.at == ''
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: results-reused
+          path: work/results-reused.jsonl
 
   # rule.codes shows a sweep while it runs: it takes the plan here and reads the parts' progress from this run's jobs.
   # A probe is not held by the census, so it posts no plan. This job never fails the sweep.
-  plan:
+  post:
     name: Plan to rule.codes
-    needs: heads
+    needs: [heads, plan]
     if: needs.heads.outputs.skip != 'true' && inputs.only == ''
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -257,8 +321,26 @@ jobs:
     env:
       DEVELOPER_DIR: ${{ inputs.os != 'linux' && '/Applications/Xcode_27.3.app/Contents/Developer' || '' }}
     outputs:
+      machine: ${{ steps.machine.outputs.machine }}
+      compiler: ${{ steps.machine.outputs.compiler }}
       sha: ${{ needs.heads.outputs.rule }}
     steps:
+      # What a result is measured on besides code: the image and the compiler of the machine that measures.
+      - name: Name the machine
+        id: machine
+        if: inputs.reuse && inputs.at == ''
+        run: |
+          if [ "${{ inputs.os }}" = linux ]; then
+            docker pull -q "$SWIFT_IMAGE"
+            machine="$(docker image inspect "$SWIFT_IMAGE" --format '{{index .RepoDigests 0}}')"
+            version="$(docker run --rm "$SWIFT_IMAGE" swift --version 2>&1)"
+          else
+            machine="Xcode $XCODE_VERSION on ${ImageOS:-macos} ${ImageVersion:-}"
+            version="$(swift --version 2>&1)"
+          fi
+          compiler="$(grep -i -m 1 'swift version' <<< "$version")"
+          echo "$machine: $compiler"
+          { echo "machine=$machine"; echo "compiler=$compiler"; } >> "$GITHUB_OUTPUT"
       # A release build of rule (the lint runs inside it, and a debug build lints far slower) is kept for each
       # commit of rule and each runner, so a sweep builds it only after rule moved.
       - name: Take rule built from that head
@@ -274,8 +356,16 @@ jobs:
         uses: rule-codes/.github/.github/actions/rule@main
         with:
           into: ""
+      # On macOS the release's own build is of the pinned commit, unless a newer one was published since.
+      - name: Use the build of that head
+        id: same
+        if: steps.kept.outputs.cache-hit != 'true' && inputs.os != 'linux'
+        run: |
+          if [[ "$(rule version)" == "rule ${{ needs.heads.outputs.rule }}"* ]]; then
+            mkdir -p out && cp "$(command -v rule)" out/rule && echo "taken=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Build rule
-        if: steps.kept.outputs.cache-hit != 'true'
+        if: steps.kept.outputs.cache-hit != 'true' && steps.same.outputs.taken != 'true'
         run: >-
           rule codes sweep build --commit "${{ needs.heads.outputs.rule }}" --into out/rule
           ${{ inputs.os == 'linux' && '--image mirror.gcr.io/library/swift:6.4-noble' || '' }}
@@ -340,8 +430,8 @@ jobs:
   # When census refuses it, the run fails here with census's reason, and no part or record runs.
   take:
     name: Census takes the results
-    needs: [heads, tool]
-    if: needs.heads.outputs.skip != 'true'
+    needs: [heads, plan, tool]
+    if: "!cancelled() && needs.plan.result == 'success' && needs.plan.outputs.idle != 'true'"
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -365,7 +455,7 @@ jobs:
   control:
     name: Fails as it must
     needs: [heads, tool, take]
-    if: needs.heads.outputs.skip != 'true'
+    if: "!cancelled() && needs.take.result == 'success'"
     runs-on: ${{ inputs.os == 'linux' && 'ubuntu-latest' || 'xcode-27' }}
     timeout-minutes: 90
     env:
@@ -408,8 +498,8 @@ jobs:
 
   part:
     name: Part
-    needs: [heads, tool, take, control]
-    if: needs.heads.outputs.skip != 'true' && needs.heads.outputs.parts != '[]'
+    needs: [heads, plan, tool, take, control]
+    if: "!cancelled() && needs.control.result == 'success' && needs.plan.outputs.parts != '[]'"
     strategy:
       fail-fast: false
       # Hosted macOS gave no runner to a fifth part in three sweeps ("not acquired … after multiple attempts") while
@@ -419,7 +509,7 @@ jobs:
       # linux-default 5, embedded 2, and a run with `again` 1 of each kind of job. macOS keeps its 5; the rest is CI's.
       max-parallel: ${{ inputs.os != 'linux' && 4 || inputs.again && 1 || inputs.configuration == 'release' && 8 || 6 }}
       matrix:
-        part: ${{ fromJSON(needs.heads.outputs.parts) }}
+        part: ${{ fromJSON(needs.plan.outputs.parts) }}
     runs-on: ${{ inputs.os == 'linux' && 'ubuntu-latest' || 'xcode-27' }}
     # A part ends at its --deadline and still writes its results; what it did not reach is notrun, and the next sweep
     # tests it first (rule-codes/Issues#119). On Linux that is 60 minutes, with a job timeout of 80: 20 more, for the
@@ -493,7 +583,7 @@ jobs:
   lint-tools:
     name: Lint tools
     needs: [heads, tool, take, control]
-    if: needs.heads.outputs.skip != 'true' && inputs.lint && needs.heads.outputs.lint != '[]'
+    if: "!cancelled() && needs.control.result == 'success' && inputs.lint && needs.heads.outputs.lint != '[]'"
     runs-on: ubuntu-latest
     container: mirror.gcr.io/library/swift:6.4.4-noble
     timeout-minutes: 90
@@ -543,7 +633,7 @@ jobs:
   lint:
     name: Lint
     needs: [heads, tool, take, control, lint-tools]
-    if: needs.heads.outputs.skip != 'true' && inputs.lint && needs.heads.outputs.lint != '[]'
+    if: always() && needs.lint-tools.result == 'success' && inputs.lint && needs.heads.outputs.lint != '[]'
     strategy:
       fail-fast: false
       # See the parts.
@@ -602,7 +692,7 @@ jobs:
   checks:
     name: Checks
     needs: [heads, tool, take, control]
-    if: needs.heads.outputs.skip != 'true' && inputs.checks && needs.heads.outputs.checks != '[]'
+    if: "!cancelled() && needs.control.result == 'success' && inputs.checks && needs.heads.outputs.checks != '[]'"
     strategy:
       fail-fast: false
       # See the parts.
@@ -678,7 +768,7 @@ jobs:
   reports:
     name: Reports
     needs: [heads, tool, take, control]
-    if: needs.heads.outputs.skip != 'true' && inputs.reports && inputs.os == 'linux' && needs.heads.outputs.checks != '[]'
+    if: "!cancelled() && needs.control.result == 'success' && inputs.reports && inputs.os == 'linux' && needs.heads.outputs.checks != '[]'"
     strategy:
       fail-fast: false
       # See the parts.
@@ -781,7 +871,7 @@ jobs:
   answers:
     name: Answers
     needs: [heads, tool]
-    if: needs.heads.outputs.skip != 'true' && inputs.lint && inputs.at == ''
+    if: always() && needs.tool.result == 'success' && inputs.lint && inputs.at == ''
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -830,54 +920,10 @@ jobs:
           path: work/settings-*.jsonl
           if-no-files-found: ignore
 
-  hops:
-    name: Hops
-    needs: [heads, tool, take, control]
-    if: needs.heads.outputs.skip != 'true' && inputs.hops && inputs.os == 'macos' && needs.heads.outputs.hops != '[]'
-    strategy:
-      fail-fast: false
-      # Two of the five hosted macOS places: the parts keep three.
-      max-parallel: 2
-      matrix:
-        shard: ${{ fromJSON(needs.heads.outputs.hops || '[]') }}
-    runs-on: xcode-27
-    timeout-minutes: 340
-    env:
-      DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
-        with:
-          name: plan
-          path: work
-      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
-        with:
-          name: rule
-          path: tool
-      # An artifact keeps no file mode.
-      - name: Make rule runnable
-        run: chmod +x tool/rule
-      - name: Count the hops
-        run: tool/rule codes sweep checks "${{ matrix.shard }}" --hops --work work --rule "$PWD/tool/rule" --deadline 18000 --image "Xcode $XCODE_VERSION on ${ImageOS:-macos} ${ImageVersion:-}"
-      # Named checks-hops-*, so the record takes it with the checks.
-      - if: always()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
-        with:
-          name: checks-hops-${{ matrix.shard }}
-          path: work/hops-*.jsonl
-          if-no-files-found: ignore
-      - if: always()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
-        with:
-          name: hoplogs-${{ matrix.shard }}
-          path: work/checklogs
-          if-no-files-found: ignore
-          retention-days: 14
-
   hidden:
     name: Hidden dependencies
     needs: [heads, tool, take, control]
-    if: needs.heads.outputs.skip != 'true' && inputs.hidden && inputs.os == 'linux' && needs.heads.outputs.hidden != '[]'
+    if: "!cancelled() && needs.control.result == 'success' && inputs.hidden && inputs.os == 'linux' && needs.heads.outputs.hidden != '[]'"
     strategy:
       fail-fast: false
       # See the parts.
@@ -908,14 +954,16 @@ jobs:
         run: chmod +x tool/rule
       # Each repository built in release with its default traits, so an integration behind a trait that is off by
       # default is not counted: only the load-bearing code is.
-      - name: Count the hidden dependencies
+      - name: Count the hidden dependencies, and the hops on the same build
         run: tool/rule codes sweep checks "${{ matrix.shard }}" --hidden --work work --rule "$PWD/tool/rule" --deadline 18000 --image "${{ needs.heads.outputs.image }}"
       # Named checks-hidden-*, so the record takes it with the checks.
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: checks-hidden-${{ matrix.shard }}
-          path: work/hidden-*.jsonl
+          path: |
+            work/hidden-*.jsonl
+            work/hops-*.jsonl
           if-no-files-found: ignore
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -931,7 +979,7 @@ jobs:
   expectations:
     name: Loosened tests
     needs: [heads, tool]
-    if: needs.heads.outputs.skip != 'true' && inputs.platform == 'linux' && inputs.at == ''
+    if: always() && needs.tool.result == 'success' && inputs.platform == 'linux' && inputs.at == ''
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -958,12 +1006,13 @@ jobs:
 
   record:
     name: Record
-    needs: [heads, tool, take, control, part, lint, checks, reports, settings, hops, hidden, expectations]
+    needs: [heads, plan, tool, take, control, part, lint, checks, reports, settings, hidden, expectations]
     # Not after a census that refused the run's results (that record would hold only notrun), nor after a package that
     # must fail did not.
-    if: always() && needs.heads.result == 'success' && needs.heads.outputs.skip != 'true' && needs.take.result == 'success' && needs.control.result == 'success'
+    if: always() && needs.heads.result == 'success' && needs.heads.outputs.skip != 'true' && ((needs.take.result == 'success' && needs.control.result == 'success') || (needs.plan.result == 'success' && needs.plan.outputs.idle == 'true'))
     outputs:
       reason: ${{ steps.measured.outputs.reason }}
+      differences: ${{ steps.remember.outputs.differences }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
     permissions:
@@ -1008,7 +1057,7 @@ jobs:
       - name: Write the record
         env:
           GH_TOKEN: ${{ github.token }}
-          PARTIAL: ${{ (needs.part.result != 'success' && needs.heads.outputs.parts != '[]') || needs.tool.result != 'success' }}
+          PARTIAL: ${{ needs.plan.outputs.idle != 'true' && ((needs.part.result != 'success' && needs.plan.outputs.parts != '[]') || needs.tool.result != 'success') }}
           PROBE: ${{ inputs.only != '' }}
           NARROW: ${{ needs.heads.outputs.narrow == 'true' }}
         # A census that refuses the record fails this step, so nothing is pushed or posted. A whole sweep that is no
@@ -1016,8 +1065,17 @@ jobs:
         # passes again.
         run: >-
           out/census record --platform "${{ inputs.platform }}" --work work --sweeps work/sweeps --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          --started "${{ needs.heads.outputs.started }}" --rule "${{ needs.tool.outputs.sha }}"
+          --started "${{ needs.heads.outputs.started }}" --rule "${{ needs.heads.outputs.rule }}"
           ${{ env.PARTIAL == 'true' && '--partial' || '' }} ${{ inputs.at != '' && '--baseline' || inputs.again && '--again' || env.PROBE == 'true' && '--probe' || '' }} ${{ env.NARROW == 'true' && '--narrow' || '' }}
+      # The results a later sweep reuses. A probe and a run at a baseline are not kept. A full sweep names each result
+      # that differs from the stored one with the same key; the job alarm writes them to an issue.
+      - name: Remember the results
+        id: remember
+        if: inputs.reuse && inputs.at == '' && (inputs.again || inputs.only == '')
+        run: >-
+          tool/rule codes sweep remember --work work --sweeps work/sweeps --platform "${{ inputs.platform }}" --started "${{ needs.heads.outputs.started }}"
+          --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          ${{ needs.heads.outputs.full == 'true' && inputs.only == '' && needs.heads.outputs.narrow != 'true' && needs.part.result == 'success' && '--full' || '' }}
       - name: Push the record
         run: tool/rule codes sweep keep --directory work/sweeps --branch sweeps --message "The ${{ inputs.platform }} sweep of ${{ needs.heads.outputs.started }}" --body "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
       # census record wrote the body to post beside the branch: the record with the sites of the lint findings, which
@@ -1033,7 +1091,7 @@ jobs:
   # packages, not the check, and leave the issue as it is.
   alarm:
     name: Alarm
-    needs: [heads, control, record]
+    needs: [heads, plan, control, record]
     if: >-
       always() && needs.heads.result == 'success' && needs.heads.outputs.skip != 'true' &&
       inputs.at == '' && (inputs.again || inputs.only == '')
@@ -1046,13 +1104,21 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Take rule
         uses: rule-codes/.github/.github/actions/rule@main
+      - name: Name the results that differ with the same key
+        if: needs.record.outputs.differences != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DIFFERENCES: ${{ needs.record.outputs.differences }}
+        run: |
+          echo "$DIFFERENCES" >> "$GITHUB_STEP_SUMMARY"
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "The ${{ inputs.platform }} sweep of ${{ needs.heads.outputs.started }} gave other results on unchanged code" --body "$DIFFERENCES"
       - name: Raise or close the alarm
         env:
           GH_TOKEN: ${{ github.token }}
           PLATFORM: ${{ inputs.platform }}
           CONTROL: ${{ needs.control.result }}
           REASON: ${{ needs.control.outputs.reason || needs.record.outputs.reason }}
-          MEASURED: ${{ needs.control.result == 'success' && needs.record.result == 'success' }}
+          MEASURED: ${{ (needs.control.result == 'success' || needs.plan.outputs.idle == 'true') && needs.record.result == 'success' }}
           ALLOCATIONS: ${{ needs.control.outputs.allocations }}
           CHECKS: ${{ inputs.checks }}
         run: |

@@ -45,6 +45,14 @@ on:
         description: The sweep runs checks again for the repositories in `only` (again.yml); its record is posted and changes no state.
         type: boolean
         default: false
+      reuse:
+        description: Count a stored result whose measurement key is unchanged, and run only the rest (rule-codes/Issues#119).
+        type: boolean
+        default: false
+      full:
+        description: Measure everything and reuse no stored result.
+        type: boolean
+        default: false
       force:
         description: Sweep even when no head moved since the last sweep.
         type: boolean
@@ -81,7 +89,7 @@ env:
 
 jobs:
   heads:
-    name: Heads and groups
+    name: Heads
     runs-on: ubuntu-latest
     timeout-minutes: 30
     # The claim of a whole sweep's start is pushed to the branch sweeps.
@@ -89,7 +97,7 @@ jobs:
       contents: write
     outputs:
       skip: ${{ steps.skip.outputs.skip }}
-      parts: ${{ steps.plan.outputs.parts }}
+      full: ${{ inputs.full || steps.skip.outputs.full == 'true' }}
       narrow: ${{ steps.choose.outputs.narrow }}
       started: ${{ steps.heads.outputs.started }}
       census: ${{ steps.heads.outputs.census }}
@@ -131,27 +139,96 @@ jobs:
         run: >-
           tool/rule codes sweep choose --work work --without-lint --output
           ${{ github.event.inputs.census == 'true' && inputs.only == '' && steps.skip.outputs.whole != 'true' && '--narrow' || '' }}
-      # The excepted packages are recorded as such.
-      - name: Plan the groups
-        id: plan
-        if: steps.skip.outputs.skip != 'true'
-        run: >-
-          tool/rule codes sweep groups --graph work/graph.json --platform ${{ inputs.platform }} --budget ${{ inputs.budget }}
-          --most ${{ inputs.most }} --only "${{ inputs.only }}" ${{ steps.choose.outputs.narrow == 'true' && '--tested work/tested.txt' || '' }}
-          --heads work/heads.json --results work/results-excepted.jsonl --into work/plan.json --output
       - if: steps.skip.outputs.skip != 'true'
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: heads
+          path: |
+            work/*.json
+            work/*.txt
+
+  # What a result is measured on besides code: the image and the compiler of the machine that measures. Only a sweep
+  # that reuses results asks.
+  machine:
+    name: Machine
+    needs: heads
+    if: needs.heads.outputs.skip != 'true' && inputs.reuse && needs.heads.outputs.full != 'true' && inputs.at == ''
+    runs-on: ${{ inputs.platform == 'windows' && 'windows-2022' || 'ubuntu-latest' }}
+    timeout-minutes: 30
+    outputs:
+      machine: ${{ steps.machine.outputs.machine }}
+      compiler: ${{ steps.machine.outputs.compiler }}
+    steps:
+      - if: inputs.platform == 'windows'
+        uses: SwiftyLab/setup-swift@38f54a76b70d989321de9dc7c840618c08cf56e9 # v1.14.0
+        with:
+          swift-version: "6.4"
+          cache-snapshot: false
+      - id: machine
+        run: |
+          case "${{ inputs.platform }}" in
+            windows)
+              machine="${ImageOS:-windows} ${ImageVersion:-}"
+              version="$(swift --version 2>&1)" ;;
+            embedded)
+              machine="$EMBEDDED_IMAGE"
+              version="$(docker run --rm "$EMBEDDED_IMAGE" swift --version 2>&1)" ;;
+            *)
+              docker pull -q "$SWIFT_IMAGE"
+              machine="$(docker image inspect "$SWIFT_IMAGE" --format '{{index .RepoDigests 0}}')"
+              version="$(docker run --rm "$SWIFT_IMAGE" swift --version 2>&1)" ;;
+          esac
+          compiler="$(grep -i -m 1 'swift version' <<< "$version" | tr -d '\r')"
+          echo "$machine: $compiler"
+          { echo "machine=$machine"; echo "compiler=$compiler"; } >> "$GITHUB_OUTPUT"
+
+  # Which packages run, in groups. With `reuse`, a package whose present measurement key a stored result has is not
+  # run: that result counts, with its own run and date. The excepted packages are recorded as such.
+  plan:
+    name: Groups
+    needs: [heads, machine]
+    if: always() && needs.heads.result == 'success' && needs.heads.outputs.skip != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      parts: ${{ steps.plan.outputs.parts }}
+    steps:
+      - name: Take rule
+        uses: rule-codes/.github/.github/actions/rule@main
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: heads
+          path: work
+      - name: Reuse what is unchanged
+        if: inputs.reuse && inputs.at == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MACHINE: ${{ needs.machine.outputs.machine }}
+          COMPILER: ${{ needs.machine.outputs.compiler }}
+        run: >-
+          tool/rule codes sweep reuse --work work --platform "${{ inputs.platform }}" --package
+          ${{ inputs.platform == 'windows' && '--flag=--build-system --flag=native' || '' }}
+          --machine "$MACHINE" --compiler "$COMPILER" --only "${{ inputs.only }}"
+          ${{ needs.heads.outputs.narrow == 'true' && '--narrow' || '' }} ${{ needs.heads.outputs.full == 'true' && '--full' || '' }}
+      - name: Plan the groups
+        id: plan
+        run: >-
+          tool/rule codes sweep groups --graph work/graph.json --platform ${{ inputs.platform }} --budget ${{ inputs.budget }} --most ${{ inputs.most }}
+          ${{ inputs.reuse && inputs.at == '' && '--tested work/run.txt --reused work/results-reused.jsonl' || format('--only "{0}" {1}', inputs.only, needs.heads.outputs.narrow == 'true' && '--tested work/tested.txt' || '') }}
+          --heads work/heads.json --results work/results-excepted.jsonl --into work/plan.json --output
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: plan
           path: |
             work/heads.json
             work/graph.json
             work/plan.json
-      - if: steps.skip.outputs.skip != 'true'
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: results-excepted
-          path: work/results-excepted.jsonl
+          path: |
+            work/results-excepted.jsonl
+            work/results-reused.jsonl
 
   # Before the groups start: the census pinned for this run records one result written by the tool that writes this
   # platform's results (rule's release build), for one repository at a commit that
@@ -159,8 +236,8 @@ jobs:
   # it, the run fails here with census's reason, and no group or record runs.
   take:
     name: Census takes the results
-    needs: heads
-    if: needs.heads.outputs.skip != 'true' && needs.heads.outputs.parts != '[]'
+    needs: [heads, plan]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.parts != '[]' }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -189,8 +266,8 @@ jobs:
   # run's work stays owed.
   control:
     name: Fails as it must
-    needs: [heads, take]
-    if: needs.heads.outputs.skip != 'true' && needs.heads.outputs.parts != '[]'
+    needs: [heads, plan, take]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.take.result == 'success' && needs.plan.outputs.parts != '[]' }}
     runs-on: ${{ inputs.platform == 'windows' && 'windows-2022' || contains(fromJSON('["ios", "tvos", "watchos", "visionos"]'), inputs.platform) && 'xcode-27' || 'ubuntu-latest' }}
     container: ${{ inputs.platform == 'embedded' && 'mirror.gcr.io/swiftlang/swift@sha256:0b99a1af4bca83951e44c0939e77d3e44d2390177dc950374113fdd9e50707d9' || '' }}
     timeout-minutes: 90
@@ -245,14 +322,14 @@ jobs:
 
   windows:
     name: Group
-    needs: [heads, take, control]
-    if: needs.heads.outputs.skip != 'true' && needs.heads.outputs.parts != '[]' && inputs.platform == 'windows'
+    needs: [heads, plan, take, control]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.control.result == 'success' && needs.plan.outputs.parts != '[]' && inputs.platform == 'windows' }}
     strategy:
       fail-fast: false
       # Its share of the organization's 60 hosted jobs; sweep.yml's parts say how they are divided.
       max-parallel: ${{ inputs.again && 1 || 8 }}
       matrix:
-        part: ${{ fromJSON(needs.heads.outputs.parts) }}
+        part: ${{ fromJSON(needs.plan.outputs.parts) }}
     # windows-2022, not windows-latest: its Visual Studio and Windows SDK are the ones the Swift toolchain's clang
     # supports. The newer image's STL refused the compiler (STL1000, "expected Clang 22 or newer"; rule-codes/Issues#175).
     runs-on: windows-2022
@@ -304,13 +381,13 @@ jobs:
 
   linux:
     name: Group
-    needs: [heads, take, control]
-    if: needs.heads.outputs.skip != 'true' && needs.heads.outputs.parts != '[]' && inputs.platform == 'linux-default'
+    needs: [heads, plan, take, control]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.control.result == 'success' && needs.plan.outputs.parts != '[]' && inputs.platform == 'linux-default' }}
     strategy:
       fail-fast: false
       max-parallel: ${{ inputs.again && 1 || 5 }}
       matrix:
-        part: ${{ fromJSON(needs.heads.outputs.parts) }}
+        part: ${{ fromJSON(needs.plan.outputs.parts) }}
     runs-on: ubuntu-latest
     timeout-minutes: 80
     steps:
@@ -354,13 +431,13 @@ jobs:
 
   embedded:
     name: Group
-    needs: [heads, take, control]
-    if: needs.heads.outputs.skip != 'true' && needs.heads.outputs.parts != '[]' && inputs.platform == 'embedded'
+    needs: [heads, plan, take, control]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.control.result == 'success' && needs.plan.outputs.parts != '[]' && inputs.platform == 'embedded' }}
     strategy:
       fail-fast: false
       max-parallel: ${{ inputs.again && 1 || 2 }}
       matrix:
-        part: ${{ fromJSON(needs.heads.outputs.parts) }}
+        part: ${{ fromJSON(needs.plan.outputs.parts) }}
     runs-on: ubuntu-latest
     container: mirror.gcr.io/swiftlang/swift@sha256:0b99a1af4bca83951e44c0939e77d3e44d2390177dc950374113fdd9e50707d9
     timeout-minutes: 80
@@ -402,14 +479,14 @@ jobs:
 
   devices:
     name: Group
-    needs: [heads, take, control]
-    if: needs.heads.outputs.skip != 'true' && needs.heads.outputs.parts != '[]' && contains(fromJSON('["ios", "tvos", "watchos", "visionos"]'), inputs.platform)
+    needs: [heads, plan, take, control]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.control.result == 'success' && needs.plan.outputs.parts != '[]' && contains(fromJSON('["ios", "tvos", "watchos", "visionos"]'), inputs.platform) }}
     strategy:
       fail-fast: false
       # Hosted macOS runners are few (Coen, 7 December 2026: "we need to run those only when absolutely necessary").
       max-parallel: 2
       matrix:
-        part: ${{ fromJSON(needs.heads.outputs.parts) }}
+        part: ${{ fromJSON(needs.plan.outputs.parts) }}
     runs-on: xcode-27
     timeout-minutes: 80
     env:
@@ -452,12 +529,13 @@ jobs:
 
   record:
     name: Record
-    needs: [heads, take, control, windows, linux, embedded, devices]
+    needs: [heads, machine, plan, take, control, windows, linux, embedded, devices]
     # Not after a census that refused the run's results: that record would hold only notrun. A narrow sweep with no
     # group has no take, and records its excepted results.
-    if: always() && needs.heads.result == 'success' && needs.heads.outputs.skip != 'true' && (needs.take.result == 'success' && needs.control.result == 'success' || needs.heads.outputs.parts == '[]')
+    if: always() && needs.heads.result == 'success' && needs.heads.outputs.skip != 'true' && (needs.take.result == 'success' && needs.control.result == 'success' || needs.plan.outputs.parts == '[]')
     outputs:
       reason: ${{ steps.measured.outputs.reason }}
+      differences: ${{ steps.remember.outputs.differences }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -466,6 +544,8 @@ jobs:
       actions: read
       # census post asks GitHub for the run's identity token, which rule.codes checks.
       id-token: write
+    env:
+      PARTIAL: ${{ needs.plan.outputs.parts != '[]' && ((inputs.platform == 'windows' && needs.windows.result != 'success') || (inputs.platform == 'linux-default' && needs.linux.result != 'success') || (inputs.platform == 'embedded' && needs.embedded.result != 'success') || (contains(fromJSON('["ios", "tvos", "watchos", "visionos"]'), inputs.platform) && needs.devices.result != 'success')) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Take rule
@@ -504,7 +584,6 @@ jobs:
       - name: Write the record
         env:
           GH_TOKEN: ${{ github.token }}
-          PARTIAL: ${{ needs.heads.outputs.parts != '[]' && ((inputs.platform == 'windows' && needs.windows.result != 'success') || (inputs.platform == 'linux-default' && needs.linux.result != 'success') || (inputs.platform == 'embedded' && needs.embedded.result != 'success') || (contains(fromJSON('["ios", "tvos", "watchos", "visionos"]'), inputs.platform) && needs.devices.result != 'success')) }}
           NARROW: ${{ needs.heads.outputs.narrow == 'true' }}
           PROBE: ${{ inputs.only != '' }}
         # A census that refuses the record fails this step, so nothing is pushed or posted. A whole sweep that is no
@@ -514,6 +593,15 @@ jobs:
           out/census record --platform "${{ inputs.platform }}" --work work --sweeps work/sweeps --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           --started "${{ needs.heads.outputs.started }}" --rule ""
           ${{ env.PARTIAL == 'true' && '--partial' || '' }} ${{ inputs.at != '' && '--baseline' || inputs.again && '--again' || env.PROBE == 'true' && '--probe' || '' }} ${{ env.NARROW == 'true' && '--narrow' || '' }}
+      # The results a later sweep reuses. A probe and a run at a baseline are not kept. A full sweep names each result
+      # that differs from the stored one with the same key; the job alarm writes them to an issue.
+      - name: Remember the results
+        id: remember
+        if: inputs.reuse && inputs.at == '' && (inputs.again || inputs.only == '')
+        run: >-
+          tool/rule codes sweep remember --work work --sweeps work/sweeps --platform "${{ inputs.platform }}" --started "${{ needs.heads.outputs.started }}"
+          --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          ${{ needs.heads.outputs.full == 'true' && inputs.only == '' && needs.heads.outputs.narrow != 'true' && needs.plan.result == 'success' && env.PARTIAL != 'true' && '--full' || '' }}
       - name: Push the record
         run: tool/rule codes sweep keep --directory work/sweeps --branch sweeps --message "The ${{ inputs.platform }} sweep of ${{ needs.heads.outputs.started }}" --body "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
       - name: Post the record to rule.codes
@@ -525,7 +613,7 @@ jobs:
   # packages, not the check, and leave the issue as it is.
   alarm:
     name: Alarm
-    needs: [heads, control, record]
+    needs: [heads, plan, control, record]
     if: >-
       always() && needs.heads.result == 'success' && needs.heads.outputs.skip != 'true' &&
       inputs.at == '' && (inputs.again || inputs.only == '')
@@ -538,13 +626,21 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Take rule
         uses: rule-codes/.github/.github/actions/rule@main
+      - name: Name the results that differ with the same key
+        if: needs.record.outputs.differences != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DIFFERENCES: ${{ needs.record.outputs.differences }}
+        run: |
+          echo "$DIFFERENCES" >> "$GITHUB_STEP_SUMMARY"
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "The ${{ inputs.platform }} sweep of ${{ needs.heads.outputs.started }} gave other results on unchanged code" --body "$DIFFERENCES"
       - name: Raise or close the alarm
         env:
           GH_TOKEN: ${{ github.token }}
           PLATFORM: ${{ inputs.platform }}
           CONTROL: ${{ needs.control.result }}
           REASON: ${{ needs.control.outputs.reason || needs.record.outputs.reason }}
-          MEASURED: ${{ needs.control.result == 'success' && needs.record.result == 'success' }}
+          MEASURED: ${{ (needs.control.result == 'success' || needs.plan.outputs.parts == '[]') && needs.record.result == 'success' }}
         run: |
           alarm() { tool/rule codes sweep alarm --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" --repository "${{ github.repository }}" --summary "$GITHUB_STEP_SUMMARY" "$@"; }
           if [ "$MEASURED" = true ]; then

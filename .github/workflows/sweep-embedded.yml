@@ -27,6 +27,10 @@ on:
         description: With only, post the results to census as checks run again; without it they are a probe, which census does not take.
         type: boolean
         default: false
+      full:
+        description: Measure everything and reuse no stored result.
+        type: boolean
+        default: false
       force:
         description: Sweep even when no head moved since the last sweep.
         type: boolean
@@ -47,8 +51,8 @@ jobs:
     if: needs.start.outputs.start == 'true'
     # One sweep at a time; a sweep started by hand while one goes waits here.
     concurrency:
-      # A run at a baseline has a group of its own, so that it replaces no sweep that waits.
-      group: ${{ inputs.at != '' && format('sweep-embedded-{0}', github.run_id) || 'sweep-embedded' }}
+      # A run of named repositories has a group of its own: it waits behind no whole sweep and replaces none that waits.
+      group: ${{ (inputs.at != '' || inputs.only != '') && format('sweep-embedded-{0}', github.run_id) || 'sweep-embedded' }}
       cancel-in-progress: false
     # The called workflow's alarm job alone takes issues: write; its other jobs are held to less.
     permissions:
@@ -65,6 +69,9 @@ jobs:
       only: ${{ inputs.only || '' }}
       again: ${{ inputs.again || false }}
       at: ${{ inputs.at || '' }}
+      # Only what changed runs; once a week the night's sweep measures everything (Coen, 24 December 2026: "Once a week").
+      reuse: true
+      full: ${{ inputs.full || false }}
       force: ${{ inputs.force || inputs.at != '' }}
       # The hour (UTC) from which the night's whole sweep is owed.
       night: 1
