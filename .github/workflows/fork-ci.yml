@@ -19,6 +19,17 @@ name: Fork CI (reusable)
 # is gone, each make the run red, and each is named as an error of the run and in its summary. Census's inventory names
 # the original and the version it matches; a fork that it states for Apple's platforms alone runs on macOS only.
 #
+# After a green proof each platform also runs
+#
+#   rule codes fork eval      the speed of the fork beside the untouched original's, in the same run, under the original's
+#                             own benchmarks, else a package of benchmarks the fork holds in Benchmarks, else the
+#                             original's tests (a weak load).
+#
+# It judges counts only: allocations, and on Linux the instructions that valgrind counts (GitHub's runners are virtual
+# machines, on which neither system counts instructions). It never makes the run red. A count that is worse than the
+# lowest ratio census holds is a warning of the run, with the benchmark named; the summary lists every gap. The
+# numbers are the artifact "speed-<platform>", which the workflow census.yml sends to census.
+#
 # A run leaves the counts of the original's tests as a notice, "upstream tests on <platform>". The workflow census.yml
 # reads the notices of the forks' green runs and states them in census's inventory: rule.codes takes a post only from
 # a workflow of this repository, so a fork's own run cannot state them.
@@ -168,6 +179,37 @@ jobs:
             | "::error title=the public API on \(env.PLATFORM)::\(.kind) \(if (.module // "") == "" then "" else .module + "." end)\(.symbol): \(.message)" | gsub("%"; "%25") | gsub("\r?\n"; " ")' "$found/gaps.jsonl"
           if [ ! -s "$found/gaps.jsonl" ]; then echo "::error title=the public API on $PLATFORM::$(tail -1 "$found/log.txt")"; fi
           exit "$status"
+      # Allowed to fail, and with a time of its own: speed is a finding, never a reason that a push does not land.
+      - name: Measure the speed beside the original's
+        continue-on-error: true
+        timeout-minutes: 50
+        env:
+          PLATFORM: ${{ matrix.platform }}
+        run: |
+          found="$RUNNER_TEMP/speed"
+          mkdir -p "$found"
+          if [ "$PLATFORM" = linux ]; then apt-get install -y -qq --no-install-recommends valgrind > /dev/null || true; fi
+          rule codes fork eval --work "$found/work" --minutes 40 --output "$found/speed.json" . 2>&1 | tee "$found/log.txt" || true
+          {
+            echo "### The speed beside the original's, on $PLATFORM"
+            echo
+            grep '^rule codes fork eval: ' "$found/log.txt" | tail -1 || echo "No result: $(tail -1 "$found/log.txt")"
+            if grep -q '^worse than reached' "$found/log.txt"; then printf '\nWorse than the lowest ratio reached so far:\n\n'; sed -n 's/^worse than reached/- reached/p' "$found/log.txt"; fi
+            if grep -q '^gap: ' "$found/log.txt"; then printf '\nGaps (at most 50 are shown):\n\n'; sed -n 's/^gap: /- /p' "$found/log.txt" | head -50; fi
+            if grep -q '^not measured: ' "$found/log.txt"; then printf '\nNot measured (at most 20 are shown):\n\n'; sed -n 's/^not measured: /- /p' "$found/log.txt" | head -20; fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          # GitHub keeps 10 warnings of a step; the summary has them all.
+          sed -n 's/%/%25/g; s/^worse than reached/reached/p' "$found/log.txt" | head -9 | while read -r line; do echo "::warning title=slower than before on $PLATFORM::$line"; done
+          if [ -s "$found/speed.json" ]; then jq -c '"::notice title=speed on \(.platform)::\({load, measures: (.measures | length)})"' -r "$found/speed.json"; fi
+      - name: Keep the speed
+        continue-on-error: true
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: speed-${{ matrix.platform }}
+          path: ${{ runner.temp }}/speed/speed.json
+          if-no-files-found: ignore
+          overwrite: true
+          retention-days: 30
 
   again:
     name: Again

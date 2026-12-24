@@ -228,7 +228,8 @@ jobs:
       - name: State it
         run: out/census post --kind placement --census "$CENSUS" work/latest.json
 
-  # Each fork's own check (fork-ci.yml) leaves the counts of the original's tests as a notice of its green run. The
+  # Each fork's own check (fork-ci.yml) leaves the counts of the original's tests as a notice of its green run, and its
+  # speed beside the original's as an artifact with a notice that says so. The
   # server takes a post from this repository's workflows alone, so this job states them in census's inventory: of each
   # fork whose checks at main's head are all green, Linux's counts, else macOS's, where they differ from what is held.
   forks:
@@ -256,7 +257,9 @@ jobs:
               repositories(first: 50, after: $endCursor, isArchived: false) {
                 pageInfo { hasNextPage endCursor }
                 nodes { nameWithOwner defaultBranchRef { target { ... on Commit { statusCheckRollup {
-                  state contexts(first: 20) { nodes { ... on CheckRun { annotations(first: 20) { nodes { title message } } } } }
+                  state contexts(first: 20) { nodes { ... on CheckRun {
+                    completedAt checkSuite { workflowRun { databaseId } } annotations(first: 40) { nodes { title message } }
+                  } } }
                 } } } } }
               }
             }
@@ -272,8 +275,41 @@ jobs:
             | select(. != null and (.tests != $fork["upstream-tests"] or .passing != $fork["upstream-passing"]))
             | "\($fork.repository) \(.tests) \(.passing)"' work/checks.json | tee work/counts.txt
           echo "count=$(wc -l < work/counts.txt)" >> "$GITHUB_OUTPUT"
+      # Each measurement of speed is sent once: the cache holds the runs that were sent, one line for each platform.
+      - name: Take the list of the speeds sent
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: work/sent
+          key: fork-speed-${{ github.run_id }}
+          restore-keys: fork-speed-
+      # A server that does not answer its page of gaps yet cannot take a speed either; it is sent after its release.
+      - name: Read the speeds of the newest runs
+        id: speeds
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p work/speeds work/sent
+          touch work/sent/runs.txt
+          jq -r '.data.organization.repositories.nodes[] | .nameWithOwner as $fork | .defaultBranchRef.target.statusCheckRollup.contexts.nodes[]?
+            | .checkSuite.workflowRun.databaseId as $run | .completedAt as $at
+            | .annotations.nodes[]? | select((.title // "") | startswith("speed on ")) | "\($fork) \(.title | ltrimstr("speed on ")) \($run) \($at)"' \
+            work/checks.json | sort -u > work/measured.txt
+          if curl -fsS -m 60 -o /dev/null https://rule.codes/repositories/gaps.json; then
+            while read -r fork platform run at; do
+              if grep -qxF "$fork $platform $run" work/sent/runs.txt; then continue; fi
+              id="$(gh api "repos/$fork/actions/runs/$run/artifacts?per_page=100" --jq "[.artifacts[] | select(.name == \"speed-$platform\" and .expired == false)][0].id // empty")" || continue
+              if [ -z "$id" ] || ! gh api "repos/$fork/actions/artifacts/$id/zip" > work/speed.zip; then continue; fi
+              unzip -p work/speed.zip speed.json | jq -c --arg run "https://github.com/$fork/actions/runs/$run" --arg at "$at" \
+                '. + {run: $run, started: $at}' > "work/speeds/${fork#*/}-$platform.json" || rm -f "work/speeds/${fork#*/}-$platform.json"
+              echo "$fork $platform $run" >> work/sending.txt
+            done < work/measured.txt
+          else
+            echo "::notice title=speed::rule.codes does not take the speed of a fork yet; $(wc -l < work/measured.txt) measurements wait"
+          fi
+          touch work/sending.txt
+          echo "count=$(wc -l < work/sending.txt)" >> "$GITHUB_OUTPUT"
       - name: Take the census command
-        if: steps.counts.outputs.count != '0'
+        if: steps.counts.outputs.count != '0' || steps.speeds.outputs.count != '0'
         uses: ./.github/actions/census
         with:
           image: ${{ env.SWIFT_IMAGE }}
@@ -284,6 +320,19 @@ jobs:
             out/census fork --repository "$fork" --tests "$tests" --passing "$passing" --out "work/forks/${fork#*/}.json"
           done < work/counts.txt
           out/census post --kind placement --census "$CENSUS" work/forks/
+      - name: Send the speeds
+        if: steps.speeds.outputs.count != '0'
+        run: |
+          out/census post --kind speed --census "$CENSUS" work/speeds/
+          cat work/sent/runs.txt work/sending.txt | sort -u > work/runs.txt
+          # A run that is no fork's newest is asked for no more.
+          grep -xFf <(awk '{print $1, $2, $3}' work/measured.txt) work/runs.txt > work/sent/runs.txt || true
+      - name: Keep the list of the speeds sent
+        if: steps.speeds.outputs.count != '0'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: work/sent
+          key: fork-speed-${{ github.run_id }}
 
   upstreams:
     name: Compare forks with their upstream's newest tag
