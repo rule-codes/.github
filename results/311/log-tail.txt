@@ -1,0 +1,174 @@
+rule-codes/shared e347949
+$ swift package update
+Fetching https://github.com/rule-codes/lock from cache
+Fetched https://github.com/rule-codes/lock from cache (0.49s)
+Fetching https://github.com/rule-codes/optic from cache
+Fetched https://github.com/rule-codes/optic from cache (0.44s)
+Fetching https://github.com/rule-codes/either from cache
+Fetched https://github.com/rule-codes/either from cache (0.47s)
+Creating working copy for https://github.com/rule-codes/optic
+Working copy of https://github.com/rule-codes/optic resolved at main (56b594d)
+Creating working copy for https://github.com/rule-codes/either
+Working copy of https://github.com/rule-codes/either resolved at main (0818555)
+Creating working copy for https://github.com/rule-codes/lock
+Working copy of https://github.com/rule-codes/lock resolved at main (7b17313)
+$ env -u MACOS_READ_RULE_CODES -u MACOS_READ_RULE_WORKS swift test --traits Source
+Building for debugging...
+[Computing dependencies]
+[Constructing description]
+[Pre-planning 1 / 281]
+[Planning deferred tasks]
+[15 / 134] Shared
+[52 / 134] Optic
+[62 / 134]
+[64 / 136] Either
+[66 / 140]
+[68 / 140] Either
+[75 / 141]
+[77 / 145] Optic
+[78 / 145] Optic
+[86 / 163]
+[87 / 163] Optic
+[92 / 163] Optic
+[96 / 163] Optic-product
+[101 / 163]
+[102 / 163]
+[103 / 163]
+[107 / 163] Lock
+[108 / 163] Lock
+[116 / 164] Shared
+[120 / 168] Shared
+[129 / 169]
+[131 / 169] Shared
+[138 / 174] Shared Source
+[139 / 174] Shared Source
+[146 / 181] Shared Source
+[149 / 181]
+[150 / 181] Shared Source
+[156 / 182] Shared Source Tests-product
+[160 / 186] Shared Tests-product
+[161 / 186] Shared Source Tests-product
+[164 / 186] Shared Tests-product
+[173 / 186] Shared Source Tests-product
+[174 / 186] AllIncludingTests
+[174 / 186] Shared Tests-product
+[176 / 186] Shared Tests-product
+[178 / 186] Shared Source Tests-product
+[182 / 186] Shared Source Tests-product
+Build complete! (18.78 sec)
+Test Suite 'All tests' started at 2026-12-24 09:42:48.671.
+Test Suite 'All tests' passed at 2026-12-24 09:42:48.674.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.003) seconds
+Test Suite 'All tests' started at 2026-12-24 09:42:48.800.
+Test Suite 'All tests' passed at 2026-12-24 09:42:48.804.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.004) seconds
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Shared.Recorder Tests" started.
+◇ Suite "Shared.Reader Tests" started.
+◇ Suite "Shared.Partial Tests" started.
+◇ Suite "Registrar Tests" started.
+◇ Suite "Shared Tests" started.
+◇ Test "The value from before a change stays until the change is confirmed" started.
+◇ Test "A recorder of a part does not see a change beside it" started.
+◇ Test "A reader of a part follows the whole" started.
+◇ Test "Two absent parts are equal" started.
+◇ Test "Two prisms and a lens in a row reach through each" started.
+◇ Test "A change through a part tells who reads the whole, a part or a reader" started.
+◇ Test "A body that throws passes its error on and keeps what it changed" started.
+◇ Test "A change gives back what its body gives" started.
+◇ Test "An element is followed by its identity and not by its position" started.
+◇ Test "A change of a part that is absent tells nobody" started.
+◇ Test "Every copy sees the same value" started.
+◇ Test "An optional in an optional is present only where both are" started.
+◇ Test "A lens reaches a part that is computed" started.
+◇ Test "A part that goes away while it is held is absent and cannot be brought back through it" started.
+◇ Test "The whole is freed with its last holder" started.
+◇ Test "One change tells an observer once, and it can read the new value at once" started.
+◇ Test "Many tasks lose no change" started.
+◇ Test "One case of an enum is held only while it is the case" started.
+◇ Test "Equality compares values and identity compares the whole they live in" started.
+◇ Test "A stored property is read and changed in the whole" started.
+◇ Test "An element is reached through a part that can be absent" started.
+✔ Test "The value from before a change stays until the change is confirmed" passed after 0.001 seconds.
+✔ Test "A recorder of a part does not see a change beside it" passed after 0.001 seconds.
+✔ Test "Two absent parts are equal" passed after 0.001 seconds.
+✔ Test "A reader of a part follows the whole" passed after 0.002 seconds.
+✔ Test "Two prisms and a lens in a row reach through each" passed after 0.001 seconds.
+✔ Test "A change gives back what its body gives" passed after 0.001 seconds.
+✔ Test "An element is followed by its identity and not by its position" passed after 0.001 seconds.
+✔ Test "Every copy sees the same value" passed after 0.001 seconds.
+✔ Test "A change of a part that is absent tells nobody" passed after 0.001 seconds.
+✔ Test "A body that throws passes its error on and keeps what it changed" passed after 0.001 seconds.
+✔ Test "An optional in an optional is present only where both are" passed after 0.001 seconds.
+✔ Test "A change through a part tells who reads the whole, a part or a reader" passed after 0.002 seconds.
+✔ Test "A lens reaches a part that is computed" passed after 0.001 seconds.
+✔ Test "The whole is freed with its last holder" passed after 0.001 seconds.
+✔ Test "A part that goes away while it is held is absent and cannot be brought back through it" passed after 0.001 seconds.
+✔ Test "One change tells an observer once, and it can read the new value at once" passed after 0.010 seconds.
+✔ Test "An element is reached through a part that can be absent" passed after 0.010 seconds.
+✔ Test "One case of an enum is held only while it is the case" passed after 0.011 seconds.
+✔ Test "Equality compares values and identity compares the whole they live in" passed after 0.011 seconds.
+✔ Test "A stored property is read and changed in the whole" passed after 0.011 seconds.
+✔ Suite "Shared.Recorder Tests" passed after 0.012 seconds.
+✔ Suite "Shared.Partial Tests" passed after 0.012 seconds.
+✔ Suite "Shared.Reader Tests" passed after 0.013 seconds.
+✔ Suite "Registrar Tests" passed after 0.012 seconds.
+✔ Test "Many tasks lose no change" passed after 0.011 seconds.
+✔ Suite "Shared Tests" passed after 0.012 seconds.
+✔ Test run with 21 tests in 5 suites passed after 0.014 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Shared.Source.Memory Tests" started.
+◇ Suite "Shared.Source Tests" started.
+◇ Test "A source in memory takes the place of another through a parameter" started.
+◇ Test "Two sources in memory are two values" started.
+◇ Test "A slow load that a change overtakes does not overwrite the change" started.
+◇ Test "A load that brings the same value tells nobody" started.
+◇ Test "Holders that start at the same moment share one value and one load" started.
+◇ Test "Many tasks lose no change, and the last value is saved" started.
+◇ Test "A save that fails keeps the change, and saving again sends it" started.
+◇ Test "Following ends with the last holder, and a part of the value is a holder" started.
+◇ Test "A source that cannot save gives a reader that follows it" started.
+◇ Test "A change is saved also when its last holder goes before the save ends" started.
+◇ Test "Saving now writes a default that was never changed" started.
+◇ Test "A source is loaded, followed and saved to" started.
+◇ Test "Loading and saving are told while they go on, and an observer sees it" started.
+◇ Test "A source that holds nothing gives the default, also when it is emptied later" started.
+◇ Test "A reader and a holder of one source share its value" started.
+◇ Test "Following that fails is told, and loading again follows again" started.
+◇ Test "A load that fails is told and thrown, and the next one that works clears it" started.
+◇ Test "The echo of a save does not overwrite a later change, and a change elsewhere after it arrives" started.
+✔ Test "Two sources in memory are two values" passed after 0.008 seconds.
+✔ Test "A source that cannot save gives a reader that follows it" passed after 0.007 seconds.
+✔ Test "Many tasks lose no change, and the last value is saved" passed after 0.008 seconds.
+✔ Test "A reader and a holder of one source share its value" passed after 0.007 seconds.
+✔ Test "Holders that start at the same moment share one value and one load" passed after 0.008 seconds.
+✔ Test "A slow load that a change overtakes does not overwrite the change" passed after 0.008 seconds.
+✔ Test "Saving now writes a default that was never changed" passed after 0.008 seconds.
+✔ Test "Loading and saving are told while they go on, and an observer sees it" passed after 0.008 seconds.
+✔ Test "A load that brings the same value tells nobody" passed after 0.008 seconds.
+✔ Test "A change is saved also when its last holder goes before the save ends" passed after 0.008 seconds.
+✔ Test "Following ends with the last holder, and a part of the value is a holder" passed after 0.008 seconds.
+✔ Test "A source in memory takes the place of another through a parameter" passed after 0.009 seconds.
+✔ Test "A source is loaded, followed and saved to" passed after 0.008 seconds.
+✔ Test "A source that holds nothing gives the default, also when it is emptied later" passed after 0.008 seconds.
+✔ Suite "Shared.Source.Memory Tests" passed after 0.009 seconds.
+✔ Test "Following that fails is told, and loading again follows again" passed after 0.008 seconds.
+✔ Test "The echo of a save does not overwrite a later change, and a change elsewhere after it arrives" passed after 0.008 seconds.
+✔ Test "A save that fails keeps the change, and saving again sends it" passed after 0.009 seconds.
+✔ Test "A load that fails is told and thrown, and the next one that works clears it" passed after 0.008 seconds.
+✔ Suite "Shared.Source Tests" passed after 0.010 seconds.
+✔ Test run with 18 tests in 2 suites passed after 0.010 seconds.
+repeat: run 2 of 10, exit 0
+repeat: run 3 of 10, exit 0
+repeat: run 4 of 10, exit 0
+repeat: run 5 of 10, exit 0
+repeat: run 6 of 10, exit 0
+repeat: run 7 of 10, exit 0
+repeat: run 8 of 10, exit 0
+repeat: run 9 of 10, exit 0
+repeat: run 10 of 10, exit 0
+repeat: 0 of 10 runs failed
