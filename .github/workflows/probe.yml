@@ -14,7 +14,7 @@ jobs:
           time (apt-get update -qq && apt-get install -y -qq valgrind > /dev/null)
           clang -O2 -shared -fPIC probe.c -o p.so
           for i in 1 2 3; do SPEED_PROBE=$PWD/o.txt LD_PRELOAD=$PWD/p.so ls > /dev/null; done; cat o.txt
-          mkdir t && cd t && swift package init --type library --name t -q; cat > Tests/tTests/x.swift <<'S'
+          mkdir t && cd t && swift package init --type library --name t; cat > Tests/tTests/x.swift <<'S'
           import XCTest
           final class A: XCTestCase { func testA() { var d: [String: Int] = [:]; for i in 0..<1000 { d["\(i) long enough to allocate"] = i }; XCTAssertEqual(d.count, 1000) } }
           S
@@ -37,7 +37,7 @@ jobs:
       - name: artifact of another public repository
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
-          gh api repos/rule-codes/rule/actions/artifacts/17801459929/zip > a.zip; ls -la a.zip; head -c 200 a.zip | strings | head -3
+          true
           id=$(gh api "repos/rule-codes/rule/actions/artifacts?per_page=1" --jq '.artifacts[0].id'); echo "id $id"; gh api repos/rule-codes/rule/actions/artifacts/$id/zip > b.zip; ls -la b.zip
           for r in rule-works/census apple/swift-nio; do id=$(gh api "repos/$r/actions/artifacts?per_page=1" --jq '.artifacts[0].id'); echo "$r $id"; gh api repos/$r/actions/artifacts/$id/zip > c.zip || true; ls -la c.zip; done
   mac:
@@ -50,7 +50,7 @@ jobs:
           sudo xcode-select -s /Applications/Xcode_27.3.app
           clang -O2 -shared -fPIC probe.c -o p.dylib; clang -O2 -arch arm64e -shared probe.c -o pe.dylib
           file $(xcrun -f xctest)
-          mkdir t && cd t && swift package init --type library --name t -q; cat > Tests/tTests/x.swift <<'S'
+          mkdir t && cd t && swift package init --type library --name t; cat > Tests/tTests/x.swift <<'S'
           import XCTest
           final class A: XCTestCase { func testA() { var d: [String: Int] = [:]; for i in 0..<1000 { d["\(i) long enough to allocate"] = i }; XCTAssertEqual(d.count, 1000) } }
           S
