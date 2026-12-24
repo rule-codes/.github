@@ -1,0 +1,399 @@
+◇ Test "an out-of-range magnitude is refused" started.
+◇ Test "signed boundaries convert exactly" started.
+◇ Test "decoding past the end of an array reports valueNotFound" started.
+◇ Test "an error that is not a DecodingError is preserved underneath" started.
+◇ Test "a custom initializer's validation surfaces with its coding path" started.
+◇ Test "requesting an unkeyed container from a non-array fails" started.
+◇ Test "a failed nested unkeyed container does not consume the element" started.
+◇ Test "wrong value type reports typeMismatch" started.
+◇ Test "a failed nested keyed container does not consume the element" started.
+◇ Test "null where a value is required reports valueNotFound" started.
+◇ Test "requesting a keyed container from a non-object fails" started.
+◇ Test "duplicate object keys resolve to the first occurrence" started.
+◇ Test "type mismatch inside an array names the failing index" started.
+◇ Test "a nested custom failure keeps its full coding path" started.
+◇ Test "a failed decode does not consume the array element" started.
+◇ Test "missing key reports keyNotFound naming the key" started.
+◇ Test "a key is found under its own code units only" started.
+◇ Test "decodes a manifest-shaped document end to end" started.
+◇ Test "a remote location decodes" started.
+◇ Test "a mirror-transformed local location decodes" started.
+✔ Suite "JSON.Decoder.Container Tests" passed after 0.042 seconds.
+✔ Test "round-trips dictionaries and optionals" passed after 0.009 seconds.
+✔ Test "round-trips primitives" passed after 0.009 seconds.
+✔ Test "round-trips every integer width at its bounds" passed after 0.009 seconds.
+✔ Test "round-trips enums with associated values" passed after 0.009 seconds.
+✔ Test "round-trips nested structures" passed after 0.009 seconds.
+✔ Test "round-trips through serialized text" passed after 0.009 seconds.
+✔ Test "a repeated key keeps the last value" passed after 0.009 seconds.
+✔ Test "encodes nested keyed and unkeyed containers" passed after 0.009 seconds.
+✔ Test "encodes a bare string through a single-value container" passed after 0.009 seconds.
+✔ Test "encodes nil as null" passed after 0.009 seconds.
+✔ Test "the text is refused wherever the parser refuses it, asked for or not" passed after 0.043 seconds.
+✔ Test "encodes every primitive the containers expose" passed after 0.009 seconds.
+✔ Test "rejects a non-finite number with its coding path" passed after 0.009 seconds.
+✔ Test "encodes an unsigned value above Int64.max" passed after 0.009 seconds.
+✔ Test "decodes a bare string through a single-value container" passed after 0.013 seconds.
+✔ Test "decodes every primitive the containers expose" passed after 0.012 seconds.
+✔ Test "decodes a bare bool through a single-value container" passed after 0.012 seconds.
+✔ Test "decodes an array into a synthesized collection" passed after 0.012 seconds.
+✔ Test "decodeIfPresent distinguishes absent from null" passed after 0.012 seconds.
+✔ Test "reports the cursor state of an unkeyed container" passed after 0.012 seconds.
+✔ Test "decodes nested arrays" passed after 0.012 seconds.
+✔ Test "decodes a synthesized enum carrying associated values" passed after 0.012 seconds.
+✔ Test "ignores object keys the target does not declare" passed after 0.012 seconds.
+✔ Test "decodes a synthesized raw-value enum" passed after 0.012 seconds.
+✔ Test "decodes a nil optional through a single-value container" passed after 0.012 seconds.
+✔ Test "decodes a dictionary keyed by string" passed after 0.012 seconds.
+✔ Test "contains reports true for a key whose value is null" passed after 0.012 seconds.
+✔ Test "decodes a nested keyed container" passed after 0.012 seconds.
+✔ Test "decodes a non-nil optional through a single-value container" passed after 0.012 seconds.
+✔ Test "a finite negative value too large in magnitude for Float is refused" passed after 0.012 seconds.
+✔ Test "a negative value is never admitted as unsigned" passed after 0.012 seconds.
+✔ Test "a fractional value is never truncated into an integer" passed after 0.012 seconds.
+✔ Test "wraps a foreign error as the underlying error" passed after 0.020 seconds.
+✔ Test "floating-point values decode from every numeric arm" passed after 0.012 seconds.
+✔ Test "finite rounding that stays finite is admitted" passed after 0.012 seconds.
+✔ Test "a finite value too large for Float is refused" passed after 0.012 seconds.
+✔ Test "strings and booleans are never coerced into numbers" passed after 0.011 seconds.
+✔ Test "unsigned boundaries convert exactly" passed after 0.011 seconds.
+✔ Test "an integral value written with an exponent decodes as an integer" passed after 0.011 seconds.
+✔ Test "numbers are never coerced into strings or booleans" passed after 0.011 seconds.
+✔ Test "the largest finite Float decodes" passed after 0.011 seconds.
+✔ Test "an out-of-range magnitude is refused" passed after 0.011 seconds.
+✔ Test "signed boundaries convert exactly" passed after 0.011 seconds.
+✔ Test "decoding past the end of an array reports valueNotFound" passed after 0.011 seconds.
+✔ Test "an error that is not a DecodingError is preserved underneath" passed after 0.011 seconds.
+✔ Test "a custom initializer's validation surfaces with its coding path" passed after 0.011 seconds.
+✔ Test "requesting an unkeyed container from a non-array fails" passed after 0.011 seconds.
+✔ Test "a failed nested unkeyed container does not consume the element" passed after 0.011 seconds.
+✔ Test "wrong value type reports typeMismatch" passed after 0.011 seconds.
+✔ Test "a failed nested keyed container does not consume the element" passed after 0.011 seconds.
+✔ Test "null where a value is required reports valueNotFound" passed after 0.011 seconds.
+✔ Test "requesting a keyed container from a non-object fails" passed after 0.011 seconds.
+✔ Test "duplicate object keys resolve to the first occurrence" passed after 0.011 seconds.
+✔ Test "type mismatch inside an array names the failing index" passed after 0.011 seconds.
+✔ Test "a nested custom failure keeps its full coding path" passed after 0.011 seconds.
+✔ Test "a failed decode does not consume the array element" passed after 0.011 seconds.
+✔ Test "underflow to zero remains ordinary rounding" passed after 0.012 seconds.
+✔ Test "missing key reports keyNotFound naming the key" passed after 0.011 seconds.
+✔ Test "a key is found under its own code units only" passed after 0.011 seconds.
+✔ Test "decodes a manifest-shaped document end to end" passed after 0.011 seconds.
+✔ Test "a mirror-transformed local location decodes" passed after 0.011 seconds.
+✔ Suite "Round Trip" passed after 0.053 seconds.
+✔ Suite Unit passed after 0.022 seconds.
+✔ Suite Numeric passed after 0.022 seconds.
+✔ Suite Unit passed after 0.054 seconds.
+✔ Suite "Edge Case" passed after 0.022 seconds.
+✔ Suite Test passed after 0.054 seconds.
+✔ Suite "JSON.Encoder Tests" passed after 0.055 seconds.
+✔ Test "a remote location decodes" passed after 0.012 seconds.
+✔ Suite Integration passed after 0.022 seconds.
+✔ Suite Test passed after 0.054 seconds.
+✔ Suite "JSON.Decoder Tests" passed after 0.055 seconds.
+✔ Test "a member the type does not ask for is checked but never built" passed after 0.069 seconds.
+✔ Suite "JSON.Decoder.Document Tests" passed after 0.070 seconds.
+✔ Test run with 71 tests in 12 suites passed after 0.070 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Slug JSON Tests" started.
+◇ Suite Test started.
+◇ Test "a slug round-trips through its coder as its text" started.
+◇ Test "the coder refuses text that is not a slug" started.
+✔ Test "a slug round-trips through its coder as its text" passed after 0.003 seconds.
+✔ Test "the coder refuses text that is not a slug" passed after 0.003 seconds.
+✔ Suite Test passed after 0.003 seconds.
+✔ Suite "Slug JSON Tests" passed after 0.004 seconds.
+✔ Test run with 2 tests in 2 suites passed after 0.005 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite JSON started.
+◇ Suite Service started.
+◇ Suite Serve started.
+◇ Test "a failure of the operation is given as its failure" started.
+◇ Test "arguments that do not read as the input never reach the operation" started.
+◇ Test "a call that returns a coded record gives the record as JSON" started.
+◇ Test "a call that returns a value gives the value as JSON" started.
+◇ Test "a call that returns nothing gives no value" started.
+✔ Test "a call that returns a coded record gives the record as JSON" passed after 0.011 seconds.
+✔ Test "a call that returns a value gives the value as JSON" passed after 0.011 seconds.
+✔ Test "a call that returns nothing gives no value" passed after 0.011 seconds.
+✔ Test "a failure of the operation is given as its failure" passed after 0.011 seconds.
+✔ Test "arguments that do not read as the input never reach the operation" passed after 0.012 seconds.
+✔ Suite Serve passed after 0.012 seconds.
+✔ Suite Service passed after 0.012 seconds.
+✔ Suite JSON passed after 0.012 seconds.
+✔ Test run with 5 tests in 3 suites passed after 0.013 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "JSON Macros Tests" started.
+◇ Suite "Coded macro" started.
+◇ Test "a JSON member and a count member take the whole value and count coders" started.
+◇ Test "a record gets one member per stored property, in their order" started.
+◇ Test "a nested record is named by its full path and built by the initializer it declares" started.
+◇ Test "snake case keys, a named key, a dictionary and omitted nulls" started.
+◇ Test "a dictionary keyed by another type codes its keys by that type" started.
+◇ Test "a keyword name is a key and a label without its backticks" started.
+✔ Test "a record gets one member per stored property, in their order" passed after 1.954 seconds.
+✔ Test "a JSON member and a count member take the whole value and count coders" passed after 1.954 seconds.
+✔ Test "a nested record is named by its full path and built by the initializer it declares" passed after 1.954 seconds.
+✔ Test "a dictionary keyed by another type codes its keys by that type" passed after 1.954 seconds.
+✔ Test "a keyword name is a key and a label without its backticks" passed after 1.959 seconds.
+✔ Test "snake case keys, a named key, a dictionary and omitted nulls" passed after 1.961 seconds.
+✔ Suite "Coded macro" passed after 1.961 seconds.
+✔ Suite "JSON Macros Tests" passed after 1.962 seconds.
+✔ Test run with 6 tests in 2 suites passed after 1.962 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ISO started.
+◇ Suite "9945" started.
+◇ Suite Filename started.
+◇ Suite Coding started.
+◇ Suite Unit started.
+◇ Test "a file name round-trips as its text" started.
+◇ Test "an empty text is refused" started.
+◇ Test "a text with a path separator is refused" started.
+✔ Test "an empty text is refused" passed after 0.103 seconds.
+✔ Test "a text with a path separator is refused" passed after 0.113 seconds.
+✔ Test "a file name round-trips as its text" passed after 0.120 seconds.
+✔ Suite Unit passed after 0.120 seconds.
+✔ Suite Coding passed after 0.120 seconds.
+✔ Suite Filename passed after 0.120 seconds.
+✔ Suite "9945" passed after 0.120 seconds.
+✔ Suite ISO passed after 0.121 seconds.
+✔ Test run with 3 tests in 5 suites passed after 0.121 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "JSON ISO 8601 Tests" started.
+◇ Suite Test started.
+◇ Test "a non-zero offset keeps its instant" started.
+◇ Test "a date and time is coded as its text" started.
+◇ Test "a text that is no date and time is refused" started.
+◇ Test "a zero offset is decoded and encoded" started.
+◇ Test "a calendar date is coded as its extended text" started.
+◇ Test case passing 1 argument offset → "+0130" to "a non-zero offset keeps its instant" started.
+◇ Test case passing 1 argument offset → "+01:30" to "a non-zero offset keeps its instant" started.
+◇ Test case passing 1 argument offset → "Z" to "a zero offset is decoded and encoded" started.
+◇ Test case passing 1 argument offset → "+0000" to "a zero offset is decoded and encoded" started.
+◇ Test case passing 1 argument offset → "+00:00" to "a zero offset is decoded and encoded" started.
+✔ Test "a non-zero offset keeps its instant" with 2 test cases passed after 0.003 seconds.
+✔ Test "a zero offset is decoded and encoded" with 3 test cases passed after 0.004 seconds.
+✔ Test "a date and time is coded as its text" passed after 0.004 seconds.
+✔ Test "a text that is no date and time is refused" passed after 0.007 seconds.
+✔ Test "a calendar date is coded as its extended text" passed after 0.007 seconds.
+✔ Suite Test passed after 0.008 seconds.
+✔ Suite "JSON ISO 8601 Tests" passed after 0.008 seconds.
+✔ Test run with 5 tests in 2 suites passed after 0.009 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "ISO.639.Alpha2 Tests" started.
+◇ Suite Test started.
+◇ Test "a code round-trips through a JSON string" started.
+◇ Test "a code round-trips through its coder" started.
+◇ Test "codes round-trip inside an array" started.
+◇ Test "decoding normalizes the case as the code does" started.
+◇ Test "an unknown code fails decoding as a JSON type mismatch" started.
+◇ Test "an unknown code fails with the code error" started.
+◇ Test "a value that is not a string fails with the JSON error" started.
+◇ Test "the coder refuses an unknown code and a value that is not a string" started.
+✔ Test "a code round-trips through a JSON string" passed after 0.003 seconds.
+✔ Test "codes round-trip inside an array" passed after 0.003 seconds.
+✔ Test "a code round-trips through its coder" passed after 0.003 seconds.
+✔ Test "an unknown code fails with the code error" passed after 0.003 seconds.
+✔ Test "decoding normalizes the case as the code does" passed after 0.003 seconds.
+✔ Test "an unknown code fails decoding as a JSON type mismatch" passed after 0.003 seconds.
+✔ Test "a value that is not a string fails with the JSON error" passed after 0.003 seconds.
+✔ Test "the coder refuses an unknown code and a value that is not a string" passed after 0.003 seconds.
+✔ Suite Test passed after 0.003 seconds.
+✔ Suite "ISO.639.Alpha2 Tests" passed after 0.004 seconds.
+✔ Test run with 8 tests in 2 suites passed after 0.004 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "JSON ISO 4217 Tests" started.
+◇ Suite Test started.
+◇ Test "a currency is coded as its code" started.
+◇ Test "a text that is no currency code is refused" started.
+✔ Test "a currency is coded as its code" passed after 0.001 seconds.
+✔ Test "a text that is no currency code is refused" passed after 0.006 seconds.
+✔ Suite Test passed after 0.006 seconds.
+✔ Suite "JSON ISO 4217 Tests" passed after 0.007 seconds.
+✔ Test run with 2 tests in 2 suites passed after 0.007 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "ISO.3166.2.Territory Tests" started.
+◇ Suite Test started.
+◇ Test "a territory round-trips through its coder as its lowercase code" started.
+◇ Test "the coder refuses a code that names no territory and a value that is not a string" started.
+✔ Test "a territory round-trips through its coder as its lowercase code" passed after 0.002 seconds.
+✔ Test "the coder refuses a code that names no territory and a value that is not a string" passed after 0.005 seconds.
+✔ Suite Test passed after 0.005 seconds.
+✔ Suite "ISO.3166.2.Territory Tests" passed after 0.005 seconds.
+✔ Test run with 2 tests in 2 suites passed after 0.005 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "JSON IETF RFC 6838 Tests" started.
+◇ Suite Test started.
+◇ Test "a text that is not a media type is refused" started.
+◇ Test "a media type is coded as its text" started.
+✔ Test "a media type is coded as its text" passed after 0.001 seconds.
+✔ Test "a text that is not a media type is refused" passed after 0.007 seconds.
+✔ Suite Test passed after 0.007 seconds.
+✔ Suite "JSON IETF RFC 6838 Tests" passed after 0.007 seconds.
+✔ Test run with 2 tests in 2 suites passed after 0.007 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "JSON IETF RFC 5646 Tests" started.
+◇ Suite Test started.
+◇ Test "a language tag is coded as its text" started.
+◇ Test "a text that is no language tag is refused" started.
+✔ Test "a language tag is coded as its text" passed after 0.007 seconds.
+✔ Test "a text that is no language tag is refused" passed after 0.014 seconds.
+✔ Suite Test passed after 0.014 seconds.
+✔ Suite "JSON IETF RFC 5646 Tests" passed after 0.015 seconds.
+✔ Test run with 2 tests in 2 suites passed after 0.015 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite IETF started.
+◇ Suite RFC started.
+◇ Suite "5322" started.
+◇ Suite Mailbox started.
+◇ Suite DateTime started.
+◇ Suite Coding started.
+◇ Suite Coding started.
+◇ Suite Unit started.
+◇ Suite Unit started.
+◇ Test "a text that is no mailbox is refused" started.
+◇ Test "a mailbox with a display name round-trips as its text" started.
+◇ Test "a text that is no date-time is refused" started.
+◇ Test "a bare address round-trips as its text" started.
+◇ Test "a date-time is coded as its RFC 5322 text" started.
+◇ Test "the obsolete zone GMT reads as the same moment" started.
+✔ Test "a mailbox with a display name round-trips as its text" passed after 0.003 seconds.
+✔ Test "a text that is no date-time is refused" passed after 0.003 seconds.
+✔ Test "a bare address round-trips as its text" passed after 0.003 seconds.
+✔ Test "a text that is no mailbox is refused" passed after 0.004 seconds.
+✔ Suite Unit passed after 0.004 seconds.
+✔ Suite Coding passed after 0.004 seconds.
+✔ Suite Mailbox passed after 0.004 seconds.
+✔ Test "the obsolete zone GMT reads as the same moment" passed after 0.005 seconds.
+✔ Test "a date-time is coded as its RFC 5322 text" passed after 0.006 seconds.
+✔ Suite Unit passed after 0.006 seconds.
+✔ Suite Coding passed after 0.006 seconds.
+✔ Suite DateTime passed after 0.007 seconds.
+✔ Suite "5322" passed after 0.007 seconds.
+✔ Suite RFC passed after 0.007 seconds.
+✔ Suite IETF passed after 0.007 seconds.
+✔ Test run with 6 tests in 9 suites passed after 0.007 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite IETF started.
+◇ Suite RFC started.
+◇ Suite "4648" started.
+◇ Suite Base64 started.
+◇ Suite Bytes started.
+◇ Suite Coding started.
+◇ Suite Unit started.
+◇ Test "a text that is not padded Base64 is refused" started.
+◇ Test "bytes round-trip as their Base64 text" started.
+✔ Test "bytes round-trip as their Base64 text" passed after 0.001 seconds.
+✔ Test "a text that is not padded Base64 is refused" passed after 0.002 seconds.
+✔ Suite Unit passed after 0.002 seconds.
+✔ Suite Coding passed after 0.003 seconds.
+✔ Suite Bytes passed after 0.003 seconds.
+✔ Suite Base64 passed after 0.003 seconds.
+✔ Suite "4648" passed after 0.003 seconds.
+✔ Suite RFC passed after 0.003 seconds.
+✔ Suite IETF passed after 0.004 seconds.
+✔ Test run with 2 tests in 7 suites passed after 0.004 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "JSON IETF RFC 3986 Tests" started.
+◇ Suite Test started.
+◇ Test "a text that is no URI is refused" started.
+◇ Test "a URI is coded as its text" started.
+✔ Test "a URI is coded as its text" passed after 0.002 seconds.
+✔ Test "a text that is no URI is refused" passed after 0.005 seconds.
+✔ Suite Test passed after 0.005 seconds.
+✔ Suite "JSON IETF RFC 3986 Tests" passed after 0.005 seconds.
+✔ Test run with 2 tests in 2 suites passed after 0.005 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "JSON IETF RFC 3339 Tests" started.
+◇ Suite Test started.
+◇ Test "a text that is no date-time is refused" started.
+◇ Test "a date-time is coded as its text" started.
+✔ Test "a date-time is coded as its text" passed after 0.001 seconds.
+✔ Test "a text that is no date-time is refused" passed after 0.006 seconds.
+✔ Suite Test passed after 0.006 seconds.
+✔ Suite "JSON IETF RFC 3339 Tests" passed after 0.007 seconds.
+✔ Test run with 2 tests in 2 suites passed after 0.007 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "JSON IETF RFC 2183 Tests" started.
+◇ Suite Test started.
+◇ Test "a text that is not a file name is refused" started.
+◇ Test "a file name is coded as its text" started.
+✔ Test "a file name is coded as its text" passed after 0.002 seconds.
+✔ Test "a text that is not a file name is refused" passed after 0.005 seconds.
+✔ Suite Test passed after 0.006 seconds.
+✔ Suite "JSON IETF RFC 2183 Tests" passed after 0.006 seconds.
+✔ Test run with 2 tests in 2 suites passed after 0.006 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "JSON.Foundation Tests" started.
+◇ Suite Test started.
+◇ Test "default codec preserves Foundation wire format and consumes input" started.
+◇ Test "encode failure has the typed owner error" started.
+◇ Test "decode failure has the typed owner error" started.
+✔ Test "encode failure has the typed owner error" passed after 0.001 seconds.
+✔ Test "decode failure has the typed owner error" passed after 0.001 seconds.
+✔ Test "default codec preserves Foundation wire format and consumes input" passed after 0.001 seconds.
+✔ Suite Test passed after 0.002 seconds.
+✔ Suite "JSON.Foundation Tests" passed after 0.002 seconds.
+✔ Test run with 3 tests in 2 suites passed after 0.003 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite Domain started.
+◇ Suite Coding started.
+◇ Suite Unit started.
+◇ Test "a domain is coded as its name" started.
+◇ Test "a text that is no domain is refused" started.
+✔ Test "a domain is coded as its name" passed after 0.002 seconds.
+✔ Test "a text that is no domain is refused" passed after 0.002 seconds.
+✔ Suite Unit passed after 0.002 seconds.
+✔ Suite Coding passed after 0.003 seconds.
+✔ Suite Domain passed after 0.003 seconds.
+✔ Test run with 2 tests in 3 suites passed after 0.003 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "CommonMark Document JSON Tests" started.
+◇ Suite Test started.
+◇ Test "a document round-trips through its coder as its CommonMark text" started.
+✔ Test "a document round-trips through its coder as its CommonMark text" passed after 0.009 seconds.
+✔ Suite Test passed after 0.010 seconds.
+✔ Suite "CommonMark Document JSON Tests" passed after 0.010 seconds.
+✔ Test run with 1 test in 2 suites passed after 0.010 seconds.
+Note: Some test targets reported failures:
+  - JSON Tests (Swift Testing)
