@@ -20,6 +20,12 @@ name: Fork CI (reusable)
 # reads the notices of the forks' green runs and states them in census's inventory: rule.codes takes a post only from
 # a workflow of this repository, so a fork's own run cannot state them.
 #
+# GitHub drops a macOS job that got no runner after about 20 minutes, and the run would be red with nothing built. The
+# job "Again" then starts ci.yml once more on main: only where a job had no runner and no other job failed, only while
+# the commit is still main's head, and at most until the commit has 6 runs. The caller's concurrency ends the run
+# without a runner, and the host lands the push on the new run. For it the caller grants actions: write; the jobs that
+# build a fork's code can only read.
+#
 # The runners are GitHub's hosted ones, of the organization of the fork; they cost nothing for a public repository, and
 # a private one is skipped.
 
@@ -138,3 +144,28 @@ jobs:
             | "::error title=the public API on \(env.PLATFORM)::\(.kind) \(if (.module // "") == "" then "" else .module + "." end)\(.symbol): \(.message)" | gsub("%"; "%25") | gsub("\r?\n"; " ")' "$found/gaps.jsonl"
           if [ ! -s "$found/gaps.jsonl" ]; then echo "::error title=the public API on $PLATFORM::$(tail -1 "$found/log.txt")"; fi
           exit "$status"
+
+  again:
+    name: Again
+    needs: proof
+    if: ${{ !cancelled() && needs.proof.result != 'success' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Start the check again where a job had no runner
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run="repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs?per_page=100"
+          gh api "$run" --jq '.jobs[] | select(.status == "completed") | if .conclusion == "cancelled" and .runner_id == 0 and (.steps | length) == 0
+            then "none" elif .conclusion == "failure" then "failed" else empty end' > ends.txt
+          if grep -q failed ends.txt || ! grep -q none ends.txt; then echo "Every job that ended red had a runner."; exit 0; fi
+          head="$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)"
+          if [ "$head" != "$GITHUB_SHA" ]; then echo "main is at $head now, which has its own run."; exit 0; fi
+          runs="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$GITHUB_SHA" --jq .total_count)"
+          if [ "$runs" -ge 6 ]; then echo "::error title=no runner::GitHub gave no macOS runner in $runs runs of $GITHUB_SHA"; exit 1; fi
+          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/dispatches" -f ref=main
+          echo "::notice title=again::a job had no runner; the check of $GITHUB_SHA was started again"
