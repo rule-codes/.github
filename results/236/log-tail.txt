@@ -1,0 +1,399 @@
+◇ Suite Unit started.
+◇ Suite Unit started.
+◇ Suite Unit started.
+◇ Suite Unit started.
+◇ Suite Unit started.
+✔ Suite "README Tests" passed after 0.006 seconds.
+◇ Suite Test started.
+✔ Suite Unit passed after 0.006 seconds.
+◇ Suite Unit started.
+◇ Test "composes the two flags" started.
+◇ Test "is equatable and hashable by value" started.
+◇ Test "rejects an octet with the reserved bit set and restores the cursor" started.
+◇ Test "defaults to no flags" started.
+◇ Test "describes itself" started.
+◇ Test "rejects a raw value with the reserved bit set" started.
+◇ Test "rejects empty input" started.
+◇ Test "round-trips" started.
+◇ Test "reads the flags from the top three bits" started.
+◇ Test "rejects more than 15 words" started.
+◇ Test "names the single-flag values" started.
+◇ Test "accepts a raw value with the reserved bit clear" started.
+◇ Test "reports whether options are present" started.
+◇ Test "rejects fewer than 5 words" started.
+◇ Test "reads two big-endian octets" started.
+◇ Test "describes itself" started.
+◇ Test "rejects byte lengths that are out of range or unaligned" started.
+◇ Test "reads the header length from the low nibble" started.
+◇ Test "accepts every 16-bit value" started.
+◇ Test "rejects a header shorter than five words and restores the cursor" started.
+◇ Test "rejects empty input" started.
+◇ Test "round-trips" started.
+◇ Test "round-trips" started.
+◇ Test "rejects a single octet and restores the cursor" started.
+◇ Test "describes itself in hexadecimal" started.
+◇ Test "derives the word count from a byte length" started.
+◇ Test "measures the header in bytes" started.
+◇ Test "is expressible by an integer literal" started.
+◇ Test "accepts 5 through 15 words" started.
+◇ Test "orders header lengths numerically" started.
+◇ Test "measures the options in bytes" started.
+◇ Test "bounds the header length" started.
+◇ Test "rejects empty input" started.
+◇ Test "is equatable and hashable by value" started.
+◇ Test "orders identifications numerically" started.
+◇ Test "names the single-flag services" started.
+◇ Test "reads precedence and flags from one octet" started.
+◇ Test "composes precedence and flags" started.
+◇ Test "round-trips" started.
+◇ Test "rejects an octet with reserved bits set and restores the cursor" started.
+◇ Test "rejects a raw value with a reserved bit set" started.
+◇ Test "defaults to routine precedence with no flags" started.
+◇ Test "extracts the precedence from the top three bits" started.
+◇ Test "rejects empty input" started.
+◇ Test "accepts a raw value with the reserved bits clear" started.
+◇ Test "describes itself" started.
+◇ Test "extracts each flag from its bit" started.
+◇ Test "accepts 0 through 7" started.
+◇ Test "orders the levels from routine to network control" started.
+◇ Test "describes itself" started.
+◇ Test "describes each level" started.
+◇ Test "rejects values above 15" started.
+◇ Test "rejects empty input" started.
+◇ Test "accepts nibble values" started.
+◇ Test "writes the precedence at its type of service position" started.
+◇ Test "orders versions numerically" started.
+◇ Test "names the IP versions" started.
+◇ Test "describes itself" started.
+◇ Test "orders lengths numerically" started.
+◇ Test "reads the version from the high nibble" started.
+◇ Test "reads two big-endian octets" started.
+◇ Test "rejects values above 7" started.
+◇ Test "rejects a length below the minimum header and restores the cursor" started.
+◇ Test "round-trips" started.
+◇ Test "rejects empty input" started.
+◇ Test "accepts 20 through 65535 bytes" started.
+◇ Test "derives the maximum data length" started.
+◇ Test "rejects empty input" started.
+◇ Test "reports whether it is the minimum" started.
+◇ Test "names the eight levels" started.
+◇ Test "is equatable and hashable by value" started.
+◇ Test "rejects a single octet and restores the cursor" started.
+◇ Test "rejects lengths shorter than a minimal header" started.
+◇ Test "reads the precedence from the top three bits" started.
+◇ Test "round-trips" started.
+◇ Test "an odd last byte is summed as if a zero followed it" started.
+◇ Test "names the well-known lengths" started.
+◇ Test "writes the version into the high nibble" started.
+◇ Test "accepts every 16-bit value" started.
+◇ Test "checksums all zeros to all ones" started.
+◇ Test "rejects empty input" started.
+◇ Test "accepts every 8-bit value" started.
+◇ Test "describes itself in hexadecimal" started.
+◇ Test "expires at zero" started.
+◇ Test "rejects empty input" started.
+◇ Test "reads two big-endian octets" started.
+◇ Test "verifies a header carrying its checksum" started.
+◇ Test "reads one octet" started.
+◇ Test "checksums all ones to zero" started.
+◇ Test "round-trips" started.
+◇ Test "describes itself" started.
+◇ Test "counts the hops of a decrement chain" started.
+◇ Test "round-trips" started.
+◇ Test "names the conventional values" started.
+◇ Test "orders TTLs numerically" started.
+◇ Test "computes the one's complement checksum of a header" started.
+◇ Test "rejects a single octet and restores the cursor" started.
+◇ Test "is expressible by an integer literal" started.
+◇ Test "reads the low thirteen bits of two octets" started.
+◇ Test "rejects a header with a zeroed checksum" started.
+◇ Test "decrements until it expires" started.
+◇ Test "orders offsets numerically" started.
+◇ Test "rejects byte offsets that are unaligned or too large" started.
+◇ Test "round-trips" started.
+◇ Test "accepts 13-bit values" started.
+◇ Test "measures the offset in 8-octet units" started.
+◇ Test "rejects a single octet and restores the cursor" started.
+◇ Test "names the bounds" started.
+◇ Test "reports the first fragment" started.
+◇ Test "describes itself" started.
+◇ Test "the two siblings are distinct representations" started.
+◇ Test "rejects values above 13 bits" started.
+◇ Test "rejects empty input" started.
+◇ Test "derives the offset from an aligned byte offset" started.
+◇ Test "round-trips through its text form" started.
+◇ Test "describes itself in dotted-decimal" started.
+◇ Test "the text sibling is dotted-decimal" started.
+✔ Suite "Protocol Tests" passed after 0.011 seconds.
+◇ Test "validates dotted-decimal ASCII bytes" started.
+◇ Test "rejects fewer than four octets and restores the cursor" started.
+◇ Test "builds an address from network byte order" started.
+◇ Test "is hashable by value" started.
+◇ Test "the text sibling parses back through ASCII.Parseable" started.
+◇ Test "the binary sibling is four network-order octets" started.
+◇ Test "Binary.Parseable rejects fewer than four octets" started.
+◇ Test "rejects text with the wrong number of octets" started.
+◇ Test "describes its errors" started.
+◇ Test "builds an address from four octets" started.
+◇ Test "Binary.Parseable consumes four octets and leaves the rest" started.
+◇ Test "rejects empty input" started.
+◇ Test "projects the raw value in network byte order" started.
+◇ Test "round-trips through its wire form" started.
+◇ Test "reads four network-order octets and stops" started.
+◇ Test "names the special addresses" started.
+◇ Test "orders addresses by their raw value" started.
+◇ Test "reads four octets without a trait" started.
+◇ Test "the binary sibling parses back from exactly four octets" started.
+◇ Test "rejects an octet above 255" started.
+◇ Test "rejects empty text" started.
+◇ Test "validates dotted-decimal text" started.
+◇ Test "rejects a leading zero" started.
+◇ Test "builds an address from its raw value" started.
+◇ Test "rejects non-digit characters" started.
+◇ Test "switches class exactly at the boundaries" started.
+◇ Test "unicast addresses are neither multicast nor reserved" started.
+◇ Test "classifies first octets 224 through 239 as class D multicast" started.
+◇ Test "classifies first octets 0 through 127 as class A" started.
+◇ Test "classifies first octets 240 through 255 as class E reserved" started.
+◇ Test "classifies first octets 128 through 191 as class B" started.
+◇ Test "classifies first octets 192 through 223 as class C" started.
+◇ Test "describes each class" started.
+✔ Test "composes the two flags" passed after 0.012 seconds.
+✔ Test "is equatable and hashable by value" passed after 0.012 seconds.
+✔ Test "defaults to no flags" passed after 0.012 seconds.
+✔ Test "describes itself" passed after 0.012 seconds.
+✔ Test "rejects a raw value with the reserved bit set" passed after 0.012 seconds.
+✔ Test "round-trips" passed after 0.012 seconds.
+✔ Test "reads the flags from the top three bits" passed after 0.012 seconds.
+✔ Test "rejects empty input" passed after 0.012 seconds.
+✔ Test "names the single-flag values" passed after 0.012 seconds.
+✔ Test "accepts a raw value with the reserved bit clear" passed after 0.012 seconds.
+✔ Test "reports whether options are present" passed after 0.012 seconds.
+✔ Test "rejects more than 15 words" passed after 0.012 seconds.
+✔ Test "reads two big-endian octets" passed after 0.012 seconds.
+✔ Test "rejects fewer than 5 words" passed after 0.012 seconds.
+✔ Test "describes itself" passed after 0.012 seconds.
+✔ Test "rejects byte lengths that are out of range or unaligned" passed after 0.012 seconds.
+✔ Test "reads the header length from the low nibble" passed after 0.012 seconds.
+✔ Test "rejects a header shorter than five words and restores the cursor" passed after 0.012 seconds.
+✔ Test "accepts every 16-bit value" passed after 0.012 seconds.
+✔ Test "round-trips" passed after 0.012 seconds.
+✔ Test "round-trips" passed after 0.012 seconds.
+✔ Test "rejects a single octet and restores the cursor" passed after 0.012 seconds.
+✔ Test "describes itself in hexadecimal" passed after 0.012 seconds.
+✔ Test "rejects an octet with the reserved bit set and restores the cursor" passed after 0.012 seconds.
+✔ Test "rejects empty input" passed after 0.012 seconds.
+✔ Test "measures the header in bytes" passed after 0.012 seconds.
+✔ Test "derives the word count from a byte length" passed after 0.012 seconds.
+✔ Test "orders header lengths numerically" passed after 0.011 seconds.
+✔ Test "measures the options in bytes" passed after 0.011 seconds.
+✔ Test "accepts 5 through 15 words" passed after 0.012 seconds.
+✔ Test "rejects empty input" passed after 0.011 seconds.
+✔ Test "bounds the header length" passed after 0.011 seconds.
+✔ Test "is equatable and hashable by value" passed after 0.011 seconds.
+✔ Test "orders identifications numerically" passed after 0.012 seconds.
+✔ Test "names the single-flag services" passed after 0.011 seconds.
+✔ Test "is expressible by an integer literal" passed after 0.012 seconds.
+✔ Test "reads precedence and flags from one octet" passed after 0.011 seconds.
+✔ Test "rejects a raw value with a reserved bit set" passed after 0.011 seconds.
+✔ Test "round-trips" passed after 0.011 seconds.
+✔ Test "composes precedence and flags" passed after 0.011 seconds.
+✔ Test "extracts the precedence from the top three bits" passed after 0.011 seconds.
+✔ Test "accepts a raw value with the reserved bits clear" passed after 0.011 seconds.
+✔ Test "describes itself" passed after 0.011 seconds.
+✔ Test "defaults to routine precedence with no flags" passed after 0.011 seconds.
+✔ Test "rejects an octet with reserved bits set and restores the cursor" passed after 0.011 seconds.
+✔ Test "extracts each flag from its bit" passed after 0.011 seconds.
+✔ Test "accepts 0 through 7" passed after 0.011 seconds.
+✔ Test "rejects empty input" passed after 0.011 seconds.
+✔ Test "describes each level" passed after 0.011 seconds.
+✔ Test "describes itself" passed after 0.011 seconds.
+✔ Test "rejects values above 15" passed after 0.011 seconds.
+✔ Test "accepts nibble values" passed after 0.011 seconds.
+✔ Test "orders the levels from routine to network control" passed after 0.011 seconds.
+✔ Test "writes the precedence at its type of service position" passed after 0.011 seconds.
+✔ Test "orders versions numerically" passed after 0.011 seconds.
+✔ Test "describes itself" passed after 0.011 seconds.
+✔ Test "reads the version from the high nibble" passed after 0.011 seconds.
+✔ Test "orders lengths numerically" passed after 0.011 seconds.
+✔ Test "names the IP versions" passed after 0.011 seconds.
+✔ Test "rejects values above 7" passed after 0.011 seconds.
+✔ Test "reads two big-endian octets" passed after 0.011 seconds.
+✔ Test "round-trips" passed after 0.011 seconds.
+✔ Test "rejects empty input" passed after 0.011 seconds.
+✔ Test "accepts 20 through 65535 bytes" passed after 0.011 seconds.
+✔ Test "rejects empty input" passed after 0.011 seconds.
+✔ Test "rejects a length below the minimum header and restores the cursor" passed after 0.011 seconds.
+✔ Test "derives the maximum data length" passed after 0.011 seconds.
+✔ Test "names the eight levels" passed after 0.011 seconds.
+✔ Test "reports whether it is the minimum" passed after 0.011 seconds.
+✔ Test "rejects a single octet and restores the cursor" passed after 0.011 seconds.
+✔ Test "reads the precedence from the top three bits" passed after 0.011 seconds.
+✔ Test "rejects lengths shorter than a minimal header" passed after 0.011 seconds.
+✔ Test "is equatable and hashable by value" passed after 0.011 seconds.
+✔ Test "round-trips" passed after 0.011 seconds.
+✔ Test "rejects empty input" passed after 0.011 seconds.
+✔ Test "an odd last byte is summed as if a zero followed it" passed after 0.011 seconds.
+✔ Test "names the well-known lengths" passed after 0.011 seconds.
+✔ Test "accepts every 16-bit value" passed after 0.011 seconds.
+✔ Test "writes the version into the high nibble" passed after 0.011 seconds.
+✔ Test "checksums all zeros to all ones" passed after 0.011 seconds.
+✔ Test "describes itself in hexadecimal" passed after 0.011 seconds.
+✔ Test "expires at zero" passed after 0.011 seconds.
+✔ Test "rejects empty input" passed after 0.011 seconds.
+✔ Test "verifies a header carrying its checksum" passed after 0.010 seconds.
+✔ Test "reads one octet" passed after 0.010 seconds.
+✔ Test "checksums all ones to zero" passed after 0.010 seconds.
+✔ Test "round-trips" passed after 0.010 seconds.
+✔ Test "reads two big-endian octets" passed after 0.011 seconds.
+✔ Test "describes itself" passed after 0.010 seconds.
+✔ Test "round-trips" passed after 0.010 seconds.
+✔ Test "counts the hops of a decrement chain" passed after 0.010 seconds.
+✔ Test "orders TTLs numerically" passed after 0.010 seconds.
+✔ Test "computes the one's complement checksum of a header" passed after 0.010 seconds.
+✔ Test "rejects a single octet and restores the cursor" passed after 0.010 seconds.
+✔ Test "is expressible by an integer literal" passed after 0.010 seconds.
+✔ Test "reads the low thirteen bits of two octets" passed after 0.010 seconds.
+✔ Test "rejects a header with a zeroed checksum" passed after 0.010 seconds.
+✔ Test "rejects empty input" passed after 0.011 seconds.
+✔ Test "names the conventional values" passed after 0.010 seconds.
+✔ Test "decrements until it expires" passed after 0.010 seconds.
+✔ Test "rejects byte offsets that are unaligned or too large" passed after 0.010 seconds.
+✔ Test "orders offsets numerically" passed after 0.010 seconds.
+✔ Test "accepts 13-bit values" passed after 0.010 seconds.
+✔ Test "measures the offset in 8-octet units" passed after 0.010 seconds.
+✔ Test "accepts every 8-bit value" passed after 0.011 seconds.
+✔ Test "names the bounds" passed after 0.010 seconds.
+✔ Test "reports the first fragment" passed after 0.010 seconds.
+✔ Test "rejects a single octet and restores the cursor" passed after 0.010 seconds.
+✔ Test "rejects values above 13 bits" passed after 0.010 seconds.
+✔ Test "rejects empty input" passed after 0.010 seconds.
+✔ Test "describes itself" passed after 0.010 seconds.
+✔ Test "derives the offset from an aligned byte offset" passed after 0.010 seconds.
+✔ Test "round-trips" passed after 0.010 seconds.
+✔ Test "round-trips through its text form" passed after 0.010 seconds.
+✔ Test "describes itself in dotted-decimal" passed after 0.010 seconds.
+✔ Test "validates dotted-decimal ASCII bytes" passed after 0.010 seconds.
+✔ Test "is hashable by value" passed after 0.010 seconds.
+✔ Test "the text sibling is dotted-decimal" passed after 0.010 seconds.
+✔ Test "the text sibling parses back through ASCII.Parseable" passed after 0.010 seconds.
+✔ Test "the binary sibling is four network-order octets" passed after 0.010 seconds.
+✔ Test "the two siblings are distinct representations" passed after 0.010 seconds.
+✔ Test "rejects fewer than four octets and restores the cursor" passed after 0.010 seconds.
+✔ Test "rejects text with the wrong number of octets" passed after 0.010 seconds.
+✔ Test "describes its errors" passed after 0.010 seconds.
+✔ Test "builds an address from four octets" passed after 0.010 seconds.
+✔ Test "Binary.Parseable consumes four octets and leaves the rest" passed after 0.010 seconds.
+✔ Test "builds an address from network byte order" passed after 0.010 seconds.
+✔ Test "rejects empty input" passed after 0.010 seconds.
+✔ Test "projects the raw value in network byte order" passed after 0.010 seconds.
+✔ Test "Binary.Parseable rejects fewer than four octets" passed after 0.010 seconds.
+✔ Test "names the special addresses" passed after 0.010 seconds.
+✔ Test "orders addresses by their raw value" passed after 0.009 seconds.
+✔ Test "reads four network-order octets and stops" passed after 0.010 seconds.
+✔ Test "reads four octets without a trait" passed after 0.009 seconds.
+✔ Test "round-trips through its wire form" passed after 0.010 seconds.
+✔ Test "the binary sibling parses back from exactly four octets" passed after 0.009 seconds.
+✔ Test "rejects empty text" passed after 0.009 seconds.
+✔ Test "validates dotted-decimal text" passed after 0.009 seconds.
+✔ Test "rejects a leading zero" passed after 0.009 seconds.
+✔ Test "builds an address from its raw value" passed after 0.009 seconds.
+✔ Test "rejects an octet above 255" passed after 0.010 seconds.
+✔ Test "rejects non-digit characters" passed after 0.009 seconds.
+✔ Test "unicast addresses are neither multicast nor reserved" passed after 0.003 seconds.
+✔ Test "switches class exactly at the boundaries" passed after 0.003 seconds.
+✔ Test "classifies first octets 0 through 127 as class A" passed after 0.003 seconds.
+✔ Test "classifies first octets 240 through 255 as class E reserved" passed after 0.003 seconds.
+✔ Test "classifies first octets 224 through 239 as class D multicast" passed after 0.003 seconds.
+✔ Test "classifies first octets 128 through 191 as class B" passed after 0.003 seconds.
+✔ Test "classifies first octets 192 through 223 as class C" passed after 0.003 seconds.
+✔ Test "describes each class" passed after 0.003 seconds.
+✔ Suite Unit passed after 0.016 seconds.
+✔ Suite Unit passed after 0.016 seconds.
+✔ Suite Unit passed after 0.016 seconds.
+✔ Suite Unit passed after 0.016 seconds.
+✔ Suite Unit passed after 0.016 seconds.
+✔ Suite Unit passed after 0.016 seconds.
+✔ Suite Unit passed after 0.016 seconds.
+✔ Suite Unit passed after 0.016 seconds.
+✔ Suite Unit passed after 0.016 seconds.
+✔ Suite Test passed after 0.016 seconds.
+✔ Suite Unit passed after 0.016 seconds.
+✔ Suite Unit passed after 0.016 seconds.
+✔ Suite Test passed after 0.016 seconds.
+✔ Suite Test passed after 0.016 seconds.
+✔ Suite Test passed after 0.016 seconds.
+✔ Suite Test passed after 0.016 seconds.
+✔ Suite Test passed after 0.016 seconds.
+✔ Suite Test passed after 0.016 seconds.
+✔ Suite Test passed after 0.016 seconds.
+✔ Suite Test passed after 0.016 seconds.
+✔ Suite Unit passed after 0.015 seconds.
+✔ Suite Identification passed after 0.020 seconds.
+✔ Suite Test passed after 0.016 seconds.
+✔ Suite IHL passed after 0.020 seconds.
+✔ Suite Precedence passed after 0.020 seconds.
+✔ Suite Version passed after 0.020 seconds.
+✔ Suite Flags passed after 0.020 seconds.
+✔ Suite TotalLength passed after 0.020 seconds.
+✔ Suite Test passed after 0.016 seconds.
+✔ Suite HeaderChecksum passed after 0.020 seconds.
+✔ Suite FragmentOffset passed after 0.020 seconds.
+✔ Suite TypeOfService passed after 0.020 seconds.
+✔ Suite Test passed after 0.016 seconds.
+✔ Suite Class passed after 0.016 seconds.
+✔ Suite TTL passed after 0.020 seconds.
+✔ Suite Address passed after 0.017 seconds.
+✔ Suite IPv4 passed after 0.021 seconds.
+✔ Suite "791" passed after 0.022 seconds.
+✔ Suite RFC passed after 0.022 seconds.
+✔ Suite IETF passed after 0.023 seconds.
+✔ Test run with 164 tests in 43 suites passed after 0.025 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "IETF.RFC.791.IPv4.Address+UInt8 Tests" started.
+◇ Suite "RFC 791 Standard Library Integration Tests" started.
+◇ Test "agrees with the Byte initializer" started.
+◇ Test "builds an address from four UInt8 octets" started.
+✔ Test "builds an address from four UInt8 octets" passed after 0.001 seconds.
+✔ Test "agrees with the Byte initializer" passed after 0.001 seconds.
+✔ Suite "RFC 791 Standard Library Integration Tests" passed after 0.001 seconds.
+✔ Suite "IETF.RFC.791.IPv4.Address+UInt8 Tests" passed after 0.001 seconds.
+✔ Test run with 2 tests in 2 suites passed after 0.001 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "IETF.RFC.791+Codable Tests" started.
+◇ Suite "RFC 791 Foundation Integration Tests" started.
+◇ Test "a header checksum codes as its number" started.
+◇ Test "an IHL codes as its word count and validates on decode" started.
+◇ Test "flags code as their bit pattern and validate on decode" started.
+◇ Test "a TTL codes as its number" started.
+◇ Test "a total length codes as its byte count and validates on decode" started.
+◇ Test "a fragment offset codes as its unit count and validates on decode" started.
+◇ Test "an address class codes as its letter" started.
+◇ Test "a precedence codes as its level and validates on decode" started.
+◇ Test "a protocol codes as its number" started.
+◇ Test "a malformed address fails to decode" started.
+◇ Test "an address codes as its dotted-decimal text" started.
+◇ Test "a type of service codes as its octet and validates on decode" started.
+◇ Test "a version codes as its number and validates on decode" started.
+◇ Test "an identification codes as its number" started.
+✔ Test "a header checksum codes as its number" passed after 0.006 seconds.
+✔ Test "a TTL codes as its number" passed after 0.006 seconds.
+✔ Test "flags code as their bit pattern and validate on decode" passed after 0.006 seconds.
+✔ Test "a fragment offset codes as its unit count and validates on decode" passed after 0.006 seconds.
+✔ Test "a total length codes as its byte count and validates on decode" passed after 0.006 seconds.
+✔ Test "an IHL codes as its word count and validates on decode" passed after 0.006 seconds.
+✔ Test "an address class codes as its letter" passed after 0.006 seconds.
+✔ Test "an address codes as its dotted-decimal text" passed after 0.006 seconds.
+✔ Test "a protocol codes as its number" passed after 0.006 seconds.
+✔ Test "a type of service codes as its octet and validates on decode" passed after 0.006 seconds.
+✔ Test "a precedence codes as its level and validates on decode" passed after 0.006 seconds.
+✔ Test "an identification codes as its number" passed after 0.006 seconds.
+✔ Test "a malformed address fails to decode" passed after 0.006 seconds.
+✔ Test "a version codes as its number and validates on decode" passed after 0.006 seconds.
+✔ Suite "RFC 791 Foundation Integration Tests" passed after 0.007 seconds.
+✔ Suite "IETF.RFC.791+Codable Tests" passed after 0.007 seconds.
+✔ Test run with 14 tests in 2 suites passed after 0.007 seconds.
