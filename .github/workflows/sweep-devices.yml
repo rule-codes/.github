@@ -50,6 +50,12 @@ jobs:
       max-parallel: 1
       matrix:
         platform: ${{ fromJSON(needs.platforms.outputs.platforms) }}
+    # The called workflow's alarm job alone takes issues: write; its other jobs are held to less.
+    permissions:
+      contents: write
+      actions: read
+      id-token: write
+      issues: write
     uses: ./.github/workflows/sweep-daily.yml
     secrets: inherit
     with:

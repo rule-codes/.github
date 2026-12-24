@@ -50,6 +50,12 @@ jobs:
       # A run at a baseline has a group of its own, so that it replaces no sweep that waits.
       group: ${{ inputs.at != '' && format('sweep-embedded-{0}', github.run_id) || 'sweep-embedded' }}
       cancel-in-progress: false
+    # The called workflow's alarm job alone takes issues: write; its other jobs are held to less.
+    permissions:
+      contents: write
+      actions: read
+      id-token: write
+      issues: write
     uses: ./.github/workflows/sweep-daily.yml
     secrets: inherit
     with:

@@ -1043,22 +1043,24 @@ jobs:
           CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
         run: out/census post --strict work/post/records/*/*-${{ github.run_id }}.json
 
-  # A check that does not measure says so in one issue of rule-codes/Issues, which the next run that measures closes
-  # (rule-codes/Issues#119). ISSUES_TOKEN_RULE_CODES writes those issues; while it is not set, the alarm is in the
-  # run's summary.
+  # A check that does not measure says so in one issue of this repository, which the next run that measures closes
+  # (rule-codes/Issues#119). The workflow's own token writes it; when it cannot, the alarm is in the run's summary.
   alarm:
     name: Alarm
     needs: [heads, control, record]
     if: always() && needs.heads.result == 'success' && needs.heads.outputs.skip != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Take rule
         uses: rule-codes/.github/.github/actions/rule@main
       - name: Raise or close the alarm
         env:
-          GH_TOKEN: ${{ secrets.ISSUES_TOKEN_RULE_CODES }}
+          GH_TOKEN: ${{ github.token }}
           PLATFORM: ${{ inputs.platform }}
           CONTROL: ${{ needs.control.result }}
           REASON: ${{ needs.control.outputs.reason || needs.record.outputs.reason }}
@@ -1066,7 +1068,7 @@ jobs:
           ALLOCATIONS: ${{ needs.control.outputs.allocations }}
           CHECKS: ${{ inputs.checks }}
         run: |
-          alarm() { tool/rule codes sweep alarm --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" --summary "$GITHUB_STEP_SUMMARY" "$@"; }
+          alarm() { tool/rule codes sweep alarm --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" --repository "${{ github.repository }}" --summary "$GITHUB_STEP_SUMMARY" "$@"; }
           if [ "$MEASURED" = true ]; then
             alarm --check "$PLATFORM" --measured
             if [ "$CHECKS" = true ]; then alarm --check allocations --measured; fi
