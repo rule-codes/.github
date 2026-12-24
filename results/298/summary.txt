@@ -1,0 +1,11 @@
+===== SUMMARY (pkg rule-codes/darwin, exit 1) =====
+rule-codes/darwin 3e8557d
+----- failed expectations -----
+----- error lines -----
+   |            `- error: public import of 'Error' was not used in public declarations or inlinable code [#UnusedImportAccess]
+   |            `- error: public import of 'ISO_9945_Kernel_File' was not used in public declarations or inlinable code [#UnusedImportAccess]
+/Users/runner/work/_temp/w/src/darwin/Sources/Darwin Kernel/ISO.9945.Kernel.Pipe.Signal.swift:4:12: error: public import of 'Error' was not used in public declarations or inlinable code [#UnusedImportAccess]
+/Users/runner/work/_temp/w/src/darwin/Sources/Darwin Kernel/ISO.9945.Kernel.Pipe.Signal.swift:6:12: error: public import of 'ISO_9945_Kernel_File' was not used in public declarations or inlinable code [#UnusedImportAccess]
+error: Build failed
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/darwin/Sources/Darwin\ Kernel/ISO.9945.Kernel.Pipe.Signal.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: fatalError
