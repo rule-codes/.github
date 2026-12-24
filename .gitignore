@@ -1,18 +1,50 @@
-# ========== ORGANIZATION PROFILE (auto-synced, do not edit) ==========
+# ========== CANONICAL (auto-synced, do not edit) ==========
 # This file is generated - do not edit by hand.
 
-# Python bytecode — runtime ephemera. Never durable, never staged.
-#
-# Created 2026-07-15 (Principal ruling Q4, arc skill-corpus-phase1). This repo
-# had NO .gitignore at all, so its only dirty entry was an unignorable
-# __pycache__/ that no actor could legitimately commit and none could clear:
-# staging it violates the ephemera rule, excluding it leaves the leaf
-# permanently dirty. This file closes that trap.
-__pycache__/
-*.pyc
-
+*~
 .DS_Store
+
 Package.resolved
-# ========== END ORGANIZATION PROFILE ==========
-.build/
-.swiftpm/
+Thumbs.db
+
+# Top-level entries (opt-in only)
+# A `.github` repository holds what GitHub reads for its account: the
+# profile page, the community files and `.github/`.
+/*
+!/.github/
+!/profile/
+!/CODE_OF_CONDUCT.md
+!/CONTRIBUTING.md
+!/PULL_REQUEST_TEMPLATE.md
+!/SECURITY.md
+!/SUPPORT.md
+!/LICENSE
+!/LICENSE.md
+!/LICENSE-COMMERCIAL.md
+!/README.md
+!/.gitignore
+
+# Prose: the community files, the templates and the profile page.
+*.md
+!README.md
+!LICENSE.md
+!LICENSE-COMMERCIAL.md
+!/CODE_OF_CONDUCT.md
+!/CONTRIBUTING.md
+!/PULL_REQUEST_TEMPLATE.md
+!/SECURITY.md
+!/SUPPORT.md
+!/.github/**/*.md
+!/profile/README.md
+
+# Tool state: dot-directories are denied at EVERY depth, not just the
+# root. /.github is re-included after.
+**/.*/
+!/.github/
+
+# Closed semantic capability admissions
+!**/.benchmarks/
+!**/.snapshots/
+!**/Fixtures/MANIFEST.md
+
+# ========== END CANONICAL ==========
