@@ -1,0 +1,399 @@
+✔ Test "optional consumes a leading plus" passed after 0.104 seconds.
+✔ Test "greedy default consumes all digits" passed after 0.104 seconds.
+✔ Test "lone plus has no digits" passed after 0.104 seconds.
+✔ Test "positive into unsigned is accepted" passed after 0.104 seconds.
+✔ Test "negative into unsigned throws invalidSign" passed after 0.104 seconds.
+✔ Test "optional sign with exactly leaves the remainder" passed after 0.104 seconds.
+✔ Test "none default leaves a leading minus unconsumed" passed after 0.104 seconds.
+✔ Test "optional consumes a leading minus" passed after 0.104 seconds.
+✔ Test "Int8 below minimum overflows" passed after 0.104 seconds.
+✔ Test "none default leaves a leading plus unconsumed" passed after 0.104 seconds.
+✔ Test "parses decimal digits as hex" passed after 0.104 seconds.
+✔ Test "optional with no sign is positive" passed after 0.104 seconds.
+✔ Test "parses mixed case hex" passed after 0.104 seconds.
+✔ Test "parses uppercase hex" passed after 0.104 seconds.
+✔ Test "lone minus has no digits" passed after 0.104 seconds.
+✔ Test "A message serializes to its delimited string" passed after 0.104 seconds.
+✔ Test "parses lowercase hex" passed after 0.104 seconds.
+✔ Test "stops at non-hex byte" passed after 0.104 seconds.
+✔ Test "Different delimiters produce different parses" passed after 0.104 seconds.
+✔ Test "Message construction accepts an explicit delimiter" passed after 0.104 seconds.
+✔ Test "Nominal values serialize to their ASCII bytes" passed after 0.104 seconds.
+✔ Test "Message bytes survive a round trip" passed after 0.104 seconds.
+✔ Test "An explicit delimiter separates the message parts" passed after 0.104 seconds.
+✔ Test "serializes multi-digit" passed after 0.103 seconds.
+✔ Test "serializes into existing buffer" passed after 0.103 seconds.
+✔ Test "serializes negative" passed after 0.103 seconds.
+✔ Test "serializes single digit" passed after 0.103 seconds.
+✔ Test "serializes zero" passed after 0.103 seconds.
+✔ Test "serializes UInt64 max" passed after 0.103 seconds.
+✔ Test "serializes UInt8 max" passed after 0.103 seconds.
+✔ Test "serializes Int8 min" passed after 0.103 seconds.
+✔ Test "serializes Int128 below Int64 min" with 3 test cases passed after 0.103 seconds.
+✔ Test "Int parses via Parseable" passed after 0.103 seconds.
+✔ Test "UInt64 parses via Parseable" passed after 0.103 seconds.
+✔ Test "UInt16 parses via Parseable" passed after 0.103 seconds.
+✔ Test "Int8 parses via Parseable" passed after 0.103 seconds.
+✔ Test "Int16 parses via Parseable" passed after 0.103 seconds.
+✔ Test "accepts lazy and nonzero start collections" passed after 0.103 seconds.
+✔ Test "UInt parses via Parseable" passed after 0.103 seconds.
+✔ Test "Int64 parses via Parseable" passed after 0.103 seconds.
+✔ Test "UInt8 parses via Parseable" passed after 0.103 seconds.
+✔ Test "UInt32 parses via Parseable" passed after 0.103 seconds.
+✔ Test "Int32 parses via Parseable" passed after 0.103 seconds.
+✔ Test "a decimal coder represents a hand written carrier" passed after 0.102 seconds.
+✔ Test "Empty input throws its declared error" passed after 0.104 seconds.
+✔ Test "the represented coder reports the underlying failure" passed after 0.102 seconds.
+✔ Test "a decimal coder represents a tagged limit" passed after 0.102 seconds.
+✔ Test "An explicit decimal serializer encodes UInt64 values" passed after 0.102 seconds.
+✔ Test "An explicit decimal serializer encodes UInt8 values" passed after 0.102 seconds.
+✔ Test "An explicit decimal serializer encodes Int64 values" passed after 0.102 seconds.
+✔ Test "An explicit decimal serializer encodes Int values" passed after 0.102 seconds.
+✔ Test "An explicit decimal serializer encodes UInt values" passed after 0.102 seconds.
+✔ Test "An explicit decimal serializer encodes Int8 values" passed after 0.102 seconds.
+✔ Test "An explicit decimal serializer encodes UInt32 values" passed after 0.102 seconds.
+✔ Test "An explicit decimal serializer encodes Int16 values" passed after 0.102 seconds.
+✔ Test "An explicit decimal serializer encodes UInt16 values" passed after 0.102 seconds.
+✔ Test "An explicit decimal serializer encodes Int32 values" passed after 0.102 seconds.
+✔ Test "Signed bytes and codes share decimal digits and preserve their prefixes" with 6 test cases passed after 0.102 seconds.
+✔ Test "Unsigned bytes and codes share decimal digits and preserve their prefixes" with 4 test cases passed after 0.102 seconds.
+✔ Suite "ASCII.Hexadecimal Tests" passed after 0.382 seconds.
+✔ Test "exactly consumes exactly n digits and stops" passed after 0.101 seconds.
+✔ Suite "ASCII.Integer.Parser Tests" passed after 0.382 seconds.
+✔ Test "atMost caps and leaves the remainder" passed after 0.101 seconds.
+✔ Test "negative limits reject before consuming input" with 2 test cases passed after 0.101 seconds.
+✔ Test "exactly shortfall throws insufficientDigits" passed after 0.101 seconds.
+✔ Test "atMost requires at least one digit" passed after 0.101 seconds.
+✔ Test "atMost bigger than available consumes all" passed after 0.101 seconds.
+✔ Test "greedy default consumes all digits" passed after 0.101 seconds.
+✔ Test "exactly stops before a further digit" passed after 0.102 seconds.
+✔ Test "exactly preserves overflow check" passed after 0.101 seconds.
+✔ Test "atMost stops early at a non-digit" passed after 0.101 seconds.
+✔ Test "parses leading zeros" passed after 0.101 seconds.
+✔ Test "exactly zero is degenerate and throws" passed after 0.101 seconds.
+✔ Test "exactly shortfall on non-digit throws insufficientDigits" passed after 0.101 seconds.
+✔ Test "parses multi-digit number" passed after 0.101 seconds.
+✔ Test "parses zero" passed after 0.101 seconds.
+✔ Test "stops at non-digit byte" passed after 0.101 seconds.
+✔ Test "parses into UInt16" passed after 0.101 seconds.
+✔ Test "parses single digit" passed after 0.101 seconds.
+✔ Test "fails on empty input" passed after 0.101 seconds.
+✔ Test "detects UInt8 overflow" passed after 0.101 seconds.
+✔ Test "fails on non-digit first byte" passed after 0.101 seconds.
+✔ Test "boundary value UInt8 max" passed after 0.101 seconds.
+✔ Test "none default leaves a leading plus unconsumed" passed after 0.101 seconds.
+✔ Test "optional sign with exactly leaves the remainder" passed after 0.101 seconds.
+✔ Test "Int8 minimum is reachable" passed after 0.101 seconds.
+✔ Test "Int8 maximum is reachable" passed after 0.101 seconds.
+✔ Test "negative into unsigned throws invalidSign" passed after 0.101 seconds.
+✔ Test "optional consumes a leading minus" passed after 0.101 seconds.
+✔ Test "optional sign with exactly shortfall throws insufficientDigits" passed after 0.101 seconds.
+✔ Test "none default leaves a leading minus unconsumed" passed after 0.101 seconds.
+✔ Test "Int8 below minimum overflows" passed after 0.101 seconds.
+✔ Test "lone plus has no digits" passed after 0.101 seconds.
+✔ Test "positive into unsigned is accepted" passed after 0.101 seconds.
+✔ Test "The largest UInt64 appends without overflow" passed after 0.101 seconds.
+✔ Test "Zero appends as one decimal digit" passed after 0.101 seconds.
+✔ Test "Int8 above maximum overflows" passed after 0.101 seconds.
+✔ Test "The smallest Int64 appends without overflow" passed after 0.101 seconds.
+✔ Test "optional sign with exactly exact count" passed after 0.101 seconds.
+✔ Test "optional with no sign is positive" passed after 0.101 seconds.
+✔ Test "optional consumes a leading plus" passed after 0.101 seconds.
+✔ Test "lone minus has no digits" passed after 0.101 seconds.
+✔ Suite "ASCII.Decimal.Coder Tests" passed after 0.382 seconds.
+✔ Test "Negative integers append with a leading minus sign" passed after 0.101 seconds.
+✔ Test "Serialization preserves the existing prefix" passed after 0.101 seconds.
+✔ Test "All decimal digits append in order" passed after 0.101 seconds.
+✔ Test "Small positive integers append as decimal digits" passed after 0.101 seconds.
+✔ Test "String raw values serialize as UTF8 bytes" passed after 0.101 seconds.
+✔ Suite "Range Tests" passed after 0.382 seconds.
+✔ Test "String raw values serialize as ASCII codes" passed after 0.101 seconds.
+✔ Test "The default output preserves the string raw value" passed after 0.101 seconds.
+◇ Test case passing 1 argument byte → 83 to "ASCII initialization works for all ASCII bytes" started.
+✔ Test "Skip consumes only its kind" with 3 test cases passed after 0.101 seconds.
+✔ Test "Skip is infallible and returns Void" passed after 0.101 seconds.
+✔ Test "Horizontal consumes spaces" passed after 0.101 seconds.
+✔ Test "Any consumes spaces and line endings" passed after 0.101 seconds.
+✔ Test "Vertical counts each line ending once" passed after 0.101 seconds.
+✔ Test "Horizontal consumes mixed spaces and tabs" passed after 0.101 seconds.
+✔ Test "Horizontal consumes tabs" passed after 0.101 seconds.
+✔ Test "Vertical and Any refuse input that starts with text" passed after 0.101 seconds.
+✔ Test "Skip succeeds with no whitespace" passed after 0.101 seconds.
+✔ Test "Skip on empty input" passed after 0.101 seconds.
+✔ Test "Horizontal fails with no whitespace" passed after 0.198 seconds.
+✔ Test "Serialization preserves the existing buffer prefix" passed after 0.198 seconds.
+✔ Test "Multiple digits serialize in decimal order" passed after 0.199 seconds.
+✔ Test "Zero serializes as one digit" passed after 0.199 seconds.
+✔ Test "Single digit values serialize as one digit" passed after 0.199 seconds.
+✔ Test "Negative values include a leading minus sign" passed after 0.199 seconds.
+✔ Test "The largest UInt64 serializes without overflow" passed after 0.199 seconds.
+✔ Test "The smallest Int8 serializes without overflow" passed after 0.199 seconds.
+✔ Test "The smallest Int64 serializes without overflow" passed after 0.199 seconds.
+✔ Test "The largest UInt8 serializes without overflow" passed after 0.199 seconds.
+✔ Test "Unsigned values retain every digit through the serializer protocol" with 4 test cases passed after 0.198 seconds.
+✔ Test "Signed values retain every digit through the serializer protocol" with 6 test cases passed after 0.198 seconds.
+✔ Suite "ASCII.Classification Tests" passed after 0.484 seconds.
+✔ Suite "ASCII.Namespace Tests" passed after 0.484 seconds.
+✔ Test "Punctuation is every visible character that is not a letter or a digit" with 32 test cases passed after 0.192 seconds.
+✔ Test "Uppercase letters are recognized" with 26 test cases passed after 0.192 seconds.
+✔ Test "A cursor reads the upcoming code without consuming it and advances past it" passed after 0.192 seconds.
+✔ Test "Control characters are recognized" with 33 test cases passed after 0.192 seconds.
+✔ Test "A non-ASCII byte has no upcoming code" passed after 0.192 seconds.
+✔ Test "Lowercase letters are recognized" with 26 test cases passed after 0.193 seconds.
+✔ Test "Whitespace bytes are recognized" with 4 test cases passed after 0.192 seconds.
+✔ Test "Printable characters are recognized" with 95 test cases passed after 0.192 seconds.
+✔ Test "Digit bytes are recognized" with 10 test cases passed after 0.191 seconds.
+✔ Test "Visible characters are recognized" with 94 test cases passed after 0.191 seconds.
+✔ Test "Spaces, letters, digits, controls and non-ASCII bytes are not punctuation" with 6 test cases passed after 0.191 seconds.
+✔ Test "Binary serialization preserves the ASCII bytes" passed after 0.191 seconds.
+✔ Test "Appending a serialized value preserves the buffer prefix" passed after 0.191 seconds.
+✔ Test "Serialization projects ASCII codes to bytes" passed after 0.191 seconds.
+✔ Test "A value becomes the string of its codes" passed after 0.191 seconds.
+✔ Test "ASCII case conversion preserves non-letters" passed after 0.178 seconds.
+✔ Test "ASCII case conversion preserves non-ASCII" passed after 0.178 seconds.
+✔ Test "ASCII case conversion converts to lowercase" passed after 0.178 seconds.
+✔ Test "ASCII case conversion preserves a CRLF character" passed after 0.178 seconds.
+✔ Test "ASCII case conversion converts to uppercase" passed after 0.178 seconds.
+✔ Test "Digit characters are recognized" with 10 test cases passed after 0.178 seconds.
+✔ Test "Non-digit characters are not recognized" with 4 test cases passed after 0.178 seconds.
+✔ Test "Special characters are not alphanumeric" with 15 test cases passed after 0.179 seconds.
+✔ Test "Letters and digits are alphanumeric" with 62 test cases passed after 0.179 seconds.
+✔ Test "Non-hex characters are not recognized" with 7 test cases passed after 0.179 seconds.
+✔ Test "Every hexadecimal digit is recognized" with 22 test cases passed after 0.179 seconds.
+✔ Test "Non-letter characters are not recognized" with 5 test cases passed after 0.179 seconds.
+✔ Test "Lowercase letters a-z are recognized" with 26 test cases passed after 0.179 seconds.
+✔ Test "Uppercase letters A-Z are recognized" with 26 test cases passed after 0.179 seconds.
+✔ Test "Character validation returns nil for non-ASCII" passed after 0.179 seconds.
+✔ Test "All ASCII bytes validate" with 128 test cases passed after 0.179 seconds.
+✔ Test "Character validation returns character if valid ASCII" passed after 0.179 seconds.
+✔ Test "Uppercase letters A-Z are recognized" with 26 test cases passed after 0.179 seconds.
+✔ Test "Non-letter characters are neither uppercase nor lowercase" with 6 test cases passed after 0.178 seconds.
+✔ Test "Lowercase letters a-z are recognized" with 26 test cases passed after 0.178 seconds.
+✔ Test "ASCII initialization returns nil for non-ASCII byte" passed after 0.178 seconds.
+✔ Test "Unchecked creates character without validation" passed after 0.178 seconds.
+✔ Test "ASCII initialization creates character from valid byte" passed after 0.178 seconds.
+✔ Test "ASCII characters survive conversion to UInt8 and back" passed after 0.178 seconds.
+✔ Test "ASCII initialization works for all ASCII bytes" with 128 test cases passed after 0.179 seconds.
+✔ Suite "Composition Tests" passed after 0.490 seconds.
+✔ Test "Whitespace characters are recognized" with 4 test cases passed after 0.178 seconds.
+✔ Test "Non-whitespace characters are not recognized" with 4 test cases passed after 0.178 seconds.
+✔ Suite "Swift.StringProtocol Tests" passed after 0.490 seconds.
+✔ Test "Line parses C-style comment" passed after 0.178 seconds.
+✔ Test "Block parses nested comment when nestable" passed after 0.178 seconds.
+✔ Test "Line parses hash comment" passed after 0.178 seconds.
+✔ Test "Block parses simple block comment" passed after 0.178 seconds.
+✔ Test "Line parses to end when no newline" passed after 0.178 seconds.
+✔ Test "Block fails without opening delimiter" passed after 0.178 seconds.
+✔ Test "Block fails when unterminated" passed after 0.178 seconds.
+✔ Test "C fails on empty input" passed after 0.178 seconds.
+✔ Test "Line fails without prefix" passed after 0.178 seconds.
+✔ Test "C fails when starting with digit" passed after 0.178 seconds.
+✔ Suite "ASCII.Case.Conversion Tests" passed after 0.491 seconds.
+✔ Test "C matches identifier with digits" passed after 0.178 seconds.
+✔ Test "C matches underscore-only identifier" passed after 0.178 seconds.
+✔ Test "C matches identifier with underscore" passed after 0.178 seconds.
+✔ Test "Custom takes its start and continue characters from the caller" passed after 0.178 seconds.
+✔ Test "C matches simple identifier" passed after 0.178 seconds.
+✔ Suite "ASCII.Code Tests" passed after 0.491 seconds.
+✔ Test "Double fails on missing open quote" passed after 0.177 seconds.
+✔ Test "Double fails on unclosed string" passed after 0.177 seconds.
+✔ Test "Double parses empty string" passed after 0.177 seconds.
+✔ Test "Doubling parses escaped quote" passed after 0.177 seconds.
+✔ Test "Single parses literal content" passed after 0.177 seconds.
+✔ Test "Double parses simple string" passed after 0.177 seconds.
+✔ Test "Double parses escape sequences" passed after 0.177 seconds.
+✔ Suite "ASCII.Validation Tests" passed after 0.491 seconds.
+✔ Suite "ASCII Tests" passed after 0.491 seconds.
+✔ Suite "Point Tests" passed after 0.491 seconds.
+✔ Test "Any matches LF" passed after 0.176 seconds.
+✔ Test "CRLF matches carriage return line feed" passed after 0.176 seconds.
+✔ Test "CR matches carriage return" passed after 0.176 seconds.
+✔ Test "LF matches line feed" passed after 0.176 seconds.
+✔ Test "Line consumes until newline" passed after 0.176 seconds.
+✔ Test "Line on empty input returns zero" passed after 0.176 seconds.
+✔ Test "LF fails on non-newline" passed after 0.176 seconds.
+✔ Test "Line consumes to end when no newline" passed after 0.176 seconds.
+✔ Test "Serializing the largest UInt128 writes all thirty nine decimal digits" passed after 0.175 seconds.
+✔ Test "Serializing the largest Int128 writes all thirty nine decimal digits" passed after 0.175 seconds.
+✔ Test "Serializing the smallest Int8 does not trap" passed after 0.175 seconds.
+✔ Test "Serializing the smallest Int128 writes its magnitude without trapping" passed after 0.175 seconds.
+✔ Test "Serializing the smallest Int64 does not trap" passed after 0.175 seconds.
+✔ Test "Serializing a UInt128 with twenty one digits does not overflow the buffer" passed after 0.175 seconds.
+✔ Test "Serializing the smallest Int does not trap" passed after 0.175 seconds.
+✔ Test "Byte raw values serialize as ASCII codes" passed after 0.175 seconds.
+✔ Test "Byte raw values serialize without changing their values" passed after 0.175 seconds.
+✔ Test "The default output preserves the byte raw value" passed after 0.175 seconds.
+✔ Suite "Endpoint Tests" passed after 0.492 seconds.
+✔ Suite Unit passed after 0.491 seconds.
+✔ Suite "Edge Case" passed after 0.492 seconds.
+✔ Suite "Sign Policy" passed after 0.491 seconds.
+✔ Suite "Count Policy" passed after 0.491 seconds.
+✔ Suite Unit passed after 0.491 seconds.
+✔ Suite "Edge Case" passed after 0.491 seconds.
+✔ Suite "Nominal values preserve their ASCII representation" passed after 0.491 seconds.
+✔ Suite "Nominal values preserve their ASCII representation" passed after 0.492 seconds.
+✔ Suite Integration passed after 0.491 seconds.
+✔ Suite Unit passed after 0.491 seconds.
+✔ Suite "Edge Case" passed after 0.492 seconds.
+✔ Suite "ASCII Carrier" passed after 0.492 seconds.
+✔ Suite "Values determine their own binary representation" passed after 0.492 seconds.
+✔ Suite "Nominal types serialize through explicit binary conformances" passed after 0.492 seconds.
+✔ Suite "Decimal coding configuration" passed after 0.492 seconds.
+✔ Suite "Binary serializers compose through shared buffers" passed after 0.492 seconds.
+✔ Suite Unit passed after 0.492 seconds.
+✔ Suite "Edge Case" passed after 0.492 seconds.
+✔ Suite "Count Policy" passed after 0.492 seconds.
+✔ Suite "ASCII.Decimal.Float.Value Tests" passed after 0.493 seconds.
+✔ Suite "Edge Case" passed after 0.492 seconds.
+✔ Suite Unit passed after 0.492 seconds.
+✔ Suite "Sign Policy" passed after 0.492 seconds.
+✔ Suite "Edge Case" passed after 0.492 seconds.
+✔ Suite "Count Policy" passed after 0.492 seconds.
+✔ Suite "Sign Policy" passed after 0.495 seconds.
+✔ Suite Unit passed after 0.495 seconds.
+✔ Suite "Nominal values preserve their ASCII representation" passed after 0.495 seconds.
+✔ Suite Unit passed after 0.495 seconds.
+✔ Suite "Edge Case" passed after 0.495 seconds.
+✔ Suite "Parseable Integer Tests" passed after 0.495 seconds.
+✔ Suite "Carrier Coder" passed after 0.495 seconds.
+✔ Suite "Fixed width integers use an explicit decimal serializer" passed after 0.495 seconds.
+✔ Suite "Count Policy" passed after 0.495 seconds.
+✔ Suite Unit passed after 0.495 seconds.
+✔ Suite "Edge Case" passed after 0.495 seconds.
+✔ Suite "Sign Policy" passed after 0.495 seconds.
+✔ Suite "Integer boundaries append without overflow" passed after 0.495 seconds.
+✔ Suite "Decimal digits append in order" passed after 0.495 seconds.
+✔ Suite "Serialization preserves the represented bytes" passed after 0.495 seconds.
+✔ Suite "ASCII.Binary.Serializer Tests" passed after 0.498 seconds.
+✔ Suite "ASCII.Octal.Parser Tests" passed after 0.498 seconds.
+✔ Suite Unit passed after 0.495 seconds.
+✔ Suite "Edge Case" passed after 0.495 seconds.
+✔ Suite "Values serialize as decimal digits" passed after 0.495 seconds.
+✔ Suite Token passed after 0.499 seconds.
+✔ Suite "Integer boundaries serialize without narrowing" passed after 0.495 seconds.
+✔ Suite CorrectEmailAddress passed after 0.499 seconds.
+✔ Suite "Explicit serializers compose through their protocol" passed after 0.495 seconds.
+✔ Suite "ASCII.Decimal.Float.Parser Tests" passed after 0.499 seconds.
+✔ Suite "Byte predicates classify ASCII character values" passed after 0.494 seconds.
+✔ Suite "ASCII codes retain their byte values" passed after 0.495 seconds.
+✔ Suite "ASCII Carrier Tests" passed after 0.499 seconds.
+✔ Suite "ASCII values+Binary.Serializable Tests" passed after 0.500 seconds.
+✔ Suite "ASCII.Decimal.Coder+Configuration Tests" passed after 0.500 seconds.
+✔ Suite "Characters convert ASCII case while preserving other characters" passed after 0.495 seconds.
+✔ Suite "Characters recognize ASCII digits" passed after 0.495 seconds.
+✔ Suite "Characters recognize ASCII letters and digits" passed after 0.495 seconds.
+✔ Suite "Characters recognize hexadecimal digits" passed after 0.495 seconds.
+✔ Suite "Characters recognize ASCII letters" passed after 0.495 seconds.
+✔ Suite "ASCII.Hexadecimal.Serializer Tests" passed after 0.500 seconds.
+✔ Suite "Characters validate ASCII membership" passed after 0.495 seconds.
+✔ Suite "Characters distinguish uppercase and lowercase letters" passed after 0.495 seconds.
+✔ Suite "Characters are constructed from ASCII bytes" passed after 0.495 seconds.
+✔ Suite "Characters recognize ASCII whitespace" passed after 0.495 seconds.
+✔ Suite Unit passed after 0.495 seconds.
+✔ Suite "Edge Case" passed after 0.495 seconds.
+✔ Suite "Edge Case" passed after 0.495 seconds.
+✔ Suite Unit passed after 0.495 seconds.
+✔ Suite "ASCII.Binary.Parser Tests" passed after 0.500 seconds.
+✔ Suite "Edge Case" passed after 0.495 seconds.
+✔ Suite "ASCII.Hexadecimal.Parser Tests" passed after 0.504 seconds.
+✔ Suite Unit passed after 0.498 seconds.
+✔ Suite DelimitedMessage passed after 0.504 seconds.
+✔ Suite "ASCII.Octal.Serializer Tests" passed after 0.504 seconds.
+✔ Suite "FixedWidthInteger+Parseable Tests" passed after 0.504 seconds.
+✔ Suite "Carrier Coder Tests" passed after 0.504 seconds.
+✔ Suite Unit passed after 0.498 seconds.
+✔ Suite "Edge Case" passed after 0.498 seconds.
+✔ Suite "FixedWidthInteger+ASCII.Decimal.Serializer Tests" passed after 0.504 seconds.
+✔ Suite "Integer extremes serialize without overflow" passed after 0.498 seconds.
+✔ Suite "ASCII.Decimal.Parser Tests" passed after 0.504 seconds.
+✔ Suite "Serialization preserves the represented bytes" passed after 0.494 seconds.
+✔ Suite "Explicit decimal serialization appends to an existing buffer" passed after 0.504 seconds.
+✔ Suite "Raw values determine the ASCII representation" passed after 0.504 seconds.
+✔ Test "The throwing initializer rejects an octet of 0x80 or more" with 2 test cases passed after 0.432 seconds.
+✔ Test "Octets below 0x80 make a code through every initializer" with 3 test cases passed after 0.426 seconds.
+✔ Suite "ASCII.Whitespace" passed after 0.504 seconds.
+✔ Suite "Decimal serializers produce ASCII codes" passed after 0.504 seconds.
+✔ Suite "ASCII Code classification" passed after 0.504 seconds.
+✔ Suite "Greetings serialize through ASCII and Binary APIs" passed after 0.504 seconds.
+✔ Suite "Characters expose ASCII conversion and classification" passed after 0.504 seconds.
+✔ Suite "ASCII.Comment" passed after 0.504 seconds.
+✔ Suite "ASCII.Identifier" passed after 0.504 seconds.
+✔ Suite "ASCII.Quoted" passed after 0.504 seconds.
+✔ Suite "ASCII.Newline" passed after 0.504 seconds.
+✔ Suite "Decimal serialization preserves full width integer values" passed after 0.504 seconds.
+✔ Suite "Raw values determine the ASCII representation" passed after 0.504 seconds.
+✔ Suite "ASCII.Decimal.Serializer+Appending Tests" passed after 0.506 seconds.
+✔ Suite Command passed after 0.506 seconds.
+✔ Suite "Parser.Whitespace Tests" passed after 0.506 seconds.
+✔ Suite "ASCII.Decimal.Serializer Tests" passed after 0.506 seconds.
+✔ Suite "ASCII.Code+Classification Tests" passed after 0.506 seconds.
+✔ Suite Greeting passed after 0.506 seconds.
+✔ Suite "Character+ASCII Tests" passed after 0.506 seconds.
+✔ Suite "Parser.Comment Tests" passed after 0.506 seconds.
+✔ Suite "Parser.Identifier Tests" passed after 0.506 seconds.
+✔ Suite "Parser.Quoted Tests" passed after 0.506 seconds.
+✔ Suite "Parser.Newline Tests" passed after 0.506 seconds.
+✔ Suite "ASCII.Decimal Tests" passed after 0.506 seconds.
+✔ Suite Frame passed after 0.506 seconds.
+✔ Test "The unchecked initializer traps for an octet of 0x80 or more" passed after 0.434 seconds.
+✔ Test "The String serializer traps for a raw value that is not ASCII" passed after 0.239 seconds.
+✔ Test "The octet initializer traps for an octet of 0x80 or more" with 2 test cases passed after 0.548 seconds.
+✔ Suite "An ASCII code holds only 0x00 to 0x7F" passed after 0.562 seconds.
+✔ Suite "ASCII.Code Range Tests" passed after 0.562 seconds.
+✔ Test "The byte array serializer traps for a raw value that is not ASCII" passed after 0.311 seconds.
+✔ Suite "A raw value that is not ASCII breaks the conformance" passed after 0.578 seconds.
+✔ Suite Accent passed after 0.579 seconds.
+✔ Test run with 462 tests in 131 suites passed after 0.579 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "ASCII.Decimal.Machine Tests" started.
+◇ Suite "ASCII Decimal Machine Tests" started.
+◇ Test "prefix leaves delimiter from nonzero slice" started.
+◇ Test "full width 128 bit limits and overflow" started.
+◇ Test "signed overflow" started.
+◇ Test "full width limits" started.
+◇ Test "signed requires digits" started.
+◇ Test "unsigned boundaries and leading zeros" started.
+◇ Test "unsigned overflow is not a valid shorter prefix" started.
+◇ Test "unsigned rejects sign and whole requires end" started.
+◇ Test "signed boundaries" started.
+◇ Test case passing 1 argument text → "128" to "signed overflow" started.
+◇ Test case passing 1 argument text → "" to "signed requires digits" started.
+◇ Test case passing 1 argument text → "+" to "signed requires digits" started.
+◇ Test case passing 1 argument text → "-" to "signed requires digits" started.
+◇ Test case passing 1 argument text → "+128" to "signed overflow" started.
+◇ Test case passing 1 argument text → "x" to "signed requires digits" started.
+◇ Test case passing 1 argument text → "--1" to "signed requires digits" started.
+◇ Test case passing 1 argument text → "+-1" to "signed requires digits" started.
+◇ Test case passing 1 argument text → "-129" to "signed overflow" started.
+◇ Test case passing 1 argument text → "0" to "unsigned boundaries and leading zeros" started.
+◇ Test case passing 1 argument text → "256" to "signed overflow" started.
+◇ Test case passing 1 argument text → "00" to "unsigned boundaries and leading zeros" started.
+◇ Test case passing 1 argument text → "-256" to "signed overflow" started.
+◇ Test case passing 1 argument text → "256" to "unsigned overflow is not a valid shorter prefix" started.
+◇ Test case passing 1 argument text → "1000" to "unsigned overflow is not a valid shorter prefix" started.
+◇ Test case passing 1 argument text → "999" to "unsigned overflow is not a valid shorter prefix" started.
+◇ Test case passing 1 argument text → "00000000000000000000256" to "unsigned overflow is not a valid shorter prefix" started.
+◇ Test case passing 1 argument text → "0000000000000000000000000000000" to "unsigned boundaries and leading zeros" started.
+◇ Test case passing 1 argument text → "999999999999999999999999" to "signed overflow" started.
+◇ Test case passing 1 argument text → "255" to "unsigned boundaries and leading zeros" started.
+◇ Test case passing 1 argument text → "00000000000000000000000255" to "unsigned boundaries and leading zeros" started.
+◇ Test case passing 1 argument text → "-128" to "signed boundaries" started.
+◇ Test case passing 1 argument text → "127" to "signed boundaries" started.
+◇ Test case passing 1 argument text → "+127" to "signed boundaries" started.
+◇ Test case passing 1 argument text → "-0" to "signed boundaries" started.
+◇ Test case passing 1 argument text → "+0" to "signed boundaries" started.
+◇ Test case passing 1 argument text → "-00000000000000000128" to "signed boundaries" started.
+✔ Test "prefix leaves delimiter from nonzero slice" passed after 0.039 seconds.
+✔ Test "full width limits" passed after 0.039 seconds.
+✔ Test "signed overflow" with 6 test cases passed after 0.039 seconds.
+✔ Test "signed requires digits" with 6 test cases passed after 0.039 seconds.
+✔ Test "full width 128 bit limits and overflow" passed after 0.039 seconds.
+✔ Test "unsigned overflow is not a valid shorter prefix" with 4 test cases passed after 0.039 seconds.
+✔ Test "unsigned rejects sign and whole requires end" passed after 0.039 seconds.
+✔ Test "signed boundaries" with 6 test cases passed after 0.039 seconds.
+✔ Test "unsigned boundaries and leading zeros" with 5 test cases passed after 0.040 seconds.
+✔ Suite "ASCII Decimal Machine Tests" passed after 0.040 seconds.
+✔ Suite "ASCII.Decimal.Machine Tests" passed after 0.041 seconds.
+✔ Test run with 9 tests in 2 suites passed after 0.041 seconds.
