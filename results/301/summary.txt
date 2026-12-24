@@ -1,0 +1,108 @@
+===== SUMMARY (pkg rule-codes/rule, exit 1) =====
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.003) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.005) seconds
+rule-codes/rule 4db4a4d
+◇ Test case passing 1 argument line → "Executed 12 tests, with 0 failures" to "a line that names none" started.
+◇ Test case passing 1 argument line → "Executed 12 tests, with 1 failure" to "a line that names a failure" started.
+◇ Test case passing 1 argument line → "Test run with 3 tests in 1 suite passed" to "a line that names none" started.
+◇ Test case passing 1 argument line → "✘ Test one() recorded an issue at A.swift:3:9" to "a line that names a failure" started.
+◇ Test case passing 1 argument line → "✘ Test run with 3 tests in 1 suite failed after 0.1 seconds" to "a line that names a failure" started.
+✔ Test run with 100 tests in 19 suites passed after 2.133 seconds.
+✔ Test run with 109 tests in 21 suites passed after 0.060 seconds.
+✔ Test run with 11 tests in 1 suite passed after 0.081 seconds.
+✔ Test run with 11 tests in 6 suites passed after 0.028 seconds.
+✔ Test run with 115 tests in 34 suites passed after 0.231 seconds.
+✔ Test run with 119 tests in 5 suites passed after 0.443 seconds.
+✔ Test run with 12 tests in 4 suites passed after 0.169 seconds.
+✔ Test run with 123 tests in 39 suites passed after 0.220 seconds.
+✔ Test run with 15 tests in 1 suite passed after 0.091 seconds.
+✔ Test run with 16 tests in 1 suite passed after 0.060 seconds.
+✔ Test run with 16 tests in 4 suites passed after 0.111 seconds.
+✔ Test run with 169 tests in 52 suites passed after 0.143 seconds.
+✔ Test run with 17 tests in 6 suites passed after 0.031 seconds.
+✔ Test run with 172 tests in 51 suites passed after 0.147 seconds.
+✔ Test run with 175 tests in 27 suites passed after 1.365 seconds.
+✔ Test run with 18 tests in 10 suites passed after 0.075 seconds.
+✔ Test run with 18 tests in 6 suites passed after 30.925 seconds.
+✔ Test run with 18 tests in 9 suites passed after 0.012 seconds.
+✔ Test run with 183 tests in 40 suites passed after 0.154 seconds.
+✔ Test run with 20 tests in 1 suite passed after 0.090 seconds.
+----- failed expectations -----
+✘ Test "arithmetic and conversions are places unless the values they can have fit" recorded an issue at Rule.Trap Tests.swift:84:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "an index that a loop moves behind each hit stays within the collection" recorded an issue at Rule.Trap Tests.swift:230:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "an index is a place unless a guard or the loop's range shows it is within the collection" recorded an issue at Rule.Trap Tests.swift:65:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a force unwrap, try! and as! are places, and an unwrap after a nil check is not" recorded an issue at Rule.Trap Tests.swift:35:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a step by one below a bound is no place, and a step at the bound or without one is" recorded an issue at Rule.Trap Tests.swift:288:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "an index that a loop moves behind each hit stays within the collection" recorded an issue at Rule.Trap Tests.swift:230:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "an index is a place unless a guard or the loop's range shows it is within the collection" recorded an issue at Rule.Trap Tests.swift:65:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a force unwrap, try! and as! are places, and an unwrap after a nil check is not" recorded an issue at Rule.Trap Tests.swift:35:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a step by one below a bound is no place, and a step at the bound or without one is" recorded an issue at Rule.Trap Tests.swift:288:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a range whose bounds can cross is a place" recorded an issue at Rule.Trap Tests.swift:141:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "an index is a place unless a guard or the loop's range shows it is within the collection" recorded an issue at Rule.Trap Tests.swift:65:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a force unwrap, try! and as! are places, and an unwrap after a nil check is not" recorded an issue at Rule.Trap Tests.swift:35:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a step by one below a bound is no place, and a step at the bound or without one is" recorded an issue at Rule.Trap Tests.swift:288:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a range whose bounds can cross is a place" recorded an issue at Rule.Trap Tests.swift:141:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a call that passes nothing is no place, and one that passes a value to a precondition is" recorded an issue at Rule.Trap Tests.swift:305:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a force unwrap, try! and as! are places, and an unwrap after a nil check is not" recorded an issue at Rule.Trap Tests.swift:35:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a step by one below a bound is no place, and a step at the bound or without one is" recorded an issue at Rule.Trap Tests.swift:288:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a range whose bounds can cross is a place" recorded an issue at Rule.Trap Tests.swift:141:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a call that passes nothing is no place, and one that passes a value to a precondition is" recorded an issue at Rule.Trap Tests.swift:305:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "an index found by a search, a removed suffix and a delegating initializer are no places" recorded an issue at Rule.Trap Tests.swift:195:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a step by one below a bound is no place, and a step at the bound or without one is" recorded an issue at Rule.Trap Tests.swift:288:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a range whose bounds can cross is a place" recorded an issue at Rule.Trap Tests.swift:141:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a call that passes nothing is no place, and one that passes a value to a precondition is" recorded an issue at Rule.Trap Tests.swift:305:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "an index found by a search, a removed suffix and a delegating initializer are no places" recorded an issue at Rule.Trap Tests.swift:195:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "an index a loop moves on without a bound, and a slice read by its count, are places" recorded an issue at Rule.Trap Tests.swift:253:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a range whose bounds can cross is a place" recorded an issue at Rule.Trap Tests.swift:141:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a call that passes nothing is no place, and one that passes a value to a precondition is" recorded an issue at Rule.Trap Tests.swift:305:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "an index found by a search, a removed suffix and a delegating initializer are no places" recorded an issue at Rule.Trap Tests.swift:195:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "an index a loop moves on without a bound, and a slice read by its count, are places" recorded an issue at Rule.Trap Tests.swift:253:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "fatalError, precondition and assert are places, and a condition that holds is not" recorded an issue at Rule.Trap Tests.swift:51:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a call that passes nothing is no place, and one that passes a value to a precondition is" recorded an issue at Rule.Trap Tests.swift:305:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "an index found by a search, a removed suffix and a delegating initializer are no places" recorded an issue at Rule.Trap Tests.swift:195:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "an index a loop moves on without a bound, and a slice read by its count, are places" recorded an issue at Rule.Trap Tests.swift:253:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "fatalError, precondition and assert are places, and a condition that holds is not" recorded an issue at Rule.Trap Tests.swift:51:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a bit width and a type's largest value are known" recorded an issue at Rule.Trap Tests.swift:128:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "an index found by a search, a removed suffix and a delegating initializer are no places" recorded an issue at Rule.Trap Tests.swift:195:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "an index a loop moves on without a bound, and a slice read by its count, are places" recorded an issue at Rule.Trap Tests.swift:253:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "fatalError, precondition and assert are places, and a condition that holds is not" recorded an issue at Rule.Trap Tests.swift:51:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a bit width and a type's largest value are known" recorded an issue at Rule.Trap Tests.swift:128:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a read of an unowned reference is a place" recorded an issue at Rule.Trap Tests.swift:154:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "an index a loop moves on without a bound, and a slice read by its count, are places" recorded an issue at Rule.Trap Tests.swift:253:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "fatalError, precondition and assert are places, and a condition that holds is not" recorded an issue at Rule.Trap Tests.swift:51:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a bit width and a type's largest value are known" recorded an issue at Rule.Trap Tests.swift:128:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a read of an unowned reference is a place" recorded an issue at Rule.Trap Tests.swift:154:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a recorded answer ends when the code under the place changes" recorded an issue at Rule.Trap Tests.swift:321:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "fatalError, precondition and assert are places, and a condition that holds is not" recorded an issue at Rule.Trap Tests.swift:51:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a bit width and a type's largest value are known" recorded an issue at Rule.Trap Tests.swift:128:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a read of an unowned reference is a place" recorded an issue at Rule.Trap Tests.swift:154:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a recorded answer ends when the code under the place changes" recorded an issue at Rule.Trap Tests.swift:321:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a counter that starts at a literal and moves by one is no place, and one set from a value is" recorded an issue at Rule.Trap Tests.swift:112:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a bit width and a type's largest value are known" recorded an issue at Rule.Trap Tests.swift:128:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a read of an unowned reference is a place" recorded an issue at Rule.Trap Tests.swift:154:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a recorded answer ends when the code under the place changes" recorded an issue at Rule.Trap Tests.swift:321:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a counter that starts at a literal and moves by one is no place, and one set from a value is" recorded an issue at Rule.Trap Tests.swift:112:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a precondition an answer records reaches the callers, and the answer ends when the callee changes" recorded an issue at Rule.Trap Tests.swift:330:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a read of an unowned reference is a place" recorded an issue at Rule.Trap Tests.swift:154:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a recorded answer ends when the code under the place changes" recorded an issue at Rule.Trap Tests.swift:321:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a counter that starts at a literal and moves by one is no place, and one set from a value is" recorded an issue at Rule.Trap Tests.swift:112:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a precondition an answer records reaches the callers, and the answer ends when the callee changes" recorded an issue at Rule.Trap Tests.swift:330:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a closure, a protocol requirement, an overridable method and unrecorded code are places" recorded an issue at Rule.Trap Tests.swift:178:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+----- error lines -----
+✘ Test "a closure, a protocol requirement, an overridable method and unrecorded code are places" recorded an issue at Rule.Trap Tests.swift:178:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a continuation resumed once on each path is no place, and one that can be resumed twice is" recorded an issue at Rule.Trap Tests.swift:268:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a counter that starts at a literal and moves by one is no place, and one set from a value is" recorded an issue at Rule.Trap Tests.swift:112:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a force unwrap, try! and as! are places, and an unwrap after a nil check is not" recorded an issue at Rule.Trap Tests.swift:35:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a precondition an answer records reaches the callers, and the answer ends when the callee changes" recorded an issue at Rule.Trap Tests.swift:330:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a range whose bounds can cross is a place" recorded an issue at Rule.Trap Tests.swift:141:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a read of an unowned reference is a place" recorded an issue at Rule.Trap Tests.swift:154:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a recorded answer ends when the code under the place changes" recorded an issue at Rule.Trap Tests.swift:321:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "a step by one below a bound is no place, and a step at the bound or without one is" recorded an issue at Rule.Trap Tests.swift:288:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "an index a loop moves on without a bound, and a slice read by its count, are places" recorded an issue at Rule.Trap Tests.swift:253:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "an index found by a search, a removed suffix and a delegating initializer are no places" recorded an issue at Rule.Trap Tests.swift:195:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "an index is a place unless a guard or the loop's range shows it is within the collection" recorded an issue at Rule.Trap Tests.swift:65:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "an index that a loop moves behind each hit stays within the collection" recorded an issue at Rule.Trap Tests.swift:230:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "arithmetic and conversions are places unless the values they can have fit" recorded an issue at Rule.Trap Tests.swift:84:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
+✘ Test "fatalError, precondition and assert are places, and a condition that holds is not" recorded an issue at Rule.Trap Tests.swift:51:10: Caught error: UNMEASURED: the compiler's syntax tree is not JSON: Empty input
