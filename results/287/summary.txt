@@ -1,0 +1,22 @@
+===== SUMMARY (pkg rule-codes/process, exit 1) =====
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.005) seconds
+rule-codes/process 74204dc
+✔ Test run with 1 test in 1 suite passed after 0.019 seconds.
+✘ Test "holds memory, a thread and the standard descriptors" failed after 0.051 seconds with 1 issue.
+✘ Test "holds memory, a thread and the standard descriptors" recorded an issue at Process.Usage Tests.swift:14:13: Expectation failed: try #require(usage.peak) >= resident
+✘ Test "two readings never go down" failed after 0.051 seconds with 1 issue.
+✘ Test "two readings never go down" recorded an issue at Process.Usage.Total Tests.swift:53:17: Expectation failed: later.switches.involuntary >= earlier.switches.involuntary
+✘ Test run with 93 tests in 32 suites failed after 6.881 seconds with 2 issues.
+----- failed expectations -----
+✘ Test "holds memory, a thread and the standard descriptors" recorded an issue at Process.Usage Tests.swift:14:13: Expectation failed: try #require(usage.peak) >= resident
+↳ try #require(usage.peak) >= resident → false
+✘ Test "two readings never go down" recorded an issue at Process.Usage.Total Tests.swift:53:17: Expectation failed: later.switches.involuntary >= earlier.switches.involuntary
+↳ later.switches.involuntary >= earlier.switches.involuntary → false
+↳   later.switches.involuntary → 93
+✘ Test "two readings never go down" recorded an issue at Process.Usage.Total Tests.swift:53:17: Expectation failed: later.switches.involuntary >= earlier.switches.involuntary
+↳ later.switches.involuntary >= earlier.switches.involuntary → false
+↳   later.switches.involuntary → 93
+↳     rawValue → 93
+↳   earlier.switches.involuntary → 94
+----- error lines -----
