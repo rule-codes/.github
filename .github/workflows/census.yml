@@ -142,7 +142,8 @@ jobs:
   sweeps:
     name: Start the sweeps
     needs: [read, place]
-    if: needs.read.outputs.moved != '0'
+    # Also when a document was not taken: one repository census cannot store holds up no sweep, and the run stays red.
+    if: ${{ !cancelled() && needs.read.outputs.moved != '' && needs.read.outputs.moved != '0' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -194,7 +195,7 @@ jobs:
   place:
     name: Place the public repositories
     needs: read
-    if: needs.read.outputs.moved != '0' || inputs.all || inputs.fork != ''
+    if: ${{ !cancelled() && needs.read.outputs.moved != '' && (needs.read.outputs.moved != '0' || inputs.all || inputs.fork != '') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
