@@ -1,0 +1,20 @@
+===== SUMMARY (pkg rule-works/guestbook@6cf60d72cc5f73c434df9e6af6a2dc268c9f0b7c --package-path guestbook-app, exit 1) =====
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+rule-works/guestbook 6cf60d7
+✘ Test "a server address without a scheme or a host is a failure that names the address" recorded an issue with 1 argument address → "http://" at Guestbook.Launch Tests.swift:30:9: Expectation failed: await store.failure == failure
+✘ Test "a server address without a scheme or a host is a failure that names the address" recorded an issue with 1 argument address → "http://" at Guestbook.Launch Tests.swift:31:9: Expectation failed: await store.book == nil
+✘ Test "a server address without a scheme or a host is a failure that names the address" with 3 test cases failed after 0.111 seconds with 2 issues.
+✘ Test run with 5 tests in 1 suite failed after 0.113 seconds with 2 issues.
+----- failed expectations -----
+✘ Test "a server address without a scheme or a host is a failure that names the address" recorded an issue with 1 argument address → "http://" at Guestbook.Launch Tests.swift:30:9: Expectation failed: await store.failure == failure
+↳ await store.failure == failure → false
+✘ Test "a server address without a scheme or a host is a failure that names the address" recorded an issue with 1 argument address → "http://" at Guestbook.Launch Tests.swift:31:9: Expectation failed: await store.book == nil
+↳ await store.book == nil → false
+✔ Test "a file where the folder goes is a failure that names the folder" passed after 0.083 seconds.
+✘ Test "a server address without a scheme or a host is a failure that names the address" recorded an issue with 1 argument address → "http://" at Guestbook.Launch Tests.swift:31:9: Expectation failed: await store.book == nil
+↳ await store.book == nil → false
+✔ Test "a file where the folder goes is a failure that names the folder" passed after 0.083 seconds.
+✘ Test "a server address without a scheme or a host is a failure that names the address" with 3 test cases failed after 0.111 seconds with 2 issues.
+✔ Test "a file made by hand before still opens with its lines" passed after 0.113 seconds.
+----- error lines -----
+warning: 'sql': skipping cache due to an error: The file “maintenance.lock” doesn’t exist.
