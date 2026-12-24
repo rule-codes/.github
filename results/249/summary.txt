@@ -1,0 +1,9 @@
+===== SUMMARY (pkg rule-codes/thread@82244036e7ceb5c3f64f6c964e836e1b83514abd, exit 1) =====
+rule-codes/thread 8224403
+----- failed expectations -----
+----- error lines -----
+    |  `- error: '@_spi' import of '_Concurrency' will not include any SPI symbols; '_Concurrency' was built from the public interface at /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/usr/lib/swift/_Concurrency.swiftmodule/arm64e-apple-macos.
+/Users/runner/work/_temp/w/src/thread/Tests/Thread Tests/Thread.Executor.Requirements Tests.swift:6:2: error: '@_spi' import of '_Concurrency' will not include any SPI symbols; '_Concurrency' was built from the public interface at /Applications/Xcode_27.3.app/Contents/Developer/Platforms/MacOSX.plat
+error: Build failed
+error: SwiftCompile normal arm64 failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: fatalError
