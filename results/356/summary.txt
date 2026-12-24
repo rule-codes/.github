@@ -1,0 +1,16 @@
+===== SUMMARY (pkg rule-codes/http-server@6578fdf, exit 1) =====
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.003) seconds
+rule-codes/http-server 6578fdf
+✔ Test run with 4 tests in 1 suite passed after 0.008 seconds.
+✔ Test run with 65 tests in 10 suites passed after 0.283 seconds.
+✘ Test "an answer before a large rest says close, reaches a client that still sends, and closes" failed after 1.236 seconds with 1 issue.
+✘ Test "an answer before a large rest says close, reaches a client that still sends, and closes" recorded an issue at HTTP.Server.Responder.Arrival Tests.swift:265:17: Expectation failed: await client.push([UInt8](repeating: 0x61, count: 8 << 20)) == 8 << 20
+✘ Test run with 63 tests in 5 suites failed after 6.699 seconds with 1 issue.
+----- failed expectations -----
+✘ Test "an answer before a large rest says close, reaches a client that still sends, and closes" recorded an issue at HTTP.Server.Responder.Arrival Tests.swift:265:17: Expectation failed: await client.push([UInt8](repeating: 0x61, count: 8 << 20)) == 8 << 20
+↳ await client.push([UInt8](repeating: 0x61, count: 8 << 20)) == 8 << 20 → false
+✘ Test "an answer before a large rest says close, reaches a client that still sends, and closes" failed after 1.236 seconds with 1 issue.
+✔ Test "a function that does not end after it is told to stop is cancelled after the deadline" passed after 1.287 seconds.
+✔ Suite "Switch Tests" passed after 1.289 seconds.
+----- error lines -----
