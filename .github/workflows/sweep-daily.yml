@@ -190,8 +190,8 @@ jobs:
     if: needs.heads.outputs.skip != 'true' && needs.heads.outputs.parts != '[]' && inputs.platform == 'windows'
     strategy:
       fail-fast: false
-      # 8 of the organization's 20 hosted jobs: the Linux sweep, the records and each repository's own run keep room.
-      max-parallel: 8
+      # Its share of the organization's 60 hosted jobs; sweep.yml's parts say how they are divided.
+      max-parallel: ${{ inputs.again && 1 || 8 }}
       matrix:
         part: ${{ fromJSON(needs.heads.outputs.parts) }}
     # windows-2022, not windows-latest: its Visual Studio and Windows SDK are the ones the Swift toolchain's clang
@@ -249,7 +249,7 @@ jobs:
     if: needs.heads.outputs.skip != 'true' && needs.heads.outputs.parts != '[]' && inputs.platform == 'linux-default'
     strategy:
       fail-fast: false
-      max-parallel: 8
+      max-parallel: ${{ inputs.again && 1 || 5 }}
       matrix:
         part: ${{ fromJSON(needs.heads.outputs.parts) }}
     runs-on: ubuntu-latest
@@ -299,7 +299,7 @@ jobs:
     if: needs.heads.outputs.skip != 'true' && needs.heads.outputs.parts != '[]' && inputs.platform == 'embedded'
     strategy:
       fail-fast: false
-      max-parallel: 8
+      max-parallel: ${{ inputs.again && 1 || 2 }}
       matrix:
         part: ${{ fromJSON(needs.heads.outputs.parts) }}
     runs-on: ubuntu-latest

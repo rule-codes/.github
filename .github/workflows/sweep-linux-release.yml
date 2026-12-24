@@ -19,6 +19,10 @@ on:
         description: Test only these repositories (separated by spaces); empty is the whole fleet.
         type: string
         default: ""
+      again:
+        description: With only, post the results to census as checks run again; without it they are a probe, which census does not take.
+        type: boolean
+        default: false
       force:
         description: Sweep even when no head moved since the last sweep.
         type: boolean
@@ -47,6 +51,7 @@ jobs:
       budget: 12000
       configuration: release
       only: ${{ inputs.only || '' }}
+      again: ${{ inputs.again || false }}
       force: ${{ inputs.force || false }}
       # The hour (UTC) from which the night's whole sweep is owed.
       night: 2

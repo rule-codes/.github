@@ -23,6 +23,10 @@ on:
         description: Measure a fork at its baseline, as name@commit separated by spaces; name the same repositories in only.
         type: string
         default: ""
+      again:
+        description: With only, post the results to census as checks run again; without it they are a probe, which census does not take.
+        type: boolean
+        default: false
       force:
         description: Sweep even when no head moved since the last sweep.
         type: boolean
@@ -51,6 +55,7 @@ jobs:
       budget: 30000
       most: 20
       only: ${{ inputs.only || '' }}
+      again: ${{ inputs.again || false }}
       at: ${{ inputs.at || '' }}
       force: ${{ inputs.force || inputs.at != '' }}
       # The hour (UTC) from which the night's whole sweep is owed.

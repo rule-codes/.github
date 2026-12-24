@@ -365,8 +365,10 @@ jobs:
       fail-fast: false
       # Hosted macOS gave no runner to a fifth part in three sweeps ("not acquired … after multiple attempts") while
       # four ran; a part held here waits for one of the four instead.
-      # A run of again.yml keeps to 8 of the organization's 20 hosted jobs, 2 for each kind of job.
-      max-parallel: ${{ inputs.again && 2 || inputs.os == 'linux' && 20 || 4 }}
+      # GitHub's Team plan runs 60 hosted jobs at once, macOS included. The sweeps together take about 50 when all go
+      # at once: linux 6 parts and 2 lint, linux-release 8 parts, 5 checks, 4 reports and 3 hidden, windows 8,
+      # linux-default 5, embedded 2, and a run with `again` 1 of each kind of job. macOS keeps its 5; the rest is CI's.
+      max-parallel: ${{ inputs.os != 'linux' && 4 || inputs.again && 1 || inputs.configuration == 'release' && 8 || 6 }}
       matrix:
         part: ${{ fromJSON(needs.heads.outputs.parts) }}
     runs-on: ${{ inputs.os == 'linux' && 'ubuntu-latest' || 'xcode-27' }}
@@ -495,6 +497,8 @@ jobs:
     if: needs.heads.outputs.skip != 'true' && inputs.lint && needs.heads.outputs.lint != '[]'
     strategy:
       fail-fast: false
+      # See the parts.
+      max-parallel: 2
       matrix:
         shard: ${{ fromJSON(needs.heads.outputs.lint || '[]') }}
     runs-on: ubuntu-latest
@@ -552,8 +556,8 @@ jobs:
     if: needs.heads.outputs.skip != 'true' && inputs.checks && needs.heads.outputs.checks != '[]'
     strategy:
       fail-fast: false
-      # 2 for a run of again.yml, as the parts; 256 is GitHub's own limit.
-      max-parallel: ${{ inputs.again && 2 || 256 }}
+      # See the parts.
+      max-parallel: ${{ inputs.again && 1 || 5 }}
       matrix:
         shard: ${{ fromJSON(needs.heads.outputs.checks || '[]') }}
     runs-on: ubuntu-latest
@@ -628,8 +632,8 @@ jobs:
     if: needs.heads.outputs.skip != 'true' && inputs.reports && inputs.os == 'linux' && needs.heads.outputs.checks != '[]'
     strategy:
       fail-fast: false
-      # 2 for a run of again.yml, as the parts; 256 is GitHub's own limit.
-      max-parallel: ${{ inputs.again && 2 || 256 }}
+      # See the parts.
+      max-parallel: ${{ inputs.again && 1 || 4 }}
       matrix:
         shard: ${{ fromJSON(needs.heads.outputs.checks || '[]') }}
     runs-on: ubuntu-latest
@@ -831,8 +835,8 @@ jobs:
     if: needs.heads.outputs.skip != 'true' && inputs.hidden && inputs.os == 'linux' && needs.heads.outputs.hidden != '[]'
     strategy:
       fail-fast: false
-      # 2 for a run of again.yml, as the parts; 256 is GitHub's own limit.
-      max-parallel: ${{ inputs.again && 2 || 256 }}
+      # See the parts.
+      max-parallel: ${{ inputs.again && 1 || 3 }}
       matrix:
         shard: ${{ fromJSON(needs.heads.outputs.hidden || '[]') }}
     runs-on: ubuntu-latest
