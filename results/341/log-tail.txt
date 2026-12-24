@@ -1,0 +1,399 @@
+✔ Suite "Edge Case" passed after 12.359 seconds.
+✔ Suite "Edge Case" passed after 12.359 seconds.
+✔ Suite "Edit lock classification" passed after 12.360 seconds.
+✔ Suite Unit passed after 12.359 seconds.
+✔ Suite Unit passed after 12.359 seconds.
+✔ Suite "Edge Case" passed after 12.359 seconds.
+✔ Suite Test passed after 12.360 seconds.
+✔ Suite Test passed after 12.360 seconds.
+✔ Suite Test passed after 12.360 seconds.
+✔ Suite Test passed after 12.360 seconds.
+✔ Suite "Package.Manager.Edit Tests" passed after 12.360 seconds.
+✔ Suite Test passed after 12.360 seconds.
+✔ Suite "Package.Resolved Tests" passed after 12.360 seconds.
+✔ Suite "Package.Manifest.Identity.Conflict Tests" passed after 12.360 seconds.
+✔ Suite "Package.Manifest.Clause Tests" passed after 12.360 seconds.
+✔ Suite "Package.Manifest.Dependency.Location Tests" passed after 12.360 seconds.
+✔ Suite "Package.Manifest.Redirection Tests" passed after 12.360 seconds.
+✔ Test "targets survive the evaluation" passed after 12.859 seconds.
+✔ Suite Unit passed after 12.861 seconds.
+✔ Suite Test passed after 12.861 seconds.
+✔ Test "a replay rebuilds a body change and refuses an interface change" passed after 18.275 seconds.
+✔ Suite "Replay Test" passed after 18.275 seconds.
+✔ Suite "Package.Manager Tests" passed after 18.276 seconds.
+✔ Test run with 87 tests in 35 suites passed after 18.276 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Package.Command Tests" started.
+◇ Suite "Package.Manager.Model Tests" started.
+◇ Suite "Package.Manifest.isFileName Tests" started.
+◇ Suite "Package.Manifest.pins Tests" started.
+◇ Suite "Package Manager Model Tests" started.
+◇ Test "an invocation that names no pin to move passes" started.
+◇ Test "updating or resolving a named package moves its pin" started.
+◇ Test "other words are no swift package command" started.
+◇ Suite "Codable Round-Trip" started.
+◇ Suite Evaluation started.
+◇ Suite Wire started.
+◇ Suite Resolution started.
+◇ Suite "Toolchain Canary" started.
+◇ Suite Integration started.
+◇ Suite "Manifest Recognition" started.
+✔ Suite Integration passed after 0.001 seconds.
+◇ Suite Unit started.
+◇ Suite Source started.
+◇ Suite "Edge Case" started.
+✔ Suite "Edge Case" passed after 0.001 seconds.
+◇ Suite "Declaration Parser" started.
+◇ Test case passing 1 argument words → ["swift", "package", "update", "--dry-run"] to "an invocation that names no pin to move passes" started.
+◇ Test case passing 1 argument words → ["swift", "package", "update"] to "an invocation that names no pin to move passes" started.
+◇ Test case passing 1 argument words → ["swift", "package", "--scratch-path", "/tmp/a b", "update"] to "an invocation that names no pin to move passes" started.
+◇ Test case passing 1 argument words → ["swift", "package", "update", "--scratch-path", "/tmp/a b"] to "an invocation that names no pin to move passes" started.
+◇ Test case passing 1 argument words → ["swift", "package", "resolve", "--scratch-path", "/tmp/build"] to "an invocation that names no pin to move passes" started.
+◇ Test case passing 1 argument words → ["swift", "package", "resolve"] to "an invocation that names no pin to move passes" started.
+◇ Test case passing 1 argument words → ["swift", "package", "update", "alpha"] to "updating or resolving a named package moves its pin" started.
+◇ Test case passing 1 argument words → ["swift", "package", "edit", "alpha"] to "an invocation that names no pin to move passes" started.
+◇ Test case passing 1 argument words → ["swift", "package", "update", "--traits", "Command"] to "an invocation that names no pin to move passes" started.
+◇ Test case passing 1 argument words → ["swift", "package", "update", "--netrc-file", "netrc"] to "an invocation that names no pin to move passes" started.
+◇ Test case passing 1 argument words → ["swift", "package", "update", "alpha", "beta"] to "updating or resolving a named package moves its pin" started.
+◇ Test case passing 1 argument words → ["swift", "package", "update", "--scratch-path=/tmp/build"] to "an invocation that names no pin to move passes" started.
+◇ Test case passing 1 argument words → ["swift", "package", "update", "--sanitize", "address"] to "an invocation that names no pin to move passes" started.
+◇ Test case passing 1 argument words → ["swift", "build", "--only-use-versions-from-resolved-file"] to "other words are no swift package command" started.
+◇ Test case passing 1 argument words → ["swift", "package", "-Xswiftc", "-suppress-warnings", "update"] to "an invocation that names no pin to move passes" started.
+◇ Test case passing 1 argument words → ["swift", "package"] to "other words are no swift package command" started.
+◇ Test case passing 1 argument words → ["swift", "package", "--scratch-path", "/tmp/build", "update", "alpha"] to "updating or resolving a named package moves its pin" started.
+◇ Test case passing 1 argument words → ["swift", "package", "-c", "release", "resolve"] to "an invocation that names no pin to move passes" started.
+◇ Test case passing 1 argument words → ["git", "package", "update", "alpha"] to "other words are no swift package command" started.
+◇ Test case passing 1 argument words → ["swift", "package", "config", "set-mirror"] to "an invocation that names no pin to move passes" started.
+◇ Test "changing a revision or an exact version pins" started.
+◇ Test "manifest file names are recognized" started.
+◇ Test "an edit that adds a revision or exact requirement pins" started.
+◇ Test "other file names are not manifests" started.
+◇ Test "a kept or removed requirement does not pin" started.
+◇ Test "a comment, a string or another requirement does not pin" started.
+◇ Test case passing 1 argument words → ["swift", "package", "update", "--scratch-path", "/tmp/build", "alpha"] to "updating or resolving a named package moves its pin" started.
+◇ Test case passing 1 argument words → ["swift", "package", "update", "alpha", "--scratch-path", "/tmp/build"] to "updating or resolving a named package moves its pin" started.
+◇ Test case passing 1 argument words → ["swift", "package", "resolve", "alpha", "--version", "1.2.3"] to "updating or resolving a named package moves its pin" started.
+◇ Test case passing 1 argument words → ["swift", "package", "resolve", "--revision", "abc123", "alpha"] to "updating or resolving a named package moves its pin" started.
+◇ Test case passing 1 argument words → ["swift", "package", "resolve", "--branch=main", "alpha"] to "updating or resolving a named package moves its pin" started.
+◇ Test case passing 1 argument words → ["/usr/local/bin/swift", "package", "update", "alpha"] to "updating or resolving a named package moves its pin" started.
+✔ Test "other words are no swift package command" with 3 test cases passed after 0.001 seconds.
+✔ Test "an invocation that names no pin to move passes" with 14 test cases passed after 0.001 seconds.
+✔ Test "updating or resolving a named package moves its pin" with 9 test cases passed after 0.001 seconds.
+◇ Test case passing 1 argument name → "Package.swift" to "manifest file names are recognized" started.
+◇ Test case passing 1 argument name → "Package@swift-6.2.swift" to "manifest file names are recognized" started.
+◇ Test case passing 1 argument name → "Package@swift-6.swift" to "manifest file names are recognized" started.
+◇ Test case passing 1 argument after → ".package(url: "https://github.com/a/alpha", revision: "abc")," to "an edit that adds a revision or exact requirement pins" started.
+◇ Test case passing 1 argument name → "Package.resolved" to "other file names are not manifests" started.
+◇ Test case passing 1 argument after → ".package(url: "https://github.com/a/alpha", exact: "1.2.3")," to "an edit that adds a revision or exact requirement pins" started.
+◇ Test case passing 1 argument name → "Package@swift-.swift" to "other file names are not manifests" started.
+◇ Test case passing 1 argument name → "Package@swift-6..swift" to "other file names are not manifests" started.
+◇ Test case passing 1 argument after → ".package(url: "https://github.com/a/alpha", .exact("1.2.3"))," to "an edit that adds a revision or exact requirement pins" started.
+◇ Test case passing 1 argument name → "Package@swift-x.swift" to "other file names are not manifests" started.
+◇ Test case passing 1 argument after → ".package(url: "https://github.com/a/alpha", .revision("abc"))," to "an edit that adds a revision or exact requirement pins" started.
+◇ Test case passing 1 argument name → "Other.swift" to "other file names are not manifests" started.
+◇ Test case passing 1 argument after → ".package(id: "a.alpha", exact: Version(1, 2, 3))," to "an edit that adds a revision or exact requirement pins" started.
+◇ Test case passing 1 argument name → "MyPackage.swift" to "other file names are not manifests" started.
+◇ Test case passing 1 argument after → "// .package(url: "u", exact: "1.0.0")" to "a comment, a string or another requirement does not pin" started.
+◇ Test "decodes dump-package output with sourceControl + range requirement" started.
+◇ Test "Manifest.Target executable round-trips through JSON" started.
+◇ Test "Package.Manifest with path-form dep round-trips through JSON" started.
+◇ Test case passing 1 argument after → "/* exact: "1.0.0" */" to "a comment, a string or another requirement does not pin" started.
+◇ Test "decodes dump-package output with multiple deps in all three forms" started.
+◇ Test "Manifest.Target regular round-trips through JSON" started.
+◇ Test case passing 1 argument after → ".package(url: "https://github.com/a/alpha", branch: "main"), // exact: "1.0.0"" to "a comment, a string or another requirement does not pin" started.
+◇ Test case passing 1 argument after → ".package(url: "https://github.com/a/alpha", branch: "exact: 1.0.0")," to "a comment, a string or another requirement does not pin" started.
+◇ Test case passing 1 argument after → ".package(url: "https://github.com/a/alpha", from: "1.0.0")," to "a comment, a string or another requirement does not pin" started.
+◇ Test "Package.Identity round-trips through JSON" started.
+◇ Test case passing 1 argument after → "" to "a comment, a string or another requirement does not pin" started.
+◇ Test "public construction cannot express source control without a requirement" started.
+◇ Test "Package.Platform.Deployment array decodes from dump-package platforms[]" started.
+◇ Test "Manifest.Product library(automatic) round-trips through JSON" started.
+◇ Test "registry identity has one coherent source of truth" started.
+◇ Test "an empty evaluated identity is rejected" started.
+◇ Test "Package.Dependency path-form round-trips through JSON" started.
+◇ Test "filesystem dependency preserves path and invents no requirement" started.
+◇ Test "Package.Manifest with url-form dep round-trips through JSON" started.
+◇ Test "manifest evaluation preserves products, targets, platforms, and back-fill" started.
+◇ Test "a discriminator array must hold exactly one record" started.
+◇ Test "Manifest.Target with custom path round-trips through JSON" started.
+◇ Test "Package.Manifest decode populates Dependency.products from target edges" started.
+◇ Test "declared traits, conditional trait requests, and target dependency conditions are decoded" started.
+◇ Test "Package.Requirement.from round-trips through JSON" started.
+◇ Test "public construction cannot express registry without a requirement" started.
+◇ Test "Manifest.Target keeps the files a manifest excludes and names" started.
+◇ Test "a manifest round trip turns from and upToNext requirements into a lower-inclusive upper-exclusive range" started.
+◇ Test "ambiguous dependency discriminator is rejected" started.
+◇ Test "mirror-transformed local source control preserves path and requirement" started.
+◇ Test "decodes dump-package output with registry-form dep" started.
+◇ Test "absent dependency discriminator is rejected" started.
+◇ Test "Package.Manifest.Target.Dependency.product round-trips through JSON" started.
+◇ Test "filesystem and local source control for the same basename are not equal" started.
+◇ Test "Package.Manifest with products and targets round-trips through JSON" started.
+◇ Test "public construction cannot express a filesystem requirement" started.
+◇ Test "Package.Manifest.Target.Dependency.target round-trips through JSON" started.
+◇ Test "Manifest.Product decodes dump-package executable wire shape" started.
+◇ Test "invalid source-control location is rejected" started.
+◇ Test "remote source control preserves identity, URI, and branch requirement" started.
+◇ Test "decodes dump-package output with sourceControl url + exact requirement" started.
+◇ Test "the rejection-case envelope produces decodable JSON for a valid body" started.
+◇ Test "encoding a manifest range the wire format cannot hold throws" started.
+◇ Test "Package.Requirement.branch round-trips through JSON" started.
+◇ Test "Package.Platform.Deployment decodes dump-package wire shape" started.
+◇ Test "Package.Requirement.range round-trips through JSON" started.
+◇ Test "Manifest.Target decodes dump-package wire shape ignoring extras" started.
+◇ Test "Package.Manifest with all three dep forms round-trips through JSON" started.
+◇ Test "Package.Manifest minimal round-trips through JSON" started.
+◇ Test "Manifest.Product library(dynamic) round-trips through JSON" started.
+◇ Test "Package.Platform.Deployment round-trips through JSON" started.
+◇ Test "Manifest.Product library(static) round-trips through JSON" started.
+◇ Test "Package.Dependency url-form with from round-trips through JSON" started.
+◇ Test "Manifest.Product decodes dump-package library(automatic) wire shape" started.
+◇ Test "Manifest.Target macro round-trips through JSON" started.
+◇ Test "decodes dump-package output with branch requirement" started.
+◇ Test "Package.Manifest decodes a full dump-package output (products + targets + platforms)" started.
+◇ Test "Manifest.Product executable round-trips through JSON" started.
+◇ Test "Manifest.Target test round-trips through JSON" started.
+◇ Test "Manifest.Product plugin round-trips through JSON" started.
+◇ Test "Package.Requirement.revision round-trips through JSON" started.
+◇ Test "a manifest refuses a local sourceControl location it cannot hold, which the evaluation keeps" started.
+◇ Test "Package.Manifest.Target.Dependency.byName round-trips through JSON" started.
+◇ Test "Package.Requirement.exact round-trips through JSON" started.
+◇ Test "Manifest.Target keeps the conditions of its settings" started.
+◇ Test "a checkout pinned to a version keeps it" started.
+◇ Test "a manifest refuses a dependency with two sourceControl records" started.
+◇ Test "a revision requirement keeps its object through the wire form" started.
+◇ Test "Package.Manifest decode preserves product-order across multiple targets" started.
+◇ Test "a trait without enabled traits enables none" started.
+◇ Test "Manifest.Target dependency conditions round-trip through JSON" started.
+◇ Test "Package.Dependency registry-form round-trips through JSON" started.
+◇ Test "decodes dump-package output ignoring extras (path-form dep)" started.
+◇ Test "a version that does not parse is refused" started.
+◇ Test "a filesystem dependency carries a path and no revision" started.
+◇ Test "a non-edited dependency may not supersede a checkout" started.
+◇ Test "a version pin decodes to a semantic version" started.
+◇ Test "neither branch nor version present is refused" started.
+◇ Test "an unmodelled state name is refused rather than guessed" started.
+◇ Test "an edited dependency decodes and reports no revision" started.
+◇ Test "lookup by identity finds the record" started.
+◇ Test "a source control checkout carries a revision and a branch pin" started.
+◇ Test "artifacts and prebuilts are tolerated without being modelled" started.
+◇ Test "an unrecognised kind is refused" started.
+◇ Test "both branch and version present is refused" started.
+◇ Test "a version-shaped branch name stays a branch" started.
+◇ Test "an unsupported schema version is refused rather than decoded" started.
+◇ Test "the supported schema version decodes" started.
+◇ Test "kind does not determine state and state does not recover kind" started.
+◇ Test "a production Package namespace is not a manifest" started.
+◇ Test "captured swift package dump-package output decodes via Package.Manifest Codable" started.
+◇ Test "a tools-version line alone is not a manifest" started.
+◇ Test "a package binding to a Package call is recognized without the import" started.
+◇ Test "an import inside conditional compilation is recognized" started.
+◇ Test "markers inside comments and strings do not count" started.
+◇ Test "a manifest importing PackageDescription is recognized" started.
+◇ Test "Platform raw values match dump-package wire tokens (lowercase)" started.
+◇ Test "Package.Manifest.Target.Dependency.byName carries literal string" started.
+◇ Test "Package.SDK.ID refuses empty text, whitespace and a slash" started.
+◇ Test "Package.Identity has scope and name" started.
+◇ Test "Package.Dependency.Source path carries SwiftPM path string" started.
+◇ Test "Package.SDK.ID accepts an artifact id and prints it back" started.
+◇ Test "Package.Manifest.Target.Dependency.product carries name and package" started.
+◇ Test "Package.Manifest.Target.Dependency cases differ via equality" started.
+◇ Test "Package.Manifest equality reflects all fields" started.
+◇ Test "Package.Manifest accepts empty dependencies by default" started.
+◇ Test "Package.Manifest.Target.Dependency.target carries name" started.
+◇ Test "Package.Manifest.Product.Linkage has three SwiftPM link kinds" started.
+◇ Test "Package.Manifest stores name, toolsVersion, dependencies" started.
+◇ Test "Package.Manifest.Target.Kind has all seven SwiftPM kinds" started.
+◇ Test "an empty string and a raw string are read to their end" started.
+◇ Test "a clause cut off after a label is malformed and keeps its line" started.
+◇ Test "each way to state a source gives its requirement" started.
+◇ Test "each failure says what it is and where" started.
+◇ Test "Parser preserves URL strings and ignores line and nested block comments" started.
+◇ Test "Parser reports path registry dynamic and noncanonical declarations explicitly" started.
+◇ Test "Parser covers every target kind and hoisted product declarations" started.
+✔ Test "manifest file names are recognized" with 3 test cases passed after 0.003 seconds.
+✔ Test "other file names are not manifests" with 6 test cases passed after 0.003 seconds.
+✔ Test "an edit that adds a revision or exact requirement pins" with 5 test cases passed after 0.003 seconds.
+✔ Test "changing a revision or an exact version pins" passed after 0.003 seconds.
+✔ Test "a kept or removed requirement does not pin" passed after 0.003 seconds.
+✔ Test "a comment, a string or another requirement does not pin" with 6 test cases passed after 0.005 seconds.
+◇ Test case passing 2 arguments kind → "fileSystem", json → "{"fileSystem": [{"identity": "", "path": "/fixture/checkouts/a", "productFilter": null, "traits": []}]}" to "an empty evaluated identity is rejected" started.
+◇ Test case passing 2 arguments kind → "sourceControl", json → "{"sourceControl": [{"identity": "", "location": {"local": ["/fixture/checkouts/a"]}, "productFilter": null, "requirement": {"branch": ["main"]}, "traits": []}]}" to "an empty evaluated identity is rejected" started.
+◇ Test case passing 2 arguments kind → "registry", json → "{"registry": [{"identity": "", "productFilter": null, "requirement": {"exact": ["1.0.0"]}, "traits": []}]}" to "an empty evaluated identity is rejected" started.
+◇ Test case passing 2 arguments label → "two fileSystem records", json → "{"fileSystem": [
+  {"identity": "a", "path": "/fixture/checkouts/a", "productFilter": null, "traits": []},
+  {"identity": "b", "path": "/fixture/checkouts/b", "productFilter": null, "traits": []}
+]}" to "a discriminator array must hold exactly one record" started.
+◇ Test case passing 2 arguments label → "two sourceControl records", json → "{"sourceControl": [
+  {"identity": "a", "location": {"local": ["/fixture/checkouts/a"]},
+   "productFilter": null, "requirement": {"branch": ["main"]}, "traits": []},
+  {"identity": "b", "location": {"local": ["/fixture/checkouts/b"]},
+   "productFilter": null, "requirement": {"branch": ["main"]}, "traits": []}
+]}" to "a discriminator array must hold exactly one record" started.
+◇ Test case passing 2 arguments label → "two registry records", json → "{"registry": [
+  {"identity": "apple.a", "productFilter": null, "requirement": {"exact": ["1.0.0"]}, "traits": []},
+  {"identity": "apple.b", "productFilter": null, "requirement": {"exact": ["1.0.0"]}, "traits": []}
+]}" to "a discriminator array must hold exactly one record" started.
+◇ Test case passing 2 arguments label → "empty fileSystem array", json → "{"fileSystem": []}" to "a discriminator array must hold exactly one record" started.
+◇ Test case passing 2 arguments label → "empty sourceControl array", json → "{"sourceControl": []}" to "a discriminator array must hold exactly one record" started.
+◇ Test case passing 2 arguments label → "empty registry array", json → "{"registry": []}" to "a discriminator array must hold exactly one record" started.
+◇ Test case passing 3 arguments requirement → .from(1.2.3), lower → 1.2.3, upper → 2.0.0 to "a manifest round trip turns from and upToNext requirements into a lower-inclusive upper-exclusive range" started.
+◇ Test case passing 3 arguments requirement → .upToNextMinor(from: 1.2.3), lower → 1.2.3, upper → 1.3.0 to "a manifest round trip turns from and upToNext requirements into a lower-inclusive upper-exclusive range" started.
+◇ Test case passing 3 arguments requirement → .upToNextMajor(from: 1.2.3), lower → 1.2.3, upper → 2.0.0 to "a manifest round trip turns from and upToNext requirements into a lower-inclusive upper-exclusive range" started.
+◇ Test case passing 2 arguments label → "neither remote nor local", body → "{"location": {}, "requirement": {"branch": ["main"]}}" to "invalid source-control location is rejected" started.
+◇ Test case passing 2 arguments label → "both remote and local", body → "{"location": {"remote": [{"urlString": "https://example.com/r.git"}], "local": ["/fixture/checkouts/r"]}, "requirement": {"branch": ["main"]}}" to "invalid source-control location is rejected" started.
+◇ Test case passing 2 arguments label → "empty remote array", body → "{"location": {"remote": []}, "requirement": {"branch": ["main"]}}" to "invalid source-control location is rejected" started.
+◇ Test case passing 1 argument range → (-∞, 2.0.0) to "encoding a manifest range the wire format cannot hold throws" started.
+◇ Test case passing 2 arguments label → "empty local array", body → "{"location": {"local": []}, "requirement": {"branch": ["main"]}}" to "invalid source-control location is rejected" started.
+◇ Test case passing 1 argument range → [1.0.0, +∞) to "encoding a manifest range the wire format cannot hold throws" started.
+◇ Test case passing 1 argument range → (1.0.0, 2.0.0) to "encoding a manifest range the wire format cannot hold throws" started.
+◇ Test case passing 2 arguments label → "two remote locations", body → "{"location": {"remote": [{"urlString": "https://example.com/a.git"}, {"urlString": "https://example.com/b.git"}]}, "requirement": {"branch": ["main"]}}" to "invalid source-control location is rejected" started.
+◇ Test case passing 1 argument range → [1.0.0, 2.0.0] to "encoding a manifest range the wire format cannot hold throws" started.
+◇ Test case passing 2 arguments label → "two local locations", body → "{"location": {"local": ["/fixture/checkouts/a", "/fixture/checkouts/b"]}, "requirement": {"branch": ["main"]}}" to "invalid source-control location is rejected" started.
+◇ Test case passing 2 arguments label → "empty urlString", body → "{"location": {"remote": [{"urlString": ""}]}, "requirement": {"branch": ["main"]}}" to "invalid source-control location is rejected" started.
+◇ Test case passing 2 arguments label → "missing urlString", body → "{"location": {"remote": [{}]}, "requirement": {"branch": ["main"]}}" to "invalid source-control location is rejected" started.
+◇ Test case passing 2 arguments label → "missing requirement", body → "{"location": {"remote": [{"urlString": "https://example.com/r.git"}]}}" to "invalid source-control location is rejected" started.
+◇ Test case passing 2 arguments label → "empty local path", body → "{"location": {"local": [""]}, "requirement": {"branch": ["main"]}}" to "invalid source-control location is rejected" started.
+◇ Test case passing 2 arguments label → "malformed remote URI", body → "{"location": {"remote": [{"urlString": "https://exa mple.com/r.git"}]}, "requirement": {"branch": ["main"]}}" to "invalid source-control location is rejected" started.
+◇ Test case passing 1 argument text → "" to "Package.SDK.ID refuses empty text, whitespace and a slash" started.
+◇ Test case passing 1 argument text → "a b" to "Package.SDK.ID refuses empty text, whitespace and a slash" started.
+◇ Test case passing 1 argument text → "a/b" to "Package.SDK.ID refuses empty text, whitespace and a slash" started.
+◇ Test case passing 1 argument text → "/x" to "Package.SDK.ID refuses empty text, whitespace and a slash" started.
+◇ Test case passing 1 argument text → "x	" to "Package.SDK.ID refuses empty text, whitespace and a slash" started.
+◇ Test case passing 1 argument text → "x
+" to "Package.SDK.ID refuses empty text, whitespace and a slash" started.
+◇ Test case passing 1 argument text → "x86_64-swift-linux-musl" to "Package.SDK.ID accepts an artifact id and prints it back" started.
+◇ Test case passing 1 argument text → "swift-6.4-RELEASE_static-linux-0.0.1" to "Package.SDK.ID accepts an artifact id and prints it back" started.
+◇ Test case passing 1 argument text → "wasm32-unknown-wasi" to "Package.SDK.ID accepts an artifact id and prints it back" started.
+◇ Test case passing 1 argument source → ".package(url:" to "a clause cut off after a label is malformed and keeps its line" started.
+◇ Test case passing 1 argument source → ".package(path:" to "a clause cut off after a label is malformed and keeps its line" started.
+◇ Test case passing 1 argument source → ".package(id:" to "a clause cut off after a label is malformed and keeps its line" started.
+✔ Suite "Package.Command Tests" passed after 0.021 seconds.
+✔ Test "Manifest.Target executable round-trips through JSON" passed after 0.018 seconds.
+✔ Test "Package.Manifest with path-form dep round-trips through JSON" passed after 0.018 seconds.
+✔ Test "Manifest.Target regular round-trips through JSON" passed after 0.018 seconds.
+✔ Test "Package.Identity round-trips through JSON" passed after 0.018 seconds.
+✔ Test "public construction cannot express source control without a requirement" passed after 0.018 seconds.
+✔ Test "Package.Platform.Deployment array decodes from dump-package platforms[]" passed after 0.018 seconds.
+✔ Test "Manifest.Product library(automatic) round-trips through JSON" passed after 0.018 seconds.
+✔ Test "registry identity has one coherent source of truth" passed after 0.018 seconds.
+✔ Test "Package.Dependency path-form round-trips through JSON" passed after 0.018 seconds.
+✔ Test "decodes dump-package output with sourceControl + range requirement" passed after 0.018 seconds.
+✔ Test "filesystem dependency preserves path and invents no requirement" passed after 0.018 seconds.
+✔ Test "decodes dump-package output with multiple deps in all three forms" passed after 0.018 seconds.
+✔ Test "an empty evaluated identity is rejected" with 3 test cases passed after 0.018 seconds.
+✔ Test "Manifest.Target with custom path round-trips through JSON" passed after 0.018 seconds.
+✔ Test "a discriminator array must hold exactly one record" with 6 test cases passed after 0.018 seconds.
+✔ Test "Package.Manifest with url-form dep round-trips through JSON" passed after 0.018 seconds.
+✔ Test "manifest evaluation preserves products, targets, platforms, and back-fill" passed after 0.018 seconds.
+✔ Test "Package.Manifest decode populates Dependency.products from target edges" passed after 0.018 seconds.
+✔ Test "Package.Requirement.from round-trips through JSON" passed after 0.018 seconds.
+✔ Test "public construction cannot express registry without a requirement" passed after 0.018 seconds.
+✔ Test "Manifest.Target keeps the files a manifest excludes and names" passed after 0.018 seconds.
+✔ Test "mirror-transformed local source control preserves path and requirement" passed after 0.018 seconds.
+✔ Test "ambiguous dependency discriminator is rejected" passed after 0.018 seconds.
+✔ Test "declared traits, conditional trait requests, and target dependency conditions are decoded" passed after 0.018 seconds.
+✔ Test "decodes dump-package output with registry-form dep" passed after 0.018 seconds.
+✔ Test "absent dependency discriminator is rejected" passed after 0.018 seconds.
+✔ Test "Package.Manifest.Target.Dependency.product round-trips through JSON" passed after 0.018 seconds.
+✔ Test "filesystem and local source control for the same basename are not equal" passed after 0.018 seconds.
+✔ Test "Package.Manifest.Target.Dependency.target round-trips through JSON" passed after 0.018 seconds.
+✔ Test "a manifest round trip turns from and upToNext requirements into a lower-inclusive upper-exclusive range" with 3 test cases passed after 0.018 seconds.
+✔ Test "public construction cannot express a filesystem requirement" passed after 0.018 seconds.
+✔ Test "Manifest.Product decodes dump-package executable wire shape" passed after 0.018 seconds.
+✔ Test "Package.Manifest with products and targets round-trips through JSON" passed after 0.018 seconds.
+✔ Test "remote source control preserves identity, URI, and branch requirement" passed after 0.018 seconds.
+✔ Test "decodes dump-package output with sourceControl url + exact requirement" passed after 0.018 seconds.
+✔ Test "the rejection-case envelope produces decodable JSON for a valid body" passed after 0.018 seconds.
+✔ Test "Package.Requirement.branch round-trips through JSON" passed after 0.018 seconds.
+✔ Test "invalid source-control location is rejected" with 11 test cases passed after 0.018 seconds.
+✔ Test "encoding a manifest range the wire format cannot hold throws" with 4 test cases passed after 0.018 seconds.
+✔ Test "Package.Platform.Deployment decodes dump-package wire shape" passed after 0.018 seconds.
+✔ Test "Package.Requirement.range round-trips through JSON" passed after 0.018 seconds.
+✔ Test "Manifest.Target decodes dump-package wire shape ignoring extras" passed after 0.018 seconds.
+✔ Test "Package.Manifest with all three dep forms round-trips through JSON" passed after 0.018 seconds.
+✔ Test "Manifest.Product library(dynamic) round-trips through JSON" passed after 0.018 seconds.
+✔ Test "Package.Platform.Deployment round-trips through JSON" passed after 0.018 seconds.
+✔ Test "Package.Manifest minimal round-trips through JSON" passed after 0.018 seconds.
+✔ Test "Manifest.Product library(static) round-trips through JSON" passed after 0.018 seconds.
+✔ Test "Package.Dependency url-form with from round-trips through JSON" passed after 0.018 seconds.
+✔ Test "Manifest.Product decodes dump-package library(automatic) wire shape" passed after 0.018 seconds.
+✔ Test "Manifest.Target macro round-trips through JSON" passed after 0.018 seconds.
+✔ Test "decodes dump-package output with branch requirement" passed after 0.018 seconds.
+✔ Test "Package.Manifest decodes a full dump-package output (products + targets + platforms)" passed after 0.018 seconds.
+✔ Test "Manifest.Target test round-trips through JSON" passed after 0.018 seconds.
+✔ Test "Manifest.Product plugin round-trips through JSON" passed after 0.018 seconds.
+✔ Test "Manifest.Product executable round-trips through JSON" passed after 0.018 seconds.
+✔ Test "Package.Requirement.revision round-trips through JSON" passed after 0.018 seconds.
+✔ Test "Package.Manifest.Target.Dependency.byName round-trips through JSON" passed after 0.018 seconds.
+✔ Test "a manifest refuses a local sourceControl location it cannot hold, which the evaluation keeps" passed after 0.018 seconds.
+✔ Test "Package.Requirement.exact round-trips through JSON" passed after 0.018 seconds.
+✔ Test "Manifest.Target keeps the conditions of its settings" passed after 0.018 seconds.
+✔ Test "a checkout pinned to a version keeps it" passed after 0.018 seconds.
+✔ Test "a manifest refuses a dependency with two sourceControl records" passed after 0.017 seconds.
+✔ Test "a revision requirement keeps its object through the wire form" passed after 0.017 seconds.
+✔ Test "Package.Manifest decode preserves product-order across multiple targets" passed after 0.017 seconds.
+✔ Test "a trait without enabled traits enables none" passed after 0.017 seconds.
+✔ Test "Package.Dependency registry-form round-trips through JSON" passed after 0.017 seconds.
+✔ Test "Manifest.Target dependency conditions round-trip through JSON" passed after 0.018 seconds.
+✔ Test "decodes dump-package output ignoring extras (path-form dep)" passed after 0.017 seconds.
+✔ Test "a filesystem dependency carries a path and no revision" passed after 0.017 seconds.
+✔ Test "a version pin decodes to a semantic version" passed after 0.017 seconds.
+✔ Test "neither branch nor version present is refused" passed after 0.017 seconds.
+✔ Test "an unmodelled state name is refused rather than guessed" passed after 0.017 seconds.
+✔ Test "a non-edited dependency may not supersede a checkout" passed after 0.017 seconds.
+✔ Test "an edited dependency decodes and reports no revision" passed after 0.017 seconds.
+✔ Test "artifacts and prebuilts are tolerated without being modelled" passed after 0.017 seconds.
+✔ Test "a source control checkout carries a revision and a branch pin" passed after 0.017 seconds.
+✔ Test "lookup by identity finds the record" passed after 0.017 seconds.
+✔ Test "a version that does not parse is refused" passed after 0.017 seconds.
+✔ Test "both branch and version present is refused" passed after 0.017 seconds.
+✔ Test "a version-shaped branch name stays a branch" passed after 0.017 seconds.
+✔ Test "the supported schema version decodes" passed after 0.017 seconds.
+✔ Test "an unsupported schema version is refused rather than decoded" passed after 0.017 seconds.
+✔ Test "an unrecognised kind is refused" passed after 0.017 seconds.
+✔ Test "kind does not determine state and state does not recover kind" passed after 0.017 seconds.
+✔ Test "a tools-version line alone is not a manifest" passed after 0.017 seconds.
+✔ Test "a production Package namespace is not a manifest" passed after 0.017 seconds.
+✔ Test "captured swift package dump-package output decodes via Package.Manifest Codable" passed after 0.017 seconds.
+✔ Test "an import inside conditional compilation is recognized" passed after 0.017 seconds.
+✔ Test "a package binding to a Package call is recognized without the import" passed after 0.017 seconds.
+✔ Test "markers inside comments and strings do not count" passed after 0.017 seconds.
+✔ Test "Platform raw values match dump-package wire tokens (lowercase)" passed after 0.017 seconds.
+✔ Test "a manifest importing PackageDescription is recognized" passed after 0.017 seconds.
+✔ Test "Package.Manifest.Target.Dependency.byName carries literal string" passed after 0.017 seconds.
+✔ Test "Package.Dependency.Source path carries SwiftPM path string" passed after 0.017 seconds.
+✔ Test "Package.Identity has scope and name" passed after 0.017 seconds.
+✔ Test "Package.SDK.ID refuses empty text, whitespace and a slash" with 6 test cases passed after 0.017 seconds.
+✔ Test "Package.Manifest.Target.Dependency.product carries name and package" passed after 0.017 seconds.
+✔ Test "Package.SDK.ID accepts an artifact id and prints it back" with 3 test cases passed after 0.017 seconds.
+✔ Test "Package.Manifest.Target.Dependency cases differ via equality" passed after 0.017 seconds.
+✔ Test "Package.Manifest equality reflects all fields" passed after 0.017 seconds.
+✔ Test "Package.Manifest accepts empty dependencies by default" passed after 0.017 seconds.
+✔ Test "Package.Manifest.Target.Dependency.target carries name" passed after 0.017 seconds.
+✔ Test "Package.Manifest.Product.Linkage has three SwiftPM link kinds" passed after 0.017 seconds.
+✔ Test "Package.Manifest stores name, toolsVersion, dependencies" passed after 0.017 seconds.
+✔ Test "Package.Manifest.Target.Kind has all seven SwiftPM kinds" passed after 0.017 seconds.
+✔ Test "an empty string and a raw string are read to their end" passed after 0.017 seconds.
+✔ Test "each way to state a source gives its requirement" passed after 0.017 seconds.
+✔ Test "a clause cut off after a label is malformed and keeps its line" with 3 test cases passed after 0.017 seconds.
+✔ Test "each failure says what it is and where" passed after 0.017 seconds.
+✔ Test "Parser preserves URL strings and ignores line and nested block comments" passed after 0.017 seconds.
+✔ Test "Parser reports path registry dynamic and noncanonical declarations explicitly" passed after 0.017 seconds.
+✔ Suite "Package.Manifest.isFileName Tests" passed after 0.022 seconds.
+✔ Suite "Package.Manifest.pins Tests" passed after 0.022 seconds.
+✔ Test "Parser covers every target kind and hoisted product declarations" passed after 0.017 seconds.
+✔ Suite Wire passed after 0.022 seconds.
+✔ Suite Evaluation passed after 0.022 seconds.
+✔ Suite Resolution passed after 0.022 seconds.
+✔ Suite "Manifest Recognition" passed after 0.022 seconds.
+✔ Suite "Toolchain Canary" passed after 0.022 seconds.
+✔ Suite "Codable Round-Trip" passed after 0.022 seconds.
+✔ Suite Unit passed after 0.022 seconds.
+✔ Suite Source passed after 0.022 seconds.
+✔ Suite "Declaration Parser" passed after 0.022 seconds.
+✔ Suite "Package Manager Model Tests" passed after 0.022 seconds.
+✔ Suite "Package.Manager.Model Tests" passed after 0.022 seconds.
+✔ Test run with 121 tests in 16 suites passed after 0.023 seconds.
