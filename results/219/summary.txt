@@ -1,0 +1,11 @@
+===== SUMMARY (pkg rule-forks/pointfreeco-swift-snapshot-testing@977867eae94447095b3514f31c77407a77e4c4a7 --triple arm64-apple-ios27.0-simulator --sdk /Applications/Xcode_27.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator.sdk, exit 1) =====
+rule-forks/pointfreeco-swift-snapshot-testing 977867e
+----- failed expectations -----
+----- error lines -----
+     |                                                           `- error: 'init(traitsFrom:)' was deprecated in iOS 17.0: Use UITraitCollection.init(mutations:) and UITraitCollection.modifyingTraits(_:) to create and modify trait collections [#DeprecatedDeclaration]
+     |                                           `- error: 'init(traitsFrom:)' was deprecated in iOS 17.0: Use UITraitCollection.init(mutations:) and UITraitCollection.modifyingTraits(_:) to create and modify trait collections [#DeprecatedDeclaration]
+/Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Common/View.swift:816:43: error: 'init(traitsFrom:)' was deprecated in iOS 17.0: Use UITraitCollection.init(mutations:) and UITraitCollection.modifyingTraits(_:) to create and modify trait collections [#Depreca
+/Users/runner/work/_temp/w/src/pointfreeco-swift-snapshot-testing/Sources/SnapshotTesting/Common/View.swift:824:59: error: 'init(traitsFrom:)' was deprecated in iOS 17.0: Use UITraitCollection.init(mutations:) and UITraitCollection.modifyingTraits(_:) to create and modify trait collections [#Depreca
+error: Build failed
+error: SwiftCompile normal arm64 failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: fatalError
