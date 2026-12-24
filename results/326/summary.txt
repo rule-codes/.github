@@ -1,0 +1,52 @@
+===== SUMMARY (pkg rule-codes/kernel, exit 1) =====
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.003) seconds
+rule-codes/kernel de1b7c6
+✔ Test run with 1 test in 1 suite passed after 0.080 seconds.
+✔ Test run with 1 test in 3 suites passed after 0.005 seconds.
+✔ Test run with 11 tests in 7 suites passed after 0.005 seconds.
+✔ Test run with 2 tests in 1 suite passed after 0.016 seconds.
+✔ Test run with 4 tests in 1 suite passed after 0.377 seconds.
+✔ Test run with 424 tests in 232 suites passed after 0.870 seconds.
+✔ Test run with 6 tests in 1 suite passed after 0.004 seconds.
+✔ Test run with 6 tests in 1 suite passed after 0.164 seconds.
+✔ Test run with 7 tests in 6 suites passed after 0.005 seconds.
+✔ Test run with 93 tests in 63 suites passed after 0.026 seconds.
+✘ Test "a function that allocates five times is named with five calls and their bytes" failed after 0.025 seconds with 2 issues.
+✘ Test "a function that allocates five times is named with five calls and their bytes" recorded an issue at Memory.Allocation.Trace Tests.swift:74:13: Expectation failed: calls(of: "tracedFiveTimes", in: trace) == Cardinal(5)
+✘ Test "a function that allocates five times is named with five calls and their bytes" recorded an issue at Memory.Allocation.Trace Tests.swift:75:13: Expectation failed: stacks(of: "tracedFiveTimes", in: trace).reduce(.zero) { $0 + $1.bytes } == Cardinal(200)
+✘ Test "the calls of several threads are recorded" failed after 0.034 seconds with 1 issue.
+✘ Test "the calls of several threads are recorded" recorded an issue at Memory.Allocation.Trace Tests.swift:145:13: Expectation failed: calls(of: "tracedOnAThread", in: trace) == Cardinal(28)
+✘ Test "two callers of one function are told apart" failed after 0.004 seconds with 2 issues.
+✘ Test "two callers of one function are told apart" recorded an issue at Memory.Allocation.Trace Tests.swift:86:13: Expectation failed: calls(of: "tracedFirstCaller", in: trace) == Cardinal(2)
+✘ Test "two callers of one function are told apart" recorded an issue at Memory.Allocation.Trace Tests.swift:87:13: Expectation failed: calls(of: "tracedSecondCaller", in: trace) == Cardinal(3)
+✘ Test run with 16 tests in 7 suites failed after 0.089 seconds with 5 issues.
+----- failed expectations -----
+✘ Test "a function that allocates five times is named with five calls and their bytes" recorded an issue at Memory.Allocation.Trace Tests.swift:74:13: Expectation failed: calls(of: "tracedFiveTimes", in: trace) == Cardinal(5)
+↳ calls(of: "tracedFiveTimes", in: trace) == Cardinal(5) → false
+↳   calls(of: "tracedFiveTimes", in: trace) → 10
+↳     rawValue → 10
+↳   Cardinal(5) → 5
+✘ Test "a function that allocates five times is named with five calls and their bytes" recorded an issue at Memory.Allocation.Trace Tests.swift:75:13: Expectation failed: stacks(of: "tracedFiveTimes", in: trace).reduce(.zero) { $0 + $1.bytes } == Cardinal(200)
+↳ stacks(of: "tracedFiveTimes", in: trace).reduce(.zero) { $0 + $1.bytes } == Cardinal(200) → false
+↳   stacks(of: "tracedFiveTimes", in: trace).reduce(.zero) { $0 + $1.bytes } → 400
+↳     rawValue → 400
+↳   Cardinal(200) → 200
+✘ Test "two callers of one function are told apart" recorded an issue at Memory.Allocation.Trace Tests.swift:86:13: Expectation failed: calls(of: "tracedFirstCaller", in: trace) == Cardinal(2)
+↳ calls(of: "tracedFirstCaller", in: trace) == Cardinal(2) → false
+↳   calls(of: "tracedFirstCaller", in: trace) → 4
+↳     rawValue → 4
+↳   Cardinal(2) → 2
+✘ Test "two callers of one function are told apart" recorded an issue at Memory.Allocation.Trace Tests.swift:87:13: Expectation failed: calls(of: "tracedSecondCaller", in: trace) == Cardinal(3)
+↳ calls(of: "tracedSecondCaller", in: trace) == Cardinal(3) → false
+↳   calls(of: "tracedSecondCaller", in: trace) → 6
+↳     rawValue → 6
+↳   Cardinal(3) → 3
+✘ Test "the calls of several threads are recorded" recorded an issue at Memory.Allocation.Trace Tests.swift:145:13: Expectation failed: calls(of: "tracedOnAThread", in: trace) == Cardinal(28)
+↳ calls(of: "tracedOnAThread", in: trace) == Cardinal(28) → false
+↳   calls(of: "tracedOnAThread", in: trace) → 56
+↳     rawValue → 56
+↳   Cardinal(28) → 28
+----- error lines -----
+warning: 'iso-9945': skipping cache due to an error: The file “maintenance.lock” doesn’t exist.
