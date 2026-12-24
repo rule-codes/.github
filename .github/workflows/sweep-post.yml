@@ -39,7 +39,6 @@ jobs:
       - uses: ./.github/actions/census
       - name: Post the records
         env:
-          CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
           RECORDS: ${{ inputs.records }}
         # Oldest first: census post sends the files a pattern matches in the order of their names, which begin with
         # the sweep's time, whatever its platform. It tries each record again while rule.codes does not answer or
