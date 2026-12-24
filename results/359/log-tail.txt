@@ -1,0 +1,399 @@
+✔ Test "the rest of a target is printed as it is, after the path that is there" passed after 0.023 seconds.
+✔ Test "default decode and encode delegate to parse and serialize" passed after 0.023 seconds.
+✔ Test "a coded body whose coder fails is unprintable" passed after 0.023 seconds.
+✔ Test "a coded body replaces an existing content type" passed after 0.023 seconds.
+✔ Test "a coded body writes the encoded bytes and the coder's content type" passed after 0.023 seconds.
+✔ Test "fields of one prefix are read without it and removed, whatever their case, and printed with it" passed after 0.023 seconds.
+✔ Test "a coded body leaves the request unchanged when encoding fails" passed after 0.023 seconds.
+✔ Test "no segment left is a mismatch and no value is unprintable" passed after 0.023 seconds.
+✔ Test "a subtype that only begins like the coder's subtype is a mismatch" passed after 0.023 seconds.
+✔ Test "a missing body is a mismatch, so an alternative can match" passed after 0.023 seconds.
+✔ Test "a coded body round-trips bytes and content type" passed after 0.023 seconds.
+✔ Test "a malformed JSON body is malformed" passed after 0.023 seconds.
+✔ Test "the segments that remain are read as values and the path is left empty" passed after 0.023 seconds.
+✔ Test "a JSON body round-trips bytes and content type" passed after 0.023 seconds.
+✔ Test "segment values print one segment each and read back the same values" passed after 0.023 seconds.
+✔ Test "a body names fixed segments as text and reads back what it prints" passed after 0.023 seconds.
+✔ Test "a media type matches by type and subtype, whatever its case and parameters" passed after 0.023 seconds.
+✔ Test "bytes are written as the content and no bytes as no content" passed after 0.023 seconds.
+✔ Test "a router that stores nothing reads a request before it has printed one" passed after 0.023 seconds.
+✔ Test "a body of another media type is a mismatch" passed after 0.023 seconds.
+✔ Test "a fixed pair is printed after the query that is there" passed after 0.023 seconds.
+✔ Test "a fixed pair is read and removed, and the rest of the query stays" passed after 0.023 seconds.
+✔ Test "a pair of the same name with another value is a mismatch" passed after 0.023 seconds.
+✔ Test "a segment value escapes every byte outside the set it allows and reads back the same value" passed after 0.023 seconds.
+✔ Test "a segment value with an ending prints the ending after the value and reads only a segment that has it" passed after 0.023 seconds.
+✔ Test "a segment value allows the bytes of a path segment unless told otherwise" passed after 0.023 seconds.
+✔ Test "octets are the body as they are, as application octet-stream, and read back the same" passed after 0.023 seconds.
+✔ Test "a query field serializes, and its default is omitted" passed after 0.023 seconds.
+✔ Test "an unparseable query value is a mismatch" passed after 0.023 seconds.
+✔ Test "a missing query field takes its default" passed after 0.023 seconds.
+✔ Test "a URI in a route is the exact target of that URI" passed after 0.023 seconds.
+✔ Test "nil writes nothing and a value writes the field" passed after 0.023 seconds.
+✔ Test "a query field parses its value" passed after 0.023 seconds.
+✔ Test "an unparseable present value is a mismatch" passed after 0.021 seconds.
+✔ Test "an empty or bare field is nil and is taken from the query" passed after 0.021 seconds.
+✔ Test "a missing optional field is nil and a present one is parsed" passed after 0.021 seconds.
+✔ Test "a router of 32 routes is built, copied and matched within one second" passed after 0.023 seconds.
+✔ Suite "HTTP.Query.Pairs Tests" passed after 0.027 seconds.
+✔ Suite "HTTP.moved Tests" passed after 0.027 seconds.
+✔ Suite "HTTP.Cookie.Field Tests" passed after 0.027 seconds.
+✔ Suite "HTTP.Segment Tests" passed after 0.027 seconds.
+✔ Suite "HTTP.Router.Kept Tests" passed after 0.027 seconds.
+✔ Suite "HTTP.Router.Heads Tests" passed after 0.027 seconds.
+✔ Suite "HTTP.Router.Shared Tests" passed after 0.027 seconds.
+✔ Suite "HTTP.Segment.Double Tests" passed after 0.027 seconds.
+✔ Suite "HTTP.Router Tests" passed after 0.027 seconds.
+✔ Suite "HTTP.Body.JSON Tests" passed after 0.027 seconds.
+✔ Suite "HTTP.Header.Exact Tests" passed after 0.027 seconds.
+✔ Suite "HTTP.Segments.Path Tests" passed after 0.027 seconds.
+✔ Suite "HTTP.Query.Moment Tests" passed after 0.026 seconds.
+✔ Suite "Optic.Case.Coder Tests" passed after 0.026 seconds.
+✔ Suite "HTTP.Cookie.JSON Tests" passed after 0.026 seconds.
+✔ Suite "HTTP.Bearer Tests" passed after 0.026 seconds.
+✔ Suite "HTTP.Target.Rest Tests" passed after 0.026 seconds.
+✔ Suite "HTTP.Segment.Nesting Tests" passed after 0.026 seconds.
+✔ Suite "HTTP.Body.Coder Tests" passed after 0.026 seconds.
+✔ Suite "HTTP.Segments.Value Tests" passed after 0.026 seconds.
+✔ Suite "HTTP.Body.Coded Tests" passed after 0.026 seconds.
+✔ Suite "HTTP.Body.Bytes Tests" passed after 0.026 seconds.
+✔ Suite "Coding Tests" passed after 0.026 seconds.
+✔ Suite "HTTP.Query.Pair Tests" passed after 0.026 seconds.
+✔ Suite "HTTP.Segment.Value Tests" passed after 0.026 seconds.
+✔ Suite "HTTP.Body.Octets Tests" passed after 0.026 seconds.
+✔ Suite "HTTP.Query.Field Tests" passed after 0.026 seconds.
+✔ Suite "HTTP.Query.Field.Optional Tests" passed after 0.026 seconds.
+✔ Suite "HTTP.Router.Builder Tests" passed after 0.026 seconds.
+✔ Test run with 114 tests in 29 suites passed after 0.028 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "HTTP.Sitemap Tests" started.
+◇ Test "a base with a path is followed by the target's segments" started.
+◇ Test "a query is kept and escaped when written" started.
+◇ Test "entries are written in order, each with its date and its alternates as routes of the same router" started.
+◇ Test "a route is located at the base followed by its target" started.
+◇ Test "a route whose target is the root path is located at the base as given" started.
+◇ Test "no entries are refused with the protocol's limit" started.
+◇ Test "a route that prints no origin-form target is refused" started.
+✔ Test "a base with a path is followed by the target's segments" passed after 0.012 seconds.
+✔ Test "a route is located at the base followed by its target" passed after 0.012 seconds.
+✔ Test "a route whose target is the root path is located at the base as given" passed after 0.012 seconds.
+✔ Test "no entries are refused with the protocol's limit" passed after 0.012 seconds.
+✔ Test "a route that prints no origin-form target is refused" passed after 0.012 seconds.
+✔ Test "entries are written in order, each with its date and its alternates as routes of the same router" passed after 0.013 seconds.
+✔ Test "a query is kept and escaped when written" passed after 0.013 seconds.
+✔ Suite "HTTP.Sitemap Tests" passed after 0.014 seconds.
+✔ Test run with 7 tests in 1 suite passed after 0.014 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "HTTP.Body.Sealed Tests" started.
+◇ Suite "HTTP.Cookie.Sealing Tests" started.
+◇ Test "a sealed cookie is written and read back" started.
+◇ Test "another key cannot open it" started.
+◇ Test "another nonce seals to another text" started.
+◇ Test "what is sealed opens to the same value" started.
+◇ Test "a changed text is forged" started.
+◇ Test "text that is not base64url is malformed" started.
+◇ Test "the sealed text is base64url and hides the value" started.
+◇ Test "other cookies and fields are not touched" started.
+◇ Test "a sealed cookie opens to the plain cookie" started.
+◇ Test "sealing hides the value and keeps the attributes" started.
+◇ Test "a plain cookie does not pass as a sealed one" started.
+◇ Test "a cookie sealed with another key is removed" started.
+✔ Test "another nonce seals to another text" passed after 0.006 seconds.
+✔ Test "what is sealed opens to the same value" passed after 0.009 seconds.
+✔ Test "another key cannot open it" passed after 0.009 seconds.
+✔ Test "a changed text is forged" passed after 0.009 seconds.
+✔ Test "text that is not base64url is malformed" passed after 0.009 seconds.
+✔ Test "the sealed text is base64url and hides the value" passed after 0.009 seconds.
+✔ Test "a sealed cookie is written and read back" passed after 0.009 seconds.
+✔ Test "sealing hides the value and keeps the attributes" passed after 0.004 seconds.
+✔ Test "a plain cookie does not pass as a sealed one" passed after 0.004 seconds.
+✔ Test "a cookie sealed with another key is removed" passed after 0.004 seconds.
+✔ Test "other cookies and fields are not touched" passed after 0.009 seconds.
+✔ Test "a sealed cookie opens to the plain cookie" passed after 0.004 seconds.
+✔ Suite "HTTP.Cookie.Sealing Tests" passed after 0.010 seconds.
+✔ Suite "HTTP.Body.Sealed Tests" passed after 0.010 seconds.
+✔ Test run with 12 tests in 2 suites passed after 0.010 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "HTTP.Reply Tests" started.
+◇ Suite "HTTP.Reply.Redirect Tests" started.
+◇ Test "each success is written with the status it is named for" started.
+◇ Test "two refusals of one reason are written by the first and read from either status" started.
+◇ Test "an empty success carries no content and refuses any" started.
+◇ Test "responses carry values and refusals and read them back" started.
+◇ Test "an unprintable value cannot be replied" started.
+◇ Test "success and refusal accept any status" started.
+◇ Test "response conveniences accept independent directions and require full decoding" started.
+◇ Test "each refusal is written with the status it is named for" started.
+◇ Test "a value told by its status alone is written without content and read whatever the content" started.
+◇ Test "a refusal may lead the reply" started.
+◇ Test "a status no arm owns is a mismatch and a malformed body commits" started.
+◇ Test "a success and a refusal each send the browser to their own page" started.
+◇ Test "a reply pairs a success with a refusal and round trips both" started.
+◇ Test "a redirect as a success prints its page into Location" started.
+◇ Test "an optional reply prints nothing as 204 without content and reads both back" started.
+◇ Test "a redirect of another status is a mismatch and one without a page it reads is not read" started.
+◇ Test "a reply writes and reads a cookie" started.
+◇ Test "a carried redirect sends a browser to the page and gives a client the value from its body" started.
+◇ Test "an anchored redirect prints its fragment after the page and reads both back" started.
+◇ Test "a redirect prints its page into Location with 303 and reads the page back" started.
+◇ Test "a reply writes and reads a header" started.
+✔ Test "an empty success carries no content and refuses any" passed after 0.002 seconds.
+✔ Test "each success is written with the status it is named for" passed after 0.003 seconds.
+✔ Test "two refusals of one reason are written by the first and read from either status" passed after 0.004 seconds.
+✔ Test "an unprintable value cannot be replied" passed after 0.004 seconds.
+✔ Test "response conveniences accept independent directions and require full decoding" passed after 0.004 seconds.
+✔ Test "responses carry values and refusals and read them back" passed after 0.004 seconds.
+✔ Test "each refusal is written with the status it is named for" passed after 0.004 seconds.
+✔ Test "a value told by its status alone is written without content and read whatever the content" passed after 0.004 seconds.
+✔ Test "a refusal may lead the reply" passed after 0.004 seconds.
+✔ Test "a reply pairs a success with a refusal and round trips both" passed after 0.004 seconds.
+✔ Test "success and refusal accept any status" passed after 0.004 seconds.
+✔ Test "a status no arm owns is a mismatch and a malformed body commits" passed after 0.004 seconds.
+✔ Test "a redirect as a success prints its page into Location" passed after 0.002 seconds.
+✔ Test "an optional reply prints nothing as 204 without content and reads both back" passed after 0.002 seconds.
+✔ Test "a success and a refusal each send the browser to their own page" passed after 0.004 seconds.
+✔ Test "a redirect of another status is a mismatch and one without a page it reads is not read" passed after 0.002 seconds.
+✔ Test "a carried redirect sends a browser to the page and gives a client the value from its body" passed after 0.002 seconds.
+✔ Test "a redirect prints its page into Location with 303 and reads the page back" passed after 0.002 seconds.
+✔ Test "a reply writes and reads a header" passed after 0.002 seconds.
+✔ Suite "HTTP.Reply Tests" passed after 0.005 seconds.
+✔ Test "an anchored redirect prints its fragment after the page and reads both back" passed after 0.002 seconds.
+✔ Test "a reply writes and reads a cookie" passed after 0.003 seconds.
+✔ Suite "HTTP.Reply.Redirect Tests" passed after 0.005 seconds.
+✔ Test run with 21 tests in 2 suites passed after 0.005 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "HTTP.Routed Tests" started.
+◇ Suite "Admission Tests" started.
+◇ Suite HTTP started.
+◇ Suite "HTTP.Reply.Stated Tests" started.
+◇ Suite "HTTP.Query.Form Tests" started.
+◇ Suite "HTTP.Segment.Form Tests" started.
+◇ Suite "Compiler Tests" started.
+◇ Suite "Gating Tests" started.
+◇ Suite "HTTP.Router.Calls Tests" started.
+◇ Suite "Form Tests" started.
+◇ Suite "HTTP.Reply.Refused Tests" started.
+◇ Suite "Defaults Tests" started.
+◇ Suite "HTTP.Interface Tests" started.
+◇ Suite "HTTP.Reply Tests" started.
+◇ Suite "HTTP.Reply.Redirect Tests" started.
+◇ Suite "HTTP.Route Tests" started.
+◇ Suite "HTTP.Body.Multipart.Form Tests" started.
+◇ Suite Body started.
+◇ Test "a route that begins with a value prints it and reads it back" started.
+◇ Test "an operation outside an HTTP interface is a POST to its name" started.
+◇ Test "a shared secret admits the bearer of the same non-empty token alone" started.
+◇ Test "a refused request is answered 401 with the reason and reaches no witness" started.
+◇ Test "an admitted request reaches the witness made for who is asking" started.
+◇ Test "a refusal written as a response is answered 401 with its fields, unless it states a status of its own" started.
+◇ Test "a refusal is read from its status and body, an unreadable body as none" started.
+◇ Suite Multipart started.
+◇ Test "a success is not read as a refusal" started.
+◇ Test "a named record is a query under its name and reads back" started.
+◇ Test "a segment the coder refuses is a mismatch and is not consumed" started.
+◇ Test "a refusal is written as its status and body" started.
+◇ Test "a segment of a form coded type reads back what it prints" started.
+◇ Test "a segment is the form value of its output and reads back the same output" started.
+◇ Test "a route with a part more than the parameters does not compile" started.
+◇ Test "a route whose parts are the operation's parameters in order compiles" started.
+◇ Test "an operation that is not gated is answered without a token" started.
+◇ Test "a part of another type than its parameter does not compile" started.
+◇ Test "a route that leaves out a parameter does not compile" started.
+◇ Test "a request for no operation is answered 404 without a token" started.
+◇ Test "an interface's router reads and prints each call" started.
+◇ Test "a gated operation without a valid token is answered 401 and reaches no witness" started.
+◇ Test "a root's router reads and prints the calls of its children" started.
+◇ Test "the empty list of members answers no call" started.
+◇ Test "a gated operation with a valid token reaches the witness made for who is asking" started.
+◇ Test "a request no operation reads is a mismatch" started.
+◇ Test "a record is a JSON body" started.
+◇ Test "a router gives the target of a call" started.
+◇ Test "a failure without a refusal is an error status with a JSON body" started.
+◇ Test "an interface with no path routes by the operation name and the method can be overridden" started.
+◇ Test "an operation whose one input is a form is a POST to its path with the form as its body" started.
+◇ Test "a refusal of a stated status is written with it and read only at it" started.
+◇ Test "a client and a server with default routes answer each other" started.
+◇ Test "a single input that is JSON coded itself is the JSON body with one key per parameter" started.
+◇ Test "an operation with no route is a POST to its interface path and name with its input as JSON" started.
+◇ Test "an operation without input whose inputs are JSON coded is a POST to its path with no body" started.
+◇ Test "an input of several fields that is JSON coded is the JSON body" started.
+◇ Test "an operation without input is a POST to its path with no body" started.
+◇ Test "the answer to a request no operation reads is not found" started.
+◇ Test "a call sent through the answer equals the implementation called directly" started.
+◇ Test "an operation whose output is a sequence is read from the answer's chunks" started.
+◇ Test "a response the reply cannot read is the failure's unreadable" started.
+◇ Test "a call without an answer sent through the answer is refused as the implementation called directly refuses it" started.
+◇ Test "a refusal is written by the answer and read by the client as the same failure" started.
+◇ Test "one call of the client runs the same one call on the implementation behind the router" started.
+◇ Test "an interface built from a send function calls through the answer" started.
+◇ Test "a form post is answered with a redirect to a page, as a success and as a refusal" started.
+◇ Test "an acknowledgement is read only from a successful status" started.
+◇ Test "a send function that throws is the failure's unreachable" started.
+◇ Test "a failure that is not a refusal cannot be written" started.
+◇ Test "an operation's reply follows from its output and its failure" started.
+◇ Test "one reply, generic in the output, reads and writes an output and a failure" started.
+◇ Test "a target is a parameter" started.
+◇ Test "a HEAD request reads as the HEAD operation although a GET operation of the same path is declared first" started.
+◇ Test "a string is a fixed path and a key path is the segment of that parameter" started.
+◇ Test "a route does not read a longer path" started.
+◇ Test "a record is a form query" started.
+◇ Test "a form body and a header are parts" started.
+◇ Test "a form query escapes every byte of a value outside the set it allows" started.
+◇ Test "a fixed path that differs in a later segment does not match" started.
+◇ Test "the parts of a route in parameter order are the operation's input" started.
+◇ Test "a key path to a path is the rest of the path, as written" started.
+◇ Test "an absent optional header writes no field and reads as nil" started.
+◇ Test "a HEAD request reads as the GET operation when no HEAD operation of the path exists" started.
+◇ Test "a record whose coder is not Sendable is a form body" started.
+◇ Test "of two operations on one path and method the one with the longer path is declared first" started.
+◇ Test case passing 3 arguments bearer → "other", secret → "shared", admitted → false to "a shared secret admits the bearer of the same non-empty token alone" started.
+◇ Test case passing 3 arguments bearer → "shared", secret → "shared", admitted → true to "a shared secret admits the bearer of the same non-empty token alone" started.
+◇ Test case passing 3 arguments bearer → nil, secret → "shared", admitted → false to "a shared secret admits the bearer of the same non-empty token alone" started.
+◇ Test case passing 3 arguments bearer → "", secret → "", admitted → false to "a shared secret admits the bearer of the same non-empty token alone" started.
+◇ Test case passing 1 argument bearer → nil to "a refused request is answered 401 with the reason and reaches no witness" started.
+◇ Test case passing 1 argument bearer → "other-token" to "a refused request is answered 401 with the reason and reaches no witness" started.
+◇ Test "a form value is not read without the content type that names its boundary" started.
+◇ Test "a form coded type is a form data body that reads back" started.
+◇ Test case passing 2 arguments bearer → nil, status → 401 to "a refusal written as a response is answered 401 with its fields, unless it states a status of its own" started.
+◇ Test "a form value is written as form data, a field for each pair, and read back" started.
+◇ Test case passing 2 arguments bearer → "late", status → 503 to "a refusal written as a response is answered 401 with its fields, unless it states a status of its own" started.
+◇ Suite Test started.
+◇ Test case passing 1 argument bearer → nil to "a gated operation without a valid token is answered 401 and reaches no witness" started.
+◇ Test case passing 1 argument bearer → "other-token" to "a gated operation without a valid token is answered 401 and reaches no witness" started.
+✔ Test "an operation outside an HTTP interface is a POST to its name" passed after 4.459 seconds.
+◇ Suite Unit started.
+✔ Test "a route that begins with a value prints it and reads it back" passed after 4.463 seconds.
+✔ Test "a success is not read as a refusal" passed after 4.463 seconds.
+✔ Test "a segment the coder refuses is a mismatch and is not consumed" passed after 4.463 seconds.
+✔ Test "a refusal is read from its status and body, an unreadable body as none" passed after 4.463 seconds.
+✔ Test "a segment of a form coded type reads back what it prints" passed after 4.463 seconds.
+✔ Test "a refusal is written as its status and body" passed after 4.463 seconds.
+✔ Test "a named record is a query under its name and reads back" passed after 4.463 seconds.
+✔ Test "a segment is the form value of its output and reads back the same output" passed after 4.463 seconds.
+✔ Test "a part of another type than its parameter does not compile" passed after 4.463 seconds.
+✔ Test "a route with a part more than the parameters does not compile" passed after 4.464 seconds.
+✔ Test "an interface's router reads and prints each call" passed after 4.463 seconds.
+✔ Test "a root's router reads and prints the calls of its children" passed after 4.464 seconds.
+✔ Test "a request no operation reads is a mismatch" passed after 4.464 seconds.
+✔ Test "a record is a JSON body" passed after 4.464 seconds.
+✔ Test "a router gives the target of a call" passed after 4.464 seconds.
+✔ Test "a failure without a refusal is an error status with a JSON body" passed after 4.464 seconds.
+✔ Test "an interface with no path routes by the operation name and the method can be overridden" passed after 4.464 seconds.
+✔ Test "a refusal of a stated status is written with it and read only at it" passed after 4.464 seconds.
+✔ Test "an operation whose one input is a form is a POST to its path with the form as its body" passed after 4.464 seconds.
+✔ Test "a single input that is JSON coded itself is the JSON body with one key per parameter" passed after 4.464 seconds.
+✔ Test "an operation with no route is a POST to its interface path and name with its input as JSON" passed after 4.464 seconds.
+✔ Test "an operation without input whose inputs are JSON coded is a POST to its path with no body" passed after 4.464 seconds.
+✔ Test "an input of several fields that is JSON coded is the JSON body" passed after 4.464 seconds.
+✔ Test "an operation without input is a POST to its path with no body" passed after 4.464 seconds.
+✔ Test "an acknowledgement is read only from a successful status" passed after 4.466 seconds.
+✔ Test "a failure that is not a refusal cannot be written" passed after 4.466 seconds.
+✔ Test "an operation's reply follows from its output and its failure" passed after 4.466 seconds.
+✔ Test "one reply, generic in the output, reads and writes an output and a failure" passed after 4.466 seconds.
+✔ Test "a target is a parameter" passed after 4.466 seconds.
+✔ Test "a HEAD request reads as the HEAD operation although a GET operation of the same path is declared first" passed after 4.466 seconds.
+✔ Test "a string is a fixed path and a key path is the segment of that parameter" passed after 4.466 seconds.
+✔ Test "a route does not read a longer path" passed after 4.466 seconds.
+✔ Test "a record is a form query" passed after 4.466 seconds.
+✔ Test "a form body and a header are parts" passed after 4.466 seconds.
+✔ Test "a form query escapes every byte of a value outside the set it allows" passed after 4.466 seconds.
+✔ Test "a fixed path that differs in a later segment does not match" passed after 4.466 seconds.
+✔ Test "the parts of a route in parameter order are the operation's input" passed after 4.466 seconds.
+✔ Test "a key path to a path is the rest of the path, as written" passed after 4.466 seconds.
+✔ Test "an absent optional header writes no field and reads as nil" passed after 4.466 seconds.
+✔ Test "a HEAD request reads as the GET operation when no HEAD operation of the path exists" passed after 4.466 seconds.
+✔ Test "a record whose coder is not Sendable is a form body" passed after 4.466 seconds.
+✔ Test "of two operations on one path and method the one with the longer path is declared first" passed after 4.467 seconds.
+✔ Test "a route whose parts are the operation's parameters in order compiles" passed after 4.468 seconds.
+✔ Test "a form coded type is a form data body that reads back" passed after 4.466 seconds.
+✔ Test "a form value is not read without the content type that names its boundary" passed after 4.467 seconds.
+✔ Test "a form value is written as form data, a field for each pair, and read back" passed after 4.467 seconds.
+✔ Suite "HTTP.Routed Tests" passed after 4.470 seconds.
+◇ Test "a body without a boundary does not read" started.
+◇ Test "fields are written as form data with a fixed boundary and read back" started.
+◇ Test "form data is written as bytes and not read without the content type that names its boundary" started.
+◇ Test "a body with a file is read with the boundary its content type declares" started.
+✔ Suite "HTTP.Reply.Stated Tests" passed after 4.470 seconds.
+✔ Suite "HTTP.Segment.Form Tests" passed after 4.470 seconds.
+✔ Suite "HTTP.Query.Form Tests" passed after 4.470 seconds.
+✔ Suite "HTTP.Reply.Refused Tests" passed after 4.470 seconds.
+✔ Suite "Form Tests" passed after 4.470 seconds.
+✔ Suite "HTTP.Reply Tests" passed after 4.470 seconds.
+✔ Suite "HTTP.Route Tests" passed after 4.470 seconds.
+✔ Suite "HTTP.Body.Multipart.Form Tests" passed after 4.470 seconds.
+✔ Test "a shared secret admits the bearer of the same non-empty token alone" with 4 test cases passed after 4.471 seconds.
+✔ Test "a refused request is answered 401 with the reason and reaches no witness" with 2 test cases passed after 4.471 seconds.
+✔ Test "an admitted request reaches the witness made for who is asking" passed after 4.471 seconds.
+✔ Test "a refusal written as a response is answered 401 with its fields, unless it states a status of its own" with 2 test cases passed after 4.471 seconds.
+✔ Test "a body without a boundary does not read" passed after 0.002 seconds.
+✔ Test "form data is written as bytes and not read without the content type that names its boundary" passed after 0.002 seconds.
+✔ Test "fields are written as form data with a fixed boundary and read back" passed after 0.002 seconds.
+✔ Test "an operation that is not gated is answered without a token" passed after 4.471 seconds.
+✔ Test "a request for no operation is answered 404 without a token" passed after 4.471 seconds.
+✔ Test "a gated operation without a valid token is answered 401 and reaches no witness" with 2 test cases passed after 4.471 seconds.
+✔ Test "a gated operation with a valid token reaches the witness made for who is asking" passed after 4.471 seconds.
+✔ Test "the empty list of members answers no call" passed after 4.471 seconds.
+✔ Test "the answer to a request no operation reads is not found" passed after 4.470 seconds.
+✔ Test "a client and a server with default routes answer each other" passed after 4.470 seconds.
+✔ Test "a call without an answer sent through the answer is refused as the implementation called directly refuses it" passed after 4.470 seconds.
+✔ Test "a call sent through the answer equals the implementation called directly" passed after 4.470 seconds.
+✔ Test "an interface built from a send function calls through the answer" passed after 4.470 seconds.
+✔ Test "a response the reply cannot read is the failure's unreadable" passed after 4.470 seconds.
+✔ Test "one call of the client runs the same one call on the implementation behind the router" passed after 4.470 seconds.
+✔ Test "a refusal is written by the answer and read by the client as the same failure" passed after 4.470 seconds.
+✔ Test "a send function that throws is the failure's unreachable" passed after 4.470 seconds.
+✔ Test "a body with a file is read with the boundary its content type declares" passed after 0.002 seconds.
+✔ Test "a form post is answered with a redirect to a page, as a success and as a refusal" passed after 4.470 seconds.
+✔ Suite "Gating Tests" passed after 4.472 seconds.
+✔ Suite "Admission Tests" passed after 4.472 seconds.
+✔ Suite "HTTP.Router.Calls Tests" passed after 4.472 seconds.
+✔ Test "an operation whose output is a sequence is read from the answer's chunks" passed after 4.471 seconds.
+✔ Suite "Defaults Tests" passed after 4.472 seconds.
+✔ Suite Unit passed after 0.008 seconds.
+✔ Suite "HTTP.Reply.Redirect Tests" passed after 4.472 seconds.
+✔ Suite "HTTP.Interface Tests" passed after 4.472 seconds.
+✔ Suite Test passed after 4.470 seconds.
+✔ Suite Multipart passed after 4.472 seconds.
+✔ Suite Body passed after 4.472 seconds.
+✔ Suite HTTP passed after 4.473 seconds.
+✔ Test "a route that leaves out a parameter does not compile" passed after 5.091 seconds.
+✔ Suite "Compiler Tests" passed after 5.093 seconds.
+✔ Test run with 72 tests in 21 suites passed after 5.093 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Dependency Tests" started.
+◇ Test "a call that names the site keeps the declared router" started.
+◇ Test "an interface with only a test client has a client and a router too" started.
+◇ Test "a scope replaces the router for what runs inside it" started.
+◇ Test "the same router reads a request back to its route" started.
+◇ Test "a whole test replaces the router and its links still read back" started.
+◇ Test "a scope reads the router it is about to replace" started.
+◇ Test "the router is built once in a test, and once more where a scope replaces it" started.
+◇ Test "many tasks use one router at once" started.
+◇ Test "a page made inside a scope keeps the scope's router" started.
+◇ Test "an interface has a client and a router, both as dependencies" started.
+◇ Test "a page names its site and prints links" started.
+◇ Test "the router is part of another router" started.
+✔ Test "an interface with only a test client has a client and a router too" passed after 0.004 seconds.
+✔ Test "a call that names the site keeps the declared router" passed after 0.004 seconds.
+✔ Test "a scope replaces the router for what runs inside it" passed after 0.004 seconds.
+✔ Test "the same router reads a request back to its route" passed after 0.004 seconds.
+✔ Test "a scope reads the router it is about to replace" passed after 0.004 seconds.
+✔ Test "the router is built once in a test, and once more where a scope replaces it" passed after 0.004 seconds.
+✔ Test "a page made inside a scope keeps the scope's router" passed after 0.004 seconds.
+✔ Test "a whole test replaces the router and its links still read back" passed after 0.005 seconds.
+✔ Test "a page names its site and prints links" passed after 0.005 seconds.
+✔ Test "the router is part of another router" passed after 0.006 seconds.
+✔ Test "an interface has a client and a router, both as dependencies" passed after 0.007 seconds.
+✔ Test "many tasks use one router at once" passed after 0.012 seconds.
+✔ Suite "Dependency Tests" passed after 0.013 seconds.
+✔ Test run with 12 tests in 1 suite passed after 0.013 seconds.
