@@ -1,0 +1,9 @@
+===== SUMMARY (pkg rule-codes/http-server@1d08acd288bbbe098bef5818f6e43833e338b3da, exit 1) =====
+rule-codes/http-server 1d08acd
+----- failed expectations -----
+----- error lines -----
+    |                                        `- error: value of type 'IETF.RFC.`4291`.IPv6.Address' has no member 'address'
+/Users/runner/work/_temp/w/src/http-server/Sources/HTTP Server/HTTP.Server.swift:34:40: error: value of type 'IETF.RFC.`4291`.IPv6.Address' has no member 'address'
+error: Build failed
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/http-server/Sources/HTTP\ Server/HTTP.Server.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: fatalError
