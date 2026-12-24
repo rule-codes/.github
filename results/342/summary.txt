@@ -1,0 +1,12 @@
+===== SUMMARY (pkg rule-works/guestbook@b374b0bb5e5ead0259bbe1c97ab7ae9b68d3efdd --package-path guestbook-app, exit 1) =====
+rule-works/guestbook b374b0b
+----- failed expectations -----
+----- error lines -----
+  |           `- error: cannot find type 'Guestbook' in scope
+/Users/runner/work/_temp/w/src/guestbook/guestbook-app/Sources/Guestbook App/Guestbook.Launch.Server.Error.swift:1:11: error: cannot find type 'Guestbook' in scope
+error: Build failed
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/guestbook/guestbook-app/Sources/Guestbook\ App/Guestbook.Launch.Server.Error.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src/guestbook
+error: fatalError
+warning: 'http-router': skipping cache due to an error: The file “maintenance.lock” doesn’t exist.
+warning: 'kernel': skipping cache due to an error: The file “maintenance.lock” doesn’t exist.
+warning: 'thread': skipping cache due to an error: The file “maintenance.lock” doesn’t exist.
