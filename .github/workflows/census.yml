@@ -234,6 +234,8 @@ jobs:
   forks:
     name: State the counts of the forks' own checks
     needs: [read, place]
+    # Also when a document was not taken, as for the sweeps.
+    if: ${{ !cancelled() && needs.place.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
