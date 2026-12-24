@@ -233,9 +233,8 @@ jobs:
   # fork whose checks at main's head are all green, Linux's counts, else macOS's, where they differ from what is held.
   forks:
     name: State the counts of the forks' own checks
-    needs: [read, place]
-    # Also when a document was not taken, as for the sweeps.
-    if: ${{ !cancelled() && needs.place.result == 'success' }}
+    # It waits for no other job: the reading can take more than an hour, and a fork's check ends without a moved head.
+    if: inputs.at == ''
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -278,7 +277,6 @@ jobs:
         uses: ./.github/actions/census
         with:
           image: ${{ env.SWIFT_IMAGE }}
-          sha: ${{ needs.read.outputs.census }}
       - name: State them
         if: steps.counts.outputs.count != '0'
         run: |
