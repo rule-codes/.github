@@ -3,6 +3,10 @@ name: sweep-embedded
 # The fleet at its newest heads on Embedded, once a day. sweep-daily.yml says what a daily sweep does. One sweep at a
 # time: a sweep that census's run starts while an earlier one goes ends at once (sweep-start.yml).
 
+# The title tells a sweep of the fleet from a run of named repositories, which holds up no sweep of the fleet
+# (`rule codes sweep start` and `going` read it: rule-codes/Issues#290).
+run-name: sweep-embedded${{ (inputs.at != '' || inputs.only != '') && ' of named repositories' || '' }}
+
 on:
   # rule.codes starts census's reader after each push and every hour; a run of it that read a moved head starts this
   # sweep with census set (Coen, 2 December 2026: "The host starts them"). A run that read nothing starts none.

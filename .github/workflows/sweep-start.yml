@@ -4,7 +4,7 @@ name: sweep-start
 # (Coen, 5 December 2026, rule-codes/census#11: "Sweeps less often"). A start while one goes ends here, and the next
 # run of census that reads a moved head starts the sweep again once that one has ended. So a platform's
 # sweeps never queue behind each other, and each one finishes. A sweep started by hand always goes on: it waits in
-# its caller's one-at-a-time group.
+# its caller's one-at-a-time group. A run of named repositories holds up none: it has a group of its own.
 
 on:
   workflow_call:
