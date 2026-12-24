@@ -44,6 +44,12 @@ jobs:
   release:
     needs: choose
     if: inputs.platform == 'linux-release' && needs.choose.outputs.names != ''
+    # The called workflow's alarm job alone takes issues: write; its other jobs are held to less.
+    permissions:
+      contents: write
+      actions: read
+      id-token: write
+      issues: write
     uses: ./.github/workflows/sweep.yml
     secrets: inherit
     with:
@@ -60,6 +66,12 @@ jobs:
   daily:
     needs: choose
     if: inputs.platform != 'linux-release' && needs.choose.outputs.names != ''
+    # The called workflow's alarm job alone takes issues: write; its other jobs are held to less.
+    permissions:
+      contents: write
+      actions: read
+      id-token: write
+      issues: write
     uses: ./.github/workflows/sweep-daily.yml
     secrets: inherit
     with:
