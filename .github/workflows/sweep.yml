@@ -162,11 +162,12 @@ jobs:
         # records the results is the one the job take checked them against, and the job tool builds this rule.
         # A head asked for (--at) takes the place of the pushed one: census keeps its results as the fork's baseline
         # (rule-codes/.github#228). Such a run is a probe of the repositories in `only`, so it needs that list.
-        # On macOS rule is the newest commit whose macOS build its release holds, so that no sweep builds it there.
+        # rule is the newest commit whose build for this system its release holds, so that no sweep builds it; one that
+        # `at` names is built.
         run: |
           pin=rule
-          if [ "${{ inputs.os }}" = macos ]; then
-            commits="$(curl -sSfL --retry 5 --retry-all-errors https://github.com/rule-codes/rule/releases/download/build/rule-macos-arm64.commits)"
+          if [[ " $AT" != *" rule@"* ]]; then
+            commits="$(curl -sSfL --retry 5 --retry-all-errors "https://github.com/rule-codes/rule/releases/download/build/rule-${{ inputs.os == 'linux' && 'linux-x86_64' || 'macos-arm64' }}.commits")"
             pin="rule=${commits%%$'\n'*}"
           fi
           tool/rule codes sweep heads --forks --into work/heads.json --at "$AT" --only "$ONLY" --output --pin census --pin "$pin"
@@ -356,10 +357,10 @@ jobs:
         uses: rule-codes/.github/.github/actions/rule@main
         with:
           into: ""
-      # On macOS the release's own build is of the pinned commit, unless a newer one was published since.
+      # The release's own build is of the pinned commit, unless a newer one was published since.
       - name: Use the build of that head
         id: same
-        if: steps.kept.outputs.cache-hit != 'true' && inputs.os != 'linux'
+        if: steps.kept.outputs.cache-hit != 'true'
         run: |
           if [[ "$(rule version)" == "rule ${{ needs.heads.outputs.rule }}"* ]]; then
             mkdir -p out && cp "$(command -v rule)" out/rule && echo "taken=true" >> "$GITHUB_OUTPUT"
@@ -1121,6 +1122,7 @@ jobs:
     outputs:
       reason: ${{ steps.measured.outputs.reason }}
       differences: ${{ steps.remember.outputs.differences }}
+      machine: ${{ steps.settle.outputs.machine }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
     permissions:
@@ -1158,6 +1160,12 @@ jobs:
       - name: Judge whether the sweep measured
         id: measured
         run: tool/rule codes sweep judge --check "${{ inputs.platform }}" --work work --measured
+      # A test that failed and passed on the same content is unstable: its repository is red until its content, or that
+      # beneath it, changes, whatever a later run finds (rule-codes/Issues#119). The branch sweeps keeps in attempts/
+      # what each repository did under its last key. A run at a baseline keeps nothing.
+      - name: Hold the results against the runs before
+        id: settle
+        run: tool/rule codes sweep settle --work work --sweeps work/sweeps --platform "${{ inputs.platform }}" ${{ inputs.at != '' && '--aside' || '' }}
       - uses: ./.github/actions/census
         with:
           sha: ${{ needs.heads.outputs.census }}
@@ -1227,6 +1235,10 @@ jobs:
           CONTROL: ${{ needs.control.result }}
           REASON: ${{ needs.control.outputs.reason || needs.record.outputs.reason }}
           MEASURED: ${{ (needs.control.result == 'success' || needs.plan.outputs.idle == 'true') && needs.record.result == 'success' }}
+          # The machine or the network failed a repository three times in a row: an issue of its own, so that it neither
+          # hides nor closes the check's.
+          RECORDED: ${{ needs.record.result }}
+          MACHINE: ${{ needs.record.outputs.machine }}
           ALLOCATIONS: ${{ needs.control.outputs.allocations }}
           CHECKS: ${{ inputs.checks }}
           JUDGED: ${{ needs.control.outputs.judged }}
@@ -1242,6 +1254,11 @@ jobs:
             if [ -n "$REASON" ] || [ -z "$ALLOCATIONS" ]; then alarm --check "$PLATFORM" --reason "${REASON:-the package that must fail was not measured}"; fi
           elif [ -n "$REASON" ]; then
             alarm --check "$PLATFORM" --reason "$REASON"
+          fi
+          if [ -n "$MACHINE" ]; then
+            alarm --check "$PLATFORM" --machine --reason "$MACHINE"
+          elif [ "$RECORDED" = success ]; then
+            alarm --check "$PLATFORM" --machine --measured
           fi
           # Each check that builds nothing has an issue of its own, and a run in which one did not fail as it must ends
           # red.
