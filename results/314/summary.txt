@@ -1,0 +1,15 @@
+===== SUMMARY (pkg rule-codes/language-model@88f6ae1d8b85f01ebf2e9846eb05194d1a234b59, exit 1) =====
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+rule-codes/language-model 88f6ae1
+✔ Test run with 38 tests in 12 suites passed after 0.009 seconds.
+✘ Test "a shaped answer comes as one piece" failed after 0.034 seconds with 1 issue.
+✘ Test "a shaped answer comes as one piece" recorded an issue at Language.Model+SystemLanguageModel Tests.swift:90:21: Expectation failed: try pieces.first?.value(of: Self.shape()) == ["sender": "Ada", "pages": 2]
+✘ Test run with 15 tests in 3 suites failed after 0.036 seconds with 1 issue.
+----- failed expectations -----
+✘ Test "a shaped answer comes as one piece" recorded an issue at Language.Model+SystemLanguageModel Tests.swift:90:21: Expectation failed: try pieces.first?.value(of: Self.shape()) == ["sender": "Ada", "pages": 2]
+↳ try pieces.first?.value(of: Self.shape()) == ["sender": "Ada", "pages": 2] → false
+✘ Test "a shaped answer comes as one piece" failed after 0.034 seconds with 1 issue.
+✔ Test "the uses of a round come back unanswered, with their ids" passed after 0.035 seconds.
+✔ Test "a use whose arguments come in parts is one whole piece" passed after 0.035 seconds.
+----- error lines -----
