@@ -1,0 +1,9 @@
+===== SUMMARY (pkg rule-codes/preferences, exit 1) =====
+rule-codes/preferences 52c4b0c
+----- failed expectations -----
+----- error lines -----
+   |                                    `- error: capture of 'defaults' with non-Sendable type 'UserDefaults' in a '@Sendable' closure [#SendableClosureCaptures]
+/Users/runner/work/_temp/w/src/preferences/Sources/Preferences Foundation Integration/Preferences.Suite.Observation.swift:79:36: error: capture of 'defaults' with non-Sendable type 'UserDefaults' in a '@Sendable' closure [#SendableClosureCaptures]
+error: Build failed
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/preferences/Sources/Preferences\ Foundation\ Integration/Preferences.Suite.Observation.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: fatalError
