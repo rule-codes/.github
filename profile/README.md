@@ -12,7 +12,7 @@ A rule a machine checks is stated by its check and nowhere else. This page holds
 
 | Question | Ask |
 |---|---|
-| What must this file obey? | `rule codes lint --rules --kind manifest\|source\|test`, before writing a file of that kind. `rule codes lint` gives the findings. |
+| What must this file obey? | `rule codes context`, before writing: the judgement texts that fit and the lint rules for the files you name or have changed. `rule codes lint` gives the findings. |
 | What is this repository (class, platforms, upstream, CI deviations)? | census: `census_placement` (signed in), or [placement.json](https://rule.codes/repositories/placement.json). Never infer a class from a name; no file in a repository states it. A new repository is stated with `census_state` before its first push. |
 | Which package plays a role (statements, contracts, routes, pages, state, locks, threads, processes)? | census: `census_roles`. A product reaches a role through that one package. |
 | Which word does the fleet use for this meaning? | `rule codes words`. One thing has one word (I10). |
