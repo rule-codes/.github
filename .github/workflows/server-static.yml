@@ -11,7 +11,7 @@ name: server-static
 # uses. census's run starts it after it read a moved head, as it starts the sweeps.
 #
 # Some repositories of the server's graph are private: the server, rule-works/rule.codes, rule-works/coordination and
-# rule-codes/identity. A token of GitHub reads one organization, so two secrets read them: RULE_WORKS_READING_TOKEN and
+# rule-works/identity. A token of GitHub reads one organization, so two secrets read them: RULE_WORKS_READING_TOKEN and
 # RULE_CODES_READING_TOKEN, each with read access to the contents of its organization's repositories.
 
 on:
