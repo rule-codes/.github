@@ -116,7 +116,7 @@ jobs:
         uses: ./.github/actions/census
         with:
           image: ${{ env.SWIFT_IMAGE }}
-      # A run in which nothing differs ends here; the names (owner/name) are for the settings and the start of
+      # A run in which nothing differs ends here; the names (owner/name) are for the start of the sweeps and of
       # server-static.
       - name: Compare the heads with what rule.codes holds
         id: moved
@@ -131,39 +131,6 @@ jobs:
         env:
           CENSUS_READING_SECRET: ${{ secrets.CENSUS_READING_SECRET }}
         run: out/census post --kind reading --census "$CENSUS" work/documents/
-
-  # The settings of each repository whose head moved, a new repository among them, so that a new one is protected from
-  # its first push on. A full reading leaves them to the sweep, which sets the whole fleet slice by slice.
-  settings:
-    name: Set the settings of what moved
-    needs: read
-    if: needs.read.outputs.moved != '0' && !inputs.all
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Take rule
-        uses: rule-codes/.github/.github/actions/rule@main
-      - name: Ask rule.codes what it holds
-        run: curl -fsS --create-dirs --retry 5 --retry-all-errors -m 60 -o work/held.json "$CENSUS"
-      - name: Read every pushed head
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: tool/rule codes sweep heads --held work/held.json --into work/heads.json
-      - name: Take the census command
-        uses: ./.github/actions/census
-        with:
-          image: ${{ env.SWIFT_IMAGE }}
-          sha: ${{ needs.read.outputs.census }}
-      - name: Set and read back the settings
-        env:
-          GH_TOKEN: ${{ github.token }}
-          SETTINGS_TOKEN_RULE_CODES: ${{ secrets.SETTINGS_TOKEN_RULE_CODES }}
-          SETTINGS_TOKEN_RULE_FORKS: ${{ secrets.SETTINGS_TOKEN_RULE_FORKS }}
-          SETTINGS_TOKEN_RULE_INTERFACES: ${{ secrets.SETTINGS_TOKEN_RULE_INTERFACES }}
-          SETTINGS_TOKEN_RULE_WORKS: ${{ secrets.SETTINGS_TOKEN_RULE_WORKS }}
-          MOVED: ${{ join(fromJSON(needs.read.outputs.names || '[]'), ' ') }}
-        run: out/census settings --apply --organization rule-codes --work work --only "$MOVED"
 
   # Each sweep keeps its own rules (one at a time, every N hours, its window, only, force, relint); census set tells it
   # that census's run started it. server-static builds the server for static Linux at the newest heads.
