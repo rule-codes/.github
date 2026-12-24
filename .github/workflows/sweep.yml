@@ -498,6 +498,8 @@ jobs:
           IMAGE: ${{ needs.heads.outputs.image || 'mirror.gcr.io/library/swift:6.4-noble' }}
         run: |
           tool/rule codes sweep fixture --check allocations --into allocations
+          # The checkout is root's, as in the job checks: validate's git reads no configuration that would trust another.
+          sudo chown -R 0:0 allocations/checkfleet
           tool/rule codes sweep within --image "$IMAGE" -- tool/rule codes sweep checks 1 --work allocations --rule "$PWD/tool/rule" --deadline 3600 --image "$IMAGE"
           tool/rule codes sweep judge --check allocations --work allocations
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
