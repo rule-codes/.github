@@ -1,0 +1,399 @@
+✔ Test "a later revision logs only for the request that names a level" passed after 0.105 seconds.
+✔ Test "a call asks the client while it runs" with 2 test cases passed after 0.105 seconds.
+✔ Test "a cancelled call takes its question back" passed after 0.105 seconds.
+✔ Test "resources are listed in pages and read" with 5 test cases passed after 0.104 seconds.
+✔ Test "in the newest revision a call ends with its questions and the retry carries the answers" passed after 0.105 seconds.
+✔ Test "a task that asks waits for its result to be fetched, and then goes on" passed after 0.100 seconds.
+✔ Test "two clients at once keep their own subscriptions, levels and questions" passed after 0.106 seconds.
+✔ Test "an argument is completed" with 5 test cases passed after 0.105 seconds.
+✔ Test "questions asked beside each other are sent together under their own names" passed after 0.105 seconds.
+✔ Test "a prompt and a resource can ask too" passed after 0.105 seconds.
+✔ Test "a task is dropped when its time is over, and a client has only so many" passed after 0.100 seconds.
+✔ Test "a task is cancelled and stays so" passed after 0.101 seconds.
+✔ Test "a task that fails says why, and its result is what the call would have given" passed after 0.101 seconds.
+✔ Test "a change of the lists and of a resource is told" with 4 test cases passed after 0.106 seconds.
+✔ Test "a client that cannot answer is not asked" with 5 test cases passed after 0.106 seconds.
+✔ Test "a tool runs as a task only as it says" passed after 0.101 seconds.
+✔ Test "logs follow the level that was set" with 4 test cases passed after 0.106 seconds.
+✔ Suite "ModelContextProtocol.Server.Context Tests" passed after 0.107 seconds.
+✔ Suite "ModelContextProtocol.Server.Connection Tests" passed after 0.108 seconds.
+✔ Suite "ModelContextProtocol.Server.Offered Tests" passed after 0.107 seconds.
+✔ Test "a call becomes a task whose result is fetched later" passed after 0.101 seconds.
+✔ Suite "ModelContextProtocol.Server.Tasks Tests" passed after 0.108 seconds.
+✔ Test run with 63 tests in 7 suites passed after 0.108 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "ModelContextProtocol.Server.Instance.serve Tests" started.
+◇ Test "a client that is cut off, or sends a line without end, is an error" started.
+◇ Test "a listener is let go when the client closes its end" started.
+◇ Test "each line is a message, and what was asked before the end is answered" started.
+◇ Test "a question that no one can answer any more ends its call" started.
+✔ Test "a client that is cut off, or sends a line without end, is an error" passed after 0.005 seconds.
+✔ Test "a listener is let go when the client closes its end" passed after 0.005 seconds.
+✔ Test "a question that no one can answer any more ends its call" passed after 0.005 seconds.
+✔ Test "each line is a message, and what was asked before the end is answered" passed after 0.005 seconds.
+✔ Suite "ModelContextProtocol.Server.Instance.serve Tests" passed after 0.006 seconds.
+✔ Test run with 4 tests in 1 suite passed after 0.006 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "ModelContextProtocol.Server.HTTP Tests" started.
+◇ Suite "ModelContextProtocol.Server.HTTP.Sessions Tests" started.
+◇ Suite "ModelContextProtocol.Server.HTTP.Metadata Tests" started.
+◇ Test "a cross-origin request is refused with 403" started.
+◇ Test "a request is answered with 200 and its response" started.
+◇ Test "a POST with no content is refused" started.
+◇ Test "a malformed body is answered with 400 and the JSON-RPC error" started.
+◇ Test "a GET is refused with 405 until server-sent events exist" started.
+◇ Test "a request from an allowed origin passes" started.
+◇ Test "two Authorization fields are an invalid request" started.
+◇ Test "a notification or a response is answered with 202 and no body" started.
+◇ Test "a protocol error in a request is still answered with 200" started.
+◇ Test "a wrong Bearer token is refused" started.
+◇ Test "a missing Bearer token is refused with a bare challenge" started.
+◇ Test "a batch is answered whole or streamed" started.
+◇ Test "a transport without gates admits every request" started.
+◇ Test "what is no longer kept is not taken up as if nothing were lost" started.
+◇ Test "an event that was never sent is no place to go on from" started.
+◇ Test "an end of the server ends the open streams" started.
+◇ Test "the session used longest ago makes room for a new one" started.
+◇ Test "a call in a session streams its question, hears the answer and ends" started.
+◇ Test "a session is needed, known, its owner's alone, and gone when it is ended" started.
+◇ Test "a broken stream is taken up where it broke, with nothing lost or said twice" started.
+◇ Test "two sessions at once hear of changes on their own streams" started.
+◇ Test case passing 1 argument origin → "https://evil.example" to "a cross-origin request is refused with 403" started.
+◇ Test case passing 1 argument origin → "null" to "a cross-origin request is refused with 403" started.
+◇ Test case passing 2 arguments body → "{"jsonrpc":"2.0","id":7,", code → -32700 to "a malformed body is answered with 400 and the JSON-RPC error" started.
+◇ Test "a request that says all of itself is answered without a session" started.
+◇ Test "an origin that no gate allows is refused" started.
+◇ Test case passing 1 argument origin → "https://app.example, https://evil.example" to "a cross-origin request is refused with 403" started.
+◇ Test "what is said before the answer makes it a stream" started.
+◇ Test case passing 2 arguments body → "", code → -32700 to "a malformed body is answered with 400 and the JSON-RPC error" started.
+◇ Test case passing 2 arguments body → "[1,2]", code → -32600 to "a malformed body is answered with 400 and the JSON-RPC error" started.
+◇ Test "the name and the marked arguments must be the body's" started.
+◇ Test case passing 1 argument origin → "not an origin" to "a cross-origin request is refused with 403" started.
+◇ Test "an argument that is not there has no field" started.
+◇ Test "a listener's stream stays open until the server ends it" started.
+◇ Test "a field that is missing or says something else is refused" started.
+◇ Test "a client that closes the stream cancels its call" started.
+◇ Test "the status says what kind of refusal it is" started.
+◇ Test case passing 1 argument body → "{"jsonrpc":"2.0","method":"notifications/initialized"}" to "a notification or a response is answered with 202 and no body" started.
+◇ Test case passing 1 argument authorization → "Bearer wrong" to "a wrong Bearer token is refused" started.
+◇ Test case passing 1 argument authorization → "Basic c2VjcmV0" to "a wrong Bearer token is refused" started.
+◇ Test case passing 1 argument authorization → "Bearer " to "a wrong Bearer token is refused" started.
+◇ Test case passing 1 argument body → "{"jsonrpc":"2.0","id":9,"result":{}}" to "a notification or a response is answered with 202 and no body" started.
+◇ Test case passing 1 argument last → "9-0" to "an event that was never sent is no place to go on from" started.
+◇ Test case passing 1 argument last → "1-99" to "an event that was never sent is no place to go on from" started.
+◇ Test case passing 1 argument last → "x" to "an event that was never sent is no place to go on from" started.
+◇ Test case passing 1 argument last → "-" to "an event that was never sent is no place to go on from" started.
+◇ Test case passing 1 argument last → "0-0" to "an event that was never sent is no place to go on from" started.
+◇ Test case passing 1 argument version → 2025-03-26 to "a call in a session streams its question, hears the answer and ends" started.
+◇ Test case passing 1 argument version → 2025-06-18 to "a call in a session streams its question, hears the answer and ends" started.
+◇ Test case passing 1 argument version → 2025-11-25 to "a call in a session streams its question, hears the answer and ends" started.
+◇ Test case passing 3 arguments name → "marked", fields → [("Mcp-Param-Region", "us-west1"), ("Mcp-Param-Count", "42.0"), ("Mcp-Param-Dry", "true")], isRight → true to "the name and the marked arguments must be the body's" started.
+◇ Test case passing 3 arguments name → "marked", fields → [("Mcp-Param-Region", "us-west1"), ("Mcp-Param-Count", "42")], isRight → false to "the name and the marked arguments must be the body's" started.
+◇ Test case passing 1 argument fields → [("Mcp-Method", "tools/list")] to "a field that is missing or says something else is refused" started.
+◇ Test case passing 3 arguments name → "other", fields → [("Mcp-Param-Region", "us-west1"), ("Mcp-Param-Count", "42"), ("Mcp-Param-Dry", "true")], isRight → false to "the name and the marked arguments must be the body's" started.
+◇ Test case passing 1 argument fields → [("MCP-Protocol-Version", "2026-07-28")] to "a field that is missing or says something else is refused" started.
+◇ Test case passing 3 arguments name → "marked", fields → [("Mcp-Param-Region", "us-west2"), ("Mcp-Param-Count", "42"), ("Mcp-Param-Dry", "true")], isRight → false to "the name and the marked arguments must be the body's" started.
+◇ Test case passing 3 arguments name → "marked", fields → [("Mcp-Param-Region", "us-west1"), ("Mcp-Param-Count", "x"), ("Mcp-Param-Dry", "true")], isRight → false to "the name and the marked arguments must be the body's" started.
+◇ Test case passing 1 argument fields → [("MCP-Protocol-Version", "2025-11-25"), ("Mcp-Method", "tools/list")] to "a field that is missing or says something else is refused" started.
+◇ Test case passing 3 arguments name → "=?base64?bWFya2Vk?=", fields → [("Mcp-Param-Region", "=?base64?dXMtd2VzdDE=?="), ("Mcp-Param-Count", "42"), ("Mcp-Param-Dry", "true")], isRight → true to "the name and the marked arguments must be the body's" started.
+◇ Test case passing 3 arguments name → "marked", fields → [("Mcp-Param-Region", "=?base64?%%%?="), ("Mcp-Param-Count", "42"), ("Mcp-Param-Dry", "true")], isRight → false to "the name and the marked arguments must be the body's" started.
+◇ Test case passing 3 arguments name → "marked", fields → [("Mcp-Param-Region", "us-wést1"), ("Mcp-Param-Count", "42"), ("Mcp-Param-Dry", "true")], isRight → false to "the name and the marked arguments must be the body's" started.
+◇ Test case passing 1 argument fields → [("MCP-Protocol-Version", "2026-07-28"), ("Mcp-Method", "Tools/List")] to "a field that is missing or says something else is refused" started.
+◇ Test case passing 1 argument fields → [("MCP-Protocol-Version", "2026-07-28"), ("Mcp-Method", "tools/list"), ("Mcp-Method", "tools/list")] to "a field that is missing or says something else is refused" started.
+✔ Test "a POST with no content is refused" passed after 0.028 seconds.
+✔ Test "a cross-origin request is refused with 403" with 4 test cases passed after 0.028 seconds.
+✔ Test "a malformed body is answered with 400 and the JSON-RPC error" with 3 test cases passed after 0.028 seconds.
+✔ Test "a request is answered with 200 and its response" passed after 0.028 seconds.
+✔ Test "a GET is refused with 405 until server-sent events exist" passed after 0.028 seconds.
+✔ Test "two Authorization fields are an invalid request" passed after 0.028 seconds.
+✔ Test "a notification or a response is answered with 202 and no body" with 2 test cases passed after 0.028 seconds.
+✔ Test "a missing Bearer token is refused with a bare challenge" passed after 0.028 seconds.
+✔ Test "a protocol error in a request is still answered with 200" passed after 0.028 seconds.
+✔ Test "a wrong Bearer token is refused" with 3 test cases passed after 0.028 seconds.
+✔ Test "a transport without gates admits every request" passed after 0.028 seconds.
+✔ Test "a request from an allowed origin passes" passed after 0.028 seconds.
+✔ Test "an event that was never sent is no place to go on from" with 5 test cases passed after 0.028 seconds.
+✔ Test "an end of the server ends the open streams" passed after 0.028 seconds.
+✔ Test "the session used longest ago makes room for a new one" passed after 0.028 seconds.
+✔ Test "a session is needed, known, its owner's alone, and gone when it is ended" passed after 0.028 seconds.
+✔ Test "a field that is missing or says something else is refused" with 5 test cases passed after 0.028 seconds.
+✔ Suite "ModelContextProtocol.Server.HTTP Tests" passed after 0.030 seconds.
+✔ Test "what is no longer kept is not taken up as if nothing were lost" passed after 0.029 seconds.
+✔ Test "what is said before the answer makes it a stream" passed after 0.029 seconds.
+✔ Test "an origin that no gate allows is refused" passed after 0.029 seconds.
+✔ Test "a request that says all of itself is answered without a session" passed after 0.029 seconds.
+✔ Test "the name and the marked arguments must be the body's" with 8 test cases passed after 0.029 seconds.
+✔ Test "a client that closes the stream cancels its call" passed after 0.028 seconds.
+✔ Test "an argument that is not there has no field" passed after 0.029 seconds.
+✔ Test "a call in a session streams its question, hears the answer and ends" with 3 test cases passed after 0.029 seconds.
+✔ Test "a broken stream is taken up where it broke, with nothing lost or said twice" passed after 0.029 seconds.
+✔ Test "a listener's stream stays open until the server ends it" passed after 0.029 seconds.
+✔ Test "two sessions at once hear of changes on their own streams" passed after 0.029 seconds.
+✔ Test "a batch is answered whole or streamed" passed after 0.030 seconds.
+✔ Suite "ModelContextProtocol.Server.HTTP.Sessions Tests" passed after 0.030 seconds.
+✔ Test "the status says what kind of refusal it is" passed after 0.030 seconds.
+✔ Suite "ModelContextProtocol.Server.HTTP.Metadata Tests" passed after 0.031 seconds.
+✔ Test run with 30 tests in 3 suites passed after 0.032 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "ModelContextProtocol Interface Tests" started.
+◇ Suite Test started.
+◇ Test "A description is a value given per operation" started.
+◇ Test "A description's members reach a member below another by its path" started.
+◇ Test "One operation gives one tool, its name led by the description's prefix and its annotations by its environment" started.
+◇ Test "An interface gives one tool per operation, its own first and then each child's, named by the path" started.
+◇ Test "A member's description and a choice of values are in the schema" started.
+◇ Test "A call reads its arguments by the listed keys and returns the output as structured content and text" started.
+◇ Test "A description's name stands in for the operation's, below the same children, and the tool is called by it" started.
+◇ Test "A thrown failure and arguments the coder refuses are failed results, not protocol errors" started.
+◇ Test "An operation with no output runs and returns the empty object" started.
+◇ Test "An output that is not a JSON object is text alone" started.
+◇ Test "A tool's schema is the keys its input's coder reads, with the required ones listed" started.
+✔ Test "One operation gives one tool, its name led by the description's prefix and its annotations by its environment" passed after 0.007 seconds.
+✔ Test "A description is a value given per operation" passed after 0.007 seconds.
+✔ Test "A member's description and a choice of values are in the schema" passed after 0.007 seconds.
+✔ Test "An interface gives one tool per operation, its own first and then each child's, named by the path" passed after 0.007 seconds.
+✔ Test "A call reads its arguments by the listed keys and returns the output as structured content and text" passed after 0.007 seconds.
+✔ Test "An output that is not a JSON object is text alone" passed after 0.007 seconds.
+✔ Test "A tool's schema is the keys its input's coder reads, with the required ones listed" passed after 0.007 seconds.
+✔ Test "A description's members reach a member below another by its path" passed after 0.007 seconds.
+✔ Test "An operation with no output runs and returns the empty object" passed after 0.007 seconds.
+✔ Test "A thrown failure and arguments the coder refuses are failed results, not protocol errors" passed after 0.007 seconds.
+✔ Test "A description's name stands in for the operation's, below the same children, and the tool is called by it" passed after 0.008 seconds.
+✔ Suite Test passed after 0.008 seconds.
+✔ Suite "ModelContextProtocol Interface Tests" passed after 0.008 seconds.
+✔ Test run with 11 tests in 2 suites passed after 0.008 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "ModelContextProtocol.Client Tests" started.
+◇ Suite "ModelContextProtocol.Client.run Tests" started.
+◇ Test "a cursor that comes back ends the listing" started.
+◇ Test "changed lists, updates and messages are told" started.
+◇ Test "input that the caller does not offer ends the call" started.
+◇ Test "a server that ends in the middle fails what waits and what follows" started.
+◇ Test "a call that is never answered ends at its time limit, and the server is told" started.
+◇ Test "an error of the server is thrown" started.
+◇ Test "resources, templates, prompts and completion are asked, page by page" started.
+◇ Test "an answer that is wrong fails its call and no other" started.
+◇ Test "a call that is cancelled ends, and the server is told" started.
+◇ Test "the package's own server is asked for its tools" started.
+◇ Test "a server of the newest revision needs no handshake" started.
+◇ Test "the second of two answers is passed over" started.
+◇ Test "the refusal of a revision names the one to take" started.
+◇ Test "a server that knows an older revision only is spoken to in it" started.
+◇ Test "the newest revision asks through its result, and the call is made again with the answers" started.
+◇ Test "without a revision in common there is no client" started.
+◇ Test "a server that asks in the middle of a call is answered" started.
+◇ Test "the newest revision tells changes while the client listens" started.
+◇ Test "a question that the server withdraws is not answered" started.
+◇ Test "a client can be made of values, without a server" started.
+◇ Test "what the caller does not offer is refused, and not announced" started.
+◇ Test "an error of the body comes out as itself" started.
+◇ Test "a server that is silent to the probe gets the handshake" started.
+◇ Test "progress of a call reaches its caller only" started.
+◇ Test "what the server did not offer is not asked" started.
+◇ Test "a server that never has enough input is left" started.
+◇ Test "a late answer is passed over, and the next call gets its own" started.
+◇ Test "resources and templates are listed and read" started.
+◇ Test "twenty calls at once each get their own answer" started.
+◇ Test "a call becomes a task that is listed, awaited and cancelled" started.
+◇ Test "a call that asks the user is answered" started.
+◇ Test "changes are told to the client that subscribed, until it no longer wants them" started.
+◇ Test "progress and log messages of a call arrive before its answer" started.
+◇ Test "the newest revision tells what the client listens to, until the server closes" started.
+◇ Test "a resource that is not there is refused" started.
+◇ Test "prompts are listed, filled in and completed" started.
+◇ Test "a call past its time limit is stopped at the server" started.
+◇ Test "a server of tools is not asked for the rest" started.
+◇ Test "a call that asks for sampling and roots is answered" started.
+◇ Test "a cancelled call is stopped at the server" started.
+◇ Test case passing 1 argument answer → "{"jsonrpc":"2.0","id":ID,"result":{"tools":"none"}}" to "an answer that is wrong fails its call and no other" started.
+◇ Test case passing 1 argument answer → "{"jsonrpc":"2.0","id":ID}" to "an answer that is wrong fails its call and no other" started.
+◇ Test case passing 1 argument answer → "{"jsonrpc":"2.0","id":ID,"result":{},"error":{"code":1,"message":"both"}}" to "an answer that is wrong fails its call and no other" started.
+◇ Test case passing 1 argument answer → "{"id":ID,"result":{"tools":[]}}" to "an answer that is wrong fails its call and no other" started.
+◇ Test case passing 1 argument version → "2025-11-25" to "a server that knows an older revision only is spoken to in it" started.
+◇ Test case passing 1 argument version → "2025-06-18" to "a server that knows an older revision only is spoken to in it" started.
+◇ Test case passing 1 argument version → "2025-03-26" to "a server that knows an older revision only is spoken to in it" started.
+◇ Test case passing 1 argument version → "2024-11-05" to "a server that knows an older revision only is spoken to in it" started.
+◇ Test case passing 1 argument version → 2026-07-28 to "resources and templates are listed and read" started.
+◇ Test case passing 1 argument version → 2025-11-25 to "resources and templates are listed and read" started.
+◇ Test case passing 1 argument version → 2025-06-18 to "resources and templates are listed and read" started.
+◇ Test case passing 1 argument version → 2025-03-26 to "resources and templates are listed and read" started.
+◇ Test case passing 1 argument version → 2024-11-05 to "resources and templates are listed and read" started.
+◇ Test case passing 1 argument version → 2025-11-25 to "a call that asks the user is answered" started.
+◇ Test case passing 1 argument version → 2026-07-28 to "a call that asks the user is answered" started.
+◇ Test case passing 1 argument version → 2025-06-18 to "a call that asks the user is answered" started.
+◇ Test case passing 1 argument version → 2025-11-25 to "changes are told to the client that subscribed, until it no longer wants them" started.
+◇ Test case passing 1 argument version → 2025-06-18 to "changes are told to the client that subscribed, until it no longer wants them" started.
+◇ Test case passing 1 argument version → 2025-03-26 to "changes are told to the client that subscribed, until it no longer wants them" started.
+◇ Test case passing 1 argument version → 2024-11-05 to "changes are told to the client that subscribed, until it no longer wants them" started.
+◇ Test case passing 1 argument version → 2026-07-28 to "progress and log messages of a call arrive before its answer" started.
+◇ Test case passing 1 argument version → 2025-11-25 to "progress and log messages of a call arrive before its answer" started.
+◇ Test case passing 1 argument version → 2025-06-18 to "progress and log messages of a call arrive before its answer" started.
+◇ Test case passing 1 argument version → 2025-03-26 to "progress and log messages of a call arrive before its answer" started.
+◇ Test case passing 1 argument version → 2024-11-05 to "progress and log messages of a call arrive before its answer" started.
+◇ Test case passing 1 argument version → 2026-07-28 to "a resource that is not there is refused" started.
+◇ Test case passing 1 argument version → 2026-07-28 to "prompts are listed, filled in and completed" started.
+◇ Test case passing 1 argument version → 2025-11-25 to "prompts are listed, filled in and completed" started.
+◇ Test case passing 1 argument version → 2025-11-25 to "a resource that is not there is refused" started.
+◇ Test case passing 1 argument version → 2025-06-18 to "prompts are listed, filled in and completed" started.
+◇ Test case passing 1 argument version → 2025-06-18 to "a resource that is not there is refused" started.
+◇ Test case passing 1 argument version → 2025-03-26 to "prompts are listed, filled in and completed" started.
+◇ Test case passing 1 argument version → 2025-03-26 to "a resource that is not there is refused" started.
+◇ Test case passing 1 argument version → 2024-11-05 to "a resource that is not there is refused" started.
+◇ Test case passing 1 argument version → 2024-11-05 to "prompts are listed, filled in and completed" started.
+◇ Test case passing 1 argument version → 2026-07-28 to "a call past its time limit is stopped at the server" started.
+◇ Test case passing 1 argument version → 2026-07-28 to "a server of tools is not asked for the rest" started.
+◇ Test case passing 1 argument version → 2025-06-18 to "a call past its time limit is stopped at the server" started.
+◇ Test case passing 1 argument version → 2025-11-25 to "a server of tools is not asked for the rest" started.
+◇ Test case passing 1 argument version → 2025-06-18 to "a server of tools is not asked for the rest" started.
+◇ Test case passing 1 argument version → 2025-03-26 to "a call past its time limit is stopped at the server" started.
+◇ Test case passing 1 argument version → 2025-03-26 to "a server of tools is not asked for the rest" started.
+◇ Test case passing 1 argument version → 2025-11-25 to "a call past its time limit is stopped at the server" started.
+◇ Test case passing 1 argument version → 2024-11-05 to "a call past its time limit is stopped at the server" started.
+◇ Test case passing 1 argument version → 2024-11-05 to "a server of tools is not asked for the rest" started.
+◇ Test case passing 1 argument version → 2026-07-28 to "a call that asks for sampling and roots is answered" started.
+◇ Test case passing 1 argument version → 2025-11-25 to "a call that asks for sampling and roots is answered" started.
+◇ Test case passing 1 argument version → 2026-07-28 to "a cancelled call is stopped at the server" started.
+◇ Test case passing 1 argument version → 2025-11-25 to "a cancelled call is stopped at the server" started.
+◇ Test case passing 1 argument version → 2025-06-18 to "a cancelled call is stopped at the server" started.
+◇ Test case passing 1 argument version → 2025-06-18 to "a call that asks for sampling and roots is answered" started.
+◇ Test case passing 1 argument version → 2025-03-26 to "a call that asks for sampling and roots is answered" started.
+◇ Test case passing 1 argument version → 2024-11-05 to "a call that asks for sampling and roots is answered" started.
+◇ Test case passing 1 argument version → 2025-03-26 to "a cancelled call is stopped at the server" started.
+◇ Test case passing 1 argument version → 2024-11-05 to "a cancelled call is stopped at the server" started.
+✔ Test "a client can be made of values, without a server" passed after 0.046 seconds.
+✔ Test "an error of the body comes out as itself" passed after 0.073 seconds.
+✔ Test "the newest revision tells changes while the client listens" passed after 0.080 seconds.
+✔ Test "the refusal of a revision names the one to take" passed after 0.086 seconds.
+✔ Test "a server of the newest revision needs no handshake" passed after 0.086 seconds.
+✔ Test "an error of the server is thrown" passed after 0.087 seconds.
+✔ Test "a server that is silent to the probe gets the handshake" passed after 0.086 seconds.
+✔ Test "input that the caller does not offer ends the call" passed after 0.087 seconds.
+✔ Test "what the server did not offer is not asked" passed after 0.088 seconds.
+✔ Test "a server of tools is not asked for the rest" with 5 test cases passed after 0.074 seconds.
+✔ Test "a server that ends in the middle fails what waits and what follows" passed after 0.092 seconds.
+✔ Test "changed lists, updates and messages are told" passed after 0.096 seconds.
+✔ Test "the newest revision tells what the client listens to, until the server closes" passed after 0.095 seconds.
+✔ Test "a call that is cancelled ends, and the server is told" passed after 0.096 seconds.
+✔ Test "a server that knows an older revision only is spoken to in it" with 4 test cases passed after 0.096 seconds.
+✔ Test "progress of a call reaches its caller only" passed after 0.096 seconds.
+✔ Test "the newest revision asks through its result, and the call is made again with the answers" passed after 0.096 seconds.
+✔ Test "a call that is never answered ends at its time limit, and the server is told" passed after 0.098 seconds.
+✔ Test "a resource that is not there is refused" with 5 test cases passed after 0.084 seconds.
+✔ Test "what the caller does not offer is refused, and not announced" passed after 0.098 seconds.
+✔ Test "without a revision in common there is no client" passed after 0.099 seconds.
+✔ Test "a call past its time limit is stopped at the server" with 5 test cases passed after 0.085 seconds.
+✔ Test "a server that asks in the middle of a call is answered" passed after 0.100 seconds.
+✔ Test "a call that asks the user is answered" with 3 test cases passed after 0.100 seconds.
+✔ Test "an answer that is wrong fails its call and no other" with 4 test cases passed after 0.101 seconds.
+✔ Test "the second of two answers is passed over" passed after 0.101 seconds.
+✔ Test "a question that the server withdraws is not answered" passed after 0.100 seconds.
+✔ Test "a cursor that comes back ends the listing" passed after 0.101 seconds.
+✔ Test "a late answer is passed over, and the next call gets its own" passed after 0.100 seconds.
+✔ Test "the package's own server is asked for its tools" passed after 0.101 seconds.
+✔ Test "progress and log messages of a call arrive before its answer" with 5 test cases passed after 0.101 seconds.
+✔ Test "a cancelled call is stopped at the server" with 5 test cases passed after 0.088 seconds.
+✔ Test "a call that asks for sampling and roots is answered" with 5 test cases passed after 0.089 seconds.
+✔ Test "changes are told to the client that subscribed, until it no longer wants them" with 4 test cases passed after 0.104 seconds.
+✔ Test "twenty calls at once each get their own answer" passed after 0.104 seconds.
+✔ Test "prompts are listed, filled in and completed" with 5 test cases passed after 0.090 seconds.
+✔ Test "resources and templates are listed and read" with 5 test cases passed after 0.104 seconds.
+✔ Test "resources, templates, prompts and completion are asked, page by page" passed after 0.105 seconds.
+✔ Test "a call becomes a task that is listed, awaited and cancelled" passed after 0.105 seconds.
+✔ Suite "ModelContextProtocol.Client.run Tests" passed after 0.106 seconds.
+✔ Test "a server that never has enough input is left" passed after 0.105 seconds.
+✔ Suite "ModelContextProtocol.Client Tests" passed after 0.107 seconds.
+✔ Test run with 40 tests in 2 suites passed after 0.107 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "ModelContextProtocol.Client.Transport.process Tests" started.
+◇ Test "a program is spoken to over its standard streams" started.
+◇ Test "a program that does not exist is told" started.
+◇ Test "messages larger than a pipe holds go both ways" started.
+◇ Test "a program that stays after its input closed is ended" started.
+◇ Test "a program that ends in the middle fails the call" started.
+✔ Test "a program that does not exist is told" passed after 0.016 seconds.
+✔ Test "a program is spoken to over its standard streams" passed after 0.097 seconds.
+✔ Test "a program that ends in the middle fails the call" passed after 0.105 seconds.
+✔ Test "messages larger than a pipe holds go both ways" passed after 0.388 seconds.
+✔ Test "a program that stays after its input closed is ended" passed after 0.587 seconds.
+✔ Suite "ModelContextProtocol.Client.Transport.process Tests" passed after 0.587 seconds.
+✔ Test run with 5 tests in 1 suite passed after 0.587 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "ModelContextProtocol.Client.Transport.http Tests" started.
+◇ Test "a server that cannot be reached is no older server" started.
+◇ Test "the newest revision mirrors a call in the headers, and leaves out tools whose marks are wrong" started.
+◇ Test "the package's own server is used over HTTP" started.
+◇ Test "a refusal of access keeps its status, whatever its body says" started.
+◇ Test "the session of an older revision is carried and ended" started.
+◇ Test "a cancelled call of the newest revision closes its stream and sends no message" started.
+◇ Test "everything the package's own server offers is used over HTTP" started.
+◇ Test "a session that the server ended ends the call" started.
+◇ Test "an answer that is wrong fails the call" started.
+◇ Test "an event stream gives progress and then the answer" started.
+◇ Test "messages of the server arrive over a stream of their own" started.
+◇ Test "an answer in a batch is the answer" started.
+◇ Test "a name is written as the specification's examples show" started.
+◇ Test "a broken stream is taken up from the last event" started.
+◇ Test "a stream that ends without an answer fails the call" started.
+◇ Test "a refusal for lack of a token is told, and a token opens the server" started.
+◇ Test case passing 1 argument version → 2025-03-26 to "everything the package's own server offers is used over HTTP" started.
+◇ Test case passing 1 argument version → 2025-06-18 to "everything the package's own server offers is used over HTTP" started.
+◇ Test case passing 1 argument version → 2025-11-25 to "everything the package's own server offers is used over HTTP" started.
+◇ Test case passing 1 argument version → 2026-07-28 to "everything the package's own server offers is used over HTTP" started.
+◇ Test case passing 2 arguments text → "not json", type → "application/json" to "an answer that is wrong fails the call" started.
+◇ Test case passing 2 arguments text → "{"jsonrpc":"2.0","id":999,"result":{}}", type → "application/json" to "an answer that is wrong fails the call" started.
+◇ Test case passing 2 arguments name → "us-west1", field → "us-west1" to "a name is written as the specification's examples show" started.
+◇ Test case passing 2 arguments name → " padded ", field → "=?base64?IHBhZGRlZCA=?=" to "a name is written as the specification's examples show" started.
+◇ Test case passing 2 arguments name → "Hello, 世界", field → "=?base64?SGVsbG8sIOS4lueVjA==?=" to "a name is written as the specification's examples show" started.
+◇ Test case passing 2 arguments name → "line1
+line2", field → "=?base64?bGluZTEKbGluZTI=?=" to "a name is written as the specification's examples show" started.
+◇ Test case passing 2 arguments name → "=?base64?literal?=", field → "=?base64?PT9iYXNlNjQ/bGl0ZXJhbD89?=" to "a name is written as the specification's examples show" started.
+✔ Test "a server that cannot be reached is no older server" passed after 0.016 seconds.
+✔ Test "a refusal of access keeps its status, whatever its body says" passed after 0.017 seconds.
+✔ Test "a cancelled call of the newest revision closes its stream and sends no message" passed after 0.023 seconds.
+✔ Test "a name is written as the specification's examples show" with 5 test cases passed after 0.023 seconds.
+✔ Test "messages of the server arrive over a stream of their own" passed after 0.023 seconds.
+✔ Test "a session that the server ended ends the call" passed after 0.024 seconds.
+✔ Test "a stream that ends without an answer fails the call" passed after 0.023 seconds.
+✔ Test "an answer that is wrong fails the call" with 2 test cases passed after 0.024 seconds.
+✔ Test "an event stream gives progress and then the answer" passed after 0.024 seconds.
+✔ Test "an answer in a batch is the answer" passed after 0.024 seconds.
+✔ Test "the session of an older revision is carried and ended" passed after 0.024 seconds.
+✔ Test "the package's own server is used over HTTP" passed after 0.024 seconds.
+✔ Test "a broken stream is taken up from the last event" passed after 0.024 seconds.
+✔ Test "the newest revision mirrors a call in the headers, and leaves out tools whose marks are wrong" passed after 0.024 seconds.
+✔ Test "a refusal for lack of a token is told, and a token opens the server" passed after 0.024 seconds.
+✔ Test "everything the package's own server offers is used over HTTP" with 4 test cases passed after 0.031 seconds.
+✔ Suite "ModelContextProtocol.Client.Transport.http Tests" passed after 0.031 seconds.
+✔ Test run with 16 tests in 1 suite passed after 0.031 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "ModelContextProtocol.Client.Authorization Tests" started.
+◇ Test "twenty requests that are refused at once ask the user once" started.
+◇ Test "a user who says no leaves the refusal, and its reason" started.
+◇ Test "a token that was kept is used without asking the user" started.
+◇ Test "the token goes to no other address" started.
+◇ Test "a kept token that the server refuses is replaced" started.
+◇ Test "a call that needs more asks for what was held and what is wanted" started.
+◇ Test "a 401 leads to a token, and the request is made again with it" started.
+✔ Test "the token goes to no other address" passed after 0.014 seconds.
+✔ Test "a token that was kept is used without asking the user" passed after 0.014 seconds.
+✔ Test "a user who says no leaves the refusal, and its reason" passed after 0.014 seconds.
+✔ Test "a 401 leads to a token, and the request is made again with it" passed after 0.015 seconds.
+✔ Test "a kept token that the server refuses is replaced" passed after 0.015 seconds.
+✔ Test "twenty requests that are refused at once ask the user once" passed after 0.015 seconds.
+✔ Test "a call that needs more asks for what was held and what is wanted" passed after 0.016 seconds.
+✔ Suite "ModelContextProtocol.Client.Authorization Tests" passed after 0.016 seconds.
+✔ Test run with 7 tests in 1 suite passed after 0.016 seconds.
