@@ -1,0 +1,13 @@
+===== SUMMARY (pkg rule-codes/http-client@de9868c74d149bd4b56260afb16142dfce3d63a8 --traits Public,Socket, exit 1) =====
+rule-codes/http-client de9868c
+----- failed expectations -----
+----- error lines -----
+    |                                                                   `- error: value of type 'IETF.RFC.`9110`.Field.Value' has no member 'rawValue'
+    |                                                         `- error: value of type 'IETF.RFC.`9110`.Field.Value' has no member 'rawValue'
+/Users/runner/work/_temp/w/src/http-client/Tests/HTTP Client Tests/HTTP.Client Wrappers Tests.swift:105:67: error: value of type 'IETF.RFC.`9110`.Field.Value' has no member 'rawValue'
+/Users/runner/work/_temp/w/src/http-client/Tests/HTTP Client Tests/HTTP.Client Wrappers Tests.swift:119:57: error: value of type 'IETF.RFC.`9110`.Field.Value' has no member 'rawValue'
+/Users/runner/work/_temp/w/src/http-client/Tests/HTTP Client Tests/HTTP.Client Wrappers Tests.swift:97:67: error: value of type 'IETF.RFC.`9110`.Field.Value' has no member 'rawValue'
+error: Build failed
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/http-client/Tests/HTTP\ Client\ Tests/HTTP.Client.Counter\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/http-client/Tests/HTTP\ Client\ Tests/HTTP.Client\ Wrappers\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: fatalError
