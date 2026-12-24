@@ -1,0 +1,399 @@
+◇ Test "Elements come in the order in which the sources give them, until the longest has ended" started.
+◇ Test "Elements that come at once all come out, over any number of sources" started.
+◇ Test "Each source keeps its order and none is lost" started.
+◇ Test "A source is asked for no more than one element ahead" started.
+◇ Test "Sources with other failure types are joined under one" started.
+◇ Test "Elements seen together" started.
+◇ Test "Sequences beside, inside and between each other" started.
+◇ Test Collections() started.
+◇ Test "The four operators" started.
+◇ Test transduced() started.
+◇ Test "Filter with async closure" started.
+◇ Test "compactMap and compacted" started.
+◇ Test "distinct consecutive" started.
+◇ Test "A separator's failure is passed on" started.
+◇ Test "chunked on a projected value" started.
+◇ Test scan() started.
+◇ Test "chunked by neighbours" started.
+◇ Test interspersed() started.
+◇ Test concatenated() started.
+◇ Test filter() started.
+◇ Test "flatMap and joined" started.
+◇ Test map() started.
+◇ Test "A segment's failure ends flatMap and joined" started.
+◇ Test pairs() started.
+◇ Test "chunked by count" started.
+◇ Test "Sync closure in map runs on caller actor" started.
+◇ Test "Chained sync closures preserve isolation through pipeline" started.
+◇ Test "Map with async closure" started.
+◇ Test "Sync closure in compactMap runs on caller actor" started.
+◇ Test "Map into flatMap chains correctly" started.
+◇ Test "Stdlib AsyncMapSequence does not preserve caller isolation" started.
+◇ Test "Chained operators return concrete types" started.
+◇ Test "Sync closure in flatMap runs on caller actor" started.
+◇ Test "Sync closure in filter runs on caller actor" started.
+◇ Test "Full pipeline preserves isolation through all four operators" started.
+◇ Test case passing 1 argument isCancelled → false to "An error comes out once, and the element still held does not" started.
+◇ Test case passing 1 argument isCancelled → true to "An error comes out once, and the element still held does not" started.
+◇ Test case passing 1 argument isEnd → true to "The end and the error of the source come out at once beside a signal that ignores its cancellation" started.
+◇ Test case passing 1 argument isEnd → false to "The end and the error of the source come out at once beside a signal that ignores its cancellation" started.
+◇ Test case passing 2 arguments bound → .oldest(3), kept → [1, 2, 3] to "A reader slower than the source gets what the rule keeps" started.
+◇ Test case passing 2 arguments bound → .newest(3), kept → [8, 9, 10] to "A reader slower than the source gets what the rule keeps" started.
+◇ Test case passing 2 arguments bound → .unbounded, kept → [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] to "A reader slower than the source gets what the rule keeps" started.
+◇ Test case passing 2 arguments bound → .oldest(0), kept → [1] to "A reader slower than the source gets what the rule keeps" started.
+◇ Test case passing 2 arguments bound → .newest(0), kept → [10] to "A reader slower than the source gets what the rule keeps" started.
+◇ Test case passing 1 argument bound → .oldest(3) to "The elements still held come before the failure, which comes once" started.
+◇ Test case passing 1 argument bound → .waiting(3) to "A cancelled reader ends and its source is cancelled" started.
+◇ Test case passing 1 argument bound → .newest(3) to "The elements still held come before the failure, which comes once" started.
+◇ Test case passing 1 argument bound → .oldest(3) to "A cancelled reader ends and its source is cancelled" started.
+◇ Test case passing 1 argument bound → .newest(3) to "A cancelled reader ends and its source is cancelled" started.
+◇ Test case passing 1 argument bound → .unbounded to "A cancelled reader ends and its source is cancelled" started.
+◇ Test case passing 1 argument bound → .unbounded to "The elements still held come before the failure, which comes once" started.
+◇ Test case passing 1 argument bound → .waiting(3) to "A reader faster than the source gets every element" started.
+◇ Test case passing 1 argument bound → .oldest(3) to "A reader faster than the source gets every element" started.
+◇ Test case passing 1 argument bound → .waiting(3) to "The elements still held come before the failure, which comes once" started.
+◇ Test case passing 1 argument bound → .unbounded to "A reader faster than the source gets every element" started.
+◇ Test "Cancellation of the source is thrown" started.
+◇ Test "A failure of the source is thrown" started.
+◇ Test case passing 1 argument bound → .waiting(3) to "A reader that goes away cancels the source, also one that waits for room" started.
+◇ Test "Collections match those of the array" started.
+◇ Test case passing 1 argument bound → .oldest(3) to "A reader that goes away cancels the source, also one that waits for room" started.
+◇ Test "A failure of the closure is thrown" started.
+◇ Test case passing 1 argument bound → .unbounded to "A reader that goes away cancels the source, also one that waits for room" started.
+◇ Test case passing 1 argument bound → .newest(3) to "A reader that goes away cancels the source, also one that waits for room" started.
+◇ Test "A synchronous sequence gives its elements and ends when its task is cancelled" started.
+◇ Test "Empty base produces empty output" started.
+◇ Test "Empty inner sequences produce no elements" started.
+◇ Test "FlatMap chains with filter" started.
+◇ Test "Sync closure joins a concrete map" started.
+◇ Test case passing 1 argument bound → .newest(3) to "A reader faster than the source gets every element" started.
+◇ Test "Flat mapping flattens its inner sequences" started.
+◇ Test "A closure that awaits flattens its inner sequences in order" started.
+◇ Test case passing 2 arguments replay → 0, again → [] to "A reader that comes later gets as many elements again as asked, then the new ones" started.
+◇ Test case passing 2 arguments replay → 2, again → [4, 5] to "A reader that comes later gets as many elements again as asked, then the new ones" started.
+◇ Test case passing 2 arguments replay → 9, again → [1, 2, 3, 4, 5] to "A reader that comes later gets as many elements again as asked, then the new ones" started.
+◇ Test case passing 1 argument junction → .merge to "A reader cancelled before the first element gets nothing" started.
+◇ Test case passing 1 argument junction → .zip to "A reader cancelled before the first element gets nothing" started.
+◇ Test case passing 1 argument junction → .latest to "A reader cancelled before the first element gets nothing" started.
+◇ Test case passing 1 argument junction → .combine to "A reader cancelled before the first element gets nothing" started.
+◇ Test case passing 1 argument junction → .sample to "A reader cancelled before the first element gets nothing" started.
+◇ Test case passing 1 argument junction → .switch to "A reader cancelled before the first element gets nothing" started.
+◇ Test case passing 1 argument junction → .zip to "A source that answers its cancellation is released while another still ignores it" started.
+◇ Test case passing 1 argument junction → .merge to "A source that answers its cancellation is released while another still ignores it" started.
+◇ Test case passing 1 argument junction → .combine to "A source that answers its cancellation is released while another still ignores it" started.
+◇ Test case passing 1 argument junction → .latest to "A source that answers its cancellation is released while another still ignores it" started.
+◇ Test case passing 1 argument junction → .switch to "A source that answers its cancellation is released while another still ignores it" started.
+◇ Test case passing 1 argument junction → .sample to "A source that answers its cancellation is released while another still ignores it" started.
+◇ Test case passing 1 argument junction → .merge to "Nothing runs before the first read" started.
+◇ Test case passing 1 argument junction → .zip to "Nothing runs before the first read" started.
+◇ Test "Single element inner sequences act like map" started.
+◇ Test case passing 1 argument junction → .combine to "Nothing runs before the first read" started.
+◇ Test case passing 2 arguments junction → .merge, isFirst → false to "A source that fails while all wait cancels the other and its error comes once" started.
+◇ Test case passing 1 argument junction → .latest to "Nothing runs before the first read" started.
+◇ Test case passing 2 arguments junction → .zip, isFirst → true to "A source that fails while all wait cancels the other and its error comes once" started.
+◇ Test case passing 2 arguments junction → .zip, isFirst → false to "A source that fails while all wait cancels the other and its error comes once" started.
+◇ Test case passing 2 arguments junction → .merge, isFirst → true to "A source that fails while all wait cancels the other and its error comes once" started.
+◇ Test case passing 2 arguments junction → .combine, isFirst → true to "A source that fails while all wait cancels the other and its error comes once" started.
+◇ Test case passing 1 argument junction → .sample to "Nothing runs before the first read" started.
+◇ Test case passing 2 arguments junction → .combine, isFirst → false to "A source that fails while all wait cancels the other and its error comes once" started.
+◇ Test case passing 2 arguments junction → .latest, isFirst → true to "A source that fails while all wait cancels the other and its error comes once" started.
+◇ Test case passing 1 argument junction → .switch to "Nothing runs before the first read" started.
+◇ Test case passing 2 arguments junction → .latest, isFirst → false to "A source that fails while all wait cancels the other and its error comes once" started.
+◇ Test case passing 2 arguments junction → .sample, isFirst → true to "A source that fails while all wait cancels the other and its error comes once" started.
+◇ Test case passing 2 arguments junction → .sample, isFirst → false to "A source that fails while all wait cancels the other and its error comes once" started.
+◇ Test case passing 2 arguments junction → .switch, isFirst → false to "A source that fails while all wait cancels the other and its error comes once" started.
+◇ Test case passing 2 arguments junction → .merge, isDeaf → (true, true) to "A cancelled reader returns at once, whichever source ignores its cancellation" started.
+◇ Test case passing 1 argument junction → .zip to "A source that ends the whole ends it at once beside one that ignores its cancellation" started.
+◇ Test case passing 2 arguments junction → .switch, isFirst → true to "A source that fails while all wait cancels the other and its error comes once" started.
+◇ Test case passing 2 arguments junction → .merge, isDeaf → (true, false) to "A cancelled reader returns at once, whichever source ignores its cancellation" started.
+◇ Test case passing 1 argument junction → .combine to "A source that ends the whole ends it at once beside one that ignores its cancellation" started.
+◇ Test case passing 1 argument junction → .latest to "A source that ends the whole ends it at once beside one that ignores its cancellation" started.
+◇ Test case passing 1 argument junction → .sample to "A source that ends the whole ends it at once beside one that ignores its cancellation" started.
+◇ Test case passing 1 argument isShared → true to "A buffer and a shared sequence return at once too" started.
+◇ Test case passing 1 argument isShared → false to "A buffer and a shared sequence return at once too" started.
+◇ Test case passing 2 arguments junction → .zip, isDeaf → (true, true) to "A cancelled reader returns at once, whichever source ignores its cancellation" started.
+◇ Test case passing 2 arguments junction → .merge, isDeaf → (false, true) to "A cancelled reader returns at once, whichever source ignores its cancellation" started.
+◇ Test "Sync closure compacts a concrete map" started.
+◇ Test "CompactMap chains with map" started.
+◇ Test case passing 1 argument junction → .merge to "A reader cancelled between elements gets no further element" started.
+◇ Test case passing 2 arguments junction → .zip, isDeaf → (true, false) to "A cancelled reader returns at once, whichever source ignores its cancellation" started.
+◇ Test case passing 1 argument junction → .zip to "A reader cancelled between elements gets no further element" started.
+◇ Test "No nil keeps all elements" started.
+◇ Test case passing 1 argument junction → .combine to "A reader cancelled between elements gets no further element" started.
+◇ Test case passing 1 argument junction → .sample to "A reader cancelled between elements gets no further element" started.
+◇ Test "Transforms and discards nil" started.
+◇ Test case passing 1 argument junction → .latest to "A reader cancelled between elements gets no further element" started.
+◇ Test "Empty source produces empty output" started.
+◇ Test case passing 1 argument junction → .switch to "A reader cancelled between elements gets no further element" started.
+◇ Test case passing 2 arguments junction → .zip, isDeaf → (false, true) to "A cancelled reader returns at once, whichever source ignores its cancellation" started.
+◇ Test case passing 2 arguments junction → .combine, isDeaf → (true, true) to "A cancelled reader returns at once, whichever source ignores its cancellation" started.
+◇ Test "All nil produces empty output" started.
+◇ Test "A closure that awaits transforms and discards nil" started.
+◇ Test case passing 1 argument junction → .merge to "A reader that leaves stops them all" started.
+◇ Test case passing 1 argument junction → .zip to "A reader that leaves stops them all" started.
+◇ Test case passing 1 argument junction → .combine to "A reader that leaves stops them all" started.
+◇ Test case passing 1 argument junction → .latest to "A reader that leaves stops them all" started.
+◇ Test case passing 1 argument junction → .sample to "A reader that leaves stops them all" started.
+◇ Test case passing 1 argument junction → .switch to "A reader that leaves stops them all" started.
+◇ Test case passing 2 arguments junction → .combine, isDeaf → (true, false) to "A cancelled reader returns at once, whichever source ignores its cancellation" started.
+◇ Test case passing 1 argument junction → .merge to "A reader cancelled while all wait stops them all" started.
+◇ Test case passing 1 argument junction → .zip to "A reader cancelled while all wait stops them all" started.
+◇ Test case passing 2 arguments junction → .combine, isDeaf → (false, true) to "A cancelled reader returns at once, whichever source ignores its cancellation" started.
+◇ Test case passing 1 argument junction → .combine to "A reader cancelled while all wait stops them all" started.
+◇ Test case passing 1 argument junction → .latest to "A reader cancelled while all wait stops them all" started.
+◇ Test case passing 1 argument junction → .sample to "A reader cancelled while all wait stops them all" started.
+◇ Test case passing 1 argument junction → .switch to "A reader cancelled while all wait stops them all" started.
+◇ Test case passing 2 arguments junction → .merge, isFirst → true to "The error of a source comes out at once beside one that ignores its cancellation" started.
+◇ Test case passing 2 arguments junction → .latest, isDeaf → (true, true) to "A cancelled reader returns at once, whichever source ignores its cancellation" started.
+◇ Test case passing 2 arguments junction → .merge, isFirst → false to "The error of a source comes out at once beside one that ignores its cancellation" started.
+◇ Test case passing 2 arguments junction → .zip, isFirst → true to "The error of a source comes out at once beside one that ignores its cancellation" started.
+◇ Test case passing 2 arguments junction → .latest, isDeaf → (true, false) to "A cancelled reader returns at once, whichever source ignores its cancellation" started.
+◇ Test case passing 2 arguments junction → .combine, isFirst → true to "The error of a source comes out at once beside one that ignores its cancellation" started.
+◇ Test case passing 2 arguments junction → .combine, isFirst → false to "The error of a source comes out at once beside one that ignores its cancellation" started.
+◇ Test case passing 2 arguments junction → .latest, isFirst → true to "The error of a source comes out at once beside one that ignores its cancellation" started.
+◇ Test case passing 2 arguments junction → .latest, isFirst → false to "The error of a source comes out at once beside one that ignores its cancellation" started.
+◇ Test case passing 2 arguments junction → .zip, isFirst → false to "The error of a source comes out at once beside one that ignores its cancellation" started.
+◇ Test case passing 2 arguments junction → .sample, isFirst → true to "The error of a source comes out at once beside one that ignores its cancellation" started.
+◇ Test case passing 2 arguments junction → .latest, isDeaf → (false, true) to "A cancelled reader returns at once, whichever source ignores its cancellation" started.
+◇ Test case passing 2 arguments junction → .sample, isFirst → false to "The error of a source comes out at once beside one that ignores its cancellation" started.
+◇ Test case passing 2 arguments junction → .switch, isFirst → true to "The error of a source comes out at once beside one that ignores its cancellation" started.
+◇ Test case passing 2 arguments junction → .switch, isFirst → false to "The error of a source comes out at once beside one that ignores its cancellation" started.
+◇ Test case passing 2 arguments junction → .sample, isDeaf → (true, true) to "A cancelled reader returns at once, whichever source ignores its cancellation" started.
+◇ Test case passing 1 argument junction → .zip to "The error that came first is the only one, whatever the others answer to their cancellation" started.
+◇ Test case passing 1 argument junction → .merge to "The error that came first is the only one, whatever the others answer to their cancellation" started.
+◇ Test case passing 1 argument junction → .combine to "The error that came first is the only one, whatever the others answer to their cancellation" started.
+◇ Test case passing 1 argument junction → .latest to "The error that came first is the only one, whatever the others answer to their cancellation" started.
+◇ Test case passing 2 arguments junction → .sample, isDeaf → (true, false) to "A cancelled reader returns at once, whichever source ignores its cancellation" started.
+◇ Test case passing 1 argument junction → .sample to "The error that came first is the only one, whatever the others answer to their cancellation" started.
+◇ Test case passing 1 argument junction → .switch to "The error that came first is the only one, whatever the others answer to their cancellation" started.
+◇ Test case passing 2 arguments junction → .sample, isDeaf → (false, true) to "A cancelled reader returns at once, whichever source ignores its cancellation" started.
+◇ Test case passing 2 arguments junction → .switch, isDeaf → (true, true) to "A cancelled reader returns at once, whichever source ignores its cancellation" started.
+◇ Test case passing 2 arguments junction → .merge, isFirst → true to "A source that fails between two reads gives its error after the elements before it" started.
+◇ Test case passing 2 arguments junction → .merge, isFirst → false to "A source that fails between two reads gives its error after the elements before it" started.
+◇ Test case passing 2 arguments junction → .zip, isFirst → false to "A source that fails between two reads gives its error after the elements before it" started.
+◇ Test case passing 2 arguments junction → .combine, isFirst → true to "A source that fails between two reads gives its error after the elements before it" started.
+◇ Test case passing 2 arguments junction → .zip, isFirst → true to "A source that fails between two reads gives its error after the elements before it" started.
+◇ Test case passing 2 arguments junction → .switch, isDeaf → (true, false) to "A cancelled reader returns at once, whichever source ignores its cancellation" started.
+◇ Test case passing 2 arguments junction → .combine, isFirst → false to "A source that fails between two reads gives its error after the elements before it" started.
+◇ Test case passing 2 arguments junction → .latest, isFirst → true to "A source that fails between two reads gives its error after the elements before it" started.
+◇ Test case passing 2 arguments junction → .latest, isFirst → false to "A source that fails between two reads gives its error after the elements before it" started.
+◇ Test case passing 2 arguments junction → .sample, isFirst → true to "A source that fails between two reads gives its error after the elements before it" started.
+◇ Test case passing 2 arguments junction → .switch, isDeaf → (false, true) to "A cancelled reader returns at once, whichever source ignores its cancellation" started.
+◇ Test case passing 2 arguments junction → .sample, isFirst → false to "A source that fails between two reads gives its error after the elements before it" started.
+◇ Test case passing 2 arguments junction → .switch, isFirst → false to "A source that fails between two reads gives its error after the elements before it" started.
+◇ Test case passing 2 arguments junction → .switch, isFirst → true to "A source that fails between two reads gives its error after the elements before it" started.
+◇ Test case passing 2 arguments junction → .merge, isFirst → true to "A source that fails before its first element gives only its error" started.
+◇ Test case passing 2 arguments junction → .merge, isFirst → false to "A source that fails before its first element gives only its error" started.
+◇ Test case passing 2 arguments junction → .zip, isFirst → true to "A source that fails before its first element gives only its error" started.
+◇ Test case passing 2 arguments junction → .zip, isFirst → false to "A source that fails before its first element gives only its error" started.
+◇ Test case passing 2 arguments junction → .combine, isFirst → true to "A source that fails before its first element gives only its error" started.
+◇ Test case passing 2 arguments junction → .combine, isFirst → false to "A source that fails before its first element gives only its error" started.
+◇ Test case passing 2 arguments junction → .latest, isFirst → true to "A source that fails before its first element gives only its error" started.
+◇ Test case passing 1 argument lengths → (0, 0) to "Pairs agree with zip over arrays of any length" started.
+◇ Test case passing 2 arguments junction → .latest, isFirst → false to "A source that fails before its first element gives only its error" started.
+◇ Test case passing 1 argument lengths → (0, 3) to "Pairs agree with zip over arrays of any length" started.
+◇ Test case passing 2 arguments junction → .sample, isFirst → true to "A source that fails before its first element gives only its error" started.
+◇ Test case passing 1 argument lengths → (3, 0) to "Pairs agree with zip over arrays of any length" started.
+◇ Test case passing 1 argument lengths → (3, 3) to "Pairs agree with zip over arrays of any length" started.
+◇ Test case passing 2 arguments junction → .sample, isFirst → false to "A source that fails before its first element gives only its error" started.
+◇ Test case passing 2 arguments junction → .switch, isFirst → true to "A source that fails before its first element gives only its error" started.
+◇ Test case passing 1 argument lengths → (5, 2) to "Pairs agree with zip over arrays of any length" started.
+◇ Test case passing 2 arguments junction → .switch, isFirst → false to "A source that fails before its first element gives only its error" started.
+◇ Test case passing 1 argument lengths → (2, 5) to "Pairs agree with zip over arrays of any length" started.
+◇ Test "Empty source produces empty output" started.
+◇ Test "Sync closure returns concrete Async.Sequence.Filter type" started.
+◇ Test "Includes all when all match" started.
+◇ Test "Excludes all when none match" started.
+◇ Test "Filtering preserves sequence element order" started.
+◇ Test "Filtering includes the matching sequence elements" started.
+◇ Test "The error of the hidden source comes out after its elements" started.
+◇ Test "Sync closure returns concrete Async.Sequence.Map type" started.
+◇ Test "Map chains with filter" started.
+◇ Test "Mapping transforms the sequence element type" started.
+◇ Test "Empty source produces empty output" started.
+◇ Test "Mapping transforms each sequence element" started.
+✔ Test "Beats the reader was too slow for are given at once when asked" passed after 0.021 seconds.
+✔ Test "A beat that is due when it is asked for is given" passed after 0.021 seconds.
+◇ Test case passing 1 argument count → 0 to "chunked by count" started.
+◇ Test case passing 1 argument count → 1 to "chunked by count" started.
+◇ Test case passing 1 argument count → 2 to "chunked by count" started.
+◇ Test case passing 1 argument count → 3 to "chunked by count" started.
+◇ Test case passing 1 argument count → 10 to "chunked by count" started.
+✔ Test "Beats the reader was too slow for are skipped, and the others keep their place" passed after 0.021 seconds.
+✔ Test "map stays the standard library's" passed after 0.021 seconds.
+◇ Test case passing 1 argument position → 0 to "A failure of the source is thrown" started.
+◇ Test case passing 1 argument position → 2 to "A failure of the source is thrown" started.
+◇ Test case passing 1 argument position → 4 to "A failure of the source is thrown" started.
+✔ Test "Nothing runs before the first read" with 6 test cases passed after 0.027 seconds.
+✔ Test "A reader slower than the source gets what the rule keeps" with 5 test cases passed after 0.059 seconds.
+✔ Test "The elements still held come before the failure, which comes once" with 4 test cases passed after 0.059 seconds.
+✔ Test "A source started by call waits for it with its readers there, and a second call does nothing" passed after 0.059 seconds.
+✔ Test "Every reader gets the failure once, after the elements it still had" passed after 0.059 seconds.
+✔ Test "Readers that come at the same moment start the source once" passed after 0.059 seconds.
+✔ Test "A reader cancelled before the first element gets nothing" with 6 test cases passed after 0.059 seconds.
+✔ Test "The first reader starts the source, once, and every reader gets every element" passed after 0.065 seconds.
+✔ Test "Cancellation ends the beats while the clock sleeps" passed after 0.069 seconds.
+✔ Test "a user's own helpers are not ambiguous" passed after 0.069 seconds.
+✔ Test "A cancelled reader ends and its source is cancelled" with 4 test cases passed after 0.068 seconds.
+✔ Test "A reader that goes away cancels the source, also one that waits for room" with 4 test cases passed after 0.068 seconds.
+✔ Test "A reader that comes later gets as many elements again as asked, then the new ones" with 3 test cases passed after 0.068 seconds.
+✔ Test "Over a source with another error it is either of the two" passed after 0.068 seconds.
+✔ Test "Over a source that cannot fail it is the closure's own error" passed after 0.068 seconds.
+✔ Test "A closure that cannot fail keeps the source's own error, also over a source written in place" passed after 0.068 seconds.
+✔ Test "A failure can be changed" passed after 0.068 seconds.
+✔ Test "A fold, a comparison and a boundary may throw the source's error" passed after 0.068 seconds.
+✔ Test "flatMap tells the errors of base, closure and segment apart" passed after 0.068 seconds.
+✔ Test "Map into flatMap chains correctly" passed after 0.064 seconds.
+✔ Test "Another source that ends without an element ends the whole" passed after 0.073 seconds.
+✔ Test "The end of the first source cancels the other" passed after 0.073 seconds.
+✔ Test "Collections match those of the array" passed after 0.061 seconds.
+✔ Test "A failure of the closure is thrown" passed after 0.061 seconds.
+✔ Test "Empty inner sequences produce no elements" passed after 0.060 seconds.
+✔ Test "FlatMap chains with filter" passed after 0.060 seconds.
+✔ Test "Sync closure joins a concrete map" passed after 0.060 seconds.
+✔ Test "Flat mapping flattens its inner sequences" passed after 0.060 seconds.
+✔ Test "A closure that awaits flattens its inner sequences in order" passed after 0.060 seconds.
+✔ Test "Chained operators return concrete types" passed after 0.064 seconds.
+✔ Test "Empty base produces empty output" passed after 0.061 seconds.
+✔ Test "A failure of the source is thrown" with 3 test cases passed after 0.061 seconds.
+✔ Test "Single element inner sequences act like map" passed after 0.058 seconds.
+✔ Test "Sync closure compacts a concrete map" passed after 0.057 seconds.
+✔ Test "CompactMap chains with map" passed after 0.057 seconds.
+✔ Test "No nil keeps all elements" passed after 0.057 seconds.
+✔ Test "Transforms and discards nil" passed after 0.057 seconds.
+✔ Test "All nil produces empty output" passed after 0.058 seconds.
+✔ Test "A closure that awaits transforms and discards nil" passed after 0.059 seconds.
+✔ Test "Empty source produces empty output" passed after 0.059 seconds.
+✔ Test "A source that ends without an element ends the whole" passed after 0.075 seconds.
+✔ Test "Excludes all when none match" passed after 0.058 seconds.
+✔ Test "Sync closure returns concrete Async.Sequence.Filter type" passed after 0.058 seconds.
+✔ Test "Four sources through the initializer" passed after 0.075 seconds.
+✔ Test "Includes all when all match" passed after 0.058 seconds.
+✔ Test "Filtering includes the matching sequence elements" passed after 0.058 seconds.
+✔ Test "Sync closure returns concrete Async.Sequence.Map type" passed after 0.058 seconds.
+✔ Test "Filtering preserves sequence element order" passed after 0.058 seconds.
+✔ Test "The error of the hidden source comes out after its elements" passed after 0.058 seconds.
+✔ Test "Map chains with filter" passed after 0.058 seconds.
+✔ Test "Empty source produces empty output" passed after 0.058 seconds.
+✔ Test "Mapping transforms the sequence element type" passed after 0.058 seconds.
+✔ Test "Mapping transforms each sequence element" passed after 0.058 seconds.
+✔ Test "A source is asked for no more than one element ahead" passed after 0.074 seconds.
+✔ Test "Empty source produces empty output" passed after 0.058 seconds.
+✔ Suite "Async.Sequence.Coexistence Tests" passed after 0.081 seconds.
+✔ Test "Elements seen together" passed after 0.074 seconds.
+✔ Test "Sequences beside, inside and between each other" passed after 0.073 seconds.
+✔ Test Collections() passed after 0.073 seconds.
+✔ Test "The four operators" passed after 0.073 seconds.
+✔ Test "A separator's failure is passed on" passed after 0.073 seconds.
+✔ Test "Sync closure in map runs on caller actor" passed after 0.070 seconds.
+✔ Test "Chained sync closures preserve isolation through pipeline" passed after 0.070 seconds.
+✔ Test "Sync closure in compactMap runs on caller actor" passed after 0.070 seconds.
+✔ Test "Sync closure in flatMap runs on caller actor" passed after 0.070 seconds.
+✔ Test "Full pipeline preserves isolation through all four operators" passed after 0.070 seconds.
+✔ Test "Sync closure in filter runs on caller actor" passed after 0.070 seconds.
+✔ Test "One cancelled reader ends and the others go on" passed after 0.078 seconds.
+✔ Test "Any number of sources, each with its failure mapped to one type" passed after 0.077 seconds.
+✔ Suite "A closure's error is in the failure type and ends the sequence" passed after 0.082 seconds.
+✔ Test "Cancellation of the source is thrown" passed after 0.069 seconds.
+✔ Suite "Async flat maps preserve segment order and caller isolation" passed after 0.082 seconds.
+✔ Test "A synchronous sequence gives its elements and ends when its task is cancelled" passed after 0.068 seconds.
+✔ Test transduced() passed after 0.076 seconds.
+✔ Test "A buffer and a shared sequence return at once too" with 2 test cases passed after 0.080 seconds.
+✔ Suite "Async compact maps preserve transformed values and caller isolation" passed after 0.082 seconds.
+✔ Test "A reader cancelled between elements gets no further element" with 6 test cases passed after 0.080 seconds.
+✔ Test "A reader that leaves stops them all" with 6 test cases passed after 0.080 seconds.
+✔ Test pairs() passed after 0.076 seconds.
+✔ Test "chunked by count" with 5 test cases passed after 0.076 seconds.
+✔ Test "Triples end with the shortest source and cancel the others" passed after 0.080 seconds.
+✔ Suite "Async filters preserve matching values and caller isolation" passed after 0.083 seconds.
+✔ Suite "Async maps transform values while preserving caller isolation" passed after 0.083 seconds.
+✔ Suite "A sequence whose type is hidden keeps its failure type" passed after 0.084 seconds.
+✔ Test "Each beat gives its own instant" passed after 0.083 seconds.
+✔ Suite "Async.Sequence.Failure Tests" passed after 0.085 seconds.
+✔ Test "Each reader reads the source for itself" passed after 0.083 seconds.
+✔ Suite "Every operator runs on the main actor with a value that is not Sendable" passed after 0.084 seconds.
+✔ Test "A source started without a reader runs, and is cancelled with the sequence" passed after 0.082 seconds.
+✔ Suite "Async.Sequence.FlatMap Tests" passed after 0.085 seconds.
+✔ Test "The last reader that leaves cancels the source, and the next reader starts it anew without a replay" passed after 0.082 seconds.
+✔ Suite "Async.Sequence.CompactMap Tests" passed after 0.085 seconds.
+✔ Test "compactMap and compacted" passed after 0.078 seconds.
+✔ Test "A source that fails before its first element gives only its error" with 12 test cases passed after 0.083 seconds.
+✔ Test "chunked on a projected value" passed after 0.078 seconds.
+✔ Test "chunked by neighbours" passed after 0.078 seconds.
+✔ Test filter() passed after 0.078 seconds.
+✔ Test concatenated() passed after 0.078 seconds.
+✔ Suite "Async.Sequence.Filter Tests" passed after 0.086 seconds.
+✔ Suite "Async.Sequence.Map Tests" passed after 0.086 seconds.
+✔ Test map() passed after 0.079 seconds.
+✔ Test "A source that ends without an element ends the samples and cancels the trigger" passed after 0.085 seconds.
+✔ Suite "A collection takes every element or the failure" passed after 0.086 seconds.
+✔ Suite "Async.Sequence.Reference Tests" passed after 0.087 seconds.
+✔ Test "A source that ends the whole ends it at once beside one that ignores its cancellation" with 4 test cases passed after 0.084 seconds.
+✔ Test "A reader cancelled while all wait stops them all" with 6 test cases passed after 0.084 seconds.
+✔ Test "A source that fails between two reads gives its error after the elements before it" with 12 test cases passed after 0.084 seconds.
+✔ Test "Stdlib AsyncMapSequence does not preserve caller isolation" passed after 0.077 seconds.
+✔ Suite "Async.Sequence.Interval Tests" passed after 0.089 seconds.
+✔ Test "Sources with other failure types are joined under one" passed after 0.081 seconds.
+✔ Suite "Async.Sequence.Collection Tests" passed after 0.088 seconds.
+✔ Test interspersed() passed after 0.081 seconds.
+✔ Test "A segment's failure ends flatMap and joined" passed after 0.081 seconds.
+✔ Test "distinct consecutive" passed after 0.081 seconds.
+✔ Test "A cancelled reader returns at once, whichever source ignores its cancellation" with 18 test cases passed after 0.085 seconds.
+✔ Test "Map with async closure" passed after 0.078 seconds.
+✔ Test "A source that answers its cancellation is released while another still ignores it" with 6 test cases passed after 0.087 seconds.
+✔ Test "A source that fails while all wait cancels the other and its error comes once" with 12 test cases passed after 0.087 seconds.
+✔ Test "Pairs agree with zip over arrays of any length" with 6 test cases passed after 0.083 seconds.
+✔ Test scan() passed after 0.082 seconds.
+✔ Test "flatMap and joined" passed after 0.082 seconds.
+✔ Test "Elements come in the order in which the sources give them, until the longest has ended" passed after 0.084 seconds.
+✔ Test "An error of the signal comes out too" passed after 0.089 seconds.
+✔ Test "The error of a source comes out at once beside one that ignores its cancellation" with 12 test cases passed after 0.087 seconds.
+✔ Suite "Each operator gives what an array gives, passes one failure on and then ends" passed after 0.091 seconds.
+✔ Test "A pair waits for its slowest source" passed after 0.086 seconds.
+✔ Test "A reader that falls behind its bound gets the newest and the loss is reported, beside one that keeps up" passed after 0.089 seconds.
+✔ Suite "Async.Sequence.Agreement Tests" passed after 0.092 seconds.
+✔ Test "Filter with async closure" passed after 0.085 seconds.
+✔ Test "The error of a signal comes out at once beside a source that ignores its cancellation" passed after 0.091 seconds.
+✔ Test "The end and the error of the source come out at once beside a signal that ignores its cancellation" with 2 test cases passed after 0.091 seconds.
+✔ Test "An element of an older sequence that was not read is dropped" passed after 0.088 seconds.
+✔ Test "A sequence of sequences is switched too, and may be empty" passed after 0.089 seconds.
+✔ Suite "Async sequence operators preserve concrete types and caller isolation" passed after 0.093 seconds.
+✔ Test "A failure at each place gives the pairs before it" passed after 0.089 seconds.
+✔ Test "A new element cancels the sequence of the one before, and its cancellation is no error" passed after 0.089 seconds.
+✔ Suite "Async.Sequence.Isolation Tests" passed after 0.094 seconds.
+✔ Suite "Async.Sequence.Zip Tests" passed after 0.094 seconds.
+✔ Test "An older sequence that ignores its cancellation holds up neither the newest nor the end" passed after 0.090 seconds.
+✔ Test "Only the first source's elements come out, each with the newest of the other" passed after 0.097 seconds.
+✔ Test "Every change after the first of each comes out, also after one source has ended" passed after 0.095 seconds.
+✔ Test "A clock with another duration can be used" passed after 0.099 seconds.
+✔ Suite "Async.Sequence.Latest Tests" passed after 0.100 seconds.
+✔ Test "Each trigger gives the newest element, again when no other came, and nothing before the first" passed after 0.101 seconds.
+✔ Test "A stretch gives its first element" passed after 0.100 seconds.
+✔ Test "The beats of an interval can end the pieces" passed after 0.102 seconds.
+✔ Test "Elements that come at once all come out, over any number of sources" passed after 0.096 seconds.
+✔ Suite "Async.Sequence.Sample Tests" passed after 0.103 seconds.
+✔ Test "A stretch gives its last element" passed after 0.104 seconds.
+✔ Test "A piece ends by time, counted from its first element" passed after 0.104 seconds.
+✔ Test "A stretch gives one value reduced from all its elements" passed after 0.104 seconds.
+✔ Test "A pause gives the last element, and starts again at each element" passed after 0.107 seconds.
+✔ Test "A reader faster than the source gets every element" with 4 test cases passed after 0.107 seconds.
+✔ Test "Time runs on while a slow reader works, and the source waits once a second output is due" passed after 0.108 seconds.
+✔ Test "A piece ends by a signal, and never empty" passed after 0.110 seconds.
+✔ Test "A piece ends by count, time or signal, whichever comes first" passed after 0.110 seconds.
+✔ Test "An error comes out once, and the element still held does not" with 2 test cases passed after 0.118 seconds.
+✔ Test "A cancelled reader returns at once, also when the source ignores its cancellation" passed after 0.121 seconds.
+✔ Test "Waiting holds its count and one more waits outside, and nothing is lost" passed after 0.141 seconds.
+✔ Suite "Async.Sequence.Buffer Tests" passed after 0.143 seconds.
+✔ Test "A reader without a bound falls behind and loses nothing" passed after 0.145 seconds.
+✔ Suite "Async.Sequence.Shared Tests" passed after 0.149 seconds.
+✔ Test "Each source keeps its order and none is lost" passed after 0.314 seconds.
+✔ Suite "Async.Sequence.Merge Tests" passed after 0.321 seconds.
+✔ Test "Elements that come to every source at once give one change each" passed after 0.361 seconds.
+✔ Suite "Async.Sequence.Combine Tests" passed after 0.366 seconds.
+✔ Test "The error that came first is the only one, whatever the others answer to their cancellation" with 6 test cases passed after 0.370 seconds.
+✔ Suite "Async.Sequence.Feed Tests" passed after 0.374 seconds.
+✔ Test "No element is lost or moved when time and count race" passed after 0.483 seconds.
+✔ Suite "Async.Sequence.Gather Tests" passed after 0.484 seconds.
+✔ Test "Many switches in a row leave none of the sequences running, and none of their cancellations comes out" passed after 1.963 seconds.
+✔ Suite "Async.Sequence.Switch Tests" passed after 1.967 seconds.
+✔ Test run with 145 tests in 31 suites passed after 1.969 seconds.
