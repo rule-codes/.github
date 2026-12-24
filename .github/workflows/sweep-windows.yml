@@ -19,6 +19,10 @@ on:
         description: Build only these repositories (separated by spaces); empty is the whole fleet.
         type: string
         default: ""
+      at:
+        description: Measure a fork at its baseline, as name@commit separated by spaces; name the same repositories in only.
+        type: string
+        default: ""
       again:
         description: With only, post the results to census as checks run again; without it they are a probe, which census does not take.
         type: boolean
@@ -50,7 +54,7 @@ jobs:
     # One sweep at a time; a sweep started by hand while one goes waits here.
     concurrency:
       # A run of named repositories has a group of its own: it waits behind no whole sweep and replaces none that waits.
-      group: ${{ inputs.only != '' && format('sweep-windows-{0}', github.run_id) || 'sweep-windows' }}
+      group: ${{ (inputs.at != '' || inputs.only != '') && format('sweep-windows-{0}', github.run_id) || 'sweep-windows' }}
       cancel-in-progress: false
     # The called workflow's alarm job alone takes issues: write; its other jobs are held to less.
     permissions:
@@ -65,6 +69,7 @@ jobs:
       budget: 30000
       most: 40
       only: ${{ inputs.only || '' }}
+      at: ${{ inputs.at || '' }}
       again: ${{ inputs.again || false }}
       # Only what changed runs; once a week the night's sweep measures everything (Coen, 24 December 2026: "Once a week").
       reuse: true
