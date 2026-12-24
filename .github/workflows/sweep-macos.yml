@@ -43,9 +43,30 @@ jobs:
   start:
     # A start by census's run goes on only when no earlier run of this sweep is still going.
     uses: ./.github/workflows/sweep-start.yml
+  # Coen, 24 December 2026: no macOS sweep until the 44 runs of macos.yml that waited then are done; the newest is
+  # 51504632242. Runs made later do not count, so this ends by itself; take the job out once it answers free=true.
+  hold:
+    name: Hold
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      free: ${{ steps.hold.outputs.free }}
+    steps:
+      - id: hold
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          open=0
+          for status in requested queued pending waiting in_progress; do
+            found=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/macos.yml/runs?status=$status&per_page=100" --jq '[.workflow_runs[] | select(.id <= 51504632242)] | length')
+            open=$((open + found))
+          done
+          echo "$open of the runs that waited are still open"
+          if [ "$open" = 0 ]; then echo "free=true" >> "$GITHUB_OUTPUT"; else echo "free=false" >> "$GITHUB_OUTPUT"; fi
   sweep:
-    needs: start
-    if: needs.start.outputs.start == 'true'
+    needs: [start, hold]
+    if: needs.start.outputs.start == 'true' && needs.hold.outputs.free == 'true'
     # One sweep at a time; a sweep started by hand while one goes waits here.
     concurrency:
       # A run at a baseline has a group of its own, so that it replaces no sweep that waits.
