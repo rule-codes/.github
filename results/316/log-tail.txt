@@ -1,0 +1,399 @@
+✔ Suite Performance passed after 0.001 seconds.
+◇ Suite Performance started.
+◇ Suite Integration started.
+◇ Suite Unit started.
+✔ Suite Performance passed after 0.001 seconds.
+✔ Suite Unit passed after 0.001 seconds.
+◇ Suite Unit started.
+◇ Suite "Edge Case" started.
+✔ Suite "Edge Case" passed after 0.001 seconds.
+◇ Suite "Edge Case" started.
+✔ Suite "Edge Case" passed after 0.001 seconds.
+◇ Suite Performance started.
+✔ Suite Performance passed after 0.001 seconds.
+◇ Suite Integration started.
+◇ Suite Event started.
+✔ Suite Integration passed after 0.001 seconds.
+◇ Suite "Zero Hop" started.
+◇ Suite Unit started.
+◇ Suite Performance started.
+✔ Suite Performance passed after 0.001 seconds.
+◇ Suite "Head Of Line" started.
+◇ Suite "Shared Executor" started.
+◇ Suite "Mandatory Binding" started.
+◇ Suite Integration started.
+◇ Suite "Edge Case" started.
+✔ Suite "Edge Case" passed after 0.001 seconds.
+◇ Suite Event started.
+◇ Suite Unit started.
+✔ Suite Unit passed after 0.001 seconds.
+◇ Test "Runner stores the backend actor and the shutdown closure" started.
+◇ Test "runner retains its backend actor" started.
+◇ Suite Completion started.
+◇ Test "each shutdown call reaches the supplied implementation" started.
+◇ Test case passing 1 argument change → .edit to "a lease of the pool is changed where it lies and goes back" started.
+◇ Test case passing 1 argument change → .interrupt to "a lease of the pool is changed where it lies and goes back" started.
+◇ Test case passing 1 argument change → .append to "a lease of the pool is changed where it lies and goes back" started.
+◇ Test case passing 1 argument change → .complete to "a lease of the pool is changed where it lies and goes back" started.
+◇ Test case passing 1 argument change → .shorten to "a lease of the pool is changed where it lies and goes back" started.
+◇ Test case passing 1 argument change → .advance to "a lease of the pool is changed where it lies and goes back" started.
+◇ Test case passing 1 argument change → .empty to "a lease of the pool is changed where it lies and goes back" started.
+◇ Test "a wait after the registration makes no driver call" started.
+◇ Test "IO is generic over arbitrary Sendable capability types" started.
+◇ Test "IO bundles capabilities and runner" started.
+◇ Test "convenience initializer supplies an unimplemented runner" started.
+◇ Test "IO is Sendable across task boundaries when capabilities are Sendable" started.
+◇ Test "await between I/O calls — actor isolation keeps ops on executor" started.
+◇ Test "errors propagate from closure through witness to caller" started.
+◇ Test "IO instance is reusable across multiple calls" started.
+◇ Suite Actor started.
+◇ Test "concurrent blocking calls complete — proves dedicated threads" started.
+◇ Test "read/write through pipe" started.
+◇ Test "Token creation and ID access" started.
+◇ Test "Event.Options combinations" started.
+◇ Test "Error descriptions" started.
+◇ Test "Event creation and properties" started.
+◇ Test "ID equality and hashing" started.
+◇ Test "Interest OptionSet operations" started.
+◇ Suite Fake started.
+◇ Suite Test started.
+◇ Suite Actor started.
+✔ Suite Test passed after 0.001 seconds.
+◇ Test "read returns only after original and cancel CQEs" started.
+◇ Test "ready is single-shot across calls" started.
+◇ Test "close completes without error" started.
+◇ Test "ready fires on pre-filled pipe" started.
+◇ Test "pipe read/write round-trip" started.
+◇ Test "server lifecycle: bind → listen → accept → close" started.
+◇ Test "accept returns a fresh descriptor — no ready+raw_accept pattern" started.
+◇ Test "client-style socket sequence: connect, send, recv, close" started.
+◇ Test "TCA26 shared-executor pattern compiles" started.
+◇ Test "path-based ops are first-class — no fd involved" started.
+◇ Test "broken pipe kernel errors map to the domain error" started.
+◇ Suite "Concurrent Ready" started.
+◇ Suite Test started.
+◇ Suite State started.
+◇ Test "full read lifecycle: open → read → close" started.
+◇ Suite Recovery started.
+◇ Suite "Edge Case" started.
+◇ Test "actor sharing IO's executor lands on the SAME OS thread as a probe IO" started.
+◇ Test "Basic namespace exists" started.
+◇ Test "ops on a single .blocking() IO serialize on the actor" started.
+◇ Suite Pending started.
+◇ Test "two IOs on DIFFERENT executors land on DIFFERENT OS threads (control)" started.
+◇ Test "two IOs on the same executor — both ops land on the SAME OS thread" started.
+◇ Test "read survives Task.sleep — actor isolation pins to executor" started.
+◇ Test "consumer performs the basic fd byte-ops sequence" started.
+◇ Test "typed errors propagate through the capability surface" started.
+◇ Test "many concurrent IOs with Task.sleep all progress" started.
+◇ Suite Test started.
+◇ Suite State started.
+◇ Suite Test started.
+✔ Test "runner retains its backend actor" passed after 0.025 seconds.
+✔ Test "IO bundles capabilities and runner" passed after 0.005 seconds.
+✔ Test "IO is generic over arbitrary Sendable capability types" passed after 0.005 seconds.
+◇ Suite Performance started.
+✔ Test "convenience initializer supplies an unimplemented runner" passed after 0.006 seconds.
+◇ Suite Test started.
+◇ Suite Test started.
+◇ Suite Senders started.
+◇ Suite Test started.
+◇ Suite "Edge Case" started.
+◇ Suite Unit started.
+✔ Test "TCA26 shared-executor pattern compiles" passed after 0.004 seconds.
+✔ Test "broken pipe kernel errors map to the domain error" passed after 0.004 seconds.
+◇ Test "sequential io.ready calls on the same fd" started.
+◇ Test "IO.events witness carries a non-default unownedExecutor" started.
+◇ Test "pipe round-trip: write then read returns the bytes written" started.
+◇ Test "two IO.events witnesses from the same Events share a reactor thread" started.
+◇ Test "ready then write+read composes: explicit readiness before syscall" started.
+◇ Test "ready on a pipe write-end returns immediately when writable" started.
+◇ Suite Unit started.
+◇ Suite Unit started.
+◇ Test "deregister ends a pending wait with deregistered" started.
+◇ Test "fatal poll error: actor leaves running and register fails fast" started.
+◇ Test "arm failure propagates typed error and rolls back sender" started.
+◇ Test "cancelled wait removes only its sender and preserves a same-interest survivor" started.
+◇ Test "two tasks wait on one registration with one system call and no duplicate" started.
+◇ Test "cancellation racing shutdown closes waiter and clears tables" started.
+◇ Test "fatal poll error: wait fails fast instead of hanging" started.
+◇ Test "two concurrent awaits on the same registration ID" started.
+◇ Test "explicit repeated shutdown rejects register and wait" started.
+◇ Test "an event that comes before the first wait is kept for it" started.
+◇ Test "registering one descriptor twice gives two registrations" started.
+◇ Test "a descriptor number that is used again waits on the new file" started.
+◇ Test "a wait on a descriptor leaves no registration behind" started.
+◇ Suite Test started.
+◇ Test "cancellation racing dispatch completes exactly once" started.
+◇ Test "poll drops events for deregistered IDs" started.
+◇ Test "poll returns events for registered IDs" started.
+◇ Test "simulated shutdown rejects modify" started.
+◇ Test "deregister is idempotent" started.
+◇ Test "modify updates interest correctly" started.
+◇ Test "modify can remove interests" started.
+◇ Test "register creates valid ID and stores mapping" started.
+◇ Test "register with multiple interests stores all" started.
+◇ Test "simulated shutdown rejects new registrations" started.
+◇ Test "modify on unregistered ID throws notRegistered" started.
+◇ Test "deregister removes registration" started.
+◇ Test "deregister on never-registered ID succeeds" started.
+◇ Test "poll returns multiple events in order" started.
+◇ Test "modify can add interests" started.
+◇ Test "close cleans up state" started.
+◇ Test "register generates unique IDs" started.
+◇ Suite Unit started.
+◇ Test "wakeup causes poll to return immediately" started.
+✔ Suite "Edge Case" passed after 0.036 seconds.
+◇ Test "benchmark: a write and a read of one byte on the event loop" started.
+◇ Suite "Edge Case" started.
+✔ Suite "Edge Case" passed after 0.001 seconds.
+◇ Suite Unit started.
+◇ Suite Integration started.
+✔ Suite Integration passed after 0.001 seconds.
+◇ Test "a full submission queue is flushed and the submission tried again" started.
+◇ Test "error CQE maps to Basic.Error" started.
+◇ Test "rejected submission throws the kernel error" started.
+◇ Test "success completion after cancel began reaches the caller" started.
+◇ Test "error completion after cancel began throws cancelled" started.
+◇ Test "deinit shuts down backend" started.
+◇ Test "init with fake kernel boots executor" started.
+◇ Test "ID generation is monotonic" started.
+◇ Test "flush is called after submit" started.
+◇ Test "submit records in backend" started.
+✔ Test "a read that fails on a broken pipe says that the read end closed" passed after 0.037 seconds.
+✔ Test "IO.default() returns an IO with a non-default executor" passed after 0.037 seconds.
+✔ Suite Unit passed after 0.037 seconds.
+◇ Test "an event with no waiter is kept on its registration" started.
+◇ Test "a tick of a running state goes on" started.
+◇ Test "a tick after cleanup puts the executor at rest" started.
+◇ Test "a fatal poll error shuts the state down and puts the executor at rest" started.
+◇ Test "ENOMEM yields before retry" started.
+◇ Test "EAGAIN is classified as retry" started.
+◇ Test "invalidDescriptor halts" started.
+◇ Test "notRegistered halts" started.
+◇ Test "Unknown platform code halts" started.
+◇ Test "EINTR is classified as retry" started.
+✔ Test "Runner stores the backend actor and the shutdown closure" passed after 0.044 seconds.
+✔ Test "each shutdown call reaches the supplied implementation" passed after 0.044 seconds.
+◇ Test "a tick goes on" started.
+◇ Test "tokens count up from one" started.
+✔ Suite Test passed after 0.048 seconds.
+◇ Test "remove closes only the exact sender and preserves ordered survivors" started.
+◇ Test "drain gives back the matched interest when no sender waits" started.
+✔ Test "Event creation and properties" passed after 0.028 seconds.
+✔ Test "Error descriptions" passed after 0.028 seconds.
+✔ Test "ID equality and hashing" passed after 0.028 seconds.
+✔ Test "Event.Options combinations" passed after 0.029 seconds.
+✔ Test "Interest OptionSet operations" passed after 0.034 seconds.
+✔ Test "server lifecycle: bind → listen → accept → close" passed after 0.031 seconds.
+✔ Test "accept returns a fresh descriptor — no ready+raw_accept pattern" passed after 0.031 seconds.
+✔ Test "client-style socket sequence: connect, send, recv, close" passed after 0.031 seconds.
+✔ Suite "Basic.Error Tests" passed after 0.057 seconds.
+✔ Test "path-based ops are first-class — no fd involved" passed after 0.031 seconds.
+✔ Test "Token creation and ID access" passed after 0.035 seconds.
+✔ Test "a lease of the pool is changed where it lies and goes back" with 7 test cases passed after 0.057 seconds.
+✔ Test "an event with no waiter is kept on its registration" passed after 0.017 seconds.
+✔ Test "a tick of a running state goes on" passed after 0.017 seconds.
+✔ Test "a tick after cleanup puts the executor at rest" passed after 0.017 seconds.
+✔ Test "full read lifecycle: open → read → close" passed after 0.031 seconds.
+✔ Test "ENOMEM yields before retry" passed after 0.017 seconds.
+✔ Test "a fatal poll error shuts the state down and puts the executor at rest" passed after 0.017 seconds.
+✔ Test "invalidDescriptor halts" passed after 0.017 seconds.
+✔ Test "notRegistered halts" passed after 0.017 seconds.
+✔ Test "Unknown platform code halts" passed after 0.017 seconds.
+✔ Test "Basic namespace exists" passed after 0.031 seconds.
+✔ Test "typed errors propagate through the capability surface" passed after 0.035 seconds.
+✔ Test "EAGAIN is classified as retry" passed after 0.021 seconds.
+✔ Test "consumer performs the basic fd byte-ops sequence" passed after 0.035 seconds.
+✔ Test "EINTR is classified as retry" passed after 0.018 seconds.
+✔ Suite Unit passed after 0.063 seconds.
+✔ Test "a tick goes on" passed after 0.016 seconds.
+✔ Test "tokens count up from one" passed after 0.016 seconds.
+✔ Test "close completes without error" passed after 0.040 seconds.
+✔ Test "IO is Sendable across task boundaries when capabilities are Sendable" passed after 0.041 seconds.
+✔ Test "IO.default() round-trips bytes through a pipe" passed after 0.063 seconds.
+✔ Test "drain gives back the matched interest when no sender waits" passed after 0.020 seconds.
+✔ Suite "Event Primitives" passed after 0.071 seconds.
+✔ Test "the actor runs on its executor and counts the jobs that hop to it" passed after 0.070 seconds.
+✔ Suite "Runner Tests" passed after 0.073 seconds.
+✔ Test "pipe read/write round-trip" passed after 0.048 seconds.
+✔ Suite Integration passed after 0.070 seconds.
+✔ Suite Integration passed after 0.070 seconds.
+✔ Suite Integration passed after 0.070 seconds.
+✔ Test "errors propagate from closure through witness to caller" passed after 0.050 seconds.
+✔ Suite "Kernel.Lease.Bytes Tests" passed after 0.074 seconds.
+✔ Test "IO.events witness carries a non-default unownedExecutor" passed after 0.042 seconds.
+✔ Test "read/write through pipe" passed after 0.051 seconds.
+✔ Suite Unit passed after 0.042 seconds.
+✔ Suite Unit passed after 0.042 seconds.
+✔ Test "two IO.events witnesses from the same Events share a reactor thread" passed after 0.042 seconds.
+✔ Suite Unit passed after 0.071 seconds.
+✔ Suite Integration passed after 0.071 seconds.
+✔ Suite "IO.Event.Primitives Tests" passed after 0.074 seconds.
+✔ Test "poll drops events for deregistered IDs" passed after 0.039 seconds.
+✔ Test "poll returns events for registered IDs" passed after 0.039 seconds.
+✔ Test "simulated shutdown rejects modify" passed after 0.039 seconds.
+✔ Test "deregister is idempotent" passed after 0.039 seconds.
+✔ Test "modify can remove interests" passed after 0.039 seconds.
+✔ Test "register creates valid ID and stores mapping" passed after 0.039 seconds.
+✔ Test "register with multiple interests stores all" passed after 0.039 seconds.
+✔ Test "modify on unregistered ID throws notRegistered" passed after 0.039 seconds.
+✔ Test "deregister removes registration" passed after 0.039 seconds.
+✔ Test "simulated shutdown rejects new registrations" passed after 0.039 seconds.
+✔ Test "deregister on never-registered ID succeeds" passed after 0.039 seconds.
+✔ Test "poll returns multiple events in order" passed after 0.039 seconds.
+✔ Test "close cleans up state" passed after 0.039 seconds.
+✔ Test "register generates unique IDs" passed after 0.039 seconds.
+✔ Suite Unit passed after 0.039 seconds.
+✔ Test "modify updates interest correctly" passed after 0.039 seconds.
+✔ Test "modify can add interests" passed after 0.039 seconds.
+✔ Test "wakeup causes poll to return immediately" passed after 0.038 seconds.
+✔ Suite Test passed after 0.074 seconds.
+✔ Suite Test passed after 0.075 seconds.
+✔ Suite Unit passed after 0.075 seconds.
+✔ Suite "Default Tests" passed after 0.076 seconds.
+✔ Suite Test passed after 0.075 seconds.
+✔ Suite Test passed after 0.050 seconds.
+✔ Suite Test passed after 0.050 seconds.
+✔ Suite Test passed after 0.079 seconds.
+✔ Suite Test passed after 0.079 seconds.
+✔ Test "concurrent blocking calls complete — proves dedicated threads" passed after 0.058 seconds.
+✔ Suite Test passed after 0.050 seconds.
+✔ Test "ops on a single .blocking() IO serialize on the actor" passed after 0.053 seconds.
+✔ Suite Server passed after 0.081 seconds.
+✔ Suite Socket passed after 0.081 seconds.
+✔ Suite "Kernel Tests" passed after 0.081 seconds.
+✔ Suite File passed after 0.081 seconds.
+✔ Test "IO instance is reusable across multiple calls" passed after 0.058 seconds.
+✔ Suite State passed after 0.055 seconds.
+✔ Suite Recovery passed after 0.056 seconds.
+✔ Suite "Basic Tests" passed after 0.083 seconds.
+✔ Test "ready fires on pre-filled pipe" passed after 0.059 seconds.
+✔ Test "deinit shuts down backend" passed after 0.045 seconds.
+✔ Suite BasicFD passed after 0.083 seconds.
+✔ Suite Test passed after 0.055 seconds.
+✔ Test "init with fake kernel boots executor" passed after 0.045 seconds.
+✔ Suite State passed after 0.055 seconds.
+✔ Test "pipe round-trip: write then read returns the bytes written" passed after 0.052 seconds.
+✔ Test "remove closes only the exact sender and preserves ordered survivors" passed after 0.032 seconds.
+✔ Suite Fake passed after 0.060 seconds.
+✔ Suite "Head Of Line" passed after 0.081 seconds.
+✔ Test "ready on a pipe write-end returns immediately when writable" passed after 0.054 seconds.
+✔ Suite Event passed after 0.084 seconds.
+✔ Test "rejected submission throws the kernel error" passed after 0.049 seconds.
+✔ Suite Unit passed after 0.051 seconds.
+✔ Suite Kernel passed after 0.087 seconds.
+✔ Test "many concurrent IOs with Task.sleep all progress" passed after 0.060 seconds.
+✔ Suite Test passed after 0.056 seconds.
+✔ Suite POSIX passed after 0.088 seconds.
+✔ Suite Senders passed after 0.059 seconds.
+✔ Test "two IOs on the same executor — both ops land on the SAME OS thread" passed after 0.061 seconds.
+✔ Suite Pending passed after 0.061 seconds.
+✔ Test "explicit repeated shutdown rejects register and wait" passed after 0.056 seconds.
+✔ Test "submit records in backend" passed after 0.050 seconds.
+✔ Test "error completion after cancel began throws cancelled" passed after 0.052 seconds.
+✔ Test "actor sharing IO's executor lands on the SAME OS thread as a probe IO" passed after 0.063 seconds.
+✔ Test "read survives Task.sleep — actor isolation pins to executor" passed after 0.064 seconds.
+✔ Test "arm failure propagates typed error and rolls back sender" passed after 0.060 seconds.
+✔ Test "await between I/O calls — actor isolation keeps ops on executor" passed after 0.069 seconds.
+✔ Test "fatal poll error: actor leaves running and register fails fast" passed after 0.060 seconds.
+✔ Suite "Zero Hop" passed after 0.089 seconds.
+✔ Test "a wait on a descriptor leaves no registration behind" passed after 0.060 seconds.
+✔ Test "fatal poll error: wait fails fast instead of hanging" passed after 0.060 seconds.
+✔ Suite "Mandatory Binding" passed after 0.089 seconds.
+✔ Suite "IO blocking run tests" passed after 0.091 seconds.
+✔ Test "a descriptor number that is used again waits on the new file" passed after 0.060 seconds.
+✔ Suite "IO.Blocking.Run Tests" passed after 0.092 seconds.
+✔ Test "two concurrent awaits on the same registration ID" passed after 0.060 seconds.
+✔ Test "ready is single-shot across calls" passed after 0.068 seconds.
+✔ Test "ready then write+read composes: explicit readiness before syscall" passed after 0.061 seconds.
+✔ Suite Integration passed after 0.091 seconds.
+✔ Test "two IOs on DIFFERENT executors land on DIFFERENT OS threads (control)" passed after 0.065 seconds.
+✔ Test "cancellation racing shutdown closes waiter and clears tables" passed after 0.060 seconds.
+✔ Suite "Shared Executor" passed after 0.090 seconds.
+✔ Test "sequential io.ready calls on the same fd" passed after 0.061 seconds.
+✔ Suite BindingTest passed after 0.091 seconds.
+✔ Suite "Concurrent Ready" passed after 0.065 seconds.
+✔ Suite Basic passed after 0.092 seconds.
+✔ Test "flush is called after submit" passed after 0.058 seconds.
+✔ Test "error CQE maps to Basic.Error" passed after 0.059 seconds.
+✔ Test "a full submission queue is flushed and the submission tried again" passed after 0.059 seconds.
+✔ Test "ID generation is monotonic" passed after 0.059 seconds.
+✔ Test "read returns only after original and cancel CQEs" passed after 0.074 seconds.
+✔ Suite Unit passed after 0.067 seconds.
+✔ Suite "Edge Case" passed after 0.096 seconds.
+✔ Suite Witness passed after 0.097 seconds.
+✔ Suite "Witness Tests" passed after 0.099 seconds.
+✔ Test "cancellation racing dispatch completes exactly once" passed after 0.065 seconds.
+✔ Test "an event that comes before the first wait is kept for it" passed after 0.066 seconds.
+✔ Test "a delivered event is kept for the wait that follows it" passed after 0.097 seconds.
+✔ Test "a registration waits until its descriptor is ready" passed after 0.097 seconds.
+✔ Test "a cancelled wait for another interest than read or write leaves no registration behind" passed after 0.097 seconds.
+✔ Suite "Kernel.Event.Actor.Waiting Tests" passed after 0.098 seconds.
+✔ Test "success completion after cancel began reaches the caller" passed after 0.060 seconds.
+✔ Suite "Edge Case" passed after 0.068 seconds.
+✔ Suite Test passed after 0.071 seconds.
+✔ Suite Actor passed after 0.075 seconds.
+✔ Suite Completion passed after 0.096 seconds.
+✔ Suite Kernel passed after 0.097 seconds.
+✔ Suite POSIX passed after 0.098 seconds.
+✔ Test "deregister ends a pending wait with deregistered" passed after 0.074 seconds.
+✔ Test "registering one descriptor twice gives two registrations" passed after 0.074 seconds.
+✔ Test "cancelled wait removes only its sender and preserves a same-interest survivor" passed after 0.085 seconds.
+✔ Test "two tasks wait on one registration with one system call and no duplicate" passed after 0.094 seconds.
+✔ Suite "Edge Case" passed after 0.098 seconds.
+benchmark event loop, write and read: 62820.959 ns per operation, median of 10 runs of 1000
+✔ Test "benchmark: a write and a read of one byte on the event loop" passed after 0.760 seconds.
+◇ Test "benchmark: 8 producers call the event loop's actor" started.
+✔ Test "a wait after the registration makes no driver call" passed after 1.303 seconds.
+◇ Test "an edge that comes before the wait is latched, once" started.
+✔ Test "an edge that comes before the wait is latched, once" passed after 0.041 seconds.
+✔ Suite Unit passed after 1.366 seconds.
+◇ Suite Integration started.
+◇ Test "one registration serves many reads of a pipe" started.
+✔ Test "one registration serves many reads of a pipe" passed after 0.001 seconds.
+◇ Test "a cancelled wait ends with cancelled and empties its slot" started.
+✔ Test "a cancelled wait ends with cancelled and empties its slot" passed after 0.001 seconds.
+◇ Test "deregister ends a waiter with deregistered" started.
+✔ Test "deregister ends a waiter with deregistered" passed after 0.010 seconds.
+◇ Test "shutdown ends a waiter with shutdown" started.
+✔ Test "shutdown ends a waiter with shutdown" passed after 0.001 seconds.
+✔ Suite Integration passed after 0.013 seconds.
+✔ Suite "Kernel.Event.Actor.Edge Tests" passed after 1.381 seconds.
+benchmark event loop executor, 8 producers: 13367.958375 ns per operation, median of 10 runs of 8000
+✔ Test "benchmark: 8 producers call the event loop's actor" passed after 1.109 seconds.
+✔ Suite Performance passed after 1.878 seconds.
+✔ Suite Test passed after 1.880 seconds.
+✔ Suite Actor passed after 1.884 seconds.
+✔ Suite Event passed after 1.905 seconds.
+✔ Suite Kernel passed after 1.906 seconds.
+✔ Suite POSIX passed after 1.907 seconds.
+✔ Test run with 116 tests in 99 suites passed after 1.908 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ISO started.
+◇ Suite "9945" started.
+◇ Suite Kernel started.
+◇ Suite Descriptor started.
+◇ Suite Streams started.
+◇ Test "pipes keep every law of a stream" started.
+◇ Test "the end of the loop ends a read that waits" started.
+◇ Test "a deadline ends a read that waits, and the reader is usable after it" started.
+◇ Test "a write to a pipe that nobody reads fails instead of ending the process" started.
+◇ Test "a descriptor is closed when close returns" started.
+◇ Test "many tasks that write to one full descriptor are all woken" started.
+◇ Test "a descriptor number that is used again gets its own events" started.
+✔ Test "a write to a pipe that nobody reads fails instead of ending the process" passed after 0.028 seconds.
+✔ Test "the end of the loop ends a read that waits" passed after 0.048 seconds.
+✔ Test "a deadline ends a read that waits, and the reader is usable after it" passed after 0.056 seconds.
+✔ Test "many tasks that write to one full descriptor are all woken" passed after 0.097 seconds.
+✔ Test "a descriptor is closed when close returns" passed after 0.234 seconds.
+✔ Test "a descriptor number that is used again gets its own events" passed after 0.650 seconds.
+✔ Test "pipes keep every law of a stream" passed after 1.119 seconds.
+✔ Suite Streams passed after 1.119 seconds.
+✔ Suite Descriptor passed after 1.119 seconds.
+✔ Suite Kernel passed after 1.119 seconds.
+✔ Suite "9945" passed after 1.119 seconds.
+✔ Suite ISO passed after 1.120 seconds.
+✔ Test run with 7 tests in 5 suites passed after 1.120 seconds.
