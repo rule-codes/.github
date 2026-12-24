@@ -1,0 +1,399 @@
+[4505 / 4678] POSIX Kernel Identity
+[4508 / 4678] ISO 9945 Kernel Lock-product
+[4509 / 4683] Apple Darwin Kernel
+[4513 / 4687]
+[4514 / 4687]
+[4522 / 4687] POSIX Kernel Socket
+[4523 / 4687] POSIX Kernel Socket-product
+[4531 / 4687] Apple Darwin Kernel-product
+[4531 / 4687] Apple Darwin Kernel
+[4533 / 4688] Apple Darwin Kernel System
+[4536 / 4692] Apple Darwin Kernel System
+[4538 / 4692] Apple Darwin Kernel System
+[4545 / 4693] Darwin Kernel
+[4548 / 4697] Darwin Kernel
+[4550 / 4697] Darwin Kernel
+[4561 / 4698] Darwin Kernel
+[4561 / 4698] Kernel
+[4565 / 4702] Kernel
+[4574 / 4705] Kernel Event
+[4578 / 4713] Synchronizer
+[4579 / 4713] Synchronizer
+[4580 / 4713] Kernel System
+[4593 / 4713] Kernel
+[4594 / 4714] Kernel Event
+[4595 / 4717] Synchronizer-product
+[4596 / 4717] Kernel System
+[4597 / 4717] Synchronizer-product
+[4602 / 4717] Kernel Event
+[4603 / 4717] Kernel Event
+[4610 / 4719] Kernel-product
+[4613 / 4727] Synchronizer
+[4615 / 4727] Synchronizer
+[4619 / 4727] Kernel Event
+[4621 / 4727] Kernel Completion
+[4622 / 4727] Kernel Thread
+[4631 / 4727] Kernel Completion
+[4635 / 4727] Kernel Completion
+[4637 / 4729]
+[4639 / 4733] Thread Lease
+[4640 / 4733] Thread Lease
+[4643 / 4737] Thread
+[4650 / 4737] Thread Lease
+[4651 / 4737] Thread
+[4652 / 4737] Thread
+[4654 / 4737] Thread
+[4662 / 4738]
+[4663 / 4738] Thread Event
+[4666 / 4742] Thread Event
+[4675 / 4742] Thread Event-product
+[4676 / 4743]
+[4676 / 4743] Thread Event Stream
+[4679 / 4747] Thread Event Stream
+[4680 / 4747] Thread Event
+[4688 / 4747] Thread Event Stream
+[4691 / 4748] Process
+[4696 / 4763]
+[4700 / 4763]
+[4702 / 4763]
+[4706 / 4763] Process
+[4707 / 4763] Process
+[4713 / 4764]
+[4715 / 4767] Process Interface
+[4716 / 4767] Process Interface
+[4717 / 4767] Process
+[4719 / 4767] Process Interface
+[4724 / 4767] Process Interface
+[4732 / 4768]
+[4734 / 4769] Process Benchmark
+[4737 / 4774]
+[4739 / 4774] Process Benchmark
+[4749 / 4779] Process Benchmark
+[4754 / 4780] Process Benchmark Tests-product
+[4757 / 4780] Process Tests-product
+[4758 / 4783] Process Benchmark Tests-product
+[4759 / 4783] Process Tests-product
+[4769 / 4783] Process Benchmark Tests-product
+[4771 / 4783] Process Benchmark Tests-product
+[4771 / 4783] AllIncludingTests
+[4773 / 4783] AllIncludingTests
+[4773 / 4783] Process Benchmark Tests-product
+[4774 / 4783] Process Benchmark Tests-product
+[4777 / 4783] Process Benchmark Tests-product
+[4777 / 4783] Process Tests-product
+[4779 / 4783] Process Tests-product
+[4781 / 4783] Process Tests-product
+Build complete! (260.52 sec)
+Test Suite 'All tests' started at 2026-12-24 17:33:11.651.
+Test Suite 'All tests' passed at 2026-12-24 17:33:11.653.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+Test Suite 'All tests' started at 2026-12-24 17:33:11.856.
+Test Suite 'All tests' passed at 2026-12-24 17:33:11.857.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite Process started.
+◇ Suite Process started.
+◇ Suite "Process.Spawn.running Tests" started.
+◇ Suite "Process.Usage.Total Tests" started.
+◇ Suite "Process.Spawn.Abandon Tests" started.
+◇ Suite "Process.Spawn.Configuration Tests" started.
+◇ Suite "Process.Spawn Tests" started.
+◇ Suite "Process.Spawn.Executable Tests" started.
+◇ Suite "Process.Usage Tests" started.
+◇ Suite "Process.Spawn.Environment Tests" started.
+◇ Suite "Process Tests" started.
+◇ Suite "Process.Program Tests" started.
+◇ Suite Spawn started.
+◇ Suite Handle started.
+◇ Suite Running started.
+◇ Suite Test started.
+◇ Suite "Edge Case" started.
+◇ Suite Group started.
+◇ Suite Test started.
+◇ Suite "Isolation Tests" started.
+◇ Suite Outputs started.
+◇ Suite Redirections started.
+◇ Suite Child started.
+◇ Suite Test started.
+◇ Test "the time limit ends the child by the caller's sequence, on the clock given" started.
+◇ Test "the scope reaps a child whose body never reads what it writes without end" started.
+◇ Suite IO started.
+◇ Test "stdout and stderr are read each on its own" started.
+◇ Test "cancellation in the middle ends and reaps the child" started.
+◇ Test "a child that ignores the first signal gets the next after its wait, on the clock given" started.
+◇ Test "bytes as stdin and a limit are refused" started.
+◇ Test "more than a pipe holds goes to stdin and comes back on stdout, and an early close ends the input" started.
+◇ Test "a signal reaches the running child, and nothing once it is reaped" started.
+◇ Test "a body that throws ends and reaps the child, and its error comes out" started.
+◇ Test "a sequence that the child outlives is closed by kill" started.
+◇ Test "a flushed write raises the bytes written to storage" started.
+◇ Test "many scopes leave no open descriptor and no thread behind" started.
+◇ Test "readings in the wrong order differ by nothing" started.
+◇ Test "a field that one reading lacks is absent from the difference" started.
+◇ Test "a grandchild in the child's own group ends with the scope" started.
+◇ Test "waiting raises the voluntary switches" started.
+◇ Suite Test started.
+◇ Test "the difference is taken field by field" started.
+◇ Test "changes apply to a whole environment" started.
+◇ Test "two readings never go down" started.
+◇ Test "is killed and reaped" started.
+◇ Test "many children start at once from several threads" started.
+◇ Test "the child joins the process group with the given id" started.
+◇ Test "another user is refused without privilege with the step's typed error" started.
+◇ Test "a background child runs below the default priority" started.
+◇ Test "a name is looked up in the PATH of the child's environment" started.
+➜ Test "the child has the stated supplementary groups, set before the user is given up" skipped.
+◇ Test "changes apply to the inherited environment" started.
+◇ Test "the child leads a new session" started.
+➜ Test "the child is the stated user" skipped.
+◇ Test "a quality of service cannot go with an identity" started.
+➜ Test "the working directory is entered as the child's user" skipped.
+◇ Test "a failed step leaves no child" started.
+➜ Test "the child is in the stated group" skipped.
+◇ Test "an argument that is not UTF-8 arrives unchanged" started.
+◇ Test "the first argument is apart from the executable" started.
+◇ Test "an environment value that is not UTF-8 arrives unchanged" started.
+◇ Test "holds memory, a thread and the standard descriptors" started.
+◇ Test "touching new memory raises the resident size" started.
+◇ Test "children that ended have their own total and peak" started.
+◇ Test "pressure is read with at least one resource, or not at all" started.
+◇ Test "a program is found on the path and its output is read as text" started.
+◇ Test "is the caller's own when none is given" started.
+◇ Test "a program that cannot be started ends with 127 and says why" started.
+◇ Suite Test started.
+◇ Suite Ending started.
+◇ Test "is written as name=value entries in name order" started.
+◇ Suite V3 started.
+◇ Test "Unresolvable bare name throws executableNotFound naming the program" started.
+◇ Test "Bare name spawns through the fast path and reports the child's exit code" started.
+◇ Test "Bare interpreter name resolves to a path containing a separator" started.
+◇ Test "directories(in:) splits on the platform separator and preserves empty entries" started.
+◇ Test "Value containing a separator is returned as-is" started.
+◇ Test "Bare name spawns through the capture path and stdout is drained" started.
+◇ Test "directories(in:) does not split on the other platform's separator" started.
+◇ Test "A backslash run immediately before an embedded quote is doubled-plus-one, then the quote is escaped" started.
+◇ Test "An empty argument is quoted so it still occupies its own argv slot" started.
+◇ Test "An argument containing a space is wrapped in quotes rather than naively space-joined" started.
+◇ Test "A backslash run not adjacent to a quote is left literal" started.
+◇ Test "The executable token itself is quoted when it contains a space, not just the arguments" started.
+◇ Test "An embedded double quote is escaped, not passed through raw" started.
+◇ Test "A simple token with no whitespace or quotes passes through unchanged" started.
+◇ Test "A trailing backslash run is doubled before the closing quote" started.
+◇ Test "an isolated low-level spawn inherits the same stdio as an unisolated one" started.
+◇ Test "one retained sentinel reaches an unisolated low-level child and not an isolated one with redirected stdio" started.
+◇ Test "a Process.Spawn child does not see the retained sentinel while stdio stays captured" started.
+◇ Test "Process.exit(_:) is reachable as a typed function value" started.
+◇ Test "an isolated low-level spawn keeps a closed stdin closed" started.
+◇ Test "more than a pipe holds arrives on both streams" started.
+◇ Test "cancellation returns though a grandchild outside the group holds the pipe" started.
+◇ Test "cancelling the async wait of a handle stops and reaps the child" started.
+◇ Test "inherited streams are not captured" started.
+◇ Test "many run at once" started.
+◇ Test "a timeout kills a child that ignores the terminate signal" started.
+◇ Test "both streams and the exit code arrive" started.
+◇ Test "cancellation kills a child that ignores the terminate signal after the grace period" started.
+◇ Test "a task that is already cancelled starts nothing" started.
+◇ Test "a timeout returns what was captured and does not throw" started.
+◇ Test "cancellation ends the whole group" started.
+◇ Test "a child that writes without end meets the limit" started.
+◇ Test "cancellation gives the child its grace period and waits for it" started.
+◇ Test "a case a stream cannot take is refused" started.
+◇ Test "more bytes than a pipe holds go in while as many come out" started.
+◇ Suite Test started.
+◇ Test "a file by path serves each stream in its mode" started.
+◇ Test "a stream that holds exactly the limit has not passed it" started.
+◇ Test "standard error joined to standard output keeps the order of writing" started.
+◇ Test "spawn takes every stream that needs no reader" started.
+◇ Test "a lent descriptor serves each stream and stays open" started.
+◇ Test "no descriptor is left open in the parent or the child" started.
+◇ Test "a child that stops reading early is no failure" started.
+◇ Test "the null device serves each stream" started.
+◇ Test "pwd with directory: '/tmp' → child cwd is /tmp" started.
+◇ Test "Spawning a non-existent executable surfaces a typed spawn error" started.
+◇ Test "spawn() rejects non-nil directory" started.
+◇ Test "sh -c 'echo err >&2' → captured stderr is 'err' with a newline" started.
+◇ Test "stdin: .pipe is rejected with streamPolicyUnsupported (v2)" started.
+◇ Test "Spawning /usr/bin/false returns exit code 1" started.
+◇ Test "sh -c '… stdout … stderr …' → both captured" started.
+◇ Test "spawn() rejects .pipe streams (run() is the v2 entry point)" started.
+◇ Test "Spawning /usr/bin/true returns exit code 0" started.
+◇ Test "Interior NUL in executable path is rejected at index 0" started.
+◇ Test "Spawning /usr/bin/env with explicit environment yields exit 0" started.
+◇ Test "echo hello → captured stdout is 'hello' with a newline" started.
+◇ Test "the async wait returns at once for a child that has already exited" started.
+◇ Test "the async wait returns the exit code of a child that exits later" started.
+✔ Test "bytes as stdin and a limit are refused" passed after 0.158 seconds.
+✔ Test "a flushed write raises the bytes written to storage" passed after 0.159 seconds.
+✔ Test "readings in the wrong order differ by nothing" passed after 0.159 seconds.
+✔ Test "a field that one reading lacks is absent from the difference" passed after 0.159 seconds.
+◇ Test "Running answered by a spawn gives what Process.Spawn.run gives" started.
+◇ Test "Running answered by a value starts no program and is handed the configuration" started.
+✔ Test "the difference is taken field by field" passed after 0.159 seconds.
+✔ Test "two readings never go down" passed after 0.159 seconds.
+✔ Test "waiting raises the voluntary switches" passed after 0.622 seconds.
+✔ Test "another user is refused without privilege with the step's typed error" passed after 0.622 seconds.
+✔ Test "the child joins the process group with the given id" passed after 0.622 seconds.
+✔ Test "changes apply to a whole environment" passed after 0.623 seconds.
+✔ Test "changes apply to the inherited environment" passed after 0.622 seconds.
+✔ Test "the child leads a new session" passed after 0.622 seconds.
+✔ Test "a quality of service cannot go with an identity" passed after 0.622 seconds.
+✔ Test "an argument that is not UTF-8 arrives unchanged" passed after 0.622 seconds.
+✔ Test "a background child runs below the default priority" passed after 0.623 seconds.
+✔ Test "the first argument is apart from the executable" passed after 0.622 seconds.
+✔ Test "holds memory, a thread and the standard descriptors" passed after 0.622 seconds.
+✔ Test "an environment value that is not UTF-8 arrives unchanged" passed after 0.623 seconds.
+✔ Test "a name is looked up in the PATH of the child's environment" passed after 0.623 seconds.
+✔ Test "pressure is read with at least one resource, or not at all" passed after 0.623 seconds.
+✔ Test "touching new memory raises the resident size" passed after 0.623 seconds.
+✔ Test "a program that cannot be started ends with 127 and says why" passed after 0.623 seconds.
+◇ Test "a child that cleans up on the terminate signal ends with its own exit code" started.
+◇ Test "a group of its own ends with the child, a grandchild that ignores the terminate signal included" started.
+◇ Test "the group of a spawned child is its own only when asked" started.
+◇ Test "a child that ignores the terminate signal is killed after the grace period" started.
+◇ Test "a child that ended in time is not expired, though a grandchild holds the pipe past the limit" started.
+◇ Test "no grace kills at once" started.
+◇ Test "128 KiB on both pipes does not deadlock" started.
+◇ Test "256 KiB stderr does not deadlock (v2 would hang)" started.
+◇ Test "timeout kills only the direct child, so a grandchild holding the pipe delays the return" started.
+◇ Test "timeout does not fire when child is fast" started.
+◇ Test "256 KiB stdout does not deadlock" started.
+◇ Test "partial capture survives the timeout kill" started.
+◇ Test "timeout fires: sleep 30 with 1s timeout → .signaled(SIGTERM)" started.
+◇ Test "timeout fires while pipes are armed" started.
+◇ Test "nil timeout preserves indefinite-wait behavior" started.
+✔ Test "a program is found on the path and its output is read as text" passed after 0.636 seconds.
+✔ Test "Process.exit(_:) is reachable as a typed function value" passed after 0.523 seconds.
+✔ Test "an isolated low-level spawn keeps a closed stdin closed" passed after 0.523 seconds.
+◇ Test "a stream that could not be drained kills the child and keeps the first failure" started.
+✔ Suite "Process.Usage.Total Tests" passed after 0.839 seconds.
+✔ Test "Running answered by a value starts no program and is handed the configuration" passed after 0.687 seconds.
+✔ Test "many children start at once from several threads" passed after 0.846 seconds.
+✔ Suite "Process.Program Tests" passed after 0.848 seconds.
+✔ Test "an isolated low-level spawn inherits the same stdio as an unisolated one" passed after 2.383 seconds.
+hello
+✔ Test "a failed step leaves no child" passed after 4.799 seconds.
+✔ Test "children that ended have their own total and peak" passed after 4.799 seconds.
+✔ Suite Test passed after 4.801 seconds.
+✔ Test "a stream that could not be drained kills the child and keeps the first failure" passed after 4.085 seconds.
+✔ Test "is killed and reaped" passed after 4.801 seconds.
+✔ Test "is the caller's own when none is given" passed after 4.801 seconds.
+✔ Suite "Process Tests" passed after 4.803 seconds.
+✔ Test "is written as name=value entries in name order" passed after 4.802 seconds.
+✔ Test "Unresolvable bare name throws executableNotFound naming the program" passed after 4.691 seconds.
+✔ Test "Bare name spawns through the fast path and reports the child's exit code" passed after 4.691 seconds.
+✔ Test "Bare interpreter name resolves to a path containing a separator" passed after 4.691 seconds.
+✔ Test "directories(in:) splits on the platform separator and preserves empty entries" passed after 4.692 seconds.
+✔ Test "Value containing a separator is returned as-is" passed after 4.692 seconds.
+✔ Test "Bare name spawns through the capture path and stdout is drained" passed after 4.692 seconds.
+✔ Test "directories(in:) does not split on the other platform's separator" passed after 4.679 seconds.
+✔ Suite "Process.Spawn.Configuration Tests" passed after 4.806 seconds.
+✔ Test "A backslash run immediately before an embedded quote is doubled-plus-one, then the quote is escaped" passed after 4.654 seconds.
+✔ Test "An empty argument is quoted so it still occupies its own argv slot" passed after 4.654 seconds.
+✔ Test "An argument containing a space is wrapped in quotes rather than naively space-joined" passed after 4.654 seconds.
+✔ Test "A backslash run not adjacent to a quote is left literal" passed after 4.654 seconds.
+✔ Test "The executable token itself is quoted when it contains a space, not just the arguments" passed after 4.654 seconds.
+✔ Test "An embedded double quote is escaped, not passed through raw" passed after 4.654 seconds.
+✔ Test "A simple token with no whitespace or quotes passes through unchanged" passed after 4.654 seconds.
+✔ Suite "Process.Usage Tests" passed after 4.806 seconds.
+✔ Test "A trailing backslash run is doubled before the closing quote" passed after 4.654 seconds.
+✔ Test "a Process.Spawn child does not see the retained sentinel while stdio stays captured" passed after 4.654 seconds.
+✔ Test "one retained sentinel reaches an unisolated low-level child and not an isolated one with redirected stdio" passed after 4.654 seconds.
+✔ Test "a case a stream cannot take is refused" passed after 4.654 seconds.
+✔ Suite Test passed after 4.654 seconds.
+✔ Test "pwd with directory: '/tmp' → child cwd is /tmp" passed after 4.654 seconds.
+✔ Test "Spawning a non-existent executable surfaces a typed spawn error" passed after 4.654 seconds.
+✔ Test "spawn() rejects non-nil directory" passed after 4.654 seconds.
+✔ Test "sh -c 'echo err >&2' → captured stderr is 'err' with a newline" passed after 4.654 seconds.
+✔ Test "stdin: .pipe is rejected with streamPolicyUnsupported (v2)" passed after 4.654 seconds.
+✔ Test "Spawning /usr/bin/false returns exit code 1" passed after 4.654 seconds.
+✔ Test "sh -c '… stdout … stderr …' → both captured" passed after 4.654 seconds.
+✔ Test "spawn() rejects .pipe streams (run() is the v2 entry point)" passed after 4.654 seconds.
+✔ Test "Spawning /usr/bin/true returns exit code 0" passed after 4.654 seconds.
+✔ Test "Interior NUL in executable path is rejected at index 0" passed after 4.654 seconds.
+✔ Test "Spawning /usr/bin/env with explicit environment yields exit 0" passed after 4.653 seconds.
+✔ Test "echo hello → captured stdout is 'hello' with a newline" passed after 4.656 seconds.
+✔ Test "Running answered by a spawn gives what Process.Spawn.run gives" passed after 4.650 seconds.
+✔ Suite "Process.Spawn.Abandon Tests" passed after 4.811 seconds.
+✔ Test "a group of its own ends with the child, a grandchild that ignores the terminate signal included" passed after 4.182 seconds.
+✔ Test "a child that cleans up on the terminate signal ends with its own exit code" passed after 4.182 seconds.
+✔ Test "the group of a spawned child is its own only when asked" passed after 4.182 seconds.
+✔ Suite "Process.Spawn.Environment Tests" passed after 4.811 seconds.
+✔ Test "no grace kills at once" passed after 4.182 seconds.
+✔ Suite Ending passed after 4.809 seconds.
+✔ Test "128 KiB on both pipes does not deadlock" passed after 4.176 seconds.
+✔ Test "256 KiB stderr does not deadlock (v2 would hang)" passed after 4.176 seconds.
+✔ Test "a child that ignores the terminate signal is killed after the grace period" passed after 4.185 seconds.
+✔ Test "timeout does not fire when child is fast" passed after 4.176 seconds.
+✔ Test "256 KiB stdout does not deadlock" passed after 4.176 seconds.
+✔ Test "a child that ended in time is not expired, though a grandchild holds the pipe past the limit" passed after 4.185 seconds.
+✔ Test "timeout fires: sleep 30 with 1s timeout → .signaled(SIGTERM)" passed after 4.176 seconds.
+✔ Test "timeout kills only the direct child, so a grandchild holding the pipe delays the return" passed after 4.176 seconds.
+✔ Test "nil timeout preserves indefinite-wait behavior" passed after 4.176 seconds.
+✔ Suite Test passed after 4.814 seconds.
+✔ Suite "Edge Case" passed after 4.814 seconds.
+✔ Suite "Isolation Tests" passed after 4.816 seconds.
+✔ Suite Child passed after 4.817 seconds.
+✔ Suite Test passed after 4.818 seconds.
+✔ Suite "Process.Spawn.Executable Tests" passed after 4.819 seconds.
+✔ Suite "Process.Spawn Tests" passed after 4.819 seconds.
+✔ Suite Test passed after 4.817 seconds.
+✔ Suite Running passed after 4.819 seconds.
+✔ Suite Group passed after 4.819 seconds.
+✔ Suite Process passed after 4.820 seconds.
+✔ Test "inherited streams are not captured" passed after 5.173 seconds.
+✔ Test "the async wait returns the exit code of a child that exits later" passed after 5.169 seconds.
+✔ Test "both streams and the exit code arrive" passed after 5.173 seconds.
+✔ Test "a stream that holds exactly the limit has not passed it" passed after 5.173 seconds.
+✔ Test "a sequence that the child outlives is closed by kill" passed after 5.391 seconds.
+✔ Test "the async wait returns at once for a child that has already exited" passed after 5.329 seconds.
+✔ Test "many run at once" passed after 5.531 seconds.
+✔ Suite IO passed after 5.683 seconds.
+✔ Test "stdout and stderr are read each on its own" passed after 5.683 seconds.
+✔ Suite Handle passed after 5.683 seconds.
+✔ Test "cancellation returns though a grandchild outside the group holds the pipe" passed after 5.532 seconds.
+✔ Test "spawn takes every stream that needs no reader" passed after 5.531 seconds.
+✔ Test "timeout fires while pipes are armed" passed after 5.046 seconds.
+✔ Test "a child that stops reading early is no failure" passed after 5.533 seconds.
+✔ Test "cancelling the async wait of a handle stops and reaps the child" passed after 5.534 seconds.
+✔ Test "a signal reaches the running child, and nothing once it is reaped" passed after 5.710 seconds.
+✔ Test "the scope reaps a child whose body never reads what it writes without end" passed after 5.710 seconds.
+✔ Test "a body that throws ends and reaps the child, and its error comes out" passed after 5.710 seconds.
+✔ Test "cancellation in the middle ends and reaps the child" passed after 5.712 seconds.
+✔ Test "the time limit ends the child by the caller's sequence, on the clock given" passed after 5.712 seconds.
+✔ Test "a timeout returns what was captured and does not throw" passed after 5.573 seconds.
+✔ Test "a lent descriptor serves each stream and stays open" passed after 5.593 seconds.
+✔ Test "a grandchild in the child's own group ends with the scope" passed after 5.745 seconds.
+✔ Test "a child that ignores the first signal gets the next after its wait, on the clock given" passed after 5.773 seconds.
+✔ Test "partial capture survives the timeout kill" passed after 5.141 seconds.
+✔ Test "the null device serves each stream" passed after 5.625 seconds.
+✔ Suite V3 passed after 5.776 seconds.
+✔ Suite Test passed after 5.778 seconds.
+✔ Test "standard error joined to standard output keeps the order of writing" passed after 5.626 seconds.
+✔ Test "a task that is already cancelled starts nothing" passed after 5.667 seconds.
+✔ Test "cancellation kills a child that ignores the terminate signal after the grace period" passed after 5.684 seconds.
+✔ Test "a file by path serves each stream in its mode" passed after 5.683 seconds.
+✔ Test "more than a pipe holds arrives on both streams" passed after 5.685 seconds.
+✔ Test "a timeout kills a child that ignores the terminate signal" passed after 5.891 seconds.
+✔ Test "a child that writes without end meets the limit" passed after 5.891 seconds.
+✔ Test "more than a pipe holds goes to stdin and comes back on stdout, and an early close ends the input" passed after 6.044 seconds.
+✔ Test "more bytes than a pipe holds go in while as many come out" passed after 6.267 seconds.
+✔ Test "cancellation gives the child its grace period and waits for it" passed after 6.331 seconds.
+✔ Test "many scopes leave no open descriptor and no thread behind" passed after 6.856 seconds.
+✔ Suite "Process.Spawn.running Tests" passed after 6.857 seconds.
+✔ Test "cancellation ends the whole group" passed after 6.808 seconds.
+✔ Suite Outputs passed after 6.960 seconds.
+✔ Test "no descriptor is left open in the parent or the child" passed after 9.068 seconds.
+✔ Suite Redirections passed after 9.221 seconds.
+✔ Suite Spawn passed after 9.221 seconds.
+✔ Suite Process passed after 9.222 seconds.
+✔ Test run with 119 tests in 30 suites passed after 9.222 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Benchmark.Probe where Observation == Process.Usage.Total Tests" started.
+◇ Test "each measurement holds the user time of its batch" started.
+✔ Test "each measurement holds the user time of its batch" passed after 0.021 seconds.
+✔ Suite "Benchmark.Probe where Observation == Process.Usage.Total Tests" passed after 0.021 seconds.
+✔ Test run with 1 test in 1 suite passed after 0.022 seconds.
