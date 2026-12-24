@@ -84,6 +84,11 @@ jobs:
     if: needs.due.outputs.due == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    permissions:
+      contents: read
+      actions: read
+      # census post asks GitHub for the run's identity token, which rule.codes checks.
+      id-token: write
     strategy:
       fail-fast: false
       matrix:

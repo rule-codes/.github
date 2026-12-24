@@ -31,6 +31,8 @@ on:
 permissions:
   contents: write
   actions: read
+  # The sweep it calls asks GitHub for the run's identity token, which rule.codes checks.
+  id-token: write
 
 jobs:
   start:

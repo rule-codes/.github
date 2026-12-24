@@ -403,6 +403,8 @@ jobs:
       contents: write
       # census record reads the times of the run's jobs.
       actions: read
+      # census post asks GitHub for the run's identity token, which rule.codes checks.
+      id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Take rule
