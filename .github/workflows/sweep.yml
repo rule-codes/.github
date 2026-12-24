@@ -162,11 +162,12 @@ jobs:
         # records the results is the one the job take checked them against, and the job tool builds this rule.
         # A head asked for (--at) takes the place of the pushed one: census keeps its results as the fork's baseline
         # (rule-codes/.github#228). Such a run is a probe of the repositories in `only`, so it needs that list.
-        # On macOS rule is the newest commit whose macOS build its release holds, so that no sweep builds it there.
+        # rule is the newest commit whose build for this system its release holds, so that no sweep builds it; one that
+        # `at` names is built.
         run: |
           pin=rule
-          if [ "${{ inputs.os }}" = macos ]; then
-            commits="$(curl -sSfL --retry 5 --retry-all-errors https://github.com/rule-codes/rule/releases/download/build/rule-macos-arm64.commits)"
+          if [[ " $AT" != *" rule@"* ]]; then
+            commits="$(curl -sSfL --retry 5 --retry-all-errors "https://github.com/rule-codes/rule/releases/download/build/rule-${{ inputs.os == 'linux' && 'linux-x86_64' || 'macos-arm64' }}.commits")"
             pin="rule=${commits%%$'\n'*}"
           fi
           tool/rule codes sweep heads --forks --into work/heads.json --at "$AT" --only "$ONLY" --output --pin census --pin "$pin"
@@ -356,10 +357,10 @@ jobs:
         uses: rule-codes/.github/.github/actions/rule@main
         with:
           into: ""
-      # On macOS the release's own build is of the pinned commit, unless a newer one was published since.
+      # The release's own build is of the pinned commit, unless a newer one was published since.
       - name: Use the build of that head
         id: same
-        if: steps.kept.outputs.cache-hit != 'true' && inputs.os != 'linux'
+        if: steps.kept.outputs.cache-hit != 'true'
         run: |
           if [[ "$(rule version)" == "rule ${{ needs.heads.outputs.rule }}"* ]]; then
             mkdir -p out && cp "$(command -v rule)" out/rule && echo "taken=true" >> "$GITHUB_OUTPUT"
