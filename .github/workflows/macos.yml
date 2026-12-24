@@ -16,8 +16,9 @@ name: macos
 #                  with `--enable-all-traits` unless those arguments already name traits; `--repeat N` among
 #                  them runs the built tests N times in all and counts each test that failed
 #   rule-source    `rule codes ci -- source`, strict, on `only` (owner/repo[@ref]), with the last build of rule-codes/rule's main
-#   fork-surface   `rule codes fork surface` on the forks in `only` (owner/repo[@ref] ...), each given `rule codes lint
-#                  --fix` first; nothing is pushed
+#   fork-surface   `rule codes fork surface` on the forks in `only` (owner/repo[@ref] ...), each at the commit as pushed;
+#                  its exit status is the run's. `rule codes lint --fix` then runs on a copy of each, with a line of its
+#                  own in the summary; nothing is pushed
 
 on:
   workflow_dispatch:
