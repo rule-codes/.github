@@ -24,6 +24,11 @@ name: Swift CI (reusable)
 #   windows           true: adds the leg "Build · Windows": the package built and tested on windows-2022 with
 #                     `rule codes test` (the image that the Windows sweep uses, for the same reason: see
 #                     sweep-daily.yml). Default false.
+#   thread-sanitizer  true: adds the leg "Test · thread sanitizer": the package's tests, and those under Tests/, built
+#                     and run on Linux with --sanitize=thread and every trait on, in debug. Every report of the sanitizer
+#                     fails the leg. A report that is wrong is named with its reason in
+#                     Tests/Fixtures/ThreadSanitizer.supp, the sanitizer's suppression file, which the leg takes when
+#                     the repository has it. Default false.
 #   fuzz              true: adds the legs of fuzz.yml: the fuzz targets of Tests/Fuzz, built with the address
 #                     sanitizer and libFuzzer and run for one hour in all, their corpus kept between runs. A crash
 #                     or a hang fails the run with its input. Default false.
@@ -62,6 +67,9 @@ on:
         type: boolean
         default: false
       fuzz:
+        type: boolean
+        default: false
+      thread-sanitizer:
         type: boolean
         default: false
       private:
@@ -154,6 +162,38 @@ jobs:
             -e POSTGRES_TLS_CA -v "$RUNNER_TEMP/tls:$RUNNER_TEMP/tls:ro" \
             mirror.gcr.io/library/swift:6.4 \
             bash -c 'export PATH=/rule:$PATH && rule codes libraries && rule codes test'
+
+  thread-sanitizer:
+    name: Test · thread sanitizer
+    if: ${{ (!github.event.repository.private || inputs.private) && inputs.thread-sanitizer }}
+    runs-on: ubuntu-latest
+    container: mirror.gcr.io/library/swift:6.4
+    timeout-minutes: ${{ inputs.private && 60 || 40 }}
+    env:
+      MACOS_READ_RULE_CODES: ${{ secrets.read-rule-codes }}
+      MACOS_READ_RULE_WORKS: ${{ secrets.read-rule-works }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # A committed Package.resolved holds the pins of the last release; a run on main is at the newest heads.
+      - name: Take the newest heads
+        if: inputs.private
+        shell: bash
+        run: rm -f Package.resolved
+      - uses: rule-codes/.github/.github/actions/install-system-deps@1d165acae2f828f8cd46d6e5be14f56671b9826f
+      # A report ends its test process with status 66, so swift test fails.
+      #
+      # With the sanitizer the compiler refuses correct code as "lifetime-dependent value escapes its scope"
+      # (rule-codes/toolchain-issues#110), so this build leaves that one diagnostic pass out; the leg
+      # "Build · Linux" runs it on the same code.
+      - name: Test under the thread sanitizer
+        shell: bash
+        run: |
+          suppressions=Tests/Fixtures/ThreadSanitizer.supp
+          if [ -f "$suppressions" ]; then export TSAN_OPTIONS="suppressions=$PWD/$suppressions"; fi
+          flags=(--sanitize=thread --enable-all-traits
+            -Xswiftc -Xllvm -Xswiftc -sil-disable-pass=lifetime-dependence-diagnostics)
+          swift test "${flags[@]}"
+          if [ -f Tests/Package.swift ]; then swift test --package-path Tests "${flags[@]}"; fi
 
   extra:
     name: Extra · ${{ inputs.extra-name }}
