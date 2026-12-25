@@ -8,7 +8,7 @@ name: sweep
 #
 # The jobs: `heads` reads every head once; `tool` also names the image and compiler; `plan` leaves out what a stored result answers and plans the parts; `tool` builds rule; `part` builds and tests one
 # part at exactly those heads; `lint` lints one shard; `checks` runs the allocation count and the repository rules
-# of one shard, and reads which public names no dependent uses (`unused`) and posts them to rule.codes; `reports` reads the interface, coverage and conformances of one shard and checks each README against that interface, counts the tests of the packages in scope of rule-codes/Issues#270, and posts them to rule.codes; `readmes` commits each README that the generator writes differently now to its repository's main;
+# of one shard, and reads which public names no dependent uses (`unused`) and posts them to rule.codes; `reports` reads the interface, coverage, laws and conformances of one shard and checks each README against that interface, counts the tests of the packages in scope of rule-codes/Issues#270, and posts them to rule.codes; `readmes` commits each README that the generator writes differently now to its repository's main;
 # `settings` reads the description and ci.yml of the repositories of one slice; `hidden` counts the hidden dependencies of one shard on Linux, and its hops on the same build; `expectations` names the tests that the commits since the last Linux sweep loosened; `record` writes the record to the branch `sweeps` and posts it to rule.codes. `control` comes before every job that measures: a package that must fail is measured first, and `alarm` opens or closes the issue of a check that did not measure. A check that builds nothing (validate, lint, interface, coverage, conformances, readme, hops, hidden) is judged the same way, the lint in `lint-control` after its tools; one that does not fail as it must leaves its results out of the run. The callers (sweep-linux.yml, sweep-macos.yml) hold the triggers and the one-at-a-time group.
 # Each step is one command of `rule codes sweep` (fetch, graph, choose, plan, part, lint, checks, reports) or of census (settings among them).
 #
@@ -53,7 +53,7 @@ on:
         type: boolean
         default: false
       reports:
-        description: Read each repository's interface, coverage and conformances, in the shards of the checks (Linux only).
+        description: Read each repository's interface, coverage, laws and conformances, in the shards of the checks (Linux only).
         type: boolean
         default: false
       settings:
@@ -552,7 +552,7 @@ jobs:
             chmod +x out/census
             tool/rule codes sweep fixture --check reports --into reports
             tool/rule codes sweep reports 1 --work reports --rule "$PWD/tool/rule" --census "$PWD/out/census" --run "$RUN" --deadline 3600 --container "$SWIFT_IMAGE" --seccomp .github/docker/seccomp.json || true
-            for check in interface readme coverage conformances; do judge "$check" reports; done
+            for check in interface readme coverage laws conformances; do judge "$check" reports; done
           fi
           # One package and one run for both counts, as the job hidden counts them.
           if [ "$HIDDEN" = true ]; then
@@ -910,8 +910,8 @@ jobs:
         with:
           name: census-reports
           path: out
-      # census interface, rule codes readme --check against that interface, rule codes coverage and rule codes
-      # conformances, each repository at the sweep's head, in
+      # census interface, rule codes readme --check against that interface, rule codes coverage, rule codes laws on the
+      # record coverage made, and rule codes conformances, each repository at the sweep's head, in
       # the image the parts test in (rule-codes/Issues#134), with their seccomp profile, so that coverage counts what
       # the io_uring tests run. --tests names the four trial packages of rule-codes/Issues#270: their tests and those of
       # the packages below them are counted on the build coverage made. A failed count or post turns nothing red.
@@ -931,7 +931,7 @@ jobs:
           POSTGRES_PASSWORD: swift
           POSTGRES_DB: swift_postgresql_test
         run: tool/rule codes sweep database --image mirror.gcr.io/library/postgres:18
-      - name: Read the interface, coverage and conformances
+      - name: Read the interface, coverage, laws and conformances
         id: read
         env:
           POSTGRES_HOST: localhost
@@ -950,7 +950,7 @@ jobs:
         env:
           UNMEASURED: ${{ needs.control.outputs.unmeasured }}
         run: |
-          for check in interface readme coverage conformances; do
+          for check in interface readme coverage laws conformances; do
             case "$UNMEASURED" in *" $check "*) rm -rf "work/reports/$check" work/"$check"-*.jsonl ;; esac
           done
           case "$UNMEASURED" in *" readme "*) rm -rf work/readmes ;; esac
@@ -982,6 +982,7 @@ jobs:
           path: |
             work/interface-*.jsonl
             work/coverage-*.jsonl
+            work/laws-*.jsonl
             work/conformances-*.jsonl
           if-no-files-found: ignore
       # The README lines go to the job readmes, which hands them to the record.
