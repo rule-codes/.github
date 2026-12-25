@@ -24,6 +24,9 @@ name: Swift CI (reusable)
 #   windows           true: adds the leg "Build · Windows": the package built and tested on windows-2022 with
 #                     `rule codes test` (the image that the Windows sweep uses, for the same reason: see
 #                     sweep-daily.yml). Default false.
+#   fuzz              true: adds the legs of fuzz.yml: the fuzz targets of Tests/Fuzz, built with the address
+#                     sanitizer and libFuzzer and run for one hour in all, their corpus kept between runs. A crash
+#                     or a hang fails the run with its input. Default false.
 #   private           true: a private repository opts in to this run. Without it every leg skips a private
 #                     repository, whose runs use its account's Actions minutes. Such a repository runs one leg
 #                     fewer: with service-image, "Service" runs the same tests, so the standard leg is left out.
@@ -56,6 +59,9 @@ on:
         type: string
         default: extra
       windows:
+        type: boolean
+        default: false
+      fuzz:
         type: boolean
         default: false
       private:
@@ -170,6 +176,12 @@ jobs:
         env:
           COMMAND: ${{ inputs.extra-command }}
         run: eval "$COMMAND"
+
+  fuzz:
+    name: Fuzz
+    # A private repository's runs use its account's Actions minutes, and an hour of fuzzing is not asked of it.
+    if: ${{ !github.event.repository.private && inputs.fuzz }}
+    uses: ./.github/workflows/fuzz.yml
 
   windows:
     name: Build · Windows

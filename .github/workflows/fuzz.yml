@@ -1,0 +1,128 @@
+name: Fuzz (reusable)
+
+# Builds and runs a repository's fuzz targets on Linux, with the address sanitizer and libFuzzer. swift-ci.yml calls
+# it on each push for a repository whose ci.yml passes `fuzz: true`; a repository calls it from a workflow of its own
+# for a long run (workflow_dispatch).
+#
+# A repository holds its targets in Tests/Fuzz, a package of its own, so that no user of the repository resolves or
+# builds them:
+#
+#   Tests/Fuzz/Package.swift       depends on the repository by path ("../..") with the traits it fuzzes; one
+#                                  executable target per reader, each with
+#                                  swiftSettings: [.unsafeFlags(["-parse-as-library"])]
+#                                  linkerSettings: [.unsafeFlags(["-sanitize=fuzzer"])]
+#   Tests/Fuzz/Sources/<target>/   a function `@c(LLVMFuzzerTestOneInput) public func fuzz(_: UnsafePointer<UInt8>?,
+#                                  _: Int) -> CInt` that reads the bytes and traps on a broken promise
+#   Tests/Fuzz/Fixtures/<target>/  the inputs a run starts from (may be absent)
+#
+# Every directory under Tests/Fuzz/Sources is run; code the targets share goes beside it, not under it. The inputs a
+# run found are kept in the Actions cache for the next one. A crash, a hang (one input that takes over 25 seconds) or
+# an input that needs over 2 GB fails the run, which prints that input and keeps it as an artifact. A run of a public
+# repository is public, and so is that input: repair the fault, and add the input to the tests as a regression test.
+
+on:
+  workflow_call:
+    inputs:
+      # The time of one run of a push, in seconds, shared by the targets.
+      seconds:
+        type: number
+        default: 3600
+      # Above 0: a long run instead, this many processor-hours for each target, in parts of at most 4 hours.
+      processor-hours:
+        type: number
+        default: 0
+
+permissions:
+  contents: read
+
+jobs:
+  targets:
+    name: Fuzz targets
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.list.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: list
+        name: List the targets and share the time
+        shell: bash
+        env:
+          SECONDS_IN_ALL: ${{ inputs.seconds }}
+          PROCESSOR_HOURS: ${{ inputs.processor-hours }}
+        run: |
+          # A public repository's standard Linux runner has 4 processors, and a job runs one fuzzer on each.
+          names=$(cd Tests/Fuzz/Sources && ls | jq -R . | jq -sc .)
+          matrix=$(jq -nc --argjson names "$names" --argjson seconds "$SECONDS_IN_ALL" --argjson hours "$PROCESSOR_HOURS" '
+            if $hours > 0 then
+              (($hours / 16) | ceil) as $parts
+              | {include: [$names[] as $target | range($parts)
+                  | {target: $target, part: (. + 1), seconds: (($hours * 900 / $parts) | ceil)}]}
+            else
+              {include: [$names[] | {target: ., part: 1, seconds: (($seconds / ($names | length)) | floor)}]}
+            end')
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+
+  run:
+    name: ${{ matrix.target }} · ${{ matrix.part }}
+    needs: targets
+    runs-on: ubuntu-latest
+    container: mirror.gcr.io/library/swift:6.4
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.targets.outputs.matrix) }}
+    env:
+      TARGET: ${{ matrix.target }}
+      SECONDS_OF_PART: ${{ matrix.seconds }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: rule-codes/.github/.github/actions/install-system-deps@1d165acae2f828f8cd46d6e5be14f56671b9826f
+      - name: Take the corpus
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: corpus
+          key: fuzz-${{ matrix.target }}-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.part }}
+          restore-keys: fuzz-${{ matrix.target }}-
+      # The address sanitizer and the coverage that libFuzzer follows go to every module; libFuzzer itself is linked
+      # by each target alone, since `--sanitize=fuzzer` would link it into the macro plugins too.
+      - name: Build
+        shell: bash
+        run: |
+          swift build --package-path Tests/Fuzz -c release --product "$TARGET" --sanitize=address \
+            -Xswiftc -sanitize-coverage=edge,inline-8bit-counters,pc-table,trace-cmp,indirect-calls
+      - name: Fuzz
+        shell: bash
+        run: |
+          # libFuzzer starts its processes through sh without quoting, so no path here holds a space.
+          mkdir -p corpus seeds failures
+          cp "$(swift build --package-path Tests/Fuzz -c release --sanitize=address --show-bin-path)/$TARGET" fuzzer
+          if [ -d "Tests/Fuzz/Fixtures/$TARGET" ]; then cp -R "Tests/Fuzz/Fixtures/$TARGET/." seeds; fi
+          status=0
+          ./fuzzer -fork="$(nproc)" -max_total_time="$SECONDS_OF_PART" -timeout=25 -rss_limit_mb=2048 \
+            -max_len=16384 -ignore_timeouts=0 -ignore_ooms=0 -artifact_prefix=failures/ \
+            corpus seeds || status=$?
+          echo "$TARGET, part ${{ matrix.part }}: $(( SECONDS_OF_PART * $(nproc) )) processor-seconds, $(ls corpus | wc -l) inputs" \
+            | tee -a "$GITHUB_STEP_SUMMARY"
+          for input in failures/*; do
+            [ -e "$input" ] || continue
+            echo "::error::$TARGET: ${input#failures/} (base64: $(head -c 4096 "$input" | base64 -w0))"
+            status=1
+          done
+          # The smallest set of inputs that covers what these cover.
+          mkdir smallest
+          if ./fuzzer -merge=1 -max_len=16384 smallest corpus seeds; then rm -rf corpus && mv smallest corpus; fi
+          exit $status
+      - name: Keep the corpus
+        if: always() && hashFiles('corpus/**') != ''
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: corpus
+          key: fuzz-${{ matrix.target }}-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.part }}
+      - name: Keep the failing inputs
+        if: failure()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: fuzz-failures-${{ matrix.target }}-${{ matrix.part }}
+          path: failures
+          if-no-files-found: ignore
