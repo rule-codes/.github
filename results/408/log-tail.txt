@@ -1,0 +1,215 @@
+rule-codes/either 0818555
+$ swift package update
+Fetching https://github.com/rule-codes/conformance
+[1/89] Fetching conformance
+Fetched https://github.com/rule-codes/conformance (0.69s)
+Creating working copy for https://github.com/rule-codes/conformance
+Working copy of https://github.com/rule-codes/conformance resolved at main (a81c508)
+$ env -u MACOS_READ_RULE_CODES -u MACOS_READ_RULE_WORKS swift test --enable-all-traits
+Building for debugging...
+[Computing dependencies]
+[Constructing description]
+[Pre-planning 1 / 189]
+[Planning deferred tasks]
+[23 / 82] Either Tests-product
+[39 / 82] Conformance
+[41 / 82]
+[43 / 84] Either
+[45 / 92]
+[49 / 92] Conformance
+[61 / 92] Conformance
+[62 / 92] Conformance-product
+[65 / 92]
+[70 / 95] Conformance
+[71 / 95] Either Test Support
+[85 / 96] Either Tests-product
+[91 / 116]
+[92 / 116]
+[94 / 116]
+[97 / 116]
+[99 / 116]
+[100 / 116]
+[101 / 116]
+[102 / 116]
+[105 / 116] Either Tests-product
+[110 / 116] Either Tests-product
+[112 / 116] Either Tests-product
+[114 / 116] Either Tests-product
+Build complete! (22.62 sec)
+Test Suite 'All tests' started at 2026-12-25 21:25:45.157.
+Test Suite 'All tests' passed at 2026-12-25 21:25:45.159.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Either Tests" started.
+◇ Test "Comparable orders payloads within matching cases" started.
+◇ Test "flatMap(right:) chains right value through transform" started.
+◇ Test "left case stores its payload" started.
+◇ Test "Hashable equal values produce equal hashes (left)" started.
+◇ Test "Either is BitwiseCopyable when both arms are BitwiseCopyable" started.
+◇ Test "map(left:) transforms left case" started.
+◇ Test "value of free function extracts noncopyable right" started.
+◇ Test "value of free function admits ~Copyable & ~Escapable right" started.
+◇ Test "Consuming Either maps the active payload with noncopyable arms" started.
+◇ Test "Equatable equality on ~Copyable arms compares left payloads" started.
+◇ Test "single-arm flatMap transforms only the active arm" started.
+◇ Test "Either is Equatable when both arms are Equatable" started.
+◇ Test "fold calls only the handler of the active arm" started.
+◇ Test "value of free function extracts noncopyable left" started.
+◇ Test "Either is Sendable when both arms are Sendable (Copyable case)" started.
+◇ Test "Comparable orders left before right regardless of payload" started.
+◇ Test "values are ordered left before right and by payload within an arm" started.
+◇ Test "unlabeled flatMap chains when arms share a type" started.
+◇ Test "Either intrinsic equality compares noncopyable payloads" started.
+◇ Test "swapped is an involution" started.
+◇ Test "flatMap(right:) can collapse to left" started.
+◇ Test "Hashable equal values produce equal hashes on ~Copyable arms" started.
+◇ Test "values are equal and hash equally exactly when arm and payload agree" started.
+◇ Test "Either is Hashable when both arms are Hashable" started.
+◇ Test "value of free function admits noncopyable nonescapable right" started.
+◇ Test "static fold mirrors instance fold" started.
+◇ Test "swapped admits ~Copyable & ~Escapable right arm" started.
+◇ Test "unlabeled map keeps the arm and unlabeled flatMap lets the transform choose" started.
+◇ Test "fold collapses right case" started.
+◇ Test "static map mirrors instance map" started.
+◇ Test "swapped admits noncopyable nonescapable left arm" started.
+◇ Test "map(left:) preserves right case" started.
+◇ Test "single-arm map transforms only the active arm" started.
+◇ Test "map(right:) transforms right case" started.
+◇ Test "swapped twice is identity" started.
+◇ Test "value of free function on copyable right matches property" started.
+◇ Test "value of free function admits noncopyable nonescapable left" started.
+◇ Test "Hashable hashes left and right cases distinctly" started.
+◇ Test "value of free function admits ~Copyable & ~Escapable left" started.
+◇ Test "unlabeled map applies one transform when arms share a type (right)" started.
+◇ Test "static swapped mirrors instance swapped" started.
+◇ Test "Consuming Either flat maps the right payload with noncopyable arms" started.
+◇ Test "Equatable equality on ~Copyable arms compares right payloads" started.
+◇ Test "flatMap(_:_:) lets the transform choose the arm for either payload" started.
+◇ Test "Either where Right == Never extracts left as value" started.
+◇ Test "swapped exchanges left and right" started.
+◇ Test "right accessor borrows a nonescapable payload" started.
+◇ Test "flatMap(_:left:) lets the transform choose for a left and keeps a right" started.
+◇ Test "swapped exchanges left to right" started.
+◇ Test "Consuming Either swaps arms with noncopyable arms" started.
+◇ Test "Either is Sendable when both arms are ~Copyable & Sendable" started.
+◇ Test "flatMap(right:) preserves left case" started.
+◇ Test "unlabeled map can change the shared arm type" started.
+◇ Test "Either where Left == Never extracts right as value" started.
+◇ Test "right accessor returns Some on .right" started.
+◇ Test "swapped admits noncopyable nonescapable right arm" started.
+◇ Test "flatMap(left:) preserves right case" started.
+◇ Test "map(right:) preserves left case" started.
+◇ Test "fold propagates typed throws from left handler" started.
+◇ Test "static flatMap mirrors instance flatMap" started.
+◇ Test "Either is throwable when both arms are throwable" started.
+◇ Test "Equatable distinguishes left from right" started.
+◇ Test "Either is Codable when both arms are Codable" started.
+◇ Test "Consuming Either maps the right payload with noncopyable arms" started.
+◇ Test "flatMap(right:) propagates typed throws" started.
+◇ Test "map(left:right:) transforms both arms" started.
+◇ Test "Consuming Either folds the active payload with noncopyable arms" started.
+◇ Test "equality and hashing check the arm first" started.
+◇ Test "Consuming Either maps the left payload with noncopyable arms" started.
+◇ Test "left accessor borrows a nonescapable payload" started.
+◇ Test "Consuming Either flat maps the left payload with noncopyable arms" started.
+◇ Test "map(_:left:) transforms a left and keeps a right" started.
+◇ Test "map(right:) propagates typed throws" started.
+◇ Test "flatMap(left:) chains left value through transform" started.
+◇ Test "unlabeled map applies one transform when arms share a type (left)" started.
+◇ Test "fold collapses left case" started.
+◇ Test "left accessor returns Some on .left" started.
+◇ Test "swapped admits ~Copyable & ~Escapable left arm" started.
+◇ Test "Comparable orders left before right on ~Copyable arms" started.
+◇ Test "right case stores its payload" started.
+◇ Test "Either Never Never type declarable and function-accepting compiles" started.
+◇ Test "ordering puts left before right and orders payloads within an arm" started.
+◇ Test "map(_:_:) transforms the payload and keeps the arm" started.
+◇ Test "map(_:left:right:) transforms the active arm" started.
+✔ Test "flatMap(right:) chains right value through transform" passed after 0.004 seconds.
+✔ Test "Comparable orders payloads within matching cases" passed after 0.004 seconds.
+✔ Test "map(left:) transforms left case" passed after 0.004 seconds.
+✔ Test "Either is BitwiseCopyable when both arms are BitwiseCopyable" passed after 0.004 seconds.
+✔ Test "Hashable equal values produce equal hashes (left)" passed after 0.004 seconds.
+✔ Test "value of free function extracts noncopyable right" passed after 0.004 seconds.
+✔ Test "value of free function admits ~Copyable & ~Escapable right" passed after 0.004 seconds.
+✔ Test "Consuming Either maps the active payload with noncopyable arms" passed after 0.004 seconds.
+✔ Test "Either is Equatable when both arms are Equatable" passed after 0.004 seconds.
+✔ Test "Equatable equality on ~Copyable arms compares left payloads" passed after 0.004 seconds.
+✔ Test "single-arm flatMap transforms only the active arm" passed after 0.004 seconds.
+✔ Test "left case stores its payload" passed after 0.004 seconds.
+✔ Test "fold calls only the handler of the active arm" passed after 0.004 seconds.
+✔ Test "value of free function extracts noncopyable left" passed after 0.004 seconds.
+✔ Test "swapped is an involution" passed after 0.003 seconds.
+✔ Test "Either intrinsic equality compares noncopyable payloads" passed after 0.003 seconds.
+✔ Test "unlabeled flatMap chains when arms share a type" passed after 0.004 seconds.
+✔ Test "Comparable orders left before right regardless of payload" passed after 0.004 seconds.
+✔ Test "Hashable equal values produce equal hashes on ~Copyable arms" passed after 0.003 seconds.
+✔ Test "flatMap(right:) can collapse to left" passed after 0.003 seconds.
+✔ Test "values are ordered left before right and by payload within an arm" passed after 0.004 seconds.
+✔ Test "Either is Hashable when both arms are Hashable" passed after 0.003 seconds.
+✔ Test "values are equal and hash equally exactly when arm and payload agree" passed after 0.003 seconds.
+✔ Test "swapped admits ~Copyable & ~Escapable right arm" passed after 0.003 seconds.
+✔ Test "static fold mirrors instance fold" passed after 0.003 seconds.
+✔ Test "value of free function admits noncopyable nonescapable right" passed after 0.003 seconds.
+✔ Test "unlabeled map keeps the arm and unlabeled flatMap lets the transform choose" passed after 0.003 seconds.
+✔ Test "static map mirrors instance map" passed after 0.003 seconds.
+✔ Test "map(left:) preserves right case" passed after 0.003 seconds.
+✔ Test "fold collapses right case" passed after 0.003 seconds.
+✔ Test "swapped twice is identity" passed after 0.003 seconds.
+✔ Test "swapped admits noncopyable nonescapable left arm" passed after 0.003 seconds.
+✔ Test "map(right:) transforms right case" passed after 0.003 seconds.
+✔ Test "value of free function on copyable right matches property" passed after 0.003 seconds.
+✔ Test "single-arm map transforms only the active arm" passed after 0.003 seconds.
+✔ Test "Hashable hashes left and right cases distinctly" passed after 0.003 seconds.
+✔ Test "value of free function admits ~Copyable & ~Escapable left" passed after 0.003 seconds.
+✔ Test "value of free function admits noncopyable nonescapable left" passed after 0.003 seconds.
+✔ Test "unlabeled map applies one transform when arms share a type (right)" passed after 0.003 seconds.
+✔ Test "Consuming Either flat maps the right payload with noncopyable arms" passed after 0.003 seconds.
+✔ Test "Equatable equality on ~Copyable arms compares right payloads" passed after 0.003 seconds.
+✔ Test "static swapped mirrors instance swapped" passed after 0.003 seconds.
+✔ Test "Either where Right == Never extracts left as value" passed after 0.003 seconds.
+✔ Test "swapped exchanges left and right" passed after 0.003 seconds.
+✔ Test "right accessor borrows a nonescapable payload" passed after 0.003 seconds.
+✔ Test "flatMap(_:_:) lets the transform choose the arm for either payload" passed after 0.003 seconds.
+✔ Test "Either is Sendable when both arms are ~Copyable & Sendable" passed after 0.003 seconds.
+✔ Test "flatMap(_:left:) lets the transform choose for a left and keeps a right" passed after 0.003 seconds.
+✔ Test "swapped exchanges left to right" passed after 0.003 seconds.
+✔ Test "unlabeled map can change the shared arm type" passed after 0.003 seconds.
+✔ Test "Consuming Either swaps arms with noncopyable arms" passed after 0.003 seconds.
+✔ Test "Either where Left == Never extracts right as value" passed after 0.003 seconds.
+✔ Test "right accessor returns Some on .right" passed after 0.003 seconds.
+✔ Test "flatMap(right:) preserves left case" passed after 0.003 seconds.
+✔ Test "swapped admits noncopyable nonescapable right arm" passed after 0.003 seconds.
+✔ Test "fold propagates typed throws from left handler" passed after 0.003 seconds.
+✔ Test "map(right:) preserves left case" passed after 0.003 seconds.
+✔ Test "static flatMap mirrors instance flatMap" passed after 0.003 seconds.
+✔ Test "Either is throwable when both arms are throwable" passed after 0.003 seconds.
+✔ Test "Equatable distinguishes left from right" passed after 0.003 seconds.
+✔ Test "Consuming Either maps the right payload with noncopyable arms" passed after 0.003 seconds.
+✔ Test "flatMap(left:) preserves right case" passed after 0.003 seconds.
+✔ Test "flatMap(right:) propagates typed throws" passed after 0.003 seconds.
+✔ Test "map(left:right:) transforms both arms" passed after 0.003 seconds.
+✔ Test "Consuming Either folds the active payload with noncopyable arms" passed after 0.003 seconds.
+✔ Test "equality and hashing check the arm first" passed after 0.003 seconds.
+✔ Test "Consuming Either maps the left payload with noncopyable arms" passed after 0.003 seconds.
+✔ Test "map(_:left:) transforms a left and keeps a right" passed after 0.003 seconds.
+✔ Test "left accessor borrows a nonescapable payload" passed after 0.003 seconds.
+✔ Test "Consuming Either flat maps the left payload with noncopyable arms" passed after 0.003 seconds.
+✔ Test "map(right:) propagates typed throws" passed after 0.003 seconds.
+✔ Test "unlabeled map applies one transform when arms share a type (left)" passed after 0.003 seconds.
+✔ Test "fold collapses left case" passed after 0.003 seconds.
+✔ Test "left accessor returns Some on .left" passed after 0.003 seconds.
+✔ Test "swapped admits ~Copyable & ~Escapable left arm" passed after 0.003 seconds.
+✔ Test "flatMap(left:) chains left value through transform" passed after 0.003 seconds.
+✔ Test "Comparable orders left before right on ~Copyable arms" passed after 0.003 seconds.
+✔ Test "right case stores its payload" passed after 0.003 seconds.
+✔ Test "map(_:_:) transforms the payload and keeps the arm" passed after 0.003 seconds.
+✔ Test "ordering puts left before right and orders payloads within an arm" passed after 0.003 seconds.
+✔ Test "map(_:left:right:) transforms the active arm" passed after 0.003 seconds.
+✔ Test "Either is Codable when both arms are Codable" passed after 0.003 seconds.
+✔ Test "Either Never Never type declarable and function-accepting compiles" passed after 0.003 seconds.
+✔ Test "Either is Sendable when both arms are Sendable (Copyable case)" passed after 0.004 seconds.
+✔ Suite "Either Tests" passed after 0.006 seconds.
+✔ Test run with 84 tests in 1 suite passed after 0.006 seconds.
