@@ -279,10 +279,12 @@ jobs:
           --machine "$MACHINE" --compiler "$COMPILER" --rule-commit "${{ needs.heads.outputs.rule }}" --open open --only "${{ inputs.only }}"
           --without-traits "${{ inputs.untraited }}" ${{ inputs.traits == 'default' && '--default-traits' || '' }} ${{ needs.heads.outputs.narrow == 'true' && '--narrow' || '' }} ${{ needs.heads.outputs.full == 'true' && '--full' || '' }}
       # A narrow sweep in which only a lint is owed (rule moved) has no part.
+      # A run at a baseline gives each repository a part of its own: an untouched original takes its upstream's
+      # packages by their addresses, which another fork's original in the same workspace declares under another name.
       - name: Plan the parts
         id: plan
         run: >-
-          tool/rule codes sweep plan --graph work/graph.json --budget ${{ inputs.budget }} --platform ${{ inputs.platform }}
+          tool/rule codes sweep plan --graph work/graph.json --budget ${{ inputs.at != '' && 1 || inputs.budget }} --platform ${{ inputs.platform }}
           ${{ inputs.reuse && inputs.at == '' && '--tested work/run.txt --reused work/results-reused.jsonl' || format('--only "{0}" {1}', inputs.only, needs.heads.outputs.narrow == 'true' && '--tested work/tested.txt' || '') }}
           --into work/plan.json --output
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
