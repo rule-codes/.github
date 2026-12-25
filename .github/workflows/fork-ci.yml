@@ -18,8 +18,11 @@ name: Fork CI (reusable)
 #                             lists. `rule codes fork input --help` says how a fork gets such a test. A fork without the
 #                             folder skips it.
 #
-# XCTest on Linux fails a performance test whose measured times spread by more than 10%, which a busy machine does and no
-# code of the fork. A test with no other error is run again by itself, up to 3 times, and must pass; the summary names it.
+# A test that fails beside the others and passes by itself is judged under the same load: where it fails in the original's
+# whole suite too it is no gap, and where the fork's whole suite fails it again it is one; the summary names every other. XCTest
+# on Linux fails a performance test whose measured times spread by more than 10%, which a busy machine does and no code of
+# the fork: with no other error it runs again by itself, up to 3 times, and must pass. A test file that does not compile in the
+# original either is the fork's, and the summary shows the difference. `rule codes fork oracle --help` has the whole of it.
 #
 # Both read the accepted differences in the fork's README. A gap that the README does not list, and a listed one that
 # is gone, each make the run red, and each is named as an error of the run and in its summary. Census's inventory names
@@ -118,29 +121,13 @@ jobs:
           status=0
           rule codes fork oracle --work "$found" --output "$found/gaps.jsonl" . 2>&1 | tee "$found/log.txt" || status=${PIPESTATUS[0]}
           touch "$found/gaps.jsonl"
-          echo "::group::What each failed test says"
-          cat "$found"/*/logs/test.log 2> /dev/null | grep -a 'error: ' | sort -u | head -100 || true
-          echo "::endgroup::"
-          again=""
-          if [ "$status" = 1 ]; then
-            left=0
-            while read -r kind test; do
-              name="${test#*.}"
-              said="$(cat "$found"/*/logs/test.log | grep -aF "error: $name : " || true)"
-              if [ "$kind" != test ] || [ -z "$said" ] || grep -qv 'relative standard deviation of the measurements' <<< "$said"; then left=1; continue; fi
-              passed=0
-              for _ in 1 2 3; do
-                (cd "$found"/*/package && swift test --skip-build --filter "^${test%.*}/${test##*.}\$" < /dev/null 2>&1) | tee "$found/again.txt" || continue
-                # A filter that matches no test ends well too, so the test's own line is asked for.
-                if grep -qF "'$name' passed" "$found/again.txt"; then passed=1; break; fi
-              done
-              if [ "$passed" = 1 ]; then again+="$test"$'\n'; else left=1; fi
-            done < <(jq -r 'select(.kind != "unchecked" and .listed != true) | "\(.kind) \(.symbol)"' "$found/gaps.jsonl")
-            if [ "$left" = 0 ] && [ -n "$again" ]; then status=0; fi
-          fi
           tally="$(grep "^the original's tests: " "$found/log.txt" || true)"
           alone="$(sed -n 's/^ends the process of the tests, so it ran apart: //p' "$found/log.txt")"
           same="$(sed -n 's/^test fails at .* so it is no gap of the fork: //p' "$found/log.txt")"
+          again="$(sed -n 's/^test failed for the spread of its times alone, and passed when run by itself: //p' "$found/log.txt")"
+          load="$(sed -n 's/^test fails beside the other tests in the original too, and passes alone, so it is no gap: //p' "$found/log.txt")"
+          once="$(sed -n 's/^test failed beside the other tests once, and never again: //p' "$found/log.txt")"
+          files="$(sed -nE "/^(the fork's test file is not|the original's test file does not compile|the fork has not the original's test file)/p; /^  \| /p" "$found/log.txt")"
           line="$(grep '^rule codes fork oracle: .* upstream tests and ' "$found/log.txt" || true)"
           {
             echo "### The original's tests, on $PLATFORM: $([ "$status" = 0 ] && echo green || echo red)"
@@ -149,7 +136,10 @@ jobs:
             if [ -n "$tally" ]; then printf '\nT%s\n' "${tally#t}"; fi
             if [ -n "$alone" ]; then printf '\nEnd the process of the tests, so they ran apart from the rest:\n\n'; sed 's/^/- /' <<< "$alone"; fi
             if [ -n "$same" ]; then printf '\nFail in the untouched original too:\n\n'; sed 's/^/- /' <<< "$same"; fi
-            if [ -n "$again" ]; then printf '\nFailed for the spread of its times alone, and passed when run by itself:\n\n'; sed '/^$/d; s/^/- /' <<< "$again"; fi
+            if [ -n "$again" ]; then printf '\nFailed for the spread of its times alone, and passed when run by itself:\n\n'; sed 's/^/- /' <<< "$again"; fi
+            if [ -n "$load" ]; then printf '\nFail beside the other tests in the original too, and pass alone:\n\n'; sed 's/^/- /' <<< "$load"; fi
+            if [ -n "$once" ]; then printf '\nFailed beside the other tests once and never again, and were not seen to fail in the original:\n\n'; sed 's/^/- /' <<< "$once"; fi
+            if [ -n "$files" ]; then printf '\nTest files that are not the original'"'"'s:\n\n'; sed -n '1,2000s/^/    /p' <<< "$files"; fi
             jq -rs 'map(select(.kind != "unchecked") | "- \(.kind) `\(.symbol)`\(if .listed == true then " (listed in the README)" else "" end): \(.message)")
               | if length > 0 then "\nGaps:\n\n" + join("\n") else empty end' "$found/gaps.jsonl"
           } >> "$GITHUB_STEP_SUMMARY"
@@ -157,7 +147,7 @@ jobs:
             # Of a green run every failed test fails in the original too, or is listed in the README.
             sed -nE "s/.* ([0-9]+) upstream tests and [0-9]+ of the fork's own run, ([0-9]+) failed, .*/\1 \2/p" <<< "$line" | {
               read -r tests failed
-              echo "::notice title=upstream tests on $PLATFORM::{\"tests\":$tests,\"passing\":$((tests - failed + $(grep -c . <<< "$again" || true)))}"
+              echo "::notice title=upstream tests on $PLATFORM::{\"tests\":$tests,\"passing\":$((tests - failed))}"
             }
             exit 0
           fi
