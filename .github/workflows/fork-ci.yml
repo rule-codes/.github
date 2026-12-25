@@ -45,9 +45,9 @@ name: Fork CI (reusable)
 #
 # GitHub drops a macOS job that got no runner after about 20 minutes, and the run would be red with nothing built. The
 # job "Again" then starts ci.yml once more on main: only where a job had no runner and no other job failed, only while
-# the commit is still main's head, and at most until the commit has 6 runs. The caller's concurrency ends the run
-# without a runner, and the host lands the push on the new run. For it the caller grants actions: write; the jobs that
-# build a fork's code can only read.
+# the commit is still main's head or the newer head has no run of ci.yml (a commit that asks to skip CI has none), and
+# at most until the head has 6 runs. The caller's concurrency ends the run without a runner, and the host lands the push
+# on the new run. For it the caller grants actions: write; the jobs that build a fork's code can only read.
 #
 # The runners are GitHub's hosted ones, of the organization of the fork; they cost nothing for a public repository, and
 # a private one is skipped.
@@ -261,8 +261,8 @@ jobs:
             then "none" elif .conclusion == "failure" then "failed" else empty end' > ends.txt
           if grep -q failed ends.txt || ! grep -q none ends.txt; then echo "Every job that ended red had a runner."; exit 0; fi
           head="$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)"
-          if [ "$head" != "$GITHUB_SHA" ]; then echo "main is at $head now, which has its own run."; exit 0; fi
-          runs="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$GITHUB_SHA" --jq .total_count)"
-          if [ "$runs" -ge 6 ]; then echo "::error title=no runner::GitHub gave no macOS runner in $runs runs of $GITHUB_SHA"; exit 1; fi
+          runs="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$head" --jq .total_count)"
+          if [ "$head" != "$GITHUB_SHA" ] && [ "$runs" -gt 0 ]; then echo "main is at $head now, which has its own run."; exit 0; fi
+          if [ "$runs" -ge 6 ]; then echo "::error title=no runner::GitHub gave no macOS runner in $runs runs of $head"; exit 1; fi
           gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/dispatches" -f ref=main
-          echo "::notice title=again::a job had no runner; the check of $GITHUB_SHA was started again"
+          echo "::notice title=again::a job had no runner in the check of $GITHUB_SHA; the check of $head was started"
