@@ -264,7 +264,7 @@ jobs:
                     checkSuites(last: 10, filterBy: {appId: 15368}) { nodes {
                       conclusion workflowRun { databaseId }
                       checkRuns(first: 10, filterBy: {checkType: LATEST}) { nodes {
-                        completedAt annotations(first: 40) { nodes { title message } }
+                        conclusion completedAt annotations(first: 40) { nodes { title message } }
                       } }
                     } }
                   } } } }
@@ -276,11 +276,12 @@ jobs:
             | .[].data.organization.repositories.nodes[]
             | $held[.nameWithOwner | ascii_downcase] as $fork
             | select($fork != null)
-            | [.defaultBranchRef.target.checkSuites.nodes[]? | select(.conclusion == "SUCCESS" and .workflowRun != null)]
+            | [.defaultBranchRef.target.checkSuites.nodes[]? | select(.workflowRun != null)]
+            | select(any(.[]; .conclusion == "SUCCESS"))
             | sort_by(.workflowRun.databaseId)
-            | map([.checkRuns.nodes[].annotations.nodes[]? | select((.title // "") | startswith("upstream tests on ")) | {title} + (.message | fromjson)] | select(length > 0))
-            | last // empty
-            | (map(select(.title | endswith("linux"))) + .)[0]
+            | [.[].checkRuns.nodes[] | select(.conclusion == "SUCCESS") | .annotations.nodes[]?
+              | select((.title // "") | startswith("upstream tests on ")) | {title} + (.message | fromjson)]
+            | (map(select(.title | endswith("linux"))) | last) // last
             | select(. != null and (.tests != $fork["upstream-tests"] or .passing != $fork["upstream-passing"]))
             | "\($fork.repository) \(.tests) \(.passing)"' work/checks.json | tee work/counts.txt
           echo "count=$(wc -l < work/counts.txt)" >> "$GITHUB_OUTPUT"

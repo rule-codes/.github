@@ -1,7 +1,9 @@
 name: Fork CI (reusable)
 
 # The check of a fork of rule-forks on each push to its main: the proof that the judgement text rule-codes-forks asks
-# (F3, F5), at the pushed commit, on Linux and on macOS. Every fork's ci.yml calls this file in one hop:
+# (F3, F5), at the pushed commit, on Linux and on macOS. macOS runners are few and are waited for, so the job on macOS
+# starts only once the job on Linux passed, and a fork that is red on Linux ends without taking one; a fork for Apple's
+# platforms alone runs on macOS at once. Every fork's ci.yml calls this file in one hop:
 #
 #   uses: rule-codes/.github/.github/workflows/fork-ci.yml@main
 #
@@ -46,8 +48,10 @@ name: Fork CI (reusable)
 # GitHub drops a macOS job that got no runner after about 20 minutes, and the run would be red with nothing built. The
 # job "Again" then starts ci.yml once more on main: only where a job had no runner and no other job failed, only while
 # the commit is still main's head or the newer head has no run of ci.yml (a commit that asks to skip CI has none), and
-# at most until the head has 6 runs. The caller's concurrency ends the run without a runner, and the host lands the push
-# on the new run. For it the caller grants actions: write; the jobs that build a fork's code can only read.
+# at most until the head has 6 runs. A run that the job itself started runs on macOS alone where Linux passed at the
+# same commit: its counts of the original's tests on Linux stay in the run before it, where census.yml reads them.
+# The caller's concurrency ends the run without a runner, and the host lands the push on the new run. For it the caller
+# grants actions: write; the jobs that build a fork's code can only read.
 #
 # The runners are GitHub's hosted ones, of the organization of the fork; they cost nothing for a public repository, and
 # a private one is skipped.
@@ -64,6 +68,9 @@ jobs:
     if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
     outputs:
       platforms: ${{ steps.read.outputs.platforms }}
     steps:
@@ -81,25 +88,46 @@ jobs:
             exit 1
           fi
           echo "platforms=$(cat platforms.json)" >> "$GITHUB_OUTPUT"
+      # Only a run that the job "Again" started (by GitHub's own token) follows a run in which Linux was judged at the
+      # same commit for the same reason. A run that the host or a person starts, after a change beneath the fork, is
+      # judged on Linux anew. A call that fails leaves Linux in.
+      - name: Leave out Linux where it passed in the run this one follows
+        if: github.event_name == 'workflow_dispatch' && github.triggering_actor == 'github-actions[bot]'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$GITHUB_SHA&per_page=100" \
+            --jq ".workflow_runs[] | select(.id < $GITHUB_RUN_ID) | .id" | sort -rn > runs.txt
+          while read -r id; do
+            linux="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/jobs?filter=latest&per_page=100" \
+              --jq '[.jobs[] | select((.name | endswith("Proof · linux")) and .conclusion != "skipped") | .conclusion][0] // ""')"
+            if [ -z "$linux" ]; then continue; fi
+            if [ "$linux" = success ] && [ "$(cat platforms.json)" = '["linux","macos"]' ]; then
+              echo 'platforms=["macos"]' >> "$GITHUB_OUTPUT"
+              echo "Linux passed at $GITHUB_SHA in run $id." >> "$GITHUB_STEP_SUMMARY"
+            fi
+            break
+          done < runs.txt
 
-  proof:
-    name: Proof · ${{ matrix.platform }}
+  # The two jobs of the proof do the same steps, written once: PLATFORM says which they are on.
+  linux:
+    name: Proof · linux
     needs: platforms
-    strategy:
-      fail-fast: false
-      matrix:
-        platform: ${{ fromJSON(needs.platforms.outputs.platforms) }}
-    runs-on: ${{ matrix.platform == 'linux' && 'ubuntu-latest' || 'xcode-27' }}
-    # The mirror, not Docker Hub: see swift-ci.yml. An empty image is no container.
-    container: ${{ matrix.platform == 'linux' && 'mirror.gcr.io/library/swift:6.4' || '' }}
+    if: contains(needs.platforms.outputs.platforms, 'linux')
+    runs-on: ubuntu-latest
+    # The mirror, not Docker Hub: see swift-ci.yml.
+    container: mirror.gcr.io/library/swift:6.4
     timeout-minutes: 120
-    defaults:
+    env:
+      PLATFORM: linux
+    defaults: &shell
       run:
         shell: bash
-    steps:
+    steps: &proof
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Xcode
-        if: matrix.platform == 'macos'
+        if: env.PLATFORM == 'macos'
         run: sudo xcode-select -s "/Applications/Xcode_27.3.app"
       - name: Take rule
         uses: rule-codes/.github/.github/actions/rule@main
@@ -107,14 +135,12 @@ jobs:
           into: ""
       # The checkout belongs to the runner's user and the container runs as root, which git would refuse to read.
       - name: Take the system libraries
-        if: matrix.platform == 'linux'
+        if: env.PLATFORM == 'linux'
         run: |
           git config --global --add safe.directory '*'
           rule codes libraries
           apt-get install -y -qq --no-install-recommends jq
       - name: Run the original's tests
-        env:
-          PLATFORM: ${{ matrix.platform }}
         run: |
           found="$RUNNER_TEMP/tests"
           mkdir -p "$found"
@@ -157,8 +183,6 @@ jobs:
           exit "$status"
       - name: Compare the public API
         if: ${{ !cancelled() }}
-        env:
-          PLATFORM: ${{ matrix.platform }}
         run: |
           found="$RUNNER_TEMP/api"
           mkdir -p "$found"
@@ -181,8 +205,6 @@ jobs:
           exit "$status"
       - name: Give both the same input
         if: ${{ !cancelled() && hashFiles('Tests/Same Input/main.swift') != '' }}
-        env:
-          PLATFORM: ${{ matrix.platform }}
         run: |
           found="$RUNNER_TEMP/input"
           mkdir -p "$found"
@@ -206,8 +228,6 @@ jobs:
       - name: Measure the speed beside the original's
         continue-on-error: true
         timeout-minutes: 50
-        env:
-          PLATFORM: ${{ matrix.platform }}
         run: |
           found="$RUNNER_TEMP/speed"
           mkdir -p "$found"
@@ -236,16 +256,30 @@ jobs:
         continue-on-error: true
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: speed-${{ matrix.platform }}
+          name: speed-${{ env.PLATFORM }}
           path: ${{ runner.temp }}/speed/speed.json
           if-no-files-found: ignore
           overwrite: true
           retention-days: 30
 
+  macos:
+    name: Proof · macos
+    needs: [platforms, linux]
+    # Linux is skipped where the fork is for Apple's platforms alone, or passed in the run that this one follows.
+    if: >-
+      ${{ !cancelled() && needs.platforms.result == 'success' && contains(needs.platforms.outputs.platforms, 'macos')
+      && (needs.linux.result == 'success' || needs.linux.result == 'skipped') }}
+    runs-on: xcode-27
+    timeout-minutes: 120
+    env:
+      PLATFORM: macos
+    defaults: *shell
+    steps: *proof
+
   again:
     name: Again
-    needs: proof
-    if: ${{ !cancelled() && needs.proof.result != 'success' && github.ref == 'refs/heads/main' }}
+    needs: [linux, macos]
+    if: ${{ !cancelled() && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
