@@ -370,7 +370,7 @@ jobs:
       - name: Compare each fork with its upstream's newest tag
         if: steps.grew.outputs.count != '0'
         run: >-
-          tool/rule codes sweep within --image "$SWIFT_IMAGE" --package git --
+          tool/rule codes sweep within --image "$SWIFT_IMAGE" --package curl --package git --
           tool/rule codes fork upstreams --grew work/grew.txt --marks work/compared --work work --compared work/compared.txt
       # The workflow's own token writes no other repository. FORKS_ISSUE_TOKEN can write issues in rule-forks;
       # while it is not set, each issue is written to the run's summary in its place.
