@@ -4,19 +4,77 @@ on:
     branches: [job-6752-probe]
 permissions:
   contents: read
+defaults:
+  run:
+    shell: bash -euo pipefail {0}
 jobs:
-  contexts:
+  forks:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 20
     steps:
-      - name: Ask for the checks as census.yml does
+      - name: Read the notices of the green runs
+        id: counts
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for fork in 1024jp-GzipSwift CoreOffice-XMLCoder apple-swift-collections; do
-            gh api graphql -f name="$fork" -f query='query($name: String!) { repository(owner: "rule-forks", name: $name) {
-              defaultBranchRef { target { ... on Commit {
-                statusCheckRollup { state contexts(first: 100) { totalCount nodes { ... on CheckRun { name conclusion completedAt checkSuite { workflowRun { databaseId event } } annotations(first: 40) { nodes { title } } } } } }
-                checkSuites(first: 50) { nodes { app { slug } conclusion workflowRun { databaseId event } } }
-              } } } } }' | jq -c '.data.repository.defaultBranchRef.target | .statusCheckRollup.state, .statusCheckRollup.contexts.totalCount, .statusCheckRollup.contexts.nodes[], .checkSuites.nodes[]'
-          done
+          mkdir -p work/forks
+          curl -fsS --retry 5 --retry-all-errors -m 60 -o work/placement.json https://rule.codes/repositories/placement.json
+          gh api graphql --paginate -f query='query($endCursor: String) {
+            organization(login: "rule-forks") {
+              repositories(first: 25, after: $endCursor, isArchived: false) {
+                pageInfo { hasNextPage endCursor }
+                nodes { nameWithOwner defaultBranchRef { target { ... on Commit {
+                  checkSuites(last: 10, filterBy: {appId: 15368}) { nodes {
+                    conclusion workflowRun { databaseId }
+                    checkRuns(first: 10, filterBy: {checkType: LATEST}) { nodes {
+                      completedAt annotations(first: 40) { nodes { title message } }
+                    } }
+                  } }
+                } } } }
+              }
+            }
+          }' > work/checks.json
+          jq -rs --slurpfile held work/placement.json '
+            ($held[0].placement | map(select(.class == "fork") | {key: (.repository | ascii_downcase), value: .}) | from_entries) as $held
+            | .[].data.organization.repositories.nodes[]
+            | $held[.nameWithOwner | ascii_downcase] as $fork
+            | select($fork != null)
+            | [.defaultBranchRef.target.checkSuites.nodes[]? | select(.conclusion == "SUCCESS" and .workflowRun != null)]
+            | sort_by(.workflowRun.databaseId)
+            | map([.checkRuns.nodes[].annotations.nodes[]? | select((.title // "") | startswith("upstream tests on ")) | {title} + (.message | fromjson)] | select(length > 0))
+            | last // empty
+            | (map(select(.title | endswith("linux"))) + .)[0]
+            | select(. != null and (.tests != $fork["upstream-tests"] or .passing != $fork["upstream-passing"]))
+            | "\($fork.repository) \(.tests) \(.passing)"' work/checks.json | tee work/counts.txt
+          echo "count=$(wc -l < work/counts.txt)" >> "$GITHUB_OUTPUT"
+      # A server that does not answer its page of gaps yet cannot take a speed either; it is sent after its release.
+      - name: Read the speeds of the newest runs
+        id: speeds
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p work/speeds work/sent
+          touch work/sent/runs.txt
+          jq -r '.data.organization.repositories.nodes[] | .nameWithOwner as $fork | .defaultBranchRef.target.checkSuites.nodes[]?
+            | select(.workflowRun != null) | .workflowRun.databaseId as $run | .checkRuns.nodes[] | .completedAt as $at
+            | .annotations.nodes[]? | select((.title // "") | startswith("speed on ")) | "\($fork) \(.title | ltrimstr("speed on ")) \($run) \($at)"' \
+            work/checks.json | sort -u > work/measured.txt
+          if curl -fsS -m 60 -o /dev/null https://rule.codes/repositories/gaps.json; then
+            while read -r fork platform run at; do
+              if grep -qxF "$fork $platform $run" work/sent/runs.txt; then continue; fi
+              id="$(gh api "repos/$fork/actions/runs/$run/artifacts?per_page=100" --jq "[.artifacts[] | select(.name == \"speed-$platform\" and .expired == false)][0].id // empty")" || continue
+              if [ -z "$id" ] || ! gh api "repos/$fork/actions/artifacts/$id/zip" > work/speed.zip; then continue; fi
+              unzip -p work/speed.zip speed.json | jq -c --arg run "https://github.com/$fork/actions/runs/$run" --arg at "$at" \
+                '. + {run: $run, started: $at}' > "work/speeds/${fork#*/}-$platform.json" || rm -f "work/speeds/${fork#*/}-$platform.json"
+              echo "$fork $platform $run" >> work/sending.txt
+            done < work/measured.txt
+          else
+            echo "::notice title=speed::rule.codes does not take the speed of a fork yet; $(wc -l < work/measured.txt) measurements wait"
+          fi
+          touch work/sending.txt
+          echo "count=$(wc -l < work/sending.txt)" >> "$GITHUB_OUTPUT"
+      - name: Show what would be sent
+        run: |
+          echo "measured $(wc -l < work/measured.txt)"; cat work/measured.txt
+          ls work/speeds | wc -l; ls work/speeds
+          jq -rc '[.repository, .platform, .load, (.measures | length), .run] | @tsv' work/speeds/apple-swift-collections-*.json work/speeds/CoreOffice-XMLCoder-*.json
