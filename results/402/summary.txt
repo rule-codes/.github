@@ -1,0 +1,29 @@
+===== SUMMARY (pkg rule-codes/keychain@1ac8c21950d26e445b89ab6badb76d0ad0034e64, exit 1) =====
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+rule-codes/keychain 1ac8c21
+✔ Test run with 17 tests in 1 suite passed after 0.001 seconds.
+✔ Test run with 7 tests in 2 suites passed after 0.053 seconds.
+✘ Test "Security gives an item of the login keychain no access control" failed after 0.089 seconds with 2 issues.
+✘ Test "Security gives an item of the login keychain no access control" recorded an issue at Keychain.Item Tests.swift:136:17: Expectation failed: SecItemAdd(addition, nil) == errSecSuccess
+✘ Test "Security gives an item of the login keychain no access control" recorded an issue at Keychain.Item Tests.swift:137:17: Expectation failed: try item.read() == "value"
+✘ Test "each requirement has its flags and the system accepts them" recorded an issue with 2 arguments requirement → Requirement(factors: Set([Keychain.Keychain.Access.Factor.presence]), combination: Keychain.Keychain.Access.Combination.all, applicationPassword: true), flags → SecAccessControlCreateFlags(rawValue: 2147516417) at Keychain.Item.Guarded Tests.swift:31:10: Caught error: .unwritable(-50)
+✘ Test "each requirement has its flags and the system accepts them" with 14 test cases failed after 0.089 seconds with 1 issue.
+✘ Test run with 26 tests in 3 suites failed after 0.096 seconds with 3 issues.
+----- failed expectations -----
+✘ Test "Security gives an item of the login keychain no access control" recorded an issue at Keychain.Item Tests.swift:136:17: Expectation failed: SecItemAdd(addition, nil) == errSecSuccess
+↳ SecItemAdd(addition, nil) == errSecSuccess → false
+↳   SecItemAdd(addition, nil) → -34018
+↳   errSecSuccess → 0
+✘ Test "Security gives an item of the login keychain no access control" recorded an issue at Keychain.Item Tests.swift:137:17: Expectation failed: try item.read() == "value"
+✘ Test "Security gives an item of the login keychain no access control" recorded an issue at Keychain.Item Tests.swift:137:17: Expectation failed: try item.read() == "value"
+↳ try item.read() == "value" → false
+◇ Test case passing 2 arguments group → nil, synchronized → false to "a protected query holds the group and synchronization it was given and no accessibility" started.
+◇ Test case passing 2 arguments group → nil, synchronized → true to "a protected query holds the group and synchronization it was given and no accessibility" started.
+◇ Test case passing 2 arguments group → "invented.group", synchronized → false to "a protected query holds the group and synchronization it was given and no accessibility" started.
+✘ Test "each requirement has its flags and the system accepts them" recorded an issue with 2 arguments requirement → Requirement(factors: Set([Keychain.Keychain.Access.Factor.presence]), combination: Keychain.Keychain.Access.Combination.all, applicationPassword: true), flags → SecAccessControlCreateFlags(rawValue: 2147516417) at Keychain.Item.Guarded Tests.swift:31:10: Caught error: .unwritable(-5
+◇ Test case passing 2 arguments requirement → Requirement(factors: Set([Keychain.Keychain.Access.Factor.biometry(Keychain.Keychain.Access.Biometry.current)]), combination: Keychain.Keychain.Access.Combination.all, applicationPassword: true), flags → SecAccessControlCreateFlags(rawValue: 2147516424) to "each requirement has its flags and the system accepts them" started.
+◇ Test case passing 2 arguments requirement → Requirement(factors: Set([]), combination: Keychain.Keychain.Access.Combination.any, applicationPassword: true), flags → SecAccessControlCreateFlags(rawValue: 2147483648) to "each requirement has its flags and the system accepts them" started.
+◇ Test case passing 2 arguments requirement → Requirement(factors: Set([]), combination: Keychain.Keychain.Access.Combination.any, applicationPassword: false), flags → SecAccessControlCreateFlags(rawValue: 0) to "each requirement has its flags and the system accepts them" started.
+✔ Test "a service searches by its name and scope and no account" passed after 0.089 seconds.
+----- error lines -----
+✘ Test "each requirement has its flags and the system accepts them" recorded an issue with 2 arguments requirement → Requirement(factors: Set([Keychain.Keychain.Access.Factor.presence]), combination: Keychain.Keychain.Access.Combination.all, applicationPassword: true), flags → SecAccessControlCreate
