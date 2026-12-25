@@ -1,0 +1,399 @@
+◇ Suite "Builder Tests" started.
+◇ Test "a held tag is a failed precondition to any method but GET and HEAD" started.
+◇ Test "text goes out as it is to a reader that does not take gzip" started.
+◇ Test "a personal answer is not stored and carries no tag" started.
+◇ Test "an answer without cache control is revalidated and tagged" started.
+◇ Test "a picture is never gzipped and varies on nothing" started.
+◇ Test "a held tag on a later field line counts" started.
+◇ Test "a reader that holds the answer already gets 304 and no body" started.
+◇ Test "the tag is the one the caller names, and the gzipped copy's adds -gzip" started.
+◇ Test "text goes out gzipped to a reader that takes gzip" started.
+◇ Test "a negotiated answer varies on its language and its encoding" started.
+◇ Test "a lasting answer's cache control is the site's directives, written in RFC 9111's order" started.
+◇ Test "a gzipped page is one RFC 1952 member that inflates back to the page" started.
+◇ Test "a host name is read without its port, and lowercased unless it is bracketed" started.
+◇ Test "a request reads an asset by its path with GET or HEAD, and with no other method" started.
+◇ Test "the client is the last address the proxy added" started.
+◇ Test "a personal answer is not stored unless it already says how, and a fingerprinted one lasts a year" started.
+◇ Test "the www name and each alias move permanently to the same target on the canonical host" started.
+◇ Test "the security fields replace fields of the same name and leave out what the site does not want" started.
+◇ Test "an answer is indexed unless a robots directive says noindex" started.
+◇ Test "an origin with an empty host has no canonical host" started.
+◇ Test "a site on plain HTTP sends no Strict-Transport-Security" started.
+◇ Test "the client is read from one address and past trailing commas" started.
+◇ Test "only pages and JSON documents are kept out of an index" started.
+◇ Test "pages and JSON documents are listable, and a type that does not parse is left alone" started.
+◇ Test "an asset answers its path, and an old fingerprint of it answers 404" started.
+◇ Test "caching an answer replaces the cache control it had" started.
+◇ Test "a request for the server itself moves to the root of the canonical host" started.
+◇ Test "a post without an Origin is judged by the origin of its referer" started.
+◇ Test "a fingerprinted asset is named by its content's tag and lasts" started.
+◇ Test "CSRF Origin check allows safe methods and matching origins and rejects mismatches" started.
+◇ Test "a body gives its pieces in order and then its trailers" started.
+◇ Test "a body that fails throws its error after the pieces before it" started.
+◇ Test "a page answer with no body reads as an empty page" started.
+◇ Test "the server itself has no path, so it is never a page of the site" started.
+◇ Test "a page reads a robots meta, an alternate without an address and an attribute without a value" started.
+◇ Test "a page gives its title, a property, its visible text and its weight without the stylesheet" started.
+◇ Test "a crawl reaches the start, the sitemap and every link, and keeps robots.txt" started.
+◇ Test "each law names the page that breaks it" started.
+◇ Test "a crawl stops at its page limit and reads llms.txt" started.
+◇ Test "the five entities of HTML are decoded once, and any other ampersand stays" started.
+◇ Test "health is neither cached nor indexed" started.
+◇ Test "a listed address the crawl never reached answers 0, and a page with no description has 0 characters" started.
+◇ Test "the liveness path answers 200 and touches no probe" started.
+◇ Test "health answers 200 with an empty body while every probe passes" started.
+◇ Test "health answers 503 when any probe fails" started.
+◇ Test "with a first label the place is read after it" started.
+◇ Test "a host under another domain, or two labels deep, has no place" started.
+◇ Test "health answers HEAD and refuses a post" started.
+◇ Test "any other path is not health's to answer" started.
+◇ Test "a request's place is read from its Host field, without the port" started.
+◇ Test "the domain and localhost are the root, and one label in front is that label" started.
+◇ Test "health names the reason of the probe that fails" started.
+◇ Test "a path without a named query field is logged as it is" started.
+◇ Test "a probe that hangs gives 503 at its deadline" started.
+◇ Test "what follows a prefix the caller names is replaced, and every other path is logged as it is" started.
+◇ Test "the query values the caller names are replaced in a logged event" started.
+◇ Test "the tag of known bytes is their 64-bit FNV-1a in sixteen hex digits" started.
+◇ Test "Authorization and Cookie are replaced unless the caller says otherwise" started.
+◇ Test case passing 1 argument method → DELETE to "a held tag is a failed precondition to any method but GET and HEAD" started.
+◇ Test case passing 1 argument method → POST to "a held tag is a failed precondition to any method but GET and HEAD" started.
+◇ Test case passing 1 argument method → PUT to "a held tag is a failed precondition to any method but GET and HEAD" started.
+◇ Test case passing 1 argument encodings → nil to "text goes out as it is to a reader that does not take gzip" started.
+◇ Test "text is plain UTF-8 with the status asked for" started.
+◇ Test "a redirect is 303 and a move is 308, each to its location with no body" started.
+◇ Test case passing 1 argument encodings → "identity" to "text goes out as it is to a reader that does not take gzip" started.
+◇ Test case passing 1 argument encodings → "gzip;q=0" to "text goes out as it is to a reader that does not take gzip" started.
+◇ Test case passing 1 argument encodings → "br" to "text goes out as it is to a reader that does not take gzip" started.
+◇ Test "an answer with no body and no type is delivered empty, tagged by the default tag" started.
+◇ Test "a typed body carries its media type" started.
+◇ Test "an answer that is not to be stored is gzipped afresh and carries no tag" started.
+◇ Test "a delivery tag is the FNV-1a hash of the bytes, strong, in sixteen hex digits" started.
+◇ Test "typed HTML and JSON responses set content type, unstored, and unindexed" started.
+◇ Test case passing 1 argument encodings → "gzip" to "text goes out gzipped to a reader that takes gzip" started.
+◇ Test case passing 1 argument encodings → "gzip, deflate, br" to "text goes out gzipped to a reader that takes gzip" started.
+◇ Test case passing 1 argument encodings → "br;q=1.0, gzip;q=0.8" to "text goes out gzipped to a reader that takes gzip" started.
+◇ Test case passing 1 argument encodings → "*" to "text goes out gzipped to a reader that takes gzip" started.
+◇ Test case passing 2 arguments directives → "noindex", indexed → false to "an answer is indexed unless a robots directive says noindex" started.
+◇ Test case passing 2 arguments directives → "noarchive", indexed → true to "an answer is indexed unless a robots directive says noindex" started.
+◇ Test case passing 2 arguments directives → "noarchive, noindex", indexed → false to "an answer is indexed unless a robots directive says noindex" started.
+◇ Test case passing 2 arguments directives → "noarchive,nosnippet", indexed → true to "an answer is indexed unless a robots directive says noindex" started.
+◇ Test case passing 1 argument forwarded → "9.9.9.9" to "the client is read from one address and past trailing commas" started.
+◇ Test case passing 1 argument forwarded → "9.9.9.9," to "the client is read from one address and past trailing commas" started.
+◇ Test case passing 1 argument forwarded → "1.1.1.1, 9.9.9.9,," to "the client is read from one address and past trailing commas" started.
+◇ Test case passing 2 arguments referer → "https://rule.codes/page", allowed → true to "a post without an Origin is judged by the origin of its referer" started.
+◇ Test case passing 2 arguments referer → "https://evil.example/page", allowed → false to "a post without an Origin is judged by the origin of its referer" started.
+◇ Test case passing 1 argument failure → .broken to "a body that fails throws its error after the pieces before it" started.
+◇ Test case passing 1 argument failure → .tooLong(limit: 3) to "a body that fails throws its error after the pieces before it" started.
+◇ Test case passing 2 arguments referer → "http://[", allowed → false to "a post without an Origin is judged by the origin of its referer" started.
+◇ Test case passing 1 argument failure → .cancelled to "a body that fails throws its error after the pieces before it" started.
+◇ Test case passing 1 argument failure → .closed to "a body that fails throws its error after the pieces before it" started.
+◇ Test case passing 1 argument path → "/health" to "health is neither cached nor indexed" started.
+◇ Test case passing 1 argument path → "/health/live" to "health is neither cached nor indexed" started.
+◇ Test case passing 2 arguments encoded → "a &lt;b&gt; &quot;c&quot; &#39;d&apos; &amp;e", decoded → "a <b> "c" 'd' &e" to "the five entities of HTML are decoded once, and any other ampersand stays" started.
+◇ Test case passing 2 arguments encoded → "&amp;lt; &copy; &", decoded → "&lt; &copy; &" to "the five entities of HTML are decoded once, and any other ampersand stays" started.
+◇ Test case passing 1 argument passes → [true, false] to "health answers 503 when any probe fails" started.
+◇ Test case passing 1 argument passes → [false, true] to "health answers 503 when any probe fails" started.
+◇ Test case passing 1 argument passes → [false, false] to "health answers 503 when any probe fails" started.
+◇ Test case passing 1 argument path → "/" to "any other path is not health's to answer" started.
+◇ Test case passing 1 argument path → "/healthy" to "any other path is not health's to answer" started.
+◇ Test case passing 1 argument path → "/health/other" to "any other path is not health's to answer" started.
+◇ Test case passing 1 argument path → "/apps" to "any other path is not health's to answer" started.
+◇ Test case passing 2 arguments text → "", tag → "cbf29ce484222325" to "the tag of known bytes is their 64-bit FNV-1a in sixteen hex digits" started.
+◇ Test case passing 2 arguments text → "a", tag → "af63dc4c8601ec8c" to "the tag of known bytes is their 64-bit FNV-1a in sixteen hex digits" started.
+◇ Test case passing 2 arguments text → "foobar", tag → "85944171f73967e8" to "the tag of known bytes is their 64-bit FNV-1a in sixteen hex digits" started.
+◇ Test case passing 2 arguments text → "asset-6400", tag → "0a5a37bd2e1f2c38" to "the tag of known bytes is their 64-bit FNV-1a in sixteen hex digits" started.
+✔ Test "a held tag is a failed precondition to any method but GET and HEAD" with 3 test cases passed after 0.053 seconds.
+✔ Test "a personal answer is not stored and carries no tag" passed after 0.053 seconds.
+✔ Test "text goes out as it is to a reader that does not take gzip" with 4 test cases passed after 0.053 seconds.
+✔ Test "a picture is never gzipped and varies on nothing" passed after 0.053 seconds.
+✔ Test "an answer without cache control is revalidated and tagged" passed after 0.053 seconds.
+✔ Test "a held tag on a later field line counts" passed after 0.053 seconds.
+✔ Test "a negotiated answer varies on its language and its encoding" passed after 0.053 seconds.
+✔ Test "a lasting answer's cache control is the site's directives, written in RFC 9111's order" passed after 0.053 seconds.
+✔ Test "text goes out gzipped to a reader that takes gzip" with 4 test cases passed after 0.053 seconds.
+✔ Test "the tag is the one the caller names, and the gzipped copy's adds -gzip" passed after 0.053 seconds.
+✔ Test "a reader that holds the answer already gets 304 and no body" passed after 0.053 seconds.
+✔ Test "a host name is read without its port, and lowercased unless it is bracketed" passed after 0.053 seconds.
+✔ Test "a personal answer is not stored unless it already says how, and a fingerprinted one lasts a year" passed after 0.053 seconds.
+✔ Test "the client is the last address the proxy added" passed after 0.053 seconds.
+✔ Test "a request reads an asset by its path with GET or HEAD, and with no other method" passed after 0.053 seconds.
+✔ Test "a gzipped page is one RFC 1952 member that inflates back to the page" passed after 0.053 seconds.
+✔ Test "the www name and each alias move permanently to the same target on the canonical host" passed after 0.053 seconds.
+✔ Test "an origin with an empty host has no canonical host" passed after 0.053 seconds.
+✔ Test "an answer is indexed unless a robots directive says noindex" with 4 test cases passed after 0.053 seconds.
+✔ Test "only pages and JSON documents are kept out of an index" passed after 0.053 seconds.
+✔ Test "the client is read from one address and past trailing commas" with 3 test cases passed after 0.053 seconds.
+✔ Test "a site on plain HTTP sends no Strict-Transport-Security" passed after 0.053 seconds.
+✔ Test "the security fields replace fields of the same name and leave out what the site does not want" passed after 0.053 seconds.
+✔ Test "pages and JSON documents are listable, and a type that does not parse is left alone" passed after 0.053 seconds.
+✔ Test "caching an answer replaces the cache control it had" passed after 0.053 seconds.
+✔ Test "a request for the server itself moves to the root of the canonical host" passed after 0.053 seconds.
+✔ Test "an asset answers its path, and an old fingerprint of it answers 404" passed after 0.053 seconds.
+✔ Test "CSRF Origin check allows safe methods and matching origins and rejects mismatches" passed after 0.053 seconds.
+✔ Test "a body gives its pieces in order and then its trailers" passed after 0.053 seconds.
+✔ Test "a post without an Origin is judged by the origin of its referer" with 3 test cases passed after 0.053 seconds.
+✔ Test "a body that fails throws its error after the pieces before it" with 4 test cases passed after 0.053 seconds.
+✔ Test "a fingerprinted asset is named by its content's tag and lasts" passed after 0.053 seconds.
+✔ Test "a page reads a robots meta, an alternate without an address and an attribute without a value" passed after 0.053 seconds.
+✔ Test "a page answer with no body reads as an empty page" passed after 0.053 seconds.
+✔ Test "a page gives its title, a property, its visible text and its weight without the stylesheet" passed after 0.053 seconds.
+✔ Test "the five entities of HTML are decoded once, and any other ampersand stays" with 2 test cases passed after 0.055 seconds.
+✔ Test "the server itself has no path, so it is never a page of the site" passed after 0.055 seconds.
+✔ Test "a listed address the crawl never reached answers 0, and a page with no description has 0 characters" passed after 0.055 seconds.
+✔ Test "with a first label the place is read after it" passed after 0.055 seconds.
+✔ Test "a host under another domain, or two labels deep, has no place" passed after 0.055 seconds.
+✔ Test "the domain and localhost are the root, and one label in front is that label" passed after 0.055 seconds.
+✔ Test "a path without a named query field is logged as it is" passed after 0.055 seconds.
+✔ Test "the query values the caller names are replaced in a logged event" passed after 0.055 seconds.
+✔ Test "what follows a prefix the caller names is replaced, and every other path is logged as it is" passed after 0.055 seconds.
+✔ Test "the tag of known bytes is their 64-bit FNV-1a in sixteen hex digits" with 4 test cases passed after 0.055 seconds.
+✔ Test "a request's place is read from its Host field, without the port" passed after 0.055 seconds.
+✔ Test "Authorization and Cookie are replaced unless the caller says otherwise" passed after 0.055 seconds.
+✔ Test "text is plain UTF-8 with the status asked for" passed after 0.038 seconds.
+✔ Test "a redirect is 303 and a move is 308, each to its location with no body" passed after 0.038 seconds.
+✔ Test "a typed body carries its media type" passed after 0.034 seconds.
+✔ Test "an answer with no body and no type is delivered empty, tagged by the default tag" passed after 0.035 seconds.
+✔ Test "a delivery tag is the FNV-1a hash of the bytes, strong, in sixteen hex digits" passed after 0.034 seconds.
+✔ Test "typed HTML and JSON responses set content type, unstored, and unindexed" passed after 0.034 seconds.
+✔ Test "an answer that is not to be stored is gzipped afresh and carries no tag" passed after 0.034 seconds.
+✔ Suite "Origin Tests" passed after 0.058 seconds.
+✔ Suite "HTTP.Server.Body Tests" passed after 0.058 seconds.
+✔ Suite "Delivery Tests" passed after 0.058 seconds.
+✔ Suite "Site Tests" passed after 0.058 seconds.
+✔ Suite "Place Tests" passed after 0.058 seconds.
+✔ Suite "Builder Tests" passed after 0.058 seconds.
+✔ Suite "Redaction Tests" passed after 0.058 seconds.
+✔ Suite "Tag Tests" passed after 0.058 seconds.
+✔ Test "a crawl stops at its page limit and reads llms.txt" passed after 0.057 seconds.
+✔ Test "a crawl reaches the start, the sitemap and every link, and keeps robots.txt" passed after 0.057 seconds.
+✔ Test "any other path is not health's to answer" with 4 test cases passed after 0.056 seconds.
+✔ Test "the liveness path answers 200 and touches no probe" passed after 0.057 seconds.
+✔ Test "each law names the page that breaks it" passed after 0.057 seconds.
+✔ Suite "Crawl Tests" passed after 0.058 seconds.
+✔ Test "health is neither cached nor indexed" with 2 test cases passed after 0.057 seconds.
+✔ Test "health answers HEAD and refuses a post" passed after 0.057 seconds.
+✔ Test "health answers 200 with an empty body while every probe passes" passed after 0.057 seconds.
+✔ Test "health names the reason of the probe that fails" passed after 0.057 seconds.
+✔ Test "health answers 503 when any probe fails" with 3 test cases passed after 0.057 seconds.
+✔ Test "a probe that hangs gives 503 at its deadline" passed after 0.306 seconds.
+✔ Suite "Health Tests" passed after 0.308 seconds.
+✔ Test run with 65 tests in 10 suites passed after 0.309 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Serve Tests" started.
+◇ Suite "Switch Tests" started.
+◇ Suite "Folder Tests" started.
+◇ Suite "HTTP.Server.Responder.Arrival Tests" started.
+◇ Test "an HTTP/1.0 request with keep-alive gets Connection keep-alive and the connection stays open" started.
+◇ Test "an open stream ends when the task is cancelled, so the server stops" started.
+◇ Suite "Signal Tests" started.
+◇ Test "a client that leaves an idle stream ends it" started.
+◇ Test "the server options are asked for by an asterisk, and a body is limited by its media type" started.
+◇ Test "what a client sends into an open stream is discarded" started.
+◇ Test "a HEAD request gets the head with the length of the body and no body" started.
+◇ Test "an HTTP/1.0 request without keep-alive gets Connection close and then the end of the connection" started.
+◇ Test "a request reaches the answer as an RFC 9110 request, with its host, and its answer goes back" started.
+◇ Test "a server that cannot listen says where and why" started.
+◇ Test "an HTTP/1.0 connection that asked to stay open stays open after a cut answer" started.
+◇ Test "the standard log writes an event to standard error as one line" started.
+◇ Test "an answer over the time limit is cut off with 503 and logged" started.
+◇ Test "an address of an unknown version is an unsupported mechanism" started.
+◇ Test "serve listens on the port it reports, answers, logs the path without its query, and stops when cancelled" started.
+◇ Test "one connection carries several requests, one after the other" started.
+◇ Test "a request that is open when the task is cancelled still gets its whole answer" started.
+◇ Test "a HEAD request for a streamed answer gets the head and no chunk" started.
+◇ Test "a port another server holds is refused as unbound" started.
+◇ Test "a body over the limit is refused with 413 and never reaches the answer" started.
+◇ Test "a streamed answer is written chunk by chunk, unbuffered, and outlives the time limit" started.
+◇ Test "a content the function did not read is taken before the switch and is not handed over" started.
+◇ Test "a switch made from another request is answered with 500 and never runs" started.
+◇ Test "an HTTP/1.0 request is not upgraded" started.
+◇ Test "other connections go on while one is switched, and a stop lets the switched ones say goodbye" started.
+◇ Test "work beside a server is cancelled and awaited when the server stops on its own" started.
+◇ Test "a request whose content is over the limit is refused with 413 and is not switched" started.
+◇ Test "a function that does not end after it is told to stop is cancelled after the deadline" started.
+◇ Test "a switch that was not asked for is refused by a typed error" started.
+◇ Test "an upgrade the client asked for gets 101 and the connection, which echoes" started.
+◇ Test "bytes that came with the request are the first the function reads" started.
+◇ Test "a CONNECT gets 200 without a length and then a tunnel" started.
+◇ Test "the connection ends when the function returns at once" started.
+◇ Test "a file of the folder is served with its content type and the stated headers" started.
+◇ Test "a range past the end is refused with the length, and a range held against another tag is answered whole" started.
+◇ Test "an unknown path or a hidden file answers 404 with the stated page" started.
+◇ Test "a byte range is answered with that part of the file" started.
+◇ Test "the connection ends and is logged as cut off when the function throws" started.
+◇ Test "a folder asked without its slash moves to it" started.
+◇ Test "another host name or plain http moves to the one origin with 308" started.
+◇ Test "a page is compressed for a reader that takes gzip" started.
+◇ Test "HEAD answers with the length of the file and no body" started.
+◇ Test "the function sees the limit it passed" started.
+◇ Test "the time limit cuts off a function that waits for a slow sender" started.
+◇ Test "a body at the limit passes" started.
+◇ Test "a small echo ends with its last chunk" started.
+◇ Test "an answer before a large rest says close, reaches a client that still sends, and closes" started.
+◇ Test "a chunk that is malformed fails the body and gets no answer" started.
+◇ Test "a body far larger than what the server holds arrives in small pieces" started.
+◇ Test "the function reads the first piece before the sender sends the rest" started.
+◇ Test "a length past the limit is refused before the client is told to continue" started.
+◇ Test "chunks past the small bound after an answer close the connection" started.
+◇ Test "a client that sends for longer than the allowed silence after an early answer is not cut off" started.
+◇ Test "a streamed answer reads the body while it is written, no faster than the client takes it" started.
+◇ Test "an answer goes out before the body has ended, and a small rest leaves the connection open" started.
+◇ Test "a body past the limit gets 413 whatever the function answers, and the next request is served" started.
+◇ Test "100 Continue goes out at the first read and not before" started.
+◇ Test "a body cut at every byte arrives whole, with its trailers, on one connection" started.
+◇ Test "a request without a body has none to read" started.
+◇ Test "a body read after its answer has gone out is closed" started.
+◇ Test "a sender that breaks off fails the body and gets no answer" started.
+◇ Test "an answer that reads nothing sends no 100 Continue and closes" started.
+◇ Test "an early answer waits for the rest no longer than the deadline" started.
+◇ Test "the whole-body form tells a client that waits to continue" started.
+◇ Test "a sender is held back while the function does not read" started.
+◇ Test case passing 2 arguments path → "/", type → "text/html; charset=utf-8" to "a file of the folder is served with its content type and the stated headers" started.
+◇ Test case passing 2 arguments path → "/style.css", type → "text/css; charset=utf-8" to "a file of the folder is served with its content type and the stated headers" started.
+◇ Test case passing 1 argument path → "/nothing" to "an unknown path or a hidden file answers 404 with the stated page" started.
+◇ Test case passing 2 arguments path → "/film.mp4", type → "video/mp4" to "a file of the folder is served with its content type and the stated headers" started.
+◇ Test case passing 1 argument path → "/.env" to "an unknown path or a hidden file answers 404 with the stated page" started.
+◇ Test case passing 1 argument path → "/about/nothing" to "an unknown path or a hidden file answers 404 with the stated page" started.
+◇ Test case passing 2 arguments host → "www.rule.codes", fields → "" to "another host name or plain http moves to the one origin with 308" started.
+◇ Test case passing 3 arguments range → "bytes=2-4", content → "bytes 2-4/10", body → "234" to "a byte range is answered with that part of the file" started.
+◇ Test case passing 2 arguments host → "other.example", fields → "" to "another host name or plain http moves to the one origin with 308" started.
+◇ Test case passing 2 arguments host → "rule.codes", fields → "X-Forwarded-Proto: http
+" to "another host name or plain http moves to the one origin with 308" started.
+◇ Test case passing 3 arguments range → "bytes=7-", content → "bytes 7-9/10", body → "789" to "a byte range is answered with that part of the file" started.
+◇ Test case passing 3 arguments range → "bytes=-2", content → "bytes 8-9/10", body → "89" to "a byte range is answered with that part of the file" started.
+◇ Test "a server that gets SIGTERM or SIGINT answers the open exchange and exits with 0" started.
+◇ Test case passing 1 argument body → "Content-Length: 5
+
+hello" to "a body at the limit passes" started.
+◇ Test case passing 1 argument body → "Transfer-Encoding: chunked
+
+3
+hel
+2
+lo
+0
+
+" to "a body at the limit passes" started.
+◇ Test case passing 1 argument body → "Content-Length: 6
+
+hello!" to "a body past the limit gets 413 whatever the function answers, and the next request is served" started.
+◇ Test case passing 1 argument body → "Transfer-Encoding: chunked
+
+3
+hel
+3
+lo!
+0
+
+" to "a body past the limit gets 413 whatever the function answers, and the next request is served" started.
+◇ Test case passing 2 arguments text → "POST /a HTTP/1.1
+Host: localhost
+Content-Length: 5
+
+hello", expected → "got hello []." to "a body cut at every byte arrives whole, with its trailers, on one connection" started.
+◇ Test case passing 2 arguments text → "POST /a HTTP/1.1
+Host: localhost
+Transfer-Encoding: chunked
+
+2
+he
+3;x=y
+llo
+0
+X-Sum: 7
+
+", expected → "got hello [X-Sum: 7]." to "a body cut at every byte arrives whole, with its trailers, on one connection" started.
+◇ Test case passing 1 argument signal → SIGTERM to "a server that gets SIGTERM or SIGINT answers the open exchange and exits with 0" started.
+◇ Test case passing 1 argument signal → SIGINT to "a server that gets SIGTERM or SIGINT answers the open exchange and exits with 0" started.
+✔ Test "the standard log writes an event to standard error as one line" passed after 0.066 seconds.
+✔ Test "a switch that was not asked for is refused by a typed error" passed after 0.066 seconds.
+✔ Test "a server that cannot listen says where and why" passed after 0.104 seconds.
+✔ Test "an address of an unknown version is an unsupported mechanism" passed after 0.104 seconds.
+✔ Test "a port another server holds is refused as unbound" passed after 0.104 seconds.
+✔ Test "work beside a server is cancelled and awaited when the server stops on its own" passed after 0.104 seconds.
+✔ Test "a body over the limit is refused with 413 and never reaches the answer" passed after 0.141 seconds.
+✔ Test "a request whose content is over the limit is refused with 413 and is not switched" passed after 0.141 seconds.
+✔ Test "a file of the folder is served with its content type and the stated headers" with 3 test cases passed after 0.156 seconds.
+✔ Test "an unknown path or a hidden file answers 404 with the stated page" with 3 test cases passed after 0.156 seconds.
+✔ Test "another host name or plain http moves to the one origin with 308" with 3 test cases passed after 0.156 seconds.
+✔ Test "a folder asked without its slash moves to it" passed after 0.156 seconds.
+✔ Test "a byte range is answered with that part of the file" with 3 test cases passed after 0.156 seconds.
+✔ Test "HEAD answers with the length of the file and no body" passed after 0.156 seconds.
+✔ Test "a page is compressed for a reader that takes gzip" passed after 0.300 seconds.
+✔ Test "the server options are asked for by an asterisk, and a body is limited by its media type" passed after 0.306 seconds.
+✔ Test "a HEAD request gets the head with the length of the body and no body" passed after 0.306 seconds.
+✔ Test "an HTTP/1.0 request without keep-alive gets Connection close and then the end of the connection" passed after 0.306 seconds.
+✔ Test "a request reaches the answer as an RFC 9110 request, with its host, and its answer goes back" passed after 0.306 seconds.
+✔ Test "an HTTP/1.0 request is not upgraded" passed after 0.306 seconds.
+✔ Test "bytes that came with the request are the first the function reads" passed after 0.306 seconds.
+✔ Test "a HEAD request for a streamed answer gets the head and no chunk" passed after 0.306 seconds.
+✔ Test "the connection ends when the function returns at once" passed after 0.306 seconds.
+✔ Test "a switch made from another request is answered with 500 and never runs" passed after 0.306 seconds.
+✔ Test "the connection ends and is logged as cut off when the function throws" passed after 0.305 seconds.
+✔ Test "the function sees the limit it passed" passed after 0.305 seconds.
+✔ Test "a body at the limit passes" with 2 test cases passed after 0.305 seconds.
+✔ Test "a small echo ends with its last chunk" passed after 0.305 seconds.
+✔ Test "a chunk that is malformed fails the body and gets no answer" passed after 0.305 seconds.
+✔ Test "a length past the limit is refused before the client is told to continue" passed after 0.305 seconds.
+✔ Test "a request without a body has none to read" passed after 0.305 seconds.
+✔ Test "a sender that breaks off fails the body and gets no answer" passed after 0.306 seconds.
+✔ Test "a body read after its answer has gone out is closed" passed after 0.306 seconds.
+✔ Test "an answer that reads nothing sends no 100 Continue and closes" passed after 0.306 seconds.
+✔ Test "chunks past the small bound after an answer close the connection" passed after 0.306 seconds.
+✔ Test "a client that leaves an idle stream ends it" passed after 0.309 seconds.
+✔ Test "the function reads the first piece before the sender sends the rest" passed after 0.320 seconds.
+✔ Test "the whole-body form tells a client that waits to continue" passed after 0.320 seconds.
+✔ Test "one connection carries several requests, one after the other" passed after 0.322 seconds.
+✔ Test "a content the function did not read is taken before the switch and is not handed over" passed after 0.322 seconds.
+✔ Test "an upgrade the client asked for gets 101 and the connection, which echoes" passed after 0.322 seconds.
+✔ Test "a CONNECT gets 200 without a length and then a tunnel" passed after 0.322 seconds.
+✔ Test "an answer goes out before the body has ended, and a small rest leaves the connection open" passed after 0.321 seconds.
+✔ Test "a body past the limit gets 413 whatever the function answers, and the next request is served" with 2 test cases passed after 0.321 seconds.
+✔ Test "what a client sends into an open stream is discarded" passed after 0.323 seconds.
+✔ Test "serve listens on the port it reports, answers, logs the path without its query, and stops when cancelled" passed after 0.332 seconds.
+✔ Test "a request that is open when the task is cancelled still gets its whole answer" passed after 0.335 seconds.
+✔ Test "an open stream ends when the task is cancelled, so the server stops" passed after 0.337 seconds.
+✔ Test "a range past the end is refused with the length, and a range held against another tag is answered whole" passed after 0.338 seconds.
+✔ Suite "Folder Tests" passed after 0.341 seconds.
+✔ Test "an answer over the time limit is cut off with 503 and logged" passed after 0.341 seconds.
+✔ Test "100 Continue goes out at the first read and not before" passed after 0.339 seconds.
+✔ Test "the time limit cuts off a function that waits for a slow sender" passed after 0.368 seconds.
+✔ Test "a server that gets SIGTERM or SIGINT answers the open exchange and exits with 0" with 2 test cases passed after 0.337 seconds.
+✔ Suite "Signal Tests" passed after 0.392 seconds.
+✔ Test "other connections go on while one is switched, and a stop lets the switched ones say goodbye" passed after 0.394 seconds.
+✔ Test "a streamed answer is written chunk by chunk, unbuffered, and outlives the time limit" passed after 0.561 seconds.
+✔ Test "an HTTP/1.0 connection that asked to stay open stays open after a cut answer" passed after 0.624 seconds.
+✔ Test "an HTTP/1.0 request with keep-alive gets Connection keep-alive and the connection stays open" passed after 0.670 seconds.
+✔ Suite "Serve Tests" passed after 0.671 seconds.
+✔ Test "a function that does not end after it is told to stop is cancelled after the deadline" passed after 0.750 seconds.
+✔ Suite "Switch Tests" passed after 0.752 seconds.
+✔ Test "a sender is held back while the function does not read" passed after 0.797 seconds.
+✔ Test "an early answer waits for the rest no longer than the deadline" passed after 1.021 seconds.
+✔ Test "a streamed answer reads the body while it is written, no faster than the client takes it" passed after 1.114 seconds.
+✔ Test "a body cut at every byte arrives whole, with its trailers, on one connection" with 2 test cases passed after 1.720 seconds.
+✔ Test "an answer before a large rest says close, reaches a client that still sends, and closes" passed after 2.008 seconds.
+✔ Test "a client that sends for longer than the allowed silence after an early answer is not cut off" passed after 2.230 seconds.
+✔ Test "a body far larger than what the server holds arrives in small pieces" passed after 6.327 seconds.
+✔ Suite "HTTP.Server.Responder.Arrival Tests" passed after 6.329 seconds.
+✔ Test run with 65 tests in 5 suites passed after 6.330 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "HTTP Server Command Tests" started.
+◇ Test "a taken port is named with what to do about it" started.
+◇ Test "a server listens on the loopback address and port 8080 unless it is told otherwise" started.
+◇ Test "the options name the address and the port" started.
+◇ Test "a port or a host that cannot be read is refused" started.
+◇ Test case passing 1 argument arguments → ["--port", "eighty"] to "a port or a host that cannot be read is refused" started.
+◇ Test case passing 1 argument arguments → ["--port", "65536"] to "a port or a host that cannot be read is refused" started.
+◇ Test case passing 1 argument arguments → ["--bind", "a b"] to "a port or a host that cannot be read is refused" started.
+✔ Test "a server listens on the loopback address and port 8080 unless it is told otherwise" passed after 0.005 seconds.
+✔ Test "a taken port is named with what to do about it" passed after 0.005 seconds.
+✔ Test "the options name the address and the port" passed after 0.005 seconds.
+✔ Test "a port or a host that cannot be read is refused" with 3 test cases passed after 0.005 seconds.
+✔ Suite "HTTP Server Command Tests" passed after 0.005 seconds.
+✔ Test run with 4 tests in 1 suite passed after 0.006 seconds.
