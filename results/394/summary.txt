@@ -1,0 +1,11 @@
+===== SUMMARY (pkg rule-codes/http-client, exit 1) =====
+rule-codes/http-client 2b0729b
+----- failed expectations -----
+----- error lines -----
+   |                                                      `- error: value of type 'HTTP.Client.Streaming' has no member 'stream'
+   |                                               `- error: value of type 'HTTP.Client.Streaming' has no member 'stream'
+/Users/runner/work/_temp/w/src/http-client/Tests/HTTP Client Network Tests/HTTP.Client.Streaming Tests.swift:24:54: error: value of type 'HTTP.Client.Streaming' has no member 'stream'
+/Users/runner/work/_temp/w/src/http-client/Tests/HTTP Client Network Tests/HTTP.Client.Streaming Tests.swift:52:47: error: value of type 'HTTP.Client.Streaming' has no member 'stream'
+error: Build failed
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/http-client/Tests/HTTP\ Client\ Network\ Tests/HTTP.Client.Streaming\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: fatalError
