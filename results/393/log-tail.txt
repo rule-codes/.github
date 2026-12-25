@@ -1,0 +1,399 @@
+[4967 / 5038] Kernel Completion
+[4973 / 5039] Kernel Completion
+[4975 / 5039] Thread
+[4979 / 5043] Thread
+[4980 / 5043] Thread
+[4986 / 5044] Thread
+[4988 / 5044] Thread
+[4988 / 5044] File System
+[4992 / 5052] File System
+[4993 / 5052] File System
+[4995 / 5052] File System
+[4996 / 5052] File System
+[5001 / 5052] File System
+[5002 / 5052] File System-product
+[5003 / 5053]
+[5003 / 5053] TLS
+[5007 / 5067]
+[5009 / 5067]
+[5011 / 5067]
+[5014 / 5067] File System
+[5019 / 5067] TLS
+[5020 / 5067] TLS
+[5028 / 5068] TLS
+[5029 / 5068] TLS
+[5032 / 5068] TLS Tests-product
+[5034 / 5069]
+[5037 / 5083]
+[5038 / 5083]
+[5039 / 5083] TLS-product
+[5042 / 5083]
+[5043 / 5089]
+[5044 / 5089]
+[5045 / 5089]
+[5046 / 5089]
+[5050 / 5089] TLS Security
+[5051 / 5089] TLS Tests-product
+[5053 / 5089] TLS Security
+[5055 / 5089] TLS Security
+[5066 / 5089] TLS Security
+[5067 / 5089] TLS Security-product
+[5069 / 5089] TLS Security Tests-product
+[5071 / 5089] TLS Security Tests-product
+[5073 / 5090] TLS Security Tests-product
+[5075 / 5093] TLS Security Tests-product
+[5076 / 5093] TLS Security Tests-product
+[5078 / 5093] TLS Security Tests-product
+[5081 / 5093] TLS Security Tests-product
+[5085 / 5093] TLS Security Tests-product
+[5086 / 5093] TLS Tests-product
+[5089 / 5093] TLS Security Tests-product
+Build complete! (319.99 sec)
+Test Suite 'All tests' started at 2026-12-25 10:22:56.311.
+Test Suite 'All tests' passed at 2026-12-25 10:22:56.313.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+Test Suite 'All tests' started at 2026-12-25 10:22:56.517.
+Test Suite 'All tests' passed at 2026-12-25 10:22:56.520.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.003) seconds
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite TLS started.
+◇ Suite "Limbo Tests" started.
+◇ Suite "TLS.Handshake Tests" started.
+◇ Suite "TLS.Connection Tests" started.
+◇ Suite Client started.
+◇ Suite Trust started.
+◇ Test "the faults that are left are known in number" started.
+◇ Test "the client judges every server case as expected, or as the list of differences says" started.
+◇ Test "each case is listed once, under a reason" started.
+◇ Test "a server name is acknowledged without data" started.
+◇ Suite Test started.
+◇ Suite Identity started.
+◇ Suite Test started.
+◇ Test "after a request the transcript starts with the hash of the first ClientHello" started.
+◇ Test "a TLS 1.2 server that echoes the session identifier claims a session that is not there" started.
+◇ Test "a P-384 key that signs with SHA-256 is accepted in TLS 1.2 and not in TLS 1.3" started.
+◇ Test "a request with another suite, a cookie twice, an empty cookie or an unknown extension is refused" started.
+◇ Test "a certificate whose key usage leaves signatures out is refused" started.
+◇ Test "a TLS 1.2 server may name its groups" started.
+◇ Test "a request that changes nothing, or names a group, is refused" started.
+◇ Test "a TLS 1.3 server that does not echo the session identifier is refused" started.
+◇ Test "a request with a cookie is answered once, with the cookie" started.
+◇ Test "an extension the client did not offer is refused wherever it comes" started.
+◇ Test "a server hello of another legacy version is refused" started.
+◇ Test "an offered extension in the wrong message, or twice, is refused" started.
+◇ Test "a limited number of records may pass without data" started.
+◇ Test "a handshake message over 128 KiB is refused at its header" started.
+◇ Test "a sealed record that opens to more than 16 KiB is refused" started.
+◇ Test "a record that does not open ends both ways, and the other side learns why" started.
+◇ Test "after the last key update a connection ends at the limit of its keys" started.
+◇ Test "a server that cancels in TLS 1.3 can still send its data" started.
+◇ Test "a limited number of key updates may pass without data" started.
+◇ Test "a TLS 1.2 connection has no key update at that limit" started.
+◇ Test "a limited number of cancels may pass in a handshake" started.
+◇ Test "after the last key update a request for one is ignored" started.
+◇ Test "keys are updated before they reach their limit, without asking the peer to" started.
+◇ Test "a stream that ends without close_notify is a cut" started.
+◇ Test "a server that cancels in a TLS 1.3 handshake is read on until it closes" started.
+◇ Test "a key update that asks for something unknown is refused" started.
+◇ Test "a plain record over 16 KiB is refused" started.
+◇ Test "a requested key update is answered before the next data" started.
+◇ Test "an empty handshake record is refused" started.
+◇ Test "a connection keeps every law of a stream, in TLS 1.3 and in TLS 1.2" started.
+◇ Test "a limited number of change records may pass in a handshake" started.
+◇ Suite "Edge Case" started.
+◇ Suite "TLS 1.2" started.
+◇ Suite Unit started.
+◇ Suite Test started.
+◇ Suite Unit started.
+◇ Suite "Edge Case" started.
+◇ Test case passing 2 arguments count → 32, isRead → true to "a limited number of records may pass without data" started.
+◇ Test case passing 2 arguments count → 33, isRead → false to "a limited number of records may pass without data" started.
+◇ Test case passing 1 argument legacy → false to "a stream that ends without close_notify is a cut" started.
+◇ Test case passing 1 argument legacy → true to "a stream that ends without close_notify is a cut" started.
+◇ Test case passing 2 arguments capacity → 64, legacy → false to "a connection keeps every law of a stream, in TLS 1.3 and in TLS 1.2" started.
+◇ Test case passing 2 arguments capacity → 64, legacy → true to "a connection keeps every law of a stream, in TLS 1.3 and in TLS 1.2" started.
+◇ Test case passing 2 arguments capacity → 4096, legacy → false to "a connection keeps every law of a stream, in TLS 1.3 and in TLS 1.2" started.
+◇ Test case passing 2 arguments capacity → 4096, legacy → true to "a connection keeps every law of a stream, in TLS 1.3 and in TLS 1.2" started.
+✔ Test "the faults that are left are known in number" passed after 0.302 seconds.
+✔ Test "each case is listed once, under a reason" passed after 0.302 seconds.
+◇ Suite Unit started.
+◇ Suite "Edge Case" started.
+✔ Test "a server name is acknowledged without data" passed after 0.303 seconds.
+✔ Test "a TLS 1.2 server that echoes the session identifier claims a session that is not there" passed after 0.303 seconds.
+✔ Test "after a request the transcript starts with the hash of the first ClientHello" passed after 0.303 seconds.
+✔ Test "a request with another suite, a cookie twice, an empty cookie or an unknown extension is refused" passed after 0.303 seconds.
+✔ Test "a certificate whose key usage leaves signatures out is refused" passed after 0.303 seconds.
+✔ Test "a TLS 1.2 server may name its groups" passed after 0.303 seconds.
+✔ Test "a TLS 1.3 server that does not echo the session identifier is refused" passed after 0.303 seconds.
+✔ Test "a P-384 key that signs with SHA-256 is accepted in TLS 1.2 and not in TLS 1.3" passed after 0.303 seconds.
+✔ Test "a request with a cookie is answered once, with the cookie" passed after 0.303 seconds.
+✔ Test "an extension the client did not offer is refused wherever it comes" passed after 0.303 seconds.
+✔ Test "a server hello of another legacy version is refused" passed after 0.303 seconds.
+✔ Test "an offered extension in the wrong message, or twice, is refused" passed after 0.303 seconds.
+◇ Test "A server whose chain reaches no trusted root is refused" started.
+◇ Test "A server whose certificate reaches no trusted root is accepted without verification" started.
+◇ Test "A chain with one flipped signature byte is refused" started.
+◇ Test "32 random bytes that are no P-256 scalar are drawn again" started.
+◇ Test "A replayed handshake of either version fails with the keys seen where no pin is met" started.
+◇ Test "The first ClientHello offers TLS 1.3 and the narrow TLS 1.2" started.
+◇ Test "A TLS 1.2 server random with a downgrade mark gets a fatal alert" started.
+◇ Test "A TLS 1.2 server that picks a suite the client did not offer gets a fatal alert" started.
+◇ Test "A HelloRequest after the handshake gets a fatal alert" started.
+◇ Test "A recorded TLS 1.2 session from openssl s_server replays" started.
+◇ Test "A record from openssl s_server opens with the keys that follow from its key log" started.
+◇ Test "A handshake over a P-384 chain signed with ecdsa-with-SHA384 verifies ecdsa_secp384r1_sha384" started.
+◇ Test "A client given no clock reads the system time" started.
+◇ Test "A handshake after bytes on the open connection, without verification and without ALPN, to an address" started.
+◇ Test "A handshake with a local server over an RSA leaf verifies RSA-PSS and PKCS #1" started.
+◇ Test "A handshake over an RSA leaf signed with sha512WithRSAEncryption is accepted" started.
+◇ Test "A server that asks for a client certificate gets an empty Certificate and the protocol it selected" started.
+◇ Test "A handshake where the server picks secp256r1 agrees with P-256" started.
+◇ Test "A handshake with a local server over an ECDSA chain carries data both ways" started.
+◇ Test "A replayed handshake of either version completes where a pin is met" started.
+◇ Test "A pin for another host asks nothing of this one" started.
+◇ Test "One key of several is enough" started.
+◇ Test "A certificate that the trust's list leaves out is accepted" started.
+◇ Test "A PEM text of three blocks gives three anchors" started.
+◇ Test "A P-384 chain signed with ecdsa-with-SHA384 and an RSA leaf signed with SHA-512 validate" started.
+◇ Test "A chain signed with ecdsa-with-SHA512 validates" started.
+◇ Test "A pin on the leaf, an intermediate or the root is met" started.
+◇ Test "The chain to the root validates for server.test" started.
+◇ Test "A pin names the key of every certificate for it" started.
+◇ Test "The platform trust store holds anchors where the platform has one" started.
+◇ Test "A certificate that is no authority gives no anchor" started.
+◇ Test "The intermediate as anchor validates the leaf alone" started.
+◇ Test "A pin on the parent domain covers a subdomain only with its subdomains" started.
+◇ Test "A distrusted certificate anywhere on the only path is refused" started.
+◇ Test "An empty set of keys is not a pin, and a digest of another length is not a key" started.
+◇ Test "A second path that avoids the distrusted certificate is taken" started.
+◇ Test "A leaf whose key the client cannot verify with is refused" started.
+◇ Test "An issuer of the right name that leads nowhere does not hide the good one" started.
+◇ Test "A required certificate policy refuses a chain that names none" started.
+◇ Test "A signature by an RSA key of 1024 bits is refused" started.
+◇ Test "A chain with more paths than the bound is refused" started.
+◇ Test "A pinned key in a chain that is not valid does not make it valid" started.
+◇ Test "A certificate whose extendedKeyUsage leaves serverAuth out is refused" started.
+◇ Test "A pinned key that the server sends beside the chain does not count" started.
+◇ Test "A valid chain without a pinned key is refused and names the keys seen" started.
+◇ Test "A chain without its intermediate is refused" started.
+◇ Test "A pin with subdomains covers its own host, in any case of letters" started.
+◇ Test "A leaf that does not name the host is refused" started.
+◇ Test "A chain to an anchor the client does not trust is refused" started.
+◇ Test "An issuer whose extendedKeyUsage leaves serverAuth out is refused, and another path is taken" started.
+◇ Test "A distrusted certificate is no anchor" started.
+◇ Test "A chain whose leaf signature does not verify is refused" started.
+◇ Test "A chain before its validity is refused" started.
+◇ Test "Encoded certificates give the leaf, and an empty or unreadable list is refused" started.
+◇ Test "A certificate whose status the trust's lists do not settle is refused" started.
+◇ Test "A certificate that the trust's list revokes is refused" started.
+◇ Test "Another certificate for a distrusted name and key is refused" started.
+◇ Test "A root before its validity is refused" started.
+◇ Test "A key of any pin that applies to the host is enough" started.
+✔ Test "a request that changes nothing, or names a group, is refused" passed after 0.405 seconds.
+◇ Test case passing 2 arguments session → Session(client: "160303011b010001170303404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f2060616263\n6465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f00061301c02bc02f010000c8002b000504030403\n03000a00060004001d0017000d0010000e04030503080408050401050106010033006b0069001d00208f40c5adb68f25\n624ae5b214ea767a6ec94d829d3d7b5e1ad1ba6f3e2138285f0017004104c6559d416dfb56af714f146d917c24abf818\nb2fb121604129649848230a2d258b2a6d82dc6c6734cf092ffaa9fc012f10f7008d3952a08d5797e85feaba5d977000b\n0002010000170000ff0100010000000010000e00000b7365727665722e746573740010000b000908687474702f312e31\n14030300010117030300136c41ffda1e4fb902ffd7fd813aa3d4a5fb82b7", server: "160303007a0200007603039aa60584ed69cafb4b1e45c36d2ba7976026928b0e646f985db06e5f24bdd5c92060616263\n6465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f130100002e002b0002030400330024001d0020f4\n411623745ec150a74104d4db11583f8d4ba3f336b94556baf31c4e934d3b34140303000101170303002616c3cb7a38b7\nec116fa8ddcd6a20fb7e6b837e3c72b7f35554f6d5bfe6dc6641005a618c95a2170303041d301d1724fecf84e048a20d\n597824c4fa328b24561e7c5a3cbfe6fbb256dfe739e02c2073e9d338d38064e537cd6bcc13bcabcb3eae81eace4dadbe\n31a3d4f47de57def4cf669e89657771ade42f5e0964f4c75162bec0fc0ba7696b4fa6f1326e16015e630575221c3a9ec\n5ec8983ba27908692039ecd6bef45000228142c0d6188d35ce91e8f6fefc86b9bd6b95066b60d49ddce019494742b019\n1380d6dfe737674ae95f30ceedbb7b04531759e5c52027f833291677cf70fa25f30bbc0016e691c53e96e064af90aec1\n50186e061465955a5968c3527905baeb64ff237f8f746f043566ac067367a58fe0f2f8649c753c9bea69ace58294ac0c\n60d6209a0b17736978d8f352d57fe08fa4261497737726da10597ace2ab70522b4c45d08d587a94e3a63c0dfa00e9d79\n5aac5638e6820fce3a8275b4a97757030ba6b91175c1c1ab0488deb8712a6de4f35173c42b2dad457d422287e921ef00\nb4bbadb1a61387c4da3c55306bb7d607274daad5180c23cb2a733bb99773546bec742a5e726f35a52ab35d80c9dad35b\n8b5b32b2aeb5cfb6632079fb4f31569b799fe4b1ec1c81795007089a3911c4d44eaf21676b39f0ecd4a9c354a8d53e8c\ne4d0a7bce4ad7803a49b6b2176d452f1436ab493b84ef78e0e8c965c451ad28b75d5f3b4824653a0687f6b2f6da440c2\n82332839b9ec0f9b5a342c929b906ceb8c677f99cab3e24e94ceebaabb2c42dda19dfbadfa640de096a33a6e47e0ef7d\nc40f4ad1a4736096739f2ee7b9fc8a062d0289de2b6f4814e0608e2d50fb35acefe69adeb64a10f392d653b9e61616dd\n4a6a747fbf97d43b293a11887719876ace7d91410b5fa30e23f8433adbf6794896d82ab29d69ece95a21af23dcb62169\n2bc7d5e1c3d38badda6552dfa0b8aea70d6b9179dbc2b7355aebe54e145d11d71b5158b0c01a02fa59631c200a650663\nfbe96c175799f478aeb1717552c51ade7f028875de594c9dab929a6ac67f4462d277f0398c2844f737093d5e921ea0d0\nf51e42b28df50aaae896426f963311c4bc403c254b53954a8e30ebe7d88599ae72e361eb37465a27fc808eb886d6f1a3\na27d89278908040f7e1959f68ea91bd1fa67154ec67e8e470894ad843c72752c12e904d9f2c729495d459b4ccdf4b0db\n065b7c3303ba20c6927220ea0c4b12eab037bbcfea513ef096e1c07c465b04a0fa51544b35c81b2b30a717147a520476\n8255a6fa7a999408891c2f896ca81779bc5114ad9fa35894c332187ef68af7f16b64ac22542aaf5b69d3498d309f9244\n83ade4b6493eafcf11b4f694f33bb0c73f2b03935acc6d8168d9f1ba3e27afa3c3214a3bab6fc0ff9ae87660def99316\n9b04227e48b9834b1496c79024adc634cef5ebffc838a342f850e104d4c977ef25ca5134170b87c8f64fe85341627592\nc202a0e341612a0ec39540c7576b86bfa70cc148da9e15cf1260894541a95f3ea6ce17030300800fc69c0f26013cceae\n300c713264c9f81cd017588778e5b4251cdd6698c37626eb34767991096c44a2cc0d7fd00938f49ef0334713e1243836\n618d129cd0bd1ef7541fa21415b1b86597db1caba5f224521d9423c79653ee4a58285dd53a29c58d03c0bac3dc2ce1d5\ndb7b5331a624e8f8a649ebf86a2941780c6e13711b82321703030035c705143e66edba874b9b72e9f1da0c7f20d49159\n6f240b703ef7aa23bc4ac779049eeacb9d4631f55a17aab61d4217da38c9402cb7", prelude: false, primary: ""), root → "-----BEGIN CERTIFICATE-----
+MIIBvzCCAUWgAwIBAgIULd8eFb56/P+oTaAOpUNuRMpXEdEwCgYIKoZIzj0EAwMw
+HjEcMBoGA1UEAwwTVExTIFRlc3QgUC0zODQgUm9vdDAgFw0yNjEyMTcwMzE0Mzda
+GA8yMTI2MTEyMzAzMTQzN1owHjEcMBoGA1UEAwwTVExTIFRlc3QgUC0zODQgUm9v
+dDB2MBAGByqGSM49AgEGBSuBBAAiA2IABBTJd8CMHxUG+Px9RVg9qr+G1VjDRIsh
+kd0i8lqydXD2NsdSDIjE24JMyUZZONpjwYIwjBy7Ya/WfKy+l4qQisJ0F2Ry3qvk
+wys7ikctg29DGBEYkcwfbTOCuO4C/ieULaNCMEAwDwYDVR0TAQH/BAUwAwEB/zAO
+BgNVHQ8BAf8EBAMCAQYwHQYDVR0OBBYEFCTBzzhPAniNg6/+fmSLxf68T6v8MAoG
+CCqGSM49BAMDA2gAMGUCMFFJ/FUOiLyB8sgIZqdE7U1FS9EUqQcZAVeXYyPe6XpJ
+tc5eHqtCwAJF3JAwEyqtvQIxAMe87Qr7Ol1ui85EmBkYk576dur+8nzhJ5IZV2ev
+6Osx69p8KpdBDeO8Tf0kooB9KQ==
+-----END CERTIFICATE-----" to "A chain with one flipped signature byte is refused" started.
+◇ Test case passing 2 arguments session → Session(client: "160303011b010001170303404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f2060616263\n6465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f00061301c02bc02f010000c8002b000504030403\n03000a00060004001d0017000d0010000e04030503080408050401050106010033006b0069001d00208f40c5adb68f25\n624ae5b214ea767a6ec94d829d3d7b5e1ad1ba6f3e2138285f0017004104c6559d416dfb56af714f146d917c24abf818\nb2fb121604129649848230a2d258b2a6d82dc6c6734cf092ffaa9fc012f10f7008d3952a08d5797e85feaba5d977000b\n0002010000170000ff0100010000000010000e00000b7365727665722e746573740010000b000908687474702f312e31\n140303000101170303001367172e6f2b6088a1bbc71ddd5959a6ba8aec54", server: "160303007a0200007603034c2a524a6824b2d4d48fb6a6a1f8fb13c5d044c99fb2115dadaedb567dedb9782060616263\n6465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f130100002e002b0002030400330024001d0020ec\n899a0b48d2cbda0fc24589421094e371d07597b336c6c4e7c817ce1db6da4e14030300010117030300268cf8970fa4d5\n3d83cc6194078de5cac27511e0eab071125c283b34586799436421e8d0130f11170303037479b2639fdcc85a524cd133\na4acdfaa96a2683258989d11e40c9c77b91589fe23c7060f5c5be1b9fe0392580e4b0faf15abef4f1dd66c3224982cc4\ncb18e37eb889846cdfaf2a44289fabb89eef443f319be130edd4a78f1cfdb50a30eaf21ca997411516945666333d9f70\na75916b9579b9971a5fbc79061fce21127c646d1d12665959e7fb795a49ba0ba75eec7340393ec5513a33f43bf3c3bae\n66090557d631d705c4d7aea8518396b004874a53d728840d29ebf14c3089d7c1ac66ef115f56a1accc646c9f0bb59631\na5904a484cb56d719add9c7b6aaaef12c0014953fe4d53cd83ea9bb75746d73e4a81cf9a342c9a33715c415f3f885f0c\n14c8600b5e8ee874597c95be40c3c881d5ea4e1e683da9d76c753686b376e5db86cd9ae948df991998ce9f79f2747f96\nb66df49fedacc0f8be4da83191533ebeb6e6802cb8bdc2be0d421717db81e8589982869b33b60717e075b748a9f48cbd\n2789c04e5efe855b37ae427736613df1ae8a6d548db48707fa7b43a8422ee906b88528a2193f4832b3bfd88c10762c23\n09673f8ff1ad03ac89ffc36f45f9f2706e1a639810e08c54270b187dff06f5ad5da2b14838568ea67f7823a3af7faeec\nffc9fadd9ec5407c20c9d01d30998ddfd78dc7f8b56d1e21ce443203d12683ffefb61e5e243731de099f587b44cd08ae\n3d17bdc7cfb8f2e32ecc4a6008fe626e28d0b8f73ba6eb6fd53764d834cc54aa1e181cbaabc4d3045d82a537b3d9f87d\n90986b5b5987d4e556003f6254ec04c937d812087dfc126de02242a0bd448eccc7769d78eeacd48e6f73d6d4a39f0b28\n76494908934aa744ce9c996af64fb12acbc59550e3ff5c9c173952ff2130203f84a1ac0129d6ac7d93b65b448aee1ce7\n6d54eb7e55ae0dc68b1dc7545d4aeeec03458102af175d5f857c37091967d4f2709e3769a530e38dfb5c7d021fb3f8cf\nf2372d54372d92831c9f09f1d97b2c4bc189d2cffd783dd3083ce3127e1fca918f8f6a353e72f1bc312941cafdfec786\n6e8f7bd75fa77bd8bb96d6d73985601bfadf06edfd879e952d9685386ec2951092ff7afb605e1a72632e9b421528ca1d\n5c1eacede28c8227346ec9ef990d3c304c102d847ae0b72aa7f1ec9da9203e2d05b7440545cb058916f7d0e9438f85df\n9d83c69cef89c037c9f7e3ca3631b3beba4b102c7aef51548ab27088a9beb2690e7f9588e3b2ce356a4e4d4b97b81e2b\n89b54bad83a371245817030301193ebabd8bfae925859245668a3deab2e7a2b2947bf089b3ba1cd403374b7c12773728\n80454ccdcbf3c55a3ef1650d6a51f86975f4645d10602290c37c12b919a7918463b4eb8f9079c4beb44b7f5f4d661de1\nd39546c24ae96d4356e5c7794fae2fd2881b80ae1a3cf81fb9b0f3350bbdc99186bd4a94a3e7b976338ec5739a55c76a\n273e5abbbe2f145299ff10a1447d4bbce0b32c8848c46968e87f1eb2981d353c287e619f60cadf7a92ef053e49ee5f3a\nb30b8b7658cea298648d0793b4d35d0bb33633a0ebb7e7c2db8fbb94bcead5463c2950f8604ae0a846a173f285708216\n224a4cbe326c6d063872cabb49a901b363e42fa02bb9d996a24cfec5cf198e4a79f058c9402e2b33f62331ef57ada8b8\nad67905ba2e42d17030300354373367c02f0b29252d7c0796df3b920b803a2528b260b8e388d3f0d4439bed4f02488d1\n988d6a92cf71672d9268f5b216b6e853da", prelude: false, primary: ""), root → "-----BEGIN CERTIFICATE-----
+MIIDEjCCAfqgAwIBAgIUfusLxHxLnAcdWuIuLpGcc7rmJGowDQYJKoZIhvcNAQEN
+BQAwIDEeMBwGA1UEAwwVVExTIFRlc3QgU0hBLTUxMiBSb290MCAXDTI2MTIxNzAz
+MTQzN1oYDzIxMjYxMTIzMDMxNDM3WjAgMR4wHAYDVQQDDBVUTFMgVGVzdCBTSEEt
+NTEyIFJvb3QwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQC5kkQ7JmAg
+u44tSh+5un+y8WTQv+PwaaDFbRhT2XHluNWNsYftUMb+FWI1tND7lrrKVCKs+smw
+aeu4oiy1jts7clN1VqwtnFu/m0TUQSuw+njl4BXiUl8UoxoKbOFNHVuCkiUhCo95
+amBiTVkz9M2no0kkhx4xzJ5iNVAN136QYMiE/7VLx1Z9aqSWReYsVp0Ty3fYw0di
+YnHBsmA2aKvmc9FnmU1fCrIt4d9AcsEESuEl+oXJxuGYctDx85xPVS3mrStHyCX/
+2ckuSmxaaQ58p85QI3V/fZzQMDoiVh/KDsrMbVCGRj9ANu1rprBXRJnHbSD958Kk
+5CL2itg8N2bhAgMBAAGjQjBAMA8GA1UdEwEB/wQFMAMBAf8wDgYDVR0PAQH/BAQD
+AgEGMB0GA1UdDgQWBBTTsHUKvq9hAfIFrvXY/Y5mwlO57jANBgkqhkiG9w0BAQ0F
+AAOCAQEAPd0HIUoBOKey8dKgTkZ248UQXZdOFo/ipmsZxqyDZGnPR6/Hsjwg5qq/
+hkgm6Fe6lT8GXKks1yRiXIN2uGVpoG5uCquNo1+F6lue44s14BMmDy08sLdS2mBU
+JA5/2WXV9NTm9qRARrKuVjMhgrrGXKYjMrfaksXyi5XM1X0YLc9BUeC0UEuU7cyS
+lqnNQEc1eQEjkKZbeDntu2I4fps5oENWCoxRtSkBYh+jC4W5cftTvDeGvwsKFJgw
+cD87zlcctJl5IhqIEKCq1PmplJmXlilR+MCncfcXmuvQQTH4rWyoFgLE3scHKpAh
+H6F/63QrkbcNAZNY1VI3+Mpwk2QbJg==
+-----END CERTIFICATE-----" to "A chain with one flipped signature byte is refused" started.
+◇ Test case passing 1 argument session → Session(client: "160303011b010001170303404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f2060616263\n6465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f00061301c02bc02f010000c8002b000504030403\n03000a00060004001d0017000d0010000e04030503080408050401050106010033006b0069001d00208f40c5adb68f25\n624ae5b214ea767a6ec94d829d3d7b5e1ad1ba6f3e2138285f0017004104c6559d416dfb56af714f146d917c24abf818\nb2fb121604129649848230a2d258b2a6d82dc6c6734cf092ffaa9fc012f10f7008d3952a08d5797e85feaba5d977000b\n0002010000170000ff0100010000000010000e00000b7365727665722e746573740010000b000908687474702f312e31\n1403030001011703030035bd800eeb21e12229e5dc7eb7549dfde753e8d9dc589ff55b609b527a78d1d0f2f151836485\n2237b327d71b3abb379a261e99d093df1703030017e628b8f6bb3fba67bef26e3c8bec5350c877730ad1e37817030300\n13fd1a5058f8accf456c00d7bd211622592bb10e", server: "160303007a0200007603034b08d6010ef429878b0e7ea986dc0aea6cb8f06fb950ad3f7532e10477d26a282060616263\n6465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f130100002e002b0002030400330024001d0020e7\n1a05257c200ea609d6414b533fad9198e1dbe5469c9fe161ead0b0a379e67c140303000101170303002695e32fbfa90a\nf0c929efa7201f8fb2d4eff9ed29b82e2b437acc8338f5a4e58ce4bffcdb3f7117030303902afae4309e63d69bbe11ca\n62fe6fd0ad253927b9e0af347c42fda0d4ff3a151864f08914139327a26af59bc52f1664dff8520ab4eb2ad7d031adca\n1c0bb957cce7ce3a675714979bbd1fb659fb881d0380dccf31026c42cf3a162d7b0c2842e6d495dcd5463cd9b9cb0d31\n8d915fc57fdc92d2a29135bbca54cab02d529b6e838eb6daaa4b8006d9e0ec0f607cc17a9c06065dd6725175348a36bd\nf6eca8831c663bb88879603e4b46e04ee855cbb01596c9e052198dadf7a795ffc74dbbe62fe58eeeae2e1c0af2fe006c\nce9761ddf3b2dd2a3de9fe17fa3c76b49fc6e50effa665f901b0f18f230cc65e9cbf6445fc68ca44b22bb75d7c58c04f\nb766abc408af3208e953b4c4d74e8ae815fd388b1be6d800961a635593b2cd9e8dfd74bdcacedadecf0e1e9cd1aea1c3\n9de2e71821582eb40ad0caec4ef21e068bab62f9df57b8bc22d17054fb426acf34203cffc532725415d873d1af5d3f80\n034617707a5786dc4b2cccc84f1de81598d8858d1328131f09966f9a5789cae9b9e63f5b762a1a398103005713a2d4a8\n8acfc12eccfab58d5d66cd7e13506ff7c31e35d6159babbc39ba3dedb1396e67b3db0f5e2a2d65406ea6454530aec966\n203840afd293a44febe2f43728bae1529ffeb82c0ef4ff44b2f1b29b2ff208d6f0dc3bb13ecc3c607302514b839f44d1\naa05ac2079f95c79dff3f68d0669143bd66f99e456b441cb0588eb0e4b79914408b6c2ea09e7e6446672515728008324\n7b2f3418a039f2076f81a1e4f502c45ea2e2664acac5558fa257cd20eaaec275b99e00bfd7a03aad9da64235fb84bf62\n47a3cbb39162503bc6f5158838313e6684f72e936d97cad47077341105fde60f35667d4e9cd2260571b2b966063e6548\ndf6e17d56fa1d44971a3266ba280597ef54a729ae127bcb01945038b15e7c2afbbaf4efecdbd810e3273c7091b4bed87\n51bda81b2508772012372a4449ad3838ab8535ff9caa76646c7d9a5e8245258e51270e6f589742430edc4c6ede72a471\ncee658817a2b8ad9ba7e019dcd70425ee449a3683b1176528daf5cf0623f583f5a333620268bcb59ff36f7b1ae740c8c\nc8001c8c18aa2d0d948466c1637526039ed4e2940393c0cbdd1946a989f835fa42f78045f009115890e523be067785e6\nb66f8b319525c10e6f6c5c58c6a4a7cd81a812d7c41f1f6c7be406bfb869722f6d848985b124aadb08a614c5b6c3bae5\n4c9a7648e16952a984e4fa78de2c1357a6685195d9712799b046bb3f13622c313318f85afd170303006132a7c4bf50b6\na03b2ca2cfe888d6ef37125857f366eba2c0e336897848bc3a9bb078a559205d6b1eef9c0a62043db4e60657412ac364\nc86adfea2d13a81c90eb4da33c1c992db44a3f3d695937bcf8d2a7e33f302c9f17c9f6d14852270e8185681703030035\nf7bc28d9504ad76090177cb120b32e22cf3789a2fc0cfd759be5885b96df11a42bcb6be0b60d3c0ae8edca0e79ab9463\n92c45ad8c317030300fa6c2535ca2b2020fb6d3cc3bf16d02bad45a43ec569a12fb1576401f83e97468fae56cf21a2c9\n5850b0fb6f324b129690a0caf1c157d2d7b61ca80043e4cf7ef6568fc5b59371193ef64a6d8e29134ff3e47a4fa095bd\nef13416ccab7e9769227f8883752262ed3308c2904f24fb40c76659880cdf97bd3441b4c115a7d9808d3b744fe909ead\n3223f7f09e90f3fa20b1882de6a431853e2d9cab678cd02007923008790e969e4419f632e71d28fd8c9037da83b7d660\nafbbc5cc78827a9a0e1fb28777fd0be2761f4a51c8176a9e9675f5d8463e02eb498a5eb2cca5b139199f0c0cf8ddf026\ndc447fa6e7e87672993ecddf88214a2c0ab86fac17030300fa95adaeeb95e8f62d8282c287f2f27c3a020a69b7db7ba5\nac0d89099a8ebc637c0b8fec0e74ebde797fc97a53c24748043888becaad78b68386593ce5f9a46ee302f560f6ef1b00\n16d4e3dc46ee107af09fd9a5c3970c834a927c5726c6569974a29def24cac0138bd5bfd6d50071263e67759acdd30001\n457d9626f203897cff550348415f394c79e427a151ac9b8577b36894605691a80a5fc8d55a7f813ef618d6852981ee31\nf1509e750debe20441439065799e07559d456db72c96bd9cfef74375724d7f877e37c17c38b74277246240de86f67b0f\nb3d9f11f594f1cddb38de2d12994fa8e74691ca8b1f1f784251ac7eadde4208802a60d1703030017ee0f16bfa4cacc2c\n83f74771f21ac3ef43a60ca7517168", prelude: false, primary: "") to "A replayed handshake of either version fails with the keys seen where no pin is met" started.
+◇ Test case passing 1 argument session → Session(client: "160303011b010001170303404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f2060616263\n6465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f00061301c02bc02f010000c8002b000504030403\n03000a00060004001d0017000d0010000e04030503080408050401050106010033006b0069001d00208f40c5adb68f25\n624ae5b214ea767a6ec94d829d3d7b5e1ad1ba6f3e2138285f0017004104c6559d416dfb56af714f146d917c24abf818\nb2fb121604129649848230a2d258b2a6d82dc6c6734cf092ffaa9fc012f10f7008d3952a08d5797e85feaba5d977000b\n0002010000170000ff0100010000000010000e00000b7365727665722e746573740010000b000908687474702f312e31\n160303002510000021208f40c5adb68f25624ae5b214ea767a6ec94d829d3d7b5e1ad1ba6f3e2138285f140303000101\n16030300280000000000000000ac758b646a3ef59c8e23bbd5736e496cf8373a760d4c8025e7b544ec2df4b22d170303\n001e00000000000000012b448305cdc79d7d6fe262725dd7ab47da60092b554c150303001a0000000000000002b797be\n71727f666f8a51bb97b9f47a8811ed", server: "160303006c020000680303e26145264a3ec633bf39313d9e583455189dfd8fcc84ae060064d8791931b97e2099981a39\n46b7eca1396113918d42f7ad6892b4902ec54959a39577a33daa8682c02b000020ff01000100000b0004030001020010\n000b000908687474702f312e3100170000160303037a0b0003760003730001c9308201c53082016ba003020102021056\nc02019e808bb434987709c6db22171300a06082a8648ce3d0403023020311e301c06035504030c15544c532054657374\n20496e7465726d6564696174653020170d3236313231373033313433365a180f32313236313132333033313433365a30\n163114301206035504030c0b7365727665722e746573743059301306072a8648ce3d020106082a8648ce3d0301070342\n0004a7903423f4d73ce6f056e578ba0c934a6bb61500fe903ae87354efa83b8b3c1fac151242674b8b5f7a643e48eee2\nd8f4637d348c9f438c9512ac7bc75a0d9e3da3818e30818b300c0603551d130101ff04023000300e0603551d0f0101ff\n04040302078030130603551d25040c300a06082b06010505070301301d0603551d0e04160414ec79e86bfaaed5dca868\n959437169b7e66c544fa301f0603551d2304183016801429f8beed11aff863f4f6023a8c9a39e6928892c43016060355\n1d11040f300d820b7365727665722e74657374300a06082a8648ce3d0403020348003045022100bda4bfec8e6015c02b\n88cbef31f2ae4367b8ebec2650a740db839f5e1b2dd13602200597f3e04652432b7b2e9826c7337daa93aff20c1f9cec\n346b017147bd1c0ce90001a4308201a030820145a003020102021100a340f8991260b43a6a0e5b746f5e4026300a0608\n2a8648ce3d04030230183116301406035504030c0d544c53205465737420526f6f743020170d32363132313730333134\n33365a180f32313236313132333033313433365a3020311e301c06035504030c15544c53205465737420496e7465726d\n6564696174653059301306072a8648ce3d020106082a8648ce3d03010703420004bc21ec28c0e993d1eb3bb0862d7989\na55075f2547ad10e9e1c4081cc3a7adf848dade5bb56f9da066281997da51f071660b1567bca4ed921e065c3af6510f5\nb9a366306430120603551d130101ff040830060101ff020100300e0603551d0f0101ff040403020106301d0603551d0e\n0416041429f8beed11aff863f4f6023a8c9a39e6928892c4301f0603551d23041830168014383df605e14ff9c0a86cb1\n27ba6024a69a942a63300a06082a8648ce3d0403020349003046022100e7188b14561b9d3c0311855fe09768a97c711f\n9291e0155936699fd004a3ec05022100aceeabadf55a29417d79e1d63e4933f96ea06b3ac2f2de2bbd036d204470581e\n16030300740c00007003001d20d12fe8ae7ea54e66c59d1193103410d6b848cb232239acfbf84fb8e14637d562040300\n48304602210090c14c57c92345d667e6cd7558d1be2a10efbd5ee76e7f942be17a152f1d8b0b022100dd3c8caf0398c6\n21571ea3421eee2fad31a039b94e4724fbc9b2994f07dcc17f16030300040e0000001403030001011603030028e925f0\n77990f3ee77b777941510f0211b5d533125c5b35bd6418877843c0435e225e8dd7a7d6c8c2170303001ee925f077990f\n3ee8e339a8f1e80754dfa92b12b8a50b73a756c087fe35da", prelude: false, primary: "36e4038dc16c18e6a2d94587a5a4a5815601f99ea1435ffc1e96b12f1fa1fce50539908d4a724bdb18c75b2fd6ced810") to "A replayed handshake of either version fails with the keys seen where no pin is met" started.
+◇ Test case passing 1 argument mark → [68, 79, 87, 78, 71, 82, 68, 1] to "A TLS 1.2 server random with a downgrade mark gets a fatal alert" started.
+◇ Test case passing 1 argument mark → [68, 79, 87, 78, 71, 82, 68, 0] to "A TLS 1.2 server random with a downgrade mark gets a fatal alert" started.
+◇ Test case passing 1 argument suite → 49200 to "A TLS 1.2 server that picks a suite the client did not offer gets a fatal alert" started.
+◇ Test case passing 1 argument suite → 4865 to "A TLS 1.2 server that picks a suite the client did not offer gets a fatal alert" started.
+◇ Test case passing 1 argument suite → 49196 to "A TLS 1.2 server that picks a suite the client did not offer gets a fatal alert" started.
+◇ Test case passing 2 arguments session → Session(client: "160303011b010001170303404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f2060616263\n6465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f00061301c02bc02f010000c8002b000504030403\n03000a00060004001d0017000d0010000e04030503080408050401050106010033006b0069001d00208f40c5adb68f25\n624ae5b214ea767a6ec94d829d3d7b5e1ad1ba6f3e2138285f0017004104c6559d416dfb56af714f146d917c24abf818\nb2fb121604129649848230a2d258b2a6d82dc6c6734cf092ffaa9fc012f10f7008d3952a08d5797e85feaba5d977000b\n0002010000170000ff0100010000000010000e00000b7365727665722e746573740010000b000908687474702f312e31\n160303002510000021208f40c5adb68f25624ae5b214ea767a6ec94d829d3d7b5e1ad1ba6f3e2138285f140303000101\n16030300280000000000000000ac758b646a3ef59c8e23bbd5736e496cf8373a760d4c8025e7b544ec2df4b22d170303\n001e00000000000000012b448305cdc79d7d6fe262725dd7ab47da60092b554c150303001a0000000000000002b797be\n71727f666f8a51bb97b9f47a8811ed", server: "160303006c020000680303e26145264a3ec633bf39313d9e583455189dfd8fcc84ae060064d8791931b97e2099981a39\n46b7eca1396113918d42f7ad6892b4902ec54959a39577a33daa8682c02b000020ff01000100000b0004030001020010\n000b000908687474702f312e3100170000160303037a0b0003760003730001c9308201c53082016ba003020102021056\nc02019e808bb434987709c6db22171300a06082a8648ce3d0403023020311e301c06035504030c15544c532054657374\n20496e7465726d6564696174653020170d3236313231373033313433365a180f32313236313132333033313433365a30\n163114301206035504030c0b7365727665722e746573743059301306072a8648ce3d020106082a8648ce3d0301070342\n0004a7903423f4d73ce6f056e578ba0c934a6bb61500fe903ae87354efa83b8b3c1fac151242674b8b5f7a643e48eee2\nd8f4637d348c9f438c9512ac7bc75a0d9e3da3818e30818b300c0603551d130101ff04023000300e0603551d0f0101ff\n04040302078030130603551d25040c300a06082b06010505070301301d0603551d0e04160414ec79e86bfaaed5dca868\n959437169b7e66c544fa301f0603551d2304183016801429f8beed11aff863f4f6023a8c9a39e6928892c43016060355\n1d11040f300d820b7365727665722e74657374300a06082a8648ce3d0403020348003045022100bda4bfec8e6015c02b\n88cbef31f2ae4367b8ebec2650a740db839f5e1b2dd13602200597f3e04652432b7b2e9826c7337daa93aff20c1f9cec\n346b017147bd1c0ce90001a4308201a030820145a003020102021100a340f8991260b43a6a0e5b746f5e4026300a0608\n2a8648ce3d04030230183116301406035504030c0d544c53205465737420526f6f743020170d32363132313730333134\n33365a180f32313236313132333033313433365a3020311e301c06035504030c15544c53205465737420496e7465726d\n6564696174653059301306072a8648ce3d020106082a8648ce3d03010703420004bc21ec28c0e993d1eb3bb0862d7989\na55075f2547ad10e9e1c4081cc3a7adf848dade5bb56f9da066281997da51f071660b1567bca4ed921e065c3af6510f5\nb9a366306430120603551d130101ff040830060101ff020100300e0603551d0f0101ff040403020106301d0603551d0e\n0416041429f8beed11aff863f4f6023a8c9a39e6928892c4301f0603551d23041830168014383df605e14ff9c0a86cb1\n27ba6024a69a942a63300a06082a8648ce3d0403020349003046022100e7188b14561b9d3c0311855fe09768a97c711f\n9291e0155936699fd004a3ec05022100aceeabadf55a29417d79e1d63e4933f96ea06b3ac2f2de2bbd036d204470581e\n16030300740c00007003001d20d12fe8ae7ea54e66c59d1193103410d6b848cb232239acfbf84fb8e14637d562040300\n48304602210090c14c57c92345d667e6cd7558d1be2a10efbd5ee76e7f942be17a152f1d8b0b022100dd3c8caf0398c6\n21571ea3421eee2fad31a039b94e4724fbc9b2994f07dcc17f16030300040e0000001403030001011603030028e925f0\n77990f3ee77b777941510f0211b5d533125c5b35bd6418877843c0435e225e8dd7a7d6c8c2170303001ee925f077990f\n3ee8e339a8f1e80754dfa92b12b8a50b73a756c087fe35da", prelude: false, primary: "36e4038dc16c18e6a2d94587a5a4a5815601f99ea1435ffc1e96b12f1fa1fce50539908d4a724bdb18c75b2fd6ced810"), root → "-----BEGIN CERTIFICATE-----
+MIIBdzCCARygAwIBAgIUR2n3WAZn4m705uYWuOcWdd0rWyAwCgYIKoZIzj0EAwIw
+GDEWMBQGA1UEAwwNVExTIFRlc3QgUm9vdDAgFw0yNjEyMTcwMzE0MzZaGA8yMTI2
+MTEyMzAzMTQzNlowGDEWMBQGA1UEAwwNVExTIFRlc3QgUm9vdDBZMBMGByqGSM49
+AgEGCCqGSM49AwEHA0IABKPPdou2y9EnQLkLPpMzhv6GxqFrdR5cbyQLXJaKpU0O
+acy616Rj9MIm1+pIVJfz7g1sKaKdLQFEhoSk00EvyyijQjBAMA8GA1UdEwEB/wQF
+MAMBAf8wDgYDVR0PAQH/BAQDAgEGMB0GA1UdDgQWBBQ4PfYF4U/5wKhssSe6YCSm
+mpQqYzAKBggqhkjOPQQDAgNJADBGAiEA40zmF6OPC3TBa5ru7afsURv5cOZv6Shk
+IXTG/rX1SY0CIQDE0RZOdA7t67/QBxax5SPhgqCiGlnAV+mdT5noHBxKtQ==
+-----END CERTIFICATE-----" to "A recorded TLS 1.2 session from openssl s_server replays" started.
+◇ Test case passing 2 arguments session → Session(client: "160303011b010001170303404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f2060616263\n6465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f00061301c02bc02f010000c8002b000504030403\n03000a00060004001d0017000d0010000e04030503080408050401050106010033006b0069001d00208f40c5adb68f25\n624ae5b214ea767a6ec94d829d3d7b5e1ad1ba6f3e2138285f0017004104c6559d416dfb56af714f146d917c24abf818\nb2fb121604129649848230a2d258b2a6d82dc6c6734cf092ffaa9fc012f10f7008d3952a08d5797e85feaba5d977000b\n0002010000170000ff0100010000000010000e00000b7365727665722e746573740010000b000908687474702f312e31\n1603030046100000424104c6559d416dfb56af714f146d917c24abf818b2fb121604129649848230a2d258b2a6d82dc6\nc6734cf092ffaa9fc012f10f7008d3952a08d5797e85feaba5d97714030300010116030300280000000000000000b3f9\n3400888c5139d79ebc7db826138c22d9845f54a9c568f2a5739c3de2033c170303001e000000000000000111626c8784\n8d04ead833267535bc6b4668521d06bcbc150303001a0000000000000002427c9b5e0023febef5512b9cd99273bbc2e3", server: "160303006c02000068030380b1b86b32d60b38574a1c85c5a0015296b08e9a5e7f9ba2c5bffb1cd772aeea20e4973b2c\nf8e616fa2ab9682ad37a45356471b34b1e40505befd2bca7178559f0c02f000020ff01000100000b0004030001020010\n000b000908687474702f312e3100170000160303035c0b0003580003550003523082034e30820236a003020102021100\ne0d721cb07cf458428d2dfc62f5522bd300d06092a864886f70d01010b0500301c311a301806035504030c11544c5320\n546573742052534120526f6f743020170d3236313231373033313433365a180f32313236313132333033313433365a30\n163114301206035504030c0b7365727665722e7465737430820122300d06092a864886f70d01010105000382010f0030\n82010a0282010100cd3036cd8469e736cb269a898d1072405a6c18cb2270a079787a05c3631295fbb3b79e50eb24f909\ne76c890cb551662ec7154cda4605a3c05bfffa27112781055530803873a81c3aabdfab819332d23831acc03597fd4c27\nb289029ae0bde1f487e6bd9dd44be2e3bfe64f10c01b7429bfe725e9d9240c17fd6d51dde71fb89c752d473af4cd2c6c\na82d9e25f3bc7616d8b938f1169dac5f159db73248f77b80be6c1bb49a2daa0423e9b2b494d9480825f4cd4c73dc1b8d\na92344e4577c8ae6a65f5fe353fb335f97147cf31fed46e58616055b37fb0aa0507c47f0b1b8a784c9616951a5047619\n2bf2b00f7a44df8ecc481726d0e654b145894bf8d6b6b8270203010001a3818e30818b300c0603551d130101ff040230\n00300e0603551d0f0101ff04040302078030130603551d25040c300a06082b06010505070301301d0603551d0e041604\n140033d673cd5a16ef91e5cf7f97da867eefadd787301f0603551d23041830168014f35008c7c810396323fb065d258f\n788bbcb5b9d030160603551d11040f300d820b7365727665722e74657374300d06092a864886f70d01010b0500038201\n01008948bf9d1ba8bccd97a21add162581189f16b6d1da5924a9f2a514f43e72517b774b118a376d44beee938ebecf03\n9f69c4e77ba34f63314c7ec9d63cffa2628898f12ded5c79a50b7517aab7667645bd892bc0dd2460c8489c35fcd8e175\nb8206ef8276ab5712639cb408cedbea63686d33aeb668353916db0342f83f5a6ab58b542755042c6c129e02763b01a29\n4c34a5f51ccc84970c4e2aa6180f7b3630894593f1fa72db0fb48fbc849436b266122afabb391c1f42712d17578fd8c8\ne4f8dc5437f96682a928f64081b315e17f624055f120f9e006b3d8fdff97351ad3045f29bbe13aa37780cd63ac10bfd0\n00d75252ce57630a7ede6b8d213433642f01160303014d0c00014903001741049e96db384ebc4ecf331e769c825b2996\ndd0d7ca4490a5d7a2aff0bb792c235a3252ed4ea9a4c1a7d20bf1486df375410557e28a40924cbc125e210c1f0fef67c\n080401004b2b619c7270d838db5156f764214e8526dd096885139433ce705c610f5ac4388f5a2d8bb9846b179895b7b7\n41ccf03b01c7a6747b5b349aa5025098442e21db2915dd79cacee0ec3fa63d621de454de10027fe3307db1fd67b4ce96\ndedce6eb004322fd9a0627e0536beb4d156da3e4415d4a91c6d649f889fa7d61deaa5ccaecf3a9ab46bc9a2ccd1b3fdb\n7d480a2f379fe8698d79ad73ad7f6c3038a9a8aa1682b7385e946a25e4368bebfcd464d66bb66496bf025a13d4c9f2dc\n61492794b921772f9f1a6ba3db77655e199b52b4c997b6bf841219582f6db0dc27d3266a4042ad6957962b23878abfaa\nd86174f898338d80402f27199288ad03edc2fd7316030300040e0000001403030001011603030028f06a28a94946e51d\n411c615a9d3eba05810ff7afc0f9d5630561a47791dd1b52b3be11407a080cc6170303001ef06a28a94946e51e8e7539\n15ba944f0302527561c5871cc8d09f1ef72da5", prelude: false, primary: "1eda16786842362a4d38ccbce84ee5eb8d25d826901205ca69925def7f27e5c5626ba884a979de2da5aeb4fc183f4049"), root → "-----BEGIN CERTIFICATE-----
+MIIDCjCCAfKgAwIBAgIURh5wnsGN+4gu8Lo9FdBIvqzd1IYwDQYJKoZIhvcNAQEL
+BQAwHDEaMBgGA1UEAwwRVExTIFRlc3QgUlNBIFJvb3QwIBcNMjYxMjE3MDMxNDM2
+WhgPMjEyNjExMjMwMzE0MzZaMBwxGjAYBgNVBAMMEVRMUyBUZXN0IFJTQSBSb290
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAn5tF8BiGL3c3e5zPAx2A
+GRx2SZyuunmXofgoThXPcU0RRuC9qP03B4rDXfLFTwJnrfwhNpZsnxdtC/gSVJJh
+M+gzI/Ow+qclievw/W0HafYO5r4WaDldy0+sjI2kdX1WTWMZrs1AePzLFlg7sGjp
+a/TujMgCQQ/3r90RPdM1T8DNeHl7tA2DVi3H9B+uyFP5fB6+wGuf6zAvJfx6rM06
+1ZbNmyhWmdIznESR0ouhkV+mUgY9ziMbGaJ7TZrKUOQU5L8Kgxx2ylZ8ZQVv/R88
+xJgft5F3Rk4oUfxV1oMaJsiABViB/B5n3uiOhCmp/WIR5Au4ka/4SjzxiJqEzPXI
+qwIDAQABo0IwQDAPBgNVHRMBAf8EBTADAQH/MA4GA1UdDwEB/wQEAwIBBjAdBgNV
+HQ4EFgQU81AIx8gQOWMj+wZdJY94i7y1udAwDQYJKoZIhvcNAQELBQADggEBACu7
+fUo17x+jQMVXS1XAN26M3NiwT34zcagsPSw5n9KxiMXmEs9f52fIW9qIIFz1M1lo
+FAgAaBr174ahZ0x2bwT8M5DsZOnaz2Y7d0q/0j3AToBmYEXwHyTrOd9TBqi4CVtY
+iG6nILGaf5edFWckVifQ8FMSL/Z6lmAxP9oEeB8eBjzaWY/awL6joiEk8gvdVUoS
+ApPWcgA87ub4FWYgRTAQ/JlJMbby26d935j2KDLI4L2RFaE6BnZ69T1FMgk5bKdN
+ZjE13G1gqvgTHsQuYxkHVNTglVh/QRjfe/jWChbuJnrebpJK4OUNMGHqbtKL+rIR
+XRsBg5l3UBzx4ugl/Ss=
+-----END CERTIFICATE-----" to "A recorded TLS 1.2 session from openssl s_server replays" started.
+◇ Test case passing 1 argument session → Session(client: "160303011b010001170303404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f2060616263\n6465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f00061301c02bc02f010000c8002b000504030403\n03000a00060004001d0017000d0010000e04030503080408050401050106010033006b0069001d00208f40c5adb68f25\n624ae5b214ea767a6ec94d829d3d7b5e1ad1ba6f3e2138285f0017004104c6559d416dfb56af714f146d917c24abf818\nb2fb121604129649848230a2d258b2a6d82dc6c6734cf092ffaa9fc012f10f7008d3952a08d5797e85feaba5d977000b\n0002010000170000ff0100010000000010000e00000b7365727665722e746573740010000b000908687474702f312e31\n1403030001011703030035bd800eeb21e12229e5dc7eb7549dfde753e8d9dc589ff55b609b527a78d1d0f2f151836485\n2237b327d71b3abb379a261e99d093df1703030017e628b8f6bb3fba67bef26e3c8bec5350c877730ad1e37817030300\n13fd1a5058f8accf456c00d7bd211622592bb10e", server: "160303007a0200007603034b08d6010ef429878b0e7ea986dc0aea6cb8f06fb950ad3f7532e10477d26a282060616263\n6465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f130100002e002b0002030400330024001d0020e7\n1a05257c200ea609d6414b533fad9198e1dbe5469c9fe161ead0b0a379e67c140303000101170303002695e32fbfa90a\nf0c929efa7201f8fb2d4eff9ed29b82e2b437acc8338f5a4e58ce4bffcdb3f7117030303902afae4309e63d69bbe11ca\n62fe6fd0ad253927b9e0af347c42fda0d4ff3a151864f08914139327a26af59bc52f1664dff8520ab4eb2ad7d031adca\n1c0bb957cce7ce3a675714979bbd1fb659fb881d0380dccf31026c42cf3a162d7b0c2842e6d495dcd5463cd9b9cb0d31\n8d915fc57fdc92d2a29135bbca54cab02d529b6e838eb6daaa4b8006d9e0ec0f607cc17a9c06065dd6725175348a36bd\nf6eca8831c663bb88879603e4b46e04ee855cbb01596c9e052198dadf7a795ffc74dbbe62fe58eeeae2e1c0af2fe006c\nce9761ddf3b2dd2a3de9fe17fa3c76b49fc6e50effa665f901b0f18f230cc65e9cbf6445fc68ca44b22bb75d7c58c04f\nb766abc408af3208e953b4c4d74e8ae815fd388b1be6d800961a635593b2cd9e8dfd74bdcacedadecf0e1e9cd1aea1c3\n9de2e71821582eb40ad0caec4ef21e068bab62f9df57b8bc22d17054fb426acf34203cffc532725415d873d1af5d3f80\n034617707a5786dc4b2cccc84f1de81598d8858d1328131f09966f9a5789cae9b9e63f5b762a1a398103005713a2d4a8\n8acfc12eccfab58d5d66cd7e13506ff7c31e35d6159babbc39ba3dedb1396e67b3db0f5e2a2d65406ea6454530aec966\n203840afd293a44febe2f43728bae1529ffeb82c0ef4ff44b2f1b29b2ff208d6f0dc3bb13ecc3c607302514b839f44d1\naa05ac2079f95c79dff3f68d0669143bd66f99e456b441cb0588eb0e4b79914408b6c2ea09e7e6446672515728008324\n7b2f3418a039f2076f81a1e4f502c45ea2e2664acac5558fa257cd20eaaec275b99e00bfd7a03aad9da64235fb84bf62\n47a3cbb39162503bc6f5158838313e6684f72e936d97cad47077341105fde60f35667d4e9cd2260571b2b966063e6548\ndf6e17d56fa1d44971a3266ba280597ef54a729ae127bcb01945038b15e7c2afbbaf4efecdbd810e3273c7091b4bed87\n51bda81b2508772012372a4449ad3838ab8535ff9caa76646c7d9a5e8245258e51270e6f589742430edc4c6ede72a471\ncee658817a2b8ad9ba7e019dcd70425ee449a3683b1176528daf5cf0623f583f5a333620268bcb59ff36f7b1ae740c8c\nc8001c8c18aa2d0d948466c1637526039ed4e2940393c0cbdd1946a989f835fa42f78045f009115890e523be067785e6\nb66f8b319525c10e6f6c5c58c6a4a7cd81a812d7c41f1f6c7be406bfb869722f6d848985b124aadb08a614c5b6c3bae5\n4c9a7648e16952a984e4fa78de2c1357a6685195d9712799b046bb3f13622c313318f85afd170303006132a7c4bf50b6\na03b2ca2cfe888d6ef37125857f366eba2c0e336897848bc3a9bb078a559205d6b1eef9c0a62043db4e60657412ac364\nc86adfea2d13a81c90eb4da33c1c992db44a3f3d695937bcf8d2a7e33f302c9f17c9f6d14852270e8185681703030035\nf7bc28d9504ad76090177cb120b32e22cf3789a2fc0cfd759be5885b96df11a42bcb6be0b60d3c0ae8edca0e79ab9463\n92c45ad8c317030300fa6c2535ca2b2020fb6d3cc3bf16d02bad45a43ec569a12fb1576401f83e97468fae56cf21a2c9\n5850b0fb6f324b129690a0caf1c157d2d7b61ca80043e4cf7ef6568fc5b59371193ef64a6d8e29134ff3e47a4fa095bd\nef13416ccab7e9769227f8883752262ed3308c2904f24fb40c76659880cdf97bd3441b4c115a7d9808d3b744fe909ead\n3223f7f09e90f3fa20b1882de6a431853e2d9cab678cd02007923008790e969e4419f632e71d28fd8c9037da83b7d660\nafbbc5cc78827a9a0e1fb28777fd0be2761f4a51c8176a9e9675f5d8463e02eb498a5eb2cca5b139199f0c0cf8ddf026\ndc447fa6e7e87672993ecddf88214a2c0ab86fac17030300fa95adaeeb95e8f62d8282c287f2f27c3a020a69b7db7ba5\nac0d89099a8ebc637c0b8fec0e74ebde797fc97a53c24748043888becaad78b68386593ce5f9a46ee302f560f6ef1b00\n16d4e3dc46ee107af09fd9a5c3970c834a927c5726c6569974a29def24cac0138bd5bfd6d50071263e67759acdd30001\n457d9626f203897cff550348415f394c79e427a151ac9b8577b36894605691a80a5fc8d55a7f813ef618d6852981ee31\nf1509e750debe20441439065799e07559d456db72c96bd9cfef74375724d7f877e37c17c38b74277246240de86f67b0f\nb3d9f11f594f1cddb38de2d12994fa8e74691ca8b1f1f784251ac7eadde4208802a60d1703030017ee0f16bfa4cacc2c\n83f74771f21ac3ef43a60ca7517168", prelude: false, primary: "") to "A replayed handshake of either version completes where a pin is met" started.
+◇ Test case passing 1 argument session → Session(client: "160303011b010001170303404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f2060616263\n6465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f00061301c02bc02f010000c8002b000504030403\n03000a00060004001d0017000d0010000e04030503080408050401050106010033006b0069001d00208f40c5adb68f25\n624ae5b214ea767a6ec94d829d3d7b5e1ad1ba6f3e2138285f0017004104c6559d416dfb56af714f146d917c24abf818\nb2fb121604129649848230a2d258b2a6d82dc6c6734cf092ffaa9fc012f10f7008d3952a08d5797e85feaba5d977000b\n0002010000170000ff0100010000000010000e00000b7365727665722e746573740010000b000908687474702f312e31\n160303002510000021208f40c5adb68f25624ae5b214ea767a6ec94d829d3d7b5e1ad1ba6f3e2138285f140303000101\n16030300280000000000000000ac758b646a3ef59c8e23bbd5736e496cf8373a760d4c8025e7b544ec2df4b22d170303\n001e00000000000000012b448305cdc79d7d6fe262725dd7ab47da60092b554c150303001a0000000000000002b797be\n71727f666f8a51bb97b9f47a8811ed", server: "160303006c020000680303e26145264a3ec633bf39313d9e583455189dfd8fcc84ae060064d8791931b97e2099981a39\n46b7eca1396113918d42f7ad6892b4902ec54959a39577a33daa8682c02b000020ff01000100000b0004030001020010\n000b000908687474702f312e3100170000160303037a0b0003760003730001c9308201c53082016ba003020102021056\nc02019e808bb434987709c6db22171300a06082a8648ce3d0403023020311e301c06035504030c15544c532054657374\n20496e7465726d6564696174653020170d3236313231373033313433365a180f32313236313132333033313433365a30\n163114301206035504030c0b7365727665722e746573743059301306072a8648ce3d020106082a8648ce3d0301070342\n0004a7903423f4d73ce6f056e578ba0c934a6bb61500fe903ae87354efa83b8b3c1fac151242674b8b5f7a643e48eee2\nd8f4637d348c9f438c9512ac7bc75a0d9e3da3818e30818b300c0603551d130101ff04023000300e0603551d0f0101ff\n04040302078030130603551d25040c300a06082b06010505070301301d0603551d0e04160414ec79e86bfaaed5dca868\n959437169b7e66c544fa301f0603551d2304183016801429f8beed11aff863f4f6023a8c9a39e6928892c43016060355\n1d11040f300d820b7365727665722e74657374300a06082a8648ce3d0403020348003045022100bda4bfec8e6015c02b\n88cbef31f2ae4367b8ebec2650a740db839f5e1b2dd13602200597f3e04652432b7b2e9826c7337daa93aff20c1f9cec\n346b017147bd1c0ce90001a4308201a030820145a003020102021100a340f8991260b43a6a0e5b746f5e4026300a0608\n2a8648ce3d04030230183116301406035504030c0d544c53205465737420526f6f743020170d32363132313730333134\n33365a180f32313236313132333033313433365a3020311e301c06035504030c15544c53205465737420496e7465726d\n6564696174653059301306072a8648ce3d020106082a8648ce3d03010703420004bc21ec28c0e993d1eb3bb0862d7989\na55075f2547ad10e9e1c4081cc3a7adf848dade5bb56f9da066281997da51f071660b1567bca4ed921e065c3af6510f5\nb9a366306430120603551d130101ff040830060101ff020100300e0603551d0f0101ff040403020106301d0603551d0e\n0416041429f8beed11aff863f4f6023a8c9a39e6928892c4301f0603551d23041830168014383df605e14ff9c0a86cb1\n27ba6024a69a942a63300a06082a8648ce3d0403020349003046022100e7188b14561b9d3c0311855fe09768a97c711f\n9291e0155936699fd004a3ec05022100aceeabadf55a29417d79e1d63e4933f96ea06b3ac2f2de2bbd036d204470581e\n16030300740c00007003001d20d12fe8ae7ea54e66c59d1193103410d6b848cb232239acfbf84fb8e14637d562040300\n48304602210090c14c57c92345d667e6cd7558d1be2a10efbd5ee76e7f942be17a152f1d8b0b022100dd3c8caf0398c6\n21571ea3421eee2fad31a039b94e4724fbc9b2994f07dcc17f16030300040e0000001403030001011603030028e925f0\n77990f3ee77b777941510f0211b5d533125c5b35bd6418877843c0435e225e8dd7a7d6c8c2170303001ee925f077990f\n3ee8e339a8f1e80754dfa92b12b8a50b73a756c087fe35da", prelude: false, primary: "36e4038dc16c18e6a2d94587a5a4a5815601f99ea1435ffc1e96b12f1fa1fce50539908d4a724bdb18c75b2fd6ced810") to "A replayed handshake of either version completes where a pin is met" started.
+◇ Test "An EC private key that names no curve takes the curve of the leaf" started.
+◇ Test "A server that requires a client certificate gets the chain and an ECDSA P-256 CertificateVerify" started.
+◇ Test "A server that requires a client certificate and gets an empty Certificate sends certificate_required, and then gets nothing more" started.
+◇ Test "An RSA private key is refused with its kind" started.
+◇ Test case passing 1 argument key → "6dbf8e2122a6b987c3a2d1c22b54e266faa093fe1757385e9154791b84ca69c9" to "A pin on the leaf, an intermediate or the root is met" started.
+◇ Test case passing 1 argument key → "8527f20fa5a0c5e1ea417eaaecd3166cc883eb8fd652f1eafdd6fd8ebd341c38" to "A pin on the leaf, an intermediate or the root is met" started.
+◇ Test case passing 1 argument key → "2f5033ddb59ae88e3da2f356cd31da09bc8dd2c6c326fb2d3ccfd721ba9d814c" to "A pin on the leaf, an intermediate or the root is met" started.
+✔ Test "A pin for another host asks nothing of this one" passed after 3.498 seconds.
+✔ Test "One key of several is enough" passed after 3.498 seconds.
+✔ Test "A PEM text of three blocks gives three anchors" passed after 3.498 seconds.
+✔ Test "A certificate that the trust's list leaves out is accepted" passed after 3.498 seconds.
+✔ Test "A chain signed with ecdsa-with-SHA512 validates" passed after 3.498 seconds.
+✔ Test "A pin on the leaf, an intermediate or the root is met" with 3 test cases passed after 3.498 seconds.
+✔ Test "A P-384 chain signed with ecdsa-with-SHA384 and an RSA leaf signed with SHA-512 validate" passed after 3.498 seconds.
+✔ Test "The chain to the root validates for server.test" passed after 3.498 seconds.
+✔ Test "A pin names the key of every certificate for it" passed after 3.498 seconds.
+✔ Test "A certificate that is no authority gives no anchor" passed after 3.498 seconds.
+✔ Test "The intermediate as anchor validates the leaf alone" passed after 3.498 seconds.
+✔ Test "The platform trust store holds anchors where the platform has one" passed after 3.498 seconds.
+✔ Test "A pin on the parent domain covers a subdomain only with its subdomains" passed after 3.498 seconds.
+✔ Test "An empty set of keys is not a pin, and a digest of another length is not a key" passed after 3.498 seconds.
+✔ Test "A second path that avoids the distrusted certificate is taken" passed after 3.498 seconds.
+✔ Test "A leaf whose key the client cannot verify with is refused" passed after 3.498 seconds.
+✔ Test "A distrusted certificate anywhere on the only path is refused" passed after 3.498 seconds.
+✔ Test "A required certificate policy refuses a chain that names none" passed after 3.498 seconds.
+✔ Test "A signature by an RSA key of 1024 bits is refused" passed after 3.498 seconds.
+✔ Test "An issuer of the right name that leads nowhere does not hide the good one" passed after 3.498 seconds.
+✔ Test "A pinned key in a chain that is not valid does not make it valid" passed after 3.498 seconds.
+✔ Test "A certificate whose extendedKeyUsage leaves serverAuth out is refused" passed after 3.498 seconds.
+✔ Test "A pinned key that the server sends beside the chain does not count" passed after 3.498 seconds.
+✔ Test "A valid chain without a pinned key is refused and names the keys seen" passed after 3.498 seconds.
+✔ Test "A chain without its intermediate is refused" passed after 3.498 seconds.
+✔ Test "A pin with subdomains covers its own host, in any case of letters" passed after 3.498 seconds.
+✔ Test "A leaf that does not name the host is refused" passed after 3.498 seconds.
+✔ Test "A chain to an anchor the client does not trust is refused" passed after 3.498 seconds.
+✔ Test "An issuer whose extendedKeyUsage leaves serverAuth out is refused, and another path is taken" passed after 3.498 seconds.
+✔ Test "A distrusted certificate is no anchor" passed after 3.498 seconds.
+✔ Test "A chain whose leaf signature does not verify is refused" passed after 3.498 seconds.
+✔ Test "A chain before its validity is refused" passed after 3.498 seconds.
+✔ Test "Encoded certificates give the leaf, and an empty or unreadable list is refused" passed after 3.498 seconds.
+✔ Test "A certificate whose status the trust's lists do not settle is refused" passed after 3.498 seconds.
+✔ Test "A certificate that the trust's list revokes is refused" passed after 3.498 seconds.
+✔ Test "Another certificate for a distrusted name and key is refused" passed after 3.498 seconds.
+✔ Test "A root before its validity is refused" passed after 3.498 seconds.
+✔ Test "A key of any pin that applies to the host is enough" passed after 3.498 seconds.
+✔ Suite "TLS.Handshake Tests" passed after 3.904 seconds.
+✔ Test "A chain with more paths than the bound is refused" passed after 3.532 seconds.
+✔ Test "a handshake message over 128 KiB is refused at its header" passed after 4.072 seconds.
+✔ Test "a record that does not open ends both ways, and the other side learns why" passed after 4.072 seconds.
+✔ Test "a sealed record that opens to more than 16 KiB is refused" passed after 4.072 seconds.
+✔ Test "a limited number of records may pass without data" with 2 test cases passed after 4.073 seconds.
+✔ Test "after the last key update a connection ends at the limit of its keys" passed after 4.072 seconds.
+✔ Test "a server that cancels in TLS 1.3 can still send its data" passed after 4.072 seconds.
+✔ Test "a TLS 1.2 connection has no key update at that limit" passed after 4.072 seconds.
+✔ Test "a limited number of cancels may pass in a handshake" passed after 4.072 seconds.
+✔ Test "after the last key update a request for one is ignored" passed after 4.072 seconds.
+✔ Test "keys are updated before they reach their limit, without asking the peer to" passed after 4.072 seconds.
+✔ Test "a server that cancels in a TLS 1.3 handshake is read on until it closes" passed after 4.072 seconds.
+✔ Test "a stream that ends without close_notify is a cut" with 2 test cases passed after 4.072 seconds.
+✔ Test "a plain record over 16 KiB is refused" passed after 4.072 seconds.
+✔ Test "a key update that asks for something unknown is refused" passed after 4.072 seconds.
+✔ Test "a requested key update is answered before the next data" passed after 4.072 seconds.
+✔ Test "an empty handshake record is refused" passed after 4.072 seconds.
+✔ Test "a limited number of change records may pass in a handshake" passed after 4.072 seconds.
+✔ Suite Unit passed after 6.826 seconds.
+✔ Suite "Edge Case" passed after 6.826 seconds.
+✔ Test "a limited number of key updates may pass without data" passed after 7.158 seconds.
+✔ Suite Test passed after 7.159 seconds.
+✔ Test "A record from openssl s_server opens with the keys that follow from its key log" passed after 6.790 seconds.
+✔ Test "A client given no clock reads the system time" passed after 6.794 seconds.
+✔ Suite Trust passed after 7.305 seconds.
+✔ Test "An EC private key that names no curve takes the curve of the leaf" passed after 6.869 seconds.
+✔ Test "An RSA private key is refused with its kind" passed after 6.870 seconds.
+✔ Test "32 random bytes that are no P-256 scalar are drawn again" passed after 6.906 seconds.
+✔ Test "The first ClientHello offers TLS 1.3 and the narrow TLS 1.2" passed after 6.905 seconds.
+✔ Test "A server whose chain reaches no trusted root is refused" passed after 6.921 seconds.
+✔ Test "A server whose certificate reaches no trusted root is accepted without verification" passed after 6.921 seconds.
+✔ Test "A chain with one flipped signature byte is refused" with 2 test cases passed after 6.922 seconds.
+✔ Test "A replayed handshake of either version fails with the keys seen where no pin is met" with 2 test cases passed after 6.921 seconds.
+✔ Test "A TLS 1.2 server random with a downgrade mark gets a fatal alert" with 2 test cases passed after 6.921 seconds.
+✔ Test "A HelloRequest after the handshake gets a fatal alert" passed after 6.920 seconds.
+✔ Test "A recorded TLS 1.2 session from openssl s_server replays" with 2 test cases passed after 6.920 seconds.
+✔ Test "A handshake over a P-384 chain signed with ecdsa-with-SHA384 verifies ecdsa_secp384r1_sha384" passed after 6.920 seconds.
+✔ Test "A handshake with a local server over an RSA leaf verifies RSA-PSS and PKCS #1" passed after 6.920 seconds.
+✔ Test "A handshake over an RSA leaf signed with sha512WithRSAEncryption is accepted" passed after 6.920 seconds.
+✔ Test "A server that asks for a client certificate gets an empty Certificate and the protocol it selected" passed after 6.920 seconds.
+✔ Test "A handshake with a local server over an ECDSA chain carries data both ways" passed after 6.920 seconds.
+✔ Test "A handshake where the server picks secp256r1 agrees with P-256" passed after 6.920 seconds.
+✔ Test "A server that requires a client certificate gets the chain and an ECDSA P-256 CertificateVerify" passed after 6.887 seconds.
+✔ Test "A replayed handshake of either version completes where a pin is met" with 2 test cases passed after 6.921 seconds.
+✔ Test "A server that requires a client certificate and gets an empty Certificate sends certificate_required, and then gets nothing more" passed after 6.887 seconds.
+✔ Suite "Edge Case" passed after 7.321 seconds.
+✔ Test "A TLS 1.2 server that picks a suite the client did not offer gets a fatal alert" with 3 test cases passed after 6.921 seconds.
+✔ Suite Unit passed after 7.027 seconds.
+✔ Suite "Edge Case" passed after 7.027 seconds.
+✔ Suite Test passed after 7.326 seconds.
+✔ Suite "TLS 1.2" passed after 7.326 seconds.
+✔ Test "A handshake after bytes on the open connection, without verification and without ALPN, to an address" passed after 6.928 seconds.
+✔ Suite Identity passed after 7.330 seconds.
+✔ Suite Unit passed after 7.328 seconds.
+✔ Suite Test passed after 7.332 seconds.
+✔ Suite Client passed after 7.333 seconds.
+✔ Suite TLS passed after 7.333 seconds.
+✔ Test "a connection keeps every law of a stream, in TLS 1.3 and in TLS 1.2" with 4 test cases passed after 8.299 seconds.
+✔ Suite "TLS.Connection Tests" passed after 8.300 seconds.
+✔ Test "the client judges every server case as expected, or as the list of differences says" passed after 326.364 seconds.
+✔ Suite "Limbo Tests" passed after 326.365 seconds.
+✔ Test run with 98 tests in 17 suites passed after 326.365 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite TLS started.
+◇ Suite Trust started.
+◇ Suite Test started.
+◇ Suite Settings started.
+◇ Test "A certificate the administrator distrusts is refused" started.
+◇ Test "A chain through a certificate the administrator distrusts is refused" started.
+◇ Suite Integration started.
+◇ Test "A certificate with no settings entry is trusted" started.
+◇ Test "A distrust for another policy leaves the certificate trusted" started.
+◇ Test "Settings for other policies only do not trust" started.
+◇ Test "The system trust store holds anchors" started.
+◇ Test "A chain to a root that only the system trust store holds verifies" started.
+✔ Test "A certificate with no settings entry is trusted" passed after 0.001 seconds.
+✔ Test "A distrust for another policy leaves the certificate trusted" passed after 0.001 seconds.
+✔ Test "A certificate the administrator distrusts is refused" passed after 0.001 seconds.
+✔ Test "Settings for other policies only do not trust" passed after 0.001 seconds.
+✔ Test "The system trust store holds anchors" passed after 0.689 seconds.
+✔ Test "A chain to a root that only the system trust store holds verifies" passed after 1.029 seconds.
+✔ Suite Integration passed after 1.030 seconds.
+✔ Test "A chain through a certificate the administrator distrusts is refused" passed after 1.195 seconds.
+✔ Suite Settings passed after 1.195 seconds.
+✔ Suite Test passed after 1.195 seconds.
+✔ Suite Trust passed after 1.195 seconds.
+✔ Suite TLS passed after 1.195 seconds.
+✔ Test run with 7 tests in 5 suites passed after 1.196 seconds.
