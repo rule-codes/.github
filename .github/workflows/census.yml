@@ -233,7 +233,8 @@ jobs:
   # server takes a post from this repository's workflows alone, so this job states them in census's inventory: of each
   # fork with a green run at main's head, the newest one's counts, Linux's, else macOS's, where they differ from what
   # is held. It asks for the check suites of the head and not for its rollup: GitHub leaves a run that a dispatch
-  # started out of the rollup, and the check starts itself again that way when a job got no runner.
+  # started out of the rollup, and the check starts itself again that way when a job got no runner. It also restates the
+  # accepted differences of each fork whose README no longer says what census holds, whether or not its counts changed.
   forks:
     name: State the counts of the forks' own checks
     # It waits for no other job: the reading can take more than an hour, and a fork's check ends without a moved head.
@@ -247,7 +248,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # One question for every fork, not two per fork: the token's hourly limit is shared with the sweeps.
-      - name: Read the notices of the green runs
+      - name: Read the notices of the green runs and the READMEs
         id: counts
         env:
           GH_TOKEN: ${{ github.token }}
@@ -258,14 +259,15 @@ jobs:
             organization(login: "rule-forks") {
               repositories(first: 25, after: $endCursor, isArchived: false) {
                 pageInfo { hasNextPage endCursor }
-                nodes { nameWithOwner defaultBranchRef { target { ... on Commit {
-                  checkSuites(last: 10, filterBy: {appId: 15368}) { nodes {
-                    conclusion workflowRun { databaseId }
-                    checkRuns(first: 10, filterBy: {checkType: LATEST}) { nodes {
-                      completedAt annotations(first: 40) { nodes { title message } }
+                nodes { nameWithOwner readme: object(expression: "HEAD:README.md") { ... on Blob { text } }
+                  defaultBranchRef { target { ... on Commit {
+                    checkSuites(last: 10, filterBy: {appId: 15368}) { nodes {
+                      conclusion workflowRun { databaseId }
+                      checkRuns(first: 10, filterBy: {checkType: LATEST}) { nodes {
+                        completedAt annotations(first: 40) { nodes { title message } }
+                      } }
                     } }
-                  } }
-                } } } }
+                  } } } }
               }
             }
           }' > work/checks.json
@@ -282,6 +284,12 @@ jobs:
             | select(. != null and (.tests != $fork["upstream-tests"] or .passing != $fork["upstream-passing"]))
             | "\($fork.repository) \(.tests) \(.passing)"' work/checks.json | tee work/counts.txt
           echo "count=$(wc -l < work/counts.txt)" >> "$GITHUB_OUTPUT"
+          jq -r '.data.organization.repositories.nodes[] | select(.readme.text != null)
+            | "\(.nameWithOwner | ascii_downcase) \(.readme.text | @base64)"' work/checks.json |
+            while read -r fork text; do
+              mkdir -p "work/readmes/${fork%/*}"
+              base64 -d <<< "$text" > "work/readmes/$fork.md"
+            done
       # Each measurement of speed is sent once: the cache holds the runs that were sent, one line for each platform.
       - name: Take the list of the speeds sent
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -316,12 +324,17 @@ jobs:
           touch work/sending.txt
           echo "count=$(wc -l < work/sending.txt)" >> "$GITHUB_OUTPUT"
       - name: Take the census command
-        if: steps.counts.outputs.count != '0' || steps.speeds.outputs.count != '0'
         uses: ./.github/actions/census
         with:
           image: ${{ env.SWIFT_IMAGE }}
+      # census reads each README as `census fork --readme` does, and lists the forks whose items are not the ones held.
+      - name: List the forks whose README differs
+        id: readmes
+        run: |
+          out/census fork --readmes work/readmes --out work/forks/readme.differences.json | tee work/differing.txt
+          echo "count=$(wc -l < work/differing.txt)" >> "$GITHUB_OUTPUT"
       - name: State them
-        if: steps.counts.outputs.count != '0'
+        if: steps.counts.outputs.count != '0' || steps.readmes.outputs.count != '0'
         run: |
           while read -r fork tests passing; do
             out/census fork --repository "$fork" --tests "$tests" --passing "$passing" --out "work/forks/${fork#*/}.json"
