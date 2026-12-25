@@ -8,7 +8,7 @@ name: sweep
 #
 # The jobs: `heads` reads every head once; `tool` also names the image and compiler; `plan` leaves out what a stored result answers and plans the parts; `tool` builds rule; `part` builds and tests one
 # part at exactly those heads; `lint` lints one shard; `checks` runs the allocation count and the repository rules
-# of one shard, and reads which public names no dependent uses (`unused`) and posts them to rule.codes; `reports` reads the interface, coverage and conformances of one shard and checks each README against that interface, counts the tests of the packages in scope of rule-codes/Issues#270, and posts them to rule.codes;
+# of one shard, and reads which public names no dependent uses (`unused`) and posts them to rule.codes; `reports` reads the interface, coverage and conformances of one shard and checks each README against that interface, counts the tests of the packages in scope of rule-codes/Issues#270, and posts them to rule.codes; `readmes` commits each README that the generator writes differently now to its repository's main;
 # `settings` reads the description and ci.yml of the repositories of one slice; `hidden` counts the hidden dependencies of one shard on Linux, and its hops on the same build; `expectations` names the tests that the commits since the last Linux sweep loosened; `record` writes the record to the branch `sweeps` and posts it to rule.codes. `control` comes before every job that measures: a package that must fail is measured first, and `alarm` opens or closes the issue of a check that did not measure. A check that builds nothing (validate, lint, interface, coverage, conformances, readme, hops, hidden) is judged the same way, the lint in `lint-control` after its tools; one that does not fail as it must leaves its results out of the run. The callers (sweep-linux.yml, sweep-macos.yml) hold the triggers and the one-at-a-time group.
 # Each step is one command of `rule codes sweep` (fetch, graph, choose, plan, part, lint, checks, reports) or of census (settings among them).
 #
@@ -953,6 +953,7 @@ jobs:
           for check in interface readme coverage conformances; do
             case "$UNMEASURED" in *" $check "*) rm -rf "work/reports/$check" work/"$check"-*.jsonl ;; esac
           done
+          case "$UNMEASURED" in *" readme "*) rm -rf work/readmes ;; esac
           case "$UNMEASURED" in *" coverage "*) rm -rf work/reports/tests ;; esac
       # census post tries each file again while rule.codes does not answer or refuses with 401, 429 or a 5xx. Each
       # kind is posted also when the post of another kind failed.
@@ -980,9 +981,17 @@ jobs:
           name: checks-reports-${{ matrix.shard }}
           path: |
             work/interface-*.jsonl
-            work/readme-*.jsonl
             work/coverage-*.jsonl
             work/conformances-*.jsonl
+          if-no-files-found: ignore
+      # The README lines go to the job readmes, which hands them to the record.
+      - if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: readmes-${{ matrix.shard }}
+          path: |
+            work/readme-*.jsonl
+            work/readmes
           if-no-files-found: ignore
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -991,6 +1000,46 @@ jobs:
           path: work/reportlogs
           if-no-files-found: ignore
           retention-days: 14
+
+  # A README that the generator writes differently now, because rule or the package's interface changed, is no fault of
+  # the repository: it is committed here to that repository's main, and its line says notrun until the next sweep judges
+  # it (rule-codes/Issues#288). So no change of the generator makes the fleet red. A README that could not be pushed stays
+  # red with the reason. The commit starts no CI run ([skip ci]): it changes README.md alone. This job runs no code of a
+  # package: it holds the tokens that push to other repositories, which the workflow's own token cannot do. They are the
+  # harness's (harness.yml says what each one is). A probe and a run at a baseline write nothing.
+  readmes:
+    name: Generated READMEs
+    needs: [heads, tool, reports]
+    if: "!cancelled() && needs.tool.result == 'success' && needs.reports.result != 'skipped'"
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          pattern: readmes-*
+          path: work
+          merge-multiple: true
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: rule
+          path: tool
+      - name: Commit each README the generator wrote anew
+        if: inputs.at == '' && (inputs.only == '' || inputs.again)
+        env:
+          PUSH_TOKEN_RULE_CODES: ${{ secrets.HARNESS_PUSH_TOKEN_RULE_CODES }}
+          PUSH_TOKEN_RULE_INTERFACES: ${{ secrets.HARNESS_PUSH_TOKEN_RULE_INTERFACES }}
+          PUSH_TOKEN_RULE_WORKS: ${{ secrets.HARNESS_PUSH_TOKEN_RULE_WORKS }}
+        run: |
+          mkdir -p work
+          chmod +x tool/rule
+          tool/rule codes sweep readmes --work work --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+      # Named checks-*, so the record takes the lines with the checks.
+      - if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: checks-readmes
+          path: work/readme-*.jsonl
+          if-no-files-found: ignore
 
   answers:
     name: Answers
@@ -1138,7 +1187,7 @@ jobs:
 
   record:
     name: Record
-    needs: [heads, plan, tool, take, control, part, lint-control, lint, checks, reports, settings, hidden, expectations]
+    needs: [heads, plan, tool, take, control, part, lint-control, lint, checks, reports, readmes, settings, hidden, expectations]
     # Not after a census that refused the run's results (that record would hold only notrun), nor after a package that
     # must fail did not.
     if: always() && needs.heads.result == 'success' && needs.heads.outputs.skip != 'true' && ((needs.take.result == 'success' && needs.control.result == 'success') || (needs.plan.result == 'success' && needs.plan.outputs.idle == 'true'))

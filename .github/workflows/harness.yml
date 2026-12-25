@@ -10,7 +10,8 @@ name: harness
 # it pushed, and each it left and why. Pushing to other repositories takes one secret per organization,
 # HARNESS_PUSH_TOKEN_RULE_CODES, HARNESS_PUSH_TOKEN_RULE_INTERFACES and HARNESS_PUSH_TOKEN_RULE_WORKS (a fine-grained
 # token with contents: write on that organization's repositories): the workflow's own token writes only this
-# repository, so a kept change in an organization without its secret is left with the refusal as its reason.
+# repository, so a kept change in an organization without its secret is left with the refusal as its reason. The job
+# readmes of sweep.yml takes the same three, to commit the READMEs the generator writes.
 #
 # Tools (`rule codes sweep harness --help` says what each does): fix (step B1); uses, rename and retire (step B2).
 # A retire with the runs of uses on Linux and macOS deletes forwarders in any repository; without them, only where
