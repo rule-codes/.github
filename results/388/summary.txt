@@ -1,0 +1,14 @@
+===== SUMMARY (pkg rule-codes/http-client@cce7841ea5ac7bc6a9efa446ba7eb0aaa10cbec6, exit 1) =====
+rule-codes/http-client cce7841
+----- failed expectations -----
+----- error lines -----
+    |                     `- error: expression uses unsafe constructs but is not marked with 'unsafe' [#StrictMemorySafety]
+    |                 |- error: expression uses unsafe constructs but is not marked with 'unsafe' [#StrictMemorySafety]
+    |             `- error: expression uses unsafe constructs but is not marked with 'unsafe' [#StrictMemorySafety]
+/Users/runner/work/_temp/w/src/http-client/Sources/HTTP Client Foundation Integration/HTTP.Client.Receiver.swift:67:13: error: expression uses unsafe constructs but is not marked with 'unsafe' [#StrictMemorySafety]
+/Users/runner/work/_temp/w/src/http-client/Sources/HTTP Client Foundation Integration/HTTP.Client.Receiver.swift:73:13: error: expression uses unsafe constructs but is not marked with 'unsafe' [#StrictMemorySafety]
+/Users/runner/work/_temp/w/src/http-client/Sources/HTTP Client Foundation Integration/HTTP.Client.Receiver.swift:80:21: error: expression uses unsafe constructs but is not marked with 'unsafe' [#StrictMemorySafety]
+/Users/runner/work/_temp/w/src/http-client/Sources/HTTP Client Foundation Integration/HTTP.Client.Receiver.swift:84:17: error: expression uses unsafe constructs but is not marked with 'unsafe' [#StrictMemorySafety]
+error: Build failed
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/http-client/Sources/HTTP\ Client\ Foundation\ Integration/HTTP.Client.Receiver.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: fatalError
