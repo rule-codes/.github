@@ -121,14 +121,14 @@ jobs:
           status=0
           rule codes fork oracle --work "$found" --output "$found/gaps.jsonl" . 2>&1 | tee "$found/log.txt" || status=${PIPESTATUS[0]}
           touch "$found/gaps.jsonl"
-          tally="$(grep "^the original's tests: " "$found/log.txt" || true)"
+          tally="$(grep -a "^the original's tests: " "$found/log.txt" || true)"
           alone="$(sed -n 's/^ends the process of the tests, so it ran apart: //p' "$found/log.txt")"
           same="$(sed -n 's/^test fails at .* so it is no gap of the fork: //p' "$found/log.txt")"
           again="$(sed -n 's/^test failed for the spread of its times alone, and passed when run by itself: //p' "$found/log.txt")"
           load="$(sed -n 's/^test fails beside the other tests in the original too, and passes alone, so it is no gap: //p' "$found/log.txt")"
           once="$(sed -n 's/^test failed beside the other tests once, and never again: //p' "$found/log.txt")"
           files="$(sed -nE "/^(the fork's test file is not|the original's test file does not compile|the fork has not the original's test file)/p; /^  \| /p" "$found/log.txt")"
-          line="$(grep '^rule codes fork oracle: .* upstream tests and ' "$found/log.txt" || true)"
+          line="$(grep -a '^rule codes fork oracle: .* upstream tests and ' "$found/log.txt" || true)"
           {
             echo "### The original's tests, on $PLATFORM: $([ "$status" = 0 ] && echo green || echo red)"
             echo
@@ -189,7 +189,7 @@ jobs:
           status=0
           rule codes fork input --work "$found" --output "$found/gaps.jsonl" . 2>&1 | tee "$found/log.txt" || status=${PIPESTATUS[0]}
           touch "$found/gaps.jsonl"
-          line="$(grep '^rule codes fork input: rule-forks' "$found/log.txt" || true)"
+          line="$(grep -a '^rule codes fork input: rule-forks' "$found/log.txt" || true)"
           {
             echo "### The same input to both, on $PLATFORM: $([ "$status" = 0 ] && echo green || echo red)"
             echo
@@ -224,10 +224,10 @@ jobs:
           {
             echo "### The speed beside the original's, on $PLATFORM"
             echo
-            grep '^rule codes fork eval: ' "$found/log.txt" | tail -1 || echo "No result: $(tail -1 "$found/log.txt")"
-            if grep -q '^worse than reached' "$found/log.txt"; then printf '\nWorse than the lowest ratio reached so far:\n\n'; sed -n 's/^worse than reached/- reached/p' "$found/log.txt"; fi
-            if grep -q '^gap: ' "$found/log.txt"; then printf '\nGaps (at most 50 are shown):\n\n'; sed -n 's/^gap: /- /p' "$found/log.txt" | head -50; fi
-            if grep -q '^not measured: ' "$found/log.txt"; then printf '\nNot measured (at most 20 are shown):\n\n'; sed -n 's/^not measured: /- /p' "$found/log.txt" | head -20; fi
+            grep -a '^rule codes fork eval: ' "$found/log.txt" | tail -1 || echo "No result: $(tail -1 "$found/log.txt")"
+            if grep -aq '^worse than reached' "$found/log.txt"; then printf '\nWorse than the lowest ratio reached so far:\n\n'; sed -n 's/^worse than reached/- reached/p' "$found/log.txt"; fi
+            if grep -aq '^gap: ' "$found/log.txt"; then printf '\nGaps (at most 50 are shown):\n\n'; sed -n 's/^gap: /- /p' "$found/log.txt" | head -50; fi
+            if grep -aq '^not measured: ' "$found/log.txt"; then printf '\nNot measured (at most 20 are shown):\n\n'; sed -n 's/^not measured: /- /p' "$found/log.txt" | head -20; fi
           } >> "$GITHUB_STEP_SUMMARY"
           # GitHub keeps 10 warnings of a step; the summary has them all.
           sed -n 's/%/%25/g; s/^worse than reached/reached/p' "$found/log.txt" | head -9 | while read -r line; do echo "::warning title=slower than before on $PLATFORM::$line"; done
