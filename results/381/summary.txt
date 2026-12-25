@@ -1,0 +1,9 @@
+===== SUMMARY (pkg rule-codes/motion@941955c6dada3e5086301cbc6a232239f9eea9cd -c release -Xswiftc -DMOTION_MEASURE_MEMORY -Xswiftc -enable-testing --filter movie.of.2500, exit 1) =====
+rule-codes/motion 941955c
+----- failed expectations -----
+----- error lines -----
+    |                          `- error: no unsafe operations occur within 'unsafe' expression [#UnnecessaryEffectMarker::UnnecessaryUnsafe]
+/Users/runner/work/_temp/w/src/motion/Tests/Motion Reel Tests/Movie Memory Tests.swift:40:26: error: no unsafe operations occur within 'unsafe' expression [#UnnecessaryEffectMarker::UnnecessaryUnsafe]
+error: Build failed
+error: SwiftCompile normal arm64 failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: fatalError
