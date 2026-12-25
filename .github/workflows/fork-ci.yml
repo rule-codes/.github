@@ -9,7 +9,8 @@ name: Fork CI (reusable)
 #
 #   rule codes fork oracle    the original's test targets against the fork. A test that fails in the untouched original
 #                             too, at the tag the fork matches and on the same platform, does not make the run red;
-#                             the summary names it.
+#                             the summary names it. A test that ends its process runs apart from the rest, so every
+#                             other test still gives its result; the summary counts the tests listed, run and passed.
 #   rule codes fork surface   the fork's public API beside the original's at that tag.
 #
 # XCTest on Linux fails a performance test whose measured times spread by more than 10%, which a busy machine does and no
@@ -132,12 +133,16 @@ jobs:
             done < <(jq -r 'select(.kind != "unchecked" and .listed != true) | "\(.kind) \(.symbol)"' "$found/gaps.jsonl")
             if [ "$left" = 0 ] && [ -n "$again" ]; then status=0; fi
           fi
+          tally="$(grep "^the original's tests: " "$found/log.txt" || true)"
+          alone="$(sed -n 's/^ends the process of the tests, so it ran apart: //p' "$found/log.txt")"
           same="$(sed -n 's/^test fails at .* so it is no gap of the fork: //p' "$found/log.txt")"
           line="$(grep '^rule codes fork oracle: .* upstream tests and ' "$found/log.txt" || true)"
           {
             echo "### The original's tests, on $PLATFORM: $([ "$status" = 0 ] && echo green || echo red)"
             echo
             echo "${line:-No result: $(tail -1 "$found/log.txt")}"
+            if [ -n "$tally" ]; then printf '\nT%s\n' "${tally#t}"; fi
+            if [ -n "$alone" ]; then printf '\nEnd the process of the tests, so they ran apart from the rest:\n\n'; sed 's/^/- /' <<< "$alone"; fi
             if [ -n "$same" ]; then printf '\nFail in the untouched original too:\n\n'; sed 's/^/- /' <<< "$same"; fi
             if [ -n "$again" ]; then printf '\nFailed for the spread of its times alone, and passed when run by itself:\n\n'; sed '/^$/d; s/^/- /' <<< "$again"; fi
             jq -rs 'map(select(.kind != "unchecked") | "- \(.kind) `\(.symbol)`\(if .listed == true then " (listed in the README)" else "" end): \(.message)")
