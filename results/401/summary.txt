@@ -1,0 +1,10 @@
+===== SUMMARY (pkg rule-codes/keychain@0586be8818463cf9d0efd94e0be76c1c8b62e224, exit 1) =====
+rule-codes/keychain 0586be8
+----- failed expectations -----
+----- error lines -----
+   |                     `- error: result of 'try?' is unused [#NoUsage]
+/Users/runner/work/_temp/w/src/keychain/Tests/Keychain Security Tests/Keychain.Service Tests.swift:41:21: error: result of 'try?' is unused [#NoUsage]
+[2280 / 3373] Keychain Local Authentication Tests-product/Users/runner/work/_temp/w/src/keychain/Tests/Keychain Security Tests/Keychain.Service Tests.swift:40:21: error: result of 'try?' is unused [#NoUsage]
+error: Build failed
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/keychain/Tests/Keychain\ Security\ Tests/Keychain.Service\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: fatalError
