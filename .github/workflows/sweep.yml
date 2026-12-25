@@ -860,12 +860,6 @@ jobs:
       - name: Post the unused names to rule.codes
         if: always()
         run: out/census post --kind unused work/reports/unused/
-      # The growth of each target since the count census held before (rule-codes/Issues#264).
-      # A count that is not taken leaves the growth unmeasured, never the sweep red.
-      - name: Post the growth of the targets to rule.codes
-        if: always()
-        continue-on-error: true
-        run: out/census post --kind growth work/reports/growth/
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
