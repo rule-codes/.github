@@ -9,7 +9,7 @@ name: sweep
 # The jobs: `heads` reads every head once; `tool` also names the image and compiler; `plan` leaves out what a stored result answers and plans the parts; `tool` builds rule; `part` builds and tests one
 # part at exactly those heads; `lint` lints one shard; `checks` runs the allocation count and the repository rules
 # of one shard, and reads which public names no dependent uses (`unused`) and posts them to rule.codes; `reports` reads the interface, coverage, laws and conformances of one shard and checks each README against that interface, counts the tests of the packages in scope of rule-codes/Issues#270, and posts them to rule.codes; `readmes` commits each README that the generator writes differently now to its repository's main;
-# `settings` reads the description and ci.yml of each repository; `hidden` counts the hidden dependencies of one shard on Linux, and its hops on the same build; `expectations` names the tests that the commits since the last Linux sweep loosened; `record` writes the record to the branch `sweeps` and posts it to rule.codes. `control` comes before every job that measures: a package that must fail is measured first, and `alarm` opens or closes the issue of a check that did not measure. A check that builds nothing (validate, lint, interface, coverage, conformances, readme, hops, hidden) is judged the same way, the lint in `lint-control` after its tools; one that does not fail as it must leaves its results out of the run. The callers (sweep-linux.yml, sweep-macos.yml) hold the triggers and the one-at-a-time group.
+# `settings` reads the description and ci.yml of each repository; `hidden` counts the hidden dependencies of one shard on Linux, and its hops on the same build; `expectations` names the tests that the commits since the last Linux sweep loosened; `record` writes the record to the branch `sweeps` and posts it to rule.codes. `control` comes before every job that measures: a package that must fail is measured first, and `alarm` opens or closes the issue of a check that did not measure. A check that builds nothing (validate, lint, interface, coverage, conformances, readme, hops, hidden) is judged the same way, the lint in `lint-control` after its tools; one that does not fail as it must leaves its results out of the run. What census decides from stored facts (settings, conformances, lint, growth, replay) census judges itself (`census controls`), and the run only raises or closes the alarm. The callers (sweep-linux.yml, sweep-macos.yml) hold the triggers and the one-at-a-time group.
 # Each step is one command of `rule codes sweep` (fetch, graph, choose, plan, part, lint, checks, reports) or of census (settings among them).
 #
 # What each trait set checks (rule-codes/.github#219):
@@ -489,6 +489,8 @@ jobs:
       # between two spaces.
       judged: ${{ steps.checks.outputs.judged }}
       unmeasured: ${{ steps.checks.outputs.unmeasured }}
+      # The checks census decides from stored facts, "<check> measured" or "<check> unmeasured", parted by ";".
+      census: ${{ steps.checks.outputs.census }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
@@ -560,7 +562,11 @@ jobs:
             tool/rule codes sweep within --image "$IMAGE" -- tool/rule codes sweep checks 1 --hidden --work hidden --rule "$PWD/tool/rule" --deadline 3600 --image "$IMAGE" || true
             for check in hidden hops; do judge "$check" hidden; done
           fi
-          { echo "judged=$judged"; echo "unmeasured=$unmeasured"; } >> "$GITHUB_OUTPUT"
+          # census judges its own made-up packages (rule-codes/Issues#119) and refuses those results itself; a census
+          # without the command says nothing.
+          census=""
+          if [ "$REPORTS" = true ]; then census="$(out/census controls | tr '\n' ';' || true)"; fi
+          { echo "judged=$judged"; echo "unmeasured=$unmeasured"; echo "census=$census"; } >> "$GITHUB_OUTPUT"
 
   part:
     name: Part
@@ -1317,6 +1323,7 @@ jobs:
           JUDGED: ${{ needs.control.outputs.judged }}
           UNMEASURED: ${{ needs.control.outputs.unmeasured }}
           LINT: ${{ needs.lint-control.outputs.unmeasured }}
+          CENSUS: ${{ needs.control.outputs.census }}
         run: |
           alarm() { tool/rule codes sweep alarm --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" --repository "${{ github.repository }}" --summary "$GITHUB_STEP_SUMMARY" "$@"; }
           if [ "$MEASURED" = true ]; then
@@ -1337,6 +1344,13 @@ jobs:
           # red.
           if [ -n "$LINT" ]; then JUDGED="$JUDGED lint "; fi
           if [ "$LINT" = true ]; then UNMEASURED="$UNMEASURED lint "; fi
+          # census's passes close an alarm only of a check no package of the sweep judges.
+          while read -r check state; do
+            case "$state:$check" in
+              unmeasured:?*) JUDGED="$JUDGED $check "; UNMEASURED="$UNMEASURED $check " ;;
+              measured:settings|measured:growth|measured:replay) JUDGED="$JUDGED $check " ;;
+            esac
+          done < <(tr ';' '\n' <<< "$CENSUS")
           status=0
           for check in $JUDGED; do
             case " $UNMEASURED " in
