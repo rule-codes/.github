@@ -1,0 +1,22 @@
+===== SUMMARY (pkg rule-codes/http-client, exit 1) =====
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.003) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.004) seconds
+rule-codes/http-client 8954a35
+✔ Test run with 11 tests in 4 suites passed after 0.047 seconds.
+✔ Test run with 13 tests in 6 suites passed after 0.057 seconds.
+✔ Test run with 15 tests in 1 suite passed after 0.092 seconds.
+✔ Test run with 22 tests in 4 suites passed after 0.037 seconds.
+✔ Test run with 31 tests in 11 suites passed after 0.011 seconds.
+✔ Test run with 5 tests in 2 suites passed after 0.053 seconds.
+✔ Test run with 9 tests in 4 suites passed after 0.011 seconds.
+✘ Test "the client follows no redirect unless the session is to, and then the body is sent again" failed after 0.550 seconds with 1 issue.
+✘ Test "the client follows no redirect unless the session is to, and then the body is sent again" recorded an issue at HTTP.Client.Foundation.Session Tests.swift:206:21: Expectation failed: await Local.read(uploaded.content).bytes == HTTP.Client.Network.Upload.bytes("again")
+✘ Test run with 41 tests in 8 suites failed after 2.280 seconds with 1 issue.
+----- failed expectations -----
+✘ Test "the client follows no redirect unless the session is to, and then the body is sent again" recorded an issue at HTTP.Client.Foundation.Session Tests.swift:206:21: Expectation failed: await Local.read(uploaded.content).bytes == HTTP.Client.Network.Upload.bytes("again")
+↳ await Local.read(uploaded.content).bytes == HTTP.Client.Network.Upload.bytes("again") → false
+✘ Test "the client follows no redirect unless the session is to, and then the body is sent again" failed after 0.550 seconds with 1 issue.
+✔ Test "a body larger than the stream's buffer is sent whole and in order" passed after 0.728 seconds.
+✔ Test "an https request starts a TLS handshake, and a server that does not complete it leaves it unreachable" passed after 1.165 seconds.
+----- error lines -----
