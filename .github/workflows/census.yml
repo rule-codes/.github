@@ -231,7 +231,9 @@ jobs:
   # Each fork's own check (fork-ci.yml) leaves the counts of the original's tests as a notice of its green run, and its
   # speed beside the original's as an artifact with a notice that says so. The
   # server takes a post from this repository's workflows alone, so this job states them in census's inventory: of each
-  # fork whose checks at main's head are all green, Linux's counts, else macOS's, where they differ from what is held.
+  # fork with a green run at main's head, the newest one's counts, Linux's, else macOS's, where they differ from what
+  # is held. It asks for the check suites of the head and not for its rollup: GitHub leaves a run that a dispatch
+  # started out of the rollup, and the check starts itself again that way when a job got no runner.
   forks:
     name: State the counts of the forks' own checks
     # It waits for no other job: the reading can take more than an hour, and a fork's check ends without a moved head.
@@ -254,13 +256,16 @@ jobs:
           curl -fsS --retry 5 --retry-all-errors -m 60 -o work/placement.json https://rule.codes/repositories/placement.json
           gh api graphql --paginate -f query='query($endCursor: String) {
             organization(login: "rule-forks") {
-              repositories(first: 50, after: $endCursor, isArchived: false) {
+              repositories(first: 25, after: $endCursor, isArchived: false) {
                 pageInfo { hasNextPage endCursor }
-                nodes { nameWithOwner defaultBranchRef { target { ... on Commit { statusCheckRollup {
-                  state contexts(first: 20) { nodes { ... on CheckRun {
-                    completedAt checkSuite { workflowRun { databaseId } } annotations(first: 40) { nodes { title message } }
-                  } } }
-                } } } } }
+                nodes { nameWithOwner defaultBranchRef { target { ... on Commit {
+                  checkSuites(last: 10, filterBy: {appId: 15368}) { nodes {
+                    conclusion workflowRun { databaseId }
+                    checkRuns(first: 10, filterBy: {checkType: LATEST}) { nodes {
+                      completedAt annotations(first: 40) { nodes { title message } }
+                    } }
+                  } }
+                } } } }
               }
             }
           }' > work/checks.json
@@ -268,9 +273,11 @@ jobs:
             ($held[0].placement | map(select(.class == "fork") | {key: (.repository | ascii_downcase), value: .}) | from_entries) as $held
             | .[].data.organization.repositories.nodes[]
             | $held[.nameWithOwner | ascii_downcase] as $fork
-            | select($fork != null) | .defaultBranchRef.target.statusCheckRollup
-            | select(.state == "SUCCESS")
-            | [.contexts.nodes[].annotations.nodes[]? | select((.title // "") | startswith("upstream tests on ")) | {title} + (.message | fromjson)]
+            | select($fork != null)
+            | [.defaultBranchRef.target.checkSuites.nodes[]? | select(.conclusion == "SUCCESS" and .workflowRun != null)]
+            | sort_by(.workflowRun.databaseId)
+            | map([.checkRuns.nodes[].annotations.nodes[]? | select((.title // "") | startswith("upstream tests on ")) | {title} + (.message | fromjson)] | select(length > 0))
+            | last // empty
             | (map(select(.title | endswith("linux"))) + .)[0]
             | select(. != null and (.tests != $fork["upstream-tests"] or .passing != $fork["upstream-passing"]))
             | "\($fork.repository) \(.tests) \(.passing)"' work/checks.json | tee work/counts.txt
@@ -290,8 +297,8 @@ jobs:
         run: |
           mkdir -p work/speeds work/sent
           touch work/sent/runs.txt
-          jq -r '.data.organization.repositories.nodes[] | .nameWithOwner as $fork | .defaultBranchRef.target.statusCheckRollup.contexts.nodes[]?
-            | .checkSuite.workflowRun.databaseId as $run | .completedAt as $at
+          jq -r '.data.organization.repositories.nodes[] | .nameWithOwner as $fork | .defaultBranchRef.target.checkSuites.nodes[]?
+            | select(.workflowRun != null) | .workflowRun.databaseId as $run | .checkRuns.nodes[] | .completedAt as $at
             | .annotations.nodes[]? | select((.title // "") | startswith("speed on ")) | "\($fork) \(.title | ltrimstr("speed on ")) \($run) \($at)"' \
             work/checks.json | sort -u > work/measured.txt
           if curl -fsS -m 60 -o /dev/null https://rule.codes/repositories/gaps.json; then

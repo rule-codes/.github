@@ -194,6 +194,14 @@ jobs:
           found="$RUNNER_TEMP/speed"
           mkdir -p "$found"
           if [ "$PLATFORM" = linux ]; then apt-get install -y -qq --no-install-recommends valgrind > /dev/null || true; fi
+          # The benchmark package of swift-collections asks for the path of rustc whenever it is planned, also with its Rust
+          # benchmarks off, as they are. Without one it does not build; this one is found and never runs.
+          if ! command -v rustc > /dev/null; then
+            mkdir -p "$found/bin"
+            printf '#!/bin/sh\necho "this runner has no Rust compiler" >&2\nexit 1\n' > "$found/bin/rustc"
+            chmod +x "$found/bin/rustc"
+            export PATH="$PATH:$found/bin"
+          fi
           rule codes fork eval --work "$found/work" --minutes 40 --output "$found/speed.json" . 2>&1 | tee "$found/log.txt" || true
           {
             echo "### The speed beside the original's, on $PLATFORM"
