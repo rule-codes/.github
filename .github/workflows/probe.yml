@@ -1,66 +1,22 @@
-name: probe (job 6752)
-on: {push: {branches: [job-6752-probe]}}
-permissions: {contents: read}
+name: probe
+on:
+  push:
+    branches: [job-6752-probe]
+permissions:
+  contents: read
 jobs:
-  linux:
+  contexts:
     runs-on: ubuntu-latest
-    container: mirror.gcr.io/library/swift:6.4
-    timeout-minutes: 20
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - shell: bash
+      - name: Ask for the checks as census.yml does
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          set -x
-          time (apt-get update -qq && apt-get install -y -qq valgrind > /dev/null)
-          clang -O2 -shared -fPIC probe.c -o p.so
-          for i in 1 2 3; do SPEED_PROBE=$PWD/o.txt LD_PRELOAD=$PWD/p.so ls > /dev/null; done; cat o.txt
-          mkdir t && cd t && swift package init --type library --name t; cat > Tests/tTests/x.swift <<'S'
-          import XCTest
-          final class A: XCTestCase { func testA() { var d: [String: Int] = [:]; for i in 0..<1000 { d["\(i) long enough to allocate"] = i }; XCTAssertEqual(d.count, 1000) } }
-          S
-          swift build --build-tests -c release -Xswiftc -enable-testing 2>&1 | tail -3
-          x=$(find .build/release/ -name '*.xctest' | head -1); ls -la .build/release/*.xctest
-          export SWIFT_DETERMINISTIC_HASHING=1
-          for i in 1 2 3; do SPEED_PROBE=$PWD/o.txt LD_PRELOAD=$PWD/../p.so $x tTests.A > /dev/null 2>&1; done; cat o.txt
-          for i in 1 2; do time valgrind --tool=cachegrind --cache-sim=no --cachegrind-out-file=/dev/null $x tTests.A 2>&1 | grep -E 'refs|Executed'; done
-  host:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - run: |
-          gcc -O2 -shared -fPIC probe.c -o p.so
-          SPEED_PROBE=$PWD/o.txt LD_PRELOAD=$PWD/p.so ls > /dev/null; cat o.txt; cat /proc/sys/kernel/perf_event_paranoid
-          sudo sysctl kernel.perf_event_paranoid=-1; SPEED_PROBE=$PWD/o.txt LD_PRELOAD=$PWD/p.so ls > /dev/null; cat o.txt
-      - name: annotations
-        run: |
-          for n in 1 2 3 4 5 6 7 8 9 10 11 12; do echo "::notice title=big $n::$(head -c $((n * 6000)) /dev/zero | tr '\0' x)end$n"; done
-      - name: artifact of another public repository
-        env: {GH_TOKEN: "${{ github.token }}"}
-        run: |
-          true
-          id=$(gh api "repos/rule-codes/rule/actions/artifacts?per_page=1" --jq '.artifacts[0].id'); echo "id $id"; gh api repos/rule-codes/rule/actions/artifacts/$id/zip > b.zip; ls -la b.zip
-          for r in rule-works/census apple/swift-nio; do id=$(gh api "repos/$r/actions/artifacts?per_page=1" --jq '.artifacts[0].id'); echo "$r $id"; gh api repos/$r/actions/artifacts/$id/zip > c.zip || true; ls -la c.zip; done
-  mac:
-    runs-on: xcode-27
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - run: |
-          set -x
-          sudo xcode-select -s /Applications/Xcode_27.3.app
-          clang -O2 -shared -fPIC probe.c -o p.dylib; clang -O2 -arch arm64e -shared probe.c -o pe.dylib
-          file $(xcrun -f xctest)
-          mkdir t && cd t && swift package init --type library --name t; cat > Tests/tTests/x.swift <<'S'
-          import XCTest
-          final class A: XCTestCase { func testA() { var d: [String: Int] = [:]; for i in 0..<1000 { d["\(i) long enough to allocate"] = i }; XCTAssertEqual(d.count, 1000) } }
-          S
-          swift build --build-tests -c release -Xswiftc -enable-testing 2>&1 | tail -3
-          b=$(find .build/release/ -name '*.xctest' | head -1); echo $b
-          export SWIFT_DETERMINISTIC_HASHING=1
-          for l in p pe; do for i in 1 2 3; do SPEED_PROBE=$PWD/o-$l.txt DYLD_INSERT_LIBRARIES=$PWD/../$l.dylib $(xcrun -f xctest) -XCTest tTests.A $b 2>&1 | tail -2; done; cat o-$l.txt; done
-          cat > m.swift <<'S'
-          var d: [String: Int] = [:]; for i in 0..<1000 { d["\(i) long enough to allocate"] = i }; print(d.count)
-          S
-          swiftc -O m.swift; for i in 1 2 3; do SPEED_PROBE=$PWD/m.txt DYLD_INSERT_LIBRARIES=$PWD/../p.dylib ./m; done; cat m.txt
-          /usr/bin/time -l ./m 2>&1 | grep -iE 'instr|real'
-          powermetrics --help > /dev/null 2>&1; sysctl kern.hv_vmm_present
+          for fork in 1024jp-GzipSwift CoreOffice-XMLCoder apple-swift-collections; do
+            gh api graphql -f name="$fork" -f query='query($name: String!) { repository(owner: "rule-forks", name: $name) {
+              defaultBranchRef { target { ... on Commit {
+                statusCheckRollup { state contexts(first: 100) { totalCount nodes { ... on CheckRun { name conclusion completedAt checkSuite { workflowRun { databaseId event } } annotations(first: 40) { nodes { title } } } } } }
+                checkSuites(first: 50) { nodes { app { slug } conclusion workflowRun { databaseId event } } }
+              } } } } }' | jq -c '.data.repository.defaultBranchRef.target | .statusCheckRollup.state, .statusCheckRollup.contexts.totalCount, .statusCheckRollup.contexts.nodes[], .checkSuites.nodes[]'
+          done
