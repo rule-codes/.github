@@ -1,0 +1,127 @@
+rule-codes/shared c806361
+$ swift package update
+Fetching https://github.com/rule-codes/lock
+[1/139] Fetching lock
+Fetched https://github.com/rule-codes/lock (1.03s)
+Fetching https://github.com/rule-codes/optic
+[1/684] Fetching optic
+Fetched https://github.com/rule-codes/optic (0.78s)
+Fetching https://github.com/rule-codes/either
+[1/106] Fetching either
+Fetched https://github.com/rule-codes/either (0.64s)
+Creating working copy for https://github.com/rule-codes/either
+Working copy of https://github.com/rule-codes/either resolved at main (0818555)
+Creating working copy for https://github.com/rule-codes/lock
+Working copy of https://github.com/rule-codes/lock resolved at main (7b17313)
+Creating working copy for https://github.com/rule-codes/optic
+Working copy of https://github.com/rule-codes/optic resolved at main (f5e710f)
+$ env -u MACOS_READ_RULE_CODES -u MACOS_READ_RULE_WORKS swift test --traits default
+Building for debugging...
+[Computing dependencies]
+[Constructing description]
+[Pre-planning 1 / 281]
+[Planning deferred tasks]
+[11 / 134]
+[62 / 134]
+[64 / 136] Either
+[66 / 140]
+[68 / 140] Either
+[75 / 141]
+[77 / 145] Optic
+[77 / 145] Lock
+[86 / 163]
+[88 / 163]
+[92 / 163] Optic-product
+[96 / 163] Either
+[98 / 163]
+[99 / 163]
+[103 / 163]
+[107 / 163] Lock
+[108 / 163] Lock
+[116 / 164]
+[116 / 164] Shared
+[120 / 168] Shared
+[121 / 168] Shared
+[132 / 173] Shared Source
+[140 / 173] Shared Source
+[149 / 174] Shared Source
+[153 / 175] Shared Tests-product
+[154 / 186]
+[156 / 186]
+[161 / 186] Shared Source Tests-product
+[172 / 186] Shared Source Tests-product
+[174 / 186] Shared Source Tests-product
+[176 / 186] Shared Tests-product
+[178 / 186] Shared Source Tests-product
+[182 / 186] Shared Source Tests-product
+Build complete! (20.64 sec)
+Test Suite 'All tests' started at 2026-12-25 20:34:26.799.
+Test Suite 'All tests' passed at 2026-12-25 20:34:26.800.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'All tests' started at 2026-12-25 20:34:26.927.
+Test Suite 'All tests' passed at 2026-12-25 20:34:26.929.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Registrar Tests" started.
+◇ Suite "Shared.Reader Tests" started.
+◇ Suite "Shared.Partial Tests" started.
+◇ Suite "Shared Tests" started.
+◇ Suite "Shared.Recorder Tests" started.
+◇ Test "A change of a part that is absent tells nobody" started.
+◇ Test "One change tells an observer once, before it under Observation and after it under Observer" started.
+◇ Test "Every copy sees the same value" started.
+◇ Test "Who reads the value while it is about to change is told once it has changed" started.
+◇ Test "Many tasks lose no change" started.
+◇ Test "A stored property is read and changed in the whole" started.
+◇ Test "A change of a part is told before it is made" started.
+◇ Test "A lens reaches a part that is computed" started.
+◇ Test "Two prisms and a lens in a row reach through each" started.
+◇ Test "A change gives back what its body gives" started.
+◇ Test "A body that throws passes its error on and keeps what it changed" started.
+◇ Test "One case of an enum is held only while it is the case" started.
+◇ Test "A change through a part tells who reads the whole, a part or a reader" started.
+◇ Test "A reader of a part follows the whole" started.
+◇ Test "An optional in an optional is present only where both are" started.
+◇ Test "The value from before a change stays until the change is confirmed" started.
+◇ Test "A recorder of a part does not see a change beside it" started.
+◇ Test "An element is followed by its identity and not by its position" started.
+◇ Test "Two absent parts are equal" started.
+◇ Test "An element is reached through a part that can be absent" started.
+◇ Test "Equality compares values and identity compares the whole they live in" started.
+◇ Test "A part that goes away while it is held is absent and cannot be brought back through it" started.
+◇ Test "The whole is freed with its last holder" started.
+✔ Test "Every copy sees the same value" passed after 0.002 seconds.
+✔ Test "A change of a part that is absent tells nobody" passed after 0.002 seconds.
+✔ Test "Who reads the value while it is about to change is told once it has changed" passed after 0.002 seconds.
+✔ Test "A stored property is read and changed in the whole" passed after 0.002 seconds.
+✔ Test "One change tells an observer once, before it under Observation and after it under Observer" passed after 0.002 seconds.
+✔ Test "A change of a part is told before it is made" passed after 0.002 seconds.
+✔ Test "Two prisms and a lens in a row reach through each" passed after 0.007 seconds.
+✔ Test "A lens reaches a part that is computed" passed after 0.008 seconds.
+✔ Test "A change gives back what its body gives" passed after 0.013 seconds.
+✔ Test "One case of an enum is held only while it is the case" passed after 0.027 seconds.
+✔ Test "A body that throws passes its error on and keeps what it changed" passed after 0.027 seconds.
+✔ Test "An optional in an optional is present only where both are" passed after 0.027 seconds.
+✔ Test "The value from before a change stays until the change is confirmed" passed after 0.027 seconds.
+✔ Test "A reader of a part follows the whole" passed after 0.027 seconds.
+✔ Test "A recorder of a part does not see a change beside it" passed after 0.027 seconds.
+✔ Test "A change through a part tells who reads the whole, a part or a reader" passed after 0.028 seconds.
+✔ Test "Two absent parts are equal" passed after 0.027 seconds.
+✔ Test "Equality compares values and identity compares the whole they live in" passed after 0.027 seconds.
+✔ Test "A part that goes away while it is held is absent and cannot be brought back through it" passed after 0.027 seconds.
+✔ Test "An element is followed by its identity and not by its position" passed after 0.027 seconds.
+✔ Test "An element is reached through a part that can be absent" passed after 0.027 seconds.
+✔ Test "The whole is freed with its last holder" passed after 0.027 seconds.
+✔ Suite "Registrar Tests" passed after 0.029 seconds.
+✔ Suite "Shared.Partial Tests" passed after 0.029 seconds.
+✔ Suite "Shared.Recorder Tests" passed after 0.028 seconds.
+✔ Test "Many tasks lose no change" passed after 0.028 seconds.
+✔ Suite "Shared.Reader Tests" passed after 0.029 seconds.
+✔ Suite "Shared Tests" passed after 0.029 seconds.
+✔ Test run with 23 tests in 5 suites passed after 0.030 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
