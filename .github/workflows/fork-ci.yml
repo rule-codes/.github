@@ -13,6 +13,11 @@ name: Fork CI (reusable)
 #                             other test still gives its result; the summary counts the tests listed, run and passed.
 #   rule codes fork surface   the fork's public API beside the original's at that tag.
 #
+#   rule codes fork input     where the fork holds Tests/Same Input: the same 10,000 inputs, made from a seed, given to the
+#                             fork and to the original, and every difference explained by a cause that the README
+#                             lists. `rule codes fork input --help` says how a fork gets such a test. A fork without the
+#                             folder skips it.
+#
 # XCTest on Linux fails a performance test whose measured times spread by more than 10%, which a busy machine does and no
 # code of the fork. A test with no other error is run again by itself, up to 3 times, and must pass; the summary names it.
 #
@@ -23,8 +28,8 @@ name: Fork CI (reusable)
 # After a green proof each platform also runs
 #
 #   rule codes fork eval      the speed of the fork beside the untouched original's, in the same run, under the original's
-#                             own benchmarks, else a package of benchmarks the fork holds in Benchmarks, else the
-#                             original's tests (a weak load).
+#                             own benchmarks, else the fork's own load (a package in Benchmarks, or the program
+#                             of Tests/Same Input), else the original's tests (a weak load).
 #
 # It judges counts only: allocations, and on Linux the instructions that valgrind counts (GitHub's runners are virtual
 # machines, on which neither system counts instructions). It never makes the run red. A count that is worse than the
@@ -183,6 +188,29 @@ jobs:
           jq -r 'select(.kind != "unchecked" and .kind != "added" and .listed != true)
             | "::error title=the public API on \(env.PLATFORM)::\(.kind) \(if (.module // "") == "" then "" else .module + "." end)\(.symbol): \(.message)" | gsub("%"; "%25") | gsub("\r?\n"; " ")' "$found/gaps.jsonl"
           if [ ! -s "$found/gaps.jsonl" ]; then echo "::error title=the public API on $PLATFORM::$(tail -1 "$found/log.txt")"; fi
+          exit "$status"
+      - name: Give both the same input
+        if: ${{ !cancelled() && hashFiles('Tests/Same Input/main.swift') != '' }}
+        env:
+          PLATFORM: ${{ matrix.platform }}
+        run: |
+          found="$RUNNER_TEMP/input"
+          mkdir -p "$found"
+          status=0
+          rule codes fork input --work "$found" --output "$found/gaps.jsonl" . 2>&1 | tee "$found/log.txt" || status=${PIPESTATUS[0]}
+          touch "$found/gaps.jsonl"
+          line="$(grep '^rule codes fork input: rule-forks' "$found/log.txt" || true)"
+          {
+            echo "### The same input to both, on $PLATFORM: $([ "$status" = 0 ] && echo green || echo red)"
+            echo
+            echo "${line:-No result: $(tail -1 "$found/log.txt")}"
+            jq -rs 'map("- `\(.symbol)`\(if .listed == true then " (listed in the README)" else "" end): \(.message)")
+              | if length > 0 then "\nDifferences:\n\n" + join("\n") else empty end' "$found/gaps.jsonl"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$status" = 0 ]; then echo "::notice title=the same input on $PLATFORM::$line"; exit 0; fi
+          jq -r 'select(.listed != true)
+            | "::error title=the same input on \(env.PLATFORM)::\(.symbol): \(.message)" | gsub("%"; "%25") | gsub("\r?\n"; " ")' "$found/gaps.jsonl"
+          if [ ! -s "$found/gaps.jsonl" ]; then echo "::error title=the same input on $PLATFORM::$(tail -1 "$found/log.txt")"; fi
           exit "$status"
       # Allowed to fail, and with a time of its own: speed is a finding, never a reason that a push does not land.
       - name: Measure the speed beside the original's
