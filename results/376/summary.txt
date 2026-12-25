@@ -1,0 +1,13 @@
+===== SUMMARY (pkg rule-interfaces/apple-cloudkit@f63bf3836813a69a56a2026ab5be7456386c7f12, exit 1) =====
+rule-interfaces/apple-cloudkit f63bf38
+----- failed expectations -----
+----- error lines -----
+   |             `- error: package import of 'Apple_CloudKit' was not used in package declarations [#UnusedImportAccess]
+/Users/runner/work/_temp/w/src/apple-cloudkit/Sources/Apple CloudKit Sync/Apple.CloudKit.Engine.Event.Account.swift:2:13: error: package import of 'Apple_CloudKit' was not used in package declarations [#UnusedImportAccess]
+/Users/runner/work/_temp/w/src/apple-cloudkit/Sources/Apple CloudKit Sync/Apple.CloudKit.Engine.Event.Deletion.swift:2:13: error: package import of 'Apple_CloudKit' was not used in package declarations [#UnusedImportAccess]
+/Users/runner/work/_temp/w/src/apple-cloudkit/Sources/Apple CloudKit Sync/Apple.CloudKit.Engine.Event.Sent.swift:2:13: error: package import of 'Apple_CloudKit' was not used in package declarations [#UnusedImportAccess]
+error: Build failed
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/apple-cloudkit/Sources/Apple\ CloudKit\ Sync/Apple.CloudKit.Engine.Event.Account.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/apple-cloudkit/Sources/Apple\ CloudKit\ Sync/Apple.CloudKit.Engine.Event.Deletion.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/apple-cloudkit/Sources/Apple\ CloudKit\ Sync/Apple.CloudKit.Engine.Event.Sent.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: fatalError
