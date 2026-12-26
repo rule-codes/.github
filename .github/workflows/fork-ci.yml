@@ -72,7 +72,7 @@ jobs:
       actions: read
       contents: read
     outputs:
-      platforms: ${{ steps.read.outputs.platforms }}
+      platforms: ${{ steps.follows.outputs.platforms || steps.read.outputs.platforms }}
     steps:
       - name: Read the fork in census's inventory
         id: read
@@ -92,6 +92,7 @@ jobs:
       # same commit for the same reason. A run that the host or a person starts, after a change beneath the fork, is
       # judged on Linux anew. A call that fails leaves Linux in.
       - name: Leave out Linux where it passed in the run this one follows
+        id: follows
         if: github.event_name == 'workflow_dispatch' && github.triggering_actor == 'github-actions[bot]'
         continue-on-error: true
         env:
