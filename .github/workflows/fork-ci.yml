@@ -48,10 +48,10 @@ name: Fork CI (reusable)
 # GitHub drops a macOS job that got no runner after about 20 minutes, and the run would be red with nothing built. The
 # job "Again" then starts ci.yml once more on main: only where a job had no runner and no other job failed, only while
 # the commit is still main's head or the newer head has no run of ci.yml (a commit that asks to skip CI has none), and
-# at most until the head has 6 runs. A run that the job itself started runs on macOS alone where Linux passed at the
-# same commit: its counts of the original's tests on Linux stay in the run before it, where census.yml reads them.
-# The caller's concurrency ends the run without a runner, and the host lands the push on the new run. For it the caller
-# grants actions: write; the jobs that build a fork's code can only read.
+# at most until there are 6 runs since, and at, the last commit that a push checked. A run that the job itself started
+# runs on macOS alone where Linux passed at the same commit: its counts of the original's tests on Linux stay in the run
+# before it, where census.yml reads them. The caller's concurrency ends the run without a runner, and the host lands the
+# push on the new run. For it the caller grants actions: write; the jobs that build a fork's code can only read.
 #
 # The runners are GitHub's hosted ones, of the organization of the fork; they cost nothing for a public repository, and
 # a private one is skipped.
@@ -297,6 +297,15 @@ jobs:
           head="$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)"
           runs="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$head" --jq .total_count)"
           if [ "$head" != "$GITHUB_SHA" ] && [ "$runs" -gt 0 ]; then echo "main is at $head now, which has its own run."; exit 0; fi
-          if [ "$runs" -ge 6 ]; then echo "::error title=no runner::GitHub gave no macOS runner in $runs runs of $head"; exit 1; fi
+          # The limit holds across commits that skip CI: the runs are counted back to the last commit that a push checked.
+          total=0
+          commits="$(gh api "repos/$GITHUB_REPOSITORY/commits?sha=$head&per_page=30" --jq '.[].sha')"
+          for commit in $commits; do
+            read -r count pushed <<< "$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$commit&per_page=100" \
+              --jq '"\(.total_count) \([.workflow_runs[] | select(.event == "push")] | length)"')"
+            total=$((total + count))
+            if [ "$pushed" -gt 0 ]; then break; fi
+          done
+          if [ "$total" -ge 6 ]; then echo "::error title=no runner::GitHub gave no macOS runner in $total runs up to $head"; exit 1; fi
           gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/dispatches" -f ref=main
           echo "::notice title=again::a job had no runner in the check of $GITHUB_SHA; the check of $head was started"
