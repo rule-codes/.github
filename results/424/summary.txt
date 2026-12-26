@@ -1,0 +1,34 @@
+===== SUMMARY (pkg rule-codes/ietf-rfc-8259 --no-parallel, exit 1) =====
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+rule-codes/ietf-rfc-8259 1d0ef4b
+✔ Test run with 3 tests in 1 suite passed after 3.145 seconds.
+✔ Test run with 89 tests in 37 suites passed after 0.209 seconds.
+✘ Test "a name given twice keeps what Foundation keeps" recorded an issue with 1 argument text → "{"a":1,"a":2}" at IETF.RFC.8259.Value+foundation options Tests.swift:68:13: Expectation failed: Self.disagreements(Data(text.utf8)) == []
+✘ Test "a name given twice keeps what Foundation keeps" recorded an issue with 1 argument text → "{"a":{"b":1,"b":[2]},"c":3}" at IETF.RFC.8259.Value+foundation options Tests.swift:68:13: Expectation failed: Self.disagreements(Data(text.utf8)) == []
+✘ Test "a name given twice keeps what Foundation keeps" recorded an issue with 1 argument text → "{"é":1,"é":2}" at IETF.RFC.8259.Value+foundation options Tests.swift:68:13: Expectation failed: Self.disagreements(Data(text.utf8)) == []
+✘ Test "a name given twice keeps what Foundation keeps" with 4 test cases failed after 0.002 seconds with 3 issues.
+✘ Test "a refused text gives Foundation's error" recorded an issue with 1 argumerror: Process '/Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper --test-bundle-path /Users/runner/work/_temp/w/src/ietf-rfc-8259/.build/out/Products/Debug/IETF RFC 8259 Foundation Integration Tests.xctest/Contents/MacOS/IETF RFC 8259 Foundation Integration Tests --enable-all-traits --no-parallel /Users/runner/work/_temp/w/src/ietf-rfc-8259/.build/out/Products/Debug/IETF RFC 8259 Foundation Integration Tests.xctest/Contents/MacOS/IETF RFC 8259 Foundation Integration Tests --testing-library swift-testing' exited with unexpected signal code 10
+✘ Test "a refused text gives Foundation's error" with 50 test cases failed after 0.009 seconds with 1 issue.
+----- failed expectations -----
+✘ Test "a name given twice keeps what Foundation keeps" recorded an issue with 1 argument text → "{"a":1,"a":2}" at IETF.RFC.8259.Value+foundation options Tests.swift:68:13: Expectation failed: Self.disagreements(Data(text.utf8)) == []
+↳ Self.disagreements(Data(text.utf8)) == [] → false
+↳   Self.disagreements(Data(text.utf8)) → ["[123, 34, 97, 34, 58, 49, 44, 34, 97, 34, 58, 50, 125] 1: Foundation mutable {a:false q 2}, here mutable {a:false q 1}"]
+◇ Test case passing 1 argument text → "{"é":1,"é":2}" to "a name given twice keeps what Foundation keeps" started.
+✘ Test "a name given twice keeps what Foundation keeps" recorded an issue with 1 argument text → "{"é":1,"é":2}" at IETF.RFC.8259.Value+foundation options Tests.swift:68:13: Expectation failed: Self.disagreements(Data(text.utf8)) == []
+✘ Test "a name given twice keeps what Foundation keeps" recorded an issue with 1 argument text → "{"é":1,"é":2}" at IETF.RFC.8259.Value+foundation options Tests.swift:68:13: Expectation failed: Self.disagreements(Data(text.utf8)) == []
+↳ Self.disagreements(Data(text.utf8)) == [] → false
+↳   Self.disagreements(Data(text.utf8)) → ["[123, 34, 195, 169, 34, 58, 49, 44, 34, 195, 169, 34, 58, 50, 125] 1: Foundation mutable {é:false q 2}, here mutable {é:false q 1}"]
+◇ Test case passing 1 argument text → "{"a":{"b":1,"b":[2]},"c":3}" to "a name given twice keeps what Foundation keeps" started.
+✘ Test "a name given twice keeps what Foundation keeps" recorded an issue with 1 argument text → "{"a":{"b":1,"b":[2]},"c":3}" at IETF.RFC.8259.Value+foundation options Tests.swift:68:13: Expectation failed: Self.disagreements(Data(text.utf8)) == []
+✘ Test "a name given twice keeps what Foundation keeps" recorded an issue with 1 argument text → "{"a":{"b":1,"b":[2]},"c":3}" at IETF.RFC.8259.Value+foundation options Tests.swift:68:13: Expectation failed: Self.disagreements(Data(text.utf8)) == []
+↳ Self.disagreements(Data(text.utf8)) == [] → false
+↳   Self.disagreements(Data(text.utf8)) → ["[123, 34, 97, 34, 58, 123, 34, 98, 34, 58, 49, 44, 34, 98, 34, 58, 91, 50, 93, 125, 44, 34, 99, 34, 58, 51, 125] 1: Foundation mutable {a:mutable {b:mutable [false q 2]},c:false q 3}, here mutable {a:mutable {b:false q 1},c:false q 3}"]
+◇ Test case passing 1 argument text → "{"a":1e400,"a":2}" to "a name given twice keeps what Foundation keeps" started.
+✘ Test "a name given twice keeps what Foundation keeps" with 4 test cases failed after 0.002 seconds with 3 issues.
+✘ Test "a refused text gives Foundation's error" recorded an issue with 1 argumerror: Process '/Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper --test-bundle-path /Users/runner/work/_temp/w/src/ietf-rfc-8259/.build/out/Products/Debug/IETF RFC 8259 Foundation Integration Tests.xctest/Contents/MacOS/IETF
+ent text → "﻿" at IETF.RFC.8259.Value+foundation options Tests.swift:96:13: Expectation failed: Self.disagreements(Data(text.utf8)) == []
+↳ Self.disagreements(Data(text.utf8)) == [] → false
+↳   Self.disagreements(Data(text.utf8)) → ["[239, 187, 191] 0: Foundation NSCocoaErrorDomain 3840 JSON text did not start with array or object and option to allow fragments not set. around line 1, column 0. 0, here NSCocoaErrorDomain 3840 JSON text did not have any content around line 1, column 3. 3", "[239, 187, 191] 4: Foundation NSCocoaErrorDomain 3840 Invalid value around line 1, column 0. 0, 
+◇ Test case passing 1 argument text → "[1]" to "a refused text gives Foundation's error" started.
+----- error lines -----
