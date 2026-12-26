@@ -1,0 +1,38 @@
+===== SUMMARY (pkg rule-codes/ietf-rfc-8259@job-8683, exit 1) =====
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.004) seconds
+rule-codes/ietf-rfc-8259 1ee1a48
+✔ Test run with 3 tests in 1 suite passed after 2.349 seconds.
+✔ Test run with 89 tests in 37 suites passed after 0.151 seconds.
+✘ Test "part edges" failed after 2.327 seconds with 1 issue.
+✘ Test "part edges" recorded an issue at Probe Tests.swift:450:21: Issue recorded
+✘ Test "part mutable" failed after 0.171 seconds with 1 issue.
+✘ Test "part mutable" recorded an issue at Probe Tests.swift:450:21: Issue recorded
+✘ Test "part texts" failed after 7.688 seconds with 1 issue.
+✘ Test "part texts" recorded an issue at Probe Tests.swift:450:21: Issue recorded
+✘ Test "random texts are read as Foundation reads them" failed after 9.365 seconds with 1 issue.
+✘ Test "random texts are read as Foundation reads them" recorded an issue at IETF.RFC.8259.Value+foundation options Tests.swift:244:13: Expectation failed: found == []
+✘ Test run with 43 tests in 14 suites failed after 9.555 seconds with 4 issues.
+----- failed expectations -----
+✘ Test "part mutable" recorded an issue at Probe Tests.swift:450:21: Issue recorded
+↳ The probe is red on purpose
+✔ Test "an escape that is refused goes before an octet that is no UTF-8" passed after 0.080 seconds.
+✔ Test "no value is read in container 513" with 4 test cases passed after 0.081 seconds.
+✔ Test "a lone octet A9 is read as a replacement character" with 5 test cases passed after 0.101 seconds.
+✘ Test "part edges" recorded an issue at Probe Tests.swift:450:21: Issue recorded
+↳ The probe is red on purpose
+✘ Test "part edges" failed after 2.327 seconds with 1 issue.
+✔ Test "random numbers are the ones Foundation reads" passed after 2.899 seconds.
+TEXTS 10 differ
+✘ Test "part texts" recorded an issue at Probe Tests.swift:450:21: Issue recorded
+↳ The probe is red on purpose
+✘ Test "part texts" failed after 7.688 seconds with 1 issue.
+✘ Suite Probe failed after 7.945 seconds with 3 issues.
+✘ Test "random texts are read as Foundation reads them" recorded an issue at IETF.RFC.8259.Value+foundation options Tests.swift:244:13: Expectation failed: found == []
+✘ Test "random texts are read as Foundation reads them" recorded an issue at IETF.RFC.8259.Value+foundation options Tests.swift:244:13: Expectation failed: found == []
+↳ found == [] → false
+↳   found → ["[254, 255, 0, 255, 254, 10, 49, 123, 110, 117, 108, 108, 100, 56, 48, 48] 0: Foundation NSCocoaErrorDomain 3840 Unable to convert data to a string using the detected encoding. The data may be corrupt. -, here NSCocoaErrorDomain 3840 JSON text did not start with array or object and option to allow fragments not set. around line 1, column 0. 0", "[254, 255, 0, 255, 254, 10, 49, 123, 11
+✘ Test "random texts are read as Foundation reads them" failed after 9.365 seconds with 1 issue.
+✘ Suite "Foundation reading" failed after 9.476 seconds with 1 issue.
+----- error lines -----
