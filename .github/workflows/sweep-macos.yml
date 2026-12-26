@@ -8,7 +8,7 @@ name: sweep-macos
 
 # The title tells a sweep of the fleet from a run of named repositories, which holds up no sweep of the fleet
 # (`rule codes sweep start` and `going` read it: rule-codes/Issues#290).
-run-name: sweep-macos${{ (inputs.at != '' || inputs.only != '') && ' of named repositories' || '' }}
+run-name: sweep-macos${{ inputs.list != '' && format(' of the list {0}', inputs.list) || (inputs.at != '' || inputs.only != '') && ' of named repositories' || '' }}
 
 on:
   # rule.codes starts census's reader after each push and every hour; a run of it that read a moved head starts this
@@ -28,6 +28,10 @@ on:
         default: ""
       at:
         description: Measure a fork at its baseline, as name@commit separated by spaces; name the same repositories in only.
+        type: string
+        default: ""
+      list:
+        description: The digest of a list of commits (lists/ on the branch sweeps, written by `rule codes sweep list`); its packages are measured at its commits, and main is not read.
         type: string
         default: ""
       again:
@@ -60,8 +64,8 @@ jobs:
     if: "!cancelled() && (needs.start.result == 'skipped' || needs.start.outputs.start == 'true')"
     # One sweep at a time; a sweep started by hand while one goes waits here.
     concurrency:
-      # A run of named repositories has a group of its own: it waits behind no whole sweep and replaces none that waits.
-      group: ${{ (inputs.at != '' || inputs.only != '') && format('sweep-macos-{0}', github.run_id) || 'sweep-macos' }}
+      # A run of named repositories, or of a list, has a group of its own: it waits behind no whole sweep and replaces none that waits.
+      group: ${{ (inputs.at != '' || inputs.only != '' || inputs.list != '') && format('sweep-macos-{0}', github.run_id) || 'sweep-macos' }}
       cancel-in-progress: false
     # The called workflow's alarm job alone takes issues: write; its other jobs are held to less.
     permissions:
@@ -80,6 +84,7 @@ jobs:
       # About five parts: the free plan runs five macOS jobs at a time (Coen, 2 December: "use about 5 parts").
       budget: 16000
       only: ${{ inputs.only || '' }}
+      list: ${{ inputs.list || '' }}
       again: ${{ inputs.again || false }}
       at: ${{ inputs.at || '' }}
       force: ${{ inputs.force || false }}

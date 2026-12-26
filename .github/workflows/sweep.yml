@@ -12,6 +12,12 @@ name: sweep
 # `settings` reads the description and ci.yml of each repository; `hidden` counts the hidden dependencies of one shard on Linux, and its hops on the same build; `expectations` names the tests that the commits since the last Linux sweep loosened; `record` writes the record to the branch `sweeps` and posts it to rule.codes. `control` comes before every job that measures: a package that must fail is measured first, and `alarm` opens or closes the issue of a check that did not measure. A check that builds nothing (validate, lint, interface, coverage, conformances, readme, hops, hidden) is judged the same way, the lint in `lint-control` after its tools; one that does not fail as it must leaves its results out of the run. What census decides from stored facts (settings, conformances, lint, growth, replay) census judges itself (`census controls`), and the run only raises or closes the alarm. The callers (sweep-linux.yml, sweep-macos.yml) hold the triggers and the one-at-a-time group.
 # Each step is one command of `rule codes sweep` (fetch, graph, choose, plan, part, lint, checks, reports) or of census (settings among them).
 #
+# With `list`, the digest of a list of commits (rule-codes/Issues#309), the run measures that list and not main: `rule codes
+# sweep heads --list` writes the list's commits as the heads that every job reads, `rule codes sweep list` puts a list on the
+# branch sweeps, and what rule-codes/rule calls a key decides what is measured again. The run is recorded as a probe whose
+# record names the digest. It writes nothing that speaks of main: no README, no settings, no loosened tests, no report to
+# rule.codes, no alarm.
+#
 # What each trait set checks (rule-codes/.github#219):
 # - Every trait on (traits: declared; linux, macos, linux-release, windows, and each repository's own CI): the code
 #   behind every trait compiles and its tests pass, all traits together. Packages declare no default traits, so only
@@ -82,6 +88,10 @@ on:
         default: ""
       at:
         description: Measure a fork at its baseline, as name@commit separated by spaces; name the same repositories in only.
+        type: string
+        default: ""
+      list:
+        description: The digest of a list of commits (lists/ on the branch sweeps); its packages are measured at its commits, and main is not read.
         type: string
         default: ""
       again:
@@ -158,6 +168,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           AT: ${{ inputs.at }}
           ONLY: ${{ inputs.only }}
+          LIST: ${{ inputs.list }}
         # census's and rule's commits, pinned here: every job of the run builds this census, so the census that
         # records the results is the one the job take checked them against, and the job tool builds this rule.
         # A head asked for (--at) takes the place of the pushed one: census keeps its results as the fork's baseline
@@ -170,7 +181,9 @@ jobs:
             commits="$(curl -sSfL --retry 5 --retry-all-errors "https://github.com/rule-codes/rule/releases/download/build/rule-${{ inputs.os == 'linux' && 'linux-x86_64' || 'macos-arm64' }}.commits")"
             pin="rule=${commits%%$'\n'*}"
           fi
-          tool/rule codes sweep heads --forks --into work/heads.json --at "$AT" --only "$ONLY" --output --pin census --pin "$pin"
+          list=()
+          if [ -n "$LIST" ]; then list=(--list "$LIST"); fi
+          tool/rule codes sweep heads --forks --into work/heads.json --at "$AT" --only "$ONLY" "${list[@]}" --output --pin census --pin "$pin"
       # The binary of that release, kept now: the job tool may wait hours for a runner, and the release then holds a
       # newer build, which would make it build this commit itself.
       - name: Keep the release's build of rule
@@ -195,7 +208,7 @@ jobs:
         run: >-
           tool/rule codes sweep skip --work work --platform "${{ inputs.platform }}" --kind "${{ inputs.os }}"
           --night=${{ inputs.night }} --window=${{ inputs.window }} --every=${{ inputs.every }} --only "${{ inputs.only }}"
-          ${{ inputs.lint && '--lint' || '' }} ${{ inputs.relint && '--relint' || '' }} ${{ (inputs.force || inputs.at != '') && '--force' || '' }} ${{ github.event.inputs.census == 'true' && '--census' || '' }}
+          ${{ inputs.lint && '--lint' || '' }} ${{ inputs.relint && '--relint' || '' }} ${{ (inputs.force || inputs.at != '' || inputs.list != '') && '--force' || '' }} ${{ github.event.inputs.census == 'true' && '--census' || '' }}
       # The checks and the hidden-dependency count run in this image by its digest, which each of their lines keeps in
       # its measurement (rule-codes/Issues#119). When the registry does not answer, the tag stands in.
       - name: Name the checks' image by its digest
@@ -232,6 +245,7 @@ jobs:
           name: plan
           path: |
             work/*.json
+            work/listed-*.jsonl
             work/*.txt
             work/lintid
 
@@ -293,19 +307,22 @@ jobs:
           overwrite: true
           path: |
             work/*.json
+            work/listed-*.jsonl
             work/lintid
       - if: inputs.reuse && inputs.at == ''
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: results-reused
-          path: work/results-reused.jsonl
+          path: |
+            work/results-reused.jsonl
+            work/keyed-*.jsonl
 
   # rule.codes shows a sweep while it runs: it takes the plan here and reads the parts' progress from this run's jobs.
   # A probe is not held by the census, so it posts no plan. This job never fails the sweep.
   post:
     name: Plan to rule.codes
     needs: [heads, plan]
-    if: ${{ !cancelled() && needs.heads.result == 'success' && needs.heads.outputs.skip != 'true' && inputs.only == '' }}
+    if: ${{ !cancelled() && needs.heads.result == 'success' && needs.heads.outputs.skip != 'true' && inputs.only == '' && inputs.list == '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -645,6 +662,7 @@ jobs:
           name: results-${{ matrix.part }}
           path: |
             work/results-*.jsonl
+            work/keyed-*.jsonl
             work/measures-*.jsonl
             work/timing-*.json
             work/toolchain-*.json
@@ -699,9 +717,13 @@ jobs:
       - name: Make rule runnable
         if: steps.kept.outputs.cache-hit != 'true'
         run: chmod +x tool/rule
+      # The rule that lints: the one the job tool names, whatever a list holds.
       - name: Fetch rule at the head the sweep builds
         if: steps.kept.outputs.cache-hit != 'true'
-        run: tool/rule codes sweep fetch --heads work/heads.json --into subject rule
+        run: |
+          mkdir -p lints
+          echo '[{"name":"rule","owner":"rule-codes","sha":"${{ needs.tool.outputs.sha }}"}]' > lints/heads.json
+          tool/rule codes sweep fetch --heads lints/heads.json --into subject rule
       - name: Build the tools
         if: steps.kept.outputs.cache-hit != 'true'
         working-directory: subject/rule
@@ -806,7 +828,9 @@ jobs:
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: lint-${{ matrix.shard }}
-          path: work/lint-*.jsonl
+          path: |
+            work/lint-*.jsonl
+            work/keyed-*.jsonl
           if-no-files-found: ignore
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -881,9 +905,9 @@ jobs:
           key: baselines-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Leave out validate, which did not fail as it must
         if: always() && contains(needs.control.outputs.unmeasured, ' validate ')
-        run: rm -f work/validate-*.jsonl
+        run: rm -f work/validate-*.jsonl work/keyed-validate--*.jsonl
       - name: Post the unused names to rule.codes
-        if: always()
+        if: always() && inputs.list == ''
         run: out/census post --kind unused work/reports/unused/
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -892,6 +916,7 @@ jobs:
           path: |
             work/allocations-*.jsonl
             work/validate-*.jsonl
+            work/keyed-*.jsonl
           if-no-files-found: ignore
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -976,26 +1001,26 @@ jobs:
           UNMEASURED: ${{ needs.control.outputs.unmeasured }}
         run: |
           for check in interface readme coverage laws conformances; do
-            case "$UNMEASURED" in *" $check "*) rm -rf "work/reports/$check" work/"$check"-*.jsonl ;; esac
+            case "$UNMEASURED" in *" $check "*) rm -rf "work/reports/$check" work/"$check"-*.jsonl work/keyed-"$check"--*.jsonl ;; esac
           done
           case "$UNMEASURED" in *" readme "*) rm -rf work/readmes ;; esac
           case "$UNMEASURED" in *" coverage "*) rm -rf work/reports/tests ;; esac
       # census post tries each file again while rule.codes does not answer or refuses with 401, 429 or a 5xx. Each
       # kind is posted also when the post of another kind failed.
       - name: Post the interface records to rule.codes
-        if: ${{ !cancelled() && steps.read.outcome == 'success' && !contains(needs.control.outputs.unmeasured, ' interface ') }}
+        if: ${{ !cancelled() && inputs.list == '' && steps.read.outcome == 'success' && !contains(needs.control.outputs.unmeasured, ' interface ') }}
         timeout-minutes: 20
         run: out/census post --kind interface --strict work/reports/interface/
       - name: Post the coverage records to rule.codes
-        if: ${{ !cancelled() && steps.read.outcome == 'success' && !contains(needs.control.outputs.unmeasured, ' coverage ') }}
+        if: ${{ !cancelled() && inputs.list == '' && steps.read.outcome == 'success' && !contains(needs.control.outputs.unmeasured, ' coverage ') }}
         timeout-minutes: 20
         run: out/census post --kind coverage --strict work/reports/coverage/
       - name: Post the conformances records to rule.codes
-        if: ${{ !cancelled() && steps.read.outcome == 'success' && !contains(needs.control.outputs.unmeasured, ' conformances ') }}
+        if: ${{ !cancelled() && inputs.list == '' && steps.read.outcome == 'success' && !contains(needs.control.outputs.unmeasured, ' conformances ') }}
         timeout-minutes: 20
         run: out/census post --kind conformances --strict work/reports/conformances/
       - name: Post the test records to rule.codes
-        if: ${{ !cancelled() && steps.read.outcome == 'success' && hashFiles('work/reports/tests/*.json') != '' }}
+        if: ${{ !cancelled() && inputs.list == '' && steps.read.outcome == 'success' && hashFiles('work/reports/tests/*.json') != '' }}
         continue-on-error: true
         timeout-minutes: 20
         run: out/census post --kind tests --strict work/reports/tests/
@@ -1009,6 +1034,7 @@ jobs:
             work/coverage-*.jsonl
             work/laws-*.jsonl
             work/conformances-*.jsonl
+            work/keyed-*.jsonl
           if-no-files-found: ignore
       # The README lines go to the job readmes, which hands them to the record.
       - if: always()
@@ -1050,7 +1076,7 @@ jobs:
           name: rule
           path: tool
       - name: Commit each README the generator wrote anew
-        if: inputs.at == '' && (inputs.only == '' || inputs.again)
+        if: inputs.at == '' && inputs.list == '' && (inputs.only == '' || inputs.again)
         env:
           PUSH_TOKEN_RULE_CODES: ${{ secrets.HARNESS_PUSH_TOKEN_RULE_CODES }}
           PUSH_TOKEN_RULE_INTERFACES: ${{ secrets.HARNESS_PUSH_TOKEN_RULE_INTERFACES }}
@@ -1089,7 +1115,7 @@ jobs:
   settings:
     name: Settings
     needs: heads
-    if: ${{ !cancelled() && needs.heads.result == 'success' && needs.heads.outputs.skip != 'true' && inputs.settings > 0 && inputs.at == '' }}
+    if: ${{ !cancelled() && needs.heads.result == 'success' && needs.heads.outputs.skip != 'true' && inputs.settings > 0 && inputs.at == '' && inputs.list == '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -1163,7 +1189,7 @@ jobs:
           UNMEASURED: ${{ needs.control.outputs.unmeasured }}
         run: |
           for check in hidden hops; do
-            case "$UNMEASURED" in *" $check "*) rm -f work/"$check"-*.jsonl ;; esac
+            case "$UNMEASURED" in *" $check "*) rm -f work/"$check"-*.jsonl work/keyed-"$check"--*.jsonl ;; esac
           done
       # Named checks-hidden-*, so the record takes it with the checks.
       - if: always()
@@ -1173,6 +1199,7 @@ jobs:
           path: |
             work/hidden-*.jsonl
             work/hops-*.jsonl
+            work/keyed-*.jsonl
           if-no-files-found: ignore
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -1188,7 +1215,7 @@ jobs:
   expectations:
     name: Loosened tests
     needs: [heads, tool]
-    if: always() && needs.tool.result == 'success' && inputs.platform == 'linux' && inputs.at == ''
+    if: always() && needs.tool.result == 'success' && inputs.platform == 'linux' && inputs.at == '' && inputs.list == ''
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -1265,7 +1292,7 @@ jobs:
       # what each repository did under its last key. A run at a baseline keeps nothing.
       - name: Hold the results against the runs before
         id: settle
-        run: tool/rule codes sweep settle --work work --sweeps work/sweeps --platform "${{ inputs.platform }}" ${{ inputs.at != '' && '--aside' || '' }}
+        run: tool/rule codes sweep settle --work work --sweeps work/sweeps --platform "${{ inputs.platform }}" ${{ (inputs.at != '' || inputs.list != '') && '--aside' || '' }}
       - uses: ./.github/actions/census
         with:
           sha: ${{ needs.heads.outputs.census }}
@@ -1274,7 +1301,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PARTIAL: ${{ needs.plan.outputs.idle != 'true' && ((needs.part.result != 'success' && needs.plan.outputs.parts != '[]') || needs.tool.result != 'success') }}
-          PROBE: ${{ inputs.only != '' }}
+          PROBE: ${{ inputs.only != '' || inputs.list != '' }}
           NARROW: ${{ needs.heads.outputs.narrow == 'true' }}
         # A census that refuses the record fails this step, so nothing is pushed or posted. A whole sweep that is no
         # probe is marked as the night's in whole/<platform>; the sweeps after a push are narrow until the hour `night`
@@ -1282,12 +1309,13 @@ jobs:
         run: >-
           out/census record --platform "${{ inputs.platform }}" --work work --sweeps work/sweeps --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           --started "${{ needs.heads.outputs.started }}" --rule "${{ needs.heads.outputs.rule }}"
-          ${{ env.PARTIAL == 'true' && '--partial' || '' }} ${{ inputs.at != '' && '--baseline' || inputs.again && '--again' || env.PROBE == 'true' && '--probe' || '' }} ${{ env.NARROW == 'true' && '--narrow' || '' }}
+          ${{ env.PARTIAL == 'true' && '--partial' || '' }} ${{ inputs.at != '' && '--baseline' || inputs.again && inputs.list == '' && '--again' || env.PROBE == 'true' && '--probe' || '' }} ${{ env.NARROW == 'true' && '--narrow' || '' }}
       # The results a later sweep reuses. A probe and a run at a baseline are not kept. A full sweep names each result
-      # that differs from the stored one with the same key; the job alarm writes them to an issue.
+      # that differs from the stored one with the same key; the job alarm writes them to an issue. A run of a list keeps
+      # its results for the next list, and its records take the list's digest here.
       - name: Remember the results
         id: remember
-        if: inputs.reuse && inputs.at == '' && (inputs.again || inputs.only == '')
+        if: inputs.list != '' || (inputs.reuse && inputs.at == '' && (inputs.again || inputs.only == ''))
         run: >-
           tool/rule codes sweep remember --work work --sweeps work/sweeps --platform "${{ inputs.platform }}" --started "${{ needs.heads.outputs.started }}"
           --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
@@ -1310,7 +1338,7 @@ jobs:
     needs: [heads, plan, control, lint-control, record]
     if: >-
       always() && needs.heads.result == 'success' && needs.heads.outputs.skip != 'true' &&
-      inputs.at == '' && (inputs.again || inputs.only == '')
+      inputs.at == '' && inputs.list == '' && (inputs.again || inputs.only == '')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:

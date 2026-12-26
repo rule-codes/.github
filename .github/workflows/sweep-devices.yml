@@ -10,11 +10,15 @@ on:
   workflow_dispatch:
     inputs:
       repositories:
-        description: The repositories to build (bare names, separated by spaces).
+        description: The repositories to build (bare names, separated by spaces); with a list, empty is every row of it.
         type: string
-        required: true
+        default: ""
       at:
         description: Heads in place of the pushed ones, as name@commit separated by spaces; empty builds the pushed heads.
+        type: string
+        default: ""
+      list:
+        description: The digest of a list of commits (lists/ on the branch sweeps); its packages are measured at its commits, and main is not read.
         type: string
         default: ""
       platforms:
@@ -43,7 +47,7 @@ jobs:
         uses: rule-codes/.github/.github/actions/rule@main
       - id: platforms
         env:
-          REPOSITORIES: ${{ inputs.repositories }}
+          REPOSITORIES: ${{ inputs.repositories || (inputs.list != '' && 'the-list') || '' }}
           PLATFORMS: ${{ inputs.platforms }}
         run: rule codes sweep devices --repositories "$REPOSITORIES" --platforms "$PLATFORMS" --output "$GITHUB_OUTPUT"
   sweep:
@@ -62,8 +66,10 @@ jobs:
       compare: ${{ inputs.compare }}
       # Each package is built on its own; the named ones fit in one group or a few.
       budget: 20000
-      most: 2
+      # A list may name the whole fleet.
+      most: ${{ inputs.list != '' && inputs.repositories == '' && 40 || 2 }}
       only: ${{ inputs.repositories }}
+      list: ${{ inputs.list }}
       at: ${{ inputs.at }}
       # census takes the results as each package's newest check of the platform, and not as a probe.
       again: true

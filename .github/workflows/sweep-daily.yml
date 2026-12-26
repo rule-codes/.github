@@ -50,6 +50,10 @@ on:
         description: Heads to build in place of the pushed ones, as name@commit separated by spaces.
         type: string
         default: ""
+      list:
+        description: The digest of a list of commits (lists/ on the branch sweeps); its packages are measured at its commits, and main is not read.
+        type: string
+        default: ""
       again:
         description: The sweep runs checks again for the repositories in `only` (again.yml); its record is posted and changes no state.
         type: boolean
@@ -122,7 +126,9 @@ jobs:
         # census's commit, pinned at the start: the jobs take and record build this census, so the census that
         # records the results is the one take checked them against. (rule here is its release build, not pinned.)
         # A head asked for (--at) takes the place of the pushed one.
-        run: tool/rule codes sweep heads --forks --into work/heads.json --at "${{ inputs.at }}" --output --pin census
+        run: >-
+          tool/rule codes sweep heads --forks --into work/heads.json --at "${{ inputs.at }}"
+          ${{ inputs.list != '' && format('--list "{0}" --only "{1}"', inputs.list, inputs.only) || '' }} --output --pin census
       # The night's whole sweep (Coen, 12 December 2026: "Yes, moved plus dependents"): a sweep census's run started
       # is whole when no whole sweep of this platform started since the hour `night` last passed; whole sweeps on the
       # same kind of runner start at least an hour apart (job 2225). A narrow sweep census started waits for its window
@@ -134,7 +140,7 @@ jobs:
         run: >-
           tool/rule codes sweep skip --work work --platform "${{ inputs.platform }}" --kind "${{ inputs.platform == 'windows' && 'windows' || (inputs.devices && 'macos' || 'linux') }}"
           --night=${{ inputs.night }} --window=${{ inputs.window }} --every=${{ inputs.every }} --only "${{ inputs.only }}"
-          ${{ inputs.force && '--force' || '' }} ${{ github.event.inputs.census == 'true' && '--census' || '' }}
+          ${{ (inputs.force || inputs.list != '') && '--force' || '' }} ${{ github.event.inputs.census == 'true' && '--census' || '' }}
       - name: Fetch every repository and read the graph
         if: steps.skip.outputs.skip != 'true'
         # rule.codes' inventory is read with retries: one try without them failed when rule.codes timed out.
@@ -154,6 +160,7 @@ jobs:
           name: heads
           path: |
             work/*.json
+            work/listed-*.jsonl
             work/*.txt
 
   # What a result is measured on besides code: the image and the compiler of the machine that measures. Only a sweep
@@ -232,12 +239,15 @@ jobs:
             work/heads.json
             work/graph.json
             work/plan.json
+            work/list.json
+            work/listed-*.jsonl
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: results-excepted
           path: |
             work/results-excepted.jsonl
             work/results-reused.jsonl
+            work/keyed-*.jsonl
             work/*/results-excepted.jsonl
 
   # Before the groups start: the census pinned for this run records one result written by the tool that writes this
@@ -391,6 +401,7 @@ jobs:
           name: results-${{ matrix.part }}
           path: |
             C:/w/results-*.jsonl
+            C:/w/keyed-*.jsonl
             C:/w/timing-*.json
             C:/w/toolchain-*.json
           if-no-files-found: ignore
@@ -441,6 +452,7 @@ jobs:
           name: results-${{ matrix.part }}
           path: |
             work/results-*.jsonl
+            work/keyed-*.jsonl
             work/timing-*.json
             work/toolchain-*.json
           if-no-files-found: ignore
@@ -489,6 +501,7 @@ jobs:
           name: results-${{ matrix.part }}
           path: |
             work/results-*.jsonl
+            work/keyed-*.jsonl
             work/timing-*.json
             work/toolchain-*.json
           if-no-files-found: ignore
@@ -539,6 +552,7 @@ jobs:
           name: results-${{ matrix.part }}
           path: |
             work/results-*.jsonl
+            work/keyed-*.jsonl
             work/timing-*.json
             work/toolchain-*.json
             work/*/results-*.jsonl
@@ -631,6 +645,11 @@ jobs:
         run: |
           for platform in $(tr , ' ' <<< "$PLATFORMS"); do
             if [ "$platform" != "$PLATFORMS" ]; then mkdir -p "work/$platform"; cp work/plan.json work/heads.json "work/$platform/"; fi
+            # A list's results are kept for each platform by its own name.
+            if [ "$platform" != "$PLATFORMS" ] && [ -f work/list.json ]; then
+              cp work/list.json "work/$platform/"
+              find work -maxdepth 1 -name "keyed-$platform--*.jsonl" -exec cp {} "work/$platform/" \;
+            fi
           done
       # Each red result's detail becomes the reason its log states (`rule codes sweep reason`): the first compiler
       # error, the failed tests, the test that ran when the process trapped, and the lines around them, for each file
@@ -654,7 +673,7 @@ jobs:
         run: |
           for platform in $(tr , ' ' <<< "$PLATFORMS"); do
             if [ "$platform" = "$PLATFORMS" ]; then work=work; else work="work/$platform"; fi
-            tool/rule codes sweep settle --work "$work" --sweeps work/sweeps --platform "$platform" ${{ inputs.at != '' && '--aside' || '' }}
+            tool/rule codes sweep settle --work "$work" --sweeps work/sweeps --platform "$platform" ${{ (inputs.at != '' || inputs.list != '') && '--aside' || '' }}
           done
       - uses: ./.github/actions/census
         with:
@@ -664,7 +683,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           NARROW: ${{ needs.heads.outputs.narrow == 'true' }}
-          PROBE: ${{ inputs.only != '' }}
+          PROBE: ${{ inputs.only != '' || inputs.list != '' }}
         # A census that refuses the record fails this step, so nothing is pushed or posted. A whole sweep that is no
         # probe is marked as the night's in whole/<platform>; the sweeps after a push are narrow until the hour `night`
         # passes again.
@@ -673,17 +692,26 @@ jobs:
             if [ "$platform" = "$PLATFORMS" ]; then work=work; else work="work/$platform"; fi
             out/census record --platform "$platform" --work "$work" --sweeps work/sweeps --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
               --started "${{ needs.heads.outputs.started }}" --rule "" \
-              ${{ env.PARTIAL == 'true' && '--partial' || '' }} ${{ inputs.at != '' && '--baseline' || inputs.again && '--again' || env.PROBE == 'true' && '--probe' || '' }} ${{ env.NARROW == 'true' && '--narrow' || '' }}
+              ${{ env.PARTIAL == 'true' && '--partial' || '' }} ${{ inputs.at != '' && '--baseline' || inputs.again && inputs.list == '' && '--again' || env.PROBE == 'true' && '--probe' || '' }} ${{ env.NARROW == 'true' && '--narrow' || '' }}
           done
       # The results a later sweep reuses. A probe and a run at a baseline are not kept. A full sweep names each result
       # that differs from the stored one with the same key; the job alarm writes them to an issue.
       - name: Remember the results
         id: remember
-        if: inputs.reuse && inputs.at == '' && (inputs.again || inputs.only == '')
+        if: inputs.reuse && inputs.at == '' && inputs.list == '' && (inputs.again || inputs.only == '')
         run: >-
           tool/rule codes sweep remember --work work --sweeps work/sweeps --platform "${{ inputs.platform }}" --started "${{ needs.heads.outputs.started }}"
           --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           ${{ needs.heads.outputs.full == 'true' && inputs.only == '' && needs.heads.outputs.narrow != 'true' && needs.plan.result == 'success' && env.PARTIAL != 'true' && '--full' || '' }}
+      # A run of a list keeps its results for the next list, and its records take the list's digest.
+      - name: Remember the results of the list
+        if: inputs.list != ''
+        run: |
+          for platform in $(tr , ' ' <<< "$PLATFORMS"); do
+            if [ "$platform" = "$PLATFORMS" ]; then work=work; else work="work/$platform"; fi
+            tool/rule codes sweep remember --work "$work" --sweeps work/sweeps --platform "$platform" --started "${{ needs.heads.outputs.started }}" \
+              --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          done
       - name: Push the record
         run: tool/rule codes sweep keep --directory work/sweeps --branch sweeps --message "The ${{ inputs.platform }} sweep of ${{ needs.heads.outputs.started }}" --body "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
       - name: Post the record to rule.codes
@@ -698,7 +726,7 @@ jobs:
     needs: [heads, plan, control, record]
     if: >-
       always() && needs.heads.result == 'success' && needs.heads.outputs.skip != 'true' &&
-      inputs.at == '' && (inputs.again || inputs.only == '')
+      inputs.at == '' && inputs.list == '' && (inputs.again || inputs.only == '')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
