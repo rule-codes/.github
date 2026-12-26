@@ -24,6 +24,12 @@ name: Swift CI (reusable)
 #   windows           true: adds the leg "Build · Windows": the package built and tested on windows-2022 with
 #                     `rule codes test` (the image that the Windows sweep uses, for the same reason: see
 #                     sweep-daily.yml). Default false.
+#   parts             A JSON list of numbers from 1, such as "[1, 2, 3]": the standard leg becomes one leg for each, side
+#                     by side. Each builds the whole package and runs its part of the tests (`rule codes test --part`);
+#                     together they run each test once. For a package whose tests take many minutes. Default "[1]".
+#   cached            true: the standard leg starts from the build folder of the last green push to main, so what did
+#                     not change is neither fetched nor compiled again. Each week begins with a whole build. For a
+#                     package whose build takes many minutes. Default false.
 #   thread-sanitizer  true: adds the leg "Test · thread sanitizer": the package's tests, and those under Tests/, built
 #                     and run on Linux with --sanitize=thread and every trait on, in debug. Every report of the sanitizer
 #                     fails the leg. A report that is wrong is named with its reason in
@@ -79,6 +85,12 @@ on:
       private:
         type: boolean
         default: false
+      parts:
+        type: string
+        default: "[1]"
+      cached:
+        type: boolean
+        default: false
     secrets:
       read-rule-codes:
         required: false
@@ -99,7 +111,7 @@ env:
 
 jobs:
   linux:
-    name: Build · Linux
+    name: ${{ inputs.parts != '[1]' && format('Build · Linux · part {0}', matrix.part) || 'Build · Linux' }}
     # inputs.private comes first: a scheduled run's event may not name the repository, and would then read as public.
     if: ${{ inputs.private && inputs.service-image == '' || !inputs.private && !github.event.repository.private }}
     runs-on: ubuntu-latest
@@ -107,6 +119,10 @@ jobs:
     # pulls from GitHub's runners ("too many failed login attempts"), and every workflow that pulled from it failed.
     container: mirror.gcr.io/library/swift:6.4
     timeout-minutes: ${{ inputs.private && 110 || 75 }}
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(inputs.parts) }}
     env:
       MACOS_READ_RULE_CODES: ${{ secrets.read-rule-codes }}
       MACOS_READ_RULE_WORKS: ${{ secrets.read-rule-works }}
@@ -117,11 +133,43 @@ jobs:
         if: inputs.private
         shell: bash
         run: rm -f Package.resolved
+      # The build system knows a source file by its size and time, and a checkout gives every file a new time. So
+      # each file gets a time made from its content: the same content, the same time.
+      - name: Prepare for the last build
+        id: last
+        if: inputs.cached
+        shell: bash
+        run: |
+          apt-get update -qq && apt-get install -y -qq --no-install-recommends zstd > /dev/null
+          git config --global --add safe.directory "$PWD"
+          git -c core.quotePath=false ls-files -s | while IFS=$'\t' read -r blob path; do
+            hash=${blob#* }
+            touch -h -d "@$((1000000000 + 0x${hash:0:7}))" "$path"
+          done
+          echo "key=build-linux-$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+      - name: Take the last build
+        if: inputs.cached
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .build
+          key: ${{ steps.last.outputs.key }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ${{ steps.last.outputs.key }}-
+      # The folder also remembers which commits it was built with; a run on main is at the newest heads.
+      - name: Update the last build's dependencies
+        if: inputs.cached
+        shell: bash
+        run: if [ -d .build ]; then swift package update --enable-all-traits; fi
       - uses: rule-codes/.github/.github/actions/install-system-deps@1d165acae2f828f8cd46d6e5be14f56671b9826f
       # Release, every trait on: swift test where the manifest declares a test target, else swift build; then the
       # package under Tests. Line by line, so a test that hangs leaves a line that names it.
       - name: Build and test
-        run: rule codes test
+        run: rule codes test ${{ strategy.job-total > 1 && format('--part {0}/{1}', matrix.part, strategy.job-total) || '' }}
+      - name: Keep the build
+        if: ${{ inputs.cached && strategy.job-index == 0 && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .build
+          key: ${{ steps.last.outputs.key }}-${{ github.run_id }}-${{ github.run_attempt }}
 
   service:
     name: ${{ matrix.tls && 'Service · TLS' || 'Service' }}
