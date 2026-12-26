@@ -36,7 +36,11 @@ name: Swift CI (reusable)
 #                     repository, whose runs use its account's Actions minutes. Such a repository runs one leg
 #                     fewer: with service-image, "Service" runs the same tests, so the standard leg is left out.
 #                     It is built at the newest heads: a Package.resolved it commits holds its last release's pins.
-#                     Its limit is 60 minutes, not 40, since a private repository's runner has half the cores.
+#                     Its limits are half again as long, since a private repository's runner has half the cores.
+#
+# LIMITS. The leg "Build · Linux" has 75 minutes, a private repository's 110. The largest package on main,
+# rule-interfaces/openai-api, took 39 of the earlier 40 minutes on 26 December 2026 (32 on another runner for the
+# same commit), nearly all of it compiling; openrouter-api took 36. The other legs have 40 and 60.
 #
 # SECRETS. A private repository whose graph holds other private repositories passes a token that reads their
 # contents, one per organization, since a fine-grained token reaches one owner: read-rule-codes and
@@ -102,7 +106,7 @@ jobs:
     # Images come from mirror.gcr.io, Google's mirror of Docker Hub: on 16 December 2026 Docker Hub refused
     # pulls from GitHub's runners ("too many failed login attempts"), and every workflow that pulled from it failed.
     container: mirror.gcr.io/library/swift:6.4
-    timeout-minutes: ${{ inputs.private && 60 || 40 }}
+    timeout-minutes: ${{ inputs.private && 110 || 75 }}
     env:
       MACOS_READ_RULE_CODES: ${{ secrets.read-rule-codes }}
       MACOS_READ_RULE_WORKS: ${{ secrets.read-rule-works }}
