@@ -1,0 +1,17 @@
+===== SUMMARY (pkg rule-codes/ietf-rfc-8259, exit 1) =====
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.003) seconds
+rule-codes/ietf-rfc-8259 45d5b2c
+✔ Test run with 3 tests in 1 suite passed after 2.847 seconds.
+✔ Test run with 89 tests in 37 suites passed after 0.144 seconds.
+✘ Test "random texts are read as Foundation reads them" failed after 0.968 seconds with 1 issue.
+✘ Test "random texts are read as Foundation reads them" recorded an issue at IETF.RFC.8259.Value+foundation options Tests.swift:214:13: Expectation failed: found == []
+✘ Test run with 30 tests in 13 suites failed after 1.684 seconds with 1 issue.
+----- failed expectations -----
+✘ Test "random texts are read as Foundation reads them" recorded an issue at IETF.RFC.8259.Value+foundation options Tests.swift:214:13: Expectation failed: found == []
+↳ found == [] → false
+↳   found → ["[123, 34] 0: Foundation NSCocoaErrorDomain 3840 Unexpected end of file during string parse around line 1, column 1. 1, here NSCocoaErrorDomain 3840 Unterminated string around line 1, column 1. 1", "[123, 34] 4: Foundation NSCocoaErrorDomain 3840 Unexpected end of file during string parse around line 1, column 1. 1, here NSCocoaErrorDomain 3840 Unterminated string around line 1, colum
+✘ Test "random texts are read as Foundation reads them" failed after 0.968 seconds with 1 issue.
+✔ Test "random numbers are the ones Foundation reads" passed after 1.667 seconds.
+----- error lines -----
