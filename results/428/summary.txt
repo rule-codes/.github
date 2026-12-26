@@ -1,0 +1,41 @@
+===== SUMMARY (pkg rule-codes/ietf-rfc-8259, exit 1) =====
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+rule-codes/ietf-rfc-8259 a01f9d9
+✔ Test run with 3 tests in 1 suite passed after 3.022 seconds.
+✔ Test run with 89 tests in 37 suites passed after 0.201 seconds.
+✘ Test "a text in another encoding is read or refused as Foundation does" recorded an issue with 1 argument text → "1" at IETF.RFC.8259.Value+foundation options Tests.swift:105:17: Expectation failed: Self.disagreements(plain) == []
+✘ Test "a text in another encoding is read or refused as Foundation does" with 5 test cases failed after 0.178 seconds with 2 issues.
+✘ Test "random numbers are the ones Foundation reads" failed after 0.334 seconds with 1 issue.
+✘ Test "random numbers are the ones Foundation reads" recorded an issue at IETF.RFC.8259.Value+foundation options Tests.swift:158:13: Expectation failed: found == []
+✘ Test "random texts are read as Foundation reads them" failed after 0.179 seconds with 1 issue.
+✘ Test "random texts are read as Foundation reads them" recorded an issue at IETF.RFC.8259.Value+foundation options Tests.swift:188:13: Expectation failed: found == []
+✘ Test "the examples of RFC 8259 are read as Foundation reads them" recorded an issue with 1 argument text → "[{"precision":"zip","Latitude":37.7668,"Longitude":-122.3959,"Address":"","City":"SAN FRANCISCO","State":"CA","Zip":"94107","Country":"US"},{"precision":"zip","Latitude":37.371991,"Longitude":-122.026020,"Address":"","City":"SUNNYVALE","State":"CA","Zip":"94085","Country":"US"}]" at IETF.RFC.8259.Value+foundation options Tests.swift:139:13: Expectation failed: Self.disagreements(Data(text.utf8)) == []
+✘ Test "the examples of RFC 8259 are read as Foundation reads them" with 5 test cases failed after 0.178 seconds with 1 issue.
+✘ Test run with 27 tests in 13 suites failed after 0.350 seconds with 5 issues.
+----- failed expectations -----
+✘ Test "the examples of RFC 8259 are read as Foundation reads them" recorded an issue with 1 argument text → "[{"precision":"zip","Latitude":37.7668,"Longitude":-122.3959,"Address":"","City":"SAN FRANCISCO","State":"CA","Zip":"94107","Country":"US"},{"precision":"zip","Latitude":37.371991,"Longitude":-122.026020,"Address":"","City":"SUNNYVALE","State":"CA","Zip":"94085","Country":"US"}]" at IETF.R
+↳ Self.disagreements(Data(text.utf8)) == [] → false
+↳   Self.disagreements(Data(text.utf8)) → ["[91, 123, 34, 112, 114, 101, 99, 105, 115, 105, 111, 110, 34, 58, 34, 122, 105, 112, 34, 44, 34, 76, 97, 116, 105, 116, 117, 100, 101, 34, 58, 51, 55, 46, 55, 54, 54, 56, 44, 34, 76, 111, 110, 103, 105, 116, 117, 100, 101, 34, 58, 45, 49, 50, 50, 46, 51, 57, 53, 57, 44, 34, 65, 100, 100, 114, 101, 115, 115, 34, 58, 34, 34, 44, 34, 67, 105, 116, 121, 34, 
+◇ Test case passing 1 argument text → ""Hello world!"" to "the examples of RFC 8259 are read as Foundation reads them" started.
+◇ Test case passing 1 argument text → "42" to "the examples of RFC 8259 are read as Foundation reads them" started.
+✘ Test "a text in another encoding is read or refused as Foundation does" recorded an issue with 1 argument text → "1" at IETF.RFC.8259.Value+foundation options Tests.swift:105:17: Expectation failed: Self.disagreements(plain) == []
+↳ Self.disagreements(plain) == [] → false
+↳   Self.disagreements(plain) → ["[0, 0, 0, 49] 4: Foundation NSCocoaErrorDomain 3840 Invalid value around line 1, column 0. 0, here false q 1", "[0, 0, 0, 49] 6: Foundation NSCocoaErrorDomain 3840 Invalid value around line 1, column 0. 0, here false q 1"]
+✘ Test "a text in another encoding is read or refused as Foundation does" recorded an issue with 1 argument text → "1" at IETF.RFC.8259.Value+foundation options Tests.swift:105:17: Expectation failed: Self.disagreements(plain) == []
+↳ Self.disagreements(plain) == [] → false
+✘ Test "a text in another encoding is read or refused as Foundation does" recorded an issue with 1 argument text → "1" at IETF.RFC.8259.Value+foundation options Tests.swift:105:17: Expectation failed: Self.disagreements(plain) == []
+↳ Self.disagreements(plain) == [] → false
+↳   Self.disagreements(plain) → ["[49, 0, 0, 0] 4: Foundation NSCocoaErrorDomain 3840 Garbage at end around line 1, column 1. 1, here false q 1", "[49, 0, 0, 0] 6: Foundation NSCocoaErrorDomain 3840 Garbage at end around line 1, column 1. 1, here false q 1"]
+◇ Test case passing 1 argument text → "{"a":1,"a":2}" to "a text in another encoding is read or refused as Foundation does" started.
+✘ Test "random texts are read as Foundation reads them" recorded an issue at IETF.RFC.8259.Value+foundation options Tests.swift:188:13: Expectation failed: found == []
+✘ Test "random texts are read as Foundation reads them" recorded an issue at IETF.RFC.8259.Value+foundation options Tests.swift:188:13: Expectation failed: found == []
+↳ found == [] → false
+↳   found → ["[255, 254] 0: Foundation NSCocoaErrorDomain 3840 JSON text did not start with array or object and option to allow fragments not set. around line 1, column 0. 0, here NSCocoaErrorDomain 3840 JSON text did not have any content around line 1, column 0. 0", "[255, 254] 4: Foundation NSCocoaErrorDomain 3840 Invalid value around line 1, column 0. 0, here NSCocoaErrorDomain 3840 JSON text d
+✔ Test "a refused text gives the error Apple's reader gives" with 30 test cases passed after 0.185 seconds.
+✔ Test "a text is read as Apple's reader reads it" with 8 test cases passed after 0.185 seconds.
+✘ Test "random numbers are the ones Foundation reads" recorded an issue at IETF.RFC.8259.Value+foundation options Tests.swift:158:13: Expectation failed: found == []
+↳ found == [] → false
+↳   found → ["[91, 45, 55, 54, 51, 55, 49, 56, 48, 57, 56, 54, 53, 101, 43, 51, 55, 52, 93] 0: Foundation [false d -inf], here NSCocoaErrorDomain 3840 Number wound up as NaN around line 1, column 1. 1", "[91, 45, 55, 54, 51, 55, 49, 56, 48, 57, 56, 54, 53, 101, 43, 51, 55, 52, 93] 4: Foundation [false d -inf], here NSCocoaErrorDomain 3840 Number wound up as NaN around line 1, column 1. 1", "[91, 4
+✘ Test "random numbers are the ones Foundation reads" failed after 0.334 seconds with 1 issue.
+✘ Suite "Foundation reading" failed after 0.335 seconds with 5 issues.
+----- error lines -----
