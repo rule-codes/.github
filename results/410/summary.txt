@@ -1,0 +1,8 @@
+===== SUMMARY (pkg rule-codes/rule@f30e3ed44b75dbd40c70a3095fc9e532da281389 --filter Fork, exit 0) =====
+rule-codes/rule f30e3ed
+✔ Test run with 143 tests in 14 suites passed after 0.135 seconds.
+✔ Test run with 43 tests in 19 suites passed after 274.083 seconds.
+----- failed expectations -----
+----- error lines -----
+the original does not build with the versions its Package.resolved pins (the compiler wrote no symbol graphs of the upstream (/private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-pins-e1c208851f81062e150716508684563f/work/rule-forks-a-m/upstream/Sources/M/M.swift:2:50: error: type 'Low
+the original does not compile on macos (Sources/M/M.swift:1:44: error: cannot find 'nothing' in scope), so its tests are judged as the fork's own copies of them, not as the original's

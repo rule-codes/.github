@@ -1,0 +1,399 @@
+◇ Test case passing 2 arguments source → "public import A", sign → "imports it publicly" to "a package that users can notice is to fork, and the sign is named" started.
+◇ Test case passing 2 arguments source → "import A
+public func f(_ value: [Seen]) {}", sign → "has its Seen in the public API" to "a package that users can notice is to fork, and the sign is named" started.
+◇ Test case passing 2 arguments source → "import A
+public struct S { public var value: Seen? }", sign → "has its Seen in the public API" to "a package that users can notice is to fork, and the sign is named" started.
+◇ Test case passing 2 arguments source → "import A
+public let value = Seen()", sign → "has its Seen in the public API" to "a package that users can notice is to fork, and the sign is named" started.
+◇ Test case passing 2 arguments source → "import A
+public protocol P { func f() -> Seen }", sign → "has its Seen in the public API" to "a package that users can notice is to fork, and the sign is named" started.
+◇ Test case passing 2 arguments source → "import A
+public enum E { case one(Seen) }", sign → "has its Seen in the public API" to "a package that users can notice is to fork, and the sign is named" started.
+◇ Test case passing 2 arguments source → "import A
+public struct S {}
+extension S: Seen {}", sign → "has its Seen in the public API" to "a package that users can notice is to fork, and the sign is named" started.
+◇ Test case passing 2 arguments source → "import A
+extension Seen { public func f() {} }", sign → "has its Seen in the public API" to "a package that users can notice is to fork, and the sign is named" started.
+◇ Test case passing 2 arguments source → "import A
+public typealias Mine = A.Seen", sign → "has its A in the public API" to "a package that users can notice is to fork, and the sign is named" started.
+◇ Test case passing 2 arguments source → "#if canImport(A)
+import A
+public func f() -> Seen { Seen() }
+#endif", sign → "has its Seen in the public API" to "a package that users can notice is to fork, and the sign is named" started.
+◇ Test case passing 1 argument name → "apple-swift-nio" to "a fork is found by the upstream it states, whatever its name" started.
+◇ Test case passing 1 argument name → "swift-nio" to "a fork is found by the upstream it states, whatever its name" started.
+◇ Test case passing 1 argument source → "import A
+public func f() { _ = Seen() }" to "a package that only the own code uses is to take out" started.
+◇ Test case passing 1 argument source → "import A
+func f(_ value: Seen) {}" to "a package that only the own code uses is to take out" started.
+◇ Test case passing 1 argument source → "import A
+public struct S { private let value: Seen }" to "a package that only the own code uses is to take out" started.
+◇ Test case passing 1 argument source → "import A
+struct S {}
+extension S: Seen {}" to "a package that only the own code uses is to take out" started.
+◇ Test case passing 1 argument source → "import A
+@_spi(Internals) public func f(_ value: Seen) {}" to "a package that only the own code uses is to take out" started.
+◇ Test case passing 1 argument source → "import A
+public struct Seen {}
+public func f(_ value: Seen) {}" to "a package that only the own code uses is to take out" started.
+◇ Test case passing 1 argument source → "internal import A
+public func f() {}" to "a package that only the own code uses is to take out" started.
+◇ Test case passing 1 argument source → "" to "a package that only the own code uses is to take out" started.
+◇ Test case passing 1 argument manifest → "let package = Package(name: "box", targets: [.target(name: "Box")])" to "a manifest without a tool, or whose targets use a plugin, stays as it is" started.
+◇ Test case passing 1 argument manifest → "let package = Package(name: "box", targets: [.target(name: "Box", plugins: ["P"]), .executableTarget(name: "tool")])" to "a manifest without a tool, or whose targets use a plugin, stays as it is" started.
+◇ Test case passing 3 arguments test → "ATests.free()", suite → "ATests", name → "free()" to "a listed test splits into its suite and its name as the report writes them" started.
+◇ Test case passing 3 arguments test → "ATests.New/`Inner one`/`a / b (c)`()", suite → "ATests.New.`Inner one`", name → "`a / b (c)`()" to "a listed test splits into its suite and its name as the report writes them" started.
+◇ Test case passing 2 arguments manifest → "platforms: [.macOS(.v14)], x", raised → "platforms: [.macOS("15.0")], x" to "a benchmark package asks for the macOS that package-benchmark needs" started.
+◇ Test case passing 2 arguments manifest → "platforms: [.iOS(.v13), .macOS("13.3")]", raised → "platforms: [.iOS(.v13), .macOS("15.0")]" to "a benchmark package asks for the macOS that package-benchmark needs" started.
+◇ Test case passing 2 arguments manifest → "name: "a"", raised → "name: "a"" to "a benchmark package asks for the macOS that package-benchmark needs" started.
+◇ Test case passing 1 argument availability → "" to "a type the original still offers at the fork's version is missing where the fork lacks it" started.
+◇ Test case passing 1 argument availability → "macOS introduced 10.15" to "a type the original still offers at the fork's version is missing where the fork lacks it" started.
+◇ Test case passing 1 argument availability → "macOS deprecated 14" to "a type the original still offers at the fork's version is missing where the fork lacks it" started.
+◇ Test case passing 1 argument availability → "iOS obsoleted 17" to "a type the original still offers at the fork's version is missing where the fork lacks it" started.
+◇ Test case passing 1 argument availability → "macOS obsoleted 27.1" to "a type the original still offers at the fork's version is missing where the fork lacks it" started.
+◇ Test case passing 1 argument availability → "macOS introduced 10.15 obsoleted 28" to "a type the original still offers at the fork's version is missing where the fork lacks it" started.
+✔ Test "the error lines of a failed test are its own, on Linux and on macOS, and its message is the first" passed after 0.126 seconds.
+✔ Test "a failure for the spread of its times alone is none under load" passed after 0.129 seconds.
+✔ Test "a run that lost a test says nothing of the original, and is a failure of the fork" passed after 0.131 seconds.
+✔ Test "a test that fails in one run is taken out, and the others run on, up to three times" passed after 0.132 seconds.
+✔ Test "no run is needed without a test, nor once every test failed" passed after 0.132 seconds.
+✔ Test "the tests use the fork of a package where there is one, and what brings in its original is forked too" passed after 0.132 seconds.
+✔ Test "a new fork keeps the owner in its name, unless Apple owns the upstream or its licence is BSD-3" passed after 0.132 seconds.
+✔ Test "a package of the tests that brings in the original of a fork is forked too, with what its users notice" passed after 0.132 seconds.
+✔ Test "a package that users can notice is to fork, and the sign is named" with 11 test cases passed after 0.132 seconds.
+✔ Test "the strongest use of a package counts, and it stands before what needs it" passed after 0.132 seconds.
+✔ Test "a package whose fork would only keep its code stays the original, with what it brings in" passed after 0.132 seconds.
+✔ Test "a package whose behaviour is stated to reach users is to fork" passed after 0.132 seconds.
+✔ Test "a type that a package re-exports from another counts as its own" passed after 0.132 seconds.
+✔ Test "a package that only the tests use stays the original" passed after 0.132 seconds.
+✔ Test "a package of the tests that brings in only what is taken out stays the original" passed after 0.132 seconds.
+✔ Test "a package rule.codes never forks is not wanted, and one that cannot be read is not judged" passed after 0.132 seconds.
+✔ Test "an upstream is read from owner and name, an address or an SSH address" passed after 0.132 seconds.
+✔ Test "a fork is found by the upstream it states, whatever its name" with 2 test cases passed after 0.132 seconds.
+✔ Test "such a package is to fork when it brings in the original of a package that is taken as a fork" passed after 0.132 seconds.
+✔ Test "a package that only the own code uses is to take out" with 8 test cases passed after 0.132 seconds.
+✔ Test "a manifest's dependencies are read with what needs them, comments left out" passed after 0.132 seconds.
+✔ Test "an initializer the compiler made for a C struct is as incidental, an extension in Swift is not" passed after 0.132 seconds.
+✔ Test "what a declaration says of its own file's warnings is no difference" passed after 0.132 seconds.
+✔ Test "a manifest without a tool, or whose targets use a plugin, stays as it is" with 2 test cases passed after 0.132 seconds.
+✔ Test "Void and () are one type" passed after 0.132 seconds.
+✔ Test "a default of #file is compared as what its package's language mode makes it" passed after 0.132 seconds.
+✔ Test "a fork that cannot be compared still gets a line that says why" passed after 0.132 seconds.
+✔ Test "a manifest with an executable target ends by removing what no user can import" passed after 0.132 seconds.
+✔ Test "a gap names the version the fork matches and the tag it was compared with" passed after 0.132 seconds.
+✔ Test "open on a member of an extension is public, unless the member is @objc or its class is the package's own" passed after 0.132 seconds.
+✔ Test "an SPI declaration the fork lacks is a gap of the SPI kind, with its group; one the fork has is none" passed after 0.132 seconds.
+✔ Test "an async member of an actor runs on it under either default, unless it is nonisolated or static" passed after 0.132 seconds.
+✔ Test "the SPI part of a graph is the SPI symbols the side declares and their relationships" passed after 0.132 seconds.
+✔ Test "a failed build's cause is its first compiler diagnostic, without terminal colours" passed after 0.132 seconds.
+✔ Test "an @objc member moved into an extension of its own class is the same, and one of another module's class is not" passed after 0.132 seconds.
+✔ Test "a manifest's language modes, else its tools version, say what #file is" passed after 0.132 seconds.
+✔ Test "a member that writes out its type's own generic parameters is the member that names the type bare" passed after 0.132 seconds.
+✔ Test "the test that ends its process counts as one that ran and failed" passed after 0.132 seconds.
+✔ Test "an extension is known by its type and requirements, not by its first member or its number of blocks" passed after 0.132 seconds.
+✔ Test "a test that ends its process leaves it and the tests beside it without a result, and a skipped test has one" passed after 0.132 seconds.
+✔ Test "a test that fails beside the others and passes alone is no failure and counts as passed" passed after 0.132 seconds.
+✔ Test "an optional existential in parentheses is the optional of the bare protocol" passed after 0.132 seconds.
+✔ Test "a failure that is left out, for the spread of its times alone, is not measured and is no pass" passed after 0.132 seconds.
+✔ Test "a test runs apart by a filter that its whole name fits" passed after 0.132 seconds.
+✔ Test "the listing keeps each test once, one in an extension of the library too, and no other line of the output" passed after 0.132 seconds.
+✔ Test "a function that another module re-exports is compared where it is declared" passed after 0.132 seconds.
+✔ Test "C declarations that two passing modules list differently are no gap" passed after 0.132 seconds.
+✔ Test "the SPI group is read from the declaration's attribute, or from the extension around it" passed after 0.132 seconds.
+✔ Test "an extension whose member is open is public, and only an @objc member in it keeps its access" passed after 0.132 seconds.
+✔ Test "a listed test splits into its suite and its name as the report writes them" with 2 test cases passed after 0.132 seconds.
+✔ Test "the version that introduces a symbol is not compared; what deprecates it is" passed after 0.132 seconds.
+✔ Test "a re-exported async function is compared by its explicit mark only" passed after 0.132 seconds.
+✔ Test "a symbol the fork lacks is missing, and one only the fork has is added" passed after 0.132 seconds.
+✔ Test "a function that takes or returns an async function is not async itself" passed after 0.132 seconds.
+✔ Test "a static let equals a static property to get only, and not one to get and set" passed after 0.132 seconds.
+✔ Test "an extension's requirement that its type declares itself is no difference" passed after 0.132 seconds.
+✔ Test "a stored var equals a property to get and set, and not one to get only" passed after 0.132 seconds.
+✔ Test "a bare protocol type is the same existential as one spelled with any" passed after 0.132 seconds.
+✔ Test "a symbol with the same identifier and another declaration or access is different" passed after 0.132 seconds.
+✔ Test "a conformance the fork lacks is a relationship gap, and one it adds is added" passed after 0.132 seconds.
+✔ Test "equal graphs have no gap, whatever file a symbol is in and however a fallback is spelled" passed after 0.132 seconds.
+✔ Test "a symbol of the same name with another identifier is different, not missing and added" passed after 0.132 seconds.
+✔ Test "a type the fork marks frozen is not different: a package has no library evolution" passed after 0.132 seconds.
+✔ Test "a README item of the SPI kind lists an SPI gap" passed after 0.132 seconds.
+✔ Test "a gap is a count more than a twentieth above the original's, and time is never one" passed after 0.132 seconds.
+✔ Test "instructions are counted of the slowest task first, and of each task census holds a count of" passed after 0.132 seconds.
+✔ Test "a benchmark package asks for the macOS that package-benchmark needs" with 3 test cases passed after 0.132 seconds.
+✔ Test "a module that passes no C declaration on any more misses them" passed after 0.132 seconds.
+✔ Test "both sides stand in the report with the load they were given" passed after 0.132 seconds.
+✔ Test "valgrind's counts of a program and its children are added" passed after 0.132 seconds.
+✔ Test "a count above the lowest ratio census holds under the same load on the same platform is worse than reached" passed after 0.132 seconds.
+✔ Test "an async function is compared as what its mark or its package's default makes it" passed after 0.132 seconds.
+✔ Test "each suite of the listed tests is measured by itself, in the library that runs it" passed after 0.132 seconds.
+✔ Test "package-benchmark's thresholds and swift-collections-benchmark's results are read" passed after 0.132 seconds.
+✔ Test "a manifest's benchmark targets are found with what runs them" passed after 0.132 seconds.
+✔ Test "a source file that is new, and one the fork left unchanged, is the upstream's" passed after 0.132 seconds.
+✔ Test "a side with nothing above what a run of no test costs is no measure" passed after 0.132 seconds.
+✔ Test "the counts of every process of a run are added, less what a run of nothing costs" passed after 0.132 seconds.
+✔ Test "a benchmark that one side lacks, or a metric that one side lacks, is no measure" passed after 0.132 seconds.
+✔ Test "only the tasks on a type that the original declares are measured" passed after 0.132 seconds.
+✔ Test "a file under Tests outside every target follows the upstream unless the fork removed it" passed after 0.132 seconds.
+✔ Test "no manifest of the root changes, whatever the upstream did to it" passed after 0.132 seconds.
+✔ Test "each file the upstream deleted is named with what becomes of it" passed after 0.132 seconds.
+✔ Test "a file under a test target is the upstream's at the tag, also where the fork had changed or removed it" passed after 0.132 seconds.
+✔ Test "a source file the fork replaced, added or removed stays the fork's, and is named where the upstream changed it" passed after 0.132 seconds.
+✔ Test "an error in the fork's own files stops the oracle, whatever the test files say" passed after 0.132 seconds.
+✔ Test "a list cut short by a crash or a compiler's error is no list, and only the other says that the original compiles" passed after 0.132 seconds.
+✔ Test "a test that fails the same way at the upstream's own tag is no gap of the fork, and is named apart" passed after 0.132 seconds.
+✔ Test "a test target of the upstream that the fork does not declare is a gap" passed after 0.132 seconds.
+✔ Test "an error in a test file is a gap with its place, its quoted name and its round, and the file is set aside" passed after 0.132 seconds.
+✔ Test "a module the scan for dependencies cannot find is a gap of the file that imports it" passed after 0.132 seconds.
+✔ Test "a failed test case of a report is a gap, once, with what its failure says" passed after 0.132 seconds.
+✔ Test "an open or unread issue is no finding, and a closed, foreign or absent one is" passed after 0.132 seconds.
+✔ Test "an error in a test folder beside Tests sets its file aside" passed after 0.132 seconds.
+✔ Test "a failed test on census's list for the platform is no gap; one of the fork alone, of another platform or that the original skips stays a gap" passed after 0.132 seconds.
+✔ Test "a fallback item accepts no gap and is no listed difference without one, and a missing item is read as before" passed after 0.132 seconds.
+✔ Test "a fork with a fallback is not finished, with each item named, and one without says nothing" passed after 0.132 seconds.
+✔ Test "the count names the upstream's test cases and the fork's own, of both reports" passed after 0.132 seconds.
+✔ Test "a build that fails and names no file stops the oracle with its first error" passed after 0.132 seconds.
+✔ Test "the folders of targets are read from the path stated, else from where SwiftPM looks" passed after 0.132 seconds.
+✔ Test "a fallback item is a kind of its own, with its subject and its whole text" passed after 0.132 seconds.
+✔ Test "of several issues an open one decides, and none is no issue" passed after 0.132 seconds.
+✔ Test "a gap is one JSON object with the fork it was found in" passed after 0.132 seconds.
+✔ Test "a platform the original was not measured on, or without names, has no list" passed after 0.132 seconds.
+✔ Test "the original does not compile where the compiler's error is in its own sources" passed after 0.132 seconds.
+✔ Test "a comparison with another version than the fork matches is named, one with that version or with none is not" passed after 0.132 seconds.
+✔ Test "a header that clang cannot find is a gap of the file that includes it" passed after 0.132 seconds.
+✔ Test "the README accepts a cause by its name, never an input without one" passed after 0.132 seconds.
+✔ Test "an operation that ends its process is an answer, and the run goes on after it" passed after 0.132 seconds.
+✔ Test "the program's manifest names the package by its folder and takes each library" passed after 0.132 seconds.
+✔ Test "two sides that refuse with other words differ by another message only" passed after 0.132 seconds.
+✔ Test "the answers of a run are read by input, and a run that ended says so" passed after 0.132 seconds.
+✔ Test "the program's manifest asks for the package's default traits by name" passed after 0.132 seconds.
+✔ Test "the manifest's changes name each part the upstream added, removed or changed" passed after 0.132 seconds.
+✔ Test "a result more or fewer before a refusal is that cause at the last, and another result is not" passed after 0.132 seconds.
+✔ Test "the progress of a run counts the inputs answered and the ends of the process by exit code" passed after 0.132 seconds.
+✔ Test "no target of the original's tests adds nothing to its manifest" passed after 0.132 seconds.
+✔ Test "a README without the heading lists no difference" passed after 0.132 seconds.
+✔ Test "a setting and a dependency of another platform are left out" passed after 0.132 seconds.
+✔ Test "a target keeps what its tests need and leaves what the original has not" passed after 0.132 seconds.
+✔ Test "a surface gap is listed by its symbol with or without its module, and only by its own kind" passed after 0.132 seconds.
+✔ Test "a type the original obsoletes below the fork's version is no gap, and one line names it and its members" passed after 0.132 seconds.
+✔ Test "a type the original still offers at the fork's version is missing where the fork lacks it" with 6 test cases passed after 0.132 seconds.
+✔ Test "an item under the heading that starts with a gap kind and a code span is checked, and any other is not checked" passed after 0.132 seconds.
+✔ Test "a type the original obsoletes and the fork still offers differs in its availability" passed after 0.132 seconds.
+✔ Test "a surface gap the README lists gives no finding, one it does not list gives one, and a listed difference without a gap gives one" passed after 0.132 seconds.
+✔ Test "a module with a star lists every surface gap of its kind in that module, and the module's name alone lists none" passed after 0.132 seconds.
+✔ Test "an oracle gap is listed by its target, its test or suite, or its file or directory, and the surface's items are left to the surface" passed after 0.132 seconds.
+✔ Test "a listed gap is written as listed, and a listed difference without a gap as a finding of kind listed" passed after 0.132 seconds.
+✔ Test "an oracle item is judged on the platform it names, and one without a platform on every platform" passed after 0.132 seconds.
+✔ Test "an extension block goes with the last member the original obsoletes, and stays with another" passed after 0.132 seconds.
+✔ Test "an item that names a platform lists its gap there and is no finding elsewhere" passed after 0.132 seconds.
+✔ Test "a type counts its header and its closing brace, and its members are walked" passed after 0.127 seconds.
+✔ Test "a function with a body of its own counts with its lines" passed after 0.132 seconds.
+✔ Test "the JSON line holds both counts" passed after 0.126 seconds.
+✔ Test "a forwarder with two calls or a closure counts" passed after 0.126 seconds.
+✔ Test "a declaration under a condition is walked" passed after 0.126 seconds.
+✔ Test "a test that ends its process stands alone at the end, and every other test gives its result" passed after 0.126 seconds.
+✔ Test "tests that are left when the runs are used up are a gap that names them" passed after 0.126 seconds.
+✔ Test "a typealias, a re-export and a forwarder count as nothing" passed after 0.126 seconds.
+✔ Test "a run that lost no test needs no other run" passed after 0.126 seconds.
+✔ Test "a run that lost tests of which none ends its process apart is a gap" passed after 0.126 seconds.
+✔ Test "the lint's measure line counts the fork's own declarations and lines" passed after 0.126 seconds.
+✔ Suite "Rule.Fork.Oracle.Load Tests" passed after 0.134 seconds.
+✔ Suite "Rule.Fork.Oracle.Listing Tests" passed after 0.134 seconds.
+✔ Suite "Rule.Fork.Closure Tests" passed after 0.134 seconds.
+✔ Suite "Rule.Fork.Eval Tests" passed after 0.134 seconds.
+✔ Suite "Rule.Fork.Follow Tests" passed after 0.134 seconds.
+✔ Suite "Rule.Fork.Surface Tests" passed after 0.134 seconds.
+✔ Suite "Rule.Fork.Fallback Tests" passed after 0.134 seconds.
+✔ Suite "Rule.Fork.Oracle Tests" passed after 0.134 seconds.
+✔ Suite "Rule.Fork.Input Tests" passed after 0.134 seconds.
+✔ Suite "Rule.Fork.Oracle.Adopted Tests" passed after 0.134 seconds.
+✔ Suite "Rule.Fork.Surface.Offered Tests" passed after 0.134 seconds.
+✔ Suite "Rule.Fork.Accepted Tests" passed after 0.134 seconds.
+✔ Suite "Rule.Fork.Oracle.Apart Tests" passed after 0.134 seconds.
+✔ Suite "Rule.Fork.Own Tests" passed after 0.134 seconds.
+✔ Test run with 143 tests in 14 suites passed after 0.135 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite Rule started.
+◇ Suite "Rule.Application.Fork.Eval.Found Tests" started.
+◇ Suite "Rule.Application.Fork Tests" started.
+◇ Suite "Rule.Application.Fork.Input Tests" started.
+◇ Suite "Rule.Application.Fork.Own Tests" started.
+◇ Suite "Rule.Application.Fork.Follow Tests" started.
+◇ Suite Application started.
+◇ Test "the default traits of a manifest that computes them are read from its dump" started.
+◇ Test "a benchmark that the time did not reach leaves what was measured before it" started.
+◇ Test "a fallback names an open issue of a package by its short form, its address or a link" started.
+◇ Test "an issue's state is read from GitHub's answer, one that is not there is not open, and no answer is unread" started.
+◇ Test "two answers are shown from shortly before their first difference" started.
+◇ Test "a closed issue, one outside the packages of rule.codes and no issue are told apart, and an unread one is said to be so" started.
+◇ Test "a link in the folder is followed, so the program holds the file it names" started.
+◇ Test "a difference is known by its cause, a fault beside it is a gap, and a trap is an answer" started.
+◇ Test "a program that imports Testing finds its library and answers" started.
+◇ Suite Fork started.
+◇ Test "a package's sources are read from each folder SwiftPM looks in" started.
+◇ Test "a patch of the platform changes the original, and one that does not apply is refused" started.
+◇ Test "a new tag gives the upstream's tests and unchanged sources, the fork's own sources, and one merge commit on both histories" started.
+◇ Test "a pre-release is older than its release, and a number is compared as a number" started.
+◇ Test "a checkout that is not clean, a tag the upstream has not and a tag that is not newer are refused" started.
+◇ Suite Issues started.
+◇ Suite Surface started.
+◇ Suite Pins started.
+◇ Suite Oracle started.
+◇ Test case passing 1 argument folder → "Sources" to "a package's sources are read from each folder SwiftPM looks in" started.
+◇ Suite Grew started.
+◇ Test case passing 1 argument folder → "Source" to "a package's sources are read from each folder SwiftPM looks in" started.
+◇ Test case passing 1 argument folder → "src" to "a package's sources are read from each folder SwiftPM looks in" started.
+◇ Test case passing 1 argument folder → "srcs" to "a package's sources are read from each folder SwiftPM looks in" started.
+✔ Test "a benchmark that the time did not reach leaves what was measured before it" passed after 1.861 seconds.
+✔ Test "the default traits of a manifest that computes them are read from its dump" passed after 1.861 seconds.
+✔ Test "an issue's state is read from GitHub's answer, one that is not there is not open, and no answer is unread" passed after 1.861 seconds.
+✔ Test "two answers are shown from shortly before their first difference" passed after 1.861 seconds.
+✔ Test "a fallback names an open issue of a package by its short form, its address or a link" passed after 1.861 seconds.
+✔ Test "a closed issue, one outside the packages of rule.codes and no issue are told apart, and an unread one is said to be so" passed after 1.861 seconds.
+◇ Suite Test started.
+◇ Suite Test started.
+◇ Suite Test started.
+◇ Suite Check started.
+◇ Suite Test started.
+◇ Suite Test started.
+✔ Suite "Rule.Application.Fork.Eval.Found Tests" passed after 1.862 seconds.
+✔ Suite "Rule.Application.Fork Tests" passed after 1.862 seconds.
+◇ Test "each version tag after the matched one gets an issue, also one that only repairs" started.
+◇ Test "an issue whose title names the tag is the issue of that tag" started.
+◇ Test "an issue names the advisory its tag repairs, the C sources that changed, and what could not be read" started.
+◇ Test "a refused issue says what GitHub answered" started.
+◇ Test "a missing or spi gap that the README does not list is new" started.
+◇ Test "the module map of a target that the manifest leaves out on this platform is not read" started.
+◇ Test "the module map of a C target at the package's root is found" started.
+◇ Test "what the original obsoletes at the fork's version of macOS is not missing, and what it still offers there is" started.
+◇ Test "the module maps of a package are those of its C targets and of its system libraries" started.
+◇ Test "surface builds an original without its Package.resolved where that cannot be resolved" started.
+◇ Test "the fork's folder of headers stays in Tests, where the upstream's manifest declares no test target" started.
+◇ Test "the fork's own test directory stays beside the upstream's" started.
+◇ Test "a fork and an original of one name get a folder each, for the oracle and for the surface" started.
+◇ Test "a clone laid again has the upstream's references, not those a failed test wrote" started.
+◇ Test "a folder of test data is laid as folders, so that a test can list it" started.
+◇ Test "an upstream's test folder beside Tests is laid, and one deeper in another folder too" started.
+◇ Test "an upstream whose test files lie in Tests itself is laid too, with the fork's own directory beside them" started.
+◇ Test "an original without a test target gets the fork's targets of its own tests, and builds them against its own code" started.
+◇ Test "an upstream's test directory outside Tests takes the place of the fork's, and the fork's sources stay beside it" started.
+◇ Test "versions are ordered as sort -V orders them" started.
+◇ Test "only a fork that is not archived and states its upstream, version and newest tag is a row" started.
+◇ Test "a test that fails beside another one is a gap where the original's never does, and none where it fails there too" started.
+✔ Test "each version tag after the matched one gets an issue, also one that only repairs" passed after 5.864 seconds.
+✔ Test "an issue whose title names the tag is the issue of that tag" passed after 5.864 seconds.
+✔ Test "a package's sources are read from each folder SwiftPM looks in" with 4 test cases passed after 7.726 seconds.
+✔ Test "a refused issue says what GitHub answered" passed after 5.864 seconds.
+✔ Test "an issue names the advisory its tag repairs, the C sources that changed, and what could not be read" passed after 5.864 seconds.
+✔ Test "a missing or spi gap that the README does not list is new" passed after 5.864 seconds.
+✔ Test "the module map of a C target at the package's root is found" passed after 5.864 seconds.
+✔ Test "the module maps of a package are those of its C targets and of its system libraries" passed after 6.644 seconds.
+✔ Test "the module map of a target that the manifest leaves out on this platform is not read" passed after 6.644 seconds.
+✔ Test "a fork and an original of one name get a folder each, for the oracle and for the surface" passed after 6.644 seconds.
+✔ Test "the fork's own test directory stays beside the upstream's" passed after 6.644 seconds.
+✔ Test "a folder of test data is laid as folders, so that a test can list it" passed after 6.644 seconds.
+✔ Test "a clone laid again has the upstream's references, not those a failed test wrote" passed after 6.668 seconds.
+✔ Test "an upstream's test folder beside Tests is laid, and one deeper in another folder too" passed after 6.668 seconds.
+✔ Test "an upstream's test directory outside Tests takes the place of the fork's, and the fork's sources stay beside it" passed after 6.673 seconds.
+✔ Test "versions are ordered as sort -V orders them" passed after 6.673 seconds.
+✔ Test "only a fork that is not archived and states its upstream, version and newest tag is a row" passed after 6.673 seconds.
+✔ Test "a pre-release is older than its release, and a number is compared as a number" passed after 8.536 seconds.
+✔ Test "the fork's folder of headers stays in Tests, where the upstream's manifest declares no test target" passed after 7.104 seconds.
+✔ Test "a link in the folder is followed, so the program holds the file it names" passed after 8.966 seconds.
+✔ Suite Test passed after 7.105 seconds.
+✔ Suite "Rule.Application.Fork.Own Tests" passed after 8.966 seconds.
+✔ Suite Test passed after 7.106 seconds.
+✔ Suite Issues passed after 7.120 seconds.
+✔ Suite Grew passed after 7.120 seconds.
+✔ Test "a patch of the platform changes the original, and one that does not apply is refused" passed after 9.758 seconds.
+✔ Test "an upstream whose test files lie in Tests itself is laid too, with the fork's own directory beside them" passed after 9.565 seconds.
+✔ Test "a checkout that is not clean, a tag the upstream has not and a tag that is not newer are refused" passed after 11.808 seconds.
+✔ Test "a new tag gives the upstream's tests and unchanged sources, the fork's own sources, and one merge commit on both histories" passed after 21.638 seconds.
+✔ Suite "Rule.Application.Fork.Follow Tests" passed after 21.638 seconds.
+warning: 'clone': Invalid Exclude '/private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-oracle-adopt-9e644f58964dc5e90742363bd688c3c3/clone/Tests/Own': File not found.
+✔ Test "an original without a test target gets the fork's targets of its own tests, and builds them against its own code" passed after 41.767 seconds.
+✔ Suite Test passed after 41.769 seconds.
+  M_Tests.S.second() says: Expectation failed: !(M.shared && isTouched) (error)
+✔ Test "a program that imports Testing finds its library and answers" passed after 79.616 seconds.
+✔ Test "a difference is known by its cause, a fault beside it is a gap, and a trap is an answer" passed after 80.502 seconds.
+✔ Suite "Rule.Application.Fork.Input Tests" passed after 80.502 seconds.
+test fails beside the other tests again, so it is a gap though it passes alone: M_Tests.S/second(): the fork failed 2 of 2 runs, the original 0 of 3
+  M_Tests.S.second() says: Expectation failed: !(M.shared && isTouched) (error)
+test: M_Tests.S.second(): Expectation failed: !(M.shared && isTouched) (error)
+the original's tests: 2 listed, 2 ran, 1 passed, 1 failed, 0 skipped, 0 not measured
+rule codes fork oracle: rule-forks/a-m@0531bbf80a38 against /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-oracle-check-fd22c1f7242c363f8372e0f46592647e/upstream 1.0.0: 0 test files set aside in 1 builds, 2 upstream tests and 0 of the fork's own run, 1 failed, 0 of them at the upstream's tag too, 1 gaps, 1 not listed in the README, 0 listed without a gap, 0 README differences not checked
+rule codes fork surface: rule-forks/a-m: the original has 2 symbols only below macOS 15.0, the version the fork declares, so a fork without them lacks nothing: M.Old, M.Old.value
+rule codes fork surface: rule-forks/a-m@c766a3ad9da7 against /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-surface-version-006e1f243d4171eeff45d2aa22fae123/upstream 1.0.0: 3 upstream symbols, 1 missing, 0 different, 0 relationships missing, 0 added, 0 SPI
+rule codes fork surface: rule-forks/a-m: 1 gaps not listed in the README, 0 listed without a gap, 0 README differences not checked
+rule codes fork surface: rule-forks/a-m@a4b7c3381b7f against /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-pins-12f6ea66e51062df5332055d19c9b85a/upstream 1.0.0: 2 upstream symbols, 0 missing, 0 different, 0 relationships missing, 0 added, 0 SPI
+rule codes fork surface: rule-forks/a-m: 0 gaps not listed in the README, 0 listed without a gap, 0 README differences not checked
+✔ Test "what the original obsoletes at the fork's version of macOS is not missing, and what it still offers there is" passed after 90.259 seconds.
+✔ Suite Test passed after 90.260 seconds.
+✔ Suite Surface passed after 90.274 seconds.
+✔ Test "surface builds an original without its Package.resolved where that cannot be resolved" passed after 90.275 seconds.
+◇ Test "surface builds an original with the versions its author pinned where that works" started.
+rule codes fork surface: rule-forks/a-m@067dd47f86a0 against /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-pins-9c31102dc9b41331954d48ef667323be/upstream 1.0.0: 2 upstream symbols, 0 missing, 0 different, 0 relationships missing, 0 added, 0 SPI
+rule codes fork surface: rule-forks/a-m: 0 gaps not listed in the README, 0 listed without a gap, 0 README differences not checked
+✔ Test "surface builds an original with the versions its author pinned where that works" passed after 19.616 seconds.
+◇ Test "surface builds an original with other versions where it does not compile with the pinned ones" started.
+  M_Tests.S.second() says: Expectation failed: !(M.shared && isTouched) (error)
+the original does not build with the versions its Package.resolved pins (the compiler wrote no symbol graphs of the upstream (/private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-pins-e1c208851f81062e150716508684563f/work/rule-forks-a-m/upstream/Sources/M/M.swift:2:50: error: type 'Lower' has no member 'second'); see /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-pins-e1c208851f81062e150716508684563f/work/rule-forks-a-m/logs/upstream.log), so it is built once more without that file
+test fails beside the other tests in the original too, and passes alone, so it is no gap: M_Tests.S/second()
+the original's tests: 2 listed, 2 ran, 2 passed, 0 failed, 0 skipped, 0 not measured
+rule codes fork oracle: rule-forks/a-m@dadcd20748b2 against /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-oracle-check-7a045e1e1891b5e645d5f6eab9a3d268/upstream 1.0.0: 0 test files set aside in 1 builds, 2 upstream tests and 0 of the fork's own run, 0 failed, 0 of them at the upstream's tag too, 0 gaps, 0 not listed in the README, 0 listed without a gap, 0 README differences not checked
+✔ Test "a test that fails beside another one is a gap where the original's never does, and none where it fails there too" passed after 127.673 seconds.
+◇ Test "a test file that does not compile in the original either is taken from the fork, and one that compiles there is a gap" started.
+rule codes fork surface: rule-forks/a-m@41cbfff02371 against /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-pins-e1c208851f81062e150716508684563f/upstream 1.0.0: 2 upstream symbols, 0 missing, 0 different, 0 relationships missing, 0 added, 0 SPI
+rule codes fork surface: rule-forks/a-m: 0 gaps not listed in the README, 0 listed without a gap, 0 README differences not checked
+✔ Test "surface builds an original with other versions where it does not compile with the pinned ones" passed after 37.954 seconds.
+◇ Test "the oracle sees that a test fails in an original whose Package.resolved cannot be resolved" started.
+◇ Test case passing 1 argument state → "green" to "the oracle sees that a test fails in an original whose Package.resolved cannot be resolved" started.
+build 1: 2 errors, 2 test files set aside
+build 1: 1 errors, 1 test files set aside
+the original's test file does not compile at the original's own tag either, so the fork's file of that path is in its place: Tests/M.Tests/Old.swift
+  | @@ -1,2 +1,2 @@
+  |  import Testing
+  | -@Test func old() { let one: Int = "1" }
+  | +@Test func old() { #expect(1 == 1) }
+  M_Tests.value() says: Expectation failed: M.shared (error)
+rule codes fork oracle: census holds no complete list of the original's failing tests on macos, so the original's tests run here
+build 1: 1 errors, 1 test files set aside
+compile (build 1): Tests/M.Tests/New.swift:3:51: type 'M' has no member 'only'
+the original's tests: 1 listed, 1 ran, 1 passed, 0 failed, 0 skipped, 0 not measured
+rule codes fork oracle: rule-forks/a-m@126c70b1507a against /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-oracle-check-f892cb315e2b69a0a431df23f46822e4/upstream 1.0.0: 1 test files set aside in 4 builds, 1 upstream tests and 0 of the fork's own run, 0 failed, 0 of them at the upstream's tag too, 1 gaps, 1 not listed in the README, 0 listed without a gap, 0 README differences not checked
+✔ Test "a test file that does not compile in the original either is taken from the fork, and one that compiles there is a gap" passed after 59.575 seconds.
+◇ Test "an original that does not compile is seen without census, the fork's own tests run, and its checkout stays whole" started.
+test fails at /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-pins-e0dd2f6e499b56642bd3c524bca67a31/upstream 1.0.0 too, so it is no gap of the fork: M_Tests.value(): Expectation failed: M.shared (error)
+the original's tests: 1 listed, 1 ran, 0 passed, 1 failed, 0 skipped, 0 not measured
+rule codes fork oracle: rule-forks/a-m@08cea7566c65 against /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-pins-e0dd2f6e499b56642bd3c524bca67a31/upstream 1.0.0: 0 test files set aside in 1 builds, 1 upstream tests and 0 of the fork's own run, 1 failed, 1 of them at the upstream's tag too, 0 gaps, 0 not listed in the README, 0 listed without a gap, 0 README differences not checked
+◇ Test case passing 1 argument state → "" to "the oracle sees that a test fails in an original whose Package.resolved cannot be resolved" started.
+the original does not compile on macos (Sources/M/M.swift:1:44: error: cannot find 'nothing' in scope), so its tests are judged as the fork's own copies of them, not as the original's
+the fork's test file is not the original's: Tests/M.Tests/A.swift
+  | @@ -1,3 +1,3 @@
+  |  import Testing
+  |  import M
+  | -@Test func value() { #expect(!M.shared) }
+  | +@Test func value() { #expect(M.shared) }
+build 1: 1 errors, 1 test files set aside
+compile (build 1): Tests/M.Tests/B.swift:2:37: cannot convert value of type 'String' to specified type 'Int'
+the original's tests: 1 listed, 1 ran, 1 passed, 0 failed, 0 skipped, 0 not measured
+rule codes fork oracle: rule-forks/a-m@add99ec28ead against /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-oracle-check-682a7b58842a47ea1089261624413eba/upstream 1.0.0: 1 test files set aside in 2 builds, 1 upstream tests and 0 of the fork's own run, 0 failed, 0 of them at the upstream's tag too, 1 gaps, 1 not listed in the README, 0 listed without a gap, 0 README differences not checked
+✔ Test "an original that does not compile is seen without census, the fork's own tests run, and its checkout stays whole" passed after 46.209 seconds.
+◇ Test "what differs between two test files is shown line by line" started.
+✔ Test "what differs between two test files is shown line by line" passed after 0.061 seconds.
+✔ Suite Check passed after 233.524 seconds.
+✔ Suite Oracle passed after 233.538 seconds.
+  M_Tests.value() says: Expectation failed: M.shared (error)
+rule codes fork oracle: census holds no complete list of the original's failing tests on macos, so the original's tests run here
+test fails at /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-pins-46e438edefec498b501b1c007eaeb30a/upstream 1.0.0 too, so it is no gap of the fork: M_Tests.value(): Expectation failed: M.shared (error)
+the original's tests: 1 listed, 1 ran, 0 passed, 1 failed, 0 skipped, 0 not measured
+rule codes fork oracle: rule-forks/a-m@b51a43da0aa6 against /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-pins-46e438edefec498b501b1c007eaeb30a/upstream 1.0.0: 0 test files set aside in 1 builds, 1 upstream tests and 0 of the fork's own run, 1 failed, 1 of them at the upstream's tag too, 0 gaps, 0 not listed in the README, 0 listed without a gap, 0 README differences not checked
+✔ Test "the oracle sees that a test fails in an original whose Package.resolved cannot be resolved" with 2 test cases passed after 108.045 seconds.
+◇ Test "eval builds the tests of an original whose Package.resolved cannot be resolved" started.
+✔ Test "eval builds the tests of an original whose Package.resolved cannot be resolved" passed after 16.326 seconds.
+✔ Suite Test passed after 272.221 seconds.
+✔ Suite Pins passed after 272.235 seconds.
+✔ Suite Fork passed after 274.082 seconds.
+✔ Suite Application passed after 274.083 seconds.
+✔ Suite Rule passed after 274.083 seconds.
+✔ Test run with 43 tests in 19 suites passed after 274.083 seconds.

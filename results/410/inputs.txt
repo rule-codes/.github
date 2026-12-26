@@ -1,0 +1,1420 @@
+arguments: --enable-all-traits --filter Fork
+f30e3ed44b75dbd40c70a3095fc9e532da281389
+
+Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)
+Target: arm64-apple-macosx27.0.0
+
+ProductName:		macOS
+ProductVersion:		27.0.1
+BuildVersion:		26A434
+
+{
+  "originHash" : "995ba14f8fe972fabe360ac5f151c4171f678131f62bff90504a55337d1a7f60",
+  "pins" : [
+    {
+      "identity" : "addition",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/addition",
+      "state" : {
+        "branch" : "main",
+        "revision" : "a69ba08e8cd276f2b8f7c8f0eb879b8e82dcb2ac"
+      }
+    },
+    {
+      "identity" : "affine",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/affine",
+      "state" : {
+        "branch" : "main",
+        "revision" : "24ed28223a9e348bd446ce8ea2169ddfa1829237"
+      }
+    },
+    {
+      "identity" : "algebra",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/algebra",
+      "state" : {
+        "branch" : "main",
+        "revision" : "f8bc28ff400c804e3937fb415f0608621151f414"
+      }
+    },
+    {
+      "identity" : "always",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/always",
+      "state" : {
+        "branch" : "main",
+        "revision" : "ae302514e131cfb7f28a26d0079bd9c4bf84da5a"
+      }
+    },
+    {
+      "identity" : "angle",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/angle",
+      "state" : {
+        "branch" : "main",
+        "revision" : "32e9c77616f7fa533490962edb7898990b746670"
+      }
+    },
+    {
+      "identity" : "append",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/append",
+      "state" : {
+        "branch" : "main",
+        "revision" : "73c72b9485f3352be1a35ad7362af2f67d015e9e"
+      }
+    },
+    {
+      "identity" : "apple-darwin",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/apple-darwin",
+      "state" : {
+        "branch" : "main",
+        "revision" : "b61ceb9721202c93963e857bd288a122acfc2414"
+      }
+    },
+    {
+      "identity" : "apple-publications",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/apple-publications",
+      "state" : {
+        "branch" : "main",
+        "revision" : "bfdc40debf290c3fe0d8ab11d34914091038ebfd"
+      }
+    },
+    {
+      "identity" : "array",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/array",
+      "state" : {
+        "branch" : "main",
+        "revision" : "be781f207a8fd7a7e2c2448dbbf15da65f2f346e"
+      }
+    },
+    {
+      "identity" : "ascii",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/ascii",
+      "state" : {
+        "branch" : "main",
+        "revision" : "f709613fcc2071c84be409697e542f45c346ed16"
+      }
+    },
+    {
+      "identity" : "async",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/async",
+      "state" : {
+        "branch" : "main",
+        "revision" : "4efaba96c74ba652aed3693736914977eb943cd9"
+      }
+    },
+    {
+      "identity" : "axis",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/axis",
+      "state" : {
+        "branch" : "main",
+        "revision" : "cff1ca9692ded7e7243d2a4e97c157dfb33dd43b"
+      }
+    },
+    {
+      "identity" : "binary",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/binary",
+      "state" : {
+        "branch" : "main",
+        "revision" : "b9dafaf0e324a0ca2ef5a735fa675d874270e2de"
+      }
+    },
+    {
+      "identity" : "bit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/bit",
+      "state" : {
+        "branch" : "main",
+        "revision" : "641a4ad4560904b5a8fa54f40c1d5431b273250c"
+      }
+    },
+    {
+      "identity" : "bitset",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/bitset",
+      "state" : {
+        "branch" : "main",
+        "revision" : "9a971a526d90771f2f499271a249172f4e131344"
+      }
+    },
+    {
+      "identity" : "buffer",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/buffer",
+      "state" : {
+        "branch" : "main",
+        "revision" : "b4496339dd5612a39201f1123371ebada48928d1"
+      }
+    },
+    {
+      "identity" : "byte",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/byte",
+      "state" : {
+        "branch" : "main",
+        "revision" : "ad180e6d479f256c902e25b7c144f68a5a7991af"
+      }
+    },
+    {
+      "identity" : "cardinal",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/cardinal",
+      "state" : {
+        "branch" : "main",
+        "revision" : "6024983cc4712f1c8ede8409a479746aff9271c3"
+      }
+    },
+    {
+      "identity" : "carrier",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/carrier",
+      "state" : {
+        "branch" : "main",
+        "revision" : "f2ea0abc7465c5547d639dd8e9608c88a97e6098"
+      }
+    },
+    {
+      "identity" : "checkpoint",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/checkpoint",
+      "state" : {
+        "branch" : "main",
+        "revision" : "c97325b24c5ba3e9ef4ca21b310c9c90c3eb5f22"
+      }
+    },
+    {
+      "identity" : "clock",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/clock",
+      "state" : {
+        "branch" : "main",
+        "revision" : "1f0dc6478c56cf7fcb3ace30c8417f08105f7197"
+      }
+    },
+    {
+      "identity" : "coder",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/coder",
+      "state" : {
+        "branch" : "main",
+        "revision" : "f1c3916c380b1cec898150ffabec5985855e9328"
+      }
+    },
+    {
+      "identity" : "collection",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/collection",
+      "state" : {
+        "branch" : "main",
+        "revision" : "e856b1ab1486e2fcc523fc7b797b09c3345bbfe4"
+      }
+    },
+    {
+      "identity" : "complex",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/complex",
+      "state" : {
+        "branch" : "main",
+        "revision" : "856d241ba3308f575ce7a1ab601cc8f7c1bce345"
+      }
+    },
+    {
+      "identity" : "contramap",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/contramap",
+      "state" : {
+        "branch" : "main",
+        "revision" : "0296407e6d8f99db03c1b279220f3c2a09fb1415"
+      }
+    },
+    {
+      "identity" : "coordinate",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/coordinate",
+      "state" : {
+        "branch" : "main",
+        "revision" : "f7a512810aa488ee868a6a264564c3f9f92a6266"
+      }
+    },
+    {
+      "identity" : "coproduct",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/coproduct",
+      "state" : {
+        "branch" : "main",
+        "revision" : "4c63c7a8a30d32e53cf89735146d23b166e02b85"
+      }
+    },
+    {
+      "identity" : "cpu",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/cpu",
+      "state" : {
+        "branch" : "main",
+        "revision" : "829ecfbe8008b4caf8dfbc91f4b734b6413ac655"
+      }
+    },
+    {
+      "identity" : "cursor",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/cursor",
+      "state" : {
+        "branch" : "main",
+        "revision" : "cfd236b00a648b504d165e2f40ca44919b21607d"
+      }
+    },
+    {
+      "identity" : "cyclic",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/cyclic",
+      "state" : {
+        "branch" : "main",
+        "revision" : "28bc5808ee2da36dfd9797229c6c6c29e677767c"
+      }
+    },
+    {
+      "identity" : "darwin",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/darwin",
+      "state" : {
+        "branch" : "main",
+        "revision" : "b6a135268cede80883900b3cabc536ea131963f4"
+      }
+    },
+    {
+      "identity" : "deque",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/deque",
+      "state" : {
+        "branch" : "main",
+        "revision" : "cd75e26c3a8efd2fe83cbfee267b1d139ba0dd38"
+      }
+    },
+    {
+      "identity" : "dictionary",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/dictionary",
+      "state" : {
+        "branch" : "main",
+        "revision" : "2cbb2e09e86d7192b91d0b31fab7eebd03b6eba2"
+      }
+    },
+    {
+      "identity" : "difference",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/difference",
+      "state" : {
+        "branch" : "main",
+        "revision" : "0616dd5eccf0c24a4407c2be4bd8c4ebe9de44ee"
+      }
+    },
+    {
+      "identity" : "division",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/division",
+      "state" : {
+        "branch" : "main",
+        "revision" : "43212d1201f1b4e200f562af6a3ee7288bbd26c6"
+      }
+    },
+    {
+      "identity" : "dwarf",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/dwarf",
+      "state" : {
+        "branch" : "main",
+        "revision" : "39c4f57237070bf3babdd7a58fd6aafcddb7f77a"
+      }
+    },
+    {
+      "identity" : "effect",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/effect",
+      "state" : {
+        "branch" : "main",
+        "revision" : "7e75cda1f5801cc6bb39ca72e478007256169c37"
+      }
+    },
+    {
+      "identity" : "either",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/either",
+      "state" : {
+        "branch" : "main",
+        "revision" : "081855511416b4d998cc60d4059dbd25a4999b74"
+      }
+    },
+    {
+      "identity" : "empty",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/empty",
+      "state" : {
+        "branch" : "main",
+        "revision" : "7a5204d84c1415ad9e726aec61f396fb02275885"
+      }
+    },
+    {
+      "identity" : "environment",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/environment",
+      "state" : {
+        "branch" : "main",
+        "revision" : "b78986fdd9cc5bb4b6a40586de5ed0fe033c2ae4"
+      }
+    },
+    {
+      "identity" : "error",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/error",
+      "state" : {
+        "branch" : "main",
+        "revision" : "637e3de8c626ed18bd8ddcb42d8a3f19db6098f1"
+      }
+    },
+    {
+      "identity" : "executor",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/executor",
+      "state" : {
+        "branch" : "main",
+        "revision" : "fbc95ae465cc4b52e448eae4ca60a2a5957ed42b"
+      }
+    },
+    {
+      "identity" : "exponential",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/exponential",
+      "state" : {
+        "branch" : "main",
+        "revision" : "06c60b69b0af00a16fac1f1187edd662ad370984"
+      }
+    },
+    {
+      "identity" : "file",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/file",
+      "state" : {
+        "branch" : "main",
+        "revision" : "7c97de047493d8ffd9ecf90b176a21495bc20cfc"
+      }
+    },
+    {
+      "identity" : "file-system",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/file-system",
+      "state" : {
+        "branch" : "main",
+        "revision" : "bf25a5a6a2c1a4735a0d65a7fc341f784cc0abcd"
+      }
+    },
+    {
+      "identity" : "finite",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/finite",
+      "state" : {
+        "branch" : "main",
+        "revision" : "099b9f27698f34a6c8402a24ba807c7f6fe78999"
+      }
+    },
+    {
+      "identity" : "fixed",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/fixed",
+      "state" : {
+        "branch" : "main",
+        "revision" : "8a54c85c7dd2daa17eee765333ec5b24c2800657"
+      }
+    },
+    {
+      "identity" : "flatmap",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/flatmap",
+      "state" : {
+        "branch" : "main",
+        "revision" : "360097d715f3d1266e45349edd150bf2867ca226"
+      }
+    },
+    {
+      "identity" : "functor",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/functor",
+      "state" : {
+        "branch" : "main",
+        "revision" : "0a043bf6dabaf32583bcf07fb6645b40820ed48d"
+      }
+    },
+    {
+      "identity" : "git",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/git",
+      "state" : {
+        "branch" : "main",
+        "revision" : "0ed41b5dc187ad08669b6e89446bb9362e138b39"
+      }
+    },
+    {
+      "identity" : "graph",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/graph",
+      "state" : {
+        "branch" : "main",
+        "revision" : "15c0862e5dc83f7839027d63f65bbdf460e4d2bb"
+      }
+    },
+    {
+      "identity" : "hash",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/hash",
+      "state" : {
+        "branch" : "main",
+        "revision" : "9413259d6d7fcf98ba4bd4b84f4adb3270ec2631"
+      }
+    },
+    {
+      "identity" : "hash-table",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/hash-table",
+      "state" : {
+        "branch" : "main",
+        "revision" : "6942a01f6ded1ff310ba269692e1e258b590fa90"
+      }
+    },
+    {
+      "identity" : "heap",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/heap",
+      "state" : {
+        "branch" : "main",
+        "revision" : "a1d93955fda7e6c7d9b42c1eee0e48fef202014d"
+      }
+    },
+    {
+      "identity" : "ietf-publications",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/ietf-publications",
+      "state" : {
+        "branch" : "main",
+        "revision" : "0553fc1890256fab4ddf20f30917e1d022fc633a"
+      }
+    },
+    {
+      "identity" : "ietf-rfc",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/ietf-rfc",
+      "state" : {
+        "branch" : "main",
+        "revision" : "ea1a9634cb31a670b9046a05ab83ae241cd848c3"
+      }
+    },
+    {
+      "identity" : "ietf-rfc-3987",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/ietf-rfc-3987",
+      "state" : {
+        "branch" : "main",
+        "revision" : "96ba88edb1d142fb28e33dde722d3325467755a3"
+      }
+    },
+    {
+      "identity" : "ietf-rfc-4648",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/ietf-rfc-4648",
+      "state" : {
+        "branch" : "main",
+        "revision" : "da70ff56a0880c3792a53e483a5a74b9df264415"
+      }
+    },
+    {
+      "identity" : "ietf-rfc-6838",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/ietf-rfc-6838",
+      "state" : {
+        "branch" : "main",
+        "revision" : "66252589db4a4aa8aeb4d9731ea819ea4c44d652"
+      }
+    },
+    {
+      "identity" : "ietf-rfc-768",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/ietf-rfc-768",
+      "state" : {
+        "branch" : "main",
+        "revision" : "7eb5d9e54803df48fe81b5612beece97561ae490"
+      }
+    },
+    {
+      "identity" : "ietf-rfc-791",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/ietf-rfc-791",
+      "state" : {
+        "branch" : "main",
+        "revision" : "739eb70cdf6af7393e9b55ed65940ebb1264bf39"
+      }
+    },
+    {
+      "identity" : "ietf-rfc-8259",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/ietf-rfc-8259",
+      "state" : {
+        "branch" : "main",
+        "revision" : "31c28a7e548099b93bda02fe2878661fdb1f414d"
+      }
+    },
+    {
+      "identity" : "index",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/index",
+      "state" : {
+        "branch" : "main",
+        "revision" : "1de8fac7cbf6c49c5b13b47f5826dfa647f91549"
+      }
+    },
+    {
+      "identity" : "indexed",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/indexed",
+      "state" : {
+        "branch" : "main",
+        "revision" : "416f9335a6e47f272955df680f414cbb799b5202"
+      }
+    },
+    {
+      "identity" : "integer",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/integer",
+      "state" : {
+        "branch" : "main",
+        "revision" : "bb9be3adc1400f30b5dd46b4700cd319bc8493a0"
+      }
+    },
+    {
+      "identity" : "interface",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/interface",
+      "state" : {
+        "branch" : "main",
+        "revision" : "73f0b9d3de820416746bfb0b37cc5471e02ff485"
+      }
+    },
+    {
+      "identity" : "interval",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/interval",
+      "state" : {
+        "branch" : "main",
+        "revision" : "86634e26b080fcf1a5898119f47a2e7b07fdaf59"
+      }
+    },
+    {
+      "identity" : "iso",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/iso",
+      "state" : {
+        "branch" : "main",
+        "revision" : "be0f994f506e5c6c9cdbd73f9b4f7eb0950a3f3d"
+      }
+    },
+    {
+      "identity" : "iso-8601",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/iso-8601",
+      "state" : {
+        "branch" : "main",
+        "revision" : "9c3e1ac94e2c6173c69cf9cf3a3e8b14b1be4568"
+      }
+    },
+    {
+      "identity" : "iso-8601-1",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/iso-8601-1",
+      "state" : {
+        "branch" : "main",
+        "revision" : "64beff5ab3a7ff68a3b7dd30e4e69c94a3fa8d90"
+      }
+    },
+    {
+      "identity" : "iso-9899",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/iso-9899",
+      "state" : {
+        "branch" : "main",
+        "revision" : "9c028d2fc5810bd59fee66fe9b47ffc3b9d19d85"
+      }
+    },
+    {
+      "identity" : "iso-9945",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/iso-9945",
+      "state" : {
+        "branch" : "main",
+        "revision" : "cccf9dd3e5deaba10b9eaf16bc0ff81ab96b09ad"
+      }
+    },
+    {
+      "identity" : "iterator",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/iterator",
+      "state" : {
+        "branch" : "main",
+        "revision" : "44e199e82ab7b4fff0592fbe6a872e18f6a6d944"
+      }
+    },
+    {
+      "identity" : "json",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/json",
+      "state" : {
+        "branch" : "main",
+        "revision" : "3f8f0ae4a46067fc333aca0f6d598a89b1a40409"
+      }
+    },
+    {
+      "identity" : "kernel",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/kernel",
+      "state" : {
+        "branch" : "main",
+        "revision" : "91d2829fc51e564971f8c25e3ffe2772d7ff086d"
+      }
+    },
+    {
+      "identity" : "lazy",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/lazy",
+      "state" : {
+        "branch" : "main",
+        "revision" : "7e31cc964791b8d6f48a926754d92643b420f585"
+      }
+    },
+    {
+      "identity" : "lexer",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/lexer",
+      "state" : {
+        "branch" : "main",
+        "revision" : "a13f401ab954cc73e19619568a63cc84cec03d5c"
+      }
+    },
+    {
+      "identity" : "link",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/link",
+      "state" : {
+        "branch" : "main",
+        "revision" : "7ca795f5e282c9d83fed60c0ca955ef7f8abe9d5"
+      }
+    },
+    {
+      "identity" : "linux-kernel",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/linux-kernel",
+      "state" : {
+        "branch" : "main",
+        "revision" : "f04cd3cbb59758950e39d6200a46b38b81f98d86"
+      }
+    },
+    {
+      "identity" : "linux-publications",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/linux-publications",
+      "state" : {
+        "branch" : "main",
+        "revision" : "a7e90ffdb2008fae9e93f0ebc8384002867af0bf"
+      }
+    },
+    {
+      "identity" : "lock",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/lock",
+      "state" : {
+        "branch" : "main",
+        "revision" : "7b17313287d108997ffc5ba72014cef8ead09f94"
+      }
+    },
+    {
+      "identity" : "logic",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/logic",
+      "state" : {
+        "branch" : "main",
+        "revision" : "192730c3a31a2fe91592b95e63639f798dfcc96a"
+      }
+    },
+    {
+      "identity" : "machine",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/machine",
+      "state" : {
+        "branch" : "main",
+        "revision" : "a1f8de395c2139bee726ccce1df771d93a79b1f6"
+      }
+    },
+    {
+      "identity" : "magnitude",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/magnitude",
+      "state" : {
+        "branch" : "main",
+        "revision" : "e1519a35ce9e873b5c5d8aeb768a71ea063727f7"
+      }
+    },
+    {
+      "identity" : "map",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/map",
+      "state" : {
+        "branch" : "main",
+        "revision" : "b20832a7c43b44dd632c7159f483190ae9ddd6dc"
+      }
+    },
+    {
+      "identity" : "memory",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/memory",
+      "state" : {
+        "branch" : "main",
+        "revision" : "e3edb0e609501f5c6ba0b6f21683f468c35182b9"
+      }
+    },
+    {
+      "identity" : "microsoft-publications",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/microsoft-publications",
+      "state" : {
+        "branch" : "main",
+        "revision" : "10a0a72662c21afc957d0274fe31a6b2a5d92056"
+      }
+    },
+    {
+      "identity" : "microsoft-windows-32",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/microsoft-windows-32",
+      "state" : {
+        "branch" : "main",
+        "revision" : "564a4ba42e6e0e14b62f6080ff9122427e62b257"
+      }
+    },
+    {
+      "identity" : "multiplication",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/multiplication",
+      "state" : {
+        "branch" : "main",
+        "revision" : "f50e4995635519e0b9ed31d3c78fc6247d28b569"
+      }
+    },
+    {
+      "identity" : "numeric",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/numeric",
+      "state" : {
+        "branch" : "main",
+        "revision" : "fc8825f6f69cc35c1da6f7dfe941c0363bd20d50"
+      }
+    },
+    {
+      "identity" : "operation",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/operation",
+      "state" : {
+        "branch" : "main",
+        "revision" : "23ca35551c5b696f20fba619e0ab6ec330dd7ff8"
+      }
+    },
+    {
+      "identity" : "optic",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/optic",
+      "state" : {
+        "branch" : "main",
+        "revision" : "f5e710fb7b3eb8b352a73452d97fbb65bbd84f39"
+      }
+    },
+    {
+      "identity" : "order",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/order",
+      "state" : {
+        "branch" : "main",
+        "revision" : "beb3e0ab75b66285bddcaae07ff3954f74ff0d3d"
+      }
+    },
+    {
+      "identity" : "ordinal",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/ordinal",
+      "state" : {
+        "branch" : "main",
+        "revision" : "27b2d673f88d3c6318abad421d9ae9e10db4469b"
+      }
+    },
+    {
+      "identity" : "ownership",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/ownership",
+      "state" : {
+        "branch" : "main",
+        "revision" : "40bffab99b84ea11dc9479aadf7d87ea283c9f97"
+      }
+    },
+    {
+      "identity" : "pair",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/pair",
+      "state" : {
+        "branch" : "main",
+        "revision" : "c82116acd8084dce5f8839ac3f06be7751a31778"
+      }
+    },
+    {
+      "identity" : "parity",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/parity",
+      "state" : {
+        "branch" : "main",
+        "revision" : "320471f0fc4009af119c9ddfb2d2ffd05fb5d0f4"
+      }
+    },
+    {
+      "identity" : "parser",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/parser",
+      "state" : {
+        "branch" : "main",
+        "revision" : "c2875003098d5bd7a79032d346e01c144e12893a"
+      }
+    },
+    {
+      "identity" : "path",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/path",
+      "state" : {
+        "branch" : "main",
+        "revision" : "ed83a661bf5297098a5a36bafd9f46e690f7854b"
+      }
+    },
+    {
+      "identity" : "plist",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/plist",
+      "state" : {
+        "branch" : "main",
+        "revision" : "39d21f1d7db7cb4f607217f6d6237d01b83a30e5"
+      }
+    },
+    {
+      "identity" : "polarity",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/polarity",
+      "state" : {
+        "branch" : "main",
+        "revision" : "ec6eaca57ff34da9b8b0c78eb1a89bdad9ac0b68"
+      }
+    },
+    {
+      "identity" : "pool",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/pool",
+      "state" : {
+        "branch" : "main",
+        "revision" : "48f577d72854835efd8e72cf52a0b787433861e7"
+      }
+    },
+    {
+      "identity" : "posix",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/posix",
+      "state" : {
+        "branch" : "main",
+        "revision" : "97368c18506af7c9ecee230410f86514531b19d2"
+      }
+    },
+    {
+      "identity" : "predicate",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/predicate",
+      "state" : {
+        "branch" : "main",
+        "revision" : "9d30b9eada894ad18e98bedbeb52eac3ed2324f1"
+      }
+    },
+    {
+      "identity" : "process",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/process",
+      "state" : {
+        "branch" : "main",
+        "revision" : "958f054364f36a2722961c092b6ceac618009d74"
+      }
+    },
+    {
+      "identity" : "product",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/product",
+      "state" : {
+        "branch" : "main",
+        "revision" : "ca653b8d83aa3a3961819e4971345a6cefd8eaf6"
+      }
+    },
+    {
+      "identity" : "property",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/property",
+      "state" : {
+        "branch" : "main",
+        "revision" : "71581c38acc0b49f5b5a98114a5449dff56f3e0d"
+      }
+    },
+    {
+      "identity" : "quantity",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/quantity",
+      "state" : {
+        "branch" : "main",
+        "revision" : "77d4febe709a3516cbb0805b730f6cdeb63405ea"
+      }
+    },
+    {
+      "identity" : "quantizer",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/quantizer",
+      "state" : {
+        "branch" : "main",
+        "revision" : "b90dc0790485b67ed0fd6f646f59e94a01ea65a1"
+      }
+    },
+    {
+      "identity" : "queue",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/queue",
+      "state" : {
+        "branch" : "main",
+        "revision" : "8c397b8db6bd48b74abce10ccc1bd870a28b18da"
+      }
+    },
+    {
+      "identity" : "radix",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/radix",
+      "state" : {
+        "branch" : "main",
+        "revision" : "78fa292df506d5832f07e17942919d94038f95fe"
+      }
+    },
+    {
+      "identity" : "random",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/random",
+      "state" : {
+        "branch" : "main",
+        "revision" : "2a34546571b511b3bab75f677cd030d470579eff"
+      }
+    },
+    {
+      "identity" : "ratio",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/ratio",
+      "state" : {
+        "branch" : "main",
+        "revision" : "1fd58868c4f0da1c0956edee6bde785a55fa5d8a"
+      }
+    },
+    {
+      "identity" : "rational",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/rational",
+      "state" : {
+        "branch" : "main",
+        "revision" : "3baf8608533f1f6127f08cc537a103ca2f19d061"
+      }
+    },
+    {
+      "identity" : "repetition",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/repetition",
+      "state" : {
+        "branch" : "main",
+        "revision" : "c68ddbc2e34a57912c92903f7148f4ddf9bba6b9"
+      }
+    },
+    {
+      "identity" : "rounding",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/rounding",
+      "state" : {
+        "branch" : "main",
+        "revision" : "0119867bb193a1f0a63c2707a8b92f8b034e898f"
+      }
+    },
+    {
+      "identity" : "sample",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/sample",
+      "state" : {
+        "branch" : "main",
+        "revision" : "2eeabea312bde66925110b2289dc48f4d34505aa"
+      }
+    },
+    {
+      "identity" : "scale",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/scale",
+      "state" : {
+        "branch" : "main",
+        "revision" : "effe9051b1a31668bb0971ae0a9767818d8749c0"
+      }
+    },
+    {
+      "identity" : "search",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/search",
+      "state" : {
+        "branch" : "main",
+        "revision" : "af7b867a94141f54465f350a6887f2c545c66398"
+      }
+    },
+    {
+      "identity" : "sendability",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/sendability",
+      "state" : {
+        "branch" : "main",
+        "revision" : "a9239e0b524515855358dde90a89565621312fcf"
+      }
+    },
+    {
+      "identity" : "sequence",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/sequence",
+      "state" : {
+        "branch" : "main",
+        "revision" : "256f3f3b4290592d389928c31ae6f3db7f39f80f"
+      }
+    },
+    {
+      "identity" : "serializer",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/serializer",
+      "state" : {
+        "branch" : "main",
+        "revision" : "3b6edafb24d34bd26d6a5a3257089971daaf2387"
+      }
+    },
+    {
+      "identity" : "set",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/set",
+      "state" : {
+        "branch" : "main",
+        "revision" : "761f19439a8ed25af76d2ac11f68285915ba082a"
+      }
+    },
+    {
+      "identity" : "shear",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/shear",
+      "state" : {
+        "branch" : "main",
+        "revision" : "ee384601dd2400649c7c76eb4c574a0733eec715"
+      }
+    },
+    {
+      "identity" : "single",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/single",
+      "state" : {
+        "branch" : "main",
+        "revision" : "f28c2172b2b29633e696eece89cf46826c0c5ea8"
+      }
+    },
+    {
+      "identity" : "skip",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/skip",
+      "state" : {
+        "branch" : "main",
+        "revision" : "f79191e35b3fd3845503a7a37e5e8234e4611087"
+      }
+    },
+    {
+      "identity" : "snapshot",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/snapshot",
+      "state" : {
+        "branch" : "main",
+        "revision" : "99b52637f5df2282825cd817b21abb33d768c28b"
+      }
+    },
+    {
+      "identity" : "source",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/source",
+      "state" : {
+        "branch" : "main",
+        "revision" : "760e638519bb67824e4108c4280c7f061a7b979d"
+      }
+    },
+    {
+      "identity" : "space",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/space",
+      "state" : {
+        "branch" : "main",
+        "revision" : "d921b508a3c682633eb6a35a5949e52b21dd3904"
+      }
+    },
+    {
+      "identity" : "span",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/span",
+      "state" : {
+        "branch" : "main",
+        "revision" : "8cd089d97b0ef5c237c207b6164d75d973973e40"
+      }
+    },
+    {
+      "identity" : "stack",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/stack",
+      "state" : {
+        "branch" : "main",
+        "revision" : "c378b9153b1cefdc4dd5f24230e6cb0658a4251c"
+      }
+    },
+    {
+      "identity" : "standard-library-extensions",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/standard-library-extensions",
+      "state" : {
+        "branch" : "main",
+        "revision" : "222cbb16713b44d3820ef946b2810617568b7ae7"
+      }
+    },
+    {
+      "identity" : "storage",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/storage",
+      "state" : {
+        "branch" : "main",
+        "revision" : "b69c144a1b7f5a08fdd094081a629c03852eb5ca"
+      }
+    },
+    {
+      "identity" : "store",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/store",
+      "state" : {
+        "branch" : "main",
+        "revision" : "7322166fe2eaa7fb63a3ce11c060d32d961cd5b6"
+      }
+    },
+    {
+      "identity" : "stream",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/stream",
+      "state" : {
+        "branch" : "main",
+        "revision" : "d973e81996f07679a00cd9922f2f27f9f3575c2b"
+      }
+    },
+    {
+      "identity" : "string",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/string",
+      "state" : {
+        "branch" : "main",
+        "revision" : "846ebb42d85e4a966fa5bcedf0bd0865299fabaa"
+      }
+    },
+    {
+      "identity" : "subtraction",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/subtraction",
+      "state" : {
+        "branch" : "main",
+        "revision" : "52e12ad12f0c211dbb12524a06dcf89a0c968f4b"
+      }
+    },
+    {
+      "identity" : "swift-syntax",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/swiftlang/swift-syntax.git",
+      "state" : {
+        "revision" : "050f1a346fbbac0ca2cfb15a95274f7bd1cf0ccf",
+        "version" : "604.0.0"
+      }
+    },
+    {
+      "identity" : "synchronizer",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/synchronizer",
+      "state" : {
+        "branch" : "main",
+        "revision" : "28a5315c7f7b9fa6ae1ab07e0187ff02517d318e"
+      }
+    },
+    {
+      "identity" : "tagged",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/tagged",
+      "state" : {
+        "branch" : "main",
+        "revision" : "95e1cf66d0bc7826a38649255541d7ab82a40cb1"
+      }
+    },
+    {
+      "identity" : "terminal",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/terminal",
+      "state" : {
+        "branch" : "main",
+        "revision" : "12de27dece4d80cea8be85471adfe79cd3df05c4"
+      }
+    },
+    {
+      "identity" : "test",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/test",
+      "state" : {
+        "branch" : "main",
+        "revision" : "6735861c7deb200a14be35a8faab0796cb530297"
+      }
+    },
+    {
+      "identity" : "text",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/text",
+      "state" : {
+        "branch" : "main",
+        "revision" : "89dfad4404cde35805dd1dbce68f04a7123b1eab"
+      }
+    },
+    {
+      "identity" : "thread",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/thread",
+      "state" : {
+        "branch" : "main",
+        "revision" : "b24846adc0041abb08529872ab3e897dcec4b8a8"
+      }
+    },
+    {
+      "identity" : "time",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/time",
+      "state" : {
+        "branch" : "main",
+        "revision" : "a508d5385b12941a8860f8ce9a97d7fe6d8a8f5d"
+      }
+    },
+    {
+      "identity" : "tis-elf",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/tis-elf",
+      "state" : {
+        "branch" : "main",
+        "revision" : "a4c99a14d7dfc0928e780cdee3969cf96cf5ef9c"
+      }
+    },
+    {
+      "identity" : "tis-publications",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/tis-publications",
+      "state" : {
+        "branch" : "main",
+        "revision" : "4bba2b41333a20e4221dbd60e496cbdfa2c55b36"
+      }
+    },
+    {
+      "identity" : "token",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/token",
+      "state" : {
+        "branch" : "main",
+        "revision" : "f7c4e42b83f3b54dff8bcaa81d93e8a68669031f"
+      }
+    },
+    {
+      "identity" : "tolerance",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/tolerance",
+      "state" : {
+        "branch" : "main",
+        "revision" : "e00a2fe7282d20c5f44c576e1880341757c3e33f"
+      }
+    },
+    {
+      "identity" : "trigonometry",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/trigonometry",
+      "state" : {
+        "branch" : "main",
+        "revision" : "d35300852a62e76609af438da456079b8d081fbe"
+      }
+    },
+    {
+      "identity" : "vector",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/vector",
+      "state" : {
+        "branch" : "main",
+        "revision" : "b0a0ffebb699da0d14f1cf6fb3c3dbd9de65453b"
+      }
+    },
+    {
+      "identity" : "version",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/version",
+      "state" : {
+        "branch" : "main",
+        "revision" : "4be4cc29709c6b3188c3180042cc8cc39deb026b"
+      }
+    },
+    {
+      "identity" : "w3c",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/w3c",
+      "state" : {
+        "branch" : "main",
+        "revision" : "f6a00bb5a0270ce2b2c18e52610678c86e5952eb"
+      }
+    },
+    {
+      "identity" : "w3c-xml",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/w3c-xml",
+      "state" : {
+        "branch" : "main",
+        "revision" : "cd508b3d1104481a46ee4b3c62801c54f7630762"
+      }
+    },
+    {
+      "identity" : "windows",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/windows",
+      "state" : {
+        "branch" : "main",
+        "revision" : "4ed96d88b0de3706cdbb3c884c5d3eac395322b0"
+      }
+    },
+    {
+      "identity" : "xml",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/xml",
+      "state" : {
+        "branch" : "main",
+        "revision" : "1557a9a157c046f7cc248ebfa6da7f1263577f0a"
+      }
+    }
+  ],
+  "version" : 3
+}
