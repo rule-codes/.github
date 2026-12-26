@@ -21,6 +21,10 @@ on:
         description: The platforms, separated by spaces, of ios, tvos, watchos and visionos.
         type: string
         default: ios tvos watchos visionos
+      compare:
+        description: Also measure what the shared build and Xcode's compilation cache save (job 7832); it takes several times as long.
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -44,12 +48,6 @@ jobs:
         run: rule codes sweep devices --repositories "$REPOSITORIES" --platforms "$PLATFORMS" --output "$GITHUB_OUTPUT"
   sweep:
     needs: platforms
-    strategy:
-      fail-fast: false
-      # One platform at a time: each takes hosted macOS runners.
-      max-parallel: 1
-      matrix:
-        platform: ${{ fromJSON(needs.platforms.outputs.platforms) }}
     # The called workflow's alarm job alone takes issues: write; its other jobs are held to less.
     permissions:
       contents: write
@@ -59,9 +57,13 @@ jobs:
     uses: ./.github/workflows/sweep-daily.yml
     secrets: inherit
     with:
-      platform: ${{ matrix.platform }}
+      platform: ${{ needs.platforms.outputs.platforms }}
+      devices: true
+      compare: ${{ inputs.compare }}
       # Each package is built on its own; the named ones fit in one group or a few.
       budget: 20000
       most: 2
       only: ${{ inputs.repositories }}
       at: ${{ inputs.at }}
+      # census takes the results as each package's newest check of the platform, and not as a probe.
+      again: true

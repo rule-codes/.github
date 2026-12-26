@@ -1,7 +1,7 @@
 name: sweep-daily
 
 # The daily sweep of one platform the composed sweep (sweep.yml) does not cover: windows, linux-default or embedded;
-# or, only when asked (sweep-devices.yml), an Apple device platform: ios, tvos, watchos or visionos. Every public
+# or, only when asked (sweep-devices.yml), some of Apple's device platforms: ios, tvos, watchos and visionos. Every public
 # repository of rule-codes, rule-forks, rule-interfaces and rule-works at the head of its main, read once at the start, each package built on its own from
 # nothing, in groups. A composed build on these platforms is not proven, so each package resolves its own graph;
 # mirrors hold every one of those repositories at the head read at the start.
@@ -10,8 +10,9 @@ name: sweep-daily
 # build and tests on Linux with no trait flag, so each package has its own default traits and each dependency only
 # the traits the manifests ask for: a trait a package uses and does not name is red here (rule-codes/.github#219),
 # not first in a consumer's build. Embedded: the atoms,
-# built in Embedded Swift on the toolchain the old Embedded job used. A device platform: the named packages, each
-# built with Xcode for a generic device of the platform, on hosted macOS, without tests. A package whose platforms, as census's
+# built in Embedded Swift on the toolchain the old Embedded job used. The device platforms: the named packages, each
+# built with Xcode for a generic device of each platform, on hosted macOS, without tests. One group builds them all for a
+# package, from one resolve and with what its macros need on the Mac built once; the record of each platform is its own. A package whose platforms, as census's
 # inventory states them, leave out this platform is excepted.
 #
 # The jobs: `heads` reads every head and plans the groups (`rule codes sweep groups`); `windows`, `linux`, `embedded` or `devices` (`rule codes sweep package`) builds one group; `record`
@@ -22,9 +23,17 @@ on:
   workflow_call:
     inputs:
       platform:
-        description: windows, linux-default, embedded, ios, tvos, watchos or visionos.
+        description: windows, linux-default or embedded; with devices, some of ios, tvos, watchos and visionos, joined by commas.
         type: string
         required: true
+      devices:
+        description: The platform names Apple's device platforms, built with Xcode on hosted macOS.
+        type: boolean
+        default: false
+      compare:
+        description: With devices, build each group again, each platform on its own and all with Xcode's compilation cache, and keep the times as artifacts (job 7832).
+        type: boolean
+        default: false
       budget:
         description: The Swift files one group may build, each package counted with everything it depends on.
         type: number
@@ -123,7 +132,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: >-
-          tool/rule codes sweep skip --work work --platform "${{ inputs.platform }}" --kind "${{ inputs.platform == 'windows' && 'windows' || (contains(fromJSON('["ios", "tvos", "watchos", "visionos"]'), inputs.platform) && 'macos' || 'linux') }}"
+          tool/rule codes sweep skip --work work --platform "${{ inputs.platform }}" --kind "${{ inputs.platform == 'windows' && 'windows' || (inputs.devices && 'macos' || 'linux') }}"
           --night=${{ inputs.night }} --window=${{ inputs.window }} --every=${{ inputs.every }} --only "${{ inputs.only }}"
           ${{ inputs.force && '--force' || '' }} ${{ github.event.inputs.census == 'true' && '--census' || '' }}
       - name: Fetch every repository and read the graph
@@ -229,6 +238,7 @@ jobs:
           path: |
             work/results-excepted.jsonl
             work/results-reused.jsonl
+            work/*/results-excepted.jsonl
 
   # Before the groups start: the census pinned for this run records one result written by the tool that writes this
   # platform's results (rule's release build), for one repository at a commit that
@@ -257,9 +267,15 @@ jobs:
           sha: ${{ needs.heads.outputs.census }}
       - name: Record the result with this run's census
         # A census that refuses the result fails this step with its reason, and no group runs.
-        run: >-
-          out/census record --platform "${{ inputs.platform }}" --work probe --sweeps probe-sweeps --probe
-          --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" --started "${{ needs.heads.outputs.started }}"
+        env:
+          PLATFORMS: ${{ inputs.platform }}
+        run: |
+          for platform in $(tr , ' ' <<< "$PLATFORMS"); do
+            work=probe
+            if [ "$platform" != "$PLATFORMS" ]; then work="probe/$platform"; cp probe/plan.json probe/heads.json "$work/"; fi
+            out/census record --platform "$platform" --work "$work" --sweeps probe-sweeps --probe \
+              --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" --started "${{ needs.heads.outputs.started }}"
+          done
 
   # A run counts only when a package that must fail does fail, measured as the groups measure: the same rule, runner,
   # image and flags (rule-codes/Issues#119). When it does not, no group runs and nothing is recorded, so all of the
@@ -268,11 +284,12 @@ jobs:
     name: Fails as it must
     needs: [heads, plan, take]
     if: ${{ !cancelled() && needs.plan.result == 'success' && needs.take.result == 'success' && needs.plan.outputs.parts != '[]' }}
-    runs-on: ${{ inputs.platform == 'windows' && 'windows-2022' || contains(fromJSON('["ios", "tvos", "watchos", "visionos"]'), inputs.platform) && 'xcode-27' || 'ubuntu-latest' }}
+    runs-on: ${{ inputs.platform == 'windows' && 'windows-2022' || inputs.devices && 'xcode-27' || 'ubuntu-latest' }}
     container: ${{ inputs.platform == 'embedded' && 'mirror.gcr.io/swiftlang/swift@sha256:0b99a1af4bca83951e44c0939e77d3e44d2390177dc950374113fdd9e50707d9' || '' }}
     timeout-minutes: 90
     env:
-      DEVELOPER_DIR: ${{ contains(fromJSON('["ios", "tvos", "watchos", "visionos"]'), inputs.platform) && '/Applications/Xcode_27.3.app/Contents/Developer' || '' }}
+      DEVELOPER_DIR: ${{ inputs.devices && '/Applications/Xcode_27.3.app/Contents/Developer' || '' }}
+      PLATFORMS: ${{ inputs.platform }}
     outputs:
       reason: ${{ steps.judge.outputs.reason }}
     steps:
@@ -297,7 +314,8 @@ jobs:
           work=fixture
           if [ "${{ inputs.platform }}" = windows ]; then work=C:/f; fi
           echo "FIXTURE=$work" >> "$GITHUB_ENV"
-          tool/rule codes sweep fixture --check "${{ inputs.platform }}" --into "$work"
+          # The device platforms take the same package.
+          tool/rule codes sweep fixture --check "${PLATFORMS%%,*}" --into "$work"
       - name: Measure it on Windows
         if: inputs.platform == 'windows'
         run: >-
@@ -311,14 +329,19 @@ jobs:
       - name: Measure it in Embedded Swift
         if: inputs.platform == 'embedded'
         run: tool/rule codes sweep package embedded fixture --work "$FIXTURE" --deadline 3600 --started "$STARTED" --image "$EMBEDDED_IMAGE"
-      - name: Measure it for the device platform
-        if: contains(fromJSON('["ios", "tvos", "watchos", "visionos"]'), inputs.platform)
+      - name: Measure it for the device platforms
+        if: inputs.devices
         run: >-
           tool/rule codes sweep package "${{ inputs.platform }}" fixture --work "$FIXTURE" --deadline 3600 --started "$STARTED"
           --image "Xcode $XCODE_VERSION on ${ImageOS:-macos} ${ImageVersion:-}"
       - name: Judge it
         id: judge
-        run: tool/rule codes sweep judge --check "${{ inputs.platform }}" --work "$FIXTURE"
+        run: |
+          for platform in $(tr , ' ' <<< "$PLATFORMS"); do
+            work="$FIXTURE"
+            if [ "$platform" != "$PLATFORMS" ]; then work="$FIXTURE/$platform"; fi
+            tool/rule codes sweep judge --check "$platform" --work "$work"
+          done
 
   windows:
     name: Group
@@ -480,7 +503,7 @@ jobs:
   devices:
     name: Group
     needs: [heads, plan, take, control]
-    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.control.result == 'success' && needs.plan.outputs.parts != '[]' && contains(fromJSON('["ios", "tvos", "watchos", "visionos"]'), inputs.platform) }}
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.control.result == 'success' && needs.plan.outputs.parts != '[]' && inputs.devices }}
     strategy:
       fail-fast: false
       # Hosted macOS runners are few (Coen, 7 December 2026: "we need to run those only when absolutely necessary").
@@ -488,7 +511,7 @@ jobs:
       matrix:
         part: ${{ fromJSON(needs.plan.outputs.parts) }}
     runs-on: xcode-27
-    timeout-minutes: 80
+    timeout-minutes: ${{ inputs.compare && 350 || 80 }}
     env:
       DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
     steps:
@@ -518,12 +541,45 @@ jobs:
             work/results-*.jsonl
             work/timing-*.json
             work/toolchain-*.json
+            work/*/results-*.jsonl
+            work/*/timing-*.json
+            work/*/toolchain-*.json
           if-no-files-found: ignore
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: logs-${{ matrix.part }}
           path: work/logs/*.log
+          if-no-files-found: ignore
+          retention-days: 14
+      # What the shared build saves, and what Xcode's compilation cache saves on top of it, where a later package takes
+      # what an earlier one compiled. Neither changes a verdict.
+      - name: Compare the forms of the build
+        if: inputs.compare
+        continue-on-error: true
+        env:
+          PLATFORMS: ${{ inputs.platform }}
+          PART: ${{ matrix.part }}
+          MACHINE: Xcode ${{ env.XCODE_VERSION }}
+        run: |
+          prepare() { mkdir -p "$1"; cp work/plan.json work/heads.json work/graph.json "$1/"; }
+          for platform in $(tr , ' ' <<< "$PLATFORMS"); do
+            prepare "compare/alone-$platform"
+            tool/rule codes sweep package "$platform" "$PART" --work "compare/alone-$platform" --deadline 4800 --image "$MACHINE"
+          done
+          prepare compare/cached
+          tool/rule codes sweep package "$PLATFORMS" "$PART" --work compare/cached --deadline 4800 --image "$MACHINE" \
+            --flag=COMPILATION_CACHE_ENABLE_CACHING=YES --flag=COMPILATION_CACHE_CAS_PATH="$PWD/compare/cas"
+          du -sh compare/cas || true
+      - if: always() && inputs.compare
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: compare-${{ matrix.part }}
+          path: |
+            compare/*/timing*.json
+            compare/*/results*.jsonl
+            compare/*/*/results*.jsonl
+            compare/*/logs/*.log
           if-no-files-found: ignore
           retention-days: 14
 
@@ -546,7 +602,8 @@ jobs:
       # census post asks GitHub for the run's identity token, which rule.codes checks.
       id-token: write
     env:
-      PARTIAL: ${{ needs.plan.outputs.parts != '[]' && ((inputs.platform == 'windows' && needs.windows.result != 'success') || (inputs.platform == 'linux-default' && needs.linux.result != 'success') || (inputs.platform == 'embedded' && needs.embedded.result != 'success') || (contains(fromJSON('["ios", "tvos", "watchos", "visionos"]'), inputs.platform) && needs.devices.result != 'success')) }}
+      PLATFORMS: ${{ inputs.platform }}
+      PARTIAL: ${{ needs.plan.outputs.parts != '[]' && ((inputs.platform == 'windows' && needs.windows.result != 'success') || (inputs.platform == 'linux-default' && needs.linux.result != 'success') || (inputs.platform == 'embedded' && needs.embedded.result != 'success') || (inputs.devices && needs.devices.result != 'success')) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Take rule
@@ -568,6 +625,13 @@ jobs:
           pattern: logs-*
           path: work/logs
           merge-multiple: true
+      # The record of each device platform is written from a folder of its own.
+      - name: Give each device platform its plan
+        if: inputs.devices
+        run: |
+          for platform in $(tr , ' ' <<< "$PLATFORMS"); do
+            if [ "$platform" != "$PLATFORMS" ]; then mkdir -p "work/$platform"; cp work/plan.json work/heads.json "work/$platform/"; fi
+          done
       # Each red result's detail becomes the reason its log states (`rule codes sweep reason`): the first compiler
       # error, the failed tests, the test that ran when the process trapped, and the lines around them, for each file
       # work/results-*.jsonl. It runs here, on Linux, for every platform. A result keeps its detail when this step fails.
@@ -577,13 +641,21 @@ jobs:
       # A sweep that gives no green and no red measured nothing (rule-codes/.github#244): nothing is recorded.
       - name: Judge whether the sweep measured
         id: measured
-        run: tool/rule codes sweep judge --check "${{ inputs.platform }}" --work work --measured
+        run: |
+          for platform in $(tr , ' ' <<< "$PLATFORMS"); do
+            if [ "$platform" = "$PLATFORMS" ]; then work=work; else work="work/$platform"; fi
+            tool/rule codes sweep judge --check "$platform" --work "$work" --measured
+          done
       # A test that failed and passed on the same content is unstable: its repository is red until its content, or that
       # beneath it, changes, whatever a later run finds (rule-codes/Issues#119). The branch sweeps keeps in attempts/
       # what each repository did under its last key. A run at a baseline keeps nothing.
       - name: Hold the results against the runs before
         id: settle
-        run: tool/rule codes sweep settle --work work --sweeps work/sweeps --platform "${{ inputs.platform }}" ${{ inputs.at != '' && '--aside' || '' }}
+        run: |
+          for platform in $(tr , ' ' <<< "$PLATFORMS"); do
+            if [ "$platform" = "$PLATFORMS" ]; then work=work; else work="work/$platform"; fi
+            tool/rule codes sweep settle --work "$work" --sweeps work/sweeps --platform "$platform" ${{ inputs.at != '' && '--aside' || '' }}
+          done
       - uses: ./.github/actions/census
         with:
           sha: ${{ needs.heads.outputs.census }}
@@ -596,10 +668,13 @@ jobs:
         # A census that refuses the record fails this step, so nothing is pushed or posted. A whole sweep that is no
         # probe is marked as the night's in whole/<platform>; the sweeps after a push are narrow until the hour `night`
         # passes again.
-        run: >-
-          out/census record --platform "${{ inputs.platform }}" --work work --sweeps work/sweeps --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          --started "${{ needs.heads.outputs.started }}" --rule ""
-          ${{ env.PARTIAL == 'true' && '--partial' || '' }} ${{ inputs.at != '' && '--baseline' || inputs.again && '--again' || env.PROBE == 'true' && '--probe' || '' }} ${{ env.NARROW == 'true' && '--narrow' || '' }}
+        run: |
+          for platform in $(tr , ' ' <<< "$PLATFORMS"); do
+            if [ "$platform" = "$PLATFORMS" ]; then work=work; else work="work/$platform"; fi
+            out/census record --platform "$platform" --work "$work" --sweeps work/sweeps --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+              --started "${{ needs.heads.outputs.started }}" --rule "" \
+              ${{ env.PARTIAL == 'true' && '--partial' || '' }} ${{ inputs.at != '' && '--baseline' || inputs.again && '--again' || env.PROBE == 'true' && '--probe' || '' }} ${{ env.NARROW == 'true' && '--narrow' || '' }}
+          done
       # The results a later sweep reuses. A probe and a run at a baseline are not kept. A full sweep names each result
       # that differs from the stored one with the same key; the job alarm writes them to an issue.
       - name: Remember the results
@@ -654,15 +729,17 @@ jobs:
           MACHINE: ${{ needs.record.outputs.machine }}
         run: |
           alarm() { tool/rule codes sweep alarm --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" --repository "${{ github.repository }}" --summary "$GITHUB_STEP_SUMMARY" "$@"; }
-          if [ "$MEASURED" = true ]; then
-            alarm --check "$PLATFORM" --measured
-          elif [ "$CONTROL" = failure ]; then
-            alarm --check "$PLATFORM" --reason "${REASON:-the package that must fail was not measured}"
-          elif [ -n "$REASON" ]; then
-            alarm --check "$PLATFORM" --reason "$REASON"
-          fi
-          if [ -n "$MACHINE" ]; then
-            alarm --check "$PLATFORM" --machine --reason "$MACHINE"
-          elif [ "$RECORDED" = success ]; then
-            alarm --check "$PLATFORM" --machine --measured
-          fi
+          for platform in $(tr , ' ' <<< "$PLATFORM"); do
+            if [ "$MEASURED" = true ]; then
+              alarm --check "$platform" --measured
+            elif [ "$CONTROL" = failure ]; then
+              alarm --check "$platform" --reason "${REASON:-the package that must fail was not measured}"
+            elif [ -n "$REASON" ]; then
+              alarm --check "$platform" --reason "$REASON"
+            fi
+            if [ -n "$MACHINE" ]; then
+              alarm --check "$platform" --machine --reason "$MACHINE"
+            elif [ "$RECORDED" = success ]; then
+              alarm --check "$platform" --machine --measured
+            fi
+          done
