@@ -1,0 +1,15 @@
+===== SUMMARY (pkg rule-codes/ietf-rfc-8259, exit 1) =====
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+rule-codes/ietf-rfc-8259 86379c3
+✔ Test run with 3 tests in 1 suite passed after 1.545 seconds.
+✔ Test run with 89 tests in 37 suites passed after 0.086 seconds.
+✘ Test "random texts are read as Foundation reads them" failed after 0.617 seconds with 1 issue.
+✘ Test "random texts are read as Foundation reads them" recorded an issue at IETF.RFC.8259.Value+foundation options Tests.swift:214:13: Expectation failed: found == []
+✘ Test run with 30 tests in 13 suites failed after 0.770 seconds with 1 issue.
+----- failed expectations -----
+✘ Test "random texts are read as Foundation reads them" recorded an issue at IETF.RFC.8259.Value+foundation options Tests.swift:214:13: Expectation failed: found == []
+↳ found == [] → false
+↳   found → ["[48, 101, 49, 50, 51, 52, 53, 54, 55, 56, 57, 48, 49, 50, 51, 52, 53, 54, 55, 45, 255, 31, 239, 187, 191, 125] 4: Foundation NSCocoaErrorDomain 3840 Number wound up as NaN around line 1, column 0. 0, here NSCocoaErrorDomain 3840 Garbage at end around line 1, column 19. 19", "[48, 101, 49, 50, 51, 52, 53, 54, 55, 56, 57, 48, 49, 50, 51, 52, 53, 54, 55, 45, 255, 31, 239, 187, 191, 125]
+✘ Test "random texts are read as Foundation reads them" failed after 0.617 seconds with 1 issue.
+✔ Test "random numbers are the ones Foundation reads" passed after 0.763 seconds.
+----- error lines -----
