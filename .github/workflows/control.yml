@@ -1,0 +1,77 @@
+name: control
+
+# Tests what decides whether sweeps share a result of the package that must fail (.github/actions/control), with
+# made-up results: a good one is found by the same inputs, and a bad one, an old one and one of another rule are not.
+
+on:
+  push:
+    paths:
+      - .github/actions/control/**
+      - .github/workflows/control.yml
+
+permissions:
+  contents: read
+
+jobs:
+  # A result kept on Windows is read on ubuntu, where every sweep looks.
+  keep:
+    name: Keep (${{ matrix.os }}, ${{ matrix.rule }})
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-2022]
+        rule: [one, unmeasured, census, reason, unversioned]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Only the result of the rule `one` is good; each other one has the fault its rule names.
+      - name: Keep a result
+        uses: ./.github/actions/control
+        with:
+          keep: true
+          facts: |
+            test=${{ github.run_id }}-${{ github.run_attempt }}
+            os=${{ matrix.os }}
+          machine: ${{ matrix.rule == 'unversioned' && 'made up ' || 'made up 1' }}
+          compiler: made up
+          rule: ${{ matrix.rule }}
+          workflow: .github/workflows/control.yml
+          reason: ${{ matrix.rule == 'reason' && 'the package passed' || '' }}
+          judged: " validate "
+          unmeasured: ${{ matrix.rule == 'unmeasured' && ' validate ' || ' ' }}
+          census: ${{ matrix.rule == 'census' && 'settings unmeasured;' || 'settings measured;' }}
+
+  look:
+    name: Look (${{ matrix.os }}, ${{ matrix.rule }}, ${{ matrix.hours }} hours)
+    needs: keep
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-2022]
+        rule: [one, two, unmeasured, census, reason, unversioned, ""]
+        hours: [24]
+        include:
+          - { os: ubuntu-latest, rule: one, hours: 0 }
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Look for the result
+        id: shared
+        uses: ./.github/actions/control
+        with:
+          facts: |
+            test=${{ github.run_id }}-${{ github.run_attempt }}
+            os=${{ matrix.os }}
+          machine: ${{ matrix.rule == 'unversioned' && 'made up ' || 'made up 1' }}
+          compiler: made up
+          rule: ${{ matrix.rule }}
+          workflow: .github/workflows/control.yml
+          hours: ${{ matrix.hours }}
+      - name: Only the good result of the same rule is found
+        env:
+          FOUND: ${{ steps.shared.outputs.found }}/${{ steps.shared.outputs.judged }}/${{ steps.shared.outputs.census }}
+          WANTED: ${{ matrix.rule == 'one' && matrix.hours == 24 && 'true/ validate /settings measured;' || '//' }}
+        run: |
+          echo "found $FOUND, wanted $WANTED"
+          [ "$FOUND" = "$WANTED" ]

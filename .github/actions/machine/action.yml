@@ -1,0 +1,42 @@
+# What a result is measured on besides code: the image and the compiler of the machine that measures.
+name: Name the machine
+description: Name the image and the Swift compiler this job measures with.
+inputs:
+  image:
+    description: The container image the job measures in; empty where it measures on the runner itself.
+    default: ""
+  xcode:
+    description: The Xcode version of a macOS runner; empty on every other machine.
+    default: ""
+outputs:
+  machine:
+    description: The image by its digest, or the runner's image and its version.
+    value: ${{ steps.machine.outputs.machine }}
+  compiler:
+    description: The compiler's own version line.
+    value: ${{ steps.machine.outputs.compiler }}
+runs:
+  using: composite
+  steps:
+    - id: machine
+      shell: bash
+      env:
+        IMAGE: ${{ inputs.image }}
+        XCODE: ${{ inputs.xcode }}
+      run: |
+        if [ -z "$IMAGE" ]; then
+          machine="${XCODE:+Xcode $XCODE on }${ImageOS:-$(tr '[:upper:]' '[:lower:]' <<< "$RUNNER_OS")} ${ImageVersion:-}"
+          version="$(swift --version 2>&1)"
+        elif ! command -v docker > /dev/null; then
+          # The job itself runs in the image.
+          machine="$IMAGE"
+          version="$(swift --version 2>&1)"
+        else
+          # An image the job already measured in is not pulled again: its tag may have moved since.
+          docker image inspect "$IMAGE" > /dev/null 2>&1 || docker pull -q "$IMAGE"
+          case "$IMAGE" in *@*) machine="$IMAGE" ;; *) machine="$(docker image inspect "$IMAGE" --format '{{index .RepoDigests 0}}')" ;; esac
+          version="$(docker run --rm "$IMAGE" swift --version 2>&1)"
+        fi
+        compiler="$(grep -i -m 1 'swift version' <<< "$version" | tr -d '\r')"
+        echo "$machine: $compiler"
+        { echo "machine=$machine"; echo "compiler=$compiler"; } >> "$GITHUB_OUTPUT"
