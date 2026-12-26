@@ -1,0 +1,78 @@
+===== SUMMARY (pkg rule-codes/rule@job-8827 --traits Command --filter Compose.testing, exit 1) =====
+rule-codes/rule acef60e
+✘ Test "a test that needs a newer macOS than its package states compiles in the composition, as SwiftPM compiles it" failed after 64.849 seconds with 34 issues.
+✘ Test "a test that needs a newer macOS than its package states compiles in the composition, as SwiftPM compiles it" recorded an issue at Rule.Application.Compose.testing Tests.swift:68:29: Issue recorded
+✘ Test "a test that needs a newer macOS than its package states compiles in the composition, as SwiftPM compiles it" recorded an issue at Rule.Application.Compose.testing Tests.swift:69:70: Issue recorded
+✘ Test run with 1 test in 1 suite failed after 64.850 seconds with 34 issues.
+----- failed expectations -----
+✘ Test "a test that needs a newer macOS than its package states compiles in the composition, as SwiftPM compiles it" recorded an issue at Rule.Application.Compose.testing Tests.swift:68:29: Issue recorded
+↳ by itself, Testing needs 14.0: .exited(code: 0)
+✘ Test "a test that needs a newer macOS than its package states compiles in the composition, as SwiftPM compiles it" recorded an issue at Rule.Application.Compose.testing Tests.swift:69:70: Issue recorded
+↳ by itself: targets arm64-apple-macos14.0 in builtin-SwiftDriver
+✘ Test "a test that needs a newer macOS than its package states compiles in the composition, as SwiftPM compiles it" recorded an issue at Rule.Application.Compose.testing Tests.swift:69:70: Issue recorded
+✘ Test "a test that needs a newer macOS than its package states compiles in the composition, as SwiftPM compiles it" recorded an issue at Rule.Application.Compose.testing Tests.swift:69:70: Issue recorded
+↳ by itself: targets arm64-apple-macos14.0 in builtin-SwiftDriver
+✘ Test "a test that needs a newer macOS than its package states compiles in the composition, as SwiftPM compiles it" recorded an issue at Rule.Application.Compose.testing Tests.swift:69:70: Issue recorded
+↳ by itself: targets arm64-apple-macos14.0 in builtin-Swift-Compilation-Requirements
+✘ Test "a test that needs a newer macOS than its package states compiles in the composition, as SwiftPM compiles it" recorded an issue at Rule.Application.Compose.testing Tests.swift:69:70: Issue recorded
+✘ Test "a test that needs a newer macOS than its package states compiles in the composition, as SwiftPM compiles it" recorded an issue at Rule.Application.Compose.testing Tests.swift:69:70: Issue recorded
+↳ by itself: targets arm64-apple-macos14.0 in builtin-Swift-Compilation-Requirements
+✘ Test "a test that needs a newer macOS than its package states compiles in the composition, as SwiftPM compiles it" recorded an issue at Rule.Application.Compose.testing Tests.swift:69:70: Issue recorded
+↳ by itself: targets arm64-apple-macos14.0 in builtin-Swift-Compilation
+✘ Test "a test that needs a newer macOS than its package states compiles in the composition, as SwiftPM compiles it" recorded an issue at Rule.Application.Compose.testing Tests.swift:69:70: Issue recorded
+✘ Test "a test that needs a newer macOS than its package states compiles in the composition, as SwiftPM compiles it" recorded an issue at Rule.Application.Compose.testing Tests.swift:69:70: Issue recorded
+↳ by itself: targets arm64-apple-macos14.0 in builtin-Swift-Compilation
+✘ Test "a test that needs a newer macOS than its package states compiles in the composition, as SwiftPM compiles it" recorded an issue at Rule.Application.Compose.testing Tests.swift:69:70: Issue recorded
+↳ by itself: targets arm64-apple-macos14.0 in /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc
+✘ Test "a test that needs a newer macOS than its package states compiles in the composition, as SwiftPM compiles it" recorded an issue at Rule.Application.Compose.testing Tests.swift:68:29: Issue recorded
+✘ Test "a test that needs a newer macOS than its package states compiles in the composition, as SwiftPM compiles it" recorded an issue at Rule.Application.Compose.testing Tests.swift:69:70: Issue recorded
+↳ by itself: targets arm64-apple-macos14.0 in /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc
+✘ Test "a test that needs a newer macOS than its package states compiles in the composition, as SwiftPM compiles it" recorded an issue at Rule.Application.Compose.testing Tests.swift:68:29: Issue recorded
+↳ as composed, Testing needs 14.0: .exited(code: 1)
+✘ Test "a test that needs a newer macOS than its package states compiles in the composition, as SwiftPM compiles it" recorded an issue at Rule.Application.Compose.testing Tests.swift:69:70: Issue recorded
+✘ Test "a test that needs a newer macOS than its package states compiles in the composition, as SwiftPM compiles it" recorded an issue at Rule.Application.Compose.testing Tests.swift:68:29: Issue recorded
+↳ as composed, Testing needs 14.0: .exited(code: 1)
+✘ Test "a test that needs a newer macOS than its package states compiles in the composition, as SwiftPM compiles it" recorded an issue at Rule.Application.Compose.testing Tests.swift:69:70: Issue recorded
+↳ as composed: error tmp/rule-compose-testing-9757778669289183016/composed/.build/out/Inerror: SwiftCompile normal arm64 /private/tmp/rule-compose-testing-9757778669289183016/lens/Tests/Lens\ Tests/LensTests.swift failed with a nonzero exit code. Command line:     cd /private/tmp/rule-compose-testing-9757778669289183016
+✘ Test "a test that needs a newer macOS than its package states compiles in the composition, as SwiftPM compiles it" recorded an issue at Rule.Application.Compose.testing Tests.swift:69:70: Issue recorded
+✘ Test "a test that needs a newer macOS than its package states compiles in the composition, as SwiftPM compiles it" recorded an issue at Rule.Application.Compose.testing Tests.swift:69:70: Issue recorded
+↳ as composed: error tmp/rule-compose-testing-9757778669289183016/composed/.build/out/Inerror: SwiftCompile normal arm64 /private/tmp/rule-compose-testing-9757778669289183016/lens/Tests/Lens\ Tests/LensTests.swift failed with a nonzero exit code. Command line:     cd /private/tmp/rule-compose-testing-9757778669289183016
+✘ Test "a test that needs a newer macOS than its package states compiles in the composition, as SwiftPM compiles it" recorded an issue at Rule.Application.Compose.testing Tests.swift:69:70: Issue recorded
+↳ as composed: error /private/tmp/rule-compose-testing-9757778669289183016/lens/Tests/Lens Tests/LensTests.swift:3:33: error: 'Duration' is only available in macOS 13.0 or newer
+✘ Test "a test that needs a newer macOS than its package states compiles in the composition, as SwiftPM compiles it" recorded an issue at Rule.Application.Compose.testing Tests.swift:69:70: Issue recorded
+✘ Test "a test that needs a newer macOS than its package states compiles in the composition, as SwiftPM compiles it" recorded an issue at Rule.Application.Compose.testing Tests.swift:69:70: Issue recorded
+↳ as composed: error /private/tmp/rule-compose-testing-9757778669289183016/lens/Tests/Lens Tests/LensTests.swift:3:33: error: 'Duration' is only available in macOS 13.0 or newer
+✘ Test "a test that needs a newer macOS than its package states compiles in the composition, as SwiftPM compiles it" recorded an issue at Rule.Application.Compose.testing Tests.swift:69:70: Issue recorded
+↳ as composed: error   |            |                    |- error: 'Duration' is only available in macOS 13.0 or newer
+✘ Test "a test that needs a newer macOS than its package states compiles in the composition, as SwiftPM compiles it" recorded an issue at Rule.Application.Compose.testing Tests.swift:69:70: Issue recorded
+✘ Test "a test that needs a newer macOS than its package states compiles in the composition, as SwiftPM compiles it" recorded an issue at Rule.Application.Compose.testing Tests.swift:69:70: Issue recorded
+↳ as composed: error   |            |                    |- error: 'Duration' is only available in macOS 13.0 or newer
+✘ Test "a test that needs a newer macOS than its package states compiles in the composition, as SwiftPM compiles it" recorded an issue at Rule.Application.Compose.testing Tests.swift:69:70: Issue recorded
+↳ as composed: targets arm64-apple-macosx14.0 arm64-apple-macos12.0 in builtin-SwiftDriver
+✘ Test "a test that needs a newer macOS than its package states compiles in the composition, as SwiftPM compiles it" recorded an issue at Rule.Application.Compose.testing Tests.swift:69:70: Issue recorded
+✘ Test "a test that needs a newer macOS than its package states compiles in the composition, as SwiftPM compiles it" recorded an issue at Rule.Application.Compose.testing Tests.swift:69:70: Issue recorded
+↳ as composed: targets arm64-apple-macosx14.0 arm64-apple-macos12.0 in builtin-SwiftDriver
+✘ Test "a test that needs a newer macOS than its package states compiles in the composition, as SwiftPM compiles it" recorded an issue at Rule.Application.Compose.testing Tests.swift:69:70: Issue recorded
+↳ as composed: targets arm64-apple-macosx14.0 arm64-apple-macos12.0 in builtin-Swift-Compilation-Requirements
+✘ Test "a test that needs a newer macOS than its package states compiles in the composition, as SwiftPM compiles it" recorded an issue at Rule.Application.Compose.testing Tests.swift:69:70: Issue recorded
+✘ Test "a test that needs a newer macOS than its package states compiles in the composition, as SwiftPM compiles it" recorded an issue at Rule.Application.Compose.testing Tests.swift:69:70: Issue recorded
+↳ as composed: targets arm64-apple-macosx14.0 arm64-apple-macos12.0 in builtin-Swift-Compilation-Requirements
+✘ Test "a test that needs a newer macOS than its package states compiles in the composition, as SwiftPM compiles it" recorded an issue at Rule.Application.Compose.testing Tests.swift:69:70: Issue recorded
+↳ as composed: targets arm64-apple-macos12.0 in /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend
+✘ Test "a test that needs a newer macOS than its package states compiles in the composition, as SwiftPM compiles it" recorded an issue at Rule.Application.Compose.testing Tests.swift:68:29: Issue recorded
+✘ Test "a test that needs a newer macOS than its package states compiles in the composition, as SwiftPM compiles it" recorded an issue at Rule.Application.Compose.testing Tests.swift:69:70: Issue recorded
+↳ as composed: targets arm64-apple-macos12.0 in /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend
+✘ Test "a test that needs a newer macOS than its package states compiles in the composition, as SwiftPM compiles it" recorded an issue at Rule.Application.Compose.testing Tests.swift:68:29: Issue recorded
+↳ unconditional, Testing needs 14.0: .exited(code: 1)
+✘ Test "a test that needs a newer macOS than its package states compiles in the composition, as SwiftPM compiles it" recorded an issue at Rule.Application.Compose.testing Tests.swift:69:70: Issue recorded
+----- error lines -----
+↳ as composed: error   |            |                    |- error: 'Duration' is only available in macOS 13.0 or newer
+↳ as composed: error /private/tmp/rule-compose-testing-9757778669289183016/lens/Tests/Lens Tests/LensTests.swift:3:33: error: 'Duration' is only available in macOS 13.0 or newer
+↳ control, macOS 15: error error: Build failed
+↳ control, macOS 15: error error: The package product 'lens (sources)-product' requires minimum platform version 15.0 for the macOS platform, but this target supports 12.0
+↳ control, macOS 15: error error: The package product 'lens (tests)-product' requires minimum platform version 15.0 for the macOS platform, but this target supports 14.0
+↳ platform raised below: error error: Build failed
+↳ platform raised below: error error: The package product 'lens (sources)-product' requires minimum platform version 14.0 for the macOS platform, but this target supports 12.0
+↳ unconditional: error   |            |                    |- error: 'Duration' is only available in macOS 13.0 or newer
+↳ unconditional: error /private/tmp/rule-compose-testing-9757778669289183016/lens/Tests/Lens Tests/LensTests.swift:3:33: error: 'Duration' is only available in macOS 13.0 or newer
+↳ unconditional: error error: SwiftCompile normal arm64 /private/tmp/rule-compose-testing-9757778669289183016/lens/Tests/Lens\ Tests/LensTests.swift failed with a nonzero exit code. Command line:     cd /private/tmp/rule-compose-testing-9757778669289183016
