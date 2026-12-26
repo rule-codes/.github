@@ -1,0 +1,83 @@
+===== SUMMARY (pkg rule-codes/rule@ba4b7d4c0d2c55609ad466d9a75c00fcf757c7bc, exit 1) =====
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.003) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.004) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.005) seconds
+red slow ✘ Test a() failed after 0.1 seconds with 1 issue.
+rule-codes/rule ba4b7d4
+◇ Test case passing 1 argument line → "Executed 12 tests, with 0 failures" to "a line that names none" started.
+◇ Test case passing 1 argument line → "Executed 12 tests, with 1 failure" to "a line that names a failure" started.
+◇ Test case passing 1 argument line → "Test run with 3 tests in 1 suite passed" to "a line that names none" started.
+◇ Test case passing 1 argument line → "✘ Test one() recorded an issue at A.swift:3:9" to "a line that names a failure" started.
+◇ Test case passing 1 argument line → "✘ Test run with 3 tests in 1 suite failed after 0.1 seconds" to "a line that names a failure" started.
+✔ Test run with 10 tests in 1 suite passed after 0.081 seconds.
+✔ Test run with 109 tests in 21 suites passed after 0.111 seconds.
+✔ Test run with 115 tests in 34 suites passed after 0.232 seconds.
+✔ Test run with 12 tests in 4 suites passed after 0.300 seconds.
+✔ Test run with 12 tests in 6 suites passed after 0.014 seconds.
+✔ Test run with 123 tests in 39 suites passed after 0.265 seconds.
+✔ Test run with 141 tests in 5 suites passed after 0.540 seconds.
+✔ Test run with 154 tests in 16 suites passed after 0.190 seconds.
+✔ Test run with 16 tests in 4 suites passed after 0.180 seconds.
+✔ Test run with 161 tests in 27 suites passed after 4.876 seconds.
+✔ Test run with 169 tests in 52 suites passed after 0.165 seconds.
+✔ Test run with 17 tests in 6 suites passed after 0.034 seconds.
+✔ Test run with 177 tests in 51 suites passed after 0.230 seconds.
+✔ Test run with 18 tests in 1 suite passed after 0.071 seconds.
+✔ Test run with 18 tests in 10 suites passed after 0.113 seconds.
+✔ Test run with 18 tests in 9 suites passed after 0.010 seconds.
+✔ Test run with 183 tests in 40 suites passed after 0.186 seconds.
+✔ Test run with 20 tests in 1 suite passed after 0.100 seconds.
+----- failed expectations -----
+◇ Test case passing 1 argument line → "✘ Test one() recorded an issue at A.swift:3:9" to "a line that names a failure" started.
+◇ Test case passing 1 argument line → "/w/A.swift:3:9: error: cannot find x" to "a line that names a failure" started.
+◇ Test case passing 1 argument line → "Fatal error: out of range" to "a line that names a failure" started.
+◇ Test case passing 1 argument line → "✘ Test run with 3 tests in 1 suite failed after 0.1 seconds" to "a line that names a failure" started.
+◇ Test case passing 1 argument line → "Test Case 'A.b' failed (0.1 seconds)" to "a line that names a failure" started.
+✘ Test "a README the generator changed is committed to main and judged by the next sweep, and only a refused or a person's one is red" recorded an issue at Rule.Application.Sweep.Readmes Tests.swift:11:10: Time limit was exceeded: 60.000 seconds
+✘ Test "a checkout that is not clean, a tag the upstream has not and a tag that is not newer are refused" recorded an issue at Rule.Application.Fork.Follow Tests.swift:105:10: Time limit was exceeded: 60.000 seconds
+✘ Test "a new tag gives the upstream's tests and unchanged sources, the fork's own sources, and one merge commit on both histories" recorded an issue at Rule.Application.Fork.Follow Tests.swift:82:10: Time limit was exceeded: 60.000 seconds
+✘ Test "a refused connection is tried again and then unmeasured" recorded an issue at Rule.Inventory Tests.swift:59:14: Time limit was exceeded: 60.000 seconds
+✘ Test "a fetch that always fails is unmeasured after every attempt" recorded an issue at Rule.Inventory Tests.swift:43:14: Time limit was exceeded: 60.000 seconds
+✘ Test "a checkout that is not clean, a tag the upstream has not and a tag that is not newer are refused" recorded an issue at Rule.Application.Fork.Follow Tests.swift:105:10: Time limit was exceeded: 60.000 seconds
+✘ Test "a new tag gives the upstream's tests and unchanged sources, the fork's own sources, and one merge commit on both histories" recorded an issue at Rule.Application.Fork.Follow Tests.swift:82:10: Time limit was exceeded: 60.000 seconds
+✘ Test "a refused connection is tried again and then unmeasured" recorded an issue at Rule.Inventory Tests.swift:59:14: Time limit was exceeded: 60.000 seconds
+✘ Test "a fetch that always fails is unmeasured after every attempt" recorded an issue at Rule.Inventory Tests.swift:43:14: Time limit was exceeded: 60.000 seconds
+✔ Suite Test passed after 67.814 seconds.
+✘ Test "a new tag gives the upstream's tests and unchanged sources, the fork's own sources, and one merge commit on both histories" recorded an issue at Rule.Application.Fork.Follow Tests.swift:82:10: Time limit was exceeded: 60.000 seconds
+✘ Test "a refused connection is tried again and then unmeasured" recorded an issue at Rule.Inventory Tests.swift:59:14: Time limit was exceeded: 60.000 seconds
+✘ Test "a fetch that always fails is unmeasured after every attempt" recorded an issue at Rule.Inventory Tests.swift:43:14: Time limit was exceeded: 60.000 seconds
+✔ Suite Test passed after 67.814 seconds.
+✔ Suite Branch passed after 69.701 seconds.
+✘ Test "a refused connection is tried again and then unmeasured" recorded an issue at Rule.Inventory Tests.swift:59:14: Time limit was exceeded: 60.000 seconds
+✘ Test "a fetch that always fails is unmeasured after every attempt" recorded an issue at Rule.Inventory Tests.swift:43:14: Time limit was exceeded: 60.000 seconds
+✔ Suite Test passed after 67.814 seconds.
+✔ Suite Branch passed after 69.701 seconds.
+✔ Suite Support passed after 69.701 seconds.
+✘ Test "a fetch that always fails is unmeasured after every attempt" recorded an issue at Rule.Inventory Tests.swift:43:14: Time limit was exceeded: 60.000 seconds
+✔ Suite Test passed after 67.814 seconds.
+✔ Suite Branch passed after 69.701 seconds.
+✔ Suite Support passed after 69.701 seconds.
+✔ Test "a fetch that answers 503 once and then answers well succeeds" passed after 68.932 seconds.
+✘ Test "a test that needs a newer macOS than its package states compiles in the composition, as SwiftPM compiles it" recorded an issue at Rule.Application.Compose.testing Tests.swift:47:13: Expectation failed: build.status == .exited(code: 0)
+↳ Building for debugging...
+  [Computing dependencies]
+  [Provisioning 2 / 7]
+  [Constructing description]
+----- error lines -----
+◇ Test case passing 1 argument line → "/w/A.swift:3:9: error: cannot find x" to "a line that names a failure" started.
+◇ Test case passing 1 argument line → "Fatal error: out of range" to "a line that names a failure" started.
+◇ Test case passing 1 argument rule → Rule(id: existential parameter, severity: (extension in Lint):Lint_Place.Lint.Rule.Severity(default: Diagnostic.Diagnostic.Severity.warning), suppression: (extension in Lint):Lint_Place.Lint.Rule.Suppression(_next: false, _line: false), definition: Optional(Guid
+◇ Test case passing 1 argument rule → Rule(id: raw concept, severity: (extension in Lint):Lint_Place.Lint.Rule.Severity(default: Diagnostic.Diagnostic.Severity.warning), suppression: (extension in Lint):Lint_Place.Lint.Rule.Suppression(_next: true, _line: true), definition: Optional(Guidance.Guidanc
+◇ Test case passing 1 argument rule → Rule(id: redundant refinement, severity: (extension in Lint):Lint_Place.Lint.Rule.Severity(default: Diagnostic.Diagnostic.Severity.warning), suppression: (extension in Lint):Lint_Place.Lint.Rule.Suppression(_next: false, _line: false), definition: Optional(Guida
+◇ Test case passing 1 argument rule → Rule(id: swift protocol qualification, severity: (extension in Lint):Lint_Place.Lint.Rule.Severity(default: Diagnostic.Diagnostic.Severity.warning), suppression: (extension in Lint):Lint_Place.Lint.Rule.Suppression(_next: false, _line: false), definition: Option
+◇ Test case passing 1 argument rule → Rule(id: try optional, severity: (extension in Lint):Lint_Place.Lint.Rule.Severity(default: Diagnostic.Diagnostic.Severity.warning), suppression: (extension in Lint):Lint_Place.Lint.Rule.Suppression(_next: true, _line: false), definition: Optional(Guidance.Guida
+◇ Test case passing 1 argument rule → Rule<Place>(id: "existential parameter", statement: "a parameter typed `any P` boxes its argument and erases its type; take `some P` or a generic parameter instead.", reason: Optional("`any Error` is admitted, and so are signatures the language or a protocol fix
+◇ Test case passing 1 argument rule → Rule<Place>(id: "raw concept", statement: "a raw value in a signature or a stored property has an owner for what it holds.", reason: nil, basis: Guidance.Guidance.Rule<Lint_Place.Lint.Place>.Basis.judgement(nil), fix: nil, cases: [Guidance.Guidance.Rule<Lint_Pla
+◇ Test case passing 1 argument rule → Rule<Place>(id: "redundant refinement", statement: "A composition names no protocol that another of its members already refines in the standard library.", reason: Optional("The compiler enforces the refined protocol through the one that refines it."), basis: Gui
+◇ Test case passing 1 argument rule → Rule<Place>(id: "swift protocol qualification", statement: "stdlib-shadowing protocol reference is unqualified.", reason: Optional("Use `Swift::<Protocol>` (or `Swift.<Protocol>`) form (e.g., `some Swift.Sequence<UInt8>` not `some Sequence<UInt8>`; `<E: Swift.Er
+◇ Test case passing 1 argument rule → Rule<Place>(id: "try optional", statement: "`try?` swallows the thrown error and returns `nil`, erasing both the error type and the error instance.", reason: Optional("Prefer typed throws (`throws(E)`) so the error path stays explicit and recoverable. Past incid
+◇ Test case passing 1 argument witness → "func status(_ error: Error) -> Self { .unavailable }" to "a one-line witness of a conformance without a suite owes nothing" started.
+◇ Test case passing 1 argument witness → "init(_ error: Failure) { self = .unavailable }" to "a one-line witness of a conformance without a suite owes nothing" started.
+�error: Process '/Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper --test-bundle-path /Users/runner/work/_temp/w/src/rule/.build/out/Products/Debug/Rule Trap Tests.xctest/Contents/MacOS/Rule Trap Tests --
