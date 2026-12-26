@@ -1,0 +1,51 @@
+===== SUMMARY (pkg rule-codes/ietf-rfc-8259@4bd7c3400603650cd8af290234a832b3fe2e4a31, exit 1) =====
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.003) seconds
+rule-codes/ietf-rfc-8259 4bd7c34
+✔ Test run with 3 tests in 1 suite passed after 2.763 seconds.
+✔ Test run with 89 tests in 37 suites passed after 0.118 seconds.
+✘ Test "part cache" failed after 5.435 seconds with 1 issue.
+✘ Test "part cache" recorded an issue at Probe Tests.swift:565:21: Issue recorded
+✘ Test "part heads" failed after 7.430 seconds with 1 issue.
+✘ Test "part heads" recorded an issue at Probe Tests.swift:565:21: Issue recorded
+✘ Test "part marked" failed after 1.696 seconds with 1 issue.
+✘ Test "part marked" recorded an issue at Probe Tests.swift:565:21: Issue recorded
+✘ Test "part segments" failed after 15.939 seconds with 1 issue.
+✘ Test "part segments" recorded an issue at Probe Tests.swift:565:21: Issue recorded
+✘ Test "part texts" failed after 21.083 seconds with 1 issue.
+✘ Test "part texts" recorded an issue at Probe Tests.swift:565:21: Issue recorded
+✘ Test "part wide" failed after 42.943 seconds with 1 issue.
+✘ Test "part wide" recorded an issue at Probe Tests.swift:565:21: Issue recorded
+✘ Test run with 47 tests in 14 suites failed after 43.874 seconds with 6 issues.
+----- failed expectations -----
+✘ Test "part marked" recorded an issue at Probe Tests.swift:565:21: Issue recorded
+↳ The probe is red on purpose
+◇ Test "a string is mutable where Foundation's is" started.
+◇ Test case passing 1 argument octets → [255, 92, 120] to "a string that is no UTF-8 is taken as Foundation takes it" started.
+◇ Test case passing 1 argument octets → [92, 120, 255] to "a string that is no UTF-8 is taken as Foundation takes it" started.
+✘ Test "part cache" recorded an issue at Probe Tests.swift:565:21: Issue recorded
+↳ The probe is red on purpose
+✘ Test "part cache" failed after 5.435 seconds with 1 issue.
+HEADS 0 classes differ
+✘ Test "part heads" recorded an issue at Probe Tests.swift:565:21: Issue recorded
+✘ Test "part heads" recorded an issue at Probe Tests.swift:565:21: Issue recorded
+↳ The probe is red on purpose
+✘ Test "part heads" failed after 7.430 seconds with 1 issue.
+✔ Test "random texts are read as Foundation reads them" passed after 14.476 seconds.
+✔ Suite "Foundation reading" passed after 14.730 seconds.
+✘ Test "part segments" recorded an issue at Probe Tests.swift:565:21: Issue recorded
+↳ The probe is red on purpose
+✘ Test "part segments" failed after 15.939 seconds with 1 issue.
+TEXTS 1 differ
+T 1 x read / read
+✘ Test "part texts" recorded an issue at Probe Tests.swift:565:21: Issue recorded
+↳ The probe is red on purpose
+✘ Test "part texts" failed after 21.083 seconds with 1 issue.
+WSCAN big true tail none: 0 ranges 
+WSCAN big true tail a: 0 ranges 
+✘ Test "part wide" recorded an issue at Probe Tests.swift:565:21: Issue recorded
+↳ The probe is red on purpose
+✘ Test "part wide" failed after 42.943 seconds with 1 issue.
+✘ Suite Probe failed after 43.528 seconds with 6 issues.
+✘ Test run with 47 tests in 14 suites failed after 43.874 seconds with 6 issues.
+----- error lines -----
