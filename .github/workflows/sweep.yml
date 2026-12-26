@@ -610,6 +610,17 @@ jobs:
       - name: Room for the build
         if: inputs.os == 'linux'
         run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+      # A composed build of some 400 packages needs more than the runner's memory, even with one compiler
+      # (rule-codes/.github#267). Docker gives the container the host's swap.
+      - name: Swap for the build
+        if: inputs.os == 'linux'
+        run: |
+          sudo fallocate -l 16G /mnt/sweep.swap
+          sudo chmod 600 /mnt/sweep.swap
+          sudo mkswap /mnt/sweep.swap
+          sudo swapon /mnt/sweep.swap
+          free -h
+          df -h / /mnt
       # On Linux in the Swift image, with Docker's default seccomp profile plus io_uring_setup, io_uring_enter and
       # io_uring_register (.github/docker/seccomp.json), so that the io_uring tests run in the container
       # (rule-codes/.github#257); rule names the image by its digest.
