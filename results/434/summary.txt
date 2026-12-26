@@ -1,0 +1,9 @@
+===== SUMMARY (pkg rule-codes/ietf-rfc-8259@job-8683 --filter Probe, exit 1) =====
+rule-codes/ietf-rfc-8259 6c508bd
+----- failed expectations -----
+----- error lines -----
+    |                                                                                                                                   `- error: use of protocol 'Error' as a type must be written 'any Error'; this will be an error in a future Swift language mode [#ExistentialAny]
+/Users/runner/work/_temp/w/src/ietf-rfc-8259/Tests/IETF RFC 8259 Foundation Integration Tests/Probe Tests.swift:425:131: error: use of protocol 'Error' as a type must be written 'any Error'; this will be an error in a future Swift language mode [#ExistentialAny]
+error: Build failed
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/ietf-rfc-8259/Tests/IETF\ RFC\ 8259\ Foundation\ Integration\ Tests/Probe\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: fatalError
