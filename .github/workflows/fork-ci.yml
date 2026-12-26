@@ -278,8 +278,10 @@ jobs:
 
   again:
     name: Again
-    needs: [linux, macos]
-    if: ${{ !cancelled() && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) && github.ref == 'refs/heads/main' }}
+    needs: [platforms, linux, macos]
+    # Every green run ends with macOS green. The test is for success and not for 'failure' or 'cancelled': that form
+    # skipped this job when GitHub dropped the macOS job without a runner (rule-forks/onevcat-Rainbow run 51855338840).
+    if: ${{ !cancelled() && needs.platforms.result == 'success' && needs.macos.result != 'success' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
