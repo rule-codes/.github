@@ -1,0 +1,12 @@
+===== SUMMARY (pkg rule-codes/ietf-rfc-8259@job-8683 --filter Probe, exit 1) =====
+rule-codes/ietf-rfc-8259 7b58e82
+✘ Test probe() failed after 18.893 seconds with 1 issue.
+✘ Test probe() recorded an issue at Probe Tests.swift:67:21: Issue recorded
+✘ Test run with 1 test in 1 suite failed after 18.893 seconds with 1 issue.
+----- failed expectations -----
+✘ Test probe() recorded an issue at Probe Tests.swift:67:21: Issue recorded
+↳ PROBE depth 512 => read depth 512: "(\n)" [10.13 14.0 15.0 26.0 27.0]
+  PROBE depth 513 => read depth 513: "(\n)" [10.13 14.0 15.0 26.0 27.0]
+  PROBE depth 1025 => E Too many nested arrays or dictionaries around line 1, column 513. [10.13 14.0 15.0 26.0 27.0]
+  PROBE [1e-307] => read depth 1: "(\n    \"9.999999999999999e-308\"\n)" [10.13 14.0 15.0 26.0 27.0]
+----- error lines -----
