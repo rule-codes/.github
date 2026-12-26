@@ -195,6 +195,32 @@ jobs:
             fi
           done
 
+  # Once a day, while a list of commits is named, the list's packages from outside are compared with a fresh resolve
+  # (sweep-outside.yml). This workflow runs every hour, so the first run of a day starts it; no list, no start.
+  outside:
+    name: Start the daily comparison of the named list
+    if: inputs.at == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Start it when a list is named and today has no run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          lists="$(gh api "repos/$GITHUB_REPOSITORY/git/trees/sweeps:lists" --jq '.tree[].path')" || { echo "the branch sweeps has no list"; exit 0; }
+          grep -qx named <<< "$lists" || { echo "no list is named"; exit 0; }
+          list="$(gh api "repos/$GITHUB_REPOSITORY/contents/lists/named?ref=sweeps" -H "Accept: application/vnd.github.raw" | tr -d '[:space:]')"
+          runs="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/sweep-outside.yml/runs?event=workflow_dispatch&created=$(date -u +%F)&per_page=100" \
+            --jq "[.workflow_runs[] | select(.display_title | contains(\"$list\"))] | length")"
+          if [ "$runs" = 0 ]; then
+            gh workflow run sweep-outside.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f list="$list"
+          else
+            echo "today's comparison was started"
+          fi
+
   # Only after a moved head, or a run that asks for every repository or one fork.
   place:
     name: Place the public repositories

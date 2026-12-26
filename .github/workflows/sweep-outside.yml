@@ -1,0 +1,50 @@
+name: sweep-outside
+
+# While a list of commits is named (lists/named on the branch sweeps, which `rule codes sweep list --named` writes), the
+# list is resolved anew once a day, and a package from outside the fleet whose version is no longer the one the list was
+# measured with fails the run (rule-codes/Issues#119). census.yml starts it, and starts nothing when no list is named.
+
+run-name: sweep-outside of the list ${{ inputs.list }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      list:
+        description: The digest of a list of commits (lists/ on the branch sweeps, written by `rule codes sweep list`).
+        type: string
+        required: true
+
+# Every step stops on the first command that fails, also inside a pipeline.
+defaults:
+  run:
+    shell: bash -euo pipefail {0}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sweep-outside
+  cancel-in-progress: false
+
+env:
+  SWIFT_IMAGE: "mirror.gcr.io/library/swift:6.4"
+
+jobs:
+  outside:
+    name: Resolve the list anew
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Take rule
+        uses: rule-codes/.github/.github/actions/rule@main
+      - name: Read the list
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LIST: ${{ inputs.list }}
+        run: |
+          [[ "$LIST" =~ ^[0-9a-f]{64}$ ]] || { echo "::error::the input list is no digest of a list"; exit 1; }
+          mkdir -p work
+          gh api "repos/$GITHUB_REPOSITORY/contents/lists/$LIST.json?ref=sweeps" -H "Accept: application/vnd.github.raw" > work/list.json
+      - name: Compare the packages from outside with a fresh resolve
+        run: tool/rule codes sweep within --image "$SWIFT_IMAGE" -- tool/rule codes sweep outside work/list.json --into work/outside
