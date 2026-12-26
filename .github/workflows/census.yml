@@ -164,13 +164,17 @@ jobs:
           GH_TOKEN: ${{ secrets.RULE_WORKS_READING_TOKEN }}
         run: >-
           gh api repos/rule-works/rule-codes-host/contents/Package.resolved -H 'Accept: application/vnd.github.raw' > pins.resolved
+      # Only Linux follows every push (Coen, 27 December 2026, rule-codes/Issues#119): results of the other platforms
+      # were old before their sweep ended. They are measured by name for a package at work, and whole once, right
+      # before a release: start sweep-macos, sweep-windows, sweep-embedded, sweep-linux-release and
+      # sweep-linux-default by hand.
       - name: Start each sweep
         env:
           GH_TOKEN: ${{ github.token }}
           MOVED: ${{ needs.read.outputs.names }}
         run: >-
           tool/rule codes sweep start --repository "${{ github.repository }}" --ref "${{ github.ref_name }}"
-          --workflows "sweep-linux sweep-linux-default sweep-linux-release sweep-macos sweep-windows sweep-embedded census-requests"
+          --workflows "sweep-linux census-requests"
           --moved "${MOVED:-[]}" --pins pins.resolved --server server-static
       # A check that a push leaves unmeasured until the next whole sweep, red at an older commit, is run again for the
       # pushed repositories alone (rule-codes/Issues#288).
