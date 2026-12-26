@@ -101,11 +101,10 @@ jobs:
           # Both change with the deployment: a repair of what it holds, or another size, moves them here.
           - { name: census, package: census-server, growth: CENSUS_GROWTH, instance: 2147483648, held: 1134559232 }
           - { name: coordination, package: ., growth: COORDINATION_GROWTH, instance: 2147483648, held: 1134559232, private: true }
-          # Not deployed, so this is an assumption: one nano, 512 MB. Each `held` is a glibc release build over an empty
+          # Not deployed, so this is an assumption: one nano, 512 MB. `held` is a glibc release build over an empty
           # PostgreSQL 16 database, read from /proc on 23 December 2026: delivery@d27f734 30200 kB after 100 requests
-          # (28332 kB before them), guestbook@1f1bfe0 28212 kB after 50 (26824 kB before them).
+          # (28332 kB before them).
           - { name: delivery, package: delivery-server, growth: DELIVERY_GROWTH, instance: 536870912, held: 30924800 }
-          - { name: guestbook, package: guestbook-server, growth: GUESTBOOK_GROWTH, instance: 536870912, held: 28889088, private: true }
     services:
       postgres:
         # Google's mirror of Docker Hub: ECR refused pulls on 23 December 2026 ("Data limit exceeded").
