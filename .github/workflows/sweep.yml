@@ -859,12 +859,26 @@ jobs:
       # An artifact keeps no file mode.
       - name: Make the tools runnable
         run: chmod +x tool/rule out/census
+      # A fork's calls are judged against the untouched original's (rule-codes/rule): its counts are kept between runs,
+      # by baseline and by the rule that counted, so a sweep does not count the same baseline twice.
+      - name: Restore the originals' counts
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: work/baselines
+          key: baselines-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: baselines-${{ matrix.shard }}-
       # rule codes unused runs beside the checks and census report writes its records (rule-codes/Issues#134).
       - name: Count allocations, run the repository rules and read the unused names
         run: >-
           tool/rule codes sweep checks "${{ matrix.shard }}" --work work --rule "$PWD/tool/rule" --census "$PWD/out/census"
           --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" --deadline 18000
           --image "${{ needs.heads.outputs.image }}"
+      - name: Keep the originals' counts
+        if: always() && hashFiles('work/baselines/*.json') != ''
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: work/baselines
+          key: baselines-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Leave out validate, which did not fail as it must
         if: always() && contains(needs.control.outputs.unmeasured, ' validate ')
         run: rm -f work/validate-*.jsonl
