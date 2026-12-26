@@ -1,0 +1,3 @@
+rule/Tests/Rule Command Tests/Rule.Application.Compose.testing Tests.swift:43:28: error: no calls to throwing functions occur within 'try' expression [#UnnecessaryEffectMarker]
+rule/Tests/Rule Command Tests/Rule.Application.Compose.testing Tests.swift:48:43: error: instance method 'replacingOccurrences(of:with:options:range:)' is not available due to missing import of defining module 'Foundation' [#MemberImportVisibility]
+rule/Tests/Rule Command Tests/Rule.Application.Compose.testing Tests.swift:51:29: error: instance method 'replacingOccurrences(of:with:options:range:)' is not available due to missing import of defining module 'Foundation' [#MemberImportVisibility]
