@@ -1,0 +1,114 @@
+rule-codes/swiftui-extensions 2ff16d9
+$ swift package update
+Everything is already up-to-date
+$ env -u MACOS_READ_RULE_CODES -u MACOS_READ_RULE_WORKS swift test --enable-all-traits
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 218]
+[Planning deferred tasks]
+[13 / 84] SwiftUI Extensions
+[42 / 84]
+[43 / 85] SwiftUI Extensions
+[47 / 155]
+[52 / 155]
+[54 / 155]
+[56 / 155]
+[63 / 155]
+[64 / 155]
+[67 / 155]
+[71 / 155]
+[73 / 155]
+[74 / 155]
+[75 / 155]
+[76 / 155]
+[78 / 155]
+[82 / 155]
+[84 / 155]
+[86 / 155]
+[87 / 155]
+[89 / 155]
+[90 / 155]
+[94 / 155]
+[97 / 155]
+[100 / 155]
+[102 / 155]
+[103 / 155]
+[106 / 155]
+[108 / 155]
+[109 / 155]
+[113 / 155] SwiftUI Extensions
+[114 / 155] SwiftUI Extensions
+[123 / 157] SwiftUI Extensions
+[124 / 157] SwiftUI Extensions Core Graphics
+[128 / 163] SwiftUI Extensions Foundation Integration
+[131 / 163] SwiftUI Extensions Core Graphics
+[146 / 163]
+[147 / 163] SwiftUI Extensions Foundation Integration
+[153 / 164] SwiftUI Extensions Tests-product
+[155 / 174]
+[156 / 174]
+[159 / 174]
+[163 / 174] SwiftUI Extensions Tests-product
+[168 / 174] SwiftUI Extensions Tests-product
+[170 / 174] SwiftUI Extensions Tests-product
+[172 / 174] SwiftUI Extensions Tests-product
+Build complete! (36.51 sec)
+Test Suite 'All tests' started at 2026-12-26 17:47:32.198.
+Test Suite 'All tests' passed at 2026-12-26 17:47:32.201.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.004) seconds
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Filter Tests" started.
+◇ Suite "PDF Tests" started.
+◇ Suite "Markdown Tests" started.
+◇ Suite "Emblem Tests" started.
+◇ Suite "A filter" started.
+◇ Suite "Paged PDF" started.
+◇ Suite "Boundary Tests" started.
+◇ Suite "Division Tests" started.
+◇ Suite "Markdown text" started.
+◇ Suite "An emblem" started.
+◇ Suite "Accessory division boundaries" started.
+◇ Suite "Paged PDF boundaries" started.
+◇ Test "toggle and summary build" started.
+◇ Suite "Accessory division" started.
+◇ Test "flows blocks onto A4 pages, never splitting a block" started.
+◇ Test "renders blocks as a PDF document" started.
+◇ Test "renders headers, list items and paragraphs" started.
+◇ Test "exports its symbol as a PNG image" started.
+◇ Test "a zero width division is a line through the center" started.
+◇ Test "a square frame divides vertically" started.
+◇ Test "the division follows an offset frame" started.
+◇ Test "a block taller than the page gets a page of its own" started.
+◇ Test "the environment defaults to no division" started.
+◇ Test "no blocks render one blank page" started.
+◇ Test "one block renders one page" started.
+◇ Test "a simulated fold runs along the longer side through the center" started.
+✔ Test "flows blocks onto A4 pages, never splitting a block" passed after 0.539 seconds.
+✔ Test "toggle and summary build" passed after 0.540 seconds.
+✔ Test "renders headers, list items and paragraphs" passed after 0.540 seconds.
+✔ Test "renders blocks as a PDF document" passed after 0.540 seconds.
+✔ Suite "Paged PDF" passed after 0.540 seconds.
+✔ Suite "A filter" passed after 0.540 seconds.
+✔ Suite "Markdown text" passed after 0.540 seconds.
+✔ Suite "PDF Tests" passed after 0.541 seconds.
+✔ Suite "Filter Tests" passed after 0.541 seconds.
+✔ Suite "Markdown Tests" passed after 0.541 seconds.
+✔ Test "a square frame divides vertically" passed after 0.541 seconds.
+✔ Test "the division follows an offset frame" passed after 0.541 seconds.
+✔ Test "a zero width division is a line through the center" passed after 0.541 seconds.
+✔ Test "a block taller than the page gets a page of its own" passed after 0.541 seconds.
+✔ Test "the environment defaults to no division" passed after 0.541 seconds.
+✔ Test "no blocks render one blank page" passed after 0.542 seconds.
+✔ Suite "Accessory division boundaries" passed after 0.542 seconds.
+✔ Test "one block renders one page" passed after 0.542 seconds.
+✔ Test "a simulated fold runs along the longer side through the center" passed after 0.542 seconds.
+✔ Suite "Paged PDF boundaries" passed after 0.542 seconds.
+✔ Suite "Accessory division" passed after 0.542 seconds.
+✔ Suite "Boundary Tests" passed after 0.542 seconds.
+✔ Suite "Division Tests" passed after 0.542 seconds.
+✔ Test "exports its symbol as a PNG image" passed after 0.892 seconds.
+✔ Suite "An emblem" passed after 0.892 seconds.
+✔ Suite "Emblem Tests" passed after 0.892 seconds.
+✔ Test run with 13 tests in 13 suites passed after 0.893 seconds.
