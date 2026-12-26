@@ -1080,12 +1080,14 @@ jobs:
       # Whether each repository of the fleet has a description and the standard ci.yml; it sets nothing,
       # since GitHub holds the other settings itself (rule-codes/Issues#119). Both are public, so the workflow's own token
       # reads them; census asks its API only about a repository whose description the inventory does not hold.
+      # --also reads what the sweep has no head of: the profile repository of each other organization.
       - name: Read the description and ci.yml
         env:
           GH_TOKEN: ${{ github.token }}
         run: >-
           tool/rule codes sweep within --image "$SWIFT_IMAGE" --environment CENSUS_SITE --environment GH_TOKEN --
           out/census settings --work work --owner "${{ github.repository_owner }}"
+          --also rule-forks --also rule-interfaces --also rule-works
           --slice "${{ github.run_number }}" --slices "${{ inputs.settings }}" --only "${{ inputs.only }}"
       # Named checks-settings, so the record takes the lines with the checks.
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
