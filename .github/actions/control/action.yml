@@ -1,0 +1,129 @@
+# One result of the package that must fail, shared by the sweeps that measure on exactly the same inputs (the job
+# `control` of sweep.yml and sweep-daily.yml; the guarantee is rule-codes/Issues#119's: nothing is recorded without a
+# good control on the same inputs). The result is kept in GitHub's cache under a digest of everything it holds for:
+# the facts the caller names, the machine, the compiler, rule, and the files of this repository that say how it is
+# measured. A fact without a value is a doubt, and in doubt the package is measured again. Only a good result is kept.
+#
+# The job that measures keeps the result under the machine it ran on, not the one the look-up expected.
+name: Share a control
+description: Look up an earlier good result of the package that must fail, or keep one.
+inputs:
+  facts:
+    description: What the result holds for, one name=value a line.
+    required: true
+  machine:
+    description: The image of the machine that measures.
+    default: ""
+  compiler:
+    description: The compiler of the machine that measures.
+    default: ""
+  rule:
+    description: The commit of rule that measures, or the digest of its program.
+    default: ""
+  workflow:
+    description: The workflow file that says how the package is measured.
+    required: true
+  hours:
+    description: The age in hours from which a result is measured again.
+    default: "24"
+  keep:
+    description: true to keep the result this job measured; otherwise an earlier one is looked up.
+    default: "false"
+  reason:
+    description: Why the package was not measured; a result with a reason is not kept.
+    default: ""
+  allocations:
+    description: The same for the allocation count.
+    default: ""
+  judged:
+    description: The checks that were judged.
+    default: ""
+  unmeasured:
+    description: The checks whose package did not fail as it must; a result that names one is not kept.
+    default: ""
+  census:
+    description: What census judged; a result with an unmeasured check is not kept.
+    default: ""
+outputs:
+  found:
+    description: true where an earlier good result holds for the same inputs.
+    value: ${{ steps.read.outputs.found }}
+  judged:
+    description: The checks the earlier result judged.
+    value: ${{ steps.read.outputs.judged }}
+  census:
+    description: What census judged in the earlier result.
+    value: ${{ steps.read.outputs.census }}
+runs:
+  using: composite
+  steps:
+    - id: key
+      shell: bash
+      env:
+        FACTS: ${{ inputs.facts }}
+        MACHINE: ${{ inputs.machine }}
+        COMPILER: ${{ inputs.compiler }}
+        RULE: ${{ inputs.rule }}
+        WORKFLOW: ${{ inputs.workflow }}
+        KEEP: ${{ inputs.keep }}
+        REASON: ${{ inputs.reason }}
+        ALLOCATIONS: ${{ inputs.allocations }}
+        JUDGED: ${{ inputs.judged }}
+        UNMEASURED: ${{ inputs.unmeasured }}
+        CENSUS: ${{ inputs.census }}
+      run: |
+        rm -rf shared-control
+        facts="$(printf '%s\nmachine=%s\ncompiler=%s\nrule=%s\n' "$FACTS" "$MACHINE" "$COMPILER" "$RULE" | tr -d '\r' | sed 's/[[:space:]]*$//' | sed '/^$/d')"
+        # git's names of the files, which are the same on every system whatever its line endings.
+        for file in "$WORKFLOW" .github/docker/seccomp.json .github/actions/control .github/actions/machine .github/actions/rule; do
+          facts+=$'\n'"$file=$(git rev-parse "HEAD:$file")"
+        done
+        echo "$facts"
+        # A machine whose name ends in a space is a runner that did not state its image's version.
+        if [ -z "$FACTS" ] || grep -q '=$' <<< "$facts" || [[ "$MACHINE" == *" " ]]; then
+          echo "Not shared: a fact has no value."
+          exit 0
+        fi
+        if [ "$KEEP" = true ]; then
+          if [ -n "$REASON$ALLOCATIONS${UNMEASURED//[[:space:]]/}" ] || [[ "$CENSUS" == *unmeasured* ]]; then
+            echo "Not kept: the package did not fail as it must in every check."
+            exit 0
+          fi
+          mkdir shared-control
+          { echo "run=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"; echo "measured=$(date +%s)"; echo "judged=$JUDGED"; echo "census=$CENSUS"; } > shared-control/result
+        fi
+        if command -v sha256sum > /dev/null; then sum=sha256sum; else sum="shasum -a 256"; fi
+        digest="$(printf '%s\n' "$facts" | $sum | cut -d ' ' -f 1)"
+        echo "key=control-$digest-" | tee -a "$GITHUB_OUTPUT"
+    # A cache entry is never written again, so each run keeps its own, and the look-up takes the newest.
+    - if: steps.key.outputs.key != '' && inputs.keep == 'true'
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: shared-control
+        key: ${{ steps.key.outputs.key }}${{ github.run_id }}-${{ github.run_attempt }}
+        enableCrossOsArchive: true
+    - if: steps.key.outputs.key != '' && inputs.keep != 'true'
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: shared-control
+        key: ${{ steps.key.outputs.key }}${{ github.run_id }}-${{ github.run_attempt }}
+        restore-keys: ${{ steps.key.outputs.key }}
+        enableCrossOsArchive: true
+    - id: read
+      if: inputs.keep != 'true'
+      shell: bash
+      env:
+        HOURS: ${{ inputs.hours }}
+      run: |
+        if [ ! -f shared-control/result ]; then
+          echo "No earlier result with these inputs: the package is measured."
+          exit 0
+        fi
+        value() { sed -n "s/^$1=//p" shared-control/result; }
+        age=$(( $(date +%s) - $(value measured) ))
+        if [ "$age" -ge $(( HOURS * 3600 )) ]; then
+          echo "The newest result, of $(value run), is $(( age / 60 )) minutes old: the package is measured again."
+          exit 0
+        fi
+        echo "The package that must fail did fail on these inputs $(( age / 60 )) minutes ago, in $(value run)" | tee -a "$GITHUB_STEP_SUMMARY"
+        { echo "found=true"; echo "judged=$(value judged)"; echo "census=$(value census)"; } >> "$GITHUB_OUTPUT"

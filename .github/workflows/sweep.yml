@@ -359,21 +359,15 @@ jobs:
       sha: ${{ needs.heads.outputs.rule }}
     steps:
       # What a result is measured on besides code: the image and the compiler of the machine that measures.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: self
       - name: Name the machine
         id: machine
-        if: inputs.reuse && inputs.at == ''
-        run: |
-          if [ "${{ inputs.os }}" = linux ]; then
-            docker pull -q "$SWIFT_IMAGE"
-            machine="$(docker image inspect "$SWIFT_IMAGE" --format '{{index .RepoDigests 0}}')"
-            version="$(docker run --rm "$SWIFT_IMAGE" swift --version 2>&1)"
-          else
-            machine="Xcode $XCODE_VERSION on ${ImageOS:-macos} ${ImageVersion:-}"
-            version="$(swift --version 2>&1)"
-          fi
-          compiler="$(grep -i -m 1 'swift version' <<< "$version")"
-          echo "$machine: $compiler"
-          { echo "machine=$machine"; echo "compiler=$compiler"; } >> "$GITHUB_OUTPUT"
+        uses: ./self/.github/actions/machine
+        with:
+          image: ${{ inputs.os == 'linux' && env.SWIFT_IMAGE || '' }}
+          xcode: ${{ inputs.os != 'linux' && env.XCODE_VERSION || '' }}
       # A release build of rule (the lint runs inside it, and a debug build lints far slower) is kept for each
       # commit of rule and each runner, so a sweep builds it only after rule moved.
       - name: Take rule built from that head
@@ -438,10 +432,6 @@ jobs:
             probe/plan.json
             probe/results-probe.jsonl
       # census, for the checks' unused records, built in the image the checks run in.
-      - if: inputs.os == 'linux' && (inputs.checks || inputs.reports)
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          path: self
       - if: inputs.os == 'linux' && inputs.checks
         uses: ./self/.github/actions/census
         with:
@@ -473,6 +463,13 @@ jobs:
     if: "!cancelled() && needs.plan.result == 'success' && needs.plan.outputs.idle != 'true'"
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    outputs:
+      # An earlier run measured the package that must fail on the same inputs, and it failed as it must: the job
+      # control is skipped, and these are what it judged. Nothing was unmeasured, or the result was not shared.
+      shared: ${{ steps.shared.outputs.found }}
+      judged: ${{ steps.shared.outputs.judged }}
+      census: ${{ steps.shared.outputs.census }}
+      facts: ${{ steps.facts.outputs.facts }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
@@ -487,14 +484,44 @@ jobs:
         run: >-
           out/census record --platform "${{ inputs.platform }}" --work probe --sweeps probe-sweeps --probe
           --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" --started "${{ needs.heads.outputs.started }}"
+      # A look-up that fails leaves the package to be measured, and a result that cannot be kept fails no control.
+      # What the control's result holds for besides the machine, its compiler and rule. The checks' image counts by its
+      # digest alone: the tag that stands in when the registry did not answer leaves the fact empty.
+      - name: Name what the control measures
+        continue-on-error: true
+        id: facts
+        env:
+          FACTS: |
+            runner=${{ inputs.os == 'linux' && 'ubuntu-latest' || 'xcode-27' }}
+            platform=${{ inputs.platform }}
+            configuration=${{ inputs.configuration }}
+            traits=${{ inputs.traits }}
+            checks=${{ inputs.checks }}
+            reports=${{ inputs.reports }}
+            hidden=${{ inputs.hidden }}
+            image=${{ !(inputs.checks || inputs.hidden) && 'none' || contains(needs.heads.outputs.image, '@') && needs.heads.outputs.image || '' }}
+            census=${{ !inputs.reports && 'none' || needs.heads.outputs.census }}
+        run: |
+          { echo "facts<<END"; echo "$FACTS"; echo "END"; } >> "$GITHUB_OUTPUT"
+      - name: Look for an earlier control on the same inputs
+        continue-on-error: true
+        id: shared
+        uses: ./.github/actions/control
+        with:
+          facts: ${{ steps.facts.outputs.facts }}
+          machine: ${{ needs.tool.outputs.machine }}
+          compiler: ${{ needs.tool.outputs.compiler }}
+          rule: ${{ needs.heads.outputs.rule }}
+          workflow: .github/workflows/sweep.yml
 
   # A run counts only when a package that must fail does fail, measured as the run measures the fleet: the same rule,
   # runner, image, configuration and flags (rule-codes/Issues#119). When it does not, no part, lint or check runs and
-  # nothing is recorded, so all of the run's work stays owed.
+  # nothing is recorded, so all of the run's work stays owed. A good result on the same inputs of the last 24 hours
+  # counts for this run too (the job take looks for it), and then no machine is asked for here.
   control:
     name: Fails as it must
     needs: [heads, tool, take]
-    if: "!cancelled() && needs.take.result == 'success'"
+    if: "!cancelled() && needs.take.result == 'success' && needs.take.outputs.shared != 'true'"
     runs-on: ${{ inputs.os == 'linux' && 'ubuntu-latest' || 'xcode-27' }}
     timeout-minutes: 90
     env:
@@ -584,11 +611,35 @@ jobs:
           census=""
           if [ "$REPORTS" = true ]; then census="$(out/census controls | tr '\n' ';' || true)"; fi
           { echo "judged=$judged"; echo "unmeasured=$unmeasured"; echo "census=$census"; } >> "$GITHUB_OUTPUT"
+      - name: Name the machine
+        continue-on-error: true
+        id: machine
+        uses: ./.github/actions/machine
+        with:
+          image: ${{ inputs.os == 'linux' && env.SWIFT_IMAGE || '' }}
+          xcode: ${{ inputs.os != 'linux' && env.XCODE_VERSION || '' }}
+      # A census that said nothing about its own checks is no good result to share.
+      - name: Keep the result for the sweeps with the same inputs
+        continue-on-error: true
+        if: ${{ !inputs.reports || steps.checks.outputs.census != '' }}
+        uses: ./.github/actions/control
+        with:
+          keep: true
+          facts: ${{ needs.take.outputs.facts }}
+          machine: ${{ steps.machine.outputs.machine }}
+          compiler: ${{ steps.machine.outputs.compiler }}
+          rule: ${{ needs.heads.outputs.rule }}
+          workflow: .github/workflows/sweep.yml
+          reason: ${{ steps.judge.outputs.reason }}
+          allocations: ${{ steps.allocations.outputs.reason }}
+          judged: ${{ steps.checks.outputs.judged }}
+          unmeasured: ${{ steps.checks.outputs.unmeasured }}
+          census: ${{ steps.checks.outputs.census }}
 
   part:
     name: Part
     needs: [heads, plan, tool, take, control]
-    if: "!cancelled() && needs.control.result == 'success' && needs.plan.outputs.parts != '[]'"
+    if: "!cancelled() && (needs.control.result == 'success' || needs.take.outputs.shared == 'true') && needs.plan.outputs.parts != '[]'"
     strategy:
       fail-fast: false
       # Hosted macOS gave no runner to a fifth part in three sweeps ("not acquired … after multiple attempts") while
@@ -684,7 +735,7 @@ jobs:
   lint-tools:
     name: Lint tools
     needs: [heads, tool, take, control]
-    if: "!cancelled() && needs.control.result == 'success' && inputs.lint && needs.heads.outputs.lint != '[]'"
+    if: "!cancelled() && (needs.control.result == 'success' || needs.take.outputs.shared == 'true') && inputs.lint && needs.heads.outputs.lint != '[]'"
     runs-on: ubuntu-latest
     container: mirror.gcr.io/library/swift:6.4.4-noble
     timeout-minutes: 90
@@ -843,7 +894,7 @@ jobs:
   checks:
     name: Checks
     needs: [heads, tool, take, control]
-    if: "!cancelled() && needs.control.result == 'success' && inputs.checks && needs.heads.outputs.checks != '[]'"
+    if: "!cancelled() && (needs.control.result == 'success' || needs.take.outputs.shared == 'true') && inputs.checks && needs.heads.outputs.checks != '[]'"
     strategy:
       fail-fast: false
       # See the parts.
@@ -931,7 +982,7 @@ jobs:
   reports:
     name: Reports
     needs: [heads, tool, take, control]
-    if: "!cancelled() && needs.control.result == 'success' && inputs.reports && inputs.os == 'linux' && needs.heads.outputs.checks != '[]'"
+    if: "!cancelled() && (needs.control.result == 'success' || needs.take.outputs.shared == 'true') && inputs.reports && inputs.os == 'linux' && needs.heads.outputs.checks != '[]'"
     strategy:
       fail-fast: false
       # See the parts.
@@ -1150,7 +1201,7 @@ jobs:
   hidden:
     name: Hidden dependencies
     needs: [heads, tool, take, control]
-    if: "!cancelled() && needs.control.result == 'success' && inputs.hidden && inputs.os == 'linux' && needs.heads.outputs.hidden != '[]'"
+    if: "!cancelled() && (needs.control.result == 'success' || needs.take.outputs.shared == 'true') && inputs.hidden && inputs.os == 'linux' && needs.heads.outputs.hidden != '[]'"
     strategy:
       fail-fast: false
       # See the parts.
@@ -1245,7 +1296,7 @@ jobs:
     needs: [heads, plan, tool, take, control, part, lint-control, lint, checks, reports, readmes, settings, hidden, expectations]
     # Not after a census that refused the run's results (that record would hold only notrun), nor after a package that
     # must fail did not.
-    if: always() && needs.heads.result == 'success' && needs.heads.outputs.skip != 'true' && ((needs.take.result == 'success' && needs.control.result == 'success') || (needs.plan.result == 'success' && needs.plan.outputs.idle == 'true'))
+    if: always() && needs.heads.result == 'success' && needs.heads.outputs.skip != 'true' && ((needs.take.result == 'success' && (needs.control.result == 'success' || needs.take.outputs.shared == 'true')) || (needs.plan.result == 'success' && needs.plan.outputs.idle == 'true'))
     outputs:
       reason: ${{ steps.measured.outputs.reason }}
       differences: ${{ steps.remember.outputs.differences }}
@@ -1335,7 +1386,7 @@ jobs:
   # packages, not the check, and leave the issue as it is.
   alarm:
     name: Alarm
-    needs: [heads, plan, control, lint-control, record]
+    needs: [heads, plan, take, control, lint-control, record]
     if: >-
       always() && needs.heads.result == 'success' && needs.heads.outputs.skip != 'true' &&
       inputs.at == '' && inputs.list == '' && (inputs.again || inputs.only == '')
@@ -1362,17 +1413,17 @@ jobs:
           PLATFORM: ${{ inputs.platform }}
           CONTROL: ${{ needs.control.result }}
           REASON: ${{ needs.control.outputs.reason || needs.record.outputs.reason }}
-          MEASURED: ${{ (needs.control.result == 'success' || needs.plan.outputs.idle == 'true') && needs.record.result == 'success' }}
+          MEASURED: ${{ ((needs.control.result == 'success' || needs.take.outputs.shared == 'true') || needs.plan.outputs.idle == 'true') && needs.record.result == 'success' }}
           # The machine or the network failed a repository three times in a row: an issue of its own, so that it neither
           # hides nor closes the check's.
           RECORDED: ${{ needs.record.result }}
           MACHINE: ${{ needs.record.outputs.machine }}
           ALLOCATIONS: ${{ needs.control.outputs.allocations }}
           CHECKS: ${{ inputs.checks }}
-          JUDGED: ${{ needs.control.outputs.judged }}
+          JUDGED: ${{ needs.control.outputs.judged || needs.take.outputs.judged }}
           UNMEASURED: ${{ needs.control.outputs.unmeasured }}
           LINT: ${{ needs.lint-control.outputs.unmeasured }}
-          CENSUS: ${{ needs.control.outputs.census }}
+          CENSUS: ${{ needs.control.outputs.census || needs.take.outputs.census }}
         run: |
           alarm() { tool/rule codes sweep alarm --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" --repository "${{ github.repository }}" --summary "$GITHUB_STEP_SUMMARY" "$@"; }
           if [ "$MEASURED" = true ]; then
