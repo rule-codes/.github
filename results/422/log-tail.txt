@@ -1,0 +1,399 @@
+◇ Test "a number too large for a double is refused" started.
+◇ Test "a number with a fraction or an exponent is a double and keeps its text" started.
+◇ Test "an integer keeps its value and its text" started.
+◇ Test "an integer past Int64 is unsigned, and one past UInt64 is a double" started.
+◇ Test "a string's value is its text, with and without escapes" started.
+◇ Test "a string that is not closed, holds a control character or a wrong escape is refused" started.
+◇ Test "a skipped container steps over the octet" started.
+◇ Test "the octet after a number ends it" started.
+◇ Test "the octet in a low surrogate escape is rejected" started.
+◇ Test "a skipped container body steps over the octet" started.
+◇ Test "an escape of the octet is rejected when a string is skipped" started.
+◇ Test "the octet inside a string is refused as not UTF-8" started.
+◇ Test "the octet in a unicode escape is rejected" started.
+◇ Test "the octet where a digit must come ends a number as missing digits" started.
+◇ Test "a literal broken by the octet is an unexpected token" started.
+◇ Test "a skipped container that ends after the octet is unterminated" started.
+◇ Test "an escape of the octet is rejected when a string is lexed" started.
+◇ Test "structural tokens come out in order" started.
+◇ Test "valid numbers are consumed" started.
+◇ Test "invalid numbers are rejected" started.
+◇ Test "invalid strings are rejected" started.
+◇ Test "nesting beyond the limit is rejected and at the limit is accepted" started.
+◇ Test "partial or mis-cased literals are rejected" started.
+◇ Test "valid strings are consumed" started.
+✔ Suite "IETF.RFC.8259.Number.Original Tests" passed after 0.026 seconds.
+✔ Suite "RFC 8259 UTF-8 Tests" passed after 0.026 seconds.
+✔ Suite "IETF.RFC.8259.Number Tests" passed after 0.026 seconds.
+✔ Suite "IETF.RFC.8259.Token Tests" passed after 0.026 seconds.
+✔ Suite "IETF.RFC.8259.Object Tests" passed after 0.026 seconds.
+✔ Suite Unit passed after 0.026 seconds.
+✔ Suite "IETF.RFC.8259.Array Tests" passed after 0.026 seconds.
+✔ Suite Unit passed after 0.020 seconds.
+◇ Test case passing 2 arguments text → "1.5", expected → 1.5 to "a number with a fraction or an exponent is a double and keeps its text" started.
+◇ Test case passing 2 arguments text → "-3.25e-7", expected → -3.25e-07 to "a number with a fraction or an exponent is a double and keeps its text" started.
+◇ Test case passing 2 arguments text → "1E+2", expected → 100.0 to "a number with a fraction or an exponent is a double and keeps its text" started.
+◇ Test case passing 2 arguments text → "123456789012345678901234567890.5", expected → 1.2345678901234568e+29 to "a number with a fraction or an exponent is a double and keeps its text" started.
+◇ Test case passing 2 arguments text → "0", expected → 0 to "an integer keeps its value and its text" started.
+◇ Test case passing 2 arguments text → "-0", expected → 0 to "an integer keeps its value and its text" started.
+◇ Test case passing 2 arguments text → "123", expected → 123 to "an integer keeps its value and its text" started.
+◇ Test case passing 2 arguments text → "-9223372036854775808", expected → -9223372036854775808 to "an integer keeps its value and its text" started.
+◇ Test case passing 2 arguments text → "9223372036854775807", expected → 9223372036854775807 to "an integer keeps its value and its text" started.
+◇ Test case passing 2 arguments text → ""plain"", expected → "plain" to "a string's value is its text, with and without escapes" started.
+◇ Test case passing 2 arguments text → """", expected → "" to "a string's value is its text, with and without escapes" started.
+◇ Test case passing 2 arguments text → ""é😀"", expected → "é😀" to "a string's value is its text, with and without escapes" started.
+◇ Test case passing 2 arguments text → ""a\nb"", expected → "a
+b" to "a string's value is its text, with and without escapes" started.
+◇ Test case passing 2 arguments text → ""éA after"", expected → "éA after" to "a string's value is its text, with and without escapes" started.
+◇ Test case passing 2 arguments text → ""\uD83D\uDE00"", expected → "😀" to "a string's value is its text, with and without escapes" started.
+◇ Test case passing 2 arguments text → ""a longer text than fifteen bytes"", expected → "a longer text than fifteen bytes" to "a string's value is its text, with and without escapes" started.
+◇ Test case passing 1 argument text → ""open" to "a string that is not closed, holds a control character or a wrong escape is refused" started.
+◇ Test case passing 1 argument text → ""ab"" to "a string that is not closed, holds a control character or a wrong escape is refused" started.
+◇ Test case passing 1 argument text → ""é\x"" to "a string that is not closed, holds a control character or a wrong escape is refused" started.
+◇ Test case passing 1 argument octet → 128 to "a skipped container steps over the octet" started.
+◇ Test case passing 1 argument octet → 255 to "a skipped container steps over the octet" started.
+◇ Test case passing 1 argument octet → 128 to "the octet after a number ends it" started.
+◇ Test case passing 1 argument octet → 255 to "the octet after a number ends it" started.
+◇ Test case passing 1 argument octet → 128 to "the octet in a low surrogate escape is rejected" started.
+◇ Test case passing 1 argument octet → 255 to "the octet in a low surrogate escape is rejected" started.
+◇ Test case passing 1 argument octet → 128 to "a skipped container body steps over the octet" started.
+◇ Test case passing 1 argument octet → 255 to "a skipped container body steps over the octet" started.
+◇ Test case passing 1 argument octet → 128 to "an escape of the octet is rejected when a string is skipped" started.
+◇ Test case passing 1 argument octet → 255 to "an escape of the octet is rejected when a string is skipped" started.
+◇ Test case passing 1 argument octet → 128 to "the octet inside a string is refused as not UTF-8" started.
+◇ Test case passing 1 argument octet → 255 to "the octet inside a string is refused as not UTF-8" started.
+◇ Test case passing 1 argument octet → 128 to "the octet in a unicode escape is rejected" started.
+◇ Test case passing 1 argument octet → 255 to "the octet in a unicode escape is rejected" started.
+◇ Test case passing 1 argument octet → 128 to "the octet where a digit must come ends a number as missing digits" started.
+◇ Test case passing 1 argument octet → 255 to "the octet where a digit must come ends a number as missing digits" started.
+◇ Test case passing 1 argument octet → 128 to "a literal broken by the octet is an unexpected token" started.
+◇ Test case passing 1 argument octet → 255 to "a literal broken by the octet is an unexpected token" started.
+◇ Test case passing 1 argument octet → 128 to "a skipped container that ends after the octet is unterminated" started.
+◇ Test case passing 1 argument octet → 255 to "a skipped container that ends after the octet is unterminated" started.
+◇ Test case passing 1 argument octet → 128 to "an escape of the octet is rejected when a string is lexed" started.
+◇ Test case passing 1 argument octet → 255 to "an escape of the octet is rejected when a string is lexed" started.
+◇ Test case passing 1 argument text → "0" to "valid numbers are consumed" started.
+◇ Test case passing 1 argument text → "-0" to "valid numbers are consumed" started.
+◇ Test case passing 1 argument text → "1.5" to "valid numbers are consumed" started.
+◇ Test case passing 1 argument text → "1e10" to "valid numbers are consumed" started.
+◇ Test case passing 1 argument text → "1E+2" to "valid numbers are consumed" started.
+◇ Test case passing 1 argument text → "-3.25e-7" to "valid numbers are consumed" started.
+◇ Test case passing 1 argument text → "123" to "valid numbers are consumed" started.
+◇ Test case passing 1 argument text → "01" to "invalid numbers are rejected" started.
+◇ Test case passing 1 argument text → "-" to "invalid numbers are rejected" started.
+◇ Test case passing 1 argument text → "1." to "invalid numbers are rejected" started.
+◇ Test case passing 1 argument text → ".5" to "invalid numbers are rejected" started.
+◇ Test case passing 1 argument text → "1e" to "invalid numbers are rejected" started.
+◇ Test case passing 1 argument text → "1e+" to "invalid numbers are rejected" started.
+◇ Test case passing 1 argument text → "+1" to "invalid numbers are rejected" started.
+◇ Test case passing 1 argument text → "-01" to "invalid numbers are rejected" started.
+◇ Test case passing 1 argument text → "00" to "invalid numbers are rejected" started.
+◇ Test case passing 1 argument text → ""\x"" to "invalid strings are rejected" started.
+◇ Test case passing 1 argument text → ""\u12"" to "invalid strings are rejected" started.
+◇ Test case passing 1 argument text → ""abc" to "invalid strings are rejected" started.
+◇ Test case passing 1 argument text → ""ab"" to "invalid strings are rejected" started.
+◇ Test case passing 1 argument text → ""\u12G4"" to "invalid strings are rejected" started.
+◇ Test case passing 1 argument text → "tru" to "partial or mis-cased literals are rejected" started.
+◇ Test case passing 1 argument text → "nul" to "partial or mis-cased literals are rejected" started.
+◇ Test case passing 1 argument text → "fals" to "partial or mis-cased literals are rejected" started.
+◇ Test case passing 1 argument text → "True" to "partial or mis-cased literals are rejected" started.
+◇ Test case passing 1 argument text → "NULL" to "partial or mis-cased literals are rejected" started.
+◇ Test case passing 1 argument text → ""a"" to "valid strings are consumed" started.
+◇ Test case passing 1 argument text → ""\"\\\/\b\f\n\r\t"" to "valid strings are consumed" started.
+◇ Test case passing 1 argument text → ""é😀"" to "valid strings are consumed" started.
+◇ Test case passing 1 argument text → """" to "valid strings are consumed" started.
+✔ Test "members refuses what parsing refuses" with 9 test cases passed after 0.023 seconds.
+✔ Test "a number too large for a double is refused" passed after 0.006 seconds.
+✔ Suite Test passed after 0.031 seconds.
+✔ Test "a number with a fraction or an exponent is a double and keeps its text" with 4 test cases passed after 0.006 seconds.
+✔ Test "an integer keeps its value and its text" with 5 test cases passed after 0.006 seconds.
+✔ Test "an integer past Int64 is unsigned, and one past UInt64 is a double" passed after 0.006 seconds.
+✔ Test "a string that is not closed, holds a control character or a wrong escape is refused" with 3 test cases passed after 0.006 seconds.
+✔ Test "a string's value is its text, with and without escapes" with 7 test cases passed after 0.006 seconds.
+✔ Test "a skipped container steps over the octet" with 2 test cases passed after 0.006 seconds.
+✔ Test "the octet after a number ends it" with 2 test cases passed after 0.006 seconds.
+✔ Test "a skipped container body steps over the octet" with 2 test cases passed after 0.006 seconds.
+✔ Test "the octet in a low surrogate escape is rejected" with 2 test cases passed after 0.006 seconds.
+✔ Test "an escape of the octet is rejected when a string is skipped" with 2 test cases passed after 0.006 seconds.
+✔ Test "the octet inside a string is refused as not UTF-8" with 2 test cases passed after 0.006 seconds.
+✔ Test "the octet in a unicode escape is rejected" with 2 test cases passed after 0.006 seconds.
+✔ Test "a literal broken by the octet is an unexpected token" with 2 test cases passed after 0.006 seconds.
+✔ Test "the octet where a digit must come ends a number as missing digits" with 2 test cases passed after 0.006 seconds.
+✔ Test "a skipped container that ends after the octet is unterminated" with 2 test cases passed after 0.007 seconds.
+✔ Test "structural tokens come out in order" passed after 0.006 seconds.
+✔ Test "an escape of the octet is rejected when a string is lexed" with 2 test cases passed after 0.007 seconds.
+✔ Test "invalid numbers are rejected" with 9 test cases passed after 0.007 seconds.
+✔ Test "invalid strings are rejected" with 5 test cases passed after 0.007 seconds.
+✔ Test "valid numbers are consumed" with 7 test cases passed after 0.007 seconds.
+✔ Test "the functions write a value nested past 512 where the encoder refuses it" passed after 0.021 seconds.
+✔ Test "partial or mis-cased literals are rejected" with 5 test cases passed after 0.007 seconds.
+✔ Test "nesting beyond the limit is rejected and at the limit is accepted" passed after 0.007 seconds.
+✔ Test "valid strings are consumed" with 4 test cases passed after 0.007 seconds.
+✔ Suite "IETF.RFC.8259 Tests" passed after 0.033 seconds.
+✔ Suite "Edge Case" passed after 0.033 seconds.
+✔ Suite "Non-ASCII Octet" passed after 0.009 seconds.
+✔ Suite Unit passed after 0.009 seconds.
+✔ Suite "Edge Case" passed after 0.009 seconds.
+✔ Suite Test passed after 0.033 seconds.
+✔ Suite Test passed after 0.018 seconds.
+✔ Suite "IETF.RFC.8259.Decode Tests" passed after 0.034 seconds.
+✔ Suite Tokens passed after 0.024 seconds.
+✔ Suite Pull passed after 0.026 seconds.
+✔ Suite "8259" passed after 0.033 seconds.
+✔ Suite RFC passed after 0.034 seconds.
+✔ Suite IETF passed after 0.034 seconds.
+✔ Test "past 512 levels pretty printing and sorting write the same layout" passed after 0.129 seconds.
+✔ Suite "Edge Case" passed after 0.140 seconds.
+✔ Suite Test passed after 0.141 seconds.
+✔ Suite "IETF.RFC.8259.Encode Tests" passed after 0.141 seconds.
+✔ Test run with 89 tests in 37 suites passed after 0.142 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite IETF started.
+◇ Suite IETF started.
+◇ Suite RFC started.
+◇ Suite RFC started.
+◇ Suite "8259" started.
+◇ Suite "8259" started.
+◇ Suite Value started.
+◇ Suite Value started.
+◇ Suite Apple started.
+◇ Suite "Foundation objects" started.
+◇ Suite "Foundation writing" started.
+◇ Suite Test started.
+◇ Suite "Foundation reading" started.
+◇ Test "a fragment is read" started.
+◇ Test "a text given is read as Foundation reads it" started.
+◇ Test "a number given is the one Foundation reads" started.
+◇ Test "a text where Foundation chooses gives no objects" started.
+◇ Test "a text in another encoding is read as Foundation reads it" started.
+◇ Test "octets that are no UTF-8 are no value" started.
+◇ Test "a container read straight from tokens is the one Foundation reads" started.
+◇ Test "a broken text in another encoding gives nothing" started.
+◇ Test "a text where Foundation chooses or refuses gives no container" started.
+◇ Test "numbers are written as Foundation writes them" started.
+◇ Test "names are sorted as Foundation sorts them" started.
+◇ Test "containers are laid out as Foundation lays them out" started.
+◇ Test "the objects read from the RFC 8259 examples are written back alike" started.
+◇ Test "the encodings Apple's reader takes are taken" started.
+◇ Test "nesting ends at the reader's limit" started.
+◇ Test "strings are escaped as Foundation escapes them" started.
+◇ Test "a refused text gives the error Apple's reader gives" started.
+◇ Test "a text is read as Apple's reader reads it" started.
+◇ Test case passing 1 argument text → "" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → " " to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → "{}" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → "[]" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → ""x"" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → "1" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument number → "0" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "-0" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "-0.0" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument text → "null" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument number → "1" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "1.0" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument text → "true" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument number → "1.5" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument text → "[true,false,null]" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument number → "0.1" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument text → "[1,]" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument number → "1.10" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument text → "{"a":1,}" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument number → "1e2" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument text → "[1 2]" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument number → "1e22" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument text → "[1]x" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument number → "1e23" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument text → "[1] 
+" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → "{"a":1,"a":2}" to "a text where Foundation chooses gives no objects" started.
+◇ Test case passing 1 argument number → "1E400" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument text → "[tru]" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument number → "-1e400" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument text → "{a:1}" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument number → "1e-400" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument text → "['a']" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument number → "5e-324" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument text → "{"é":1,"é":2}" to "a text where Foundation chooses gives no objects" started.
+◇ Test case passing 1 argument number → "2.2250738585072011e-308" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "1234567890123456" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument text → "//c
+[1]" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument number → "12345678901234567" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument text → "[12345678901234567]" to "a text where Foundation chooses gives no objects" started.
+◇ Test case passing 1 argument number → "0.12345678901234" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "0.123456789012345" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "9223372036854775807" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument text → "[1]◇ Test case passing 1 argument text → "﻿[1]" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument number → "01" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument text → "[1]" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument number → "+1" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "18446744073709551615" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument text → "["\ud800"]" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument number → ".5" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument text → "["\ud83d\ude00"]" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument number → "1." to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument text → "["\udc00\ud800"]" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument number → "1e" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument text → "["\u0000"]" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument number → "-" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument text → "["\x"]" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument number → "0x10" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "NaN" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument text → "["a	b"]" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → "[""]" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → "["\/"]" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → "["é́"]" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → "{"a":{"b":[1,{"c":"d"}]}}" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → "{"Image":{"Width":800,"Height":600,"Title":"View from 15th Floor","IDs":[116,943,234,38793]}}" to "a text in another encoding is read as Foundation reads it" started.
+◇ Test case passing 1 argument octets → [192, 128] to "octets that are no UTF-8 are no value" started.
+◇ Test case passing 1 argument octets → [237, 160, 128] to "octets that are no UTF-8 are no value" started.
+◇ Test case passing 1 argument octets → [255] to "octets that are no UTF-8 are no value" started.
+◇ Test case passing 1 argument text → "{}" to "a container read straight from tokens is the one Foundation reads" started.
+◇ Test case passing 1 argument text → "[{"precision":"zip","Latitude":37.7668,"City":"SAN FRANCISCO"}]" to "a text in another encoding is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → "["é€😀"]" to "a text in another encoding is read as Foundation reads it" started.
+✘ Test "a text in another encoding is read as Foundation reads it" recorded an issue with 1 argument text → "[{"precision":"zip","Latitude":37.7668,"City":"SAN FRANCISCO"}]" at IETF.RFC.8259.Value+Foundation Tests.swift:113:10: Caught error: Error Domain=NSCocoaErrorDomain Code=3840 "JSON text did not start with array or object and option to allow fragments not set. around line 1, column 0." UserInfo={NSDebugDescription=JSON text did not start with array or object and option to allow fragments not set. around line 1, column 0., NSJSONSerializationErrorIndex=0}
+✘ Test "a text in another encoding is read as Foundation reads it" recorded an issue with 1 argument text → "["é€😀"]" at IETF.RFC.8259.Value+Foundation Tests.swift:113:10: Caught error: Error Domain=NSCocoaErrorDomain Code=3840 "JSON text did not start with array or object and option to allow fragments not set. around line 1, column 0." UserInfo={NSDebugDescription=JSON text did not start with array or object and option to allow fragments not set. around line 1, column 0., NSJSONSerializationErrorIndex=0}
+◇ Test case passing 1 argument octets → [91, 0, 93] to "a broken text in another encoding gives nothing" started.
+◇ Test case passing 1 argument octets → [0, 91, 0] to "a broken text in another encoding gives nothing" started.
+◇ Test case passing 1 argument text → "[]" to "a container read straight from tokens is the one Foundation reads" started.
+◇ Test case passing 1 argument octets → [255, 254, 91, 0, 0, 216, 93, 0] to "a broken text in another encoding gives nothing" started.
+◇ Test case passing 1 argument text → "[[],{}]" to "a container read straight from tokens is the one Foundation reads" started.
+◇ Test case passing 1 argument octets → [0, 0, 0, 91, 0, 17, 0, 0] to "a broken text in another encoding gives nothing" started.
+◇ Test case passing 1 argument text → "[]" to "a text in another encoding is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → "[1,[2,[3,[]]],{}]" to "a container read straight from tokens is the one Foundation reads" started.
+✘ Test "a text in another encoding is read as Foundation reads it" recorded an issue with 1 argument text → "[]" at IETF.RFC.8259.Value+Foundation Tests.swift:113:10: Caught error: Error Domain=NSCocoaErrorDomain Code=3840 "JSON text did not start with array or object and option to allow fragments not set. around line 1, column 0." UserInfo={NSDebugDescription=JSON text did not start with array or object and option to allow fragments not set. around line 1, column 0., NSJSONSerializationErrorIndex=0}
+◇ Test case passing 1 argument octets → [0, 0, 0, 91, 0] to "a broken text in another encoding gives nothing" started.
+◇ Test case passing 1 argument text → "{"a":[{"b":1,"c":[true,null]}],"d":{}}" to "a container read straight from tokens is the one Foundation reads" started.
+◇ Test case passing 1 argument text → "["\n\u00e9\ud83d\ude00x"]" to "a container read straight from tokens is the one Foundation reads" started.
+◇ Test case passing 1 argument text → "{}" to "a text in another encoding is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → "{"\u0061":"é"}" to "a container read straight from tokens is the one Foundation reads" started.
+✘ Test "a text in another encoding is read as Foundation reads it" recorded an issue with 1 argument text → "{}" at IETF.RFC.8259.Value+Foundation Tests.swift:113:10: Caught error: Error Domain=NSCocoaErrorDomain Code=3840 "JSON text did not start with array or object and option to allow fragments not set. around line 1, column 0." UserInfo={NSDebugDescription=JSON text did not start with array or object and option to allow fragments not set. around line 1, column 0., NSJSONSerializationErrorIndex=0}
+◇ Test case passing 1 argument text → "" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "1" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → " [ 1 , "two" ] " to "a container read straight from tokens is the one Foundation reads" started.
+◇ Test case passing 1 argument text → ""x"" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "[1,]" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "{"a":1,}" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "[1 2]" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "[1]x" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "[1][1]" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "[}" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "{]" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "[" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "]" to "a text where Foundation chooses or refuses gives no container" started.
+✘ Test "a text in another encoding is read as Foundation reads it" recorded an issue with 1 argument text → "{"Image":{"Width":800,"Height":600,"Title":"View from 15th Floor","IDs":[116,943,234,38793]}}" at IETF.RFC.8259.Value+Foundation Tests.swift:113:10: Caught error: Error Domain=NSCocoaErrorDomain Code=3840 "JSON text did not start with array or object and option to allow fragments not set. around line 1, column 0." UserInfo={NSDebugDescription=JSON text did not start with array or object and option to allow fragments not set. around line 1, column 0., NSJSONSerializationErrorIndex=0}
+◇ Test case passing 1 argument text → "[[1]" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "{"a"}" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "{"a":}" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "{1:2}" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "[:]" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "[,1]" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "{"a":1,"a":2}" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "{"é":1,"é":2}" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "[12345678901234567]" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "[1e400]" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "["\ud800"]" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "["\udc00\ud800"]" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "﻿[1]" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "["a	b"]" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "[01]" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 2 arguments octets → [0, 91, 0, 93], start → "JSON text did not start" to "the encodings Apple's reader takes are taken" started.
+◇ Test case passing 2 arguments octets → [91, 0, 93, 0], start → "Invalid value around line 1, column 1." to "the encodings Apple's reader takes are taken" started.
+◇ Test case passing 2 arguments octets → [255, 254, 0, 0, 91, 0, 0, 0], start → "JSON text did not start" to "the encodings Apple's reader takes are taken" started.
+◇ Test case passing 2 arguments octets → [0, 0, 0, 91, 0, 0, 0, 93], start → "read []" to "the encodings Apple's reader takes are taken" started.
+◇ Test case passing 2 arguments octets → [0, 0, 254, 255, 0, 0, 0, 91, 0, 0, 0, 93], start → "read []" to "the encodings Apple's reader takes are taken" started.
+◇ Test case passing 2 arguments octets → [91, 0, 93, 0, 32, 0], start → "read []" to "the encodings Apple's reader takes are taken" started.
+◇ Test "a comma before the end is taken as Foundation takes it" started.
+◇ Test case passing 2 arguments octets → [239, 187, 191, 91, 120], start → "Invalid value around line 1, column 4." to "the encodings Apple's reader takes are taken" started.
+◇ Test "random texts are read as Foundation reads them" started.
+◇ Test "a number of 17 characters or more is the one Foundation reads" started.
+◇ Test "the examples of RFC 8259 are read as Foundation reads them" started.
+◇ Test "a name given twice keeps what Foundation keeps" started.
+◇ Test "random numbers are the ones Foundation reads" started.
+◇ Test "a refused text gives Foundation's error" started.
+◇ Test "nesting ends where Foundation's ends" started.
+◇ Test case passing 2 arguments text → "[1,]", object → "read [integer 1]" to "a text is read as Apple's reader reads it" started.
+◇ Test case passing 2 arguments text → "{"a":1,}", object → "read {a:integer 1}" to "a text is read as Apple's reader reads it" started.
+◇ Test case passing 2 arguments text → "[01]", error → "Number with leading zero around line 1, column 2." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "{"a":1,"a":2}", object → "read {a:integer 1}" to "a text is read as Apple's reader reads it" started.
+◇ Test case passing 2 arguments text → "[18446744073709551615]", object → "read [integer 18446744073709551615]" to "a text is read as Apple's reader reads it" started.
+◇ Test case passing 2 arguments text → "[18446744073709551616]", object → "read [decimal 18446744073709551616]" to "a text is read as Apple's reader reads it" started.
+◇ Test case passing 2 arguments text → "[-]", error → "Number with minus sign but no digits around line 1, column 2." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "[0.12345678901234567]", object → "read [double 0.12345678901234566]" to "a text is read as Apple's reader reads it" started.
+◇ Test case passing 2 arguments text → "[12345678901234567.5]", object → "read [decimal 12345678901234567.5]" to "a text is read as Apple's reader reads it" started.
+◇ Test case passing 2 arguments text → "[-0.0]", object → "read [double -0.0]" to "a text is read as Apple's reader reads it" started.
+◇ Test case passing 2 arguments text → "[1.]", error → "Number with decimal point but no additional digits around line 1, column 3." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "[1e]", error → "Number with 'e' but no additional digits around line 1, column 3." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "[1e", error → "Number with exponent followed by EoF around line 1, column 2." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "[1e+]", error → "Number with '+' or '-' but no additional digits around line 1, column 4." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "[1a]", error → "Badly formed array around line 1, column 2." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "{"a":1 2}", error → "Badly formed object around line 1, column 7." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "[1,,]", error → "Invalid value around line 1, column 3." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "{"a":1,,}", error → "No string key for value in object around line 1, column 7." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "{"a" 1}", error → "No value for key in object around line 1, column 5." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "[", error → "Unexpected end of file during JSON parse. around line 1, column 0." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "[1,", error → "Unexpected end of file during JSON parse. around line 1, column 2." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "[1, ", error → "Unexpected end of file around line 1, column 4." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "[[]", error → "Unexpected end of file around line 1, column 3." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "[tr", error → "Unexpected end of file during JSON parse. around line 1, column 1." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "[nul]", error → "Something looked like a 'null' but wasn't around line 1, column 1." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "[]x", error → "Garbage at end around line 1, column 2." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "
+
+", error → "JSON text did not have any content around line 3, column 0." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "[1 x]", error → "Badly formed array around line 3, column 1." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "[
+ x]", error → "Invalid value around line 2, column 1." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "["a", error → "Unterminated string around line 1, column 1." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "["\u12"]", error → "Unterminated string around line 1, column 1." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "["\u12xz"]", error → "Invalid hex digit in unicode escape sequence around line 1, column 6." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "["\udc00"]", error → "Unable to convert hex escape sequence (no high character) to UTF8-encoded character. around line 1, column 2." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "["\ud800\u0041"]", error → "Invalid surrogate pair in unicode escape sequence around line 1, column 2." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "["é
+", error → "Unescaped control character around line 1, column 4." to "a refused text gives the error Apple's reader gives" started.
+✔ Test "a fragment is read" passed after 0.045 seconds.
+◇ Test case passing 2 arguments text → "[1E400]", error → "Number wound up as NaN around line 1, column 1." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "1", error → "JSON text did not start with array or object and option to allow fragments not set. around line 1, column 0." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "", error → "Unable to parse empty data." to "a refused text gives the error Apple's reader gives" started.
+✔ Test "a text given is read as Foundation reads it" with 31 test cases passed after 0.046 seconds.
+✔ Test "a number given is the one Foundation reads" with 30 test cases passed after 0.046 seconds.
+✔ Test "a text where Foundation chooses gives no objects" with 3 test cases passed after 0.047 seconds.
+✔ Test "octets that are no UTF-8 are no value" with 3 test cases passed after 0.046 seconds.
+✔ Test "a container read straight from tokens is the one Foundation reads" with 8 test cases passed after 0.046 seconds.
+✘ Test "a text in another encoding is read as Foundation reads it" with 5 test cases failed after 0.047 seconds with 5 issues.
+✔ Test "a broken text in another encoding gives nothing" with 5 test cases passed after 0.046 seconds.
+✔ Test "a text where Foundation chooses or refuses gives no container" with 27 test cases passed after 0.047 seconds.
+✔ Test "containers are laid out as Foundation lays them out" passed after 0.047 seconds.
+✔ Test "the objects read from the RFC 8259 examples are written back alike" passed after 0.047 seconds.
+✔ Test "the encodings Apple's reader takes are taken" with 7 test cases passed after 0.047 seconds.
+✔ Test "nesting ends at the reader's limit" passed after 0.047 seconds.
+✔ Test "strings are escaped as Foundation escapes them" passed after 0.047 seconds.
+◇ Test case passing 1 argument text → "[1,]" to "a comma before the end is taken as Foundation takes it" started.
+◇ Test case passing 1 argument text → "{"a":1,}" to "a comma before the end is taken as Foundation takes it" started.
+◇ Test case passing 1 argument text → "[[],]" to "a comma before the end is taken as Foundation takes it" started.
+◇ Test case passing 1 argument text → "[1,,]" to "a comma before the end is taken as Foundation takes it" started.
+◇ Test case passing 1 argument text → "[,]" to "a comma before the end is taken as Foundation takes it" started.
+◇ Test case passing 1 argument text → "{,}" to "a comma before the end is taken as Foundation takes it" started.
+◇ Test case passing 1 argument text → "{"a":1,,}" to "a comma before the end is taken as Foundation takes it" started.
+◇ Test case passing 1 argument text → "[1, ]" to "a comma before the end is taken as Foundation takes it" started.
+◇ Test case passing 1 argument number → "12345678901234567" to "a number of 17 characters or more is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "-9223372036854775808" to "a number of 17 characters or more is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "-9223372036854775809" to "a number of 17 characters or more is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "18446744073709551615" to "a number of 17 characters or more is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "18446744073709551616" to "a number of 17 characters or more is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "3.141592653589793238462643383279" to "a number of 17 characters or more is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "1.0000000000000000000000001e127" to "a number of 17 characters or more is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "1.0000000000000000000000001e128" to "a number of 17 characters or more is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "1.0000000000000000000000001E5" to "a number of 17 characters or more is the one Foundation reads" started.
+◇ Test caserror: Process '/Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper --test-bundle-path /Users/runner/work/_temp/w/src/ietf-rfc-8259/.build/out/Products/Debug/IETF RFC 8259 Foundation Integration Tests.xctest/Contents/MacOS/IETF RFC 8259 Foundation Integration Tests --enable-all-traits /Users/runner/work/_temp/w/src/ietf-rfc-8259/.build/out/Products/Debug/IETF RFC 8259 Foundation Integration Tests.xctest/Contents/MacOS/IETF RFC 8259 Foundation Integration Tests --testing-library swift-testing' exited with unexpected signal code 10
+e passing 1 argument number → "123456789012345678E2" to "a number of 17 characters or more is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "-0.00000000000000000000000000000000000000000000000001" to "a number of 17 characters or more is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "1E400" to "a number of 17 characters or more is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "1.7976931348623159e308" to "a number of 17 characters or more is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000" to "a number of 17 characters or more is the one Foundation reads" started.
+◇ Test case passing 1 argument text → "{"Image":{"Width":800,"Height":600,"Title":"View from 15th Floor","Thumbnail":{"Url":"http://www.example.com/image/481989943","Height":125,"Width":100},"Animated":false,"IDs":[116,943,234,38793]}}" to "the examples of RFC 8259 are read as Foundation reads them" started.
+◇ Test case passing 1 argument text → "[{"precision":"zip","Latitude":37.7668,"Longitude":-122.3959,"Address":"","City":"SAN FRANCISCO","State":"CA","Zip":"94107","Country":"US"},{"precision":"zip","Latitude":37.371991,"Longitude":-122.026020,"Address":"","City":"SUNNYVALE","State":"CA","Zip":"94085","Country":"US"}]" to "the examples of RFC 8259 are read as Foundation reads them" started.
+Note: Some test targets reported failures:
+  - IETF RFC 8259 Foundation Integration Tests (Swift Testing)
