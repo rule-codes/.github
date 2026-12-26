@@ -14,64 +14,196 @@ permissions:
 
 jobs:
   # A result kept on Windows is read on ubuntu, where every sweep looks.
-  keep:
-    name: Keep (${{ matrix.os }}, ${{ matrix.rule }})
-    strategy:
-      matrix:
-        os: [ubuntu-latest, windows-2022]
-        rule: [one, unmeasured, census, reason, unversioned]
-    runs-on: ${{ matrix.os }}
+  windows:
+    name: Keep on Windows
+    runs-on: windows-2022
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      # Only the result of the rule `one` is good; each other one has the fault its rule names.
-      - name: Keep a result
+      - name: Keep a good result
         uses: ./.github/actions/control
         with:
           keep: true
-          facts: |
-            test=${{ github.run_id }}-${{ github.run_attempt }}
-            os=${{ matrix.os }}
-          machine: ${{ matrix.rule == 'unversioned' && 'made up ' || 'made up 1' }}
+          facts: ${{ github.run_id }}-${{ github.run_attempt }}-windows=made up
+          machine: "made up 1"
           compiler: made up
-          rule: ${{ matrix.rule }}
+          rule: "one"
           workflow: .github/workflows/control.yml
-          reason: ${{ matrix.rule == 'reason' && 'the package passed' || '' }}
           judged: " validate "
-          unmeasured: ${{ matrix.rule == 'unmeasured' && ' validate ' || ' ' }}
-          census: ${{ matrix.rule == 'census' && 'settings unmeasured;' || 'settings measured;' }}
+          unmeasured: " "
+          census: "settings measured;"
 
-  look:
-    name: Look (${{ matrix.os }}, ${{ matrix.rule }}, ${{ matrix.hours }} hours)
-    needs: keep
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, windows-2022]
-        rule: [one, two, unmeasured, census, reason, unversioned, ""]
-        hours: [24]
-        include:
-          - { os: ubuntu-latest, rule: one, hours: 0 }
+  control:
+    name: Keep and look
+    needs: windows
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Look for the result
-        id: shared
+      - name: Keep a good result
         uses: ./.github/actions/control
         with:
-          facts: |
-            test=${{ github.run_id }}-${{ github.run_attempt }}
-            os=${{ matrix.os }}
-          machine: ${{ matrix.rule == 'unversioned' && 'made up ' || 'made up 1' }}
+          keep: true
+          facts: ${{ github.run_id }}-${{ github.run_attempt }}-ubuntu=made up
+          machine: "made up 1"
           compiler: made up
-          rule: ${{ matrix.rule }}
+          rule: "one"
           workflow: .github/workflows/control.yml
-          hours: ${{ matrix.hours }}
-      - name: Only the good result of the same rule is found
+          judged: " validate "
+          unmeasured: " "
+          census: "settings measured;"
+      - name: Keep a result in which a check did not fail as it must
+        uses: ./.github/actions/control
+        with:
+          keep: true
+          facts: ${{ github.run_id }}-${{ github.run_attempt }}-ubuntu=made up
+          machine: "made up 1"
+          compiler: made up
+          rule: "unmeasured"
+          workflow: .github/workflows/control.yml
+          judged: " validate "
+          unmeasured: " validate "
+          census: "settings measured;"
+      - name: Keep a result in which census did not measure
+        uses: ./.github/actions/control
+        with:
+          keep: true
+          facts: ${{ github.run_id }}-${{ github.run_attempt }}-ubuntu=made up
+          machine: "made up 1"
+          compiler: made up
+          rule: "census"
+          workflow: .github/workflows/control.yml
+          judged: " validate "
+          unmeasured: " "
+          census: "settings unmeasured;"
+      - name: Keep a result with a reason
+        uses: ./.github/actions/control
+        with:
+          keep: true
+          facts: ${{ github.run_id }}-${{ github.run_attempt }}-ubuntu=made up
+          machine: "made up 1"
+          compiler: made up
+          rule: "reason"
+          workflow: .github/workflows/control.yml
+          judged: " validate "
+          reason: "the package passed"
+          unmeasured: " "
+          census: "settings measured;"
+      - name: Keep a result of a runner that states no version
+        uses: ./.github/actions/control
+        with:
+          keep: true
+          facts: ${{ github.run_id }}-${{ github.run_attempt }}-ubuntu=made up
+          machine: "made up "
+          compiler: made up
+          rule: "one"
+          workflow: .github/workflows/control.yml
+          judged: " validate "
+          unmeasured: " "
+          census: "settings measured;"
+      - name: The same inputs
+        id: good
+        uses: ./.github/actions/control
+        with:
+          facts: ${{ github.run_id }}-${{ github.run_attempt }}-ubuntu=made up
+          machine: "made up 1"
+          compiler: made up
+          rule: "one"
+          workflow: .github/workflows/control.yml
+      - name: The same inputs, kept on Windows
+        id: windows
+        uses: ./.github/actions/control
+        with:
+          facts: ${{ github.run_id }}-${{ github.run_attempt }}-windows=made up
+          machine: "made up 1"
+          compiler: made up
+          rule: "one"
+          workflow: .github/workflows/control.yml
+      - name: Another commit of rule
+        id: other
+        uses: ./.github/actions/control
+        with:
+          facts: ${{ github.run_id }}-${{ github.run_attempt }}-ubuntu=made up
+          machine: "made up 1"
+          compiler: made up
+          rule: "two"
+          workflow: .github/workflows/control.yml
+      - name: A check that did not fail as it must
+        id: unmeasured
+        uses: ./.github/actions/control
+        with:
+          facts: ${{ github.run_id }}-${{ github.run_attempt }}-ubuntu=made up
+          machine: "made up 1"
+          compiler: made up
+          rule: "unmeasured"
+          workflow: .github/workflows/control.yml
+      - name: A census that did not measure
+        id: census
+        uses: ./.github/actions/control
+        with:
+          facts: ${{ github.run_id }}-${{ github.run_attempt }}-ubuntu=made up
+          machine: "made up 1"
+          compiler: made up
+          rule: "census"
+          workflow: .github/workflows/control.yml
+      - name: A package that passed
+        id: reason
+        uses: ./.github/actions/control
+        with:
+          facts: ${{ github.run_id }}-${{ github.run_attempt }}-ubuntu=made up
+          machine: "made up 1"
+          compiler: made up
+          rule: "reason"
+          workflow: .github/workflows/control.yml
+      - name: A result that is too old
+        id: old
+        uses: ./.github/actions/control
+        with:
+          facts: ${{ github.run_id }}-${{ github.run_attempt }}-ubuntu=made up
+          machine: "made up 1"
+          compiler: made up
+          rule: "one"
+          workflow: .github/workflows/control.yml
+          hours: "0"
+      - name: No commit of rule
+        id: empty
+        uses: ./.github/actions/control
+        with:
+          facts: ${{ github.run_id }}-${{ github.run_attempt }}-ubuntu=made up
+          machine: "made up 1"
+          compiler: made up
+          rule: ""
+          workflow: .github/workflows/control.yml
+      - name: A runner that states no version
+        id: unversioned
+        uses: ./.github/actions/control
+        with:
+          facts: ${{ github.run_id }}-${{ github.run_attempt }}-ubuntu=made up
+          machine: "made up "
+          compiler: made up
+          rule: "one"
+          workflow: .github/workflows/control.yml
+      - name: Only the good result of the same inputs is found
         env:
-          FOUND: ${{ steps.shared.outputs.found }}/${{ steps.shared.outputs.judged }}/${{ steps.shared.outputs.census }}
-          WANTED: ${{ matrix.rule == 'one' && matrix.hours == 24 && 'true/ validate /settings measured;' || '//' }}
+          GOOD: ${{ steps.good.outputs.found }}/${{ steps.good.outputs.judged }}/${{ steps.good.outputs.census }}
+          WINDOWS: ${{ steps.windows.outputs.found }}/${{ steps.windows.outputs.judged }}/${{ steps.windows.outputs.census }}
+          OTHER: ${{ steps.other.outputs.found }}/${{ steps.other.outputs.judged }}/${{ steps.other.outputs.census }}
+          UNMEASURED: ${{ steps.unmeasured.outputs.found }}/${{ steps.unmeasured.outputs.judged }}/${{ steps.unmeasured.outputs.census }}
+          CENSUS: ${{ steps.census.outputs.found }}/${{ steps.census.outputs.judged }}/${{ steps.census.outputs.census }}
+          REASON: ${{ steps.reason.outputs.found }}/${{ steps.reason.outputs.judged }}/${{ steps.reason.outputs.census }}
+          OLD: ${{ steps.old.outputs.found }}/${{ steps.old.outputs.judged }}/${{ steps.old.outputs.census }}
+          EMPTY: ${{ steps.empty.outputs.found }}/${{ steps.empty.outputs.judged }}/${{ steps.empty.outputs.census }}
+          UNVERSIONED: ${{ steps.unversioned.outputs.found }}/${{ steps.unversioned.outputs.judged }}/${{ steps.unversioned.outputs.census }}
         run: |
-          echo "found $FOUND, wanted $WANTED"
-          [ "$FOUND" = "$WANTED" ]
+          status=0
+          want() { echo "$1: found '$2', wanted '$3'"; [ "$2" = "$3" ] || status=1; }
+          want good "$GOOD" "true/ validate /settings measured;"
+          want windows "$WINDOWS" "true/ validate /settings measured;"
+          want other "$OTHER" "//"
+          want unmeasured "$UNMEASURED" "//"
+          want census "$CENSUS" "//"
+          want reason "$REASON" "//"
+          want old "$OLD" "//"
+          want empty "$EMPTY" "//"
+          want unversioned "$UNVERSIONED" "//"
+          exit "$status"
