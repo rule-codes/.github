@@ -1,0 +1,44 @@
+===== SUMMARY (pkg rule-codes/ietf-rfc-8259@job-8683, exit 1) =====
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.003) seconds
+rule-codes/ietf-rfc-8259 69bc81f
+✔ Test run with 3 tests in 1 suite passed after 2.809 seconds.
+✔ Test run with 89 tests in 37 suites passed after 0.152 seconds.
+✘ Test "part cache" failed after 10.245 seconds with 1 issue.
+✘ Test "part cache" recorded an issue at Probe Tests.swift:506:21: Issue recorded
+✘ Test "part heads" failed after 15.019 seconds with 1 issue.
+✘ Test "part heads" recorded an issue at Probe Tests.swift:506:21: Issue recorded
+✘ Test "part marked" failed after 10.141 seconds with 1 issue.
+✘ Test "part marked" recorded an issue at Probe Tests.swift:506:21: Issue recorded
+✘ Test "part texts" failed after 27.596 seconds with 1 issue.
+✘ Test "part texts" recorded an issue at Probe Tests.swift:506:21: Issue recorded
+✘ Test "part wide" failed after 46.806 seconds with 1 issue.
+✘ Test "part wide" recorded an issue at Probe Tests.swift:506:21: Issue recorded
+✘ Test run with 46 tests in 14 suites failed after 47.454 seconds with 5 issues.
+----- failed expectations -----
+✘ Test "part marked" recorded an issue at Probe Tests.swift:506:21: Issue recorded
+↳ The probe is red on purpose
+✔ Test "containers are laid out as Foundation lays them out" passed after 8.054 seconds.
+✔ Test "strings are escaped as Foundation escapes them" passed after 8.173 seconds.
+✔ Test "the objects read from the RFC 8259 examples are written back alike" passed after 8.207 seconds.
+✘ Test "part cache" recorded an issue at Probe Tests.swift:506:21: Issue recorded
+↳ The probe is red on purpose
+✔ Test "the encodings Apple's reader takes are taken" with 9 test cases passed after 9.746 seconds.
+✔ Test "an escape that is refused goes before an octet that is no UTF-8" passed after 9.778 seconds.
+✔ Test "the container that would be number 514 is refused" with 3 test cases passed after 9.823 seconds.
+✘ Test "part heads" recorded an issue at Probe Tests.swift:506:21: Issue recorded
+↳ The probe is red on purpose
+✘ Test "part heads" failed after 15.019 seconds with 1 issue.
+✔ Test "random texts are read as Foundation reads them" passed after 22.308 seconds.
+✔ Suite "Foundation reading" passed after 22.643 seconds.
+✘ Test "part texts" recorded an issue at Probe Tests.swift:506:21: Issue recorded
+↳ The probe is red on purpose
+✘ Test "part texts" failed after 27.596 seconds with 1 issue.
+W big true whole | E Unable to convert data to a string using the detected encoding. The 
+W big true to 0 | E Invalid value around line 1, column 0. 0
+✘ Test "part wide" recorded an issue at Probe Tests.swift:506:21: Issue recorded
+↳ The probe is red on purpose
+✘ Test "part wide" failed after 46.806 seconds with 1 issue.
+✘ Suite Probe failed after 47.171 seconds with 5 issues.
+✘ Test run with 46 tests in 14 suites failed after 47.454 seconds with 5 issues.
+----- error lines -----

@@ -1,0 +1,399 @@
+◇ Test case passing 1 argument text → "1" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → ""x"" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "[1,]" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "{"a":1,}" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "[1 2]" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "[1]x" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "[1][1]" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "[}" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "{]" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "[" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "]" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "[[1]" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "{"a"}" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "{"a":}" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "{1:2}" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "[:]" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "[,1]" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "{"a":1,"a":2}" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "{"é":1,"é":2}" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "[12345678901234567]" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "[1e400]" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "["\ud800"]" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "["\udc00\ud800"]" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "﻿[1]" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "["a	b"]" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument text → "[01]" to "a text where Foundation chooses or refuses gives no container" started.
+◇ Test case passing 1 argument number → "0" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "-0" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "-0.0" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "1" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "1.0" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "1.5" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "0.1" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "1.10" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "1e2" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "1e22" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "1e23" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "1E400" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "-1e400" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "1e-400" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "5e-324" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "2.2250738585072011e-308" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "1234567890123456" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "12345678901234567" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "0.12345678901234" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "0.123456789012345" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "9223372036854775807" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "18446744073709551615" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "01" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "+1" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument number → ".5" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "1." to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "1e" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "-" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "0x10" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument number → "NaN" to "a number given is the one Foundation reads" started.
+◇ Test case passing 1 argument octets → [0, 91, 0] to "a broken text in another encoding gives nothing" started.
+◇ Test case passing 1 argument octets → [91, 0, 93] to "a broken text in another encoding gives nothing" started.
+◇ Test case passing 1 argument octets → [255, 254, 91, 0, 0, 216, 93, 0] to "a broken text in another encoding gives nothing" started.
+◇ Test case passing 1 argument octets → [0, 0, 0, 91, 0, 17, 0, 0] to "a broken text in another encoding gives nothing" started.
+◇ Test case passing 1 argument octets → [0, 0, 0, 91, 0] to "a broken text in another encoding gives nothing" started.
+◇ Test case passing 1 argument text → "{}" to "a container read straight from tokens is the one Foundation reads" started.
+◇ Test case passing 1 argument text → "" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → " " to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → "{}" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → "[]" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → ""x"" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → "1" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → "null" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → "true" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → "[true,false,null]" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → "[1,]" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → "{"a":1,}" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → "[1 2]" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → "[1]x" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → "[1] 
+" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → "[tru]" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → "{a:1}" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → "['a']" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → "//c
+[1]" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → "[1]◇ Test case passing 1 argument text → "﻿[1]" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → "[1]" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → "["\ud800"]" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → "["\ud83d\ude00"]" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → "["\udc00\ud800"]" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → "["\u0000"]" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → "["\x"]" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → "["\/"]" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → "["a	b"]" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → "[""]" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → "["é́"]" to "a text given is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → "{"a":{"b":[1,{"c":"d"}]}}" to "a text given is read as Foundation reads it" started.
+◇ Test "a text in another encoding is read as Foundation reads it" started.
+◇ Test case passing 2 arguments text → "[01]", error → "Number with leading zero around line 1, column 2." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "[-]", error → "Number with minus sign but no digits around line 1, column 2." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "[1.]", error → "Number with decimal point but no additional digits around line 1, column 3." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "[1e]", error → "Number with 'e' but no additional digits around line 1, column 3." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "[1e", error → "Number with exponent followed by EoF around line 1, column 2." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "[1e+]", error → "Number with '+' or '-' but no additional digits around line 1, column 4." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "[1a]", error → "Badly formed array around line 1, column 2." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "{"a":1 2}", error → "Badly formed object around line 1, column 7." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "[1,,]", error → "Invalid value around line 1, column 3." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "{"a":1,,}", error → "No string key for value in object around line 1, column 7." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "{"a" 1}", error → "No value for key in object around line 1, column 5." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "[", error → "Unexpected end of file during JSON parse. around line 1, column 0." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments octets → [0, 91, 0, 93], start → "JSON text did not start" to "the encodings Apple's reader takes are taken" started.
+◇ Test case passing 2 arguments text → "[1,", error → "Unexpected end of file during JSON parse. around line 1, column 2." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "[1, ", error → "Unexpected end of file around line 1, column 4." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments octets → [91, 0, 93, 0], start → "Invalid value around line 1, column 1." to "the encodings Apple's reader takes are taken" started.
+◇ Test case passing 2 arguments text → "[[]", error → "Unexpected end of file around line 1, column 3." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "[tr", error → "Unexpected end of file during JSON parse. around line 1, column 1." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments octets → [255, 254, 0, 0, 91, 0, 0, 0], start → "JSON text did not start" to "the encodings Apple's reader takes are taken" started.
+◇ Test case passing 2 arguments text → "[nul]", error → "Something looked like a 'null' but wasn't around line 1, column 1." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "[]x", error → "Garbage at end around line 1, column 2." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "
+
+", error → "JSON text did not have any content around line 3, column 0." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments octets → [0, 0, 0, 91, 0, 0, 0, 93], start → "read []" to "the encodings Apple's reader takes are taken" started.
+◇ Test case passing 2 arguments text → "[1 x]", error → "Badly formed array around line 3, column 1." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "[
+ x]", error → "Invalid value around line 2, column 1." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "{"", error → "Unexpected end of file during string parse around line 1, column 1." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments octets → [0, 0, 254, 255, 0, 0, 0, 91, 0, 0, 0, 93], start → "read []" to "the encodings Apple's reader takes are taken" started.
+◇ Test case passing 2 arguments text → "["a", error → "Unterminated string around line 1, column 1." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "["\u12"]", error → "Unterminated string around line 1, column 1." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "["\u12xz"]", error → "Invalid hex digit in unicode escape sequence around line 1, column 6." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "["\udc00"]", error → "Unable to convert hex escape sequence (no high character) to UTF8-encoded character. around line 1, column 2." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments octets → [91, 0, 93, 0, 32, 0], start → "read []" to "the encodings Apple's reader takes are taken" started.
+◇ Test case passing 2 arguments text → "["\ud800\u0041"]", error → "Invalid surrogate pair in unicode escape sequence around line 1, column 2." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "["é
+", error → "Unescaped control character around line 1, column 4." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "[1E400]", error → "Number wound up as NaN around line 1, column 1." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments text → "1", error → "JSON text did not start with array or object and option to allow fragments not set. around line 1, column 0." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments octets → [239, 187, 191, 91, 120], start → "Invalid value around line 1, column 4." to "the encodings Apple's reader takes are taken" started.
+◇ Test case passing 2 arguments text → "", error → "Unable to parse empty data." to "a refused text gives the error Apple's reader gives" started.
+◇ Test case passing 2 arguments octets → [0, 91, 0, 0, 93, 0], start → "JSON text did not start" to "the encodings Apple's reader takes are taken" started.
+◇ Test case passing 2 arguments octets → [254, 255, 0, 255, 0, 97], start → "Unable to convert data to a string using" to "the encodings Apple's reader takes are taken" started.
+◇ Test case passing 3 arguments open → "[", last → "[", column → 513 to "the container that would be number 514 is refused" started.
+◇ Test case passing 3 arguments open → "{"a":", last → "[", column → 2565 to "the container that would be number 514 is refused" started.
+◇ Test case passing 1 argument text → "[]" to "a container read straight from tokens is the one Foundation reads" started.
+◇ Test case passing 3 arguments open → "{"a":", last → "{", column → 2565 to "the container that would be number 514 is refused" started.
+◇ Test case passing 1 argument text → "[[],{}]" to "a container read straight from tokens is the one Foundation reads" started.
+◇ Test case passing 1 argument text → "[1,[2,[3,[]]],{}]" to "a container read straight from tokens is the one Foundation reads" started.
+◇ Test case passing 2 arguments octets → [169], expected → "read [�]" to "a lone octet A9 is read as a replacement character" started.
+◇ Test case passing 1 argument text → "{"a":[{"b":1,"c":[true,null]}],"d":{}}" to "a container read straight from tokens is the one Foundation reads" started.
+◇ Test case passing 2 arguments value → "1", spaced → "" to "no value is read in container 513" started.
+◇ Test case passing 1 argument text → "["\n\u00e9\ud83d\ude00x"]" to "a container read straight from tokens is the one Foundation reads" started.
+◇ Test case passing 2 arguments value → "x", spaced → "" to "no value is read in container 513" started.
+◇ Test case passing 2 arguments octets → [97, 169, 195, 169], expected → "read [a�é]" to "a lone octet A9 is read as a replacement character" started.
+◇ Test case passing 2 arguments value → " ", spaced → "1" to "no value is read in container 513" started.
+◇ Test case passing 1 argument text → "{"\u0061":"é"}" to "a container read straight from tokens is the one Foundation reads" started.
+◇ Test case passing 2 arguments value → """, spaced → "" to "no value is read in container 513" started.
+◇ Test case passing 2 arguments text → "["\ud83dude00"]", start → "Unexpected end of file during string parse" to "a missing low surrogate is named by what is left" started.
+◇ Test case passing 2 arguments octets → [169, 128], expected → "Unable to convert data to string around line 1, column 1." to "a lone octet A9 is read as a replacement character" started.
+◇ Test case passing 2 arguments octets → [226, 169], expected → "Unable to convert data to string around line 1, column 1." to "a lone octet A9 is read as a replacement character" started.
+◇ Test case passing 2 arguments text → "["\ud83dude007"]", start → "Missing low code point in surrogate pair around line 1, column 2." to "a missing low surrogate is named by what is left" started.
+◇ Test case passing 2 arguments octets → [240, 144, 169], expected → "Unable to convert data to string around line 1, column 1." to "a lone octet A9 is read as a replacement character" started.
+◇ Test case passing 2 arguments text → "["\ud833d\ude00"]", start → "Missing low code point in surrogate pair around line 1, column 2." to "a missing low surrogate is named by what is left" started.
+◇ Test case passing 2 arguments text → "[1,]", object → "read [integer 1]" to "a text is read as Apple's reader reads it" started.
+◇ Test case passing 2 arguments text → "{"a":1,}", object → "read {a:integer 1}" to "a text is read as Apple's reader reads it" started.
+◇ Test case passing 2 arguments text → "{"a":1,"a":2}", object → "read {a:integer 1}" to "a text is read as Apple's reader reads it" started.
+◇ Test case passing 2 arguments text → "[18446744073709551615]", object → "read [integer 18446744073709551615]" to "a text is read as Apple's reader reads it" started.
+◇ Test case passing 2 arguments text → "[18446744073709551616]", object → "read [decimal 18446744073709551616]" to "a text is read as Apple's reader reads it" started.
+◇ Test case passing 2 arguments text → "[0.12345678901234567]", object → "read [double 0.12345678901234566]" to "a text is read as Apple's reader reads it" started.
+◇ Test case passing 2 arguments text → "[12345678901234567.5]", object → "read [decimal 12345678901234567.5]" to "a text is read as Apple's reader reads it" started.
+◇ Test case passing 2 arguments text → "[-0.0]", object → "read [double -0.0]" to "a text is read as Apple's reader reads it" started.
+◇ Test case passing 2 arguments text → "{"\u":-6}
+", expected → "Unescaped control character around line 1, column 9." to "the end of a string is sought past the four digits of an escape" started.
+◇ Test case passing 2 arguments text → "["\u00◇ Test case passing 2 arguments text → "["\u [ "\u", expected → "Unterminated string around line 1, column 1." to "the end of a string is sought past the four digits of an escape" started.
+◇ Test case passing 1 argument text → " [ 1 , "two" ] " to "a container read straight from tokens is the one Foundation reads" started.
+◇ Test case passing 2 arguments text → "[1e0005]", expected → "read [double 100000.0]" to "an exponent has at most four characters" started.
+◇ Test case passing 2 arguments text → "["\
+]
+x"]", expected → "Unescaped control character around line 1, column 5." to "the end of a string is sought past the four digits of an escape" started.
+◇ Test case passing 2 arguments text → "[1e00005]", expected → "Number wound up as NaN around line 1, column 1." to "an exponent has at most four characters" started.
+◇ Test case passing 2 arguments text → "[1e-0005]", expected → "Number wound up as NaN around line 1, column 1." to "an exponent has at most four characters" started.
+◇ Test case passing 2 arguments text → "[1e-999]", expected → "read [double 0.0]" to "an exponent has at most four characters" started.
+◇ Test case passing 2 arguments text → " 
+{"\u0:
+255	0e9":1}", expected → "Unescaped control character around line 2, column 11." to "the end of a string is sought past the four digits of an escape" started.
+◇ Test case passing 2 arguments text → "[0e10091]", expected → "Number wound up as NaN around line 1, column 1." to "an exponent has at most four characters" started.
+◇ Test case passing 2 arguments text → "[1e-4030x", expected → "Number wound up as NaN around line 1, column 1." to "an exponent has at most four characters" started.
+MARK DIFFERS [254, 255, 0, 255] 32 big | E Unable to convert data to a string using the detected encoding. The data may be corrupt. | []
+MARK [0, 0, 254, 255] 32 big | [] | []
+MARK DIFFERS [254, 255, 0, 255] 32 little | [] | E Unable to convert data to a string using the detected encoding. The data may be corrupt.
+MARK [0, 0, 254, 255] 32 little | E Unable to convert data to a string using the detected encoding. The data may be corrupt. | E Unable to convert data to a string using the detected encoding. The data may be corrupt.
+MARK DIFFERS [254, 255, 0, 255] 32 big one | E Unable to convert data to a string using the detected encoding. The data may be corrupt. | Nq 1
+MARK [0, 0, 254, 255] 32 big one | Nq 1 | Nq 1
+MARK DIFFERS [254, 255, 0, 255] 32 little one | Nq 1 | E Unable to convert data to a string using the detected encoding. The data may be corrupt.
+MARK [0, 0, 254, 255] 32 little one | E Unable to convert data to a string using the detected encoding. The data may be corrupt. | E Unable to convert data to a string using the detected encoding. The data may be corrupt.
+MARK DIFFERS [254, 255, 0, 255] 32 big rest | E Unable to convert data to a string using the detected encoding. The data may be corrupt. | []
+MARK [0, 0, 254, 255] 32 big rest | [] | []
+MARK [254, 255, 0, 255] 16 big | E Unable to convert data to a string using the detected encoding. The data may be corrupt. | E Unable to convert data to a string using the detected encoding. The data may be corrupt.
+MARK [0, 0, 254, 255] 16 big | E Unable to convert data to a string using the detected encoding. The data may be corrupt. | E Unable to convert data to a string using the detected encoding. The data may be corrupt.
+MARK [254, 255, 0, 255] 16 little | E Unable to convert data to a string using the detected encoding. The data may be corrupt. | E Unable to convert data to a string using the detected encoding. The data may be corrupt.
+MARK [0, 0, 254, 255] 16 little | E Unable to convert data to a string using the detected encoding. The data may be corrupt. | E Unable to convert data to a string using the detected encoding. The data may be corrupt.
+MARK [254, 255, 0, 255] 8 | E Unable to convert data to a string using the detected encoding. The data may be corrupt. | E Unable to convert data to a string using the detected encoding. The data may be corrupt.
+MARK [0, 0, 254, 255] 8 | E Unable to convert data to a string using the detected encoding. The data may be corrupt. | E Unable to convert data to a string using the detected encoding. The data may be corrupt.
+MARK [254, 255, 0, 255] 8 four | E Unable to convert data to a string using the detected encoding. The data may be corrupt. | E Unable to convert data to a string using the detected encoding. The data may be corrupt.
+MARK [0, 0, 254, 255] 8 four | E Unable to convert data to a string using the detected encoding. The data may be corrupt. | E Unable to convert data to a string using the detected encoding. The data may be corrupt.
+MARK [254, 255, 0, 255] one | E Unable to convert data to a string using the detected encoding. The data may be corrupt. | E Unable to convert data to a string using the detected encoding. The data may be corrupt.
+MARK [0, 0, 254, 255] one | E Unable to convert data to a string using the detected encoding. The data may be corrupt. | E Unable to convert data to a string using the detected encoding. The data may be corrupt.
+MARK [254, 255, 0, 255] two | E Unable to convert data to a string using the detected encoding. The data may be corrupt. | E Unable to convert data to a string using the detected encoding. The data may be corrupt.
+MARK [0, 0, 254, 255] two | E Unable to convert data to a string using the detected encoding. The data may be corrupt. | E Unable to convert data to a string using the detected encoding. The data may be corrupt.
+MARK [254, 255, 0, 255] three | E Unable to convert data to a string using the detected encoding. The data may be corrupt. | E Unable to convert data to a string using the detected encoding. The data may be corrupt.
+MARK [0, 0, 254, 255] three | E Unable to convert data to a string using the detected encoding. The data may be corrupt. | E Unable to convert data to a string using the detected encoding. The data may be corrupt.
+✘ Test "part marked" recorded an issue at Probe Tests.swift:506:21: Issue recorded
+↳ The probe is red on purpose
+✔ Test "containers are laid out as Foundation lays them out" passed after 8.054 seconds.
+✔ Test "strings are escaped as Foundation escapes them" passed after 8.173 seconds.
+✔ Test "the objects read from the RFC 8259 examples are written back alike" passed after 8.207 seconds.
+✔ Test "the examples of RFC 8259 are read as Foundation reads them" with 5 test cases passed after 8.265 seconds.
+✔ Test "names are sorted as Foundation sorts them" passed after 8.337 seconds.
+✔ Test "an unterminated string or a number too small is taken as Foundation takes it" with 18 test cases passed after 8.382 seconds.
+✔ Test "an error is described as Foundation's is" with 5 test cases passed after 8.447 seconds.
+✔ Test "numbers are written as Foundation writes them" passed after 8.505 seconds.
+✔ Test "nesting ends where Foundation's ends" passed after 8.544 seconds.
+✔ Test "a string that is no UTF-8 is taken as Foundation takes it" with 8 test cases passed after 8.605 seconds.
+✔ Test "a repeated string is mutable until another takes its slot" with 8 test cases passed after 8.642 seconds.
+✔ Test "a string is mutable where Foundation's is" with 4 test cases passed after 8.662 seconds.
+✔ Test "a comma before the end is taken as Foundation takes it" with 8 test cases passed after 8.690 seconds.
+✔ Test "a refused text gives Foundation's error" with 54 test cases passed after 8.744 seconds.
+✔ Test "a text in another encoding is read or refused as Foundation does" with 5 test cases passed after 8.787 seconds.
+✔ Test "a short or broken UTF-16 or UTF-32 text is taken as Foundation takes it" with 12 test cases passed after 8.832 seconds.
+✔ Test "a name given twice keeps what Foundation keeps" with 4 test cases passed after 8.878 seconds.
+✔ Test "a byte-order mark that starts a string is left out as Apple leaves it out" with 3 test cases passed after 8.931 seconds.
+✔ Test "a text where Foundation chooses gives no objects" with 3 test cases passed after 8.973 seconds.
+✔ Test "a fragment is read" passed after 9.009 seconds.
+✔ Test "a number of 17 characters or more is the one Foundation reads" with 14 test cases passed after 9.079 seconds.
+✔ Test "octets that are no UTF-8 are no value" with 3 test cases passed after 9.134 seconds.
+✔ Test "a text where Foundation chooses or refuses gives no container" with 27 test cases passed after 9.165 seconds.
+✔ Test "a number given is the one Foundation reads" with 30 test cases passed after 9.200 seconds.
+✔ Test "a broken text in another encoding gives nothing" with 5 test cases passed after 9.245 seconds.
+✔ Test "a container read straight from tokens is the one Foundation reads" with 8 test cases passed after 9.291 seconds.
+✔ Test "a text given is read as Foundation reads it" with 31 test cases passed after 9.337 seconds.
+◇ Test case passing 1 argument text → "{"Image":{"Width":800,"Height":600,"Title":"View from 15th Floor","IDs":[116,943,234,38793]}}" to "a text in another encoding is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → "[{"precision":"zip","Latitude":37.7668,"City":"SAN FRANCISCO"}]" to "a text in another encoding is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → "["é€😀"]" to "a text in another encoding is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → "[]" to "a text in another encoding is read as Foundation reads it" started.
+◇ Test case passing 1 argument text → "{}" to "a text in another encoding is read as Foundation reads it" started.
+✔ Test "a refused text gives the error Apple's reader gives" with 31 test cases passed after 9.636 seconds.
+✔ Test "nesting ends at the reader's limit" passed after 9.680 seconds.
+CACHE 49 of 20000 differ
+C 49 x read / read
+  C  cache 12491 o7 27 WyJtMjkiLHsiIjoibTI5In0sIm01OSIsIiJd | apple [6d.32.39,{:m6d.32.39},6d.35.39,m] | here [6d.32.39,{:6d.32.39},6d.35.39,m]
+  C  cache 18256 o2 79 WyJhIiwibTU3IiwibTM1Iix7Im05ODYiOiJtOTg2In0sIm0xNiIsIm0yOSIsIm0yOSIsIm0xMSIseyIiOiJtMTEifSwibTQiLCJtMjkiXQ== | apple 9,6d.31.31,{:m6d.31.31},6d.34,m6d.32.39] | here 9,6d.31.31,{:m6d.31.31},6d.34,6d.32.39]
+  C  cache 1455 o6 70 W3siIjoibTEzNDMifSwiIiwiIiwibTEzNDMiLCIiLHsibTUxNSI6Im0xMzQzIn0sIm0zOSIsIiIseyIiOiJtMTM0MyJ9XQ== | apple :6d.31.33.34.33},6d.33.39,m,{:m6d.31.33.34.33}] | here :6d.31.33.34.33},6d.33.39,m,{:6d.31.33.34.33}]
+  C  cache 2725 o7 60 WyJtMzAiLHsibTQ4IjoibTc2NiJ9LHsibTc2NiI6Im03NjYifSx7IiI6Im03NjYifSwiYzk1IiwiqSJd | apple ,{6d.37.36.36:m6d.37.36.36},{:m6d.37.36.36},63.39.35,fffd] | here ,{6d.37.36.36:m6d.37.36.36},{:6d.37.36.36},63.39.35,fffd]
+  C  cache 18727 o6 55 WyJtMzgiLHsibTU0IjoibTQ3In0sIiIsIm01MTUiLHsiIjoibTUxNSJ9LCLDqSIsIm01MTUiXQ== | apple .34:6d.34.37},m,6d.35.31.35,{:m6d.35.31.35},e9,m6d.35.31.35] | here .34:6d.34.37},m,6d.35.31.35,{:6d.35.31.35},e9,m6d.35.31.35]
+  C  cache 6143 o7 56 WyJtNDMiLCIiLCJtMTM0MyIseyIiOiJtNTkifSx7Im0xNSI6Im0xMzQzIn0sIm0yIiwibTUwIl0= | apple 3.34.33,{:6d.35.39},{6d.31.35:m6d.31.33.34.33},6d.32,6d.35.30] | here 3.34.33,{:6d.35.39},{6d.31.35:6d.31.33.34.33},6d.32,6d.35.30]
+  C  cache 17607 o6 84 WyJtMjkiLCJtMjgyIiwibTE1IiwibTQxIiwibTMwIiwibTQiLCJtMTUiLCJtOCIsIlxuIiwibTgiLHsibTUxNSI6Im04In0seyIiOiJtNTE1In1d | apple m6d.38,{6d.35.31.35:m6d.38},{:m6d.35.31.35}] | here m6d.38,{6d.35.31.35:m6d.38},{:6d.35.31.35}]
+  C  cache 9385 o3 90 W3siIjoiIn0seyJtNDQiOiJtNDEifSx7Im0yOSI6Im0yOSJ9LCJtMjkiLHsiIjoiIn0seyLDqe+7vyI6IiJ9LCJtMTUiLCJtNTYiLHsibTQ0IjoibTI5In1d | apple },6d.31.35,6d.35.36,{6d.34.34:m6d.32.39}] | here },6d.31.35,6d.35.36,{6d.34.34:6d.32.39}]
+  C  cache 1006 o2 91 WyJtNDEiLCJtMjciLCJtNDMiLCJcdTAwNjQ3IiwibTEzIiwibTE2IiwibTUxIiwibTEzNDMiLCJtMjUiLCLDqe+7vyIseyIiOiJtMjcifSwiIiwibTEzNDMiXQ== | apple .32.35,e9.feff,{:m6d.32.37},m,m6d.31.33.34.33] | here .32.35,e9.feff,{:m6d.32.37},m,6d.31.33.34.33]
+  C  cache 3116 o2 81 WyJtMjIiLCJtMjkiLHsibTI5IjoibTIxIn0seyJtMjEiOiJtMjkifSx7IiI6Im0yMSJ9LCJtMyIsIm01OCIsIm0yOSIsIm0yOSIsIm0yOSJd | apple },{:m6d.32.31},6d.33,6d.35.38,m6d.32.39,m6d.32.39,m6d.32.39] | here },{:m6d.32.31},6d.33,6d.35.38,6d.32.39,m6d.32.39,m6d.32.39]
+✘ Test "part cache" recorded an issue at Probe Tests.swift:506:21: Issue recorded
+↳ The probe is red on purpose
+✔ Test "the encodings Apple's reader takes are taken" with 9 test cases passed after 9.746 seconds.
+✔ Test "an escape that is refused goes before an octet that is no UTF-8" passed after 9.778 seconds.
+✔ Test "the container that would be number 514 is refused" with 3 test cases passed after 9.823 seconds.
+✔ Test "a lone octet A9 is read as a replacement character" with 5 test cases passed after 9.864 seconds.
+✔ Test "no value is read in container 513" with 4 test cases passed after 9.904 seconds.
+✔ Test "a missing low surrogate is named by what is left" with 3 test cases passed after 9.955 seconds.
+✔ Test "a text is read as Apple's reader reads it" with 8 test cases passed after 9.993 seconds.
+✔ Test "the end of a string is sought past the four digits of an escape" with 5 test cases passed after 10.037 seconds.
+✔ Test "an exponent has at most four characters" with 6 test cases passed after 10.077 seconds.
+✘ Test "part marked" failed after 10.141 seconds with 1 issue.
+✔ Test "a text in another encoding is read as Foundation reads it" with 5 test cases passed after 6.332 seconds.
+✘ Test "part cache" failed after 10.245 seconds with 1 issue.
+✔ Suite "Foundation writing" passed after 10.273 seconds.
+✔ Suite Test passed after 10.335 seconds.
+✔ Suite "Foundation objects" passed after 10.404 seconds.
+✔ Suite Apple passed after 10.446 seconds.
+✔ Suite Value passed after 10.467 seconds.
+✔ Suite "8259" passed after 10.518 seconds.
+✔ Suite RFC passed after 10.572 seconds.
+✔ Suite IETF passed after 10.620 seconds.
+✔ Test "random numbers are the ones Foundation reads" passed after 12.209 seconds.
+HEADS 0 classes differ
+✘ Test "part heads" recorded an issue at Probe Tests.swift:506:21: Issue recorded
+↳ The probe is red on purpose
+✘ Test "part heads" failed after 15.019 seconds with 1 issue.
+✔ Test "random texts are read as Foundation reads them" passed after 22.308 seconds.
+✔ Suite "Foundation reading" passed after 22.643 seconds.
+✔ Suite Value passed after 22.849 seconds.
+✔ Suite "8259" passed after 23.009 seconds.
+✔ Suite RFC passed after 23.100 seconds.
+✔ Suite IETF passed after 23.251 seconds.
+TEXTS 1 differ
+T 1 x read / read
+  T  second 3 12345 o6 517 WwkidMOpdHJ1ZTFlMyIsWy0yNzgyMTM1MzI0Mzk4MjEwNjAyLCJodHRwOi8vYS5iL2M/ZD1lI2YiCix7Ilx1MDAwMFx1ZDgzZFx1ZGUwMGIiCToJeyAiLTdhIiA6NywiIiA6ImIxZTMiDQosImJcZlx1MjAyOCI6bnVsbCAKICwNCiIiOjcsIlxmMy41XHVGRkZGIjoi4oCpIn0gICwiIjpmYWxzZSwi4oCpXHIgIjp7fSwNCiJlzIFcdTAwZTkiOjU4MjUyNDY3ODg1MzYwMDM0NzA3NDcwNTg3MzI5MDMxMTk1ODQ3ODAuMzM0MTU0OTQsIuaXpeacrFxcXGIiOnsgCiAiIDExIjotOTIyMzM3MjAzNjg1NDc3NTgwOSwNCiIzLjVcdTAwZTkiOi05DQosIiI6NzEyMTkyOTI1Mjk5MzA5LA0KIiI6MzYsImtleSI6ODUzOTE3MzgzODMyMTc0MDM3Mn19LAoiXHLml6XmnKxcdTAwNDFodHRwOi8vYS5iL2M/ZD1lI2YiCl0sdHJ1ZSwgCiB7Iu+7vy03XC8zLjUiOiIifQksWy0xLG51bGwJLA0Kew0KIu+7v1xcMX8iIAogOiJodHRwOi8vYS5iL2M/ZD1lI2YiLCJcXCIJOgludWxsfSwia2V5XHUwMDQxXHVkODNkXHVkZTAwbnVsbCJdXQ== | apple e.35:m},[Nq -1,null,{5c.31.7f:68.74.74.70.3a.2f.2f.61.2e.62.2f.63.3f.64.3d.65.23.66,5c:null},m6b.65.79.41.1f600.6e.75.6c.6c]] | here e.35:m},[Nq -1,null,{5c.31.7f:m68.74.74.70.3a.2f.2f.61.2e.62.2f.63.3f.64.3d.65.23.66,5c:null},m6b.65.79.41.1f600.6e.75.6c.6c]]
+✘ Test "part texts" recorded an issue at Probe Tests.swift:506:21: Issue recorded
+↳ The probe is red on purpose
+✘ Test "part texts" failed after 27.596 seconds with 1 issue.
+W big true whole | E Unable to convert data to a string using the detected encoding. The 
+W big true to 0 | E Invalid value around line 1, column 0. 0
+W big true from 0 | E Unable to convert data to a string using the detected encoding. The 
+W big true a at 0 | E Invalid value around line 1, column 0. 0
+W big true without 0 | E Invalid value around line 1, column 0. 0
+W big true to 1 | E Unable to convert data to a string using the detected encoding. The 
+W big true from 1 | E Invalid value around line 1, column 0. 0
+W big true a at 1 | E Unable to convert data to a string using the detected encoding. The 
+W big true without 1 | E Unable to convert data to a string using the detected encoding. The 
+W big true to 2 | E Unable to convert data to a string using the detected encoding. The 
+W big true from 2 | E Invalid value around line 1, column 0. 0
+W big true a at 2 | E Unable to convert data to a string using the detected encoding. The 
+W big true without 2 | E Unable to convert data to a string using the detected encoding. The 
+W big true to 3 | E Unable to convert data to a string using the detected encoding. The 
+W big true from 3 | E Invalid value around line 1, column 0. 0
+W big true a at 3 | E Unable to convert data to a string using the detected encoding. The 
+W big true without 3 | E Unable to convert data to a string using the detected encoding. The 
+W big true to 4 | E Unable to convert data to a string using the detected encoding. The 
+W big true from 4 | E Invalid value around line 1, column 0. 0
+W big true a at 4 | E Unable to convert data to a string using the detected encoding. The 
+W big true without 4 | E Unable to convert data to a string using the detected encoding. The 
+W big true to 5 | E Unable to convert data to a string using the detected encoding. The 
+W big true from 5 | E Invalid value around line 1, column 0. 0
+W big true a at 5 | E Unable to convert data to a string using the detected encoding. The 
+W big true without 5 | E Unable to convert data to a string using the detected encoding. The 
+W big true to 6 | E Unable to convert data to a string using the detected encoding. The 
+W big true from 6 | E Invalid value around line 1, column 0. 0
+W big true a at 6 | E Unable to convert data to a string using the detected encoding. The 
+W big true without 6 | E Unable to convert data to a string using the detected encoding. The 
+WSCAN big true tail none: 0 ranges 
+WSCAN big true tail a: 0 ranges 
+WSCAN big true tail fe0a: 0 ranges 
+WSCAN big true tail rest: 0 ranges 
+W big false whole | E Invalid value around line 1, column 0. 0
+W big false to 0 | E Invalid value around line 1, column 0. 0
+W big false from 0 | E Invalid value around line 1, column 0. 0
+W big false a at 0 | E Invalid value around line 1, column 0. 0
+W big false without 0 | E Invalid value around line 1, column 0. 0
+W big false to 1 | E Invalid value around line 1, column 0. 0
+W big false from 1 | E Invalid value around line 1, column 0. 0
+W big false a at 1 | E Invalid value around line 1, column 0. 0
+W big false without 1 | E Invalid value around line 1, column 0. 0
+W big false to 2 | E Invalid value around line 1, column 0. 0
+W big false from 2 | E Invalid value around line 1, column 0. 0
+W big false a at 2 | E Invalid value around line 1, column 0. 0
+W big false without 2 | E Invalid value around line 1, column 0. 0
+W big false to 3 | E Invalid value around line 1, column 0. 0
+W big false from 3 | E Invalid value around line 1, column 0. 0
+W big false a at 3 | E Invalid value around line 1, column 0. 0
+W big false without 3 | E Invalid value around line 1, column 0. 0
+W big false to 4 | E Invalid value around line 1, column 0. 0
+W big false from 4 | E Invalid value around line 1, column 0. 0
+W big false a at 4 | E Invalid value around line 1, column 0. 0
+W big false without 4 | E Invalid value around line 1, column 0. 0
+W big false to 5 | E Invalid value around line 1, column 0. 0
+W big false from 5 | E Invalid value around line 1, column 0. 0
+W big false a at 5 | E Invalid value around line 1, column 0. 0
+W big false without 5 | E Invalid value around line 1, column 0. 0
+W big false to 6 | E Invalid value around line 1, column 0. 0
+W big false from 6 | E Invalid value around line 1, column 0. 0
+W big false a at 6 | E Invalid value around line 1, column 0. 0
+W big false without 6 | E Invalid value around line 1, column 0. 0
+WSCAN big false tail none: 0 ranges 
+WSCAN big false tail a: 0 ranges 
+WSCAN big false tail fe0a: 0 ranges 
+WSCAN big false tail rest: 0 ranges 
+WR 71 of 60000 differ
+  WR big true mark true ff 0 31 | E Unable to convert data to a string using the detected encoding. The data may b | Nq 1
+  WR big true mark true ff 0 31 | E Unable to convert data to a string using the detected encoding. The data may b | Nq 1
+  WR big true mark false feff ff 0 31 | E Unable to convert data to a string using the detected encoding. The data may b | Nq 1
+  WR big true mark true ff 0 61 | E Unable to convert data to a string using the detected encoding. The data may b | E Invalid value around line 1, column 0. 0
+  WR big true mark true ff 61 0 | E Invalid value around line 1, column 0. 0 | E Unable to convert data to a string using the detected encoding. The data may b
+  WR big true mark true ff fe 0 | E Invalid value around line 1, column 0. 0 | E Unable to convert data to a string using the detected encoding. The data may b
+  WR big true mark true ff 31 0 | E Invalid value around line 1, column 0. 0 | E Unable to convert data to a string using the detected encoding. The data may b
+  WR big true mark true ff 0 ff | E Unable to convert data to a string using the detected encoding. The data may b | E Invalid value around line 1, column 0. 0
+  WR big true mark true ff 31 0 | E Invalid value around line 1, column 0. 0 | E Unable to convert data to a string using the detected encoding. The data may b
+  WR big true mark true ff ff 0 | E Invalid value around line 1, column 0. 0 | E Unable to convert data to a string using the detected encoding. The data may b
+  WR big true mark true ff 61 0 | E Invalid value around line 1, column 0. 0 | E Unable to convert data to a string using the detected encoding. The data may b
+  WR big true mark true ff 800 0 | E Invalid value around line 1, column 0. 0 | E Unable to convert data to a string using the detected encoding. The data may b
+  WR big true mark true ff 0 fffe | E Unable to convert data to a string using the detected encoding. The data may b | E Invalid value around line 1, column 0. 0
+  WR big true mark true ff 20 100 | E Invalid value around line 1, column 0. 0 | E Unable to convert data to a string using the detected encoding. The data may b
+  WR big true mark true ff 0 317b | E Unable to convert data to a string using the detected encoding. The data may b | E Invalid value around line 1, column 0. 0
+  WR big true mark true ff e9 100 | E Invalid value around line 1, column 0. 0 | E Unable to convert data to a string using the detected encoding. The data may b
+  WR big true mark true ff 0 3030 | E Unable to convert data to a string using the detected encoding. The data may b | E Invalid value around line 1, column 0. 0
+  WR big true mark true ff 3030 0 | E Invalid value around line 1, column 0. 0 | E Unable to convert data to a string using the detected encoding. The data may b
+  WR big true mark true ff 31 800 | E Invalid value around line 1, column 0. 0 | E Unable to convert data to a string using the detected encoding. The data may b
+  WR big true mark true ff 7ff 100 | E Invalid value around line 1, column 0. 0 | E Unable to convert data to a string using the detected encoding. The data may b
+  WR big true mark true ff 100 800 | E Invalid value around line 1, column 0. 0 | E Unable to convert data to a string using the detected encoding. The data may b
+  WR big true mark true ff 0 fe 22 | E Unable to convert data to a string using the detected encoding. The data may b | E Invalid value around line 1, column 0. 0
+  WR big true mark true ff 100 100 | E Invalid value around line 1, column 0. 0 | E Unable to convert data to a string using the detected encoding. The data may b
+  WR big true mark true ff 22 0 e9 | E Invalid value around line 1, column 0. 0 | E Unable to convert data to a string using the detected encoding. The data may b
+  WR big true mark true ff 5d 800 0 | E Invalid value around line 1, column 0. 0 | E Unable to convert data to a string using the detected encoding. The data may b
+  WR big true mark true ff feff 800 | E Invalid value around line 1, column 0. 0 | E Unable to convert data to a string using the detected encoding. The data may b
+  WR big true mark true ff fffe 800 | E Invalid value around line 1, column 0. 0 | E Unable to convert data to a string using the detected encoding. The data may b
+  WR big true mark true ff fffe 800 | E Invalid value around line 1, column 0. 0 | E Unable to convert data to a string using the detected encoding. The data may b
+  WR big true mark true ff 317b 100 | E Invalid value around line 1, column 0. 0 | E Unable to convert data to a string using the detected encoding. The data may b
+  WR big true mark true ff fe0a 800 | E Invalid value around line 1, column 0. 0 | E Unable to convert data to a string using the detected encoding. The data may b
+✘ Test "part wide" recorded an issue at Probe Tests.swift:506:21: Issue recorded
+↳ The probe is red on purpose
+✘ Test "part wide" failed after 46.806 seconds with 1 issue.
+✘ Suite Probe failed after 47.171 seconds with 5 issues.
+✘ Test run with 46 tests in 14 suites failed after 47.454 seconds with 5 issues.
+Note: Some test targets reported failures:
+  - IETF RFC 8259 Foundation Integration Tests (Swift Testing)
