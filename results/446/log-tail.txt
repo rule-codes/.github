@@ -1,0 +1,399 @@
+[1640 / 3186] swift-issue-spm-branch-dependency-new-trait-stale-revision-Tests-product
+[1641 / 3188] swift-issue-spm-branch-dependency-new-trait-stale-revision-Repro-product
+[1642 / 3191] swift-issue-span-of-throwing-temporary-cleanup-dominance-Tests-product
+[1643 / 3194] swift-issue-sillinker-borrowed-protocol-default-shared-coroutine-abort-Tests-product
+[1645 / 3199] swift-issue-silgencleanup-nested-closure-borrowing-noncopyable-Tests-product
+[1646 / 3202] swift-issue-silgencleanup-nested-closure-borrowing-noncopyable-Repro-product
+[1648 / 3207] swift-issue-silgen-term-verification-primary-associated-type-noncopyable-Tests-product
+[1649 / 3210] swift-issue-silgen-term-verification-primary-associated-type-noncopyable-Repro-product
+[1650 / 3212] swift-issue-silgen-sendable-typed-throws-closure-cast-Tests-product
+[1651 / 3216] swift-issue-silgen-term-verification-primary-associated-type-noncopyable-Tests-product
+[1652 / 3218] swift-issue-silgen-property-wrapper-noncopyable-member-Tests-product
+[1654 / 3223] swift-issue-silgen-pack-expansion-tuple-argument-Tests-product
+[1655 / 3225] swift-issue-silgen-opaque-type-doubling-underlying-type-substitution-Tests-product
+[1657 / 3231] swift-issue-silgen-embedded-top-level-await-null-main-actor-Tests-product
+[1658 / 3234] swift-issue-silgen-closure-result-span-key-path-enable-testing-Tests-product
+[1661 / 3242] swift-issue-sendnonsendable-iife-borrowing-init-crash-Tests-product
+[1663 / 3248] swift-issue-runtime-value-generic-nested-generic-metadata-Tests-product
+[1664 / 3251] swift-issue-runtime-value-generic-nested-generic-metadata-Repro-product
+[1666 / 3256] swift-issue-runtime-nested-conditional-copyable-exponential-check-Repro-product
+[1669 / 3264] swift-issue-runtime-generic-sending-closure-task-dealloc-Repro-product
+[1670 / 3266] swift-issue-runtime-demangle-deep-generic-type-stack-overflow-Tests-product
+[1672 / 3272] swift-issue-region-isolation-closure-returns-inout-sending-Tests-product
+[1673 / 3274] swift-issue-rawlayout-noncopyable-extension-rejection-Tests-product
+[1675 / 3280] swift-issue-protocol-typealias-parent-noncanonical-Tests-product
+[1676 / 3283] swift-issue-protocol-typealias-parent-noncanonical-Repro-product
+[1678 / 3288] swift-issue-pointer-arithmetic-linux-miscompile-Repro-product
+[1679 / 3294] swift-issue-protocol-typealias-parent-noncanonical-Repro-product
+[1682 / 3298] swift-issue-noncopyable-rawlayout-trailing-field-llvm-abort-Tests-product
+[1683 / 3301] swift-issue-noncopyable-rawlayout-trailing-field-llvm-abort-Repro-product
+[1685 / 3306] swift-issue-noncopyable-get-requirement-borrow-Tests-product
+[1686 / 3309] swift-issue-noncopyable-extension-member-mangling-collision-Tests-product
+[1688 / 3314] swift-issue-noncopyable-existential-associated-type-closure-copy-Tests-product
+[1689 / 3317] swift-issue-noncopyable-assoctype-second-protocol-bodyless-witness-Tests-product
+[1691 / 3322] swift-issue-noncopyable-assoctype-never-bodyless-witness-Tests-product
+[1692 / 3325] swift-issue-noncopyable-assoctype-never-bodyless-witness-Repro-product
+[1694 / 3330] swift-issue-nested-ambiguity-failed-to-produce-diagnostic-Repro-product
+[1695 / 3333] swift-issue-moved-debug-info-propagator-loop-Tests-product
+[1697 / 3338] swift-issue-move-checker-let-field-consuming-self-copy-Repro-product
+[1698 / 3340] swift-issue-move-checker-generic-indirect-case-consuming-parameter-Tests-product
+[1699 / 3343] swift-issue-memory-lifetime-consuming-get-protocol-extension-Tests-product
+[1700 / 3346] swift-issue-mangler-verify-deep-generic-type-abort-Tests-product
+[1701 / 3348] swift-issue-macro-extension-conformance-private-outer-type-Tests-product
+[1702 / 3351] swift-issue-macro-extension-conformance-inherited-secondary-file-Tests-product
+[1704 / 3357] swift-issue-macro-conformance-public-import-accounting-Repro-product
+[1705 / 3360] swift-issue-macro-conformance-protocol-public-import-accounting-Tests-product
+[1707 / 3366] swift-issue-loadable-by-address-thin-function-large-struct-Tests-product
+[1708 / 3368] swift-issue-linux-link-defaults-to-gold-Tests-product
+[1710 / 3373] swift-issue-keypath-dynamic-member-chain-root-assertion-Tests-product
+[1711 / 3376] swift-issue-isolated-parameter-guard-let-capture-executor-Tests-product
+[1712 / 3379] swift-issue-irgen-typed-throws-closure-untyped-parameter-Tests-product
+[1713 / 3382] swift-issue-irgen-task-closure-typed-throws-nontrivial-error-Tests-product
+[1714 / 3385] swift-issue-irgen-null-type-nested-typed-throws-Tests-product
+[1715 / 3388] swift-issue-irgen-enum-payload-size-offset-truncated-Tests-product
+[1717 / 3394] swift-issue-irgen-apply-argument-thin-function-large-struct-Tests-product
+[1718 / 3397] swift-issue-guard-case-noncopyable-enum-continuation-release-Tests-product
+[1720 / 3403] swift-issue-extension-table-uint16-datalength-overflow-Tests-product
+[1721 / 3406] swift-issue-extension-table-uint16-datalength-overflow-Repro-product
+[1723 / 3412] swift-issue-embedded-specialized-witness-table-stdlib-associated-conformance-Tests-product
+[1725 / 3417] swift-issue-embedded-onone-outlined-destroy-enum-payload-noncopyable-deinit-Tests-product
+[1726 / 3420] swift-issue-debuginfo-typealias-parent-retroactive-conformance-Tests-product
+[1727 / 3423] swift-issue-debuginfo-integer-generic-above-uint32-Tests-product
+[1729 / 3429] swift-issue-cross-import-overlay-off-by-default-Tests-product
+[1731 / 3435] swift-issue-copytoborrow-cross-module-actor-state-miscompile-Repro-product
+[1732 / 3438] swift-issue-copypropagation-noncopyable-observer-leak-Tests-product
+[1732 / 3438] swift-issue-cross-import-overlay-off-by-default-Tests-product
+[1735 / 3446] swift-issue-borrowing-class-to-anyobject-conversion-Tests-product
+[1736 / 3449] swift-issue-async-uint128-argument-aarch64-linux-Tests-product
+[1738 / 3454] swift-issue-astscope-member-attribute-macro-overlapping-scopes-Repro-product
+[1739 / 3457] swift-issue-ast-verifier-member-attribute-macro-enum-case-Tests-product
+[1740 / 3463] swift-issue-astscope-member-attribute-macro-overlapping-scopes-Repro-product
+[1745 / 3470]
+[1749 / 3470]
+[1752 / 3470]
+[1755 / 3470]
+[1758 / 3470]
+[1759 / 3470]
+[1764 / 3470] swift-issue-pointer-arithmetic-linux-miscompile-Repro-product
+[1771 / 3470]
+[1772 / 3470]
+[1774 / 3470] swift-issue-runtime-nested-conditional-copyable-exponential-check-Tests-product
+[1784 / 3470] swift-issue-linux-link-defaults-to-gold-Tests-product
+[1805 / 3470] swift-issue-cross-import-overlay-off-by-default-Tests-product
+[1807 / 3470]
+[1812 / 3470] swift-issue-windows-isexecutablefile-missing-file-Tests-product
+[1812 / 3470] swift-issue-runtime-nested-conditional-copyable-exponential-check-Tests-product
+[1815 / 3470] swift-issue-runtime-nested-conditional-copyable-exponential-check-Tests-product
+[1817 / 3470] swift-issue-runtime-nested-conditional-copyable-exponential-check-Repro-product
+[1820 / 3470] swift-issue-runtime-nested-conditional-copyable-exponential-check-Tests-product
+[1821 / 3470]
+[1823 / 3470] swift-issue-windows-isexecutablefile-missing-file-Tests-product
+[1828 / 3470] swift-issue-pointer-arithmetic-linux-miscompile-Tests-product
+[1832 / 3470] swift-issue-typeresolution-unbound-outer-generic-alias-crash-Repro-product
+[1833 / 3470] swift-issue-typeresolution-unbound-outer-generic-alias-crash-Repro-product
+[1839 / 3470] swift-issue-typed-throws-catch-clause-error-conversion-Repro-product
+[1845 / 3470] swift-issue-sillinker-borrowed-protocol-default-shared-coroutine-abort-Repro-product
+[1850 / 3470] swift-issue-silgen-sendable-typed-throws-closure-cast-Repro-product
+[1856 / 3470] swift-issue-runtime-value-generic-nested-generic-metadata-Repro-product
+[1862 / 3470] swift-issue-protocol-typealias-parent-noncanonical-Repro-product
+[1867 / 3470] swift-issue-rawlayout-noncopyable-extension-rejection-Repro-product
+[1873 / 3470] swift-issue-noncopyable-sametype-conditional-conformance-Repro-product
+[1881 / 3470] swift-issue-move-checker-let-field-consuming-self-copy-Repro-product
+[1886 / 3470] swift-issue-conditional-extension-typealias-name-capture-Repro-product
+[1891 / 3470] swift-issue-copytoborrow-cross-module-actor-state-miscompile-Repro-product
+[1897 / 3470]
+[1899 / 3470] swift-issue-windows-string-init-regexparser-ambiguity-Tests-product
+[1902 / 3470] swift-issue-typeresolution-unbound-outer-generic-alias-crash-Tests-product
+[1916 / 3470] swift-issue-wasm-module-hash-data-segment-Tests-product
+[1938 / 3470] swift-issue-typecheck-dynamic-member-optional-recursion-Tests-product
+[1952 / 3470] swift-issue-typecheck-failed-to-produce-diagnostic-optional-closure-result-Tests-product
+[1970 / 3470] swift-issue-testing-suite-in-generic-type-or-protocol-Tests-product
+[1987 / 3470] swift-issue-swift-format-shorthand-drops-module-selector-Tests-product
+[2006 / 3470] swift-issue-strict-memory-safety-property-wrapper-unsafe-fixit-Tests-product
+[2024 / 3470] swift-issue-spm-swiftbuild-triple-arm64e-ignored-Tests-product
+[2041 / 3470] swift-issue-spm-plugin-package-cycle-crash-Tests-product
+[2059 / 3470] swift-issue-spm-identity-conflict-exponential-graph-loading-Tests-product
+[2078 / 3470] swift-issue-spm-branch-dependency-new-trait-stale-revision-Tests-product
+[2100 / 3470] swift-issue-silgen-property-wrapper-noncopyable-member-Tests-product
+[2114 / 3470] swift-issue-silgen-sendable-typed-throws-closure-cast-Tests-product
+[2132 / 3470] swift-issue-silgen-pack-expansion-tuple-argument-Tests-product
+[2149 / 3470] swift-issue-silgen-closure-result-span-key-path-enable-testing-Tests-product
+[2167 / 3470] swift-issue-runtime-value-generic-nested-generic-metadata-Tests-product
+[2185 / 3470] swift-issue-runtime-generic-sending-closure-task-dealloc-Tests-product
+[2204 / 3470] swift-issue-region-isolation-closure-returns-inout-sending-Tests-product
+[2221 / 3470] swift-issue-noncopyable-sequence-conformance-Tests-product
+[2244 / 3470] swift-issue-noncopyable-assoctype-second-protocol-bodyless-witness-Tests-product
+[2258 / 3470] swift-issue-noncopyable-existential-associated-type-closure-copy-Tests-product
+[2276 / 3470] swift-issue-nested-ambiguity-failed-to-produce-diagnostic-Tests-product
+[2294 / 3470] swift-issue-move-checker-generic-indirect-case-consuming-parameter-Tests-product
+[2316 / 3470] swift-issue-loadable-by-address-thin-function-large-struct-Tests-product
+[2330 / 3470] swift-issue-macro-conformance-protocol-public-import-accounting-Tests-product
+[2352 / 3470] swift-issue-irgen-null-type-nested-typed-throws-Tests-product
+[2366 / 3470] swift-issue-irgen-task-closure-typed-throws-nontrivial-error-Tests-product
+[2380 / 3470] swift-issue-irgen-enum-payload-size-offset-truncated-Tests-product
+[2406 / 3470] swift-issue-embedded-specialized-witness-table-emitted-twice-Tests-product
+[2420 / 3470] swift-issue-embedded-specialized-witness-table-stdlib-associated-conformance-Tests-product
+[2437 / 3470] swift-issue-debuginfo-integer-generic-above-uint32-Tests-product
+[2456 / 3470] swift-issue-copytoborrow-cross-module-actor-state-miscompile-Tests-product
+[2474 / 3470] swift-issue-borrowing-class-to-anyobject-conversion-Tests-product
+[2496 / 3470] swift-issue-wasm-module-hash-data-segment-Tests-product
+[2496 / 3470] swift-issue-unbound-generic-typealias-member-lookup-Tests-product
+[2498 / 3470] swift-issue-unbound-generic-typealias-member-lookup-Tests-product
+[2503 / 3470] swift-issue-wasm-module-hash-data-segment-Tests-product
+[2507 / 3470] swift-issue-unbound-generic-typealias-member-lookup-Repro-product
+[2511 / 3470] swift-issue-typed-throws-expect-method-reference-argument-Tests-product
+[2513 / 3470] swift-issue-typeresolution-unbound-outer-generic-alias-crash-Tests-product
+[2517 / 3470] swift-issue-typed-throws-expect-method-reference-argument-Tests-product
+[2519 / 3470] swift-issue-typeresolution-unbound-outer-generic-alias-crash-Tests-product
+[2524 / 3470] swift-issue-typed-throws-catch-clause-error-conversion-Repro-product
+[2524 / 3470] swift-issue-typed-throws-expect-async-private-error-thunk-Tests-product
+[2526 / 3470] swift-issue-typed-throws-catch-clause-error-conversion-Repro-product
+[2529 / 3470] swift-issue-typed-throws-catch-clause-error-conversion-Tests-product
+[2532 / 3470] swift-issue-typed-throws-autoclosure-never-inference-Tests-product
+[2536 / 3470] swift-issue-typecheck-failed-to-produce-diagnostic-optional-closure-result-Tests-product
+[2538 / 3470] swift-issue-typecheck-failed-to-produce-diagnostic-optional-closure-result-Tests-product
+[2540 / 3470] swift-issue-typecheck-dynamic-member-optional-recursion-Tests-product
+[2545 / 3470] swift-issue-testing-xunit-name-unescaped-Tests-product
+[2547 / 3470] swift-issue-testing-foundation-overlay-package-system-module-Repro-product
+[2552 / 3470] swift-issue-testing-foundation-overlay-package-system-module-Tests-product
+[2554 / 3470] swift-issue-testing-foundation-overlay-package-system-module-Repro-product
+[2555 / 3470] swift-issue-swiftlint-synthesized-initializer-fix-beyond-lint-Repro-product
+[2556 / 3470] swift-issue-testing-foundation-overlay-package-system-module-Tests-product
+[2561 / 3470] swift-issue-swiftlint-synthesized-initializer-fix-beyond-lint-Repro-product
+[2563 / 3470] swift-issue-swiftlint-synthesized-initializer-fix-beyond-lint-Repro-product
+[2565 / 3470] swift-issue-swiftlint-redundant-nil-coalescing-double-optional-Repro-product
+[2567 / 3470] swift-issue-swiftlint-redundant-nil-coalescing-double-optional-Repro-product
+[2570 / 3470] swift-issue-string-equality-tibetan-canonical-equivalence-Tests-product
+[2570 / 3470] swift-issue-swiftlint-redundant-nil-coalescing-double-optional-Repro-product
+[2573 / 3470] swift-issue-swiftlint-redundant-nil-coalescing-double-optional-Tests-product
+[2574 / 3470] swift-issue-strict-memory-safety-property-wrapper-unsafe-fixit-Tests-product
+[2578 / 3470] swift-issue-swift-format-shorthand-drops-module-selector-Tests-product
+[2579 / 3470] swift-issue-static-exclusivity-library-evolution-noncopyable-span-Tests-product
+[2581 / 3470] swift-issue-spm-windows-native-toolset-swift-flags-dropped-Tests-product
+[2585 / 3470] swift-issue-static-exclusivity-library-evolution-noncopyable-span-Tests-product
+[2588 / 3470] swift-issue-spm-windows-native-toolset-swift-flags-dropped-Tests-product
+[2590 / 3470] swift-issue-spm-swiftbuild-toolset-flags-reach-host-macro-Tests-product
+[2590 / 3470] swift-issue-static-exclusivity-library-evolution-noncopyable-span-Tests-product
+[2594 / 3470] swift-issue-spm-windows-native-toolset-swift-flags-dropped-Tests-product
+[2597 / 3470] swift-issue-spm-swiftbuild-toolset-flags-reach-host-macro-Tests-product
+[2600 / 3470] swift-issue-spm-swiftbuild-noop-planning-cost-Tests-product
+[2601 / 3470] swift-issue-spm-swiftbuild-dynamic-product-reexport-link-Tests-product
+[2605 / 3470] swift-issue-spm-swiftbuild-dynamic-product-reexport-link-Tests-product
+[2606 / 3470] swift-issue-spm-manifest-cache-environment-recompile-Tests-product
+[2606 / 3470] swift-issue-spm-swiftbuild-noop-planning-cost-Tests-product
+[2610 / 3470] swift-issue-spm-plugin-package-cycle-crash-Tests-product
+[2613 / 3470] swift-issue-spm-manifest-cache-environment-recompile-Tests-product
+[2617 / 3470] swift-issue-spm-implied-trait-conditional-dependency-Repro-product
+[2619 / 3470] swift-issue-spm-manifest-cache-environment-recompile-Tests-product
+[2621 / 3470] swift-issue-spm-implied-trait-conditional-dependency-Repro-product
+[2624 / 3470] swift-issue-spm-branch-dependency-new-trait-stale-revision-Tests-product
+[2625 / 3470] swift-issue-spm-dotted-test-target-runner-linux-Tests-product
+[2629 / 3470] swift-issue-spm-dotted-test-target-runner-linux-Tests-product
+[2633 / 3470] swift-issue-spm-branch-dependency-new-trait-stale-revision-Tests-product
+[2636 / 3470] swift-issue-spm-branch-dependency-new-trait-stale-revision-Repro-product
+[2637 / 3470] swift-issue-sillinker-borrowed-protocol-default-shared-coroutine-abort-Repro-product
+[2640 / 3470] swift-issue-span-of-throwing-temporary-cleanup-dominance-Tests-product
+[2643 / 3470] swift-issue-silgencleanup-nested-closure-borrowing-noncopyable-Tests-product
+[2646 / 3470] swift-issue-span-of-throwing-temporary-cleanup-dominance-Tests-product
+[2649 / 3470] swift-issue-silgencleanup-nested-closure-borrowing-noncopyable-Tests-product
+[2652 / 3470] swift-issue-sillinker-borrowed-protocol-default-shared-coroutine-abort-Repro-product
+[2654 / 3470] swift-issue-silgencleanup-nested-closure-borrowing-noncopyable-Tests-product
+[2659 / 3470] swift-issue-silgen-typed-throws-generic-error-closure-context-archetype-Tests-product
+[2662 / 3470] swift-issue-silgen-term-verification-primary-associated-type-noncopyable-Tests-product
+[2663 / 3470] swift-issue-silgen-typed-throws-generic-error-closure-context-archetype-Tests-product
+[2668 / 3470] swift-issue-silgen-sendable-typed-throws-closure-cast-Tests-product
+[2672 / 3470] swift-issue-silgen-sendable-typed-throws-closure-cast-Repro-product
+[2673 / 3470] swift-issue-silgen-pack-tuple-result-passed-to-closure-Tests-product
+[2677 / 3470] swift-issue-silgen-pack-expansion-tuple-argument-Tests-product
+[2679 / 3470] swift-issue-silgen-property-wrapper-noncopyable-member-Tests-product
+[2683 / 3470] swift-issue-silgen-pack-expansion-tuple-argument-Tests-product
+[2687 / 3470] swift-issue-silgen-embedded-top-level-await-null-main-actor-Tests-product
+[2688 / 3470] swift-issue-silgen-opaque-type-doubling-underlying-type-substitution-Repro-product
+[2691 / 3470] swift-issue-silgen-closure-result-span-key-path-enable-testing-Tests-product
+[2693 / 3470] swift-issue-silgen-opaque-type-doubling-underlying-type-substitution-Repro-product
+[2695 / 3470] swift-issue-silgen-embedded-top-level-await-null-main-actor-Tests-product
+[2699 / 3470] swift-issue-sil-verifier-error-debug-value-async-typed-throws-call-Tests-product
+[2702 / 3470] swift-issue-sendnonsendable-iife-borrowing-init-crash-Tests-product
+[2704 / 3470] swift-issue-sil-verifier-error-debug-value-async-typed-throws-call-Tests-product
+[2707 / 3470] swift-issue-silgen-borrowed-base-modify-through-read-Tests-product
+[2710 / 3470] swift-issue-runtime-value-generic-nested-generic-metadata-Tests-product
+[2713 / 3470] swift-issue-sendnonsendable-iife-borrowing-init-crash-Repro-product
+[2716 / 3470] swift-issue-runtime-value-generic-nested-generic-metadata-Repro-product
+[2719 / 3470] swift-issue-runtime-value-generic-nested-generic-metadata-Tests-product
+[2721 / 3470] swift-issue-runtime-generic-sending-closure-task-dealloc-Tests-product
+[2724 / 3470] swift-issue-runtime-generic-sending-closure-task-dealloc-Repro-product
+[2726 / 3470] swift-issue-runtime-demangle-deep-generic-type-stack-overflow-Tests-product
+[2729 / 3470] swift-issue-runtime-demangle-deep-generic-type-stack-overflow-Tests-product
+[2732 / 3470] swift-issue-runtime-generic-sending-closure-task-dealloc-Tests-product
+[2735 / 3470] swift-issue-region-isolation-sending-closure-isolated-parameter-Tests-product
+[2735 / 3470] swift-issue-runtime-generic-sending-closure-task-dealloc-Tests-product
+[2740 / 3470] swift-issue-region-isolation-sending-closure-isolated-parameter-Tests-product
+[2741 / 3470] swift-issue-rawlayout-noncopyable-extension-rejection-Tests-product
+[2744 / 3470] swift-issue-rawlayout-noncopyable-extension-rejection-Repro-product
+[2748 / 3470] swift-issue-rawlayout-noncopyable-extension-rejection-Tests-product
+[2752 / 3470] swift-issue-protocol-typealias-parent-noncanonical-Tests-product
+[2756 / 3470] swift-issue-protocol-typealias-parent-noncanonical-Repro-product
+[2757 / 3470] swift-issue-noncopyable-sametype-conditional-conformance-Tests-product
+[2761 / 3470] swift-issue-noncopyable-sequence-conformance-Tests-product
+[2766 / 3470] swift-issue-noncopyable-sequence-conformance-Tests-product
+[2769 / 3470] swift-issue-noncopyable-internal-deinit-type-metadata-release-link-Tests-product
+[2771 / 3470] swift-issue-noncopyable-rawlayout-trailing-field-llvm-abort-Tests-product
+[2775 / 3470] swift-issue-noncopyable-rawlayout-trailing-field-llvm-abort-Repro-product
+[2777 / 3470] swift-issue-noncopyable-internal-deinit-type-metadata-release-link-Tests-product
+[2779 / 3470] swift-issue-noncopyable-extension-member-mangling-collision-Tests-product
+[2780 / 3470] swift-issue-noncopyable-rawlayout-trailing-field-llvm-abort-Repro-product
+[2783 / 3470] swift-issue-noncopyable-get-requirement-borrow-Tests-product
+[2786 / 3470] swift-issue-noncopyable-extension-member-mangling-collision-Tests-product
+[2788 / 3470] swift-issue-noncopyable-extension-member-mangling-collision-Repro-product
+[2789 / 3470] swift-issue-noncopyable-extension-member-mangling-collision-Tests-product
+[2792 / 3470] swift-issue-noncopyable-assoctype-second-protocol-bodyless-witness-Tests-product
+[2793 / 3470] swift-issue-noncopyable-existential-associated-type-closure-copy-Tests-product
+[2795 / 3470] swift-issue-noncopyable-extension-member-mangling-collision-Repro-product
+[2800 / 3470] swift-issue-noncopyable-existential-associated-type-closure-copy-Tests-product
+[2802 / 3470] swift-issue-noncopyable-assoctype-second-protocol-bodyless-witness-Repro-product
+[2805 / 3470] swift-issue-noncopyable-assoctype-never-bodyless-witness-Tests-product
+[2808 / 3470] swift-issue-noncopyable-assoctype-never-bodyless-witness-Repro-product
+[2811 / 3470] swift-issue-nested-ambiguity-failed-to-produce-diagnostic-Tests-product
+[2814 / 3470] swift-issue-noncopyable-assoctype-never-bodyless-witness-Repro-product
+[2816 / 3470] swift-issue-move-checker-let-field-consuming-self-copy-Tests-product
+[2820 / 3470] swift-issue-move-checker-let-field-consuming-self-copy-Repro-product
+[2824 / 3470] swift-issue-move-checker-let-field-consuming-self-copy-Tests-product
+[2826 / 3470] swift-issue-move-checker-let-field-consuming-self-copy-Tests-product
+[2830 / 3470] swift-issue-memory-lifetime-consuming-get-protocol-extension-Tests-product
+[2832 / 3470] swift-issue-macro-extension-conformance-private-outer-type-Tests-product
+[2836 / 3470] swift-issue-memory-lifetime-consuming-get-protocol-extension-Tests-product
+[2838 / 3470] swift-issue-mangler-verify-deep-generic-type-abort-Tests-product
+[2841 / 3470] swift-issue-macro-extension-conformance-private-outer-type-Tests-product
+[2842 / 3470] swift-issue-macro-conformance-public-import-accounting-Tests-product
+[2846 / 3470] swift-issue-macro-extension-conformance-private-outer-type-Tests-product
+[2847 / 3470] swift-issue-macro-conformance-protocol-public-import-accounting-Tests-product
+[2853 / 3470] swift-issue-macro-conformance-protocol-public-import-accounting-Tests-product
+[2853 / 3470] swift-issue-macro-conformance-protocol-public-import-accounting-Repro-product
+[2857 / 3470] swift-issue-macro-conformance-protocol-public-import-accounting-Tests-product
+[2861 / 3470] swift-issue-macro-conformance-protocol-public-import-accounting-Repro-product
+[2863 / 3470] swift-issue-macro-conformance-protocol-public-import-accounting-Repro-product
+[2866 / 3470] swift-issue-macro-conformance-protocol-public-import-accounting-Repro-product
+[2869 / 3470] swift-issue-isolated-parameter-guard-let-capture-executor-Tests-product
+[2872 / 3470] swift-issue-lifetime-tsan-modify-escapable-base-Tests-product
+[2874 / 3470] swift-issue-keypath-dynamic-member-chain-root-assertion-Tests-product
+[2877 / 3470] swift-issue-lifetime-tsan-modify-escapable-base-Tests-product
+[2880 / 3470] swift-issue-isolated-parameter-guard-let-capture-executor-Tests-product
+[2881 / 3470] swift-issue-irgen-task-closure-typed-throws-nontrivial-error-Tests-product
+[2884 / 3470] swift-issue-isolated-parameter-guard-let-capture-executor-Tests-product
+[2888 / 3470] swift-issue-irgen-null-type-nested-typed-throws-Tests-product
+[2890 / 3470] swift-issue-irgen-typed-throws-closure-untyped-parameter-Tests-product
+[2892 / 3470] swift-issue-irgen-null-type-nested-typed-throws-Tests-product
+[2895 / 3470] swift-issue-irgen-enum-payload-size-offset-truncated-Tests-product
+[2898 / 3470] swift-issue-irgen-embedded-generic-actor-executor-deleted-witness-Tests-product
+[2900 / 3470] swift-issue-irgen-enum-payload-size-offset-truncated-Tests-product
+[2904 / 3470] swift-issue-guard-case-noncopyable-enum-continuation-release-Tests-product
+[2906 / 3470] swift-issue-generic-enum-member-quadratic-code-Tests-product
+[2906 / 3470] swift-issue-irgen-apply-argument-thin-function-large-struct-Tests-product
+[2909 / 3470] swift-issue-generic-enum-member-quadratic-code-Tests-product
+[2910 / 3470] swift-issue-extension-table-uint16-datalength-overflow-Repro-product
+[2912 / 3470] swift-issue-embedded-top-level-await-missing-concurrency-module-abort-Tests-product
+[2913 / 3470] swift-issue-extension-table-uint16-datalength-overflow-Tests-product
+[2918 / 3470] swift-issue-embedded-specialized-witness-table-stdlib-associated-conformance-Tests-product
+[2922 / 3470] swift-issue-embedded-top-level-await-missing-concurrency-module-abort-Tests-product
+[2922 / 3470] swift-issue-embedded-specialized-witness-table-emitted-twice-Tests-product
+[2926 / 3470] swift-issue-embedded-specialized-witness-table-stdlib-associated-conformance-Tests-product
+[2926 / 3470] swift-issue-embedded-top-level-await-missing-concurrency-module-abort-Tests-product
+[2930 / 3470] swift-issue-embedded-specialized-witness-table-emitted-twice-Tests-product
+[2930 / 3470] swift-issue-embedded-specialized-witness-table-stdlib-associated-conformance-Tests-product
+[2932 / 3470] swift-issue-embedded-onone-outlined-destroy-enum-payload-noncopyable-deinit-Tests-product
+[2936 / 3470] swift-issue-debuginfo-typealias-parent-retroactive-conformance-Tests-product
+[2938 / 3470] swift-issue-debuginfo-typealias-parent-retroactive-conformance-Tests-product
+[2940 / 3470] swift-issue-cross-import-overlay-off-by-default-Tests-product
+[2941 / 3470] swift-issue-debuginfo-integer-generic-above-uint32-Tests-product
+[2944 / 3470] swift-issue-cross-import-overlay-off-by-default-Tests-product
+[2947 / 3470] swift-issue-debuginfo-implicit-typealias-conditional-extension-Tests-product
+[2948 / 3470] swift-issue-cross-import-overlay-off-by-default-Tests-product
+[2949 / 3470] swift-issue-cross-import-overlay-off-by-default-Tests-product
+[2952 / 3470] swift-issue-copytoborrow-cross-module-actor-state-miscompile-Tests-product
+[2955 / 3470] swift-issue-copytoborrow-cross-module-actor-state-miscompile-Repro-product
+[2957 / 3470] swift-issue-copypropagation-noncopyable-observer-leak-Tests-product
+[2962 / 3470] swift-issue-conditional-extension-typealias-name-capture-Tests-product
+[2963 / 3470] swift-issue-conditional-extension-typealias-name-capture-Repro-product
+[2965 / 3470] swift-issue-copypropagation-noncopyable-observer-leak-Tests-product
+[2967 / 3470] swift-issue-borrowing-class-to-anyobject-conversion-Tests-product
+[2971 / 3470] swift-issue-astscope-member-attribute-macro-overlapping-scopes-Tests-product
+[2974 / 3470] swift-issue-async-uint128-argument-aarch64-linux-Tests-product
+[2978 / 3470] swift-issue-astscope-member-attribute-macro-overlapping-scopes-Tests-product
+[2981 / 3470] swift-issue-astscope-member-attribute-macro-overlapping-scopes-Repro-product
+[2982 / 3470] swift-issue-ast-verifier-member-attribute-macro-enum-case-Tests-product
+[2984 / 3470] swift-issue-astscope-member-attribute-macro-overlapping-scopes-Tests-product
+[2985 / 3470] AllIncludingTests
+[2990 / 3470]
+[2991 / 3470]
+[3000 / 3470]
+[3008 / 3470]
+[3019 / 3470]
+[3042 / 3470] swift-issue-spm-swiftbuild-triple-arm64e-ignored-Tests-product
+[3060 / 3470] swift-issue-silgen-embedded-top-level-await-null-main-actor-Tests-product
+[3077 / 3470]
+[3096 / 3470] swift-issue-swift-format-shorthand-drops-module-selector-Tests-product
+[3119 / 3470]
+[3137 / 3470] swift-issue-spm-dotted-test-target-runner-linux-Tests-product
+[3156 / 3470]
+[3176 / 3470]
+[3194 / 3470]
+[3213 / 3470]
+[3226 / 3470] swift-issue-protocol-typealias-parent-noncanonical-Tests-product
+[3233 / 3470]
+[3258 / 3470] swift-issue-noncopyable-extension-member-mangling-collision-Tests-product
+[3269 / 3470] swift-issue-macro-conformance-public-import-accounting-Tests-product
+[3279 / 3470] swift-issue-irgen-enum-payload-size-offset-truncated-Tests-product
+[3295 / 3470]
+[3320 / 3470] swift-issue-move-checker-let-field-consuming-self-copy-Tests-product
+[3346 / 3470]
+[3375 / 3470] swift-issue-irgen-enum-payload-size-offset-truncated-Tests-product
+[3402 / 3470] swift-issue-embedded-specialized-witness-table-emitted-twice-Tests-product
+[3428 / 3470] swift-issue-copypropagation-noncopyable-observer-leak-Tests-product
+[3457 / 3470] swift-issue-astscope-member-attribute-macro-overlapping-scopes-Repro-product
+Build complete! (80.24 sec)
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "SwiftLint Synthesized Initializer Fix Beyond Lint" started.
+◇ Suite Unit started.
+◇ Test "--fix mutates strictly more sites than lint --strict reports" started.
+━ Test "--fix mutates strictly more sites than lint --strict reports" recorded a known issue at Reproducer Tests.swift:111:17: Expectation failed: measured.corrected == measured.reported
+↳ lint --strict reported 3 site(s); --fix mutated 6. 3 mutation(s) were applied to code that was never reported as violating.
+↳ swiftlint --fix corrects enum-nested and extension-declared types that lint never reports
+↳ measured.corrected == measured.reported → false
+↳   measured.corrected → 6
+↳   measured.reported → 3
+━ Test "--fix mutates strictly more sites than lint --strict reports" passed after 1.995 seconds with 1 known issue.
+━ Suite Unit passed after 1.996 seconds with 1 known issue.
+━ Suite "SwiftLint Synthesized Initializer Fix Beyond Lint" passed after 1.996 seconds with 1 known issue.
+━ Test run with 1 test in 2 suites passed after 1.996 seconds with 1 known issue.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "SwiftLint Redundant Nil Coalescing Double Optional" started.
+◇ Suite Unit started.
+◇ Test "the redundant_nil_coalescing correction turns compiling code into a compile error" started.
+━ Test "the redundant_nil_coalescing correction turns compiling code into a compile error" recorded a known issue at Reproducer Tests.swift:118:17: Expectation failed: measured.compilesAfterFix
+↳ the fixture compiled before `swiftlint --fix` and does not compile after it. lint reports the broken fixture clean: true.
+↳ swiftlint --fix deletes the `?? nil` that flattens a double optional
+↳ measured.compilesAfterFix → false
+↳   measured → (compilesAfterFix: false, lintCleanAfterFix: true)
+↳     compilesAfterFix → false
+↳     lintCleanAfterFix → true
+↳   compilesAfterFix → false
+━ Test "the redundant_nil_coalescing correction turns compiling code into a compile error" passed after 4.642 seconds with 1 known issue.
+━ Suite Unit passed after 4.642 seconds with 1 known issue.
+━ Suite "SwiftLint Redundant Nil Coalescing Double Optional" passed after 4.642 seconds with 1 known issue.
+━ Test run with 1 test in 2 suites passed after 4.642 seconds with 1 known issue.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite Reproducer started.
+◇ Test reproducer() started.
+━ Test reproducer() recorded a known issue at Reproducer Tests.swift:112:15: Expectation failed: fired == false
+↳ rule-codes/toolchain-issues#101
+↳ fired == false → false
+↳   fired → true
+━ Test reproducer() passed after 0.569 seconds with 1 known issue.
+━ Suite Reproducer passed after 0.569 seconds with 1 known issue.
+━ Test run with 1 test in 1 suite passed after 0.569 seconds with 1 known issue.
