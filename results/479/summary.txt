@@ -1,0 +1,19 @@
+===== SUMMARY (pkg rule-codes/parser@4fe7fc545605c1d31888e227409ebe408cc11855 -c release --filter Counted_Probe, exit 1) =====
+rule-codes/parser 4fe7fc5
+✘ Test "Parser.Machine.choice(_:_:in:)" failed after 0.044 seconds with 1 issue.
+✘ Test "Parser.Machine.choice(_:_:in:)" recorded an issue at Allocations.swift:17:13: Expectation failed: count <= expected
+✘ Test "Search.Selection.Parser.parse(_:)" failed after 0.013 seconds with 1 issue.
+✘ Test "Search.Selection.Parser.parse(_:)" recorded an issue at Allocations.swift:17:13: Expectation failed: count <= expected
+✘ Test run with 43 tests in 1 suite failed after 0.080 seconds with 2 issues.
+----- failed expectations -----
+✘ Test "Parser.Machine.choice(_:_:in:)" recorded an issue at Allocations.swift:17:13: Expectation failed: count <= expected
+↳ Parser.Machine.choice(_:_:in:) counted 7, expected 6
+↳ count <= expected → false
+↳   count → 7
+↳   expected → 6
+✘ Test "Search.Selection.Parser.parse(_:)" recorded an issue at Allocations.swift:17:13: Expectation failed: count <= expected
+↳ Search.Selection.Parser.parse(_:) counted 6, expected 4
+↳ count <= expected → false
+↳   count → 6
+↳   expected → 4
+----- error lines -----
