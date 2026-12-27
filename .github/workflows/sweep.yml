@@ -926,8 +926,9 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - name: Tools
+        # valgrind counts the instructions of the calls whose growth rule codes allocations measures.
         run: |
-          apt-get update -qq && apt-get install -y -qq libsqlite3-dev curl gh > /dev/null
+          apt-get update -qq && apt-get install -y -qq libsqlite3-dev curl gh valgrind > /dev/null
           git config --global --add safe.directory "*"
           swift --version
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
