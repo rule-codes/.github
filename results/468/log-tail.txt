@@ -1,0 +1,399 @@
+✔ Suite "Error.Code Tests" passed after 0.213 seconds.
+✔ Suite "Apple.Darwin.Kernel.Sysctl Tests" passed after 0.213 seconds.
+✔ Test "the table of all mounts holds the root once" passed after 0.148 seconds.
+✔ Test "each option has the value of its constant" passed after 0.148 seconds.
+✔ Test "the root volume is a local APFS volume mounted at the root" passed after 0.148 seconds.
+✔ Test "a mount differs from one that is mounted another way" passed after 0.148 seconds.
+✔ Suite "Apple.Darwin.Kernel.File.Clone Tests" passed after 0.214 seconds.
+✔ Test "a path that is not there and no descriptor are refused" passed after 0.147 seconds.
+✔ Suite "Apple.Darwin.Kernel.Random Tests" passed after 0.214 seconds.
+◇ Suite Test started.
+✔ Suite "Apple.Darwin.Kernel.Thread.QoS Tests" passed after 0.214 seconds.
+◇ Suite Unit started.
+◇ Suite "Edge Case" started.
+◇ Suite Unit started.
+◇ Suite Test started.
+◇ Suite Unit started.
+◇ Test "a descriptor whose device number is negative stats without trapping" started.
+◇ Test "a link is followed or read itself, and a file is as old as it was made" started.
+◇ Test "a file time is its seconds and its nanoseconds, however a file system splits them" started.
+◇ Test "a part of a file arrives on the socket" started.
+✔ Suite "ISO.9945.Kernel.File.Flush+full Tests" passed after 0.215 seconds.
+✔ Test "flags are set and read by descriptor" passed after 0.214 seconds.
+✔ Test "an immutable file refuses a write and a delete" passed after 0.214 seconds.
+✔ Suite "Edge Case" passed after 0.214 seconds.
+◇ Test case passing 3 arguments seconds → 5, nanoseconds → 7, expected → 5.000000007000001 seconds to "a file time is its seconds and its nanoseconds, however a file system splits them" started.
+◇ Test case passing 3 arguments seconds → 5, nanoseconds → 3000000000, expected → 8.0 seconds to "a file time is its seconds and its nanoseconds, however a file system splits them" started.
+◇ Test case passing 3 arguments seconds → 5, nanoseconds → -1, expected → 4.999999999000001 seconds to "a file time is its seconds and its nanoseconds, however a file system splits them" started.
+◇ Test "a name of the full limit reads back whole" started.
+◇ Test "naming the calling thread reads back the same name" started.
+✔ Test "all attributes of one file are copied to another" passed after 0.217 seconds.
+◇ Test "the limit counts UTF-8 bytes, not characters" started.
+◇ Test "a name with a NUL is refused" started.
+◇ Test "a name longer than the limit is refused with its length" started.
+◇ Test "a short name is kept as given" started.
+◇ Test "the limit is MAXTHREADNAMESIZE less its NUL" started.
+◇ Test "the storage of another family is no address" started.
+◇ Test "an address is read back from its storage" started.
+◇ Test "eventOnly matches O_EVTONLY" started.
+✔ Test "a link is followed or read itself, and a file is as old as it was made" passed after 0.005 seconds.
+✔ Test "a file time is its seconds and its nanoseconds, however a file system splits them" with 3 test cases passed after 0.005 seconds.
+✔ Test "a path and a descriptor of one file lie on one mount of the table" passed after 0.163 seconds.
+✔ Suite "Apple.Darwin.Kernel.File.Flags Tests" passed after 0.228 seconds.
+✔ Test "a name of the full limit reads back whole" passed after 0.009 seconds.
+✔ Test "naming the calling thread reads back the same name" passed after 0.008 seconds.
+✔ Suite "Apple.Darwin.Kernel.File.Attributes.Extended Tests" passed after 0.228 seconds.
+✔ Test "the limit counts UTF-8 bytes, not characters" passed after 0.008 seconds.
+✔ Test "a name with a NUL is refused" passed after 0.008 seconds.
+✔ Test "a name longer than the limit is refused with its length" passed after 0.008 seconds.
+✔ Test "a short name is kept as given" passed after 0.008 seconds.
+✔ Test "the limit is MAXTHREADNAMESIZE less its NUL" passed after 0.008 seconds.
+✔ Test "an address is read back from its storage" passed after 0.008 seconds.
+✔ Test "the storage of another family is no address" passed after 0.008 seconds.
+✔ Test "a right given back twice ends the process" passed after 0.228 seconds.
+✔ Test "eventOnly matches O_EVTONLY" passed after 0.008 seconds.
+✔ Test "now lies between two direct readings of CLOCK_MONOTONIC_RAW" passed after 0.015 seconds.
+✔ Test "now lies between two direct readings of CLOCK_UPTIME_RAW" passed after 0.015 seconds.
+✔ Suite Unit passed after 0.227 seconds.
+✔ Suite Unit passed after 0.014 seconds.
+✔ Suite "Edge Case" passed after 0.014 seconds.
+✔ Suite Unit passed after 0.014 seconds.
+✔ Suite Test passed after 0.014 seconds.
+✔ Suite Test passed after 0.228 seconds.
+✔ Suite "Apple.Darwin.Kernel.Port.Receive Tests" passed after 0.229 seconds.
+✔ Suite Unit passed after 0.014 seconds.
+✔ Test "a descriptor whose device number is negative stats without trapping" passed after 0.014 seconds.
+✔ Suite Test passed after 0.016 seconds.
+✔ Suite Test passed after 0.016 seconds.
+✔ Suite Address passed after 0.016 seconds.
+✔ Suite Unit passed after 0.180 seconds.
+✔ Suite Unit passed after 0.180 seconds.
+✔ Suite "Apple.Darwin.Mount Tests" passed after 0.229 seconds.
+✔ Suite Test passed after 0.014 seconds.
+✔ Suite Current passed after 0.158 seconds.
+✔ Suite Name passed after 0.157 seconds.
+✔ Suite Virtual passed after 0.157 seconds.
+✔ Suite Test passed after 0.227 seconds.
+✔ Suite Test passed after 0.227 seconds.
+✔ Suite Options passed after 0.016 seconds.
+✔ Suite "Edge Case" passed after 0.016 seconds.
+✔ Suite Thread passed after 0.180 seconds.
+✔ Test "a right given back twice ends the process" passed after 0.228 seconds.
+✔ Suite Continuous passed after 0.229 seconds.
+✔ Suite Suspending passed after 0.229 seconds.
+✔ Suite Open passed after 0.159 seconds.
+✔ Suite Test passed after 0.159 seconds.
+✔ Suite Clock passed after 0.229 seconds.
+✔ Suite File passed after 0.181 seconds.
+✔ Suite Stats passed after 0.180 seconds.
+✔ Suite "Apple.Darwin.Kernel.Port.Send.Once Tests" passed after 0.229 seconds.
+✔ Suite Kernel passed after 0.227 seconds.
+✔ Suite File passed after 0.227 seconds.
+✔ Suite "9945" passed after 0.229 seconds.
+✔ Suite ISO passed after 0.229 seconds.
+✔ Test "a part of a file arrives on the socket" passed after 0.014 seconds.
+✔ Suite Test passed after 0.017 seconds.
+✔ Suite Send passed after 0.158 seconds.
+✔ Suite Socket passed after 0.181 seconds.
+✔ Suite Kernel passed after 0.228 seconds.
+✔ Suite Darwin passed after 0.230 seconds.
+✔ Suite Apple passed after 0.230 seconds.
+✔ Test "a right given back twice ends the process" passed after 0.230 seconds.
+✔ Suite "Apple.Darwin.Kernel.Port.Send Tests" passed after 0.232 seconds.
+✔ Test run with 75 tests in 55 suites passed after 0.232 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "CPU.Core.count Tests" started.
+◇ Suite "CPU.NUMA.state Tests" started.
+◇ Test "count does not exceed the logical count" started.
+◇ Suite "Memory.Physical.capacity Tests" started.
+◇ Test "count is at least one" started.
+◇ Test "Darwin reports no NUMA topology" started.
+◇ Test "capacity exceeds one mebibyte" started.
+◇ Test "capacity is consistent across reads" started.
+✔ Test "Darwin reports no NUMA topology" passed after 0.001 seconds.
+✔ Test "count is at least one" passed after 0.001 seconds.
+✔ Test "capacity exceeds one mebibyte" passed after 0.001 seconds.
+✔ Suite "CPU.NUMA.state Tests" passed after 0.001 seconds.
+✔ Test "count does not exceed the logical count" passed after 0.001 seconds.
+✔ Test "capacity is consistent across reads" passed after 0.001 seconds.
+✔ Suite "Memory.Physical.capacity Tests" passed after 0.001 seconds.
+✔ Suite "CPU.Core.count Tests" passed after 0.001 seconds.
+✔ Test run with 5 tests in 3 suites passed after 0.001 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Apple.Darwin.Kernel.Process.Task Tests" started.
+◇ Suite "Apple.Darwin.Kernel.Process.Descriptors Tests" started.
+◇ Suite "Apple.Darwin.Kernel.Process.Storage Tests" started.
+◇ Test "the current process has memory and a thread" started.
+◇ Test "a process that does not exist has no task" started.
+◇ Test "open descriptors are counted" started.
+◇ Test "a process that does not exist has no descriptors" started.
+◇ Test "two readings never go down" started.
+◇ Test "a process that does not exist has no storage" started.
+✔ Test "the current process has memory and a thread" passed after 0.004 seconds.
+✔ Test "open descriptors are counted" passed after 0.004 seconds.
+✔ Test "two readings never go down" passed after 0.004 seconds.
+✔ Test "a process that does not exist has no storage" passed after 0.004 seconds.
+✔ Test "a process that does not exist has no descriptors" passed after 0.004 seconds.
+✔ Suite "Apple.Darwin.Kernel.Process.Descriptors Tests" passed after 0.005 seconds.
+✔ Test "a process that does not exist has no task" passed after 0.004 seconds.
+✔ Suite "Apple.Darwin.Kernel.Process.Storage Tests" passed after 0.005 seconds.
+✔ Suite "Apple.Darwin.Kernel.Process.Task Tests" passed after 0.005 seconds.
+✔ Test run with 6 tests in 3 suites passed after 0.006 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite Apple started.
+◇ Suite "Kernel.Event.Queue.Event.Data Tests" started.
+◇ Suite "Kernel.Event.Queue.Filter.Data Tests" started.
+◇ Test "pointer roundtrip preserves address" started.
+◇ Test "zero constant equals 0" started.
+◇ Test "init from optional mutable raw pointer preserves bitPattern" started.
+◇ Test "UnsafeMutableRawPointer init from zero data returns nil" started.
+◇ Test "UInt64.max is preserved" started.
+◇ Test "literal initialization works" started.
+◇ Test "init from typed pointer preserves bitPattern" started.
+◇ Test "Data is Sendable" started.
+◇ Test "negative values are preserved" started.
+◇ Test "init from Int stores value" started.
+◇ Test "init from nil pointer gives zero" started.
+◇ Test "init from raw pointer preserves bitPattern" started.
+◇ Test "literal initialization works" started.
+◇ Test "Int.min is preserved" started.
+◇ Test "init from UInt64 stores value" started.
+◇ Test "Data is Equatable" started.
+◇ Test "Data is Hashable" started.
+◇ Test "Data is Hashable" started.
+◇ Test "init from mutable typed pointer preserves bitPattern" started.
+◇ Test "Data is Sendable" started.
+◇ Test "UnsafeMutableRawPointer init from non-zero data returns pointer" started.
+◇ Test "Int.max is preserved" started.
+◇ Test "large pointer values are preserved" started.
+◇ Test "zero constant equals 0" started.
+◇ Test "Data is Equatable" started.
+◇ Suite Darwin started.
+✔ Test "pointer roundtrip preserves address" passed after 0.003 seconds.
+✔ Test "UnsafeMutableRawPointer init from zero data returns nil" passed after 0.003 seconds.
+✔ Test "UInt64.max is preserved" passed after 0.003 seconds.
+✔ Test "literal initialization works" passed after 0.003 seconds.
+◇ Suite Kernel started.
+✔ Test "zero constant equals 0" passed after 0.003 seconds.
+✔ Test "Data is Sendable" passed after 0.003 seconds.
+✔ Test "init from typed pointer preserves bitPattern" passed after 0.003 seconds.
+✔ Test "init from optional mutable raw pointer preserves bitPattern" passed after 0.003 seconds.
+✔ Test "negative values are preserved" passed after 0.003 seconds.
+✔ Test "init from nil pointer gives zero" passed after 0.003 seconds.
+✔ Test "literal initialization works" passed after 0.003 seconds.
+✔ Test "init from Int stores value" passed after 0.003 seconds.
+✔ Test "Int.min is preserved" passed after 0.003 seconds.
+✔ Test "Data is Equatable" passed after 0.003 seconds.
+✔ Test "init from raw pointer preserves bitPattern" passed after 0.003 seconds.
+✔ Test "init from UInt64 stores value" passed after 0.003 seconds.
+✔ Test "Data is Hashable" passed after 0.003 seconds.
+✔ Test "Data is Sendable" passed after 0.003 seconds.
+✔ Test "Data is Hashable" passed after 0.003 seconds.
+✔ Test "Int.max is preserved" passed after 0.003 seconds.
+✔ Test "large pointer values are preserved" passed after 0.003 seconds.
+✔ Test "zero constant equals 0" passed after 0.003 seconds.
+✔ Test "Data is Equatable" passed after 0.003 seconds.
+◇ Suite Process started.
+◇ Suite Event started.
+✔ Test "init from mutable typed pointer preserves bitPattern" passed after 0.003 seconds.
+◇ Suite Descriptor started.
+◇ Suite Queue started.
+◇ Suite Test started.
+◇ Suite Test started.
+◇ Suite Error started.
+◇ Suite Filter started.
+◇ Suite Event started.
+◇ Suite Flags started.
+✔ Test "UnsafeMutableRawPointer init from non-zero data returns pointer" passed after 0.003 seconds.
+◇ Suite Integration started.
+◇ Suite Performance started.
+✔ Suite Performance passed after 0.001 seconds.
+◇ Suite Integration started.
+◇ Suite EdgeCase started.
+✔ Suite EdgeCase passed after 0.001 seconds.
+◇ Suite Unit started.
+◇ Suite Test started.
+◇ Suite Flags started.
+◇ Suite Test started.
+◇ Suite Test started.
+◇ Suite Test started.
+◇ Suite EdgeCase started.
+✔ Suite EdgeCase passed after 0.001 seconds.
+◇ Suite Performance started.
+✔ Suite Performance passed after 0.001 seconds.
+◇ Suite Integration started.
+✔ Suite Integration passed after 0.001 seconds.
+◇ Suite Unit started.
+◇ Suite Test started.
+◇ Suite Unit started.
+◇ Suite EdgeCase started.
+✔ Suite EdgeCase passed after 0.001 seconds.
+◇ Suite Integration started.
+✔ Suite "Kernel.Event.Queue.Filter.Data Tests" passed after 0.004 seconds.
+✔ Suite Integration passed after 0.001 seconds.
+◇ Suite Performance started.
+✔ Suite Performance passed after 0.001 seconds.
+◇ Suite Integration started.
+✔ Suite Integration passed after 0.001 seconds.
+◇ Suite Performance started.
+◇ Suite Unit started.
+✔ Suite Performance passed after 0.001 seconds.
+◇ Suite Performance started.
+✔ Suite Performance passed after 0.001 seconds.
+◇ Suite Unit started.
+◇ Suite EdgeCase started.
+✔ Suite EdgeCase passed after 0.001 seconds.
+◇ Suite EdgeCase started.
+✔ Suite EdgeCase passed after 0.001 seconds.
+◇ Suite Integration started.
+✔ Suite Integration passed after 0.001 seconds.
+◇ Test "becomes readable when the process exits" started.
+◇ Test "vnode filter reports a write when a file appears in a watched directory" started.
+◇ Test "a negative timeout and an unknown descriptor are errors" started.
+◇ Test "timer filter fires once after an interval on the continuous clock" started.
+◇ Test "is readable at once for a process that has already exited" started.
+◇ Test "a poll whose timeout is longer than the kernel takes still reports what is there" started.
+◇ Test "timer filter fires at an absolute time on the continuous clock" started.
+◇ Test "nothing to register and no room to poll into do nothing" started.
+◇ Test "create returns valid kqueue descriptor" started.
+◇ Test "Kqueue namespace exists" started.
+◇ Suite Integration started.
+◇ Suite Unit started.
+✔ Suite Integration passed after 0.001 seconds.
+◇ Test "a poll reports one wakeup however often it was sent, and then none" started.
+◇ Suite Performance started.
+✔ Suite Performance passed after 0.001 seconds.
+◇ Suite EdgeCase started.
+◇ Test case passing 1 argument timeout → 2147483647.0 seconds to "a poll whose timeout is longer than the kernel takes still reports what is there" started.
+◇ Test case passing 1 argument timeout → 2147483648.0 seconds to "a poll whose timeout is longer than the kernel takes still reports what is there" started.
+◇ Test case passing 1 argument timeout → 9.223372036854776e+18 seconds to "a poll whose timeout is longer than the kernel takes still reports what is there" started.
+◇ Test case passing 1 argument timeout → 9.223372036854776e+19 seconds to "a poll whose timeout is longer than the kernel takes still reports what is there" started.
+◇ Test "error conforms to Equatable" started.
+◇ Test "error has description" started.
+◇ Test "error conforms to Swift.Error" started.
+◇ Test "kevent error captures posix error code" started.
+◇ Test "create error captures posix error code" started.
+◇ Test "read filter rawValue matches EVFILT_READ" started.
+◇ Test "vnode filter rawValue matches EVFILT_VNODE" started.
+◇ Test "filter conforms to Equatable" started.
+◇ Test "filter conforms to Hashable" started.
+◇ Test "read and write filters are distinct" started.
+◇ Test "write filter rawValue matches EVFILT_WRITE" started.
+◇ Test "timer filter rawValue matches EVFILT_TIMER" started.
+◇ Test "user filter rawValue matches EVFILT_USER" started.
+✔ Suite "Kernel.Event.Queue.Event.Data Tests" passed after 0.014 seconds.
+◇ Test "event data zero constant exists" started.
+◇ Test "event conforms to Equatable" started.
+◇ Test "event roundtrips through C conversion" started.
+◇ Test "event data roundtrips value" started.
+◇ Test "event conforms to Hashable" started.
+◇ Test "add and delete flags are distinct" started.
+◇ Test "flags combine with OR operator" started.
+◇ Test "none has rawValue zero" started.
+◇ Test "add flag rawValue matches EV_ADD" started.
+◇ Test "contains detects single flag" started.
+◇ Test "delete flag rawValue matches EV_DELETE" started.
+✔ Test "a negative timeout and an unknown descriptor are errors" passed after 0.009 seconds.
+✔ Test "is readable at once for a process that has already exited" passed after 0.009 seconds.
+✔ Test "timer filter fires at an absolute time on the continuous clock" passed after 0.009 seconds.
+✔ Test "a poll whose timeout is longer than the kernel takes still reports what is there" with 4 test cases passed after 0.009 seconds.
+✔ Test "nothing to register and no room to poll into do nothing" passed after 0.010 seconds.
+✔ Test "Kqueue namespace exists" passed after 0.010 seconds.
+◇ Test "contains returns true for contained flag" started.
+◇ Test "timer notes match their NOTE constants" started.
+◇ Test "contains returns true for none in any flags" started.
+◇ Test "init with rawValue stores value" started.
+◇ Test "Flags is Sendable" started.
+◇ Test "contains returns false for non-contained flag" started.
+◇ Test "none has rawValue of 0" started.
+◇ Test "rawValue roundtrip preserves value" started.
+◇ Test "trigger matches NOTE_TRIGGER" started.
+◇ Test "vnode notes match their NOTE constants" started.
+◇ Test "flags can be combined with |" started.
+◇ Test "Flags is Equatable" started.
+◇ Test "vnode notes combine and are found again" started.
+◇ Test "Flags is Hashable" started.
+✔ Test "a poll reports one wakeup however often it was sent, and then none" passed after 0.010 seconds.
+◇ Test "combining with none is identity" started.
+◇ Test "none combined with none is none" started.
+◇ Test "combining same flag is idempotent" started.
+✔ Test "error conforms to Equatable" passed after 0.003 seconds.
+✔ Test "error has description" passed after 0.003 seconds.
+✔ Test "error conforms to Swift.Error" passed after 0.002 seconds.
+✔ Test "kevent error captures posix error code" passed after 0.002 seconds.
+✔ Test "create error captures posix error code" passed after 0.002 seconds.
+✔ Test "read filter rawValue matches EVFILT_READ" passed after 0.003 seconds.
+✔ Test "vnode filter rawValue matches EVFILT_VNODE" passed after 0.003 seconds.
+✔ Test "filter conforms to Equatable" passed after 0.003 seconds.
+✔ Test "filter conforms to Hashable" passed after 0.002 seconds.
+✔ Test "read and write filters are distinct" passed after 0.002 seconds.
+✔ Test "write filter rawValue matches EVFILT_WRITE" passed after 0.002 seconds.
+✔ Test "timer filter rawValue matches EVFILT_TIMER" passed after 0.002 seconds.
+✔ Test "user filter rawValue matches EVFILT_USER" passed after 0.002 seconds.
+✔ Test "event data zero constant exists" passed after 0.002 seconds.
+✔ Test "event conforms to Equatable" passed after 0.002 seconds.
+✔ Test "event data roundtrips value" passed after 0.002 seconds.
+✔ Test "event conforms to Hashable" passed after 0.002 seconds.
+✔ Test "add and delete flags are distinct" passed after 0.002 seconds.
+✔ Test "flags combine with OR operator" passed after 0.002 seconds.
+✔ Test "none has rawValue zero" passed after 0.002 seconds.
+✔ Test "add flag rawValue matches EV_ADD" passed after 0.002 seconds.
+✔ Test "contains detects single flag" passed after 0.002 seconds.
+✔ Test "delete flag rawValue matches EV_DELETE" passed after 0.002 seconds.
+✔ Test "contains returns true for contained flag" passed after 0.001 seconds.
+✔ Test "timer notes match their NOTE constants" passed after 0.001 seconds.
+✔ Test "contains returns true for none in any flags" passed after 0.001 seconds.
+✔ Test "init with rawValue stores value" passed after 0.001 seconds.
+✔ Test "Flags is Sendable" passed after 0.001 seconds.
+✔ Test "contains returns false for non-contained flag" passed after 0.001 seconds.
+✔ Test "none has rawValue of 0" passed after 0.001 seconds.
+✔ Test "rawValue roundtrip preserves value" passed after 0.001 seconds.
+✔ Test "trigger matches NOTE_TRIGGER" passed after 0.001 seconds.
+✔ Test "vnode notes match their NOTE constants" passed after 0.001 seconds.
+✔ Test "flags can be combined with |" passed after 0.001 seconds.
+✔ Test "Flags is Equatable" passed after 0.001 seconds.
+✔ Test "vnode notes combine and are found again" passed after 0.001 seconds.
+✔ Test "Flags is Hashable" passed after 0.001 seconds.
+✔ Test "combining with none is identity" passed after 0.001 seconds.
+✔ Test "none combined with none is none" passed after 0.001 seconds.
+✔ Test "combining same flag is idempotent" passed after 0.001 seconds.
+✔ Suite Unit passed after 0.013 seconds.
+✔ Suite Unit passed after 0.013 seconds.
+✔ Suite Unit passed after 0.013 seconds.
+✔ Test "vnode filter reports a write when a file appears in a watched directory" passed after 0.012 seconds.
+✔ Test "create returns valid kqueue descriptor" passed after 0.012 seconds.
+✔ Suite Test passed after 0.013 seconds.
+✔ Suite Unit passed after 0.012 seconds.
+✔ Suite Test passed after 0.013 seconds.
+✔ Suite Test passed after 0.013 seconds.
+✔ Suite EdgeCase passed after 0.012 seconds.
+✔ Suite Error passed after 0.014 seconds.
+✔ Suite Test passed after 0.014 seconds.
+✔ Test "event roundtrips through C conversion" passed after 0.004 seconds.
+✔ Suite Flags passed after 0.014 seconds.
+✔ Suite Unit passed after 0.014 seconds.
+✔ Suite Flags passed after 0.014 seconds.
+✔ Suite Filter passed after 0.015 seconds.
+✔ Suite Unit passed after 0.014 seconds.
+✔ Suite Test passed after 0.014 seconds.
+✔ Suite Event passed after 0.015 seconds.
+✔ Test "timer filter fires once after an interval on the continuous clock" passed after 0.021 seconds.
+✔ Suite Integration passed after 0.022 seconds.
+✔ Suite Test passed after 0.022 seconds.
+✔ Suite Queue passed after 0.023 seconds.
+✔ Suite Event passed after 0.023 seconds.
+✔ Test "becomes readable when the process exits" passed after 0.272 seconds.
+✔ Suite Integration passed after 0.273 seconds.
+✔ Suite Test passed after 0.273 seconds.
+✔ Suite Descriptor passed after 0.273 seconds.
+✔ Suite Process passed after 0.274 seconds.
+✔ Suite Kernel passed after 0.274 seconds.
+✔ Suite Darwin passed after 0.277 seconds.
+✔ Suite Apple passed after 0.279 seconds.
+✔ Test run with 77 tests in 46 suites passed after 0.280 seconds.
