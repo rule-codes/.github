@@ -89,7 +89,8 @@ jobs:
       night: 2
       # The allocation count and the repository rules of every repository, for census's readiness.
       checks: true
-      # The interface, coverage, laws and conformances of every repository, in the shards of the checks (rule-codes/Issues#134).
+      # The interface, coverage, laws and conformances of every repository, and whether an RFC package covers its document,
+      # in the shards of the checks (rule-codes/Issues#134, #303).
       reports: true
       # The hidden-dependency count of every repository, in release with default traits.
       hidden: true
