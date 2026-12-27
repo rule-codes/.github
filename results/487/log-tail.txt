@@ -1,0 +1,399 @@
+✔ Test "A remote on another host, or on a port, names no repository" with 10 test cases passed after 0.011 seconds.
+✔ Test "Over HTTP a user or a credential before the host is dropped" with 3 test cases passed after 0.010 seconds.
+✔ Test "A path that is not exactly an owner and a name is refused" with 13 test cases passed after 0.010 seconds.
+✔ Test "Over SSH the user is git, and the git protocol takes none" with 5 test cases passed after 0.010 seconds.
+✔ Test "Text that is not exactly two parts spells no slug" with 5 test cases passed after 0.010 seconds.
+✔ Suite "GitHub.GraphQL Tests" passed after 1.347 seconds.
+✔ Suite "GitHub.Path Tests" passed after 1.348 seconds.
+✔ Suite "GitHub.API.Workflow.Run.Log.Failure Tests" passed after 1.347 seconds.
+◇ Test "a signed delivery printed by the webhook's router is answered by the served interface" started.
+◇ Test "a delivery posted where a product mounts the webhook is answered, and another method is not allowed" started.
+◇ Test "a delivery whose body was changed is refused and reaches no one" started.
+✔ Suite "GitHub.Path Replies Tests" passed after 1.347 seconds.
+✔ Suite "GitHub.API.Webhook Tests" passed after 1.347 seconds.
+✔ Suite "GitHub.API.Webhook.Repository Tests" passed after 1.347 seconds.
+✔ Suite "GitHub.API.Page Tests" passed after 1.347 seconds.
+✔ Suite "`GitHub.API.Repository.Slug Tests`.Unit" passed after 1.347 seconds.
+✔ Test "an error that GitHub answers with 200 is a denial" passed after 1.323 seconds.
+✔ Suite "GitHub.API.Repository.Slug Tests" passed after 1.351 seconds.
+✔ Suite "GitHub.API.OAuth Tests" passed after 1.351 seconds.
+✔ Test "a delivery posted where a product mounts the webhook is answered, and another method is not allowed" passed after 0.004 seconds.
+✔ Test "a signed delivery printed by the webhook's router is answered by the served interface" passed after 0.004 seconds.
+✔ Test "a delivery whose body was changed is refused and reaches no one" passed after 0.004 seconds.
+✔ Test "a client is made and called on a thread of the cooperative pool" passed after 1.351 seconds.
+✔ Suite Integration passed after 0.007 seconds.
+✔ Suite "GitHub.API Tests" passed after 1.352 seconds.
+✔ Suite Test passed after 0.112 seconds.
+✔ Suite Webhook passed after 1.351 seconds.
+✔ Suite API passed after 1.352 seconds.
+✔ Suite GitHubContracts passed after 1.352 seconds.
+✔ Test run with 84 tests in 16 suites passed after 1.352 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "GitHub.API.Workflow.Identity.Request Tests" started.
+◇ Suite "GitHub.API.Workflow.Identity.Keys Tests" started.
+◇ Suite "GitHub.API.Workflow.Identity Tests" started.
+◇ Test "a key that is not held makes them be read again, at most once a minute" started.
+◇ Test "keys GitHub does not give are a failure, and nothing is held" started.
+◇ Test "keys are read once for their lifetime, then again" started.
+◇ Test "an answer without a token is unreadable" started.
+◇ Test "another issuer, another audience and an expired token are refused" started.
+◇ Test "a token whose signature or claims were changed is forged" started.
+◇ Test "a job asks for a token of one audience with the bearer GitHub gave it" started.
+◇ Test "a signed token gives its repository, its ref and the file that holds its job" started.
+◇ Test "a client for an audience sends the token GitHub gave" started.
+◇ Test "a token that is not signed, or names a key GitHub does not publish, is refused" started.
+◇ Test "a workflow reference reads back what it writes, and refuses what is none" started.
+◇ Test case passing 2 arguments control → "public, max-age=600", lifetime → 600 to "keys are read once for their lifetime, then again" started.
+◇ Test case passing 2 arguments control → nil, lifetime → 3600 to "keys are read once for their lifetime, then again" started.
+✔ Test "an answer without a token is unreadable" passed after 5.695 seconds.
+✔ Test "keys GitHub does not give are a failure, and nothing is held" passed after 5.695 seconds.
+✔ Test "a key that is not held makes them be read again, at most once a minute" passed after 5.695 seconds.
+✔ Test "another issuer, another audience and an expired token are refused" passed after 5.695 seconds.
+✔ Test "a job asks for a token of one audience with the bearer GitHub gave it" passed after 5.695 seconds.
+✔ Test "a token whose signature or claims were changed is forged" passed after 5.695 seconds.
+✔ Test "a client for an audience sends the token GitHub gave" passed after 5.695 seconds.
+✔ Test "a signed token gives its repository, its ref and the file that holds its job" passed after 5.695 seconds.
+✔ Test "a workflow reference reads back what it writes, and refuses what is none" passed after 5.695 seconds.
+✔ Suite "GitHub.API.Workflow.Identity.Request Tests" passed after 5.695 seconds.
+✔ Test "a token that is not signed, or names a key GitHub does not publish, is refused" passed after 6.498 seconds.
+✔ Suite "GitHub.API.Workflow.Identity Tests" passed after 6.498 seconds.
+✔ Test "keys are read once for their lifetime, then again" with 2 test cases passed after 9.261 seconds.
+✔ Suite "GitHub.API.Workflow.Identity.Keys Tests" passed after 9.262 seconds.
+✔ Test run with 11 tests in 3 suites passed after 9.262 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "GitHub Tests" started.
+◇ Suite GitHubContracts started.
+◇ Suite GitHubContracts started.
+◇ Suite GitHubContracts started.
+◇ Suite API started.
+◇ Test "an address outside GitHub's API never gets the token, and a write is not sent twice" started.
+◇ Suite API started.
+◇ Suite API started.
+◇ Test "a read of a renamed repository is asked again at the address GitHub gives" started.
+◇ Suite Client started.
+◇ Suite Validators started.
+◇ Suite Download started.
+◇ Test "the API is asked with the token and version, and OAuth's pages without them" started.
+◇ Suite Following started.
+◇ Suite Revalidating started.
+◇ Test "a location that answers without a body is an empty log" started.
+◇ Test "a log given as text is that text, and a refused location keeps its status" started.
+◇ Test "a moved zipball is read at its location, and bytes are those bytes" started.
+◇ Test "a location that answers without a body is no bytes" started.
+◇ Test "a moved log is read at its location over the plain client, with no token" started.
+◇ Test "a write is sent as it is and keeps nothing" started.
+◇ Test "an answer larger than an eighth of the bytes is not kept" started.
+◇ Test "a second identical read sends If-None-Match and gives back the kept answer on 304" started.
+◇ Test "a refused location keeps its status" started.
+◇ Test "the kept answers stay within the bytes given, and the one used longest ago goes first" started.
+✔ Test "the API is asked with the token and version, and OAuth's pages without them" passed after 0.013 seconds.
+✔ Test "an address outside GitHub's API never gets the token, and a write is not sent twice" passed after 0.013 seconds.
+✔ Test "a read of a renamed repository is asked again at the address GitHub gives" passed after 0.013 seconds.
+✔ Test "a location that answers without a body is an empty log" passed after 0.006 seconds.
+✔ Suite Client passed after 0.013 seconds.
+✔ Suite "GitHub Tests" passed after 0.014 seconds.
+✔ Test "a moved zipball is read at its location, and bytes are those bytes" passed after 0.006 seconds.
+✔ Test "a moved log is read at its location over the plain client, with no token" passed after 0.006 seconds.
+✔ Test "a location that answers without a body is no bytes" passed after 0.006 seconds.
+✔ Test "a write is sent as it is and keeps nothing" passed after 0.006 seconds.
+✔ Test "an answer larger than an eighth of the bytes is not kept" passed after 0.006 seconds.
+✔ Test "a second identical read sends If-None-Match and gives back the kept answer on 304" passed after 0.005 seconds.
+✔ Test "the kept answers stay within the bytes given, and the one used longest ago goes first" passed after 0.006 seconds.
+✔ Suite API passed after 0.013 seconds.
+✔ Suite GitHubContracts passed after 0.014 seconds.
+✔ Suite Revalidating passed after 0.013 seconds.
+✔ Suite Validators passed after 0.013 seconds.
+✔ Suite API passed after 0.013 seconds.
+✔ Suite GitHubContracts passed after 0.014 seconds.
+✔ Test "a refused location keeps its status" passed after 0.008 seconds.
+✔ Test "a log given as text is that text, and a refused location keeps its status" passed after 0.008 seconds.
+✔ Suite Following passed after 0.016 seconds.
+✔ Suite Download passed after 0.016 seconds.
+✔ Suite API passed after 0.016 seconds.
+✔ Suite GitHubContracts passed after 0.017 seconds.
+✔ Test run with 13 tests in 12 suites passed after 0.017 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Git.Hosting+GitHub.API Tests" started.
+◇ Test "a moment outside the years 0 to 9999 is refused, not asked as another moment" started.
+◇ Test "the repositories of an owner are walked over the organization's pages" started.
+◇ Test "a GitHub failure is a hosting failure" started.
+◇ Test "the commits are newest first, from a moment on, and bounded by the limit" started.
+✔ Test "a moment outside the years 0 to 9999 is refused, not asked as another moment" passed after 0.756 seconds.
+✔ Test "a GitHub failure is a hosting failure" passed after 0.756 seconds.
+✔ Test "the commits are newest first, from a moment on, and bounded by the limit" passed after 0.764 seconds.
+✔ Test "the repositories of an owner are walked over the organization's pages" passed after 0.780 seconds.
+✔ Suite "Git.Hosting+GitHub.API Tests" passed after 0.780 seconds.
+✔ Test run with 4 tests in 1 suite passed after 0.780 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite GitHubContracts started.
+◇ Suite "GitHub.API.CLI.Owners Tests" started.
+◇ Suite API started.
+◇ Test "--owner, --org and the qualifiers of a search name the owner" started.
+◇ Suite CLI started.
+◇ Test "an api path takes {owner} from the checkout, and reads no field" started.
+◇ Test "a repository or an address among the arguments decides" started.
+◇ Test "two repositories of two owners are several" started.
+◇ Test "the path of gh api names the owner" started.
+◇ Test "without a github.com checkout a command that states no owner has none" started.
+◇ Test "the body and title of an issue are not read" started.
+◇ Test "the repository of -R and --repo decides" started.
+◇ Test "a command that states no owner is about the checkout's" started.
+◇ Suite Test started.
+◇ Test case passing 1 argument command → ["secret", "list", "--org", "globex"] to "--owner, --org and the qualifiers of a search name the owner" started.
+◇ Test case passing 1 argument command → ["secret", "list", "-o", "globex"] to "--owner, --org and the qualifiers of a search name the owner" started.
+◇ Test case passing 1 argument command → ["project", "list", "--owner", "globex"] to "--owner, --org and the qualifiers of a search name the owner" started.
+◇ Test case passing 1 argument command → ["search", "repos", "rocket", "--owner=globex"] to "--owner, --org and the qualifiers of a search name the owner" started.
+◇ Test case passing 1 argument command → ["search", "issues", "org:globex", "is:open"] to "--owner, --org and the qualifiers of a search name the owner" started.
+◇ Test case passing 1 argument command → ["repo", "view", "globex/rocket"] to "a repository or an address among the arguments decides" started.
+◇ Test case passing 1 argument command → ["search", "issues", "user:globex crash \"org:initech\""] to "--owner, --org and the qualifiers of a search name the owner" started.
+◇ Test case passing 1 argument command → ["repo", "clone", "globex/rocket", "acme/dir", "--", "--depth", "1"] to "a repository or an address among the arguments decides" started.
+◇ Test case passing 1 argument command → ["search", "code", "anvil repo:globex/rocket -repo:initech/tnt"] to "--owner, --org and the qualifiers of a search name the owner" started.
+◇ Test case passing 1 argument command → ["api", "repos/globex/rocket/issues"] to "the path of gh api names the owner" started.
+◇ Test case passing 1 argument command → ["repo", "clone", "git@github.com:globex/rocket.git"] to "a repository or an address among the arguments decides" started.
+◇ Test case passing 1 argument command → ["search", "code", "anvil", "--", "-org:initech", "org:globex"] to "--owner, --org and the qualifiers of a search name the owner" started.
+◇ Test case passing 1 argument command → ["api", "-X", "POST", "/orgs/globex/repos", "-f", "name=acme/anvil"] to "the path of gh api names the owner" started.
+◇ Test case passing 1 argument command → ["repo", "create", "globex/rocket", "--public"] to "a repository or an address among the arguments decides" started.
+◇ Test case passing 1 argument command → ["api", "--paginate", "users/globex/repos?per_page=100"] to "the path of gh api names the owner" started.
+◇ Test case passing 1 argument command → ["repo", "fork", "https://github.com/globex/rocket"] to "a repository or an address among the arguments decides" started.
+◇ Test case passing 1 argument command → ["api", "https://api.github.com/repos/globex/rocket"] to "the path of gh api names the owner" started.
+◇ Test case passing 1 argument command → ["repo", "list", "globex", "--limit", "5"] to "a repository or an address among the arguments decides" started.
+◇ Test case passing 1 argument command → ["api", "-H", "Accept: application/json", "--jq", ".[] | \"repos/acme\"", "repos/globex/rocket"] to "the path of gh api names the owner" started.
+◇ Test case passing 1 argument command → ["issue", "transfer", "7", "globex/rocket"] to "a repository or an address among the arguments decides" started.
+◇ Test case passing 1 argument command → ["issue", "view", "https://github.com/globex/rocket/issues/7"] to "a repository or an address among the arguments decides" started.
+◇ Test case passing 1 argument command → ["pr", "checks", "https://github.com/globex/rocket/pull/3", "--watch"] to "a repository or an address among the arguments decides" started.
+◇ Test case passing 1 argument command → ["issue", "comment", "https://github.com/globex/rocket/issues/7#issuecomment-1", "-b", "b"] to "a repository or an address among the arguments decides" started.
+◇ Test case passing 1 argument command → ["issue", "view", "7", "-R", "globex/rocket"] to "the repository of -R and --repo decides" started.
+◇ Test case passing 1 argument command → ["issue", "view", "7"] to "a command that states no owner is about the checkout's" started.
+◇ Test case passing 1 argument command → ["issue", "list", "--repo", "globex/rocket"] to "the repository of -R and --repo decides" started.
+◇ Test case passing 1 argument command → ["issue", "list", "--state", "open"] to "a command that states no owner is about the checkout's" started.
+◇ Test case passing 1 argument command → ["issue", "create", "--repo=globex/rocket", "--title", "t"] to "the repository of -R and --repo decides" started.
+◇ Suite Unit started.
+◇ Test case passing 1 argument command → ["issue", "create", "--title", "t", "--body", "b"] to "a command that states no owner is about the checkout's" started.
+◇ Test case passing 1 argument command → ["issue", "comment", "7", "-Rglobex/rocket", "-b", "b"] to "the repository of -R and --repo decides" started.
+◇ Test case passing 1 argument command → ["issue", "comment", "7", "--body", "b"] to "a command that states no owner is about the checkout's" started.
+◇ Test case passing 1 argument command → ["issue", "edit", "7", "-R=globex/rocket"] to "the repository of -R and --repo decides" started.
+◇ Test case passing 1 argument command → ["issue", "edit", "7", "--add-label", "bug"] to "a command that states no owner is about the checkout's" started.
+◇ Test case passing 1 argument command → ["issue", "-R", "github.com/globex/rocket", "close", "7"] to "the repository of -R and --repo decides" started.
+◇ Test case passing 1 argument command → ["issue", "close", "7", "-c", "done"] to "a command that states no owner is about the checkout's" started.
+◇ Test case passing 1 argument command → ["issue", "reopen", "7", "-R", "https://github.com/globex/rocket.git"] to "the repository of -R and --repo decides" started.
+◇ Test case passing 1 argument command → ["issue", "reopen", "7"] to "a command that states no owner is about the checkout's" started.
+◇ Test case passing 1 argument command → ["pr", "merge", "3", "-sdR", "globex/rocket"] to "the repository of -R and --repo decides" started.
+◇ Test case passing 1 argument command → ["pr", "view", "feature/roadrunner", "-c"] to "a command that states no owner is about the checkout's" started.
+◇ Test case passing 1 argument command → ["repo", "deploy-key", "list", "-R", "globex/rocket"] to "the repository of -R and --repo decides" started.
+◇ Test case passing 1 argument command → ["pr", "checkout", "globex/patch"] to "a command that states no owner is about the checkout's" started.
+◇ Test case passing 1 argument command → ["run", "list", "-R", "globex/rocket"] to "the repository of -R and --repo decides" started.
+◇ Test case passing 1 argument command → ["co", "globex/patch"] to "a command that states no owner is about the checkout's" started.
+◇ Test case passing 1 argument command → ["workflow", "run", "build.yml", "-R", "globex/rocket"] to "the repository of -R and --repo decides" started.
+◇ Test case passing 1 argument command → ["repo", "view", "-w"] to "a command that states no owner is about the checkout's" started.
+◇ Test case passing 1 argument command → ["release", "view", "v1", "-R", "globex/rocket"] to "the repository of -R and --repo decides" started.
+◇ Test case passing 1 argument command → ["repo", "list"] to "a command that states no owner is about the checkout's" started.
+◇ Test case passing 1 argument command → ["label", "list", "-R", "globex/rocket"] to "the repository of -R and --repo decides" started.
+◇ Test case passing 1 argument command → ["repo", "create", "rocket", "--private"] to "a command that states no owner is about the checkout's" started.
+◇ Test case passing 1 argument command → ["repo", "clone", "rocket", "globex/dir"] to "a command that states no owner is about the checkout's" started.
+◇ Test case passing 1 argument command → ["secret", "list", "-R", "globex/rocket"] to "the repository of -R and --repo decides" started.
+◇ Test case passing 1 argument command → ["search", "issues", "crash", "--repo", "globex/rocket"] to "the repository of -R and --repo decides" started.
+◇ Test case passing 1 argument command → ["repo", "fork", "--clone"] to "a command that states no owner is about the checkout's" started.
+◇ Test case passing 1 argument command → ["search", "code", "anvil", "-R", "globex/rocket"] to "the repository of -R and --repo decides" started.
+◇ Test case passing 1 argument command → ["run", "view", "12", "--log-failed"] to "a command that states no owner is about the checkout's" started.
+◇ Test case passing 1 argument command → ["agent-task", "create", "x", "--follow", "-R", "globex/rocket"] to "the repository of -R and --repo decides" started.
+◇ Test case passing 1 argument command → ["run", "ls", "-w", "build.yml"] to "a command that states no owner is about the checkout's" started.
+◇ Test case passing 1 argument command → ["attestation", "verify", "f", "--deny-self-hosted-runners", "--repo", "globex/rocket"] to "the repository of -R and --repo decides" started.
+◇ Test case passing 1 argument command → ["workflow", "run", "build.yml", "-f", "owner=globex", "--ref", "release/1"] to "a command that states no owner is about the checkout's" started.
+◇ Test case passing 1 argument command → ["repo", "license", "view", "-w", "-R", "globex/rocket"] to "the repository of -R and --repo decides" started.
+◇ Test case passing 1 argument command → ["release", "upload", "v1", "dist/anvil.zip"] to "a command that states no owner is about the checkout's" started.
+◇ Test case passing 1 argument command → ["at", "verify", "f", "--no-public-good", "-R", "globex/rocket"] to "the repository of -R and --repo decides" started.
+◇ Test case passing 1 argument command → ["release", "create", "v1", "--notes", "https://github.com/globex/rocket"] to "a command that states no owner is about the checkout's" started.
+◇ Test case passing 1 argument command → ["label", "create", "bug", "-d", "org:globex"] to "a command that states no owner is about the checkout's" started.
+◇ Test case passing 1 argument command → ["secret", "remove", "NAME", "-u", "-R", "globex/rocket"] to "the repository of -R and --repo decides" started.
+◇ Test case passing 1 argument command → ["secret", "list"] to "a command that states no owner is about the checkout's" started.
+◇ Test case passing 1 argument command → ["issue", "view", "7", "--a-flag-gh-does-not-have-yet", "--repo=globex/rocket"] to "the repository of -R and --repo decides" started.
+◇ Test case passing 1 argument command → ["browse", "Sources/anvil.swift"] to "a command that states no owner is about the checkout's" started.
+◇ Test case passing 1 argument command → ["gist", "create", "--a-flag-gh-does-not-have-yet", "-Rglobex/rocket"] to "the repository of -R and --repo decides" started.
+✔ Test "an api path takes {owner} from the checkout, and reads no field" passed after 0.003 seconds.
+✔ Test "two repositories of two owners are several" passed after 0.003 seconds.
+✔ Test "--owner, --org and the qualifiers of a search name the owner" with 8 test cases passed after 0.003 seconds.
+✔ Test "a repository or an address among the arguments decides" with 10 test cases passed after 0.003 seconds.
+✔ Test "the path of gh api names the owner" with 5 test cases passed after 0.003 seconds.
+✔ Test "without a github.com checkout a command that states no owner has none" passed after 0.003 seconds.
+✔ Test "the body and title of an issue are not read" passed after 0.003 seconds.
+✔ Test "a command that states no owner is about the checkout's" with 23 test cases passed after 0.003 seconds.
+✔ Test "the repository of -R and --repo decides" with 23 test cases passed after 0.003 seconds.
+◇ Test "a refusal is an answer with its status, not an error" started.
+◇ Test "a request that carries a token is not sent, so no command line holds it" started.
+◇ Test "gh that writes no response says why" started.
+◇ Test "a status line that no line break ends is read" started.
+◇ Test "output without a status code is malformed" started.
+◇ Test "a streamed answer keeps its status and body" started.
+◇ Test "gh is asked with the method, the header fields, the path and the body" started.
+◇ Test "the status, the header fields and the body are read from gh's output" started.
+◇ Test "gh's interface is sent through the same command" started.
+✔ Suite "GitHub.API.CLI.Owners Tests" passed after 0.003 seconds.
+✔ Test "a status line that no line break ends is read" passed after 0.002 seconds.
+✔ Test "a refusal is an answer with its status, not an error" passed after 0.016 seconds.
+✔ Test "the status, the header fields and the body are read from gh's output" passed after 0.016 seconds.
+✔ Test "output without a status code is malformed" passed after 0.016 seconds.
+✔ Test "a request that carries a token is not sent, so no command line holds it" passed after 0.017 seconds.
+✔ Test "a streamed answer keeps its status and body" passed after 0.035 seconds.
+✔ Test "gh is asked with the method, the header fields, the path and the body" passed after 0.039 seconds.
+✔ Test "gh that writes no response says why" passed after 0.046 seconds.
+✔ Test "gh's interface is sent through the same command" passed after 0.816 seconds.
+✔ Suite Unit passed after 0.817 seconds.
+✔ Suite Test passed after 0.820 seconds.
+✔ Suite CLI passed after 0.820 seconds.
+✔ Suite API passed after 0.820 seconds.
+✔ Suite GitHubContracts passed after 0.821 seconds.
+✔ Test run with 18 tests in 6 suites passed after 0.821 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "GitHub.App Tests" started.
+◇ Suite "GitHub.API.Owner.Tokens Tests" started.
+◇ Suite "GitHub.API.Owner.Tokens.Asked Tests" started.
+◇ Suite "GitHub App Tests" started.
+◇ Suite "GitHub App Key Tests" started.
+◇ Test "with every owner's token set, each owner is called with its own and the start line names no value" started.
+◇ Test "without a token of an owner's own, every request is sent as it was" started.
+◇ Test "an owner with a token of its own is called with it, by path and by a query's owner" started.
+◇ Suite "GitHub.App.Tokens Tests" started.
+◇ Test "a token set for an organization that nobody named is not read, and a call to it carries the shared one" started.
+◇ Test "in a mix, an owner without its own token and a request that names none take the shared one" started.
+◇ Test "only the client of the pass that deletes branches gets a token that writes contents" started.
+◇ Test "without the shared token, the token of acme takes its place" started.
+◇ Test "a value that no header can hold counts as no token" started.
+◇ Test "a read asks for a token that only reads" started.
+◇ Test "starting the failed jobs of a run again asks for actions, and nothing else" started.
+◇ Test "a private repository that moved is found with its new owner's token" started.
+◇ Test "a write the server has no use for is not sent" started.
+◇ Test "outsider is called with its own token, and without one not at all" started.
+◇ Test "with the App the old tokens reach none of the five organizations, and without it they do" started.
+◇ Test "the App alone is enough to call GitHub" started.
+◇ Test "starting a workflow asks for actions, and nothing else" started.
+◇ Test "a repository that no owner's token finds is not found" started.
+◇ Test "a query asks for a token that only reads, of the owner it names or else of acme" started.
+◇ Test "rejects anything that is not a login" started.
+◇ Test "adding an issue to the project asks for the organization's projects, and nothing else" started.
+◇ Test "no token and no key is in the start line or in an error" started.
+◇ Test "an owner without an installation is refused, never not found" started.
+◇ Test "a missing keychain item names the service and how to import a new key" started.
+◇ Test "parses a name=level permission" started.
+◇ Test "a cached token keeps its text" started.
+◇ Test "holds a token back once it is inside the refresh margin" started.
+◇ Test "rejects a malformed permission" started.
+◇ Test "encodes the assertion's signing input as unpadded base64url" started.
+◇ Test "keys the cache by owner and permission set, in any order" started.
+◇ Test "decodes the hex security prints for a multi-line secret" started.
+◇ Test "accepts a GitHub organization login" started.
+◇ Test "an identity that nothing gives is asked of the keychain" started.
+◇ Test "without a cached token the key file is read, and one that is no key is refused" started.
+◇ Test case passing 1 argument path → "/repos/acme-works/invented/actions/runs?branch=main" to "a read asks for a token that only reads" started.
+◇ Test case passing 1 argument path → "/repos/acme-works/invented/actions/runs/7/jobs" to "a read asks for a token that only reads" started.
+◇ Test case passing 1 argument path → "/repos/acme-works/invented/actions/jobs/7/logs" to "a read asks for a token that only reads" started.
+◇ Test case passing 1 argument path → "/repos/acme/invented-host" to "a private repository that moved is found with its new owner's token" started.
+◇ Test case passing 1 argument path → "/repos/acme-works/invented/commits/main" to "a read asks for a token that only reads" started.
+◇ Test case passing 1 argument path → "/repositories/7" to "a private repository that moved is found with its new owner's token" started.
+◇ Test case passing 1 argument path → "/repos/acme-works/invented/compare/a...b" to "a read asks for a token that only reads" started.
+◇ Test case passing 1 argument path → "/repositories/7/issues/12" to "a private repository that moved is found with its new owner's token" started.
+◇ Test case passing 1 argument path → "/repos/acme-works/invented/branches" to "a read asks for a token that only reads" started.
+◇ Test case passing 1 argument path → "/repos/acme-works/invented/issues/7" to "a read asks for a token that only reads" started.
+◇ Test case passing 1 argument path → "/repos/acme-works/invented" to "a read asks for a token that only reads" started.
+◇ Test case passing 1 argument path → "/orgs/acme-works/repos" to "a read asks for a token that only reads" started.
+◇ Test case passing 1 argument login → "" to "rejects anything that is not a login" started.
+◇ Test case passing 1 argument login → "-leading" to "rejects anything that is not a login" started.
+◇ Test case passing 1 argument login → "trailing-" to "rejects anything that is not a login" started.
+◇ Test case passing 1 argument login → "has space" to "rejects anything that is not a login" started.
+◇ Test case passing 1 argument login → "../escape" to "rejects anything that is not a login" started.
+◇ Test case passing 1 argument login → "a/b" to "rejects anything that is not a login" started.
+◇ Test case passing 1 argument login → "org?x" to "rejects anything that is not a login" started.
+◇ Test case passing 1 argument argument → "contents" to "rejects a malformed permission" started.
+◇ Test case passing 1 argument argument → "contents=" to "rejects a malformed permission" started.
+◇ Test case passing 1 argument argument → "=read" to "rejects a malformed permission" started.
+◇ Test case passing 1 argument argument → "contents=read=write" to "rejects a malformed permission" started.
+◇ Test case passing 1 argument argument → "Contents=read" to "rejects a malformed permission" started.
+◇ Test case passing 1 argument argument → "contents=READ" to "rejects a malformed permission" started.
+◇ Test case passing 1 argument login → "swift-molecules" to "accepts a GitHub organization login" started.
+◇ Test case passing 1 argument argument → "contents-x=read" to "rejects a malformed permission" started.
+◇ Test case passing 1 argument login → "swift-institute" to "accepts a GitHub organization login" started.
+◇ Test case passing 1 argument argument → "contents=read;rm -rf /" to "rejects a malformed permission" started.
+◇ Test case passing 1 argument login → "a" to "accepts a GitHub organization login" started.
+◇ Test case passing 1 argument argument → "" to "rejects a malformed permission" started.
+◇ Test case passing 1 argument login → "swift-ietf" to "accepts a GitHub organization login" started.
+✔ Test "without a token of an owner's own, every request is sent as it was" passed after 10.791 seconds.
+◇ Test "the error of a failed token call holds no token, key or assertion" started.
+◇ Test "the App proves itself with an assertion that the key's public half verifies" started.
+◇ Test "an owner outside the list is refused without a request" started.
+◇ Test "a level GitHub does not state is sent as it is, for GitHub to refuse" started.
+◇ Test "a kept token with less than five minutes left is not used" started.
+◇ Test "the error of a refused token call holds no token, key or assertion" started.
+◇ Test "an owner without the App is refused" started.
+◇ Test "a later process takes the token from the directory, and the file is its user's alone" started.
+◇ Test "tokens told no time read the system's clock" started.
+✔ Test "with every owner's token set, each owner is called with its own and the start line names no value" passed after 10.791 seconds.
+◇ Test "an organization and a personal account each get their own token, which is held until it is about to end" started.
+◇ Test "the hosting asks each owner with its own token and answers no private repository" started.
+◇ Test "two sets of permissions never share a token" started.
+✔ Test "a token set for an organization that nobody named is not read, and a call to it carries the shared one" passed after 10.791 seconds.
+◇ Test "a permission GitHub does not know is refused without a request, never left out of one" started.
+◇ Test "both armours of one key are the same key, and other text is refused" started.
+◇ Test "the error of a key that cannot be read holds nothing of its text" started.
+◇ Test "no token or key shows in a description" started.
+✔ Test "an owner with a token of its own is called with it, by path and by a query's owner" passed after 10.792 seconds.
+✔ Test "in a mix, an owner without its own token and a request that names none take the shared one" passed after 10.791 seconds.
+✔ Test "a value that no header can hold counts as no token" passed after 10.791 seconds.
+✔ Test "without the shared token, the token of acme takes its place" passed after 10.791 seconds.
+✔ Test "a read asks for a token that only reads" with 9 test cases passed after 10.791 seconds.
+✔ Test "starting the failed jobs of a run again asks for actions, and nothing else" passed after 10.792 seconds.
+✔ Test "a write the server has no use for is not sent" passed after 10.792 seconds.
+✔ Test "only the client of the pass that deletes branches gets a token that writes contents" passed after 10.792 seconds.
+✔ Test "a private repository that moved is found with its new owner's token" with 3 test cases passed after 10.792 seconds.
+✔ Test "outsider is called with its own token, and without one not at all" passed after 10.792 seconds.
+✔ Test "the App alone is enough to call GitHub" passed after 10.792 seconds.
+✔ Test "starting a workflow asks for actions, and nothing else" passed after 10.792 seconds.
+✔ Test "with the App the old tokens reach none of the five organizations, and without it they do" passed after 10.792 seconds.
+✔ Test "a query asks for a token that only reads, of the owner it names or else of acme" passed after 10.792 seconds.
+✔ Test "rejects anything that is not a login" with 7 test cases passed after 10.792 seconds.
+✔ Test "adding an issue to the project asks for the organization's projects, and nothing else" passed after 10.792 seconds.
+✔ Test "an owner without an installation is refused, never not found" passed after 10.792 seconds.
+✔ Test "a missing keychain item names the service and how to import a new key" passed after 10.792 seconds.
+✔ Test "parses a name=level permission" passed after 10.792 seconds.
+✔ Test "a cached token keeps its text" passed after 10.792 seconds.
+✔ Test "holds a token back once it is inside the refresh margin" passed after 10.792 seconds.
+✔ Test "encodes the assertion's signing input as unpadded base64url" passed after 10.792 seconds.
+✔ Test "rejects a malformed permission" with 9 test cases passed after 10.792 seconds.
+✔ Test "keys the cache by owner and permission set, in any order" passed after 10.792 seconds.
+✔ Test "decodes the hex security prints for a multi-line secret" passed after 10.792 seconds.
+✔ Test "accepts a GitHub organization login" with 4 test cases passed after 10.792 seconds.
+✔ Test "an identity that nothing gives is asked of the keychain" passed after 10.792 seconds.
+✔ Test "without a cached token the key file is read, and one that is no key is refused" passed after 10.792 seconds.
+✔ Suite "GitHub.API.Owner.Tokens Tests" passed after 18.059 seconds.
+✔ Test "a repository that no owner's token finds is not found" passed after 18.059 seconds.
+✔ Test "the error of a failed token call holds no token, key or assertion" passed after 7.268 seconds.
+✔ Test "the App proves itself with an assertion that the key's public half verifies" passed after 7.268 seconds.
+✔ Test "an owner outside the list is refused without a request" passed after 7.268 seconds.
+✔ Test "a level GitHub does not state is sent as it is, for GitHub to refuse" passed after 7.268 seconds.
+✔ Test "no token and no key is in the start line or in an error" passed after 18.059 seconds.
+✔ Test "a kept token with less than five minutes left is not used" passed after 7.268 seconds.
+✔ Test "the error of a refused token call holds no token, key or assertion" passed after 7.268 seconds.
+✔ Test "an owner without the App is refused" passed after 7.268 seconds.
+✔ Test "tokens told no time read the system's clock" passed after 7.268 seconds.
+✔ Test "a later process takes the token from the directory, and the file is its user's alone" passed after 7.268 seconds.
+✔ Test "the hosting asks each owner with its own token and answers no private repository" passed after 7.268 seconds.
+✔ Test "an organization and a personal account each get their own token, which is held until it is about to end" passed after 7.268 seconds.
+✔ Test "both armours of one key are the same key, and other text is refused" passed after 7.268 seconds.
+✔ Test "the error of a key that cannot be read holds nothing of its text" passed after 7.268 seconds.
+✔ Test "two sets of permissions never share a token" passed after 7.268 seconds.
+✔ Suite "GitHub App Tests" passed after 18.060 seconds.
+✔ Suite "GitHub App Key Tests" passed after 18.060 seconds.
+✔ Suite "GitHub.App Tests" passed after 18.060 seconds.
+✔ Suite "GitHub.API.Owner.Tokens.Asked Tests" passed after 18.060 seconds.
+✔ Test "a permission GitHub does not know is refused without a request, never left out of one" passed after 7.282 seconds.
+✔ Test "no token or key shows in a description" passed after 7.330 seconds.
+✔ Suite "GitHub.App.Tokens Tests" passed after 18.123 seconds.
+✔ Test run with 49 tests in 6 suites passed after 18.123 seconds.
