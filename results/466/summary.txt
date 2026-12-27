@@ -1,0 +1,30 @@
+===== SUMMARY (pkg rule-codes/apple-darwin@job-9949, exit 1) =====
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.003) seconds
+rule-codes/apple-darwin ebb3c9b
+✔ Test run with 10 tests in 7 suites passed after 0.101 seconds.
+✔ Test run with 5 tests in 3 suites passed after 0.001 seconds.
+✔ Test run with 6 tests in 3 suites passed after 0.002 seconds.
+✔ Test run with 75 tests in 55 suites passed after 0.155 seconds.
+✔ Test run with 8 tests in 3 suites passed after 0.095 seconds.
+✔ Test run with 9 tests in 4 suites passed after 0.045 seconds.
+✘ Suite Test failed after 0.022 seconds with 2 issues.
+✘ Test "a poll whose timeout no clock can hold still reports what is there" recorded an issue with 1 argument timeout → 9.223372036854776e+18 seconds at Apple.Darwin.Kernel.Event.Queue Tests.swift:168:10: Caught error: kevent failed (posix(22))
+✘ Test "a poll whose timeout no clock can hold still reports what is there" recorded an issue with 1 argument timeout → 9.223372036854776e+19 seconds at Apple.Darwin.Kernel.Event.Queue Tests.swift:168:10: Caught error: kevent failed (posix(22))
+✘ Test "a poll whose timeout no clock can hold still reports what is there" with 2 test cases failed after 0.010 seconds with 2 issues.
+✘ Test run with 77 tests in 46 suites failed after 0.226 seconds with 2 issues.
+----- failed expectations -----
+✘ Test "a poll whose timeout no clock can hold still reports what is there" recorded an issue with 1 argument timeout → 9.223372036854776e+18 seconds at Apple.Darwin.Kernel.Event.Queue Tests.swift:168:10: Caught error: kevent failed (posix(22))
+◇ Test case passing 1 argument timeout → 9.223372036854776e+19 seconds to "a poll whose timeout no clock can hold still reports what is there" started.
+✘ Test "a poll whose timeout no clock can hold still reports what is there" recorded an issue with 1 argument timeout → 9.223372036854776e+19 seconds at Apple.Darwin.Kernel.Event.Queue Tests.swift:168:10: Caught error: kevent failed (posix(22))
+◇ Suite Integration started.
+✔ Suite Integration passed after 0.001 seconds.
+✘ Test "a poll whose timeout no clock can hold still reports what is there" recorded an issue with 1 argument timeout → 9.223372036854776e+19 seconds at Apple.Darwin.Kernel.Event.Queue Tests.swift:168:10: Caught error: kevent failed (posix(22))
+◇ Suite Integration started.
+✔ Suite Integration passed after 0.001 seconds.
+◇ Suite Performance started.
+✔ Suite Performance passed after 0.001 seconds.
+----- error lines -----
+✘ Test "a poll whose timeout no clock can hold still reports what is there" recorded an issue with 1 argument timeout → 9.223372036854776e+18 seconds at Apple.Darwin.Kernel.Event.Queue Tests.swift:168:10: Caught error: kevent failed (posix(22))
+✘ Test "a poll whose timeout no clock can hold still reports what is there" recorded an issue with 1 argument timeout → 9.223372036854776e+19 seconds at Apple.Darwin.Kernel.Event.Queue Tests.swift:168:10: Caught error: kevent failed (posix(22))
