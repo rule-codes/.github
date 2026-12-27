@@ -1,0 +1,11 @@
+===== SUMMARY (pkg rule-codes/apple-darwin@b5c409d4b315d57b2bb3034124f694bbee59d9b2 --repeat 12, exit 1) =====
+rule-codes/apple-darwin b5c409d
+----- failed expectations -----
+----- error lines -----
+   |                 `- error: initialization of immutable value 'first' was never used; consider replacing with assignment to '_' or removing it [#NoUsage]
+   |                 `- error: initialization of immutable value 'second' was never used; consider replacing with assignment to '_' or removing it [#NoUsage]
+/Users/runner/work/_temp/w/src/apple-darwin/Tests/Apple Darwin Memory Tests/Apple.Darwin.Memory.Allocation.Trace Tests.swift:70:17: error: initialization of immutable value 'first' was never used; consider replacing with assignment to '_' or removing it [#NoUsage]
+/Users/runner/work/_temp/w/src/apple-darwin/Tests/Apple Darwin Memory Tests/Apple.Darwin.Memory.Allocation.Trace Tests.swift:72:17: error: initialization of immutable value 'second' was never used; consider replacing with assignment to '_' or removing it [#NoUsage]
+error: Build failed
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/apple-darwin/Tests/Apple\ Darwin\ Memory\ Tests/Apple.Darwin.Memory.Allocation.Trace\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: fatalError
