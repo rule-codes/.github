@@ -1,0 +1,39 @@
+===== SUMMARY (pkg pointfreeco/swift-sharing@3552faf8a6c18ce896ec5a72bd8c34755f0f03e0, exit 1) =====
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+pointfreeco/swift-sharing 3552faf
+✘ Test basics() failed after 0.286 seconds with 1 issue.
+✘ Test basics() recorded an issue at SharedChangeTrackerTests.swift:19:9: Expectation failed: diff($count, $count) == """
+✘ Test customDump() failed after 0.028 seconds with 3 issues.
+✘ Test customDump() recorded an issue at SharedTests.swift:286:9: Expectation failed: String(customDumping: $count) == "#1 0"
+✘ Test customDump() recorded an issue at SharedTests.swift:287:9: Expectation failed: String(customDumping: [$count, $count]) == """
+✘ Test customDump() recorded an issue at SharedTests.swift:297:9: Expectation failed: String(customDumping: [$count, $anotherCount, $count, $anotherCount]) == """
+✘ Test customDumpWithProjection() failed after 0.028 seconds with 1 issue.
+✘ Test customDumpWithProjection() recorded an issue at SharedTests.swift:318:9: Expectation failed: String(customDumping: State(count: $stats.count, stats: $stats)) == """
+✘ Test run with 136 tests in 22 suites failed after 24.645 seconds with 16 issues (including 11 known issues).
+----- failed expectations -----
+✘ Test basics() recorded an issue at SharedChangeTrackerTests.swift:19:9: Expectation failed: diff($count, $count) == """
+            - #1 0
+            + #1 1
+            """
+↳ diff($count, $count) == """
+✘ Test customDump() recorded an issue at SharedTests.swift:286:9: Expectation failed: String(customDumping: $count) == "#1 0"
+↳ String(customDumping: $count) == "#1 0" → false
+↳   String(customDumping: $count) → "0"
+✘ Test customDumpWithProjection() recorded an issue at SharedTests.swift:318:9: Expectation failed: String(customDumping: State(count: $stats.count, stats: $stats)) == """
+            SharedTests.StringRepresentations.State(
+✘ Test customDumpWithProjection() recorded an issue at SharedTests.swift:318:9: Expectation failed: String(customDumping: State(count: $stats.count, stats: $stats)) == """
+            SharedTests.StringRepresentations.State(
+              _count: #1 0,
+              _stats: #1 SharedTests.StringRepresentations.Stats(↩︎)
+            )
+✘ Test customDump() recorded an issue at SharedTests.swift:287:9: Expectation failed: String(customDumping: [$count, $count]) == """
+            [
+              [0]: #1 0,
+              [1]: #1 Int(↩︎)
+            ]
+✘ Test customDump() recorded an issue at SharedTests.swift:297:9: Expectation failed: String(customDumping: [$count, $anotherCount, $count, $anotherCount]) == """
+            [
+              [0]: #1 0,
+              [1]: #2 0,
+              [2]: #1 Int(↩︎),
+----- error lines -----

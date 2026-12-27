@@ -1,0 +1,399 @@
+        init() {
+          prepareDependencies {
+            $0.appStorageKeyFormatWarningEnabled = false
+          }
+          // ...
+        }
+        // ...
+      }
+◇ Test sharedCompetingDefaults() started.
+◇ Test publisher() started.
+◇ Test sharedReaderUnspecifiedWrappedValue() started.
+◇ Test newSubscribersReceiveLatestValue() started.
+◇ Test sharedUnspecifiedWrappedValue() started.
+◇ Test reloadExistingShared() started.
+◇ Test reassignSameKey() started.
+◇ Test reassignDifferentKey() started.
+◇ Test sharedCompetingDefaultsSameDefault() started.
+◇ Test retainPublisherInDerivedShared() started.
+◇ Test reloadDifferentKey() started.
+◇ Test defaultPersistsAfterSetting() started.
+◇ Test sharedReaderCompetingDefaultsSameDefault() started.
+◇ Test reassignDifferentKey_otherShared() started.
+◇ Test reloadExistingPersistedValue() started.
+━ Test suiteWarning() recorded a known issue at AppStorageKey.swift:331:26: Issue recorded
+↳ '@Shared(.appStorage("count"))' was given a new store object for an existing suite name ("/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/suite-warning").
+  
+  Shared app storage for a given suite should all share the same store object to ensure synchronization and observation. For example, define a store as a 'static let' and refer to this single instance when creating shared app storage:
+  
+      extension UserDefaults {
+        nonisolated(unsafe) static let mySuite = UserDefaults(
+          suiteName: "/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/suite-warning"
+        )!
+      }
+  
+      @Shared(.appStorage("count", store: .mySuite) var myProperty
+━ Test dontResumeLoadContinuation() recorded a known issue at SharedContinuations.swift:224:18: Issue recorded
+↳ 'DontResumeLoadContinuationKey()' leaked its continuation without one of its resume methods being invoked. This will cause tasks waiting on it to resume immediately.
+━ Test dontResumeLoadContinuation() recorded a known issue at SharedContinuations.swift:224:18: Issue recorded
+↳ 'DontResumeLoadContinuationKey()' leaked its continuation without one of its resume methods being invoked. This will cause tasks waiting on it to resume immediately.
+◇ Test case passing 1 argument initialValue → 0 to testCounterWithArguments(initialValue:) started.
+◇ Test case passing 1 argument initialValue → 1 to testCounterWithArguments(initialValue:) started.
+◇ Test case passing 1 argument initialValue → 2 to testCounterWithArguments(initialValue:) started.
+◇ Test case passing 1 argument initialValue → 3 to testCounterWithArguments(initialValue:) started.
+◇ Test case passing 1 argument initialValue → 4 to testCounterWithArguments(initialValue:) started.
+━ Test dontResumeSaveContinuation() recorded a known issue at SharedContinuations.swift:224:18: Issue recorded
+↳ 'DontResumeSaveContinuationKey()' leaked its continuation without one of its resume methods being invoked. This will cause tasks waiting on it to resume immediately.
+◇ Test case passing 1 argument initialValue → 5 to testCounterWithArguments(initialValue:) started.
+◇ Test case passing 1 argument initialValue → 6 to testCounterWithArguments(initialValue:) started.
+◇ Test case passing 1 argument initialValue → 7 to testCounterWithArguments(initialValue:) started.
+◇ Test case passing 1 argument initialValue → 8 to testCounterWithArguments(initialValue:) started.
+◇ Test case passing 1 argument initialValue → 9 to testCounterWithArguments(initialValue:) started.
+◇ Test case passing 1 argument initialValue → 10 to testCounterWithArguments(initialValue:) started.
+━ Test unassertedChanges() recorded a known issue at SharedChangeTrackerTests.swift:114:29: Issue recorded
+↳ Tracked unasserted changes to 'Shared<Int>(value: 1)': 0 → 1
+━ Test unwrappedShared() recorded a known issue at SharedChangeTrackerTests.swift:143:38: Issue recorded
+↳ Tracked unasserted changes to 'Shared<Int?>(value: Optional(2))': Optional(1) → Optional(2)
+✘ Test basics() recorded an issue at SharedChangeTrackerTests.swift:19:9: Expectation failed: diff($count, $count) == """
+            - #1 0
+            + #1 1
+            """
+↳ diff($count, $count) == """
+              - #1 0
+              + #1 1
+              """ → false
+↳   diff($count, $count) → "- 0
+    + 1"
+↳     some → "- 0
+      + 1"
+↳   """
+                - #1 0
+                + #1 1
+                """ → "- #1 0
+    + #1 1"
+↳     some → "- #1 0
+      + #1 1"
+◇ Test nesting() started.
+◇ Test lockingOrderWithDependencies() started.
+◇ Test modificationDate() started.
+◇ Test fileStorageDescription() started.
+◇ Test inMemory() started.
+◇ Test defaultDescription() started.
+◇ Test appStorageDescription() started.
+◇ Test valueDescription() started.
+◇ Test customDumpWithProjection() started.
+◇ Test customDump() started.
+◇ Test basics() started.
+◇ Test mutation() started.
+# Issue recorded (error): Tracked unasserted changes to 'Shared<CasePathsTraitTests.Route>(value: SharingTests.CasePathsTraitTests.Route.detail(1))': SharingTests.CasePathsTraitTests.Route.detail(0) → SharingTests.CasePathsTraitTests.Route.detail(1)
+◇ Test reader() started.
+━ Test tracking() recorded a known issue at CasePathsTraitTests.swift:101:29: Issue recorded
+↳ Tracked unasserted changes to 'Shared<CasePathsTraitTests.Route>(value: SharingTests.CasePathsTraitTests.Route.detail(1))': SharingTests.CasePathsTraitTests.Route.detail(0) → SharingTests.CasePathsTraitTests.Route.detail(1)
+◇ Test mapReader() started.
+◇ Test optional() started.
+◇ Test task() started.
+◇ Test collection() started.
+◇ Test appendWritableKeyPath() started.
+◇ Test appendKeyPath() started.
+✔ Test bool() passed after 0.285 seconds.
+✔ Test rawRepresentableString() passed after 0.285 seconds.
+✔ Test string() passed after 0.285 seconds.
+◇ Test readerDefault_writerDefault() started.
+◇ Test reader_writerDefault() started.
+◇ Test sharedLoadDefaultKeyUsesBaseReference() started.
+◇ Test writerDefault_reader() started.
+◇ Test loadDefaultKeyUsesBaseReference() started.
+◇ Test readerDefault_writer() started.
+◇ Test writerDefault_readerDefault() started.
+◇ Test sharedRequireDefaultKeyUsesBaseReference() started.
+◇ Test writer_readerDefault() started.
+◇ Test requireDefaultKeyUsesBaseReference() started.
+✔ Test date() passed after 0.286 seconds.
+✔ Test url() passed after 0.286 seconds.
+✔ Test testPersistenceKeySubscription() passed after 0.286 seconds.
+✔ Test int() passed after 0.286 seconds.
+✔ Test stringArray() passed after 0.286 seconds.
+✔ Test double() passed after 0.286 seconds.
+✔ Test codable() passed after 0.286 seconds.
+✔ Test optional() passed after 0.286 seconds.
+✔ Test rawRepresentableInt() passed after 0.286 seconds.
+✔ Test data() passed after 0.286 seconds.
+✔ Test optionalDefault() passed after 0.286 seconds.
+━ Test suiteWarning() passed after 0.286 seconds with 1 known issue.
+✔ Test rawRepresentableCodableString() passed after 0.286 seconds.
+━ Test dontResumeLoadContinuation() passed after 0.286 seconds with 2 known issues.
+✔ Test testCounterWithArguments(initialValue:) with 11 test cases passed after 0.286 seconds.
+✔ Test mapReader() passed after 0.286 seconds.
+✔ Test optionalURL() passed after 0.286 seconds.
+✔ Test nonPersisted() passed after 0.286 seconds.
+✔ Test comparePersistedAndNonPersisted() passed after 0.286 seconds.
+━ Test dontResumeSaveContinuation() passed after 0.286 seconds with 1 known issue.
+✔ Test differentProjections() passed after 0.286 seconds.
+✔ Test unreportedChanges() passed after 0.286 seconds.
+✔ Test invalidKeyWarningSuppression() passed after 0.287 seconds.
+✔ Test independentShareds() passed after 0.286 seconds.
+━ Test unassertedChanges() passed after 0.286 seconds with 1 known issue.
+━ Test unwrappedShared() passed after 0.286 seconds with 1 known issue.
+✔ Test mutation() passed after 0.286 seconds.
+✔ Test optionalDefault() passed after 0.286 seconds.
+✔ Test default() passed after 0.286 seconds.
+✔ Test assertedChanges() passed after 0.286 seconds.
+✘ Test basics() failed after 0.286 seconds with 1 issue.
+✔ Test isLoading() passed after 0.286 seconds.
+✔ Test isLoadingSubcriberYieldValue() passed after 0.286 seconds.
+✔ Test isLoadingReassign() passed after 0.286 seconds.
+✔ Test isLoadingSubcriberYieldIsLoading() passed after 0.286 seconds.
+━ Test invalidKeyWarning() recorded a known issue at AppStorageKey.swift:472:22: Issue recorded
+↳ A Shared app storage key ("@count") contains an invalid character ("@") for key-value observation. External updates will be observed less efficiently and accurately via notification center, instead.
+  
+  Please reformat this key by removing invalid characters in order to ensure efficient, cross-process observation.
+  
+  If you cannot control the format of this key and would like to silence this warning, override the '\.appStorageKeyFormatWarningEnabled' dependency at the entry point of your application. For example:
+  
+      import Dependencies
+  
+      @main
+      struct MyApp: App {
+        init() {
+          prepareDependencies {
+            $0.appStorageKeyFormatWarningEnabled = false
+          }
+          // ...
+        }
+        // ...
+      }
+✔ Test projectedValue() passed after 0.286 seconds.
+✔ Test "consecutive writes are persisted and can be loaded" passed after 0.286 seconds.
+✔ Test throttle() passed after 0.286 seconds.
+✔ Test noThrottling() passed after 0.286 seconds.
+✔ Test customEncodeDecode() passed after 0.286 seconds.
+✔ Test sharedCaseReflectsExternalMutation() passed after 0.286 seconds.
+✔ Test multipleInMemoryFileStorages() passed after 0.286 seconds.
+✔ Test readsCaseThroughShared() passed after 0.286 seconds.
+✔ Test sharedReaderReturnsNilForNonMatchingCase() passed after 0.286 seconds.
+✔ Test returnsNilForNonMatchingCase() passed after 0.286 seconds.
+✔ Test sharedReaderCaseReflectsExternalMutation() passed after 0.286 seconds.
+✔ Test decodeFailure() passed after 0.288 seconds.
+✔ Test writesAreDroppedAfterCaseSwitch() passed after 0.288 seconds.
+✘ Test customDump() recorded an issue at SharedTests.swift:286:9: Expectation failed: String(customDumping: $count) == "#1 0"
+↳ String(customDumping: $count) == "#1 0" → false
+↳   String(customDumping: $count) → "0"
+✘ Test customDumpWithProjection() recorded an issue at SharedTests.swift:318:9: Expectation failed: String(customDumping: State(count: $stats.count, stats: $stats)) == """
+            SharedTests.StringRepresentations.State(
+              _count: #1 0,
+              _stats: #1 SharedTests.StringRepresentations.Stats(↩︎)
+            )
+            """
+↳ This test shows that the custom dump behavior identifying by root object identifier is not ideal: it causes a larger dump to be truncated if a smaller slice of it was dumped earlier.
+↳ String(customDumping: State(count: $stats.count, stats: $stats)) == """
+              SharedTests.StringRepresentations.State(
+                _count: #1 0,
+                _stats: #1 SharedTests.StringRepresentations.Stats(↩︎)
+              )
+              """ → false
+↳   String(customDumping: State(count: $stats.count, stats: $stats)) → "SharedTests.StringRepresentations.State(
+      _count: 0,
+      _stats: SharedTests.StringRepresentations.Stats(↩︎)
+    )"
+↳   """
+                SharedTests.StringRepresentations.State(
+                  _count: #1 0,
+                  _stats: #1 SharedTests.StringRepresentations.Stats(↩︎)
+                )
+                """ → "SharedTests.StringRepresentations.State(
+      _count: #1 0,
+      _stats: #1 SharedTests.StringRepresentations.Stats(↩︎)
+    )"
+✔ Test writesCaseThroughShared() passed after 0.303 seconds.
+✔ Test implicitLoadError() passed after 0.303 seconds.
+✔ Test multipleFiles() passed after 0.303 seconds.
+━ Test tracking() passed after 0.303 seconds with 1 known issue.
+✔ Test basics() passed after 0.303 seconds.
+✔ Test saveErrorWhenInvokingSave() passed after 0.305 seconds.
+✔ Test userInitiatedLoadError() passed after 0.306 seconds.
+✔ Test saveErrorLoadErrorInterplay() passed after 0.306 seconds.
+✔ Test explicitRequireError() passed after 0.306 seconds.
+✔ Test saveErrorSticksAround() passed after 0.306 seconds.
+✔ Test subscribeError() passed after 0.306 seconds.
+✔ Test saveError() passed after 0.306 seconds.
+✔ Test initialValue() passed after 0.305 seconds.
+✔ Test sharedReaderCompetingDefaults() passed after 0.305 seconds.
+✔ Test assignedDefaultPersistsAfterReferenceRelease() passed after 0.305 seconds.
+✔ Test sharedCompetingDefaults() passed after 0.245 seconds.
+✔ Test sharedReaderUnspecifiedWrappedValue() passed after 0.244 seconds.
+✔ Test sharedUnspecifiedWrappedValue() passed after 0.214 seconds.
+✘ Test customDump() recorded an issue at SharedTests.swift:287:9: Expectation failed: String(customDumping: [$count, $count]) == """
+            [
+              [0]: #1 0,
+              [1]: #1 Int(↩︎)
+            ]
+            """
+↳ String(customDumping: [$count, $count]) == """
+              [
+                [0]: #1 0,
+                [1]: #1 Int(↩︎)
+              ]
+              """ → false
+↳   String(customDumping: [$count, $count]) → "[
+      [0]: 0,
+      [1]: Int(↩︎)
+    ]"
+↳   """
+                [
+                  [0]: #1 0,
+                  [1]: #1 Int(↩︎)
+                ]
+                """ → "[
+      [0]: #1 0,
+      [1]: #1 Int(↩︎)
+    ]"
+✘ Test customDump() recorded an issue at SharedTests.swift:297:9: Expectation failed: String(customDumping: [$count, $anotherCount, $count, $anotherCount]) == """
+            [
+              [0]: #1 0,
+              [1]: #2 0,
+              [2]: #1 Int(↩︎),
+              [3]: #2 Int(↩︎)
+            ]
+            """
+↳ String(customDumping: [$count, $anotherCount, $count, $anotherCount]) == """
+              [
+                [0]: #1 0,
+                [1]: #2 0,
+                [2]: #1 Int(↩︎),
+                [3]: #2 Int(↩︎)
+              ]
+              """ → false
+↳   String(customDumping: [$count, $anotherCount, $count, $anotherCount]) → "[
+      [0]: 0,
+      [1]: #1 0,
+      [2]: Int(↩︎),
+      [3]: #1 Int(↩︎)
+    ]"
+↳   """
+                [
+                  [0]: #1 0,
+                  [1]: #2 0,
+                  [2]: #1 Int(↩︎),
+                  [3]: #2 Int(↩︎)
+                ]
+                """ → "[
+      [0]: #1 0,
+      [1]: #2 0,
+      [2]: #1 Int(↩︎),
+      [3]: #2 Int(↩︎)
+    ]"
+✔ Test sharedCompetingDefaultsSameDefault() passed after 0.214 seconds.
+✔ Test defaultPersistsAfterSetting() passed after 0.171 seconds.
+✔ Test sharedReaderCompetingDefaultsSameDefault() passed after 0.171 seconds.
+✔ Test persistedShared() passed after 0.309 seconds.
+✔ Test nonPersistedShared() passed after 0.309 seconds.
+✔ Test nesting() passed after 0.031 seconds.
+✔ Test modificationDate() passed after 0.028 seconds.
+✔ Test inMemory() passed after 0.028 seconds.
+✔ Test fileStorageDescription() passed after 0.028 seconds.
+✔ Test valueDescription() passed after 0.028 seconds.
+✔ Test defaultDescription() passed after 0.028 seconds.
+✔ Test appStorageDescription() passed after 0.028 seconds.
+✘ Test customDumpWithProjection() failed after 0.028 seconds with 1 issue.
+✔ Test mutation() passed after 0.028 seconds.
+✔ Test casePathMutationTriggersObservation() passed after 0.309 seconds.
+✔ Test reader() passed after 0.027 seconds.
+✔ Test mapReader() passed after 0.027 seconds.
+✔ Test optional() passed after 0.027 seconds.
+✔ Test collection() passed after 0.027 seconds.
+✔ Test appendWritableKeyPath() passed after 0.027 seconds.
+✔ Test appendKeyPath() passed after 0.027 seconds.
+✔ Test readerDefault_writerDefault() passed after 0.024 seconds.
+✔ Test reader_writerDefault() passed after 0.024 seconds.
+✔ Test sharedLoadDefaultKeyUsesBaseReference() passed after 0.024 seconds.
+✔ Test writerDefault_reader() passed after 0.024 seconds.
+✔ Test loadDefaultKeyUsesBaseReference() passed after 0.024 seconds.
+✔ Test readerDefault_writer() passed after 0.024 seconds.
+✔ Test writerDefault_readerDefault() passed after 0.024 seconds.
+✘ Test customDump() failed after 0.028 seconds with 3 issues.
+✔ Test sharedRequireDefaultKeyUsesBaseReference() passed after 0.024 seconds.
+✔ Test requireDefaultKeyUsesBaseReference() passed after 0.024 seconds.
+✔ Test writer_readerDefault() passed after 0.024 seconds.
+━ Suite ContinuationTests passed after 0.312 seconds with 3 known issues.
+✔ Suite MyTests passed after 0.311 seconds.
+✔ Suite EquatableTests passed after 0.312 seconds.
+✘ Suite SharedChangeTrackingTests failed after 0.312 seconds with 3 issues (including 2 known issues).
+✔ Test referenceCounting() passed after 0.310 seconds.
+✔ Test newSubscribersReceiveLatestValue() passed after 0.218 seconds.
+✔ Test initialValue() passed after 0.310 seconds.
+✔ Suite ObservationTests passed after 0.312 seconds.
+✔ Suite InMemoryFileStorageTests passed after 0.311 seconds.
+✘ Suite StringRepresentations failed after 0.311 seconds with 4 issues.
+✔ Suite BoxReference passed after 0.311 seconds.
+━ Suite CasePathsTraitTests passed after 0.312 seconds with 1 known issue.
+✔ Test task() passed after 0.028 seconds.
+✔ Suite DefaultNotDefaultInterplay passed after 0.311 seconds.
+✔ Suite InMemoryTests passed after 0.312 seconds.
+✔ Suite DefaultTests passed after 0.312 seconds.
+✔ Suite Transformations passed after 0.311 seconds.
+✔ Test basics() passed after 0.041 seconds.
+◇ Test initialValue() started.
+✔ Test initialValue() passed after 0.002 seconds.
+◇ Test writeFile() started.
+✔ Test reloadExistingShared() passed after 0.233 seconds.
+✔ Test reloadDifferentKey() passed after 0.237 seconds.
+✔ Test reloadExistingPersistedValue() passed after 0.193 seconds.
+━ Test invalidKeyWarning() passed after 0.340 seconds with 2 known issues.
+━ Suite AppStorageTests passed after 0.341 seconds with 3 known issues.
+✔ Test publisher() passed after 0.305 seconds.
+✔ Test reassignSameKey() passed after 0.274 seconds.
+✔ Test binding() passed after 0.367 seconds.
+✔ Test reassignDifferentKey() passed after 0.273 seconds.
+✔ Test retainPublisherInDerivedShared() passed after 0.272 seconds.
+✔ Test reassignDifferentKey_otherShared() passed after 0.222 seconds.
+✔ Suite SharedPublisherTests passed after 0.368 seconds.
+✔ Suite BindingTests passed after 0.368 seconds.
+✔ Test writeFile() passed after 0.127 seconds.
+◇ Test deleteFile() started.
+✔ Test loadErrorSticksAround() passed after 0.452 seconds.
+✔ Suite ErrorThrowingTests passed after 0.454 seconds.
+✔ Test isLoadingInitRequire() passed after 0.453 seconds.
+✔ Test isLoadingLoadKey() passed after 0.453 seconds.
+✔ Suite IsLoadingTests passed after 0.454 seconds.
+✔ Test deleteFile() passed after 0.109 seconds.
+◇ Test moveFile() started.
+✔ Test lockingOrderWithDependencies() passed after 0.836 seconds.
+✔ Suite Persistence passed after 1.114 seconds.
+✘ Suite SharedTests failed after 1.115 seconds with 4 issues.
+✔ Test moveFile() passed after 1.757 seconds.
+◇ Test moveFileThenWrite() started.
+✔ Test moveFileThenWrite() passed after 1.174 seconds.
+◇ Test testDeleteFileThenWriteToFile() started.
+✔ Test testDeleteFileThenWriteToFile() passed after 0.312 seconds.
+◇ Test cancelThrottleWhenFileIsDeleted() started.
+✔ Test cancelThrottleWhenFileIsDeleted() passed after 1.316 seconds.
+◇ Test writeFileWhileThrottling() started.
+━ Test writeFileWhileThrottling() recorded a known issue at FileStorageTests.swift:349:13: Expectation failed: $users.loadError != nil
+↳ Throttled work should be cancelled when an external write occurs.
+↳ $users.loadError != nil → false
+↳   $users.loadError → nil
+━ Test writeFileWhileThrottling() recorded a known issue at FileStorageTests.swift:350:17: Expectation failed: Data(contentsOf: .fileURL) == Data()
+↳ Throttled work should be cancelled when an external write occurs.
+↳ Data(contentsOf: .fileURL) == Data() → false
+━ Test writeFileWhileThrottling() passed after 1.279 seconds with 2 known issues.
+◇ Test updateFileSystemFromBackgroundThread() started.
+✔ Test updateFileSystemFromBackgroundThread() passed after 0.001 seconds.
+◇ Test multipleMutations() started.
+✔ Test multipleMutations() passed after 7.452 seconds.
+◇ Test multipleMutationsFromMultipleThreads() started.
+✔ Test multipleMutationsFromMultipleThreads() passed after 1.299 seconds.
+◇ Test emptyData() started.
+✔ Test emptyData() passed after 0.004 seconds.
+◇ Test stubData() started.
+✔ Test stubData() passed after 0.012 seconds.
+◇ Test corruptData() started.
+✔ Test corruptData() passed after 0.144 seconds.
+◇ Test twoShareds() started.
+✔ Test twoShareds() passed after 4.634 seconds.
+◇ Test externalAtomicWrite() started.
+✔ Test externalAtomicWrite() passed after 4.689 seconds.
+━ Suite LiveTests passed after 24.644 seconds with 2 known issues.
+━ Suite FileStorageTests passed after 24.644 seconds with 2 known issues.
+✘ Test run with 136 tests in 22 suites failed after 24.645 seconds with 16 issues (including 11 known issues).
+Note: Some test targets reported failures:
+  - SharingTests (Swift Testing)
