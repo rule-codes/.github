@@ -1,0 +1,93 @@
+===== SUMMARY (pkg rule-codes/apple-darwin@job-9535 --repeat 40, exit 1) =====
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.003) seconds
+repeat: 24 of 40 runs failed
+repeat: failed in 15 of 40 runs: "a recording changes no count"
+repeat: failed in 9 of 40 runs: "a function that no module exports is named, with each of its calls and its bytes"
+repeat: run 10 of 40, exit 1
+repeat: run 11 of 40, exit 1
+repeat: run 12 of 40, exit 0
+repeat: run 13 of 40, exit 1
+repeat: run 14 of 40, exit 1
+repeat: run 15 of 40, exit 1
+repeat: run 16 of 40, exit 0
+repeat: run 17 of 40, exit 1
+repeat: run 18 of 40, exit 0
+repeat: run 19 of 40, exit 0
+repeat: run 2 of 40, exit 1
+repeat: run 20 of 40, exit 1
+repeat: run 21 of 40, exit 0
+repeat: run 22 of 40, exit 1
+repeat: run 23 of 40, exit 0
+repeat: run 24 of 40, exit 0
+repeat: run 25 of 40, exit 1
+repeat: run 26 of 40, exit 1
+repeat: run 27 of 40, exit 0
+repeat: run 28 of 40, exit 1
+repeat: run 29 of 40, exit 1
+repeat: run 3 of 40, exit 1
+repeat: run 30 of 40, exit 1
+repeat: run 31 of 40, exit 0
+----- failed expectations -----
+✘ Test "a function that no module exports is named, with each of its calls and its bytes" recorded an issue at Apple.Darwin.Memory.Allocation.Trace Tests.swift:48:13: Expectation failed: calls.map(\.bytes) == [Cardinal(40), Cardinal(40), Cardinal(40)]
+↳ calls.map(\.bytes) == [Cardinal(40), Cardinal(40), Cardinal(40)] → false
+↳   calls.map(\.bytes) → [40, 48, 40, 40]
+↳   [Cardinal(40), Cardinal(40), Cardinal(40)] → [40, 40, 40]
+✘ Test "a function that no module exports is named, with each of its calls and its bytes" failed after 0.006 seconds with 1 issue.
+✘ Test "a function that no module exports is named, with each of its calls and its bytes" recorded an issue at Apple.Darwin.Memory.Allocation.Trace Tests.swift:48:13: Expectation failed: calls.map(\.bytes) == [Cardinal(40), Cardinal(40), Cardinal(40)]
+↳ calls.map(\.bytes) == [Cardinal(40), Cardinal(40), Cardinal(40)] → false
+↳   calls.map(\.bytes) → [40, 48, 40, 40]
+↳   [Cardinal(40), Cardinal(40), Cardinal(40)] → [40, 40, 40]
+✔ Test "capture reports the blocks and bytes in use" passed after 0.001 seconds.
+✘ Test "a recording changes no count" recorded an issue at Apple.Darwin.Memory.Allocation.Trace Tests.swift:80:29: Issue recorded
+↳ DIAGNOSTIC plain Count(calls: 2, bytes: 120) again Count(calls: 1, bytes: 72) recorded Count(calls: 1, bytes: 72) first 9 second 10
+  CALL 0 type 10 size 72 tracing 0
+    FRAME 0 Apple Darwin Memory Tests allocation_count_logger
+    FRAME 1 libsystem_malloc.dylib _malloc_zone_malloc_instrumented_or_legacy
+✘ Test "a recording changes no count" recorded an issue at Apple.Darwin.Memory.Allocation.Trace Tests.swift:82:13: Expectation failed: plain == recorded
+↳ plain == recorded → false
+↳   plain → Count(calls: 2, bytes: 120)
+↳     calls → 2
+↳       rawValue → 2
+✘ Test "a function that no module exports is named, with each of its calls and its bytes" recorded an issue at Apple.Darwin.Memory.Allocation.Trace Tests.swift:48:13: Expectation failed: calls.map(\.bytes) == [Cardinal(40), Cardinal(40), Cardinal(40)]
+↳ calls.map(\.bytes) == [Cardinal(40), Cardinal(40), Cardinal(40)] → false
+↳   calls.map(\.bytes) → [40, 48, 40, 40]
+↳   [Cardinal(40), Cardinal(40), Cardinal(40)] → [40, 40, 40]
+✘ Test "a function that no module exports is named, with each of its calls and its bytes" failed after 0.007 seconds with 1 issue.
+✘ Test "a function that no module exports is named, with each of its calls and its bytes" recorded an issue at Apple.Darwin.Memory.Allocation.Trace Tests.swift:48:13: Expectation failed: calls.map(\.bytes) == [Cardinal(40), Cardinal(40), Cardinal(40)]
+↳ calls.map(\.bytes) == [Cardinal(40), Cardinal(40), Cardinal(40)] → false
+↳   calls.map(\.bytes) → [40, 48, 40, 40]
+↳   [Cardinal(40), Cardinal(40), Cardinal(40)] → [40, 40, 40]
+✘ Test "a function that no module exports is named, with each of its calls and its bytes" failed after 0.007 seconds with 1 issue.
+✘ Test "a function that no module exports is named, with each of its calls and its bytes" recorded an issue at Apple.Darwin.Memory.Allocation.Trace Tests.swift:48:13: Expectation failed: calls.map(\.bytes) == [Cardinal(40), Cardinal(40), Cardinal(40)]
+↳ calls.map(\.bytes) == [Cardinal(40), Cardinal(40), Cardinal(40)] → false
+↳   calls.map(\.bytes) → [40, 48, 40, 40]
+↳   [Cardinal(40), Cardinal(40), Cardinal(40)] → [40, 40, 40]
+✘ Test "a function that no module exports is named, with each of its calls and its bytes" failed after 0.006 seconds with 1 issue.
+✘ Test "a recording changes no count" recorded an issue at Apple.Darwin.Memory.Allocation.Trace Tests.swift:80:29: Issue recorded
+↳ DIAGNOSTIC plain Count(calls: 2, bytes: 120) again Count(calls: 1, bytes: 72) recorded Count(calls: 1, bytes: 72) first 9 second 10
+  CALL 0 type 10 size 72 tracing 0
+    FRAME 0 Apple Darwin Memory Tests allocation_count_logger
+    FRAME 1 libsystem_malloc.dylib _malloc_zone_malloc_instrumented_or_legacy
+✘ Test "a recording changes no count" recorded an issue at Apple.Darwin.Memory.Allocation.Trace Tests.swift:82:13: Expectation failed: plain == recorded
+↳ plain == recorded → false
+↳   plain → Count(calls: 2, bytes: 120)
+↳     calls → 2
+↳       rawValue → 2
+✘ Test "a function that no module exports is named, with each of its calls and its bytes" recorded an issue at Apple.Darwin.Memory.Allocation.Trace Tests.swift:48:13: Expectation failed: calls.map(\.bytes) == [Cardinal(40), Cardinal(40), Cardinal(40)]
+↳ calls.map(\.bytes) == [Cardinal(40), Cardinal(40), Cardinal(40)] → false
+↳   calls.map(\.bytes) → [40, 48, 40, 40]
+↳   [Cardinal(40), Cardinal(40), Cardinal(40)] → [40, 40, 40]
+✘ Test "a function that no module exports is named, with each of its calls and its bytes" failed after 0.008 seconds with 1 issue.
+✘ Test "a recording changes no count" recorded an issue at Apple.Darwin.Memory.Allocation.Trace Tests.swift:80:29: Issue recorded
+↳ DIAGNOSTIC plain Count(calls: 2, bytes: 120) again Count(calls: 1, bytes: 72) recorded Count(calls: 1, bytes: 72) first 9 second 10
+  CALL 0 type 10 size 72 tracing 0
+    FRAME 0 Apple Darwin Memory Tests allocation_count_logger
+    FRAME 1 libsystem_malloc.dylib _malloc_zone_malloc_instrumented_or_legacy
+✘ Test "a recording changes no count" recorded an issue at Apple.Darwin.Memory.Allocation.Trace Tests.swift:82:13: Expectation failed: plain == recorded
+↳ plain == recorded → false
+↳   plain → Count(calls: 2, bytes: 120)
+↳     calls → 2
+↳       rawValue → 2
+----- error lines -----
