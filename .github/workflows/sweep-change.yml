@@ -6,6 +6,8 @@ name: sweep-change
 # the sweep of each platform for each list, waits for them, and writes one answer to comparisons/ on the branch sweeps:
 # passed, broken by the change, red before as well, or not checked with the reason. It is green only when every dependent
 # passed. A result that is kept for the same inputs is not measured again. Every runner is a hosted one of GitHub's.
+# Only public repositories are read, so a private dependent is neither measured nor named: whoever knows the private
+# ones counts each that the answer does not list as not checked.
 
 run-name: sweep-change of ${{ inputs.repository }} from ${{ inputs.before }} to ${{ inputs.after }}
 
