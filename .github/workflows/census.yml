@@ -385,6 +385,41 @@ jobs:
           path: work/sent
           key: fork-speed-${{ github.run_id }}
 
+  # A fork states the commit of its untouched original; a sweep measures it there (hops and allocations per public
+  # call). rule codes fork baselines starts one for each stated baseline none was started for (job 9562), and the
+  # cache holds which were.
+  baselines:
+    name: Measure the baselines not measured yet
+    if: inputs.at == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Take rule
+        uses: rule-codes/.github/.github/actions/rule@main
+      - name: Read where the forks are held
+        run: curl -fsS --create-dirs --retry 5 --retry-all-errors -m 60 -o work/placement.json https://rule.codes/repositories/placement.json
+      - name: Take the marks
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: work/measured
+          key: fork-baselines-${{ github.run_id }}
+          restore-keys: fork-baselines-
+      - name: Start a sweep at each baseline not measured yet
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          tool/rule codes fork baselines --placement work/placement.json --marks work/measured
+          --repository "${{ github.repository }}" --ref "${{ github.ref_name }}"
+      - name: Keep the marks
+        if: always() && hashFiles('work/measured/*') != ''
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: work/measured
+          key: fork-baselines-${{ github.run_id }}-${{ github.run_attempt }}
+
   upstreams:
     name: Compare forks with their upstream's newest tag
     needs: place
