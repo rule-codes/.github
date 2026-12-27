@@ -1,0 +1,369 @@
+x-sheep/swift-property-based fbc0b8b
+$ swift package update
+Everything is already up-to-date
+$ env -u MACOS_READ_RULE_CODES -u MACOS_READ_RULE_WORKS swift test --enable-all-traits
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 98]
+[Planning deferred tasks]
+[28 / 52]
+[29 / 53] PropertyBased
+[33 / 120]
+[36 / 120]
+[39 / 120]
+[40 / 120]
+[42 / 120]
+[46 / 120]
+[50 / 120]
+[52 / 120]
+[53 / 120]
+[56 / 120]
+[58 / 120]
+[59 / 120]
+[62 / 120]
+[63 / 120]
+[65 / 120]
+[68 / 120]
+[70 / 120]
+[72 / 120]
+[75 / 120]
+[76 / 120]
+[80 / 120]
+[84 / 120]
+[87 / 120]
+[89 / 120]
+[90 / 120]
+[92 / 120]
+[96 / 120] PropertyBased
+[97 / 120] PropertyBased
+[104 / 120]
+[104 / 120] PropertyBased
+[106 / 120] PropertyBased
+[110 / 121] PropertyBasedTests-product
+[111 / 127]
+[112 / 127]
+[116 / 127] PropertyBasedTests-product
+[117 / 127] PropertyBasedTests-product
+[121 / 127] PropertyBasedTests-product
+[123 / 127] PropertyBasedTests-product
+[124 / 127] PropertyBasedTests-product
+[125 / 127] PropertyBasedTests-product
+Build complete! (47.69 sec)
+Test Suite 'All tests' started at 2026-12-27 04:09:54.593.
+Test Suite 'All tests' passed at 2026-12-27 04:09:54.597.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.003) seconds
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite FixedSeedTests started.
+◇ Suite PropertyCheckTests started.
+◇ Suite ShrinkDateTests started.
+◇ Suite GemSIMDTests started.
+◇ Suite GenDateTests started.
+◇ Suite ShrinkTupleTests started.
+◇ Suite ShrinkArrayTests started.
+◇ Suite IntegerAdditionTests started.
+◇ Suite GenTests started.
+◇ Suite ZipTests started.
+◇ Suite ShrinkBitsetTests started.
+◇ Suite ShrinkFloatTests started.
+◇ Suite MaximumAttemptsTraitTest started.
+◇ Suite GenStringTests started.
+◇ Suite GenCollectionTests started.
+◇ Suite ActorTests started.
+◇ Suite WarningTests started.
+◇ Suite ShrinkIntegerTests started.
+◇ Suite ShrinkDictionaryTests started.
+◇ Suite GenFrequencyTests started.
+◇ Test testXoshiro() started.
+◇ Test testInvalidSeed() started.
+◇ Test testEmptyCountParameter() started.
+◇ Test testShrinkDateTime() started.
+◇ Test testShrinkNarrowDateTime() started.
+◇ Test testDuplicateSeeds() started.
+◇ Test testIdenticalInputs() started.
+◇ Test testCountParameter() started.
+◇ Test testShrinkUsed() started.
+◇ Test testFunctionIsCalledWithInputs() started.
+◇ Test testUnitVectorFloat2() started.
+◇ Test testUnitVectorFloat3() started.
+◇ Test testShrinkDisabled() started.
+◇ Test testQuatH() started.
+◇ Test testIssuesArePropagated() started.
+◇ Test testUnitVectorDouble3() started.
+◇ Test testVectorLength() started.
+◇ Test testUnitVectorHalf4() started.
+◇ Test testErrorsArePropagated() started.
+◇ Test testUnitVectorDouble2() started.
+◇ Test testSIMD4() started.
+◇ Test testQuatF() started.
+◇ Test testUnitVectorFloat4() started.
+◇ Test testUnitVectorDouble4() started.
+◇ Test testSIMD2() started.
+◇ Test testUnitVectorHalf3() started.
+◇ Test testSIMD3() started.
+◇ Test testGenerateDateTimeInYear() started.
+◇ Test testQuatD() started.
+◇ Test testGenerateDateTime() started.
+◇ Test testUnitVectorHalf2() started.
+◇ Test testGenerateDateTimeLiterals() started.
+◇ Test testGenerateDateWithoutTime() started.
+◇ Test testGenerateDateLiterals() started.
+◇ Test testGenerateYears() started.
+◇ Test testShrinkTuple() started.
+◇ Test testFullShrink() started.
+◇ Test testShrinkWithoutRemove() started.
+◇ Test testGenerateDateInYear() started.
+◇ Test testAssociativity() started.
+◇ Test testCommutativity() started.
+◇ Test testRemoveItems() started.
+◇ Test testIdentity() started.
+◇ Test testPropertyCheckOverloads() started.
+◇ Test testGenerateOptional() started.
+◇ Test testZipShrinkOverloads() started.
+◇ Test testGenerateUInt16() started.
+◇ Test testGenerateFloat16() started.
+◇ Test testShrinkEmptyArray() started.
+◇ Test testShrinkZero() started.
+◇ Test testGenerateInt8() started.
+◇ Test testShrinkUInt() started.
+◇ Test testGenerateUInt32() started.
+◇ Test testGenerateAsResult() started.
+◇ Test testGenerateNsColor() started.
+◇ Test testShrinkNegativeInt() started.
+◇ Test testGenerateOptionSet() started.
+◇ Test testGenerateFloat32() started.
+◇ Test testGenAlways() started.
+◇ Test testGenerateUInt64() started.
+◇ Test testGenerateInt64() started.
+◇ Test testGenerateOptionSetLimited() started.
+◇ Test testGenerateCgFloat() started.
+◇ Test testGenerateFloat64() started.
+◇ Test testGenerateUInt8() started.
+◇ Test testGenerateUInt() started.
+◇ Test testGenerateInt32() started.
+◇ Test testShrinkWithNan() started.
+◇ Test testGenerateInt16() started.
+◇ Test testShrinkTowardsZero(start:end:) started.
+◇ Test testShrinkTowardsBound() started.
+◇ Test testGenerateInt128() started.
+◇ Test testGenerateCgColor() started.
+◇ Test testGenerateDuration() started.
+◇ Test testDurationRoundtrip() started.
+◇ Test testEraseToAnySequence() started.
+◇ Test testTraitSuggestion() started.
+◇ Test testGenerateInt() started.
+◇ Test testTraitCanModifyCount() started.
+◇ Test testRunUsesLimit() started.
+◇ Test testGenerateLowercaseString() started.
+◇ Test testGenerateArrayFixedSize() started.
+◇ Test testGenerateOtherCollections() started.
+◇ Test testGenerateArrayVariableSize() started.
+◇ Test testGenerateCharacters() started.
+◇ Test testConstantCollection() started.
+◇ Test testOnOtherActor() started.
+◇ Test testGenerateUInt128() started.
+◇ Test testOnMainActor() started.
+◇ Test testErrorSupersedesWarning() started.
+◇ Test testWarningIssues() started.
+◇ Test testMaxToMin() started.
+◇ Test testShrinkNegativeInt() started.
+◇ Test testShrinkUIntToHigh() started.
+◇ Test testFixedSeedUpgradesWarnings() started.
+◇ Test testShrinkEmptySet() started.
+◇ Test testCoerceRanges() started.
+◇ Test testShrinkEmptyDictionary() started.
+◇ Test testRemoveItemsFromDictionary() started.
+◇ Test testShrinkBool() started.
+◇ Test testRemoveItemsFromSet() started.
+◇ Test testMinToMax() started.
+◇ Test testShrinkOptionalBool() started.
+◇ Test testShrinkUIntToLow() started.
+◇ Test testShrinkIntToZero() started.
+◇ Test testGenerateWithFrequency(_:) started.
+◇ Test testGenerateEnum(_:) started.
+◇ Test testShrinkChoice(_:) started.
+◇ Test case passing 2 arguments start → 0.0, end → 0.0 to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → 0.0, end → 5000.0 to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → 0.0, end → -4000.0 to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → 0.0, end → 1e+40 to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → 0.0, end → -1e+30 to testShrinkTowardsZero(start:end:) started.
+✔ Test testInvalidSeed() passed after 0.080 seconds.
+✔ Test testEmptyCountParameter() passed after 0.080 seconds.
+✔ Test testShrinkDateTime() passed after 0.080 seconds.
+✔ Test testShrinkNarrowDateTime() passed after 0.080 seconds.
+✔ Test testDuplicateSeeds() passed after 0.080 seconds.
+✔ Test testXoshiro() passed after 0.080 seconds.
+◇ Test case passing 2 arguments start → 0.0, end → inf to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → 0.0, end → -inf to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → 5000.0, end → 0.0 to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → 5000.0, end → 5000.0 to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → 5000.0, end → -4000.0 to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → 5000.0, end → 1e+40 to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → 5000.0, end → -1e+30 to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → 5000.0, end → inf to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → 5000.0, end → -inf to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → -4000.0, end → 0.0 to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → -4000.0, end → 5000.0 to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → -4000.0, end → -4000.0 to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → -4000.0, end → 1e+40 to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → -4000.0, end → -1e+30 to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → -4000.0, end → inf to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → -4000.0, end → -inf to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → 1e+40, end → 0.0 to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → 1e+40, end → 5000.0 to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → 1e+40, end → -4000.0 to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → 1e+40, end → 1e+40 to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → 1e+40, end → -1e+30 to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → 1e+40, end → inf to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → 1e+40, end → -inf to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → -1e+30, end → 0.0 to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → -1e+30, end → 5000.0 to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → -1e+30, end → -4000.0 to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → -1e+30, end → 1e+40 to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → -1e+30, end → -1e+30 to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → -1e+30, end → inf to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → -1e+30, end → -inf to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → inf, end → 0.0 to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → inf, end → 5000.0 to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → inf, end → -4000.0 to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → inf, end → 1e+40 to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → inf, end → -1e+30 to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → inf, end → inf to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → inf, end → -inf to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → -inf, end → 0.0 to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → -inf, end → 5000.0 to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → -inf, end → -4000.0 to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → -inf, end → 1e+40 to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → -inf, end → -1e+30 to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → -inf, end → inf to testShrinkTowardsZero(start:end:) started.
+◇ Test case passing 2 arguments start → -inf, end → -inf to testShrinkTowardsZero(start:end:) started.
+✔ Test testIdenticalInputs() passed after 0.085 seconds.
+✔ Test testCountParameter() passed after 0.084 seconds.
+✔ Test testShrinkUsed() passed after 0.083 seconds.
+✔ Test testFunctionIsCalledWithInputs() passed after 0.083 seconds.
+✔ Test testShrinkDisabled() passed after 0.083 seconds.
+✔ Test testIssuesArePropagated() passed after 0.085 seconds.
+✔ Test testUnitVectorFloat3() passed after 0.083 seconds.
+✔ Test testUnitVectorFloat2() passed after 0.083 seconds.
+✔ Test testVectorLength() passed after 0.082 seconds.
+✔ Test testQuatH() passed after 0.083 seconds.
+✔ Test testErrorsArePropagated() passed after 0.085 seconds.
+✔ Test testSIMD4() passed after 0.082 seconds.
+✔ Test testUnitVectorDouble3() passed after 0.082 seconds.
+✔ Test testUnitVectorDouble2() passed after 0.082 seconds.
+✔ Test testUnitVectorHalf4() passed after 0.082 seconds.
+✔ Test testUnitVectorFloat4() passed after 0.082 seconds.
+✔ Test testSIMD2() passed after 0.082 seconds.
+✔ Test testQuatF() passed after 0.082 seconds.
+✔ Test testSIMD3() passed after 0.082 seconds.
+✔ Test testUnitVectorDouble4() passed after 0.082 seconds.
+✔ Test testGenerateDateTimeInYear() passed after 0.082 seconds.
+✔ Test testGenerateDateTime() passed after 0.082 seconds.
+✔ Test testUnitVectorHalf3() passed after 0.082 seconds.
+✔ Test testUnitVectorHalf2() passed after 0.082 seconds.
+✔ Test testGenerateDateWithoutTime() passed after 0.082 seconds.
+✔ Test testQuatD() passed after 0.082 seconds.
+✔ Test testGenerateDateTimeLiterals() passed after 0.082 seconds.
+✔ Test testShrinkTuple() passed after 0.082 seconds.
+✔ Test testFullShrink() passed after 0.082 seconds.
+✔ Test testShrinkWithoutRemove() passed after 0.082 seconds.
+✔ Test testGenerateYears() passed after 0.082 seconds.
+✔ Test testAssociativity() passed after 0.082 seconds.
+✔ Test testCommutativity() passed after 0.082 seconds.
+✔ Test testRemoveItems() passed after 0.082 seconds.
+✔ Test testGenerateDateLiterals() passed after 0.082 seconds.
+✔ Test testIdentity() passed after 0.082 seconds.
+✔ Test testGenerateDateInYear() passed after 0.082 seconds.
+✔ Test testZipShrinkOverloads() passed after 0.082 seconds.
+✔ Test testPropertyCheckOverloads() passed after 0.082 seconds.
+✔ Test testGenerateUInt16() passed after 0.082 seconds.
+✔ Test testShrinkEmptyArray() passed after 0.082 seconds.
+✔ Test testShrinkZero() passed after 0.082 seconds.
+◇ Test case passing 1 argument pair → (0, PropertyBased.Generator<PropertyBasedTests.GenFrequencyTests.Choice, Swift.AnySequence<(index: Swift.Int, value: Any)>>(_runIntermediate: (Function), _mapFilter: (Function), _shrinker: (Function))) to testGenerateWithFrequency(_:) started.
+◇ Test case passing 1 argument pair → (1, PropertyBased.Generator<PropertyBasedTests.GenFrequencyTests.Choice, Swift.AnySequence<(index: Swift.Int, value: Any)>>(_runIntermediate: (Function), _mapFilter: (Function), _shrinker: (Function))) to testGenerateWithFrequency(_:) started.
+◇ Test case passing 1 argument pair → (0, PropertyBased.Generator<PropertyBasedTests.GenFrequencyTests.Choice, Swift.AnySequence<(index: Swift.Int, value: Any)>>(_runIntermediate: (Function), _mapFilter: (Function), _shrinker: (Function))) to testGenerateEnum(_:) started.
+◇ Test case passing 1 argument pair → (1, PropertyBased.Generator<PropertyBasedTests.GenFrequencyTests.Choice, Swift.AnySequence<(index: Swift.Int, value: Any)>>(_runIntermediate: (Function), _mapFilter: (Function), _shrinker: (Function))) to testGenerateEnum(_:) started.
+◇ Test case passing 1 argument pair → (0, PropertyBased.Generator<PropertyBasedTests.GenFrequencyTests.Choice, Swift.AnySequence<(index: Swift.Int, value: Any)>>(_runIntermediate: (Function), _mapFilter: (Function), _shrinker: (Function))) to testShrinkChoice(_:) started.
+◇ Test case passing 1 argument pair → (1, PropertyBased.Generator<PropertyBasedTests.GenFrequencyTests.Choice, Swift.AnySequence<(index: Swift.Int, value: Any)>>(_runIntermediate: (Function), _mapFilter: (Function), _shrinker: (Function))) to testShrinkChoice(_:) started.
+✔ Test testGenerateOptional() passed after 0.100 seconds.
+✔ Test testShrinkUInt() passed after 0.100 seconds.
+✔ Test testGenerateFloat16() passed after 0.100 seconds.
+✔ Test testGenerateInt8() passed after 0.100 seconds.
+✔ Test testGenerateUInt32() passed after 0.100 seconds.
+✔ Test testShrinkNegativeInt() passed after 0.100 seconds.
+✔ Test testGenerateOptionSet() passed after 0.100 seconds.
+✔ Test testGenerateAsResult() passed after 0.100 seconds.
+✔ Test testGenerateNsColor() passed after 0.100 seconds.
+✔ Test testGenAlways() passed after 0.100 seconds.
+✔ Test testGenerateInt64() passed after 0.100 seconds.
+✔ Test testGenerateUInt64() passed after 0.100 seconds.
+✔ Test testGenerateFloat32() passed after 0.100 seconds.
+✔ Test testGenerateOptionSetLimited() passed after 0.100 seconds.
+✔ Test testGenerateUInt8() passed after 0.100 seconds.
+✔ Test testGenerateUInt() passed after 0.100 seconds.
+✔ Test testGenerateCgFloat() passed after 0.100 seconds.
+✔ Test testShrinkWithNan() passed after 0.100 seconds.
+✔ Test testGenerateInt16() passed after 0.100 seconds.
+✔ Test testGenerateFloat64() passed after 0.101 seconds.
+✔ Test testShrinkTowardsBound() passed after 0.100 seconds.
+✔ Test testShrinkTowardsZero(start:end:) with 49 test cases passed after 0.101 seconds.
+✔ Test testGenerateInt32() passed after 0.101 seconds.
+✔ Test testGenerateCgColor() passed after 0.101 seconds.
+✔ Test testGenerateDuration() passed after 0.101 seconds.
+✔ Test testDurationRoundtrip() passed after 0.101 seconds.
+✔ Test testEraseToAnySequence() passed after 0.101 seconds.
+✔ Test testGenerateInt() passed after 0.101 seconds.
+✔ Test testTraitSuggestion() passed after 0.101 seconds.
+✔ Test testGenerateInt128() passed after 0.101 seconds.
+✔ Test testRunUsesLimit() passed after 0.101 seconds.
+✔ Test testGenerateArrayFixedSize() passed after 0.101 seconds.
+✔ Test testTraitCanModifyCount() passed after 0.101 seconds.
+✔ Test testGenerateArrayVariableSize() passed after 0.101 seconds.
+✔ Test testGenerateLowercaseString() passed after 0.101 seconds.
+✔ Test testConstantCollection() passed after 0.100 seconds.
+✔ Test testGenerateOtherCollections() passed after 0.101 seconds.
+✔ Test testErrorSupersedesWarning() passed after 0.100 seconds.
+✔ Test testGenerateUInt128() passed after 0.101 seconds.
+✔ Test testMaxToMin() passed after 0.101 seconds.
+✔ Test testShrinkNegativeInt() passed after 0.101 seconds.
+✔ Test testShrinkUIntToHigh() passed after 0.101 seconds.
+✔ Test testFixedSeedUpgradesWarnings() passed after 0.101 seconds.
+✔ Test testShrinkEmptySet() passed after 0.101 seconds.
+✔ Test testCoerceRanges() passed after 0.101 seconds.
+✔ Test testShrinkEmptyDictionary() passed after 0.101 seconds.
+✔ Test testRemoveItemsFromDictionary() passed after 0.101 seconds.
+✔ Test testShrinkBool() passed after 0.100 seconds.
+✔ Test testMinToMax() passed after 0.100 seconds.
+✔ Test testShrinkOptionalBool() passed after 0.100 seconds.
+✔ Test testShrinkUIntToLow() passed after 0.100 seconds.
+✔ Test testShrinkIntToZero() passed after 0.101 seconds.
+✔ Test testWarningIssues() passed after 0.101 seconds.
+✔ Test testRemoveItemsFromSet() passed after 0.101 seconds.
+✔ Test testGenerateCharacters() passed after 0.101 seconds.
+✔ Test testGenerateEnum(_:) with 2 test cases passed after 0.058 seconds.
+✔ Test testShrinkChoice(_:) with 2 test cases passed after 0.058 seconds.
+✔ Suite FixedSeedTests passed after 0.106 seconds.
+✔ Suite PropertyCheckTests passed after 0.106 seconds.
+✔ Suite ShrinkDateTests passed after 0.105 seconds.
+✔ Suite GemSIMDTests passed after 0.105 seconds.
+✔ Suite GenDateTests passed after 0.105 seconds.
+✔ Suite ShrinkTupleTests passed after 0.105 seconds.
+✔ Suite ShrinkArrayTests passed after 0.105 seconds.
+✔ Suite IntegerAdditionTests passed after 0.105 seconds.
+✔ Suite ZipTests passed after 0.105 seconds.
+✔ Suite GenTests passed after 0.105 seconds.
+✔ Suite ShrinkBitsetTests passed after 0.105 seconds.
+✔ Suite ShrinkFloatTests passed after 0.105 seconds.
+✔ Suite MaximumAttemptsTraitTest passed after 0.105 seconds.
+✔ Suite GenCollectionTests passed after 0.105 seconds.
+✔ Suite GenStringTests passed after 0.105 seconds.
+✔ Suite WarningTests passed after 0.105 seconds.
+✔ Suite ShrinkIntegerTests passed after 0.105 seconds.
+✔ Suite ShrinkDictionaryTests passed after 0.106 seconds.
+✔ Test testOnOtherActor() passed after 0.103 seconds.
+✔ Test testGenerateWithFrequency(_:) with 2 test cases passed after 0.061 seconds.
+✔ Suite GenFrequencyTests passed after 0.108 seconds.
+✔ Test testOnMainActor() passed after 0.105 seconds.
+✔ Suite ActorTests passed after 0.109 seconds.
+✔ Test run with 108 tests in 20 suites passed after 0.111 seconds.
