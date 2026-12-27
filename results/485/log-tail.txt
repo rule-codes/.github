@@ -1,0 +1,399 @@
+✔ Test "init from typed pointer preserves bitPattern" passed after 0.004 seconds.
+✔ Test "init from optional mutable raw pointer preserves bitPattern" passed after 0.004 seconds.
+✔ Test "UnsafeMutableRawPointer init from zero data returns nil" passed after 0.004 seconds.
+✔ Test "Data is Sendable" passed after 0.004 seconds.
+◇ Suite Queue started.
+◇ Suite Descriptor started.
+✔ Test "init from UInt64 stores value" passed after 0.004 seconds.
+✔ Test "init from Int stores value" passed after 0.004 seconds.
+✔ Test "Data is Hashable" passed after 0.004 seconds.
+◇ Suite Error started.
+◇ Suite Event started.
+◇ Suite Filter started.
+◇ Suite Flags started.
+◇ Suite Test started.
+✔ Suite "Kernel.Event.Queue.Event.Data Tests" passed after 0.005 seconds.
+◇ Suite Test started.
+◇ Suite Test started.
+◇ Suite Test started.
+◇ Suite Test started.
+◇ Suite Flags started.
+◇ Suite Integration started.
+◇ Suite EdgeCase started.
+✔ Suite EdgeCase passed after 0.001 seconds.
+◇ Suite Performance started.
+✔ Suite Performance passed after 0.001 seconds.
+◇ Suite Unit started.
+◇ Suite Integration started.
+✔ Suite Integration passed after 0.001 seconds.
+◇ Suite EdgeCase started.
+✔ Suite EdgeCase passed after 0.001 seconds.
+◇ Suite Performance started.
+✔ Suite Performance passed after 0.001 seconds.
+◇ Suite Integration started.
+✔ Suite Integration passed after 0.001 seconds.
+◇ Suite EdgeCase started.
+✔ Suite EdgeCase passed after 0.001 seconds.
+✔ Suite "Kernel.Event.Queue.Filter.Data Tests" passed after 0.005 seconds.
+◇ Suite Test started.
+◇ Suite Integration started.
+✔ Suite Integration passed after 0.001 seconds.
+◇ Suite Unit started.
+◇ Suite Performance started.
+✔ Suite Performance passed after 0.001 seconds.
+◇ Suite Integration started.
+✔ Suite Integration passed after 0.001 seconds.
+◇ Suite EdgeCase started.
+✔ Suite EdgeCase passed after 0.001 seconds.
+◇ Suite Performance started.
+✔ Suite Performance passed after 0.001 seconds.
+◇ Suite Unit started.
+◇ Suite Test started.
+◇ Suite Unit started.
+◇ Suite Unit started.
+◇ Suite Integration started.
+◇ Suite EdgeCase started.
+✔ Suite EdgeCase passed after 0.001 seconds.
+◇ Suite Performance started.
+◇ Suite EdgeCase started.
+◇ Suite Unit started.
+✔ Suite Performance passed after 0.001 seconds.
+◇ Suite Integration started.
+✔ Suite Integration passed after 0.001 seconds.
+◇ Test "is readable at once for a process that has already exited" started.
+◇ Test "becomes readable when the process exits" started.
+◇ Test "event data roundtrips value" started.
+◇ Test "event conforms to Equatable" started.
+◇ Test "event roundtrips through C conversion" started.
+◇ Test "event data zero constant exists" started.
+◇ Test "timer filter rawValue matches EVFILT_TIMER" started.
+◇ Test "filter conforms to Hashable" started.
+◇ Test "filter conforms to Equatable" started.
+◇ Test "write filter rawValue matches EVFILT_WRITE" started.
+◇ Test "vnode filter rawValue matches EVFILT_VNODE" started.
+◇ Test "read and write filters are distinct" started.
+◇ Test "user filter rawValue matches EVFILT_USER" started.
+◇ Test "read filter rawValue matches EVFILT_READ" started.
+◇ Test "none has rawValue zero" started.
+◇ Test "add flag rawValue matches EV_ADD" started.
+◇ Test "delete flag rawValue matches EV_DELETE" started.
+◇ Test "add and delete flags are distinct" started.
+◇ Suite Performance started.
+◇ Test "contains detects single flag" started.
+✔ Suite Performance passed after 0.001 seconds.
+◇ Test "flags combine with OR operator" started.
+◇ Test "event conforms to Hashable" started.
+◇ Test "create returns valid kqueue descriptor" started.
+◇ Test "Kqueue namespace exists" started.
+◇ Test "kevent error captures posix error code" started.
+◇ Test "create error captures posix error code" started.
+◇ Test "error has description" started.
+◇ Test "error conforms to Equatable" started.
+◇ Test "error conforms to Swift.Error" started.
+◇ Test "nothing to register and no room to poll into do nothing" started.
+◇ Test "a negative timeout and an unknown descriptor are errors" started.
+◇ Test "a poll reports one wakeup however often it was sent, and then none" started.
+◇ Test "a poll whose timeout is longer than the kernel takes still reports what is there" started.
+◇ Test "timer filter fires once after an interval on the continuous clock" started.
+◇ Test "vnode filter reports a write when a file appears in a watched directory" started.
+◇ Test "timer filter fires at an absolute time on the continuous clock" started.
+◇ Test "none combined with none is none" started.
+◇ Test "combining with none is identity" started.
+◇ Test "combining same flag is idempotent" started.
+◇ Test "rawValue roundtrip preserves value" started.
+◇ Test "Flags is Hashable" started.
+◇ Test "trigger matches NOTE_TRIGGER" started.
+◇ Test "timer notes match their NOTE constants" started.
+◇ Test "flags can be combined with |" started.
+◇ Test "none has rawValue of 0" started.
+◇ Test "contains returns false for non-contained flag" started.
+◇ Test "contains returns true for contained flag" started.
+◇ Test "contains returns true for none in any flags" started.
+◇ Test "Flags is Equatable" started.
+◇ Test "init with rawValue stores value" started.
+◇ Test "vnode notes combine and are found again" started.
+◇ Test "vnode notes match their NOTE constants" started.
+◇ Test "Flags is Sendable" started.
+✔ Test "event data roundtrips value" passed after 0.010 seconds.
+✔ Test "event conforms to Equatable" passed after 0.010 seconds.
+✔ Test "event data zero constant exists" passed after 0.010 seconds.
+◇ Test case passing 1 argument timeout → 2147483647.0 seconds to "a poll whose timeout is longer than the kernel takes still reports what is there" started.
+◇ Test case passing 1 argument timeout → 2147483648.0 seconds to "a poll whose timeout is longer than the kernel takes still reports what is there" started.
+◇ Test case passing 1 argument timeout → 9.223372036854776e+18 seconds to "a poll whose timeout is longer than the kernel takes still reports what is there" started.
+◇ Test case passing 1 argument timeout → 9.223372036854776e+19 seconds to "a poll whose timeout is longer than the kernel takes still reports what is there" started.
+✔ Test "timer filter rawValue matches EVFILT_TIMER" passed after 0.057 seconds.
+✔ Test "filter conforms to Hashable" passed after 0.057 seconds.
+✔ Test "filter conforms to Equatable" passed after 0.057 seconds.
+✔ Test "write filter rawValue matches EVFILT_WRITE" passed after 0.057 seconds.
+✔ Test "vnode filter rawValue matches EVFILT_VNODE" passed after 0.057 seconds.
+✔ Test "read and write filters are distinct" passed after 0.057 seconds.
+✔ Test "user filter rawValue matches EVFILT_USER" passed after 0.057 seconds.
+✔ Test "read filter rawValue matches EVFILT_READ" passed after 0.057 seconds.
+✔ Test "none has rawValue zero" passed after 0.057 seconds.
+✔ Test "add flag rawValue matches EV_ADD" passed after 0.057 seconds.
+✔ Test "delete flag rawValue matches EV_DELETE" passed after 0.057 seconds.
+✔ Test "add and delete flags are distinct" passed after 0.057 seconds.
+✔ Test "contains detects single flag" passed after 0.057 seconds.
+✔ Test "flags combine with OR operator" passed after 0.057 seconds.
+✔ Test "event conforms to Hashable" passed after 0.057 seconds.
+✔ Test "is readable at once for a process that has already exited" passed after 0.058 seconds.
+✔ Test "Kqueue namespace exists" passed after 0.057 seconds.
+✔ Test "kevent error captures posix error code" passed after 0.057 seconds.
+✔ Test "create error captures posix error code" passed after 0.057 seconds.
+✔ Test "error has description" passed after 0.057 seconds.
+✔ Test "error conforms to Equatable" passed after 0.057 seconds.
+✔ Test "error conforms to Swift.Error" passed after 0.057 seconds.
+✔ Test "nothing to register and no room to poll into do nothing" passed after 0.057 seconds.
+✔ Test "a negative timeout and an unknown descriptor are errors" passed after 0.057 seconds.
+✔ Test "a poll whose timeout is longer than the kernel takes still reports what is there" with 4 test cases passed after 0.057 seconds.
+✔ Test "a poll reports one wakeup however often it was sent, and then none" passed after 0.057 seconds.
+✔ Test "timer filter fires at an absolute time on the continuous clock" passed after 0.057 seconds.
+✔ Test "none combined with none is none" passed after 0.056 seconds.
+✔ Test "combining with none is identity" passed after 0.056 seconds.
+✔ Test "combining same flag is idempotent" passed after 0.056 seconds.
+✔ Test "rawValue roundtrip preserves value" passed after 0.056 seconds.
+✔ Test "Flags is Hashable" passed after 0.056 seconds.
+✔ Test "trigger matches NOTE_TRIGGER" passed after 0.056 seconds.
+✔ Test "timer notes match their NOTE constants" passed after 0.056 seconds.
+✔ Test "flags can be combined with |" passed after 0.056 seconds.
+✔ Test "none has rawValue of 0" passed after 0.050 seconds.
+✔ Test "contains returns false for non-contained flag" passed after 0.050 seconds.
+✔ Test "contains returns true for contained flag" passed after 0.049 seconds.
+✔ Test "contains returns true for none in any flags" passed after 0.049 seconds.
+✔ Test "Flags is Equatable" passed after 0.049 seconds.
+✔ Test "init with rawValue stores value" passed after 0.049 seconds.
+✔ Test "vnode notes combine and are found again" passed after 0.049 seconds.
+✔ Test "vnode notes match their NOTE constants" passed after 0.049 seconds.
+✔ Test "Flags is Sendable" passed after 0.049 seconds.
+✔ Suite Unit passed after 0.061 seconds.
+✔ Suite Unit passed after 0.061 seconds.
+✔ Suite Unit passed after 0.061 seconds.
+✔ Suite Test passed after 0.062 seconds.
+✔ Suite Test passed after 0.062 seconds.
+✔ Suite EdgeCase passed after 0.061 seconds.
+✔ Suite Unit passed after 0.061 seconds.
+✔ Suite Test passed after 0.062 seconds.
+✔ Test "event roundtrips through C conversion" passed after 0.061 seconds.
+✔ Suite Flags passed after 0.062 seconds.
+✔ Suite Test passed after 0.061 seconds.
+✔ Test "create returns valid kqueue descriptor" passed after 0.060 seconds.
+✔ Suite Error passed after 0.062 seconds.
+✔ Test "vnode filter reports a write when a file appears in a watched directory" passed after 0.059 seconds.
+✔ Suite Flags passed after 0.062 seconds.
+✔ Suite Unit passed after 0.062 seconds.
+✔ Suite Filter passed after 0.062 seconds.
+✔ Suite Unit passed after 0.062 seconds.
+✔ Suite Test passed after 0.063 seconds.
+✔ Suite Event passed after 0.063 seconds.
+✘ Test "timer filter fires once after an interval on the continuous clock" recorded an issue at Apple.Darwin.Kernel.Event.Queue Tests.swift:114:13: Expectation failed: events[0].filterData == Kernel.Event.Queue.Filter.Data(1)
+↳ events[0].filterData == Kernel.Event.Queue.Filter.Data(1) → false
+↳   events[0].filterData → 4
+↳     underlying → 4
+↳   Kernel.Event.Queue.Filter.Data(1) → 1
+↳     underlying → 1
+✘ Test "timer filter fires once after an interval on the continuous clock" failed after 0.155 seconds with 1 issue.
+✘ Suite Integration failed after 0.157 seconds with 1 issue.
+✘ Suite Test failed after 0.158 seconds with 1 issue.
+✘ Suite Queue failed after 0.159 seconds with 1 issue.
+✘ Suite Event failed after 0.159 seconds with 1 issue.
+✔ Test "becomes readable when the process exits" passed after 0.292 seconds.
+✔ Suite Integration passed after 0.293 seconds.
+✔ Suite Test passed after 0.293 seconds.
+✔ Suite Descriptor passed after 0.293 seconds.
+✔ Suite Process passed after 0.293 seconds.
+✘ Suite Kernel failed after 0.298 seconds with 1 issue.
+✘ Suite Darwin failed after 0.298 seconds with 1 issue.
+✘ Suite Apple failed after 0.298 seconds with 1 issue.
+✘ Test run with 77 tests in 46 suites failed after 0.300 seconds with 1 issue.
+Note: Some test targets reported failures:
+  - Apple Darwin Kernel Event Tests (Swift Testing)
+repeat: run 13 of 200, exit 0
+repeat: run 14 of 200, exit 0
+repeat: run 15 of 200, exit 0
+repeat: run 16 of 200, exit 0
+repeat: run 17 of 200, exit 0
+repeat: run 18 of 200, exit 0
+repeat: run 19 of 200, exit 0
+repeat: run 20 of 200, exit 0
+repeat: run 21 of 200, exit 0
+repeat: run 22 of 200, exit 0
+repeat: run 23 of 200, exit 0
+repeat: run 24 of 200, exit 0
+repeat: run 25 of 200, exit 0
+repeat: run 26 of 200, exit 0
+repeat: run 27 of 200, exit 0
+repeat: run 28 of 200, exit 0
+repeat: run 29 of 200, exit 0
+repeat: run 30 of 200, exit 0
+repeat: run 31 of 200, exit 0
+repeat: run 32 of 200, exit 0
+repeat: run 33 of 200, exit 0
+repeat: run 34 of 200, exit 0
+repeat: run 35 of 200, exit 0
+repeat: run 36 of 200, exit 0
+repeat: run 37 of 200, exit 0
+repeat: run 38 of 200, exit 0
+repeat: run 39 of 200, exit 0
+repeat: run 40 of 200, exit 0
+repeat: run 41 of 200, exit 0
+repeat: run 42 of 200, exit 0
+repeat: run 43 of 200, exit 0
+repeat: run 44 of 200, exit 0
+repeat: run 45 of 200, exit 0
+repeat: run 46 of 200, exit 0
+repeat: run 47 of 200, exit 0
+repeat: run 48 of 200, exit 0
+repeat: run 49 of 200, exit 0
+repeat: run 50 of 200, exit 0
+repeat: run 51 of 200, exit 0
+repeat: run 52 of 200, exit 0
+repeat: run 53 of 200, exit 0
+repeat: run 54 of 200, exit 0
+repeat: run 55 of 200, exit 0
+repeat: run 56 of 200, exit 0
+repeat: run 57 of 200, exit 0
+repeat: run 58 of 200, exit 0
+repeat: run 59 of 200, exit 0
+repeat: run 60 of 200, exit 0
+repeat: run 61 of 200, exit 0
+repeat: run 62 of 200, exit 0
+repeat: run 63 of 200, exit 0
+repeat: run 64 of 200, exit 0
+repeat: run 65 of 200, exit 0
+repeat: run 66 of 200, exit 0
+repeat: run 67 of 200, exit 0
+repeat: run 68 of 200, exit 0
+repeat: run 69 of 200, exit 0
+repeat: run 70 of 200, exit 0
+repeat: run 71 of 200, exit 0
+repeat: run 72 of 200, exit 0
+repeat: run 73 of 200, exit 0
+repeat: run 74 of 200, exit 0
+repeat: run 75 of 200, exit 0
+repeat: run 76 of 200, exit 0
+repeat: run 77 of 200, exit 0
+repeat: run 78 of 200, exit 0
+repeat: run 79 of 200, exit 0
+repeat: run 80 of 200, exit 0
+repeat: run 81 of 200, exit 0
+repeat: run 82 of 200, exit 0
+repeat: run 83 of 200, exit 0
+repeat: run 84 of 200, exit 0
+repeat: run 85 of 200, exit 0
+repeat: run 86 of 200, exit 0
+repeat: run 87 of 200, exit 0
+repeat: run 88 of 200, exit 0
+repeat: run 89 of 200, exit 0
+repeat: run 90 of 200, exit 0
+repeat: run 91 of 200, exit 0
+repeat: run 92 of 200, exit 0
+repeat: run 93 of 200, exit 0
+repeat: run 94 of 200, exit 0
+repeat: run 95 of 200, exit 0
+repeat: run 96 of 200, exit 0
+repeat: run 97 of 200, exit 0
+repeat: run 98 of 200, exit 0
+repeat: run 99 of 200, exit 0
+repeat: run 100 of 200, exit 0
+repeat: run 101 of 200, exit 0
+repeat: run 102 of 200, exit 0
+repeat: run 103 of 200, exit 0
+repeat: run 104 of 200, exit 0
+repeat: run 105 of 200, exit 0
+repeat: run 106 of 200, exit 0
+repeat: run 107 of 200, exit 0
+repeat: run 108 of 200, exit 0
+repeat: run 109 of 200, exit 0
+repeat: run 110 of 200, exit 0
+repeat: run 111 of 200, exit 0
+repeat: run 112 of 200, exit 0
+repeat: run 113 of 200, exit 0
+repeat: run 114 of 200, exit 0
+repeat: run 115 of 200, exit 0
+repeat: run 116 of 200, exit 0
+repeat: run 117 of 200, exit 0
+repeat: run 118 of 200, exit 0
+repeat: run 119 of 200, exit 0
+repeat: run 120 of 200, exit 0
+repeat: run 121 of 200, exit 0
+repeat: run 122 of 200, exit 0
+repeat: run 123 of 200, exit 0
+repeat: run 124 of 200, exit 0
+repeat: run 125 of 200, exit 0
+repeat: run 126 of 200, exit 0
+repeat: run 127 of 200, exit 0
+repeat: run 128 of 200, exit 0
+repeat: run 129 of 200, exit 0
+repeat: run 130 of 200, exit 0
+repeat: run 131 of 200, exit 0
+repeat: run 132 of 200, exit 0
+repeat: run 133 of 200, exit 0
+repeat: run 134 of 200, exit 0
+repeat: run 135 of 200, exit 0
+repeat: run 136 of 200, exit 0
+repeat: run 137 of 200, exit 0
+repeat: run 138 of 200, exit 0
+repeat: run 139 of 200, exit 0
+repeat: run 140 of 200, exit 0
+repeat: run 141 of 200, exit 0
+repeat: run 142 of 200, exit 0
+repeat: run 143 of 200, exit 0
+repeat: run 144 of 200, exit 0
+repeat: run 145 of 200, exit 0
+repeat: run 146 of 200, exit 0
+repeat: run 147 of 200, exit 0
+repeat: run 148 of 200, exit 0
+repeat: run 149 of 200, exit 0
+repeat: run 150 of 200, exit 0
+repeat: run 151 of 200, exit 0
+repeat: run 152 of 200, exit 0
+repeat: run 153 of 200, exit 0
+repeat: run 154 of 200, exit 0
+repeat: run 155 of 200, exit 0
+repeat: run 156 of 200, exit 0
+repeat: run 157 of 200, exit 0
+repeat: run 158 of 200, exit 0
+repeat: run 159 of 200, exit 0
+repeat: run 160 of 200, exit 0
+repeat: run 161 of 200, exit 0
+repeat: run 162 of 200, exit 0
+repeat: run 163 of 200, exit 0
+repeat: run 164 of 200, exit 0
+repeat: run 165 of 200, exit 0
+repeat: run 166 of 200, exit 0
+repeat: run 167 of 200, exit 0
+repeat: run 168 of 200, exit 0
+repeat: run 169 of 200, exit 0
+repeat: run 170 of 200, exit 0
+repeat: run 171 of 200, exit 0
+repeat: run 172 of 200, exit 0
+repeat: run 173 of 200, exit 0
+repeat: run 174 of 200, exit 0
+repeat: run 175 of 200, exit 0
+repeat: run 176 of 200, exit 0
+repeat: run 177 of 200, exit 0
+repeat: run 178 of 200, exit 0
+repeat: run 179 of 200, exit 0
+repeat: run 180 of 200, exit 0
+repeat: run 181 of 200, exit 0
+repeat: run 182 of 200, exit 0
+repeat: run 183 of 200, exit 0
+repeat: run 184 of 200, exit 0
+repeat: run 185 of 200, exit 0
+repeat: run 186 of 200, exit 0
+repeat: run 187 of 200, exit 0
+repeat: run 188 of 200, exit 0
+repeat: run 189 of 200, exit 0
+repeat: run 190 of 200, exit 0
+repeat: run 191 of 200, exit 0
+repeat: run 192 of 200, exit 0
+repeat: run 193 of 200, exit 0
+repeat: run 194 of 200, exit 0
+repeat: run 195 of 200, exit 0
+repeat: run 196 of 200, exit 0
+repeat: run 197 of 200, exit 0
+repeat: run 198 of 200, exit 0
+repeat: run 199 of 200, exit 0
+repeat: run 200 of 200, exit 0
+repeat: 1 of 200 runs failed
+repeat: failed in 1 of 200 runs: "timer filter fires once after an interval on the continuous clock"

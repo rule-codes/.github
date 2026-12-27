@@ -1,0 +1,38 @@
+===== SUMMARY (pkg rule-codes/apple-darwin@b10331b5201b7ff8149608dfca89f473d4355dd6 --repeat 200, exit 1) =====
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.003) seconds
+repeat: 1 of 200 runs failed
+repeat: failed in 1 of 200 runs: "timer filter fires once after an interval on the continuous clock"
+repeat: run 10 of 200, exit 0
+repeat: run 100 of 200, exit 0
+repeat: run 101 of 200, exit 0
+repeat: run 102 of 200, exit 0
+repeat: run 103 of 200, exit 0
+repeat: run 104 of 200, exit 0
+repeat: run 105 of 200, exit 0
+repeat: run 106 of 200, exit 0
+repeat: run 107 of 200, exit 0
+repeat: run 108 of 200, exit 0
+repeat: run 109 of 200, exit 0
+repeat: run 11 of 200, exit 0
+repeat: run 110 of 200, exit 0
+repeat: run 111 of 200, exit 0
+repeat: run 112 of 200, exit 0
+repeat: run 113 of 200, exit 0
+repeat: run 114 of 200, exit 0
+repeat: run 115 of 200, exit 0
+repeat: run 116 of 200, exit 0
+repeat: run 117 of 200, exit 0
+repeat: run 118 of 200, exit 0
+repeat: run 119 of 200, exit 0
+repeat: run 12 of 200, exit 1
+repeat: run 120 of 200, exit 0
+repeat: run 121 of 200, exit 0
+----- failed expectations -----
+✘ Test "timer filter fires once after an interval on the continuous clock" recorded an issue at Apple.Darwin.Kernel.Event.Queue Tests.swift:114:13: Expectation failed: events[0].filterData == Kernel.Event.Queue.Filter.Data(1)
+↳ events[0].filterData == Kernel.Event.Queue.Filter.Data(1) → false
+↳   events[0].filterData → 4
+↳     underlying → 4
+↳   Kernel.Event.Queue.Filter.Data(1) → 1
+----- error lines -----
