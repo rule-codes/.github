@@ -1,0 +1,12 @@
+===== SUMMARY (pkg rule-codes/transcript-dictation@job-9621, exit 1) =====
+rule-codes/transcript-dictation 8f2d110
+----- failed expectations -----
+----- error lines -----
+   |                                                                           `- error: copy of noncopyable typed value. This is a compiler bug. Please file a bug with a small example of the bug
+   |                                              |- error: sending 'buffer.some' risks causing data races [#RegionIsolation::SendingRisksDataRace]
+/Users/runner/work/_temp/w/src/transcript-dictation/Sources/Transcript Dictation AVF Audio/Transcript.Dictation.swift:41:46: error: sending 'buffer.some' risks causing data races [#RegionIsolation::SendingRisksDataRace]
+/Users/runner/work/_temp/w/src/transcript-dictation/Sources/Transcript Dictation AVF Audio/Transcript.Dictation.swift:42:75: error: copy of noncopyable typed value. This is a compiler bug. Please file a bug with a small example of the bug
+42 |             let status = unsafe converter.convert(to: output, error: nil) { _, state in
+error: Build failed
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/transcript-dictation/Sources/Transcript\ Dictation\ AVF\ Audio/Transcript.Dictation.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: fatalError
