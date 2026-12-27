@@ -1,0 +1,17 @@
+===== SUMMARY (pkg rule-codes/apple-darwin@job-9949, exit 1) =====
+rule-codes/apple-darwin 8b3daed
+----- failed expectations -----
+----- error lines -----
+   |                         `- error: no calls to throwing functions occur within 'try' expression [#UnnecessaryEffectMarker]
+/Users/runner/work/_temp/w/src/apple-darwin/Tests/Apple Darwin Kernel Tests/Apple.Darwin.File.Stats Tests.swift:61:25: error: no calls to throwing functions occur within 'try' expression [#UnnecessaryEffectMarker]
+error: Build failed
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/apple-darwin/.build/out/Intermediates.noindex/apple-darwin.build/Debug/Apple\ Darwin\ Kernel\ Tests-p.build/DerivedSources/test_entry_point.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/apple-darwin/Tests/Apple\ Darwin\ Kernel\ Tests/Apple.Darwin.File.Stats\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/apple-darwin/Tests/Apple\ Darwin\ Kernel\ Tests/Apple.Darwin.Identity.UUID\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/apple-darwin/Tests/Apple\ Darwin\ Kernel\ Tests/Apple.Darwin.Kernel.File.Attributes.Extended\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/apple-darwin/Tests/Apple\ Darwin\ Kernel\ Tests/Apple.Darwin.Kernel.File.Clone\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/apple-darwin/Tests/Apple\ Darwin\ Kernel\ Tests/Apple.Darwin.Kernel.File.Flags\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/apple-darwin/Tests/Apple\ Darwin\ Kernel\ Tests/Apple.Darwin.Kernel.File.Open.Options\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/apple-darwin/Tests/Apple\ Darwin\ Kernel\ Tests/Apple.Darwin.Kernel.Port.Name+references.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/apple-darwin/Tests/Apple\ Darwin\ Kernel\ Tests/Apple.Darwin.Kernel.Port.Receive\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: fatalError
