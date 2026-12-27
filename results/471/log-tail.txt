@@ -1,0 +1,376 @@
+rule-codes/recursive 9bd86ad
+$ swift package update
+Fetching https://github.com/rule-codes/algebra
+[1/1047] Fetching algebra
+Fetched https://github.com/rule-codes/algebra (0.84s)
+Fetching https://github.com/rule-codes/functor
+[1/386] Fetching functor
+Fetched https://github.com/rule-codes/functor (1.04s)
+Fetching https://github.com/rule-codes/cardinal
+[1/560] Fetching cardinal
+Fetched https://github.com/rule-codes/cardinal (0.74s)
+Fetching https://github.com/rule-codes/ordinal
+[1/340] Fetching ordinal
+Fetched https://github.com/rule-codes/ordinal (0.70s)
+Fetching https://github.com/rule-codes/standard-library-extensions
+[1/967] Fetching standard-library-extensions
+Fetched https://github.com/rule-codes/standard-library-extensions (0.77s)
+Fetching https://github.com/rule-codes/magnitude
+[1/172] Fetching magnitude
+Fetched https://github.com/rule-codes/magnitude (0.69s)
+Fetching https://github.com/rule-codes/addition
+[1/140] Fetching addition
+Fetched https://github.com/rule-codes/addition (0.69s)
+Fetching https://github.com/rule-codes/subtraction
+[1/128] Fetching subtraction
+Fetched https://github.com/rule-codes/subtraction (0.66s)
+Fetching https://github.com/rule-codes/tagged
+[1/205] Fetching tagged
+Fetched https://github.com/rule-codes/tagged (0.70s)
+Fetching https://github.com/rule-codes/carrier
+[1/234] Fetching carrier
+Fetched https://github.com/rule-codes/carrier (0.81s)
+Fetching https://github.com/rule-codes/property
+[1/304] Fetching property
+Fetched https://github.com/rule-codes/property (0.66s)
+Fetching https://github.com/rule-codes/difference
+[1/206] Fetching difference
+Fetched https://github.com/rule-codes/difference (1.03s)
+Fetching https://github.com/rule-codes/polarity
+[1/76] Fetching polarity
+Fetched https://github.com/rule-codes/polarity (0.67s)
+Fetching https://github.com/rule-codes/ownership
+[1/381] Fetching ownership
+Fetched https://github.com/rule-codes/ownership (0.73s)
+Fetching https://github.com/rule-codes/pair
+[1/112] Fetching pair
+Fetched https://github.com/rule-codes/pair (0.66s)
+Fetching https://github.com/swiftlang/swift-syntax.git
+[1/82852] Fetching swift-syntax
+Fetched https://github.com/swiftlang/swift-syntax.git (4.62s)
+Computing version for https://github.com/swiftlang/swift-syntax.git
+Computed https://github.com/swiftlang/swift-syntax.git at 604.0.0 (8.90s)
+Creating working copy for https://github.com/rule-codes/property
+Working copy of https://github.com/rule-codes/property resolved at main (7884597)
+Creating working copy for https://github.com/rule-codes/functor
+Working copy of https://github.com/rule-codes/functor resolved at main (519e681)
+Creating working copy for https://github.com/rule-codes/standard-library-extensions
+Working copy of https://github.com/rule-codes/standard-library-extensions resolved at main (ebff8bd)
+Creating working copy for https://github.com/rule-codes/algebra
+Working copy of https://github.com/rule-codes/algebra resolved at main (caafe6e)
+Creating working copy for https://github.com/swiftlang/swift-syntax.git
+Working copy of https://github.com/swiftlang/swift-syntax.git resolved at 604.0.0
+Creating working copy for https://github.com/rule-codes/cardinal
+Working copy of https://github.com/rule-codes/cardinal resolved at main (f9d14ca)
+Creating working copy for https://github.com/rule-codes/ownership
+Working copy of https://github.com/rule-codes/ownership resolved at main (e8c0e37)
+Creating working copy for https://github.com/rule-codes/tagged
+Working copy of https://github.com/rule-codes/tagged resolved at main (afe7b54)
+Creating working copy for https://github.com/rule-codes/magnitude
+Working copy of https://github.com/rule-codes/magnitude resolved at main (aab53ec)
+Creating working copy for https://github.com/rule-codes/carrier
+Working copy of https://github.com/rule-codes/carrier resolved at main (f2ea0ab)
+Creating working copy for https://github.com/rule-codes/subtraction
+Working copy of https://github.com/rule-codes/subtraction resolved at main (cad9545)
+Creating working copy for https://github.com/rule-codes/ordinal
+Working copy of https://github.com/rule-codes/ordinal resolved at main (1ea8fde)
+Creating working copy for https://github.com/rule-codes/pair
+Working copy of https://github.com/rule-codes/pair resolved at main (aefd733)
+Creating working copy for https://github.com/rule-codes/difference
+Working copy of https://github.com/rule-codes/difference resolved at main (44bc623)
+Creating working copy for https://github.com/rule-codes/polarity
+Working copy of https://github.com/rule-codes/polarity resolved at main (ec6eaca)
+Creating working copy for https://github.com/rule-codes/addition
+Working copy of https://github.com/rule-codes/addition resolved at main (814a91f)
+$ env -u MACOS_READ_RULE_CODES -u MACOS_READ_RULE_WORKS swift test --enable-all-traits
+Building for debugging...
+[Computing dependencies]
+[Constructing description]
+[Pre-planning 1 / 1532]
+[Planning 473 / 1532]
+[Planning 1204 / 1532]
+[Planning deferred tasks]
+[Constructing 1141 / 3446]
+[Starting]
+[12 / 704]
+[123 / 704] SwiftIDEUtils
+[291 / 704]
+[295 / 716] SwiftSyntax603
+[299 / 727] SwiftSyntax510
+[301 / 731] Standard Library Extensions Span
+[305 / 743]
+[307 / 751]
+[310 / 751] Pair
+[312 / 751] SwiftSyntax604
+[314 / 751] _SwiftSyntaxGenericTestSupport
+[334 / 751] SwiftSyntax600
+[348 / 751] SwiftSyntax509
+[376 / 751] Pair
+[383 / 751] Carrier
+[390 / 751] Algebra
+[396 / 751] SwiftSyntax604
+[399 / 751] SwiftSyntax601
+[406 / 751] SwiftSyntax601
+[413 / 751] SwiftSyntax509
+[417 / 751] Standard Library Extensions Span
+[421 / 751] Algebra
+[423 / 751] Carrier
+[426 / 751]
+[431 / 752] SwiftSyntax603
+[436 / 753] Pair
+[438 / 753] Tagged
+[442 / 771]
+[446 / 772]
+[448 / 787]
+[450 / 787]
+[451 / 787]
+[454 / 791]
+[456 / 791]
+[457 / 792]
+[460 / 795] Polarity
+[463 / 795]
+[467 / 795] Polarity
+[473 / 795] Polarity
+[476 / 795]
+[477 / 796]
+[479 / 800] Addition
+[480 / 800] Addition
+[484 / 800] Standard Library Extensions
+[486 / 800] Addition
+[495 / 800] Tagged
+[497 / 800] Tagged
+[498 / 800] Tagged-product
+[500 / 800] Standard Library Extensions
+[507 / 800] SwiftSyntax
+[509 / 800] SwiftSyntax
+[511 / 800] SwiftSyntax
+[516 / 800] SwiftSyntax
+[517 / 800] SwiftSyntax-product
+[518 / 800] SwiftSyntax-product
+[522 / 800] Standard Library Extensions
+[523 / 801] SwiftParser
+[524 / 801] Standard Library Extensions
+[526 / 806] SwiftDiagnostics
+[527 / 806] SwiftParser
+[529 / 810] SwiftParser
+[535 / 810] SwiftParser
+[541 / 810] SwiftParser
+[542 / 810] SwiftParser-product
+[543 / 810] SwiftParser-product
+[546 / 810] SwiftDiagnostics
+[546 / 810] SwiftOperators
+[548 / 811] SwiftDiagnostics
+[550 / 815] Subtraction
+[551 / 819] SwiftBasicFormat
+[552 / 822] SwiftBasicFormat
+[554 / 826] SwiftBasicFormat
+[568 / 826] Ownership
+[570 / 830] Ownership
+[581 / 830] SwiftParserDiagnostics
+[583 / 830] Subtraction-product
+[584 / 830] Subtraction-product
+[586 / 830] Ownership
+[590 / 830] Ownership
+[591 / 830] Ownership-product
+[592 / 830] Ownership-product
+[594 / 830] Tagged
+[596 / 831] Ownership
+[601 / 837] SwiftOperators
+[603 / 845] SwiftIDEUtils
+[604 / 845] SwiftOperators
+[612 / 845] SwiftParserDiagnostics
+[619 / 845] SwiftIDEUtils
+[624 / 845] SwiftSyntaxBuilder
+[627 / 845] SwiftParserDiagnostics
+[630 / 845] SwiftIDEUtils
+[632 / 845] SwiftOperators
+[633 / 846]
+[635 / 847] Standard Library Extensions-product
+[636 / 851] Standard Library Extensions-product
+[639 / 864] Property
+[641 / 864] Property
+[647 / 864] Property
+[649 / 864] Property-product
+[651 / 864] Cardinal
+[652 / 864] Cardinal
+[655 / 864]
+[658 / 865]
+[661 / 869] Cardinal
+[662 / 869] SwiftSyntaxBuilder
+[674 / 869] SwiftSyntaxBuilder-product
+[675 / 869] SwiftSyntaxBuilder-product
+[676 / 869] SwiftSyntaxBuilder-product
+[678 / 869] SwiftSyntaxBuilder
+[679 / 869] Difference
+[680 / 870]
+[682 / 871]
+[684 / 875] SwiftIfConfig
+[685 / 879] Difference
+[686 / 879] SwiftIfConfig
+[698 / 879] SwiftSyntaxMacros
+[699 / 879] SwiftSyntaxMacros
+[702 / 879] SwiftSyntax
+[702 / 879] Difference
+[705 / 879] SwiftIfConfig
+[708 / 881] Ordinal
+[708 / 881]
+[711 / 885] SwiftSyntaxMacros
+[713 / 889] SwiftSyntaxMacros
+[715 / 889] SwiftSyntaxMacros
+[721 / 889] SwiftSyntaxMacros-product
+[729 / 889] Ordinal-product
+[733 / 890] SwiftDiagnostics
+[734 / 890] SwiftBasicFormat
+[738 / 891] SwiftIDEUtils
+[739 / 891] SwiftParserDiagnostics
+[741 / 891]
+[744 / 896] Algebra Shape
+[745 / 899] Algebra Shape
+[747 / 899] SwiftSyntaxMacroExpansion
+[748 / 899] SwiftSyntaxMacroExpansion
+[759 / 899] SwiftCompilerPluginMessageHandling
+[761 / 899] Algebra Shape
+[761 / 899] Algebra Shape Syntax
+[764 / 900]
+[766 / 902] SwiftSyntaxMacrosGenericTestSupport
+[767 / 902] SwiftSyntaxMacrosGenericTestSupport
+[775 / 903]
+[776 / 903] Ordinal-product
+[778 / 904]
+[779 / 904] SwiftSyntaxMacrosGenericTestSupport
+[780 / 904] SwiftSyntaxMacroExpansion
+[781 / 904] SwiftCompilerPluginMessageHandling
+[784 / 908] SwiftCompilerPluginMessageHandling
+[785 / 912] Algebra Shape Syntax
+[787 / 912] SwiftCompilerPluginMessageHandling
+[799 / 912] SwiftCompilerPlugin
+[800 / 912] SwiftCompilerPlugin
+[801 / 912]
+[804 / 913]
+[806 / 915]
+[814 / 916] SwiftCompilerPlugin
+[815 / 916] Recursive Macro
+[818 / 920] Recursive Macro
+[820 / 920] Recursive Macro
+[825 / 920] Recursive Macro
+[826 / 920] Algebra Shape Syntax
+[829 / 920] Recursive Macro
+[853 / 923] Recursive Macro
+[857 / 935] Functor Macro Plugin
+[859 / 935] Recursive Macro
+[862 / 935] Functor Macro Plugin
+[866 / 935] Recursive Macro
+[869 / 935] Functor Base Macro Plugin
+[870 / 935] Recursive Macro
+[871 / 935] Functor Macro Plugin
+[872 / 935] Functor Base Macro Plugin
+[874 / 935] Functor Base Macro Plugin
+[876 / 935]
+[877 / 935] Functor Base Macro Plugin
+[879 / 935]
+[886 / 937]
+[887 / 938]
+[890 / 943] Functor
+[891 / 943] Recursive
+[898 / 943] Recursive
+[906 / 948] Functor
+[907 / 948] Recursive-product
+[912 / 949]
+[915 / 952] Functor Base Macro
+[923 / 952] Functor Base Macro
+[928 / 953]
+[931 / 953] Recursive Macro Tests-product
+[932 / 957] Recursive Tests-product
+[933 / 957] Recursive Macro Tests-product
+[934 / 957] Recursive Macro Tests-product
+[936 / 957] Recursive Macro Tests-product
+[945 / 957] Recursive Macro Tests-product
+[947 / 957] Recursive Tests-product
+[949 / 957] Recursive Tests-product
+[950 / 957] Recursive Macro Tests-product
+[955 / 957] Recursive Macro Tests-product
+Build complete! (103.02 sec)
+Test Suite 'All tests' started at 2026-12-27 16:16:12.358.
+Test Suite 'All tests' passed at 2026-12-27 16:16:12.362.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.004) seconds
+Test Suite 'All tests' started at 2026-12-27 16:16:12.599.
+Test Suite 'All tests' passed at 2026-12-27 16:16:12.601.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Boundary Tests" started.
+◇ Test "recursive derivation projects one layer" started.
+◇ Suite "Recursive boundaries" started.
+◇ Test "a node projects both children unchanged and in order" started.
+◇ Test "an enum with a case introduced later projects its other cases" started.
+◇ Test "a leaf projects to its payload without recursion" started.
+◇ Test "an unavailable case has no layer and leaves the others projected" started.
+✔ Test "recursive derivation projects one layer" passed after 0.001 seconds.
+✔ Test "a node projects both children unchanged and in order" passed after 0.001 seconds.
+✔ Test "an enum with a case introduced later projects its other cases" passed after 0.001 seconds.
+✔ Test "a leaf projects to its payload without recursion" passed after 0.001 seconds.
+✔ Test "an unavailable case has no layer and leaves the others projected" passed after 0.001 seconds.
+✔ Suite "Recursive boundaries" passed after 0.001 seconds.
+✔ Suite "Boundary Tests" passed after 0.001 seconds.
+✔ Test run with 5 tests in 2 suites passed after 0.001 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Expansion Tests" started.
+◇ Suite "The access level" started.
+◇ Suite "The enclosing scope" started.
+◇ Suite "The projection" started.
+◇ Suite "What is rejected" started.
+◇ Test "project is public or package with the enum and internal otherwise" started.
+◇ Test "project takes the access of the extension that holds the enum" started.
+◇ Test "an enum that suppresses a capability is an error" started.
+◇ Test "a payload that is not inside the enum is projected" started.
+◇ Test "a case introduced later is projected behind its availability" started.
+◇ Test "constrained type parameters are an error" started.
+◇ Test case passing 2 arguments enumAccess → "public", projectAccess → "public " to "project is public or package with the enum and internal otherwise" started.
+◇ Test case passing 1 argument suppressed → "~Copyable" to "an enum that suppresses a capability is an error" started.
+◇ Test case passing 1 argument suppressed → "~Escapable" to "an enum that suppresses a capability is an error" started.
+◇ Test "Recursive on anything other than an enum is an error" started.
+◇ Test "the enum's own name with its own type parameters is a direct payload" started.
+◇ Test case passing 2 arguments extensionAccess → "public", projectAccess → "public " to "project takes the access of the extension that holds the enum" started.
+◇ Test case passing 2 arguments extensionAccess → "package", projectAccess → "package " to "project takes the access of the extension that holds the enum" started.
+◇ Test case passing 1 argument source → "indirect enum Node { case leaf(XML.Node), pair(Node, Node) }" to "a payload that is not inside the enum is projected" started.
+◇ Test "a payload that refers to the enum other than directly is an error" started.
+◇ Test case passing 1 argument source → "indirect enum Tree { enum Kind { case k }; case leaf(Tree.Kind), node(Tree, Tree) }" to "a payload that is not inside the enum is projected" started.
+◇ Test case passing 1 argument source → "indirect enum Tree { case node((Tree), ((Self))) }" to "a payload that is not inside the enum is projected" started.
+◇ Test case passing 2 arguments enumAccess → "package", projectAccess → "package " to "project is public or package with the enum and internal otherwise" started.
+◇ Test "Recursive creates no Base of its own" started.
+◇ Test case passing 2 arguments enumAccess → "internal", projectAccess → "" to "project is public or package with the enum and internal otherwise" started.
+◇ Test case passing 2 arguments enumAccess → "fileprivate", projectAccess → "" to "project is public or package with the enum and internal otherwise" started.
+◇ Test "project removes one layer, keeps labels and order, and maps cases without payloads" started.
+◇ Test case passing 1 argument head → "enum Tree<Element: Equatable>" to "constrained type parameters are an error" started.
+◇ Test case passing 1 argument head → "enum Tree<Element> where Element: Equatable" to "constrained type parameters are an error" started.
+◇ Test case passing 2 arguments enumAccess → "private", projectAccess → "" to "project is public or package with the enum and internal otherwise" started.
+✔ Test "an enum that suppresses a capability is an error" with 2 test cases passed after 0.059 seconds.
+◇ Test case passing 1 argument kind → "struct" to "Recursive on anything other than an enum is an error" started.
+◇ Test case passing 1 argument kind → "class" to "Recursive on anything other than an enum is an error" started.
+◇ Test case passing 1 argument kind → "actor" to "Recursive on anything other than an enum is an error" started.
+◇ Test case passing 1 argument kind → "protocol" to "Recursive on anything other than an enum is an error" started.
+✔ Test "project takes the access of the extension that holds the enum" with 2 test cases passed after 0.064 seconds.
+◇ Test case passing 1 argument payload → "Self?" to "a payload that refers to the enum other than directly is an error" started.
+◇ Test case passing 1 argument payload → "[Self]" to "a payload that refers to the enum other than directly is an error" started.
+◇ Test case passing 1 argument payload → "(Self, Int)" to "a payload that refers to the enum other than directly is an error" started.
+◇ Test case passing 1 argument payload → "Tree?" to "a payload that refers to the enum other than directly is an error" started.
+◇ Test case passing 1 argument payload → "[Tree]" to "a payload that refers to the enum other than directly is an error" started.
+◇ Test case passing 1 argument payload → "Tree<Int>" to "a payload that refers to the enum other than directly is an error" started.
+✔ Test "project is public or package with the enum and internal otherwise" with 5 test cases passed after 0.068 seconds.
+✔ Test "a payload that is not inside the enum is projected" with 3 test cases passed after 0.068 seconds.
+✔ Test "constrained type parameters are an error" with 2 test cases passed after 0.071 seconds.
+✔ Test "a case introduced later is projected behind its availability" passed after 0.071 seconds.
+✔ Test "Recursive on anything other than an enum is an error" with 4 test cases passed after 0.058 seconds.
+✔ Test "a payload that refers to the enum other than directly is an error" with 6 test cases passed after 0.039 seconds.
+✔ Test "the enum's own name with its own type parameters is a direct payload" passed after 0.058 seconds.
+✔ Suite "The enclosing scope" passed after 0.072 seconds.
+✔ Suite "The access level" passed after 0.072 seconds.
+✔ Suite "What is rejected" passed after 0.072 seconds.
+✔ Test "Recursive creates no Base of its own" passed after 0.036 seconds.
+✔ Test "project removes one layer, keeps labels and order, and maps cases without payloads" passed after 0.039 seconds.
+✔ Suite "The projection" passed after 0.086 seconds.
+✔ Suite "Expansion Tests" passed after 0.086 seconds.
+✔ Test run with 11 tests in 5 suites passed after 0.086 seconds.
