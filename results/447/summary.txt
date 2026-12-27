@@ -1,0 +1,11 @@
+===== SUMMARY (pkg rule-codes/file-system@job-9608, exit 1) =====
+rule-codes/file-system c7fb9aa
+----- failed expectations -----
+----- error lines -----
+   |                                                                      `- error: expression uses unsafe constructs but is not marked with 'unsafe' [#StrictMemorySafety]
+   |             `- error: expression uses unsafe constructs but is not marked with 'unsafe' [#StrictMemorySafety]
+/Users/runner/work/_temp/w/src/file-system/Sources/File System Foundation Integration/File.Ubiquitous.Observer.swift:24:70: error: expression uses unsafe constructs but is not marked with 'unsafe' [#StrictMemorySafety]
+/Users/runner/work/_temp/w/src/file-system/Sources/File System Foundation Integration/File.Ubiquitous.Observer.swift:40:13: error: expression uses unsafe constructs but is not marked with 'unsafe' [#StrictMemorySafety]
+error: Build failed
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/file-system/Sources/File\ System\ Foundation\ Integration/File.Ubiquitous.Observer.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: fatalError
