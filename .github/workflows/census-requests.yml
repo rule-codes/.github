@@ -94,7 +94,7 @@ jobs:
       matrix:
         # package: the folder of the server's package. growth: the variable that names the file of its lines.
         # instance: the memory of the server's instance, in bytes. held: what the server itself holds of it, resident.
-        # private: the server, or a package it uses, is private.
+        # private: the server, or a package it uses, is private. flags: what its suite needs besides the release build.
         include:
           # rule.codes answers the requests of census and coordination, on one Clever Cloud instance of size S, 2 GB. It
           # held at most 1082 MiB in 24 hours of its log, to 23 December 2026 15:47 UTC (rule-works/rule-codes-host#17).
@@ -105,6 +105,11 @@ jobs:
           # PostgreSQL 16 database, read from /proc on 23 December 2026: delivery@d27f734 30200 kB after 100 requests
           # (28332 kB before them).
           - { name: delivery, package: delivery-server, growth: DELIVERY_GROWTH, instance: 536870912, held: 30924800 }
+          # identity.rule.codes answers from identity-server on one Clever Cloud nano, 512 MB, as it was set up. `held`
+          # is a glibc release build over a new PostgreSQL 16 database, read from /proc on 27 December 2026:
+          # identity-server@72dde7f 80584 kB after 250 requests (64844 kB before them). The suite imports the server
+          # with @testable.
+          - { name: identity-server, package: ., growth: IDENTITY_GROWTH, instance: 536870912, held: 82518016, private: true, flags: -Xswiftc -enable-testing }
     services:
       postgres:
         # Google's mirror of Docker Hub: ECR refused pulls on 23 December 2026 ("Data limit exceeded").
@@ -149,6 +154,7 @@ jobs:
           PACKAGE: ${{ matrix.package }}
           GROWTH: ${{ matrix.growth }}
           PRIVATE: ${{ matrix.private || false }}
+          FLAGS: ${{ matrix.flags || '' }}
         run: |
           for attempt in 1 2 3 4 5 6; do
             docker pull "$SWIFT_IMAGE" && break
@@ -161,9 +167,9 @@ jobs:
             -e POSTGRES_USER=swift -e POSTGRES_PASSWORD=swift -e POSTGRES_DB=growth_test \
             -e "$GROWTH=/$NAME/requests.jsonl" -v "$PWD/tool:/rule:ro" \
             -e GIT_CONFIG_COUNT -e GIT_CONFIG_KEY_0 -e GIT_CONFIG_VALUE_0 -e GIT_CONFIG_KEY_1 -e GIT_CONFIG_VALUE_1 \
-            -e MACOS_READ_RULE_CODES -e MACOS_READ_RULE_WORKS \
+            -e MACOS_READ_RULE_CODES -e MACOS_READ_RULE_WORKS -e FLAGS \
             "$SWIFT_IMAGE" \
-            sh -c 'export PATH=/rule:$PATH; swift test -c release --filter "Request Growth Tests"; status=$?; chmod -R a+rwX "$1"; exit $status' sh "/$NAME"
+            sh -c 'export PATH=/rule:$PATH; swift test -c release $FLAGS --filter "Request Growth Tests"; status=$?; chmod -R a+rwX "$1"; exit $status' sh "/$NAME"
           test -s "$NAME/requests.jsonl"
       - name: Take the census command
         uses: ./.github/actions/census
