@@ -1,0 +1,399 @@
+      "
+↳   resolved → false
+✘ Test "The compiler enforces domain and dimension boundaries" recorded an issue at Compiler boundary Tests.swift:81:13: Expectation failed: run.output.contains(expected)
+↳ InvalidPointOrigin.swift:
+  /Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidPointOrigin.swift:1:8: error: no such module 'Point'
+  1 | import Point
+    |        `- error: no such module 'Point'
+  2 | import Vector
+  3 | 
+  
+↳ run.output.contains(expected) → false
+↳   run.output → "/Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidPointOrigin.swift:1:8: error: no such module 'Point'
+    1 | import Point
+      |        `- error: no such module 'Point'
+    2 | import Vector
+    3 | 
+    "
+↳   expected → "type 'Point<3, Int>' has no member 'origin'"
+✘ Test "The compiler enforces domain and dimension boundaries" recorded an issue at Compiler boundary Tests.swift:80:13: Expectation failed: run.resolved
+↳ InvalidPointScaling.swift:
+  /Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidPointScaling.swift:1:8: error: no such module 'Point'
+  1 | import Point
+    |        `- error: no such module 'Point'
+  2 | import Vector
+  3 | 
+  
+↳ run.resolved → false
+↳   run → Run(status: 1, signalled: false, output: "/Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidPointScaling.swift:1:8: error: no such module \'Point\'\n1 | import Point\n  |        `- error: no such module \'Point\'\n2 | import Vector\n3 | \n")
+↳     status → 1
+↳     signalled → false
+↳     output → "/Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidPointScaling.swift:1:8: error: no such module 'Point'
+      1 | import Point
+        |        `- error: no such module 'Point'
+      2 | import Vector
+      3 | 
+      "
+↳   resolved → false
+✘ Test "The compiler enforces domain and dimension boundaries" recorded an issue at Compiler boundary Tests.swift:81:13: Expectation failed: run.output.contains(expected)
+↳ InvalidPointScaling.swift:
+  /Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidPointScaling.swift:1:8: error: no such module 'Point'
+  1 | import Point
+    |        `- error: no such module 'Point'
+  2 | import Vector
+  3 | 
+  
+↳ run.output.contains(expected) → false
+↳   run.output → "/Users/runner/work/_temp/w/src/clock/Tests/Typechecking/InvalidPointScaling.swift:1:8: error: no such module 'Point'
+    1 | import Point
+      |        `- error: no such module 'Point'
+    2 | import Vector
+    3 | 
+    "
+↳   expected → "binary operator '*' cannot be applied to operands of type 'Point<2, Int>' and 'Int'"
+✘ Test "The compiler enforces domain and dimension boundaries" failed after 18.317 seconds with 21 issues.
+✘ Test run with 15 tests in 0 suites failed after 18.319 seconds with 21 issues.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Clock.Interposed Tests" started.
+◇ Test "a sleep wakes only when the clock is advanced to it, earliest first, and never by the wall clock" started.
+◇ Test "without the library there is no clock to sleep on" started.
+◇ Test "advancing moves all four readings by exactly the time advanced, and they hold there" started.
+◇ Test "the clock never runs backwards, counts whole nanoseconds, and a refused advance moves nothing" started.
+◇ Test "without the library in the process there is no clock, and nothing is frozen" started.
+◇ Test "a second handle is a handle on the same clock" started.
+◇ Test "a cancelled sleep throws at once, moves nothing and is never woken" started.
+◇ Test "many sleeps at one deadline wake in the order they began, and a deadline already reached returns at once" started.
+◇ Test "a library loaded after launch is refused as unhooked, and nothing is frozen" started.
+◇ Test "until the clock is frozen the machine's clock runs through and it cannot be moved, and once frozen the four readings stand still while the wall clock runs" started.
+✘ Test "a sleep wakes only when the clock is advanced to it, earliest first, and never by the wall clock" recorded an issue at Clock.Interposed Tests.swift:65:17: Expectation failed: found["status"] == ["exit 0"] && found["stderr"] == nil
+↳ ["signal 5"] []
+↳ found["status"] == ["exit 0"] && found["stderr"] == nil → false
+↳   found["status"] == ["exit 0"] → false
+↳   found["stderr"] == nil → <not evaluated>
+✘ Test "a sleep wakes only when the clock is advanced to it, earliest first, and never by the wall clock" recorded an issue at Clock.Interposed Tests.swift:66:17: Expectation failed: found["unfrozen"] == ["true"]
+↳ found["unfrozen"] == ["true"] → false
+↳   found["unfrozen"] → nil
+↳     some → ["true"]
+✘ Test "the clock never runs backwards, counts whole nanoseconds, and a refused advance moves nothing" recorded an issue at Clock.Interposed Tests.swift:32:17: Expectation failed: found["backwards"] == ["backwards"]
+↳ found["backwards"] == ["backwards"] → false
+↳   found["backwards"] → nil
+↳     some → ["backwards"]
+✘ Test "a sleep wakes only when the clock is advanced to it, earliest first, and never by the wall clock" recorded an issue at Clock.Interposed Tests.swift:67:17: Expectation failed: found["unadvanced"] == ["true"]
+↳ found["unadvanced"] == ["true"] → false
+↳   found["unadvanced"] → nil
+↳     some → ["true"]
+✘ Test "the clock never runs backwards, counts whole nanoseconds, and a refused advance moves nothing" recorded an issue at Clock.Interposed Tests.swift:33:17: Expectation failed: found["negative"] == ["backwards"]
+↳ found["negative"] == ["backwards"] → false
+↳   found["negative"] → nil
+↳     some → ["backwards"]
+✘ Test "a sleep wakes only when the clock is advanced to it, earliest first, and never by the wall clock" recorded an issue at Clock.Interposed Tests.swift:68:17: Expectation failed: found["before"] == ["true"]
+↳ found["before"] == ["true"] → false
+↳   found["before"] → nil
+↳     some → ["true"]
+✘ Test "the clock never runs backwards, counts whole nanoseconds, and a refused advance moves nothing" recorded an issue at Clock.Interposed Tests.swift:34:17: Expectation failed: found["beyond"] == ["beyond"]
+↳ found["beyond"] == ["beyond"] → false
+↳   found["beyond"] → nil
+↳     some → ["beyond"]
+✘ Test "a sleep wakes only when the clock is advanced to it, earliest first, and never by the wall clock" recorded an issue at Clock.Interposed Tests.swift:69:17: Expectation failed: found["order"] == ["early@100,second@200,tie@200,erased@400"]
+↳ found["order"] == ["early@100,second@200,tie@200,erased@400"] → false
+↳   found["order"] → nil
+↳     some → ["early@100,second@200,tie@200,erased@400"]
+✘ Test "the clock never runs backwards, counts whole nanoseconds, and a refused advance moves nothing" recorded an issue at Clock.Interposed Tests.swift:35:17: Expectation failed: found["unmoved"] == ["true"]
+↳ found["unmoved"] == ["true"] → false
+↳   found["unmoved"] → nil
+↳     some → ["true"]
+✘ Test "the clock never runs backwards, counts whole nanoseconds, and a refused advance moves nothing" recorded an issue at Clock.Interposed Tests.swift:36:17: Expectation failed: found["same"] == ["done"]
+↳ found["same"] == ["done"] → false
+↳   found["same"] → nil
+↳     some → ["done"]
+✘ Test "the clock never runs backwards, counts whole nanoseconds, and a refused advance moves nothing" recorded an issue at Clock.Interposed Tests.swift:37:17: Expectation failed: found["cut"] == ["done"]
+↳ found["cut"] == ["done"] → false
+↳   found["cut"] → nil
+↳     some → ["done"]
+✘ Test "the clock never runs backwards, counts whole nanoseconds, and a refused advance moves nothing" recorded an issue at Clock.Interposed Tests.swift:38:17: Expectation failed: found["whole"] == ["true"]
+↳ found["whole"] == ["true"] → false
+↳   found["whole"] → nil
+↳     some → ["true"]
+✘ Test "advancing moves all four readings by exactly the time advanced, and they hold there" recorded an issue at Clock.Interposed Tests.swift:21:17: Expectation failed: found["second"] == ["done"]
+↳ found["second"] == ["done"] → false
+↳   found["second"] → nil
+↳     some → ["done"]
+✘ Test "advancing moves all four readings by exactly the time advanced, and they hold there" recorded an issue at Clock.Interposed Tests.swift:22:17: Expectation failed: found["absolute"] == ["1000000000.0"]
+↳ found["absolute"] == ["1000000000.0"] → false
+↳   found["absolute"] → nil
+↳     some → ["1000000000.0"]
+✘ Test "advancing moves all four readings by exactly the time advanced, and they hold there" recorded an issue at Clock.Interposed Tests.swift:23:17: Expectation failed: found["continuous"] == ["1000000000.0"]
+↳ found["continuous"] == ["1000000000.0"] → false
+↳   found["continuous"] → nil
+↳     some → ["1000000000.0"]
+✘ Test "advancing moves all four readings by exactly the time advanced, and they hold there" recorded an issue at Clock.Interposed Tests.swift:24:17: Expectation failed: found["approximate"] == ["1000000000.0"]
+↳ found["approximate"] == ["1000000000.0"] → false
+↳   found["approximate"] → nil
+↳     some → ["1000000000.0"]
+✘ Test "advancing moves all four readings by exactly the time advanced, and they hold there" recorded an issue at Clock.Interposed Tests.swift:25:17: Expectation failed: found["media"] == ["true"]
+↳ found["media"] == ["true"] → false
+↳   found["media"] → nil
+↳     some → ["true"]
+✘ Test "advancing moves all four readings by exactly the time advanced, and they hold there" recorded an issue at Clock.Interposed Tests.swift:26:17: Expectation failed: found["elapsed"] == ["true"]
+↳ found["elapsed"] == ["true"] → false
+↳   found["elapsed"] → nil
+↳     some → ["true"]
+✘ Test "advancing moves all four readings by exactly the time advanced, and they hold there" recorded an issue at Clock.Interposed Tests.swift:27:17: Expectation failed: found["held"] == ["true"]
+↳ found["held"] == ["true"] → false
+↳   found["held"] → nil
+↳     some → ["true"]
+✘ Test "a second handle is a handle on the same clock" recorded an issue at Clock.Interposed Tests.swift:43:17: Expectation failed: found["kept"] == ["true"]
+↳ found["kept"] == ["true"] → false
+↳   found["kept"] → nil
+↳     some → ["true"]
+✘ Test "a second handle is a handle on the same clock" recorded an issue at Clock.Interposed Tests.swift:44:17: Expectation failed: found["shared"] == ["true"]
+↳ found["shared"] == ["true"] → false
+↳   found["shared"] → nil
+↳     some → ["true"]
+✘ Test "a second handle is a handle on the same clock" recorded an issue at Clock.Interposed Tests.swift:45:17: Expectation failed: found["other"] == ["done"]
+↳ found["other"] == ["done"] → false
+↳   found["other"] → nil
+↳     some → ["done"]
+✘ Test "a cancelled sleep throws at once, moves nothing and is never woken" recorded an issue at Clock.Interposed Tests.swift:80:17: Expectation failed: found["cancelled"] == ["cancelled:cancelled@500"]
+↳ found["cancelled"] == ["cancelled:cancelled@500"] → false
+↳   found["cancelled"] → nil
+↳     some → ["cancelled:cancelled@500"]
+✘ Test "a cancelled sleep throws at once, moves nothing and is never woken" recorded an issue at Clock.Interposed Tests.swift:81:17: Expectation failed: found["refused"] == ["true"]
+↳ found["refused"] == ["true"] → false
+↳   found["refused"] → nil
+↳     some → ["true"]
+✘ Test "a cancelled sleep throws at once, moves nothing and is never woken" recorded an issue at Clock.Interposed Tests.swift:82:17: Expectation failed: found["withdrawn"] == ["none"]
+↳ found["withdrawn"] == ["none"] → false
+↳   found["withdrawn"] → nil
+↳     some → ["none"]
+✘ Test "a cancelled sleep throws at once, moves nothing and is never woken" recorded an issue at Clock.Interposed Tests.swift:83:17: Expectation failed: found["elapsed"] == ["true"]
+↳ found["elapsed"] == ["true"] → false
+↳   found["elapsed"] → nil
+↳     some → ["true"]
+✘ Test "many sleeps at one deadline wake in the order they began, and a deadline already reached returns at once" recorded an issue at Clock.Interposed Tests.swift:74:17: Expectation failed: found["many"] == ["true"]
+↳ found["many"] == ["true"] → false
+↳   found["many"] → nil
+↳     some → ["true"]
+✘ Test "many sleeps at one deadline wake in the order they began, and a deadline already reached returns at once" recorded an issue at Clock.Interposed Tests.swift:75:17: Expectation failed: found["immediate"] == ["true"]
+↳ found["immediate"] == ["true"] → false
+↳   found["immediate"] → nil
+↳     some → ["true"]
+✔ Test "without the library there is no clock to sleep on" passed after 0.659 seconds.
+✘ Test "a sleep wakes only when the clock is advanced to it, earliest first, and never by the wall clock" failed after 0.659 seconds with 5 issues.
+✘ Test "the clock never runs backwards, counts whole nanoseconds, and a refused advance moves nothing" failed after 0.659 seconds with 7 issues.
+✘ Test "advancing moves all four readings by exactly the time advanced, and they hold there" failed after 0.659 seconds with 7 issues.
+✘ Test "a second handle is a handle on the same clock" failed after 0.659 seconds with 3 issues.
+✘ Test "a cancelled sleep throws at once, moves nothing and is never woken" failed after 0.659 seconds with 4 issues.
+✘ Test "many sleeps at one deadline wake in the order they began, and a deadline already reached returns at once" failed after 0.659 seconds with 2 issues.
+✔ Test "without the library in the process there is no clock, and nothing is frozen" passed after 0.659 seconds.
+✘ Test "until the clock is frozen the machine's clock runs through and it cannot be moved, and once frozen the four readings stand still while the wall clock runs" recorded an issue at Clock.Interposed Tests.swift:8:17: Expectation failed: found["status"] == ["exit 0"] && found["stderr"] == nil
+↳ ["signal 5"] []
+↳ found["status"] == ["exit 0"] && found["stderr"] == nil → false
+↳   found["status"] == ["exit 0"] → false
+↳   found["stderr"] == nil → <not evaluated>
+✘ Test "until the clock is frozen the machine's clock runs through and it cannot be moved, and once frozen the four readings stand still while the wall clock runs" recorded an issue at Clock.Interposed Tests.swift:9:17: Expectation failed: found["running"] == ["true"]
+↳ found["running"] == ["true"] → false
+↳   found["running"] → nil
+↳     some → ["true"]
+✘ Test "until the clock is frozen the machine's clock runs through and it cannot be moved, and once frozen the four readings stand still while the wall clock runs" recorded an issue at Clock.Interposed Tests.swift:10:17: Expectation failed: found["thawed"] == ["true"]
+↳ found["thawed"] == ["true"] → false
+↳   found["thawed"] → nil
+↳     some → ["true"]
+✘ Test "until the clock is frozen the machine's clock runs through and it cannot be moved, and once frozen the four readings stand still while the wall clock runs" recorded an issue at Clock.Interposed Tests.swift:11:17: Expectation failed: found["unfrozen"] == ["running"]
+↳ found["unfrozen"] == ["running"] → false
+↳   found["unfrozen"] → nil
+↳     some → ["running"]
+✘ Test "until the clock is frozen the machine's clock runs through and it cannot be moved, and once frozen the four readings stand still while the wall clock runs" recorded an issue at Clock.Interposed Tests.swift:12:17: Expectation failed: found["through"] == ["true"]
+↳ found["through"] == ["true"] → false
+↳   found["through"] → nil
+↳     some → ["true"]
+✘ Test "until the clock is frozen the machine's clock runs through and it cannot be moved, and once frozen the four readings stand still while the wall clock runs" recorded an issue at Clock.Interposed Tests.swift:13:17: Expectation failed: found["still"] == ["true"]
+↳ found["still"] == ["true"] → false
+↳   found["still"] → nil
+↳     some → ["true"]
+✘ Test "until the clock is frozen the machine's clock runs through and it cannot be moved, and once frozen the four readings stand still while the wall clock runs" recorded an issue at Clock.Interposed Tests.swift:14:17: Expectation failed: found["wall"] == ["true"]
+↳ found["wall"] == ["true"] → false
+↳   found["wall"] → nil
+↳     some → ["true"]
+✘ Test "until the clock is frozen the machine's clock runs through and it cannot be moved, and once frozen the four readings stand still while the wall clock runs" recorded an issue at Clock.Interposed Tests.swift:15:17: Expectation failed: found["zero"] == ["true"]
+↳ found["zero"] == ["true"] → false
+↳   found["zero"] → nil
+↳     some → ["true"]
+✘ Test "until the clock is frozen the machine's clock runs through and it cannot be moved, and once frozen the four readings stand still while the wall clock runs" recorded an issue at Clock.Interposed Tests.swift:16:17: Expectation failed: found["again"] == ["true"]
+↳ found["again"] == ["true"] → false
+↳   found["again"] → nil
+↳     some → ["true"]
+✘ Test "until the clock is frozen the machine's clock runs through and it cannot be moved, and once frozen the four readings stand still while the wall clock runs" failed after 0.675 seconds with 9 issues.
+✔ Test "a library loaded after launch is refused as unhooked, and nothing is frozen" passed after 0.789 seconds.
+✘ Suite "Clock.Interposed Tests" failed after 0.790 seconds with 37 issues.
+✘ Test run with 10 tests in 1 suite failed after 0.790 seconds with 37 issues.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Values Tests" started.
+◇ Suite "Clock Tests" started.
+◇ Suite "Wall Tests" started.
+◇ Suite Unit started.
+◇ Suite Integration started.
+◇ Suite "Edge Case" started.
+◇ Test "Live, each key is the system's own clock of its name" started.
+◇ Test "An overriding clock receives the sleeps" started.
+◇ Test "An overriding suspending clock receives the sleeps, and the continuous clock does not" started.
+◇ Test "The default continuous clock sleeps" started.
+◇ Test "an override fixes now" started.
+◇ Test "live now reads the system wall clock" started.
+◇ Test "test now is fixed" started.
+◇ Test "live suspending clock sleeps and the test one is immediate" started.
+◇ Test "test mode resolves the clock to an immediate clock" started.
+◇ Test "test mode resolves the continuous clock to an immediate clock" started.
+◇ Test "a dependency read through a closure sees the override" started.
+◇ Test "withDependencies overrides the clock for the operation scope" started.
+◇ Test "the dependency trait overrides the clock for a test" started.
+◇ Test "a sleeper suspended on the key's clock resumes when the test clock runs" started.
+◇ Test "sleeping for a zero duration returns immediately" started.
+✔ Test "An overriding clock receives the sleeps" passed after 0.015 seconds.
+✔ Test "an override fixes now" passed after 0.015 seconds.
+✔ Test "live now reads the system wall clock" passed after 0.015 seconds.
+✔ Test "test now is fixed" passed after 0.015 seconds.
+✔ Test "The default continuous clock sleeps" passed after 0.015 seconds.
+✔ Test "test mode resolves the clock to an immediate clock" passed after 0.015 seconds.
+✔ Test "test mode resolves the continuous clock to an immediate clock" passed after 0.015 seconds.
+✔ Test "live suspending clock sleeps and the test one is immediate" passed after 0.015 seconds.
+✔ Test "An overriding suspending clock receives the sleeps, and the continuous clock does not" passed after 0.015 seconds.
+✔ Test "the dependency trait overrides the clock for a test" passed after 0.015 seconds.
+✔ Test "withDependencies overrides the clock for the operation scope" passed after 0.015 seconds.
+✔ Test "Live, each key is the system's own clock of its name" passed after 0.015 seconds.
+✔ Suite "Clock Tests" passed after 0.015 seconds.
+✔ Suite "Wall Tests" passed after 0.015 seconds.
+✔ Test "sleeping for a zero duration returns immediately" passed after 0.015 seconds.
+✔ Suite "Edge Case" passed after 0.015 seconds.
+✔ Test "a dependency read through a closure sees the override" passed after 0.015 seconds.
+✔ Suite Unit passed after 0.016 seconds.
+✔ Test "a sleeper suspended on the key's clock resumes when the test clock runs" passed after 0.016 seconds.
+✔ Suite Integration passed after 0.016 seconds.
+✔ Suite "Values Tests" passed after 0.017 seconds.
+✔ Test run with 15 tests in 6 suites passed after 0.017 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Clock.Protocol Tests" started.
+◇ Suite "Clock.Test.Suspensions Tests" started.
+◇ Suite "Clock.Immediate Tests" started.
+◇ Suite "Clock.Wall Tests" started.
+◇ Suite "Clock.Test.Timeline Tests" started.
+◇ Suite "Clock.Test Tests" started.
+◇ Suite "Clock.Wall.Interval Tests" started.
+◇ Suite "Clock.Protocol.within Tests" started.
+◇ Suite "Clock.Any Tests" started.
+◇ Suite "Clock.Test.Suspensions" started.
+◇ Suite "Clock.Immediate" started.
+◇ Suite "Clock.Hosted Tests" started.
+◇ Suite "Clock.Test" started.
+◇ Suite "Clock.Test.Timeline" started.
+◇ Test "a sleep past the clock's last instant stops" started.
+◇ Test "a cancelled task makes no pass" started.
+◇ Test "a pass that says more waits is followed at once, and any other after the interval" started.
+◇ Test "an interval past the clock's last instant stops" started.
+◇ Suite Test started.
+◇ Test "two sleepers end in the order of their instants" started.
+◇ Test "a cancelled sleep throws and leaves no sleeper behind" started.
+◇ Test "after the machine slept past the instant, one check ends the sleep" started.
+◇ Test "a sleep ends at the wall instant, and not before" started.
+◇ Test "a wall set back keeps the sleeper until the wall reaches the instant again" started.
+◇ Test "a short sleep on the system's clock ends after its instant" started.
+◇ Test "an interval is longer than zero" started.
+◇ Test "a sleep that begins cancelled throws, though its instant has passed" started.
+◇ Test "an instant that has passed ends at once, without the pacing clock" started.
+◇ Test "a sleep checks the wall when the stated interval is over, and not before" started.
+◇ Test "a wall set forward past the instant ends the sleep at the next check" started.
+◇ Test "a sleep paced by a clock at its last instant stops" started.
+◇ Test "at the deadline the work is cancelled, and it has stopped when the scope returns" started.
+◇ Test "a limit past the clock's last instant stops" started.
+◇ Test "a limit that starts later runs from its start, not from the call" started.
+◇ Test "a sleep until an instant that the wrapped clock cannot name stops" started.
+◇ Test "work that ends first gives its value, and no sleep stays behind" started.
+◇ Test "without a deadline a failure is the work's own" started.
+◇ Test "a later deadline that is never leaves the work its own end" started.
+◇ Test "without a deadline the work runs in the caller's own task" started.
+◇ Test "the work sees the caller's task-local values" started.
+◇ Test "a deadline that the clock cannot name stops, stated at once or later" started.
+◇ Test "a deadline that has passed starts the work cancelled" started.
+◇ Test "a failure before the deadline stays the work's own" started.
+◇ Test "the resolution is that of the wrapped clock, and zero when it states none" started.
+◇ Test "work that ignores cancellation delays the return until it has stopped" started.
+◇ Test "an instant is before every later one, and not before itself" started.
+◇ Test "a cancelled caller cancels the work, and that is not an expiry" started.
+◇ Test "a clock that is not a Clock.Protocol is erased, and sleeps until the instant at the offset" started.
+◇ Test "an instant that the duration cannot hold stops" started.
+◇ Test "a fresh clock reports the instant it was created with" started.
+◇ Test "sleeping for an earlier deadline never moves now backwards" started.
+◇ Test "a cancelled sleep throws and leaves now where it is" started.
+◇ Test "advancing runs each woken sleeper on its actor until it sleeps again" started.
+◇ Test "sleep(until:tolerance:) captures the caller's isolation" started.
+◇ Test "sleeping until a deadline adopts that deadline as now" started.
+◇ Test "a sleep until now returns at once" started.
+◇ Test "an advance to an instant that has passed leaves now where it is" started.
+◇ Test "sleep(until:tolerance:) through some Clock.Protocol wakes on the caller's actor" started.
+◇ Test "an advance wakes a wait that no actor isolates" started.
+◇ Test "a cancelled wait is withdrawn and throws" started.
+◇ Test "a wait decides from now whether it returns at once, and waits at or before now when it does not" started.
+◇ Test "an advance wakes the sleeps of any instant in deadline order, each on its actor" started.
+◇ Test "removing withdraws the element and moves nothing" started.
+◇ Test "an element inserted at a reserved place keeps that place in line" started.
+◇ Test "advancing with nothing due moves now to the target and keeps what is later" started.
+◇ Test "inserting at a place replaces what waited there" started.
+◇ Test "now never moves backwards" started.
+◇ Test "advancing takes the earliest deadline first and equal deadlines by place" started.
+◇ Test "now follows the host's elapsed time" started.
+◇ Test "a deadline that has passed returns without a timer" started.
+◇ Test "a cancelled sleep throws once its timer fires" started.
+◇ Test "now counts whole nanoseconds of a host that measures finer ones" started.
+◇ Test "a sleep asks the host for a timer of the remaining time and wakes when it fires" started.
+◇ Test "a timer that fires again wakes nothing more" started.
+◇ Test "a sleep that begins cancelled asks the host for nothing" started.
+◇ Test "a host that has run past the last instant stops the clock" started.
+◇ Test case passing 1 argument reach → .direct to "advancing runs each woken sleeper on its actor until it sleeps again" started.
+◇ Test case passing 1 argument reach → .existential to "advancing runs each woken sleeper on its actor until it sleeps again" started.
+◇ Test case passing 1 argument reach → .erased to "advancing runs each woken sleeper on its actor until it sleeps again" started.
+◇ Test case passing 1 argument reach → .existential to "sleep(until:tolerance:) through some Clock.Protocol wakes on the caller's actor" started.
+◇ Test case passing 1 argument reach → .direct to "sleep(until:tolerance:) through some Clock.Protocol wakes on the caller's actor" started.
+◇ Test case passing 1 argument reach → .erased to "sleep(until:tolerance:) through some Clock.Protocol wakes on the caller's actor" started.
+✔ Test "advancing with nothing due moves now to the target and keeps what is later" passed after 0.006 seconds.
+✔ Test "an element inserted at a reserved place keeps that place in line" passed after 0.006 seconds.
+✔ Test "now never moves backwards" passed after 0.006 seconds.
+✔ Test "inserting at a place replaces what waited there" passed after 0.006 seconds.
+✔ Test "removing withdraws the element and moves nothing" passed after 0.006 seconds.
+✔ Test "advancing takes the earliest deadline first and equal deadlines by place" passed after 0.006 seconds.
+✔ Test "an instant that has passed ends at once, without the pacing clock" passed after 1.295 seconds.
+✔ Suite "Clock.Test.Timeline" passed after 1.332 seconds.
+✔ Test "a cancelled task makes no pass" passed after 1.334 seconds.
+✔ Suite "Clock.Test.Timeline Tests" passed after 1.335 seconds.
+✔ Test "the resolution is that of the wrapped clock, and zero when it states none" passed after 1.333 seconds.
+✔ Test "an instant is before every later one, and not before itself" passed after 1.333 seconds.
+✔ Test "a fresh clock reports the instant it was created with" passed after 1.333 seconds.
+✔ Test "after the machine slept past the instant, one check ends the sleep" passed after 1.339 seconds.
+✔ Test "a wall set forward past the instant ends the sleep at the next check" passed after 1.339 seconds.
+✔ Test "sleeping for an earlier deadline never moves now backwards" passed after 1.338 seconds.
+✔ Test "sleeping until a deadline adopts that deadline as now" passed after 1.338 seconds.
+✔ Test "an advance to an instant that has passed leaves now where it is" passed after 1.338 seconds.
+✔ Test "a clock that is not a Clock.Protocol is erased, and sleeps until the instant at the offset" passed after 1.339 seconds.
+✔ Test "a deadline that has passed returns without a timer" passed after 1.495 seconds.
+✔ Test "now follows the host's elapsed time" passed after 1.495 seconds.
+✔ Test "now counts whole nanoseconds of a host that measures finer ones" passed after 1.495 seconds.
+✔ Test "without a deadline the work runs in the caller's own task" passed after 1.497 seconds.
+✔ Test "a sleep that begins cancelled throws, though its instant has passed" passed after 1.498 seconds.
+✔ Test "a short sleep on the system's clock ends after its instant" passed after 1.498 seconds.
+✔ Test "a cancelled sleep throws and leaves no sleeper behind" passed after 1.498 seconds.
+✔ Test "a cancelled sleep throws and leaves now where it is" passed after 1.498 seconds.
+✔ Test "without a deadline a failure is the work's own" passed after 1.499 seconds.
+✔ Test "a deadline that has passed starts the work cancelled" passed after 1.499 seconds.
+✔ Test "a sl
+rule: no output for 900 s
+
+still running when it was ended:
+/Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper --test-bundle-path /Users/runner/work/_temp/w/src/clock/.build/out/Products/Debug/Clock Concurrency Tests.xctest/Contents/MacOS/Clock Concurrency Tests --enable-all-traits /Users/runner/work/_temp/w/src/clock/.build/out/Products/Debug/Clock Concurrency Tests.xctest/Contents/MacOS/Clock Concurrency Tests --testing-library swift-testing
+
+/Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper --test-bundle-path /Users/runner/work/_temp/w/src/clock/.build/out/Products/Debug/Clock Concurrency Tests.xctest/Contents/MacOS/Clock Concurrency Tests --enable-all-traits /Users/runner/work/_temp/w/src/clock/.build/out/Products/Debug/Clock Concurrency Tests.xctest/Contents/MacOS/Clock Concurrency Tests --testing-library swift-testing
+
