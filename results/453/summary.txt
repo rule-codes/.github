@@ -1,0 +1,10 @@
+===== SUMMARY (pkg SwiftyJSON/SwiftyJSON@af76cf3ef710b6ca5f8c05f3a31307d44a3c5828, exit 1) =====
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+SwiftyJSON/SwiftyJSON af76cf3
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+----- failed expectations -----
+----- error lines -----
+/Users/runner/work/_temp/w/src/SwiftyJSON/Tests/SwiftJSONTests/BaseTests.swift:39: error: -[SwiftJSONTests.BaseTests testCompare] : failed - Can't find the test JSON file
+/Users/runner/work/_temp/w/src/SwiftyJSON/Tests/SwiftJSONTests/BaseTests.swift:39: error: -[SwiftJSONTests.BaseTests testErrorHandle] : failed - Can't find the test JSON file
+SwiftJSONTests/BaseTests.swift:237: Fatal error: Unexpectedly found nil while implicitly unwrapping an Optional value
+error: Process '/Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/usr/bin/xctest /Users/runner/work/_temp/w/src/SwiftyJSON/.build/out/Products/Debug/SwiftJSONTests.xctest' exited with unexpected signal code 5

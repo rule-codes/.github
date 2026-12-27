@@ -1,0 +1,212 @@
+SwiftyJSON/SwiftyJSON af76cf3
+$ swift package update
+Everything is already up-to-date
+$ env -u MACOS_READ_RULE_CODES -u MACOS_READ_RULE_WORKS swift test --enable-all-traits
+Building for debugging...
+[Pre-planning 1 / 128]
+[Planning deferred tasks]
+[41 / 67] SwiftyJSON_SwiftyJSON
+[42 / 67]
+[43 / 68] SwiftyJSON
+[50 / 105]
+[53 / 105]
+[58 / 105]
+[61 / 105]
+[62 / 105]
+[66 / 105]
+[68 / 105]
+[71 / 105]
+[74 / 105]
+[76 / 105]
+[77 / 105]
+[80 / 105] SwiftyJSON
+[88 / 105] SwiftyJSON
+[90 / 105] SwiftyJSON
+[95 / 106] SwiftJSONTests-product
+[102 / 143]
+[105 / 143]
+[109 / 143]
+[114 / 143]
+[117 / 143]
+[118 / 143]
+[119 / 143]
+[120 / 143]
+[122 / 143]
+[124 / 143]
+[125 / 143]
+[127 / 143]
+[128 / 143]
+[132 / 143] SwiftJSONTests-product
+/Users/runner/work/_temp/w/src/SwiftyJSON/Tests/SwiftJSONTests/LiteralConvertibleTests.swift:29:13: warning: variable 'json' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+27 | 
+28 |     func testNumber() {
+29 |         var json: JSON = 1234567890.876623
+   |             `- warning: variable 'json' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+30 |         XCTAssertEqual(json.int!, 1234567890)
+31 |         XCTAssertEqual(json.intValue, 1234567890)
+
+/Users/runner/work/_temp/w/src/SwiftyJSON/Tests/SwiftJSONTests/LiteralConvertibleTests.swift:39:13: warning: variable 'jsonTrue' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+37 | 
+38 |     func testBool() {
+39 |         var jsonTrue: JSON = true
+   |             `- warning: variable 'jsonTrue' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+40 |         XCTAssertEqual(jsonTrue.bool!, true)
+41 |         XCTAssertEqual(jsonTrue.boolValue, true)
+
+/Users/runner/work/_temp/w/src/SwiftyJSON/Tests/SwiftJSONTests/LiteralConvertibleTests.swift:42:13: warning: variable 'jsonFalse' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+40 |         XCTAssertEqual(jsonTrue.bool!, true)
+41 |         XCTAssertEqual(jsonTrue.boolValue, true)
+42 |         var jsonFalse: JSON = false
+   |             `- warning: variable 'jsonFalse' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+43 |         XCTAssertEqual(jsonFalse.bool!, false)
+44 |         XCTAssertEqual(jsonFalse.boolValue, false)
+
+/Users/runner/work/_temp/w/src/SwiftyJSON/Tests/SwiftJSONTests/LiteralConvertibleTests.swift:48:13: warning: variable 'json' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+46 | 
+47 |     func testString() {
+48 |         var json: JSON = "abcd efg, HIJK;LMn"
+   |             `- warning: variable 'json' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+49 |         XCTAssertEqual(json.string!, "abcd efg, HIJK;LMn")
+50 |         XCTAssertEqual(json.stringValue, "abcd efg, HIJK;LMn")
+
+[#VariableNeverMutated]: <https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated>
+[133 / 143] SwiftJSONTests-product
+/Users/runner/work/_temp/w/src/SwiftyJSON/Tests/SwiftJSONTests/RawRepresentableTests.swift:29:13: warning: variable 'json' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 27 | 
+ 28 |     func testNumber() {
+ 29 |         var json: JSON = JSON(rawValue: 948394394.347384 as NSNumber)!
+    |             `- warning: variable 'json' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 30 |         XCTAssertEqual(json.int!, 948394394)
+ 31 |         XCTAssertEqual(json.intValue, 948394394)
+
+/Users/runner/work/_temp/w/src/SwiftyJSON/Tests/SwiftJSONTests/RawRepresentableTests.swift:49:13: warning: variable 'jsonTrue' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 47 | 
+ 48 |     func testBool() {
+ 49 |         var jsonTrue: JSON = JSON(rawValue: true as NSNumber)!
+    |             `- warning: variable 'jsonTrue' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 50 |         XCTAssertEqual(jsonTrue.bool!, true)
+ 51 |         XCTAssertEqual(jsonTrue.boolValue, true)
+
+/Users/runner/work/_temp/w/src/SwiftyJSON/Tests/SwiftJSONTests/RawRepresentableTests.swift:53:13: warning: variable 'jsonFalse' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 51 |         XCTAssertEqual(jsonTrue.boolValue, true)
+ 52 | 
+ 53 |         var jsonFalse: JSON = JSON(rawValue: false)!
+    |             `- warning: variable 'jsonFalse' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 54 |         XCTAssertEqual(jsonFalse.bool!, false)
+ 55 |         XCTAssertEqual(jsonFalse.boolValue, false)
+
+/Users/runner/work/_temp/w/src/SwiftyJSON/Tests/SwiftJSONTests/SequenceTypeTests.swift:53:13: warning: variable 'json' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 51 | 
+ 52 |     func testArrayAllNumber() {
+ 53 |         var json: JSON = [1, 2.0, 3.3, 123456789, 987654321.123456789]
+    |             `- warning: variable 'json' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 54 |         XCTAssertEqual(json.count, 5)
+ 55 | 
+
+/Users/runner/work/_temp/w/src/SwiftyJSON/Tests/SwiftJSONTests/SequenceTypeTests.swift:69:13: warning: variable 'json' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 67 | 
+ 68 |     func testArrayAllBool() {
+ 69 |         var json: JSON = JSON([true, false, false, true, true])
+    |             `- warning: variable 'json' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 70 |         XCTAssertEqual(json.count, 5)
+ 71 | 
+
+/Users/runner/work/_temp/w/src/SwiftyJSON/Tests/SwiftJSONTests/SequenceTypeTests.swift:85:13: warning: variable 'json' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 83 | 
+ 84 |     func testArrayAllString() {
+ 85 |         var json: JSON = JSON(rawValue: ["aoo", "bpp", "zoo"] as NSArray)!
+    |             `- warning: variable 'json' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 86 |         XCTAssertEqual(json.count, 3)
+ 87 | 
+
+/Users/runner/work/_temp/w/src/SwiftyJSON/Tests/SwiftJSONTests/SequenceTypeTests.swift:101:13: warning: variable 'json' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 99 | 
+100 |     func testArrayWithNull() {
+101 |         var json: JSON = JSON(rawValue: ["aoo", "bpp", NSNull(), "zoo"] as NSArray)!
+    |             `- warning: variable 'json' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+102 |         XCTAssertEqual(json.count, 4)
+103 | 
+
+/Users/runner/work/_temp/w/src/SwiftyJSON/Tests/SwiftJSONTests/SequenceTypeTests.swift:118:13: warning: variable 'json' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+116 | 
+117 |     func testArrayAllDictionary() {
+118 |         var json: JSON = [["1": 1, "2": 2], ["a": "A", "b": "B"], ["null": NSNull()]]
+    |             `- warning: variable 'json' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+119 |         XCTAssertEqual(json.count, 3)
+120 | 
+
+/Users/runner/work/_temp/w/src/SwiftyJSON/Tests/SwiftJSONTests/SequenceTypeTests.swift:138:13: warning: variable 'json' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+136 | 
+137 |     func testDictionaryAllNumber() {
+138 |         var json: JSON = ["double": 1.11111, "int": 987654321]
+    |             `- warning: variable 'json' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+139 |         XCTAssertEqual(json.count, 2)
+140 | 
+
+/Users/runner/work/_temp/w/src/SwiftyJSON/Tests/SwiftJSONTests/SequenceTypeTests.swift:155:13: warning: variable 'json' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+153 | 
+154 |     func testDictionaryAllBool() {
+155 |         var json: JSON = ["t": true, "f": false, "false": false, "tr": true, "true": true]
+    |             `- warning: variable 'json' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+156 |         XCTAssertEqual(json.count, 5)
+157 | 
+
+/Users/runner/work/_temp/w/src/SwiftyJSON/Tests/SwiftJSONTests/SequenceTypeTests.swift:172:13: warning: variable 'json' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+170 | 
+171 |     func testDictionaryAllString() {
+172 |         var json: JSON = JSON(rawValue: ["a": "aoo", "bb": "bpp", "z": "zoo"] as NSDictionary)!
+    |             `- warning: variable 'json' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+173 |         XCTAssertEqual(json.count, 3)
+174 | 
+
+/Users/runner/work/_temp/w/src/SwiftyJSON/Tests/SwiftJSONTests/SequenceTypeTests.swift:189:13: warning: variable 'json' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+187 | 
+188 |     func testDictionaryWithNull() {
+189 |         var json: JSON = JSON(rawValue: ["a": "aoo", "bb": "bpp", "null": NSNull(), "z": "zoo"] as NSDictionary)!
+    |             `- warning: variable 'json' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+190 |         XCTAssertEqual(json.count, 4)
+191 | 
+
+/Users/runner/work/_temp/w/src/SwiftyJSON/Tests/SwiftJSONTests/SequenceTypeTests.swift:207:13: warning: variable 'json' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+205 | 
+206 |     func testDictionaryAllArray() {
+207 |         var json: JSON = JSON (["Number": [NSNumber(value: 1), NSNumber(value: 2.123456), NSNumber(value: 123456789)], "String": ["aa", "bbb", "cccc"], "Mix": [true, "766", NSNull(), 655231.9823]])
+    |             `- warning: variable 'json' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+208 | 
+209 |         XCTAssertEqual(json.count, 3)
+
+/Users/runner/work/_temp/w/src/SwiftyJSON/Tests/SwiftJSONTests/SubscriptTests.swift:96:13: warning: variable 'json' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 94 | 
+ 95 |     func testArrayAllDictionary() {
+ 96 |         var json: JSON = [["1": 1, "2": 2], ["a": "A", "b": "B"], ["null": NSNull()]]
+    |             `- warning: variable 'json' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 97 |         XCTAssertTrue(json[0] == ["1": 1, "2": 2])
+ 98 |         XCTAssertEqual(json[1].dictionary!, ["a": "A", "b": "B"])
+
+[#VariableNeverMutated]: <https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated>
+[139 / 143] SwiftJSONTests-product
+[143 / 143] SwiftJSONTests-product
+Build complete! (18.71 sec)
+error: Process '/Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/usr/bin/xctest /Users/runner/work/_temp/w/src/SwiftyJSON/.build/out/Products/Debug/SwiftJSONTests.xctest' exited with unexpected signal code 5
+Test Suite 'All tests' started at 2026-12-27 04:43:43.204.
+Test Suite 'SwiftJSONTests.xctest' started at 2026-12-27 04:43:43.205.
+Test Suite 'ArrayTests' started at 2026-12-27 04:43:43.205.
+Test Case '-[SwiftJSONTests.ArrayTests testSingleDimensionalArraysGetter]' started.
+Test Case '-[SwiftJSONTests.ArrayTests testSingleDimensionalArraysGetter]' passed (0.001 seconds).
+Test Case '-[SwiftJSONTests.ArrayTests testSingleDimensionalArraysSetter]' started.
+Test Case '-[SwiftJSONTests.ArrayTests testSingleDimensionalArraysSetter]' passed (0.000 seconds).
+Test Suite 'ArrayTests' passed at 2026-12-27 04:43:43.206.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'BaseTests' started at 2026-12-27 04:43:43.206.
+Test Case '-[SwiftJSONTests.BaseTests testCompare]' started.
+/Users/runner/work/_temp/w/src/SwiftyJSON/Tests/SwiftJSONTests/BaseTests.swift:39: error: -[SwiftJSONTests.BaseTests testCompare] : failed - Can't find the test JSON file
+Test Case '-[SwiftJSONTests.BaseTests testCompare]' failed (0.224 seconds).
+Test Case '-[SwiftJSONTests.BaseTests testErrorHandle]' started.
+/Users/runner/work/_temp/w/src/SwiftyJSON/Tests/SwiftJSONTests/BaseTests.swift:39: error: -[SwiftJSONTests.BaseTests testErrorHandle] : failed - Can't find the test JSON file
+SwiftJSONTests/BaseTests.swift:237: Fatal error: Unexpectedly found nil while implicitly unwrapping an Optional value
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+Note: Some test targets reported failures:
+  - SwiftJSONTests (XCTest)
