@@ -1,0 +1,336 @@
+rule-codes/corecursive 5fd1fc4
+$ swift package update
+Fetching https://github.com/rule-codes/algebra
+[1/1047] Fetching algebra
+Fetched https://github.com/rule-codes/algebra (0.86s)
+Fetching https://github.com/rule-codes/functor
+[1/386] Fetching functor
+Fetched https://github.com/rule-codes/functor (0.48s)
+Fetching https://github.com/rule-codes/cardinal
+[1/560] Fetching cardinal
+Fetched https://github.com/rule-codes/cardinal (0.44s)
+Fetching https://github.com/rule-codes/ordinal
+[1/340] Fetching ordinal
+Fetched https://github.com/rule-codes/ordinal (0.53s)
+Fetching https://github.com/rule-codes/standard-library-extensions
+[1/967] Fetching standard-library-extensions
+Fetched https://github.com/rule-codes/standard-library-extensions (0.48s)
+Fetching https://github.com/rule-codes/magnitude
+[1/172] Fetching magnitude
+Fetched https://github.com/rule-codes/magnitude (0.42s)
+Fetching https://github.com/rule-codes/addition
+[1/140] Fetching addition
+Fetched https://github.com/rule-codes/addition (0.52s)
+Fetching https://github.com/rule-codes/subtraction
+[1/128] Fetching subtraction
+Fetched https://github.com/rule-codes/subtraction (0.37s)
+Fetching https://github.com/rule-codes/tagged
+[1/205] Fetching tagged
+Fetched https://github.com/rule-codes/tagged (0.42s)
+Fetching https://github.com/rule-codes/carrier
+[1/234] Fetching carrier
+Fetched https://github.com/rule-codes/carrier (0.40s)
+Fetching https://github.com/rule-codes/property
+[1/304] Fetching property
+Fetched https://github.com/rule-codes/property (0.42s)
+Fetching https://github.com/rule-codes/difference
+[1/206] Fetching difference
+Fetched https://github.com/rule-codes/difference (0.42s)
+Fetching https://github.com/rule-codes/polarity
+[1/76] Fetching polarity
+Fetched https://github.com/rule-codes/polarity (0.36s)
+Fetching https://github.com/rule-codes/ownership
+[1/381] Fetching ownership
+Fetched https://github.com/rule-codes/ownership (0.44s)
+Fetching https://github.com/rule-codes/pair
+[1/112] Fetching pair
+Fetched https://github.com/rule-codes/pair (0.42s)
+Fetching https://github.com/swiftlang/swift-syntax.git
+[1/82852] Fetching swift-syntax
+Fetched https://github.com/swiftlang/swift-syntax.git (4.14s)
+Computing version for https://github.com/swiftlang/swift-syntax.git
+Computed https://github.com/swiftlang/swift-syntax.git at 604.0.0 (8.67s)
+Creating working copy for https://github.com/rule-codes/property
+Working copy of https://github.com/rule-codes/property resolved at main (7884597)
+Creating working copy for https://github.com/rule-codes/ordinal
+Working copy of https://github.com/rule-codes/ordinal resolved at main (1ea8fde)
+Creating working copy for https://github.com/rule-codes/carrier
+Working copy of https://github.com/rule-codes/carrier resolved at main (f2ea0ab)
+Creating working copy for https://github.com/rule-codes/tagged
+Working copy of https://github.com/rule-codes/tagged resolved at main (afe7b54)
+Creating working copy for https://github.com/rule-codes/addition
+Working copy of https://github.com/rule-codes/addition resolved at main (814a91f)
+Creating working copy for https://github.com/rule-codes/pair
+Working copy of https://github.com/rule-codes/pair resolved at main (aefd733)
+Creating working copy for https://github.com/rule-codes/algebra
+Working copy of https://github.com/rule-codes/algebra resolved at main (caafe6e)
+Creating working copy for https://github.com/rule-codes/ownership
+Working copy of https://github.com/rule-codes/ownership resolved at main (e8c0e37)
+Creating working copy for https://github.com/rule-codes/cardinal
+Working copy of https://github.com/rule-codes/cardinal resolved at main (f9d14ca)
+Creating working copy for https://github.com/swiftlang/swift-syntax.git
+Working copy of https://github.com/swiftlang/swift-syntax.git resolved at 604.0.0
+Creating working copy for https://github.com/rule-codes/polarity
+Working copy of https://github.com/rule-codes/polarity resolved at main (ec6eaca)
+Creating working copy for https://github.com/rule-codes/magnitude
+Working copy of https://github.com/rule-codes/magnitude resolved at main (aab53ec)
+Creating working copy for https://github.com/rule-codes/standard-library-extensions
+Working copy of https://github.com/rule-codes/standard-library-extensions resolved at main (ebff8bd)
+Creating working copy for https://github.com/rule-codes/subtraction
+Working copy of https://github.com/rule-codes/subtraction resolved at main (cad9545)
+Creating working copy for https://github.com/rule-codes/difference
+Working copy of https://github.com/rule-codes/difference resolved at main (44bc623)
+Creating working copy for https://github.com/rule-codes/functor
+Working copy of https://github.com/rule-codes/functor resolved at main (519e681)
+$ env -u MACOS_READ_RULE_CODES -u MACOS_READ_RULE_WORKS swift test --enable-all-traits
+Building for debugging...
+[Computing dependencies]
+[Constructing description]
+[Pre-planning 1 / 1410]
+[Planning 1 / 1410]
+[Planning 442 / 1410]
+[Planning 801 / 1410]
+[Planning 981 / 1410]
+[Planning 1034 / 1410]
+[Planning 1217 / 1410]
+[Planning 1368 / 1410]
+[Planning deferred tasks]
+[Constructing 2289 / 3160]
+[7 / 638] Algebra Shape Syntax-product
+[92 / 638] SwiftParserDiagnostics
+[210 / 638] Corecursive
+[264 / 638]
+[268 / 649] SwiftSyntax602
+[272 / 659] SwiftSyntax509
+[275 / 669] Carrier
+[277 / 673]
+[278 / 681]
+[282 / 681] SwiftSyntax603
+[294 / 681] SwiftSyntax603
+[310 / 681] SwiftSyntax510
+[332 / 681] Carrier
+[332 / 681] Pair
+[345 / 681] SwiftSyntax604
+[349 / 681] Algebra
+[357 / 681] Algebra
+[368 / 681] SwiftSyntax509
+[376 / 681] Pair-product
+[379 / 681] Standard Library Extensions Span
+[382 / 681] Carrier-product
+[383 / 681] Tagged
+[386 / 681] SwiftSyntax604
+[390 / 681] SwiftSyntax600
+[394 / 681] Pair
+[397 / 683] Standard Library Extensions Span
+[400 / 685] Polarity
+[407 / 729]
+[418 / 729]
+[423 / 729] Polarity-product
+[428 / 729]
+[432 / 729]
+[437 / 730]
+[442 / 734]
+[451 / 734] Addition
+[454 / 734] Subtraction
+[457 / 739] Subtraction
+[458 / 739] Subtraction
+[463 / 739] Subtraction
+[469 / 739] Tagged
+[471 / 739] Tagged
+[476 / 739] Tagged
+[481 / 739] Standard Library Extensions
+[486 / 739] Subtraction
+[488 / 739] SwiftSyntax
+[491 / 739] SwiftSyntax
+[496 / 739] SwiftSyntax-product
+[497 / 739] SwiftSyntax-product
+[500 / 739] Standard Library Extensions
+[501 / 740]
+[503 / 744] SwiftParser
+[504 / 744] SwiftParser
+[506 / 744] SwiftParser
+[511 / 744] SwiftParser
+[513 / 745] Tagged-product
+[514 / 749] Tagged-product
+[516 / 749] SwiftDiagnostics
+[517 / 749] SwiftDiagnostics
+[523 / 749] SwiftDiagnostics
+[525 / 750]
+[527 / 754] SwiftOperators
+[528 / 754] SwiftOperators
+[530 / 754] SwiftOperators
+[535 / 754] SwiftOperators
+[537 / 755] Standard Library Extensions
+[539 / 759] SwiftBasicFormat
+[540 / 759] SwiftBasicFormat
+[542 / 759] SwiftBasicFormat
+[547 / 759] SwiftBasicFormat
+[549 / 760]
+[551 / 764] SwiftParserDiagnostics
+[551 / 764] SwiftSyntax
+[554 / 764] SwiftParserDiagnostics
+[560 / 764]
+[561 / 765] SwiftSyntaxBuilder
+[564 / 780] Magnitude
+[564 / 780] Ownership
+[567 / 788] Magnitude
+[581 / 788]
+[586 / 788]
+[588 / 788]
+[590 / 788] Ownership-product
+[594 / 788] SwiftSyntaxBuilder
+[596 / 788] SwiftSyntaxBuilder
+[597 / 788] SwiftSyntaxBuilder
+[602 / 788] SwiftSyntaxBuilder
+[604 / 788] SwiftSyntaxBuilder-product
+[607 / 788] SwiftSyntaxBuilder-product
+[609 / 790] Property
+[610 / 794] SwiftIfConfig
+[611 / 798] Property
+[612 / 798] SwiftSyntaxBuilder
+[626 / 798] SwiftIfConfig
+[627 / 798] SwiftSyntaxMacros
+[628 / 798] SwiftSyntaxMacros
+[631 / 798] Property-product
+[632 / 799]
+[635 / 800]
+[638 / 808] Cardinal
+[639 / 808] SwiftSyntaxMacros
+[641 / 808] SwiftSyntaxMacros
+[643 / 808] SwiftSyntax
+[643 / 808] Cardinal
+[652 / 808] Cardinal
+[657 / 808] SwiftSyntaxMacros-product
+[658 / 808] Cardinal-product
+[659 / 809]
+[660 / 810]
+[663 / 818] Difference
+[664 / 818] SwiftSyntaxMacroExpansion
+[665 / 818] SwiftSyntaxMacroExpansion
+[667 / 818] SwiftSyntaxMacroExpansion
+[673 / 818] SwiftSyntaxMacroExpansion
+[679 / 818] SwiftCompilerPluginMessageHandling
+[683 / 818] SwiftSyntax
+[684 / 818] SwiftDiagnostics
+[686 / 818] Difference
+[689 / 820] Cardinal
+[691 / 820]
+[694 / 820] Difference
+[698 / 828] SwiftCompilerPluginMessageHandling
+[701 / 828] SwiftCompilerPluginMessageHandling
+[714 / 828] SwiftCompilerPlugin
+[717 / 829] Ordinal
+[719 / 831] SwiftCompilerPlugin
+[720 / 831] SwiftCompilerPlugin
+[727 / 832] SwiftCompilerPlugin
+[729 / 832] SwiftSyntaxMacroExpansion
+[732 / 836] Algebra Shape
+[733 / 836] SwiftCompilerPluginMessageHandling
+[741 / 836] Algebra Shape Syntax
+[743 / 837]
+[743 / 837] Algebra Shape Syntax
+[746 / 841] Algebra Shape Syntax
+[747 / 841] Algebra Shape
+[755 / 841] Algebra Shape Syntax-product
+[756 / 842] Algebra Shape
+[758 / 846] Corecursive Macro
+[761 / 846] Corecursive Macro
+[766 / 846] Algebra Shape Syntax
+[789 / 846] Corecursive Macro
+[794 / 849]
+[797 / 857] Functor Macro Plugin
+[798 / 861] Corecursive Macro
+[802 / 861] Functor Macro Plugin
+[804 / 861] Functor Base Macro Plugin
+[806 / 861] Functor Macro Plugin
+[810 / 861] Functor Macro Plugin
+[812 / 861] Functor Base Macro Plugin
+[813 / 861]
+[815 / 861]
+[818 / 861] Corecursive Macro
+[823 / 863] Corecursive
+[827 / 868] Functor
+[844 / 872] Functor Base Macro
+[847 / 872] Functor
+[862 / 873] Corecursive Tests-product
+[864 / 879]
+[868 / 879] Corecursive Tests-product
+[873 / 879] Corecursive Tests-product
+[875 / 879] Corecursive Tests-product
+[876 / 879] Corecursive Tests-product
+[877 / 879] Corecursive Tests-product
+Build complete! (92.31 sec)
+Test Suite 'All tests' started at 2026-12-27 16:24:46.341.
+Test Suite 'All tests' passed at 2026-12-27 16:24:46.343.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Boundary Tests" started.
+◇ Suite "Derivation Tests" started.
+◇ Test "corecursive derivation embeds one layer" started.
+◇ Suite "Corecursive boundaries" started.
+◇ Suite "Corecursive derivation" started.
+◇ Suite "Corecursive repairs" started.
+◇ Test "embedding wraps exactly one layer" started.
+◇ Test "embed is public or package with its enum and internal otherwise" started.
+◇ Test "Corecursive does not create the base functor" started.
+◇ Test "an enum that refers to itself directly is accepted" started.
+◇ Test "embed passes the payloads in order and keeps their labels" started.
+◇ Test "an enum that refers to itself other than directly is rejected" started.
+◇ Test "the base layer embeds to the base case" started.
+◇ Test "a member of a public extension embeds" started.
+✔ Test "corecursive derivation embeds one layer" passed after 0.001 seconds.
+◇ Test "a type parameter named Base does not hide the base layer" started.
+◇ Test "an enum without a case gets no switch" started.
+◇ Test "a case that a platform introduces later is made behind its availability" started.
+◇ Test "a member of a public extension gets a public embed" started.
+◇ Test "an unavailable case is left out of embed" started.
+◇ Test "a payload of another type that shares the enum's name is passed on" started.
+◇ Test "an enum with a case introduced later embeds its other cases" started.
+◇ Test "labels that are keywords are passed on" started.
+◇ Test "a noncopyable enum is refused with a diagnostic of its own" started.
+◇ Test case passing 2 arguments access → "public", expected → "public static func embed" to "embed is public or package with its enum and internal otherwise" started.
+◇ Test case passing 2 arguments access → "internal", expected → "static func embed" to "embed is public or package with its enum and internal otherwise" started.
+◇ Test case passing 2 arguments access → "package", expected → "package static func embed" to "embed is public or package with its enum and internal otherwise" started.
+◇ Test case passing 2 arguments access → "fileprivate", expected → "static func embed" to "embed is public or package with its enum and internal otherwise" started.
+◇ Test case passing 2 arguments access → "private", expected → "static func embed" to "embed is public or package with its enum and internal otherwise" started.
+◇ Test case passing 1 argument source → "indirect enum List { case end
+ case cell(Int, Self) }" to "an enum that refers to itself directly is accepted" started.
+◇ Test case passing 1 argument source → "indirect enum List { case end
+ case cell(Int, List?) }" to "an enum that refers to itself other than directly is rejected" started.
+◇ Test case passing 1 argument source → "indirect enum List { case end
+ case cells([List]) }" to "an enum that refers to itself other than directly is rejected" started.
+◇ Test case passing 1 argument source → "indirect enum List { case end
+ case pair((List, List)) }" to "an enum that refers to itself other than directly is rejected" started.
+◇ Test case passing 1 argument source → "indirect enum List<Element> { case end
+ case cell(Element, List<Element>) }" to "an enum that refers to itself directly is accepted" started.
+◇ Test case passing 1 argument source → "indirect enum List<Element> { case end
+ case cell(Element, List<Int>) }" to "an enum that refers to itself other than directly is rejected" started.
+◇ Test case passing 1 argument source → "indirect enum List<Element: Equatable> { case end
+ case cell(Element, List<Element>) }" to "an enum that refers to itself other than directly is rejected" started.
+◇ Test case passing 1 argument source → "indirect enum List<Element> where Element: Equatable { case end
+ case cell(Element, List<Element>) }" to "an enum that refers to itself other than directly is rejected" started.
+✔ Test "embedding wraps exactly one layer" passed after 0.018 seconds.
+✔ Test "embed is public or package with its enum and internal otherwise" with 5 test cases passed after 0.018 seconds.
+✔ Test "embed passes the payloads in order and keeps their labels" passed after 0.018 seconds.
+✔ Test "the base layer embeds to the base case" passed after 0.018 seconds.
+✔ Test "an enum that refers to itself other than directly is rejected" with 6 test cases passed after 0.018 seconds.
+✔ Test "an enum that refers to itself directly is accepted" with 2 test cases passed after 0.018 seconds.
+✔ Test "a member of a public extension embeds" passed after 0.018 seconds.
+✔ Test "Corecursive does not create the base functor" passed after 0.018 seconds.
+✔ Test "a type parameter named Base does not hide the base layer" passed after 0.018 seconds.
+✔ Test "an enum without a case gets no switch" passed after 0.018 seconds.
+✔ Test "a payload of another type that shares the enum's name is passed on" passed after 0.018 seconds.
+✔ Test "an enum with a case introduced later embeds its other cases" passed after 0.018 seconds.
+✔ Test "an unavailable case is left out of embed" passed after 0.018 seconds.
+✔ Test "labels that are keywords are passed on" passed after 0.018 seconds.
+✔ Test "a noncopyable enum is refused with a diagnostic of its own" passed after 0.018 seconds.
+✔ Test "a case that a platform introduces later is made behind its availability" passed after 0.018 seconds.
+✔ Suite "Corecursive boundaries" passed after 0.018 seconds.
+✔ Suite "Corecursive derivation" passed after 0.018 seconds.
+✔ Suite "Boundary Tests" passed after 0.019 seconds.
+✔ Test "a member of a public extension gets a public embed" passed after 0.021 seconds.
+✔ Suite "Corecursive repairs" passed after 0.022 seconds.
+✔ Suite "Derivation Tests" passed after 0.022 seconds.
+✔ Test run with 18 tests in 5 suites passed after 0.022 seconds.
