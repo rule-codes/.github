@@ -1,0 +1,59 @@
+pointfreeco/swift-identified-collections 322d9ff
+$ swift package update
+Fetching https://github.com/apple/swift-collections-benchmark
+Fetching https://github.com/apple/swift-docc-plugin
+[1/971] Fetching swift-collections-benchmark
+[264/3378] Fetching swift-collections-benchmark, swift-docc-plugin
+Fetched https://github.com/apple/swift-collections-benchmark (0.77s)
+Fetched https://github.com/apple/swift-docc-plugin (0.77s)
+Fetching https://github.com/apple/swift-collections
+[1/31678] Fetching swift-collections
+Fetched https://github.com/apple/swift-collections (2.30s)
+Computing version for https://github.com/apple/swift-collections-benchmark
+Computed https://github.com/apple/swift-collections-benchmark at 0.0.5 (3.62s)
+Fetching https://github.com/apple/swift-system
+Fetching https://github.com/swiftlang/swift-subprocess
+[1/5389] Fetching swift-subprocess
+[3612/13383] Fetching swift-subprocess, swift-system
+Fetched https://github.com/swiftlang/swift-subprocess (0.98s)
+Fetched https://github.com/apple/swift-system (0.98s)
+Fetching https://github.com/apple/swift-argument-parser
+[1/19591] Fetching swift-argument-parser
+Fetched https://github.com/apple/swift-argument-parser (1.15s)
+Computing version for https://github.com/apple/swift-system
+Computed https://github.com/apple/swift-system at 1.9.1 (2.84s)
+Computing version for https://github.com/apple/swift-argument-parser
+Computed https://github.com/apple/swift-argument-parser at 1.8.2 (0.43s)
+Computing version for https://github.com/swiftlang/swift-subprocess
+Computed https://github.com/swiftlang/swift-subprocess at 1.0.3 (0.52s)
+Computing version for https://github.com/apple/swift-docc-plugin
+Computed https://github.com/apple/swift-docc-plugin at 1.5.0 (5.83s)
+Fetching https://github.com/swiftlang/swift-docc-symbolkit
+[1/3889] Fetching swift-docc-symbolkit
+Fetched https://github.com/swiftlang/swift-docc-symbolkit (0.81s)
+Computing version for https://github.com/swiftlang/swift-docc-symbolkit
+Computed https://github.com/swiftlang/swift-docc-symbolkit at 1.0.0 (1.55s)
+Computing version for https://github.com/apple/swift-collections
+Computed https://github.com/apple/swift-collections at 1.7.8 (0.53s)
+Creating working copy for https://github.com/apple/swift-docc-plugin
+Working copy of https://github.com/apple/swift-docc-plugin resolved at 1.5.0
+Creating working copy for https://github.com/swiftlang/swift-docc-symbolkit
+Working copy of https://github.com/swiftlang/swift-docc-symbolkit resolved at 1.0.0
+Creating working copy for https://github.com/swiftlang/swift-subprocess
+Working copy of https://github.com/swiftlang/swift-subprocess resolved at 1.0.3
+Creating working copy for https://github.com/apple/swift-argument-parser
+Working copy of https://github.com/apple/swift-argument-parser resolved at 1.8.2
+Creating working copy for https://github.com/apple/swift-system
+Working copy of https://github.com/apple/swift-system resolved at 1.9.1
+Creating working copy for https://github.com/apple/swift-collections
+Working copy of https://github.com/apple/swift-collections resolved at 1.7.8
+Creating working copy for https://github.com/apple/swift-collections-benchmark
+Working copy of https://github.com/apple/swift-collections-benchmark resolved at 0.0.5
+$ env -u MACOS_READ_RULE_CODES -u MACOS_READ_RULE_WORKS swift test --enable-all-traits
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 436]
+[Planning deferred tasks]
+error: The package product 'CollectionsBenchmark-product' requires minimum platform version 15.0 for the macOS platform, but this target supports 12.0
+error: Build failed
+error: fatalError
