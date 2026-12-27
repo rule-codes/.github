@@ -8,6 +8,8 @@ name: sweep-change
 # passed. A result that is kept for the same inputs is not measured again. Every runner is a hosted one of GitHub's.
 # Only public repositories are read, so a private dependent is neither measured nor named: whoever knows the private
 # ones counts each that the answer does not list as not checked.
+# Until the release it measures Linux alone, as a push does: the other platforms are measured whole right before it
+# (rule-codes/Issues#119).
 
 run-name: sweep-change of ${{ inputs.repository }} from ${{ inputs.before }} to ${{ inputs.after }}
 
@@ -29,7 +31,7 @@ on:
       platforms:
         description: The platforms whose sweeps measure the dependents, separated by spaces.
         type: string
-        default: linux macos
+        default: linux
 
 # Every step stops on the first command that fails, also inside a pipeline.
 defaults:
