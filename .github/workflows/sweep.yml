@@ -683,6 +683,9 @@ jobs:
       # (rule-codes/.github#267). Division cannot shrink a part that tests one repository, or one whose first repository
       # alone takes more than the budget: its composition of some 400 packages then never builds (rule-interfaces/docker-api,
       # rule-codes/.github#272). Only such a part gets swap; Docker gives the container the host's swap.
+      # The memory is SwiftPM's swift-build itself, which grows with the tasks it has run, past 16 GB on docker-api's
+      # 420 packages, so fewer compile jobs do not help and a build run again starts over. zswap keeps most swapped
+      # pages compressed in memory: with swap on the disk alone, the runner stopped answering (run 52058986952).
       - name: Swap for a part that division cannot shrink
         if: inputs.os == 'linux'
         env:
@@ -695,6 +698,7 @@ jobs:
           sudo chmod 600 /mnt/sweep.swap
           sudo mkswap /mnt/sweep.swap
           sudo swapon /mnt/sweep.swap
+          echo Y | sudo tee /sys/module/zswap/parameters/enabled
           free -h
           df -h / /mnt
       # On Linux in the Swift image, with Docker's default seccomp profile plus io_uring_setup, io_uring_enter and
