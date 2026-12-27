@@ -1,0 +1,10 @@
+===== SUMMARY (pkg rule-codes/clock@job-9703, exit 1) =====
+rule-codes/clock cc734d4
+----- failed expectations -----
+----- error lines -----
+   |                 |- error: constant cannot be declared package because its type 'Atomic<UInt64>' uses an internal type
+/Users/runner/work/_temp/w/src/clock/Sources/Clock Interposed Interposition/Interposition.swift:8:17: error: constant cannot be declared package because its type 'Atomic<UInt64>' uses an internal type
+/Users/runner/work/_temp/w/src/clock/Sources/Clock Interposed Interposition/Interposition.swift:9:17: error: constant cannot be declared package because its type 'Atomic<UInt64>' uses an internal type
+error: Build failed
+error: SwiftCompile normal arm64 failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: fatalError
