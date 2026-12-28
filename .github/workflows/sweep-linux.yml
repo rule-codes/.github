@@ -55,6 +55,10 @@ on:
         description: Lint every repository, also one whose head was linted (after a change to the linter).
         type: boolean
         default: false
+      trace:
+        description: Keep SwiftPM's timeline of each part's builds in the part's logs; no result changes.
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -106,6 +110,7 @@ jobs:
       # The hour (UTC) from which the night's whole sweep is owed.
       night: 0
       relint: ${{ inputs.relint || false }}
+      trace: ${{ inputs.trace || false }}
       # The description and ci.yml of the whole fleet each sweep. In slices, one that failed or was cancelled left its
       # repositories unread until its number came round again.
       settings: 1
