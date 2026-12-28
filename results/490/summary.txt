@@ -1,0 +1,50 @@
+===== SUMMARY (pkg pointfreeco/swift-navigation@7e95e5e9ff0a64f6ad8bca59083f8d6ba381b6ff, exit 1) =====
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.005) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.003 (0.004) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.010 (0.011) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.667 (0.668) seconds
+	 Executed 2 tests, with 2 tests skipped and 0 failures (0 unexpected) in 0.003 (0.003) seconds
+	 Executed 3 tests, with 1 test skipped and 0 failures (0 unexpected) in 0.009 (0.010) seconds
+	 Executed 33 tests, with 2 tests skipped and 0 failures (0 unexpected) in 2.104 (2.116) seconds
+	 Executed 33 tests, with 2 tests skipped and 0 failures (0 unexpected) in 2.104 (2.118) seconds
+	 Executed 6 tests, with 0 failures (0 unexpected) in 1.317 (1.318) seconds
+	 Executed 6 tests, with 1 test skipped and 0 failures (0 unexpected) in 0.024 (0.026) seconds
+	 Executed 6 tests, with 1 test skipped and 0 failures (0 unexpected) in 0.024 (0.027) seconds
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.008 (0.010) seconds
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.088 (0.090) seconds
+pointfreeco/swift-navigation 7e95e5e
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+✘ Test basics() failed after 0.144 seconds with 1 issue.
+✘ Test basics() recorded an issue at CaseBindableMacroTests.swift:37:19: Issue recorded
+✘ Test casePathableOverlap() failed after 0.136 seconds with 1 issue.
+✘ Test casePathableOverlap() recorded an issue at CaseBindableMacroTests.swift:171:19: Issue recorded
+✘ Test run with 1 test in 1 suite failed after 0.019 seconds with 2 issues.
+✘ Test run with 10 tests in 3 suites failed after 0.144 seconds with 2 issues.
+✘ Test testAsyncAnimationWarning() failed after 0.011 seconds with 2 issues.
+✘ Test testAsyncAnimationWarning() recorded an issue at ButtonState.swift:96:22: Issue recorded
+✘ Test testAsyncAnimationWarning() recorded an issue at ButtonStateTests.swift:15:28: Known issue was not recorded
+----- failed expectations -----
+✘ Test testAsyncAnimationWarning() recorded an issue at ButtonState.swift:96:22: Issue recorded
+↳ An animated action was performed asynchronously: …
+  
+    Action:
+      ()
+✘ Test testAsyncAnimationWarning() recorded an issue at ButtonStateTests.swift:15:28: Known issue was not recorded
+✘ Test testAsyncAnimationWarning() failed after 0.011 seconds with 2 issues.
+✘ Suite ButtonStateTests failed after 0.011 seconds with 2 issues.
+✘ Test run with 1 test in 1 suite failed after 0.019 seconds with 2 issues.
+◇ Test run started.
+✘ Test casePathableOverlap() recorded an issue at CaseBindableMacroTests.swift:171:19: Issue recorded
+↳ Expanded output (+) differed from expected output (−). Difference: …
+  
+      enum Status {
+        case inStock(quantity: Int)
+✘ Test basics() recorded an issue at CaseBindableMacroTests.swift:37:19: Issue recorded
+↳ Expanded output (+) differed from expected output (−). Difference: …
+  
+      enum Status {
+        case inStock(quantity: Int)
+----- error lines -----

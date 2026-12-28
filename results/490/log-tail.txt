@@ -1,0 +1,399 @@
+Test Case '-[SwiftNavigationTests.CaseBindableTests testBindingEnumerationDerivesBinding]' passed (0.000 seconds).
+Test Case '-[SwiftNavigationTests.CaseBindableTests testCasePathableConformance]' started.
+Test Case '-[SwiftNavigationTests.CaseBindableTests testCasePathableConformance]' passed (0.001 seconds).
+Test Case '-[SwiftNavigationTests.CaseBindableTests testUIBindingChainsIntoCaseBindableMember]' started.
+Test Case '-[SwiftNavigationTests.CaseBindableTests testUIBindingChainsIntoCaseBindableMember]' passed (0.003 seconds).
+Test Case '-[SwiftNavigationTests.CaseBindableTests testUIBindingEnumerationDerivesBinding]' started.
+Test Case '-[SwiftNavigationTests.CaseBindableTests testUIBindingEnumerationDerivesBinding]' passed (0.001 seconds).
+Test Case '-[SwiftNavigationTests.CaseBindableTests testUIBindingEnumerationLabeledAndCaselessCases]' started.
+Test Case '-[SwiftNavigationTests.CaseBindableTests testUIBindingEnumerationLabeledAndCaselessCases]' passed (0.001 seconds).
+Test Case '-[SwiftNavigationTests.CaseBindableTests testUIBindingEnumerationMultipleAssociatedValues]' started.
+Test Case '-[SwiftNavigationTests.CaseBindableTests testUIBindingEnumerationMultipleAssociatedValues]' passed (0.001 seconds).
+Test Suite 'CaseBindableTests' passed at 2026-12-28 11:59:44.135.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.008 (0.010) seconds
+Test Suite 'IsolationTests' started at 2026-12-28 11:59:44.136.
+Test Case '-[SwiftNavigationTests.IsolationTests testIsolationOnGlobalActor]' started.
+Test Case '-[SwiftNavigationTests.IsolationTests testIsolationOnGlobalActor]' passed (0.304 seconds).
+Test Case '-[SwiftNavigationTests.IsolationTests testIsolationOnMainActor]' started.
+Test Case '-[SwiftNavigationTests.IsolationTests testIsolationOnMainActor]' passed (0.363 seconds).
+Test Suite 'IsolationTests' passed at 2026-12-28 11:59:44.804.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.667 (0.668) seconds
+Test Suite 'LifetimeTests' started at 2026-12-28 11:59:44.804.
+Test Case '-[SwiftNavigationTests.LifetimeTests testObserveToken]' started.
+Test Case '-[SwiftNavigationTests.LifetimeTests testObserveToken]' passed (0.004 seconds).
+Test Suite 'LifetimeTests' passed at 2026-12-28 11:59:44.808.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.004 (0.004) seconds
+Test Suite 'ObserveTests' started at 2026-12-28 11:59:44.808.
+Test Case '-[SwiftNavigationTests.ObserveTests testIsolation]' started.
+Test Case '-[SwiftNavigationTests.ObserveTests testIsolation]' passed (0.000 seconds).
+Test Case '-[SwiftNavigationTests.ObserveTests testTokenStorage]' started.
+Test Case '-[SwiftNavigationTests.ObserveTests testTokenStorage]' passed (0.001 seconds).
+Test Suite 'ObserveTests' passed at 2026-12-28 11:59:44.810.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'PerceptionBindableCaseBindableTests' started at 2026-12-28 11:59:44.810.
+Test Case '-[SwiftNavigationTests.PerceptionBindableCaseBindableTests testPerceptionBindableChainsIntoCaseBindableMember]' started.
+/Users/runner/work/_temp/w/src/swift-navigation/Tests/SwiftNavigationTests/CaseBindableTests.swift:118: -[SwiftNavigationTests.PerceptionBindableCaseBindableTests testPerceptionBindableChainsIntoCaseBindableMember] : Test skipped - PerceptionTests were built against a deployment target too recent for perception checking.
+
+To force these tests to run on macOS, you can override the target OS version explicitly as:
+
+  swift test -Xswiftc -target -Xswiftc arm64-apple-macosx13.0
+Test Case '-[SwiftNavigationTests.PerceptionBindableCaseBindableTests testPerceptionBindableChainsIntoCaseBindableMember]' skipped (0.002 seconds).
+Test Case '-[SwiftNavigationTests.PerceptionBindableCaseBindableTests testPerceptionBindableEnumerationDerivesBinding]' started.
+/Users/runner/work/_temp/w/src/swift-navigation/Tests/SwiftNavigationTests/CaseBindableTests.swift:118: -[SwiftNavigationTests.PerceptionBindableCaseBindableTests testPerceptionBindableEnumerationDerivesBinding] : Test skipped - PerceptionTests were built against a deployment target too recent for perception checking.
+
+To force these tests to run on macOS, you can override the target OS version explicitly as:
+
+  swift test -Xswiftc -target -Xswiftc arm64-apple-macosx13.0
+Test Case '-[SwiftNavigationTests.PerceptionBindableCaseBindableTests testPerceptionBindableEnumerationDerivesBinding]' skipped (0.001 seconds).
+Test Suite 'PerceptionBindableCaseBindableTests' passed at 2026-12-28 11:59:44.814.
+	 Executed 2 tests, with 2 tests skipped and 0 failures (0 unexpected) in 0.003 (0.003) seconds
+Test Suite 'TextStateTests' started at 2026-12-28 11:59:44.814.
+Test Case '-[SwiftNavigationTests.TextStateTests testTextState]' started.
+Test Case '-[SwiftNavigationTests.TextStateTests testTextState]' passed (0.008 seconds).
+Test Case '-[SwiftNavigationTests.TextStateTests testTextStateLocalizedStringResource]' started.
+Test Case '-[SwiftNavigationTests.TextStateTests testTextStateLocalizedStringResource]' passed (0.001 seconds).
+Test Suite 'TextStateTests' passed at 2026-12-28 11:59:44.824.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.010 (0.011) seconds
+Test Suite 'UIBindableTests' started at 2026-12-28 11:59:44.824.
+Test Case '-[SwiftNavigationTests.UIBindableTests testDynamicMemberLookupBindable]' started.
+Test Case '-[SwiftNavigationTests.UIBindableTests testDynamicMemberLookupBindable]' passed (0.001 seconds).
+Test Case '-[SwiftNavigationTests.UIBindableTests testEquatableHashable]' started.
+Test Case '-[SwiftNavigationTests.UIBindableTests testEquatableHashable]' passed (0.002 seconds).
+Test Suite 'UIBindableTests' passed at 2026-12-28 11:59:44.828.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.003 (0.004) seconds
+Test Suite 'UIBindingTests' started at 2026-12-28 11:59:44.828.
+Test Case '-[SwiftNavigationTests.UIBindingTests testDynamicMemberLookupCase]' started.
+Test Case '-[SwiftNavigationTests.UIBindingTests testDynamicMemberLookupCase]' passed (0.005 seconds).
+Test Case '-[SwiftNavigationTests.UIBindingTests testDynamicMemberLookupOptionalEnumCase]' started.
+Test Case '-[SwiftNavigationTests.UIBindingTests testDynamicMemberLookupOptionalEnumCase]' passed (0.004 seconds).
+Test Case '-[SwiftNavigationTests.UIBindingTests testDynamicMemberLookupProperty]' started.
+Test Case '-[SwiftNavigationTests.UIBindingTests testDynamicMemberLookupProperty]' passed (0.001 seconds).
+Test Case '-[SwiftNavigationTests.UIBindingTests testInitProjectedValue]' started.
+Test Case '-[SwiftNavigationTests.UIBindingTests testInitProjectedValue]' passed (0.001 seconds).
+Test Case '-[SwiftNavigationTests.UIBindingTests testOperationConstant]' started.
+Test Case '-[SwiftNavigationTests.UIBindingTests testOperationConstant]' passed (0.000 seconds).
+Test Case '-[SwiftNavigationTests.UIBindingTests testOperationFromOptional]' started.
+Test Case '-[SwiftNavigationTests.UIBindingTests testOperationFromOptional]' passed (0.001 seconds).
+Test Case '-[SwiftNavigationTests.UIBindingTests testOperationToOptional]' started.
+Test Case '-[SwiftNavigationTests.UIBindingTests testOperationToOptional]' passed (0.001 seconds).
+Test Case '-[SwiftNavigationTests.UIBindingTests testSharedBinding]' started.
+Test Case '-[SwiftNavigationTests.UIBindingTests testSharedBinding]' passed (0.075 seconds).
+Test Suite 'UIBindingTests' passed at 2026-12-28 11:59:44.918.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.088 (0.090) seconds
+Test Suite 'UINavigationPathTests' started at 2026-12-28 11:59:44.918.
+Test Case '-[SwiftNavigationTests.UINavigationPathTests testCodable]' started.
+Test Case '-[SwiftNavigationTests.UINavigationPathTests testCodable]' passed (0.004 seconds).
+Test Suite 'UINavigationPathTests' passed at 2026-12-28 11:59:44.923.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.004 (0.004) seconds
+Test Suite 'UITransactionTests' started at 2026-12-28 11:59:44.923.
+Test Case '-[SwiftNavigationTests.UITransactionTests testBindingTransactionKey]' started.
+Test Case '-[SwiftNavigationTests.UITransactionTests testBindingTransactionKey]' passed (0.502 seconds).
+Test Case '-[SwiftNavigationTests.UITransactionTests testEntryMacro]' started.
+Test Case '-[SwiftNavigationTests.UITransactionTests testEntryMacro]' passed (0.001 seconds).
+Test Case '-[SwiftNavigationTests.UITransactionTests testOverrideTransactionKey]' started.
+Test Case '-[SwiftNavigationTests.UITransactionTests testOverrideTransactionKey]' passed (0.000 seconds).
+Test Case '-[SwiftNavigationTests.UITransactionTests testSynchronousTransactionKey]' started.
+Test Case '-[SwiftNavigationTests.UITransactionTests testSynchronousTransactionKey]' passed (0.395 seconds).
+Test Case '-[SwiftNavigationTests.UITransactionTests testTransactionKeyPropagates]' started.
+Test Case '-[SwiftNavigationTests.UITransactionTests testTransactionKeyPropagates]' passed (0.418 seconds).
+Test Case '-[SwiftNavigationTests.UITransactionTests testTransactionMerging]' started.
+Test Case '-[SwiftNavigationTests.UITransactionTests testTransactionMerging]' passed (0.001 seconds).
+Test Suite 'UITransactionTests' passed at 2026-12-28 11:59:46.241.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 1.317 (1.318) seconds
+Test Suite 'SwiftNavigationTests.xctest' passed at 2026-12-28 11:59:46.241.
+	 Executed 33 tests, with 2 tests skipped and 0 failures (0 unexpected) in 2.104 (2.116) seconds
+Test Suite 'All tests' passed at 2026-12-28 11:59:46.241.
+	 Executed 33 tests, with 2 tests skipped and 0 failures (0 unexpected) in 2.104 (2.118) seconds
+Test Suite 'All tests' started at 2026-12-28 11:59:46.526.
+Test Suite 'All tests' passed at 2026-12-28 11:59:46.528.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ButtonStateTests started.
+◇ Test testAsyncAnimationWarning() started.
+✘ Test testAsyncAnimationWarning() recorded an issue at ButtonState.swift:96:22: Issue recorded
+↳ An animated action was performed asynchronously: …
+  
+    Action:
+      ()
+  
+  Asynchronous actions cannot be animated. Evaluate this action in a synchronous closure, or use 'SwiftUI.withAnimation' explicitly.
+✘ Test testAsyncAnimationWarning() recorded an issue at ButtonStateTests.swift:15:28: Known issue was not recorded
+✘ Test testAsyncAnimationWarning() failed after 0.011 seconds with 2 issues.
+✘ Suite ButtonStateTests failed after 0.011 seconds with 2 issues.
+✘ Test run with 1 test in 1 suite failed after 0.019 seconds with 2 issues.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite CaseBindableMacroTests started.
+◇ Suite EntryDefaultValueMacroTests started.
+◇ Suite UITransactionEntryMacroTests started.
+◇ Test basics() started.
+◇ Test casePathableOverlap() started.
+◇ Test basics() started.
+◇ Test appliedToLet() started.
+◇ Test inferredType() started.
+◇ Test basics() started.
+◇ Test optionalWithoutDefault() started.
+◇ Test wrongContext() started.
+◇ Test nonOptionalWithoutDefault() started.
+◇ Test topLevelContext() started.
+✔ Test basics() passed after 0.121 seconds.
+✔ Test appliedToLet() passed after 0.121 seconds.
+✔ Test inferredType() passed after 0.121 seconds.
+✔ Test basics() passed after 0.121 seconds.
+✔ Test optionalWithoutDefault() passed after 0.121 seconds.
+✔ Test wrongContext() passed after 0.121 seconds.
+✔ Test nonOptionalWithoutDefault() passed after 0.121 seconds.
+✔ Test topLevelContext() passed after 0.121 seconds.
+✔ Suite EntryDefaultValueMacroTests passed after 0.121 seconds.
+✔ Suite UITransactionEntryMacroTests passed after 0.121 seconds.
+✘ Test casePathableOverlap() recorded an issue at CaseBindableMacroTests.swift:171:19: Issue recorded
+↳ Expanded output (+) differed from expected output (−). Difference: …
+  
+      enum Status {
+        case inStock(quantity: Int)
+        case discontinued
+      
+        public struct AllCasePaths: CasePaths.CasePathReflectable, Swift.Sendable, Swift.Sequence {
+    −     public subscript(root: Status) -> CasePaths.PartialCaseKeyPath<Status> {
+    −       if root.is(\.inStock) {
+    +     public static func _case(for root: Status) -> CasePaths.PartialCaseKeyPath<Status> {
+    +       if case .inStock = root {
+              return \.inStock
+            }
+    −       if root.is(\.discontinued) {
+    +       if case .discontinued = root {
+              return \.discontinued
+            }
+            return \.never
+          }
+          public var inStock: CasePaths.AnyCasePath<Status, Int> {
+            ._$embed(Status.inStock) {
+              guard case let .inStock(v0) = $0 else {
+                return nil
+              }
+              return v0
+            }
+          }
+          public var discontinued: CasePaths.AnyCasePath<Status, Void> {
+            ._$embed({
+                Status.discontinued
+              }) {
+              guard case .discontinued = $0 else {
+                return nil
+              }
+              return ()
+            }
+          }
+    −     public func makeIterator() -> Swift.IndexingIterator<[CasePaths.PartialCaseKeyPath<Status>]> {
+    +     public static var _allCaseKeyPaths: [CasePaths.PartialCaseKeyPath<Status>] {
+            var allCasePaths: [CasePaths.PartialCaseKeyPath<Status>] = []
+            allCasePaths.append(\.inStock)
+            allCasePaths.append(\.discontinued)
+    −       return allCasePaths.makeIterator()
+    +       return allCasePaths
+    +     }
+    +     @available(*, deprecated, message: "Iterate over 'Array(Status.allCasePaths)' instead")
+    +     public func makeIterator() -> Swift.IndexingIterator<[CasePaths.PartialCaseKeyPath<Status>]> {
+    +       Self._allCaseKeyPaths.makeIterator()
+          }
+        }
+      
+        public static var allCasePaths: AllCasePaths {
+          AllCasePaths()
+        }
+      
+        public enum UIBindingEnumeration {
+          case inStock(SwiftNavigation.UIBinding<Int>)
+          case discontinued
+        }
+      
+        public static func _$caseBinding(
+          _ binding: SwiftNavigation.UIBinding<Self>
+        ) -> UIBindingEnumeration {
+          switch binding.wrappedValue {
+          case .inStock:
+            return .inStock(binding._$case(\.inStock))
+          case .discontinued:
+            return .discontinued
+          }
+        }
+      
+        #if canImport(SwiftUI)
+        public enum BindingEnumeration {
+          case inStock(SwiftNavigation._Binding<Int>)
+          case discontinued
+        }
+        public static func _$caseBinding(
+          _ binding: SwiftNavigation._Binding<Self>
+        ) -> BindingEnumeration {
+          switch binding._$wrappedValue {
+          case .inStock:
+            return .inStock(binding._$case(\.inStock))
+          case .discontinued:
+            return .discontinued
+          }
+        }
+        #endif
+      }
+      
+      extension Status: CasePathable, CasePathIterable {
+      }
+      
+      extension Status: SwiftNavigation.CaseBindable {
+      }
+  
+  
+  A new snapshot was automatically recorded.
+✘ Test casePathableOverlap() failed after 0.136 seconds with 1 issue.
+✘ Test basics() recorded an issue at CaseBindableMacroTests.swift:37:19: Issue recorded
+↳ Expanded output (+) differed from expected output (−). Difference: …
+  
+      enum Status {
+        case inStock(quantity: Int)
+        case outOfStock(isOnBackOrder: Bool)
+        case onSale(price: Int, discount: Int)
+        case discontinued
+      
+        public struct AllCasePaths: CasePaths.CasePathReflectable, Swift.Sendable, Swift.Sequence {
+    −     public subscript(root: Status) -> CasePaths.PartialCaseKeyPath<Status> {
+    −       if root.is(\.inStock) {
+    +     public static func _case(for root: Status) -> CasePaths.PartialCaseKeyPath<Status> {
+    +       if case .inStock = root {
+              return \.inStock
+            }
+    −       if root.is(\.outOfStock) {
+    +       if case .outOfStock = root {
+              return \.outOfStock
+            }
+    −       if root.is(\.onSale) {
+    +       if case .onSale = root {
+              return \.onSale
+            }
+    −       if root.is(\.discontinued) {
+    +       if case .discontinued = root {
+              return \.discontinued
+            }
+            return \.never
+          }
+          public var inStock: CasePaths.AnyCasePath<Status, Int> {
+            ._$embed(Status.inStock) {
+              guard case let .inStock(v0) = $0 else {
+                return nil
+              }
+              return v0
+            }
+          }
+          public var outOfStock: CasePaths.AnyCasePath<Status, Bool> {
+            ._$embed(Status.outOfStock) {
+              guard case let .outOfStock(v0) = $0 else {
+                return nil
+              }
+              return v0
+            }
+          }
+          public var onSale: CasePaths.AnyCasePath<Status, (price: Int, discount: Int)> {
+            ._$embed(Status.onSale) {
+              guard case let .onSale(v0, v1) = $0 else {
+                return nil
+              }
+              return (v0, v1)
+            }
+          }
+          public var discontinued: CasePaths.AnyCasePath<Status, Void> {
+            ._$embed({
+                Status.discontinued
+              }) {
+              guard case .discontinued = $0 else {
+                return nil
+              }
+              return ()
+            }
+          }
+    −     public func makeIterator() -> Swift.IndexingIterator<[CasePaths.PartialCaseKeyPath<Status>]> {
+    +     public static var _allCaseKeyPaths: [CasePaths.PartialCaseKeyPath<Status>] {
+            var allCasePaths: [CasePaths.PartialCaseKeyPath<Status>] = []
+            allCasePaths.append(\.inStock)
+            allCasePaths.append(\.outOfStock)
+            allCasePaths.append(\.onSale)
+            allCasePaths.append(\.discontinued)
+    −       return allCasePaths.makeIterator()
+    +       return allCasePaths
+    +     }
+    +     @available(*, deprecated, message: "Iterate over 'Array(Status.allCasePaths)' instead")
+    +     public func makeIterator() -> Swift.IndexingIterator<[CasePaths.PartialCaseKeyPath<Status>]> {
+    +       Self._allCaseKeyPaths.makeIterator()
+          }
+        }
+      
+        public static var allCasePaths: AllCasePaths {
+          AllCasePaths()
+        }
+      
+        public enum UIBindingEnumeration {
+          case inStock(SwiftNavigation.UIBinding<Int>)
+          case outOfStock(SwiftNavigation.UIBinding<Bool>)
+          case onSale(SwiftNavigation.UIBinding<(price: Int, discount: Int)>)
+          case discontinued
+        }
+      
+        public static func _$caseBinding(
+          _ binding: SwiftNavigation.UIBinding<Self>
+        ) -> UIBindingEnumeration {
+          switch binding.wrappedValue {
+          case .inStock:
+            return .inStock(binding._$case(\.inStock))
+          case .outOfStock:
+            return .outOfStock(binding._$case(\.outOfStock))
+          case .onSale:
+            return .onSale(binding._$case(\.onSale))
+          case .discontinued:
+            return .discontinued
+          }
+        }
+      
+        #if canImport(SwiftUI)
+        public enum BindingEnumeration {
+          case inStock(SwiftNavigation._Binding<Int>)
+          case outOfStock(SwiftNavigation._Binding<Bool>)
+          case onSale(SwiftNavigation._Binding<(price: Int, discount: Int)>)
+          case discontinued
+        }
+        public static func _$caseBinding(
+          _ binding: SwiftNavigation._Binding<Self>
+        ) -> BindingEnumeration {
+          switch binding._$wrappedValue {
+          case .inStock:
+            return .inStock(binding._$case(\.inStock))
+          case .outOfStock:
+            return .outOfStock(binding._$case(\.outOfStock))
+          case .onSale:
+            return .onSale(binding._$case(\.onSale))
+          case .discontinued:
+            return .discontinued
+          }
+        }
+        #endif
+      }
+      
+      extension Status: CasePathable, CasePathIterable, CaseBindable {
+      }
+  
+  
+  A new snapshot was automatically recorded.
+✘ Test basics() failed after 0.144 seconds with 1 issue.
+✘ Suite CaseBindableMacroTests failed after 0.144 seconds with 2 issues.
+✘ Test run with 10 tests in 3 suites failed after 0.144 seconds with 2 issues.
+Note: Some test targets reported failures:
+  - SwiftNavigationTests (Swift Testing)
+  - SwiftNavigationMacrosTests (Swift Testing)
