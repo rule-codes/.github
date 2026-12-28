@@ -38,6 +38,8 @@ name: Swift CI (reusable)
 #   fuzz              true: adds the legs of fuzz.yml: the fuzz targets of Tests/Fuzz, built with the address
 #                     sanitizer and libFuzzer and run for one hour in all, their corpus kept between runs. A crash
 #                     or a hang fails the run with its input. Default false.
+#   differential      true: adds the leg of differential.yml: the comparison of Tests/Differential with a proven
+#                     program on a short sample of random inputs. Default false.
 #   private           true: a private repository opts in to this run. Without it every leg skips a private
 #                     repository, whose runs use its account's Actions minutes. Such a repository runs one leg
 #                     fewer: with service-image, "Service" runs the same tests, so the standard leg is left out.
@@ -80,6 +82,9 @@ on:
         type: boolean
         default: false
       thread-sanitizer:
+        type: boolean
+        default: false
+      differential:
         type: boolean
         default: false
       private:
@@ -274,6 +279,11 @@ jobs:
     # A private repository's runs use its account's Actions minutes, and an hour of fuzzing is not asked of it.
     if: ${{ !github.event.repository.private && inputs.fuzz }}
     uses: ./.github/workflows/fuzz.yml
+
+  differential:
+    name: Differential
+    if: ${{ (!github.event.repository.private || inputs.private) && inputs.differential }}
+    uses: ./.github/workflows/differential.yml
 
   windows:
     name: Build · Windows

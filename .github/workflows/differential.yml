@@ -1,0 +1,49 @@
+name: Differential (reusable)
+
+# Compares what a repository computes with a proven program, on many random inputs, on Linux. swift-ci.yml calls it
+# on each push for a repository whose ci.yml passes `differential: true`; a repository calls it from a workflow of its
+# own for the long run (workflow_dispatch).
+#
+# A repository holds the comparison in Tests/Differential, a package of its own, so that no user of the repository
+# resolves or builds it:
+#
+#   Tests/Differential/Package.swift   depends on the repository by path ("../.."), and on rule-codes/test with the
+#                                      traits Differential and Property; one test target with path Sources
+#   Tests/Differential/Sources/        tests that call Test.Differential.check
+#
+# The proven program is installed on the runner and loaded at run time (Test.Differential.Libcrypto loads OpenSSL's
+# libcrypto), so it is no package dependency. The tests take the number of inputs from DIFFERENTIAL_INPUTS and the
+# seed from DIFFERENTIAL_SEED; each prints its seed, so that a difference repeats.
+
+on:
+  workflow_call:
+    inputs:
+      # The random inputs of each comparison: a short sample on a push, a million in a long run.
+      inputs:
+        type: number
+        default: 10000
+      seed:
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    name: Differential
+    runs-on: ubuntu-latest
+    container: mirror.gcr.io/library/swift:6.4
+    timeout-minutes: 120
+    env:
+      DIFFERENTIAL_INPUTS: ${{ inputs.inputs }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: rule-codes/.github/.github/actions/install-system-deps@1d165acae2f828f8cd46d6e5be14f56671b9826f
+      - name: Compare
+        shell: bash
+        env:
+          SEED: ${{ inputs.seed }}
+        run: |
+          if [ -n "$SEED" ]; then export DIFFERENTIAL_SEED="$SEED"; fi
+          swift test --package-path Tests/Differential -c release
