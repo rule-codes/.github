@@ -766,12 +766,13 @@ jobs:
   # A check that does not measure says so in one issue of this repository, which the next run that measures closes
   # (rule-codes/Issues#119). The workflow's own token writes it; when it cannot, the alarm is in the run's summary.
   # Only a run that counts speaks: a probe (`only` without `again`) and a run at a baseline (`at`) measure some
-  # packages, not the check, and leave the issue as it is.
+  # packages, not the check, and leave the issue as it is. So does a cancelled run: the condition is the job's, since
+  # a step of a job that starts after the cancellation does not see it.
   alarm:
     name: Alarm
     needs: [heads, plan, take, control, record]
     if: >-
-      always() && needs.heads.result == 'success' && needs.heads.outputs.skip != 'true' &&
+      !cancelled() && needs.heads.result == 'success' && needs.heads.outputs.skip != 'true' &&
       inputs.at == '' && inputs.list == '' && (inputs.again || inputs.only == '')
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -791,8 +792,6 @@ jobs:
           echo "$DIFFERENCES" >> "$GITHUB_STEP_SUMMARY"
           gh issue create --repo "$GITHUB_REPOSITORY" --title "The ${{ inputs.platform }} sweep of ${{ needs.heads.outputs.started }} gave other results on unchanged code" --body "$DIFFERENCES"
       - name: Raise or close the alarm
-        # A run that was cancelled says nothing about the check: its parts did not end because someone stopped them.
-        if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ github.token }}
           PLATFORM: ${{ inputs.platform }}
