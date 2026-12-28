@@ -2,7 +2,7 @@
 
 A shared codebase to build on: open Swift packages, from the smallest type to a server, made to work together. A standard is a type, and one concept has one home. To bind a project, add one line to its agent instructions: *Before changing code here, read https://github.com/rule-codes in full and follow it.* In a project outside these organizations, *Where code goes* and *Names* rule only the code it offers to the fleet. A gap below becomes an issue at that package; until it is closed the project may carry its own copy, which is not a fork in the sense of this page.
 
-**Four parts.** The nucleus (atoms, standards, compositions) is in rule-codes. A library from outside, given again over the nucleus, is a fork in rule-forks. A vendor's API is an interface in rule-interfaces. A thing sold as a service is a product in rule-works. No package in rule-codes depends on a package of another organization, except swiftlang/swift-syntax for macros. Nothing depends on a fork. Nothing in rule-codes, rule-forks or rule-interfaces depends on a product.
+**Four parts.** The nucleus (atoms, standards, compositions) is in rule-codes. A library from outside, given again over the nucleus, is a fork in rule-forks. A vendor's API is an interface in rule-interfaces. A thing sold as a service is a product in rule-works. No package in rule-codes depends on a package of another organization, except swiftlang/swift-syntax, for macros and for reading Swift source. Nothing depends on a fork. Nothing in rule-codes, rule-forks or rule-interfaces depends on a product.
 
 **The aim.** Least complexity. Every type semantically correct. The fewest types that achieve that, built by composition. One deterministic answer to where code goes. One implementation of everything.
 
