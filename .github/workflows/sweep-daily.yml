@@ -405,8 +405,8 @@ jobs:
     if: ${{ !cancelled() && needs.plan.result == 'success' && (needs.control.result == 'success' || needs.take.outputs.shared == 'true') && needs.plan.outputs.parts != '[]' && inputs.platform == 'windows' }}
     strategy:
       fail-fast: false
-      # Its share of the organization's 60 hosted jobs; sweep.yml's parts say how they are divided.
-      max-parallel: ${{ inputs.again && 1 || 8 }}
+      # Its share of the organization's 500 hosted jobs; sweep.yml's parts say how they are divided.
+      max-parallel: ${{ inputs.again && 4 || 32 }}
       matrix:
         part: ${{ fromJSON(needs.plan.outputs.parts) }}
     # windows-2022, not windows-latest: its Visual Studio and Windows SDK are the ones the Swift toolchain's clang
@@ -465,7 +465,7 @@ jobs:
     if: ${{ !cancelled() && needs.plan.result == 'success' && (needs.control.result == 'success' || needs.take.outputs.shared == 'true') && needs.plan.outputs.parts != '[]' && inputs.platform == 'linux-default' }}
     strategy:
       fail-fast: false
-      max-parallel: ${{ inputs.again && 1 || 5 }}
+      max-parallel: ${{ inputs.again && 4 || 20 }}
       matrix:
         part: ${{ fromJSON(needs.plan.outputs.parts) }}
     runs-on: ubuntu-latest
@@ -516,7 +516,7 @@ jobs:
     if: ${{ !cancelled() && needs.plan.result == 'success' && (needs.control.result == 'success' || needs.take.outputs.shared == 'true') && needs.plan.outputs.parts != '[]' && inputs.platform == 'embedded' }}
     strategy:
       fail-fast: false
-      max-parallel: ${{ inputs.again && 1 || 2 }}
+      max-parallel: ${{ inputs.again && 2 || 8 }}
       matrix:
         part: ${{ fromJSON(needs.plan.outputs.parts) }}
     runs-on: ubuntu-latest

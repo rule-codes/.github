@@ -122,6 +122,10 @@ on:
         description: The hour (UTC) from which the night's whole sweep is owed; the first sweep after a push from then tests the whole fleet. -1 is none.
         type: number
         default: -1
+      trace:
+        description: Keep SwiftPM's timeline of each part's builds in the part's logs; no result changes.
+        type: boolean
+        default: false
 
 # Every step stops on the first command that fails, also inside a pipeline.
 defaults:
@@ -644,9 +648,10 @@ jobs:
       fail-fast: false
       # Hosted macOS gave no runner to a fifth part in three sweeps ("not acquired … after multiple attempts") while
       # four ran; a part held here waits for one of the four instead.
-      # GitHub's Team plan runs 60 hosted jobs at once, macOS included. A sweep of the fleet on Linux takes 36 of them, for
-      # every job that removed a declaration waits for its end; the other sweeps are smaller, and the rest is for CI.
-      max-parallel: ${{ inputs.os != 'linux' && 4 || inputs.again && 1 || inputs.configuration == 'release' && 8 || 36 }}
+      # GitHub's Enterprise plan, ours since 28 December 2026, runs 500 hosted jobs at once, macOS at most 50 of them. A sweep
+      # of the fleet on Linux takes up to 150, for every job that removed a declaration waits for its end; the other sweeps
+      # are smaller, and the rest is for CI.
+      max-parallel: ${{ inputs.os != 'linux' && 4 || inputs.again && 8 || inputs.configuration == 'release' && 60 || 150 }}
       matrix:
         part: ${{ fromJSON(needs.plan.outputs.parts) }}
     runs-on: ${{ inputs.os == 'linux' && 'ubuntu-latest' || 'xcode-27' }}
@@ -712,7 +717,7 @@ jobs:
           tool/rule codes sweep part "${{ matrix.part }}" --work work --rule "$PWD/tool/rule"
           --platform "${{ inputs.platform }}" --configuration "${{ inputs.configuration }}" --deadline ${{ inputs.os == 'linux' && 7200 || 12600 }} --silence 900
           --without-tests "${{ inputs.untested }}" --without-traits "${{ inputs.untraited }}"
-          ${{ inputs.traits == 'default' && '--default-traits' || '' }}
+          ${{ inputs.traits == 'default' && '--default-traits' || '' }} ${{ inputs.trace && '--trace' || '' }}
           ${{ inputs.os == 'linux' && '--container "$SWIFT_IMAGE" --seccomp .github/docker/seccomp.json' || '--image "Xcode $XCODE_VERSION on ${ImageOS:-macos} ${ImageVersion:-}"' }}
       # Every sweep, narrow or whole, shows the issue lines of its failing tests in the job's log, where a session that
       # cannot download artifacts reads them. One started for named repositories shows their logs whole, so that it says
@@ -852,7 +857,7 @@ jobs:
     strategy:
       fail-fast: false
       # See the parts. The record waits for every shard: two at a time took 70 minutes after the last part.
-      max-parallel: 6
+      max-parallel: 24
       matrix:
         shard: ${{ fromJSON(needs.heads.outputs.lint || '[]') }}
     runs-on: ubuntu-latest
@@ -913,7 +918,7 @@ jobs:
     strategy:
       fail-fast: false
       # See the parts.
-      max-parallel: ${{ inputs.again && 1 || 5 }}
+      max-parallel: ${{ inputs.again && 4 || 20 }}
       matrix:
         shard: ${{ fromJSON(needs.heads.outputs.checks || '[]') }}
     runs-on: ubuntu-latest
@@ -1002,7 +1007,7 @@ jobs:
     strategy:
       fail-fast: false
       # See the parts.
-      max-parallel: ${{ inputs.again && 1 || 4 }}
+      max-parallel: ${{ inputs.again && 4 || 16 }}
       matrix:
         shard: ${{ fromJSON(needs.heads.outputs.checks || '[]') }}
     runs-on: ubuntu-latest
@@ -1224,7 +1229,7 @@ jobs:
     strategy:
       fail-fast: false
       # See the parts.
-      max-parallel: ${{ inputs.again && 1 || 3 }}
+      max-parallel: ${{ inputs.again && 3 || 12 }}
       matrix:
         shard: ${{ fromJSON(needs.heads.outputs.hidden || '[]') }}
     runs-on: ubuntu-latest
