@@ -1,0 +1,16 @@
+===== SUMMARY (pkg rule-codes/picture@dc7e7cfd9b4099b138dc28338d769694db281a44, exit 1) =====
+rule-codes/picture dc7e7cf
+----- failed expectations -----
+----- error lines -----
+   |   |                                                                                                                            `- error: call can throw, but it is not marked with 'try' and the error is not handled
+   |   |                                                                                                         `- error: call can throw, but it is not marked with 'try' and the error is not handled
+   |   |                                                                                      `- error: call can throw, but it is not marked with 'try' and the error is not handled
+error: Build failed
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/picture/Tests/Picture\ Metal\ Tests/Picture\ Metal\ Images\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/picture/Tests/Picture\ Metal\ Tests/Picture\ Metal\ Limits\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/picture/Tests/Picture\ Metal\ Tests/Picture\ Metal\ Paths\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/picture/Tests/Picture\ Metal\ Tests/Picture\ Metal\ Scene\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: fatalError
+macro expansion @Test:15:105: error: call can throw, but it is not marked with 'try' and the error is not handled
+macro expansion @Test:15:124: error: call can throw, but it is not marked with 'try' and the error is not handled
+macro expansion @Test:15:86: error: call can throw, but it is not marked with 'try' and the error is not handled
