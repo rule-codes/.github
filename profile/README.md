@@ -26,7 +26,7 @@ Without a sign-in: the `.json` copies under [rule.codes/repositories](https://ru
 
 **An issue is for a person.** It states one outcome a person wants, or one problem a person should know, so that a reader with no context understands it. Its title says the end state in one sentence; its body says what was found, what is wanted and when it is done. It holds no job lists, session names, measures, logs or rules. An issue with two outcomes that can land apart is two issues. It ends with one closing comment. A comment may hold a result for a person: what was found, or what is asked of him. State for sessions is never on an issue. The work, its steps and its reports are in rule.codes' database, in the issue's wave.
 
-A rule that ought to be checked and is not becomes a `lint-candidate` issue, never prose here. A finding is never silenced in code: the rule changes for every repository.
+A rule that ought to be checked and is not is stated in the catalogue as waiting for its check, with the issue that asks for it, never as prose here. A finding is never silenced in code: the rule changes for every repository.
 
 ## Where code goes
 
