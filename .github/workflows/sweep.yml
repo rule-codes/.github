@@ -648,10 +648,11 @@ jobs:
       fail-fast: false
       # Hosted macOS gave no runner to a fifth part in three sweeps ("not acquired … after multiple attempts") while
       # four ran; a part held here waits for one of the four instead.
-      # GitHub's Enterprise plan, ours since 28 December 2026, runs 500 hosted jobs at once, macOS at most 50 of them. A sweep
-      # of the fleet on Linux takes up to 150, for every job that removed a declaration waits for its end; the other sweeps
+      # GitHub runs 180 hosted jobs at once for us, macOS included, since the Enterprise plan of 28 December 2026 (its page
+      # of standard runners shows the limit). A sweep of the fleet on Linux takes up to 100 of them, for every job that
+      # removed a declaration waits for its end; the other sweeps
       # are smaller, and the rest is for CI.
-      max-parallel: ${{ inputs.os != 'linux' && 4 || inputs.again && 8 || inputs.configuration == 'release' && 60 || 150 }}
+      max-parallel: ${{ inputs.os != 'linux' && 4 || inputs.again && 8 || inputs.configuration == 'release' && 24 || 100 }}
       matrix:
         part: ${{ fromJSON(needs.plan.outputs.parts) }}
     runs-on: ${{ inputs.os == 'linux' && 'ubuntu-latest' || 'xcode-27' }}
@@ -857,7 +858,7 @@ jobs:
     strategy:
       fail-fast: false
       # See the parts. The record waits for every shard: two at a time took 70 minutes after the last part.
-      max-parallel: 24
+      max-parallel: 16
       matrix:
         shard: ${{ fromJSON(needs.heads.outputs.lint || '[]') }}
     runs-on: ubuntu-latest
@@ -918,7 +919,7 @@ jobs:
     strategy:
       fail-fast: false
       # See the parts.
-      max-parallel: ${{ inputs.again && 4 || 20 }}
+      max-parallel: ${{ inputs.again && 4 || 12 }}
       matrix:
         shard: ${{ fromJSON(needs.heads.outputs.checks || '[]') }}
     runs-on: ubuntu-latest
@@ -1007,7 +1008,7 @@ jobs:
     strategy:
       fail-fast: false
       # See the parts.
-      max-parallel: ${{ inputs.again && 4 || 16 }}
+      max-parallel: ${{ inputs.again && 4 || 10 }}
       matrix:
         shard: ${{ fromJSON(needs.heads.outputs.checks || '[]') }}
     runs-on: ubuntu-latest
@@ -1229,7 +1230,7 @@ jobs:
     strategy:
       fail-fast: false
       # See the parts.
-      max-parallel: ${{ inputs.again && 3 || 12 }}
+      max-parallel: ${{ inputs.again && 3 || 8 }}
       matrix:
         shard: ${{ fromJSON(needs.heads.outputs.hidden || '[]') }}
     runs-on: ubuntu-latest
