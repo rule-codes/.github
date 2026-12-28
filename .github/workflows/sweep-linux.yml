@@ -35,6 +35,10 @@ on:
         description: The digest of a list of commits (lists/ on the branch sweeps, written by `rule codes sweep list`); its packages are measured at its commits, and main is not read.
         type: string
         default: ""
+      change:
+        description: 'With list, set by sweep-change: "<digest before> <digest after> <platforms>". When this sweep and the others of the change have ended, the change is judged.'
+        type: string
+        default: ""
       again:
         description: With only, post the results to census as checks run again; without it they are a probe, which census does not take.
         type: boolean
@@ -69,9 +73,15 @@ jobs:
     if: "!cancelled() && (needs.start.result == 'skipped' || needs.start.outputs.start == 'true')"
     # One sweep at a time; a sweep started by hand while one goes waits here.
     concurrency:
-      # A run of named repositories, or of a list, has a group of its own: it waits behind no whole sweep and replaces none that waits.
-      group: ${{ (inputs.at != '' || inputs.only != '' || inputs.list != '') && format('sweep-linux-{0}', github.run_id) || 'sweep-linux' }}
+      # A run of named repositories has a group of its own: it waits behind no whole sweep and replaces none that waits.
+      # Runs of a list share four groups, by the first digit of the list, and wait there without a machine: so at most
+      # four go at once, CI keeps its machines, and a later one reuses what an earlier one measured.
+      group: >-
+        ${{ inputs.list != '' && format('sweep-linux-list-{0}', (startsWith(inputs.list, '0') || startsWith(inputs.list, '1') || startsWith(inputs.list, '2') || startsWith(inputs.list, '3')) && 1 || (startsWith(inputs.list, '4') || startsWith(inputs.list, '5') || startsWith(inputs.list, '6') || startsWith(inputs.list, '7')) && 2
+        || (startsWith(inputs.list, '8') || startsWith(inputs.list, '9') || startsWith(inputs.list, 'a') || startsWith(inputs.list, 'b')) && 3 || 4)
+        || (inputs.at != '' || inputs.only != '') && format('sweep-linux-{0}', github.run_id) || 'sweep-linux' }}
       cancel-in-progress: false
+      queue: max
     # The called workflow's alarm job alone takes issues: write; its other jobs are held to less.
     permissions:
       contents: write
@@ -99,3 +109,13 @@ jobs:
       # The description and ci.yml of the whole fleet each sweep. In slices, one that failed or was cancelled left its
       # repositories unread until its number came round again.
       settings: 1
+  # The end of the last sweep of a change starts its judging, so no machine waits for the sweeps (sweep-answer.yml).
+  answer:
+    needs: sweep
+    if: ${{ !cancelled() && inputs.change != '' }}
+    permissions:
+      contents: write
+      actions: read
+    uses: ./.github/workflows/sweep-answer.yml
+    with:
+      change: ${{ inputs.change }}

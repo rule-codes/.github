@@ -3,9 +3,11 @@ name: sweep-change
 # What a change of one repository does to every package that depends on it (rule-codes/Issues#119): each dependent, near
 # or far, is built and tested with the repository at the commit before the change and at the commit of the change, with
 # every other package at one set of commits. The run makes two lists that differ in the changed repository alone, starts
-# the sweep of each platform for each list, waits for them, and writes one answer to comparisons/ on the branch sweeps:
-# passed, broken by the change, red before as well, or not checked with the reason. It is green only when every dependent
-# passed. A result that is kept for the same inputs is not measured again. Every runner is a hosted one of GitHub's.
+# the sweep of each platform for each list, and ends: green means that the sweeps started. The last sweep to end writes
+# one answer to comparisons/ on the branch sweeps (sweep-answer.yml): passed, broken by the change, red before as well,
+# or not checked with the reason. No machine waits for the sweeps: on 28 December 2026 all 22 machines this repository
+# had waited so, for sweeps that waited for a machine. A result that is kept for the same inputs is not measured again.
+# Every runner is a hosted one of GitHub's.
 # A change that stands in several repositories, such as a rename, is judged as one set: `also` names each further one,
 # the lists then differ in all of them, and each has its answer, with the dependents of the set and `together`.
 # Only public repositories are read, so a private dependent is neither measured nor named: whoever knows the private
@@ -59,10 +61,6 @@ jobs:
       # The lists are pushed to the branch sweeps, and the sweeps are started.
       contents: write
       actions: write
-    outputs:
-      before: ${{ steps.change.outputs.before }}
-      after: ${{ steps.change.outputs.after }}
-      dependents: ${{ steps.change.outputs.dependents }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Take rule
@@ -111,91 +109,7 @@ jobs:
         run: |
           for platform in $PLATFORMS; do
             for list in "${{ steps.change.outputs.before }}" "${{ steps.change.outputs.after }}"; do
-              gh workflow run "sweep-$platform.yml" --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f list="$list"
+              gh workflow run "sweep-$platform.yml" --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f list="$list" \
+                -f change="${{ steps.change.outputs.before }} ${{ steps.change.outputs.after }} $PLATFORMS"
             done
           done
-
-  # A job ends after six hours at most; the second takes over from the first where the sweeps take longer.
-  wait:
-    name: Wait for the sweeps
-    needs: lists
-    if: needs.lists.outputs.before != ''
-    runs-on: ubuntu-latest
-    timeout-minutes: 350
-    permissions:
-      actions: read
-    outputs:
-      done: ${{ steps.wait.outputs.done }}
-    steps: &wait
-      - name: Wait until each sweep of the two lists has ended
-        id: wait
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PLATFORMS: ${{ inputs.platforms }}
-          BEFORE: ${{ needs.lists.outputs.before }}
-          AFTER: ${{ needs.lists.outputs.after }}
-          CREATED: ${{ github.run_id }}
-        run: |
-          going() {
-            for platform in $PLATFORMS; do
-              for list in "$BEFORE" "$AFTER"; do
-                ended="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/sweep-$platform.yml/runs?event=workflow_dispatch&per_page=100" \
-                  --jq "[.workflow_runs[] | select(.id > $CREATED and (.display_title | contains(\"$list\")))] | length > 0 and all(.status == \"completed\")" || echo false)"
-                [ "$ended" = true ] || echo "$platform ${list:0:12}"
-              done
-            done
-          }
-          while [ "$SECONDS" -lt 20000 ]; do
-            left="$(going)"
-            [ -n "$left" ] || { echo "done=true" >> "$GITHUB_OUTPUT"; exit 0; }
-            echo "$(date -u +%H:%M) still going: ${left//$'\n'/, }"
-            sleep 300
-          done
-          echo "done=false" >> "$GITHUB_OUTPUT"
-
-  longer:
-    name: Wait longer
-    needs: [lists, wait]
-    if: needs.wait.outputs.done == 'false'
-    runs-on: ubuntu-latest
-    timeout-minutes: 350
-    permissions:
-      actions: read
-    steps: *wait
-
-  # A sweep that did not end, or wrote no record, leaves its dependents not checked, which is no pass.
-  compare:
-    name: Judge each dependent
-    needs: [lists, wait, longer]
-    if: ${{ !cancelled() && needs.lists.outputs.before != '' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Take rule
-        uses: rule-codes/.github/.github/actions/rule@main
-      - name: Take the branch sweeps
-        run: tool/rule codes sweep checkout --directory work/sweeps --branch sweeps
-      - name: Compare the results before and after
-        id: compare
-        env:
-          PLATFORMS: ${{ inputs.platforms }}
-        run: |
-          platforms=(); for platform in $PLATFORMS; do platforms+=(--platform "$platform"); done
-          status=0
-          tool/rule codes sweep compare "${{ needs.lists.outputs.before }}" "${{ needs.lists.outputs.after }}" \
-            --sweeps work/sweeps "${platforms[@]}" > compare.txt || status=$?
-          cat compare.txt; { echo '```'; cat compare.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          [ "$status" -le 1 ] || exit "$status"
-          echo "passed=$([ "$status" = 0 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
-      - name: Push the answer
-        run: >-
-          tool/rule codes sweep keep --directory work/sweeps --branch sweeps --message "The answer on a change's dependents"
-          --body "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-      - name: Fail unless every dependent passed
-        if: steps.compare.outputs.passed != 'true'
-        run: |
-          echo "::error::$(tail -1 compare.txt)"
-          exit 1

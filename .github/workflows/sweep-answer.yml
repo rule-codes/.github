@@ -1,0 +1,94 @@
+name: sweep-answer
+
+# Judges a change of one repository from the sweeps of its two lists (sweep-change.yml), once all of them have ended:
+# the last of them to end calls this. While one still goes it writes nothing, since an answer written then calls every
+# dependent not checked, and the host asks for no other (rule-codes/Issues#119, job 11183). Started by hand it judges a
+# change again from the results that are kept.
+
+run-name: sweep-answer of ${{ inputs.change }}
+
+on:
+  workflow_call:
+    inputs:
+      change:
+        description: '"<digest before> <digest after> <platforms>".'
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      change:
+        description: 'The two lists and the platforms whose sweeps measured them: "<digest before> <digest after> <platforms>".'
+        type: string
+        required: true
+
+defaults:
+  run:
+    shell: bash -euo pipefail {0}
+
+permissions:
+  contents: read
+
+jobs:
+  judge:
+    name: Judge each dependent
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      # A sweep that has come to its own judging has ended: of two that end at once, at least one sees the other so.
+      - name: See whether every sweep of the change has ended
+        id: ended
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHANGE: ${{ inputs.change }}
+        run: |
+          read -r before after platforms <<< "$CHANGE"
+          for list in "$before" "$after"; do
+            [[ "$list" =~ ^[0-9a-f]{64}$ ]] || { echo "::error::$list is no digest of a list"; exit 1; }
+          done
+          [ -n "$platforms" ] || { echo "::error::no platform is named"; exit 1; }
+          going=""
+          for platform in $platforms; do
+            for status in queued in_progress waiting pending requested; do
+              runs="$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/workflows/sweep-$platform.yml/runs?status=$status&per_page=100" \
+                --jq ".workflow_runs[] | select(.id != $GITHUB_RUN_ID and ((.display_title | contains(\"$before\")) or (.display_title | contains(\"$after\")))) | .id")"
+              for run in $runs; do
+                judging="$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$run/jobs?per_page=100" --jq '.jobs[] | select(.name | startswith("answer")) | .id')"
+                [ -n "$judging" ] || going="$going $platform:$run"
+              done
+            done
+          done
+          if [ -n "$going" ]; then
+            echo "Still going:$going. The last of them judges the change." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            { echo "before=$before"; echo "after=$after"; echo "platforms=$platforms"; } >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.ended.outputs.before != ''
+      - name: Take rule
+        if: steps.ended.outputs.before != ''
+        uses: rule-codes/.github/.github/actions/rule@main
+      - name: Take the branch sweeps
+        if: steps.ended.outputs.before != ''
+        run: tool/rule codes sweep checkout --directory work/sweeps --branch sweeps
+      - name: Compare the results before and after
+        id: compare
+        if: steps.ended.outputs.before != ''
+        env:
+          BEFORE: ${{ steps.ended.outputs.before }}
+          AFTER: ${{ steps.ended.outputs.after }}
+          PLATFORMS: ${{ steps.ended.outputs.platforms }}
+        run: |
+          platforms=(); for platform in $PLATFORMS; do platforms+=(--platform "$platform"); done
+          status=0
+          tool/rule codes sweep compare "$BEFORE" "$AFTER" --sweeps work/sweeps "${platforms[@]}" > compare.txt || status=$?
+          cat compare.txt; { echo '```'; cat compare.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          [ "$status" -le 1 ] || exit "$status"
+      # What the answer says is the host's to judge: a dependent that fails makes no sweep red.
+      - name: Push the answer
+        if: steps.ended.outputs.before != ''
+        run: >-
+          tool/rule codes sweep keep --directory work/sweeps --branch sweeps --message "The answer on a change's dependents"
+          --body "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
