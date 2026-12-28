@@ -93,6 +93,11 @@ jobs:
             -Xswiftc -sanitize-coverage=edge,inline-8bit-counters,pc-table,trace-cmp,indirect-calls
       - name: Fuzz
         shell: bash
+        # The backtracer reads the crashed process under the address sanitizer, which hides the real fault
+        # further up the log behind an unknown crash in the sanitizer's handler. The sanitizer's own report is
+        # what the run needs, so the backtracer stays off for the fuzzer.
+        env:
+          SWIFT_BACKTRACE: enable=no
         run: |
           # libFuzzer starts its processes through sh without quoting, so no path here holds a space.
           mkdir -p corpus seeds failures
@@ -106,7 +111,7 @@ jobs:
             | tee -a "$GITHUB_STEP_SUMMARY"
           for input in failures/*; do
             [ -e "$input" ] || continue
-            echo "::error::$TARGET: ${input#failures/} (base64: $(head -c 4096 "$input" | base64 -w0))"
+            echo "::error::$TARGET: ${input#failures/} (base64: $(base64 -w0 "$input"))"
             status=1
           done
           # The smallest set of inputs that covers what these cover.
