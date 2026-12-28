@@ -647,7 +647,7 @@ jobs:
       # GitHub's Team plan runs 60 hosted jobs at once, macOS included. The sweeps together take about 50 when all go
       # at once: linux 6 parts and 2 lint, linux-release 8 parts, 5 checks, 4 reports and 3 hidden, windows 8,
       # linux-default 5, embedded 2, and a run with `again` 1 of each kind of job. macOS keeps its 5; the rest is CI's.
-      max-parallel: ${{ inputs.os != 'linux' && 4 || inputs.again && 1 || inputs.configuration == 'release' && 8 || 6 }}
+      max-parallel: ${{ inputs.os != 'linux' && 4 || inputs.again && 1 || inputs.configuration == 'release' && 8 || 14 }}
       matrix:
         part: ${{ fromJSON(needs.plan.outputs.parts) }}
     runs-on: ${{ inputs.os == 'linux' && 'ubuntu-latest' || 'xcode-27' }}
