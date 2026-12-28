@@ -167,6 +167,11 @@ jobs:
       - uses: rule-codes/.github/.github/actions/install-system-deps@1d165acae2f828f8cd46d6e5be14f56671b9826f
       # Release, every trait on: swift test where the manifest declares a test target, else swift build; then the
       # package under Tests. Line by line, so a test that hangs leaves a line that names it.
+      # Not more tests at once than cores: with all at once, tests that start builds ran past their time limits.
+      # WHEN TO REMOVE: When the built rule passes the width itself (job 11005 of rule-codes/fleet).
+      - name: Bound the tests that run at once
+        shell: bash
+        run: echo "SWT_EXPERIMENTAL_MAXIMUM_PARALLELIZATION_WIDTH=$(nproc)" >> "$GITHUB_ENV"
       - name: Build and test
         run: rule codes test ${{ strategy.job-total > 1 && format('--part {0}/{1}', matrix.part, strategy.job-total) || '' }}
       - name: Keep the build
