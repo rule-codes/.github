@@ -1,0 +1,82 @@
+===== SUMMARY (pkg sindresorhus/Percentage@97b5a24cf067dd7c045fae3d1cdb68e8b9556281, exit 1) =====
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+sindresorhus/Percentage 97b5a24
+✘ Test arithmeticOperators() failed after 0.013 seconds with 2 issues.
+✘ Test arithmeticOperators() recorded an issue at PercentageTests.swift:521:3: Expectation failed: 50% * 2 == 100%
+✘ Test arithmeticOperators() recorded an issue at PercentageTests.swift:522:3: Expectation failed: 100% / 2 == 50%
+✘ Test percentage() failed after 0.013 seconds with 2 issues.
+✘ Test percentage() recorded an issue at PercentageTests.swift:13:3: Expectation failed: 10% * 2 == 20%
+✘ Test percentage() recorded an issue at PercentageTests.swift:14:3: Expectation failed: -10% / 2 == -5%
+✘ Test run with 39 tests in 1 suite failed after 0.015 seconds with 12 issues.
+✘ Test scalarDivision() failed after 0.013 seconds with 3 issues.
+✘ Test scalarDivision() recorded an issue at PercentageTests.swift:134:3: Expectation failed: -10% / 2 == -5%
+✘ Test scalarDivision() recorded an issue at PercentageTests.swift:135:3: Expectation failed: 100% / 4 == 25%
+✘ Test scalarDivision() recorded an issue at PercentageTests.swift:136:3: Expectation failed: 75% / 2.5 == 30%
+✘ Test scalarMultiplication() failed after 0.013 seconds with 5 issues.
+✘ Test scalarMultiplication() recorded an issue at PercentageTests.swift:100:3: Expectation failed: 3 * 50% == 150%
+✘ Test scalarMultiplication() recorded an issue at PercentageTests.swift:101:3: Expectation failed: (40% + 93%) * 3 == 399%
+✘ Test scalarMultiplication() recorded an issue at PercentageTests.swift:104:3: Expectation failed: 10% * 2.5 == 25%
+✘ Test scalarMultiplication() recorded an issue at PercentageTests.swift:105:3: Expectation failed: 2.5 * 10% == 25%
+✘ Test scalarMultiplication() recorded an issue at PercentageTests.swift:99:3: Expectation failed: 10% * 2 == 20%
+----- failed expectations -----
+✘ Test scalarMultiplication() recorded an issue at PercentageTests.swift:99:3: Expectation failed: 10% * 2 == 20%
+↳ 10% * 2 == 20% → false
+↳   10% * 2 → 0.20%
+↳     rawValue → 0.2
+↳   20% → 20.00%
+✘ Test percentage() recorded an issue at PercentageTests.swift:13:3: Expectation failed: 10% * 2 == 20%
+↳ 10% * 2 == 20% → false
+↳   10% * 2 → 0.20%
+↳     rawValue → 0.2
+↳   20% → 20.00%
+✘ Test scalarMultiplication() recorded an issue at PercentageTests.swift:100:3: Expectation failed: 3 * 50% == 150%
+↳ 3 * 50% == 150% → false
+↳   3 * 50% → 1.50%
+↳     rawValue → 1.5
+↳   150% → 150.00%
+✘ Test scalarMultiplication() recorded an issue at PercentageTests.swift:101:3: Expectation failed: (40% + 93%) * 3 == 399%
+↳ (40% + 93%) * 3 == 399% → false
+↳   (40% + 93%) * 3 → 3.99%
+↳     rawValue → 3.9899999999999998
+↳   399% → 399.00%
+✘ Test scalarMultiplication() recorded an issue at PercentageTests.swift:104:3: Expectation failed: 10% * 2.5 == 25%
+↳ // Double scalar
+↳ 10% * 2.5 == 25% → false
+↳   10% * 2.5 → 0.25%
+↳     rawValue → 0.25000000000000006
+✘ Test percentage() recorded an issue at PercentageTests.swift:14:3: Expectation failed: -10% / 2 == -5%
+↳ -10% / 2 == -5% → false
+↳   -10% / 2 → -500.00%
+↳     rawValue → -500.0
+↳   -5% → -5.00%
+✘ Test scalarMultiplication() recorded an issue at PercentageTests.swift:105:3: Expectation failed: 2.5 * 10% == 25%
+↳ 2.5 * 10% == 25% → false
+↳   2.5 * 10% → 0.25%
+↳     rawValue → 0.25000000000000006
+↳   25% → 25.00%
+✘ Test scalarDivision() recorded an issue at PercentageTests.swift:134:3: Expectation failed: -10% / 2 == -5%
+↳ -10% / 2 == -5% → false
+↳   -10% / 2 → -500.00%
+↳     rawValue → -500.0
+↳   -5% → -5.00%
+✘ Test scalarDivision() recorded an issue at PercentageTests.swift:135:3: Expectation failed: 100% / 4 == 25%
+↳ 100% / 4 == 25% → false
+↳   100% / 4 → 2,500.00%
+↳     rawValue → 2500.0
+↳   25% → 25.00%
+✘ Test scalarDivision() recorded an issue at PercentageTests.swift:136:3: Expectation failed: 75% / 2.5 == 30%
+↳ 75% / 2.5 == 30% → false
+↳   75% / 2.5 → 3,000.00%
+↳     rawValue → 3000.0
+↳   30% → 30.00%
+✘ Test arithmeticOperators() recorded an issue at PercentageTests.swift:521:3: Expectation failed: 50% * 2 == 100%
+↳ 50% * 2 == 100% → false
+↳   50% * 2 → 1.00%
+↳     rawValue → 1.0
+↳   100% → 100.00%
+✘ Test arithmeticOperators() recorded an issue at PercentageTests.swift:522:3: Expectation failed: 100% / 2 == 50%
+↳ 100% / 2 == 50% → false
+↳   100% / 2 → 5,000.00%
+↳     rawValue → 5000.0
+↳   50% → 50.00%
+----- error lines -----
