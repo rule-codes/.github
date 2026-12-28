@@ -6,8 +6,10 @@ name: sweep-change
 # the sweep of each platform for each list, waits for them, and writes one answer to comparisons/ on the branch sweeps:
 # passed, broken by the change, red before as well, or not checked with the reason. It is green only when every dependent
 # passed. A result that is kept for the same inputs is not measured again. Every runner is a hosted one of GitHub's.
+# A change that stands in several repositories, such as a rename, is judged as one set: `also` names each further one,
+# the lists then differ in all of them, and each has its answer, with the dependents of the set and `together`.
 # Only public repositories are read, so a private dependent is neither measured nor named: whoever knows the private
-# ones counts each that the answer does not list as not checked.
+# ones judges each that the answer does not list by another measurement, or counts it as not checked.
 # Until the release it measures Linux alone, as a push does: the other platforms are measured whole right before it
 # (rule-codes/Issues#119).
 
@@ -28,6 +30,10 @@ on:
         description: The commit of the change, whole.
         type: string
         required: true
+      also:
+        description: 'Further repositories of the same change, each as "owner/name before after", separated by ";".'
+        type: string
+        default: ""
       platforms:
         description: The platforms whose sweeps measure the dependents, separated by spaces.
         type: string
@@ -83,9 +89,12 @@ jobs:
           REPOSITORY: ${{ inputs.repository }}
           BEFORE: ${{ inputs.before }}
           AFTER: ${{ inputs.after }}
+          ALSO: ${{ inputs.also }}
         run: |
+          also=(); IFS=';' read -ra changes <<< "$ALSO"
+          for change in "${changes[@]}"; do [ -z "${change// /}" ] || also+=(--also "$change"); done
           tool/rule codes sweep within --image "$SWIFT_IMAGE" -- \
-            tool/rule codes sweep change "$REPOSITORY" --before "$BEFORE" --after "$AFTER" --work work --fleet fleet --sweeps work/sweeps | tee change.txt
+            tool/rule codes sweep change "$REPOSITORY" --before "$BEFORE" --after "$AFTER" "${also[@]}" --work work --fleet fleet --sweeps work/sweeps | tee change.txt
           tail -3 change.txt >> "$GITHUB_OUTPUT"
       - name: Push the lists
         if: steps.change.outputs.before != ''
