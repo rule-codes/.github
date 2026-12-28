@@ -73,10 +73,21 @@ jobs:
           for platform in $PLATFORMS; do
             case "$platform" in linux | linux-default | linux-release | macos | windows | embedded) ;; *) echo "::error::no sweep measures $platform"; exit 1 ;; esac
           done
+      # Where main has moved on since the change, the other packages are read as they stood while the change was the head:
+      # an old commit does not fit packages that changed after it.
       - name: Read every head
         env:
           GH_TOKEN: ${{ github.token }}
-        run: tool/rule codes sweep heads --forks --into work/heads.json
+          REPOSITORY: ${{ inputs.repository }}
+          AFTER: ${{ inputs.after }}
+          ALSO: ${{ inputs.also }}
+        run: |
+          held=(--while "$REPOSITORY $AFTER"); IFS=';' read -ra changes <<< "$ALSO"
+          for change in "${changes[@]}"; do
+            read -r name _ after _ <<< "$change" || true
+            [ -z "$name" ] || held+=(--while "$name $after")
+          done
+          tool/rule codes sweep heads --forks "${held[@]}" --into work/heads.json
       - name: Fetch every repository and read the graph
         run: tool/rule codes sweep fetch --heads work/heads.json --into fleet --inventory work/inventory.json --graph work/graph.json
       - name: Take the branch sweeps
