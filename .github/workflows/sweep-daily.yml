@@ -791,6 +791,8 @@ jobs:
           echo "$DIFFERENCES" >> "$GITHUB_STEP_SUMMARY"
           gh issue create --repo "$GITHUB_REPOSITORY" --title "The ${{ inputs.platform }} sweep of ${{ needs.heads.outputs.started }} gave other results on unchanged code" --body "$DIFFERENCES"
       - name: Raise or close the alarm
+        # A run that was cancelled says nothing about the check: its parts did not end because someone stopped them.
+        if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ github.token }}
           PLATFORM: ${{ inputs.platform }}
