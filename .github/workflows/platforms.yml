@@ -83,7 +83,8 @@ jobs:
   embedded:
     name: Start the Embedded sweep for the stack
     needs: due
-    if: needs.due.outputs.due == 'true'
+    # A run that only checks a change of this file starts no sweep.
+    if: needs.due.outputs.due == 'true' && github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -190,18 +191,19 @@ jobs:
       - name: Take rule
         uses: rule-codes/.github/.github/actions/rule@main
       # swift.org releases no FreeBSD toolchain: this is its newest build of main, the one swiftlang/github-workflows
-      # tests FreeBSD with. The repositories are public, so the machine needs no token.
+      # tests FreeBSD with. FreeBSD 15's is rebuilt more often than 14's, whose SwiftPM of 10 December 2026 could not
+      # resolve json. The repositories are public, so the machine needs no token.
       - name: Build each package of the stack in FreeBSD
         uses: vmactions/freebsd-vm@6039daf7922cbb2e6f15e364505b13e777a06c45 # v1.6.2
         with:
-          release: "14.3"
+          release: "15.0"
           mem: 8192
           cpu: 4
           sync: rsync
           usesh: true
           envs: STACK
           prepare: |
-            fetch -o /tmp/swift.tar.gz https://download.swift.org/tmp-ci-nightly/development/freebsd-14_ci_latest.tar.gz
+            fetch -o /tmp/swift.tar.gz https://download.swift.org/tmp-ci-nightly/development/freebsd-15_ci_latest.tar.gz
             mkdir -p /opt/swift
             tar -xzf /tmp/swift.tar.gz -C /opt/swift
             pkg install -y git sqlite3 libuuid python3 curl brotli bash
