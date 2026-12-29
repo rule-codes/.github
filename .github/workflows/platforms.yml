@@ -1,0 +1,254 @@
+name: platforms
+
+# The serialization stack (json, coder, parser, serializer, ietf-rfc-8259, ietf-rfc-8949 and all they stand on) built
+# for the platforms swift-serialization builds for and the sweeps do not: static Linux (musl), WebAssembly, Android and
+# FreeBSD (rule-codes/.github#276). Each of the six is built as a root of its own at the newest heads, with its default
+# traits, so what it takes is built with it. Embedded Swift is the Embedded sweep's measure: this run starts that sweep
+# for the six, which posts its results to rule.codes.
+#
+# Once a week, not on each push: runners are scarce. census's run starts it after it read a moved head, and it goes on
+# when the last one started six days ago or more: GitHub's schedule never started a run in this repository. It also
+# runs when started by hand and when this file changes.
+#
+# A platform that fails opens the issue "The <platform> build is red" here, and the next green run closes it. A
+# platform that could not be measured opens "The <platform> check of the sweep does not measure".
+
+on:
+  workflow_dispatch:
+    inputs:
+      census:
+        description: Started by census's run, which read a moved head; it goes on at most once a week.
+        type: boolean
+        default: false
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/platforms.yml
+
+concurrency:
+  group: platforms
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash -euo pipefail {0}
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  SWIFT_IMAGE: "mirror.gcr.io/library/swift:6.4.4-noble"
+  # repository:product, lowest first. A product takes its repository's main target.
+  STACK: "serializer:Serializer;parser:Parser;coder:Coder;ietf-rfc-8949:IETF RFC 8949;ietf-rfc-8259:IETF RFC 8259;json:JSON"
+  # swift.org's SDKs match their compiler's version exactly (https://www.swift.org/api/v1/install/releases.json).
+  RELEASE: https://download.swift.org/swift-6.4.4-release
+
+jobs:
+  start:
+    # A start by census's run goes on only when no earlier run of this workflow is still going.
+    uses: ./.github/workflows/sweep-start.yml
+
+  due:
+    name: Once a week
+    needs: start
+    if: needs.start.outputs.start == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      due: ${{ steps.due.outputs.due }}
+    steps:
+      # The mark is an artifact each run leaves at its start, so a red one is not repeated on every start.
+      - name: Compare the last run's start with now
+        id: due
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CENSUS_STARTED: ${{ inputs.census || false }}
+        run: |
+          last=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=platforms-started&per_page=1" --jq '.artifacts[0].created_at // "1970-01-01T00:00:00Z"')
+          due=true
+          if [ "$CENSUS_STARTED" = true ] && [ $(($(date +%s) - $(date -d "$last" +%s))) -lt 518400 ]; then due=false; fi
+          echo "last run: $last, due: $due"
+          echo "due=$due" >> "$GITHUB_OUTPUT"
+          date -u > started
+      - name: Mark the start
+        if: steps.due.outputs.due == 'true'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: platforms-started
+          path: started
+          retention-days: 10
+
+  embedded:
+    name: Start the Embedded sweep for the stack
+    needs: due
+    if: needs.due.outputs.due == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          names=$(tr ';' '\n' <<< "$STACK" | cut -d: -f1 | tr '\n' ' ')
+          gh workflow run sweep-embedded.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f only="$names" -f again=true
+
+  sdk:
+    name: Build · ${{ matrix.name }}
+    needs: due
+    if: needs.due.outputs.due == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      issues: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: static Linux
+            sdk: swift-6.4.4-RELEASE_static-linux-0.1.0
+            bundle: static-sdk/swift-6.4.4-RELEASE/swift-6.4.4-RELEASE_static-linux-0.1.0.artifactbundle.tar.gz
+            checksum: 3360d7f1266fa76c74dd5ab91faab000486d536b3fcebea7166e36580c398e2c
+            triple: x86_64-swift-linux-musl
+          - name: WebAssembly
+            sdk: swift-6.4.4-RELEASE_wasm
+            bundle: wasm-sdk/swift-6.4.4-RELEASE/swift-6.4.4-RELEASE_wasm.artifactbundle.tar.gz
+            checksum: 01e9c7af493f398d545050d5279901fff0fd9f3d0bd2fb345fd5ea862063a734
+            triple: swift-6.4.4-RELEASE_wasm
+          - name: Android
+            sdk: swift-6.4.4-RELEASE_android
+            bundle: android-sdk/swift-6.4.4-RELEASE/swift-6.4.4-RELEASE_android.artifactbundle.tar.gz
+            checksum: 02cbb6152920de71709c135d21e4b6797ee136825f834ed68396246f4a20f770
+            triple: aarch64-unknown-linux-android28
+    steps:
+      - name: Take rule
+        uses: rule-codes/.github/.github/actions/rule@main
+      # The Android SDK builds against the runner's NDK, which its setup script links into the SDK. Each package's
+      # summary and exit status are kept: 1 is red, anything else but 0 is not measured.
+      - name: Build each package of the stack
+        env:
+          SDK: ${{ matrix.sdk }}
+          BUNDLE: ${{ matrix.bundle }}
+          CHECKSUM: ${{ matrix.checksum }}
+          TRIPLE: ${{ matrix.triple }}
+        run: |
+          ndk="${ANDROID_NDK_LATEST_HOME:-$ANDROID_NDK_HOME}"
+          docker run --rm -v "$PWD:$PWD" -w "$PWD" -v "$ndk:$ndk:ro" -e ANDROID_NDK_HOME="$ndk" \
+            -e SDK -e BUNDLE -e CHECKSUM -e TRIPLE -e STACK -e RELEASE "$SWIFT_IMAGE" bash -euo pipefail -c '
+              mkdir -p keep/sdks out
+              swift sdk install "$RELEASE/$BUNDLE" --checksum "$CHECKSUM" --swift-sdks-path "$PWD/keep/sdks"
+              if [ -d "keep/sdks/$SDK.artifactbundle/swift-android" ]; then
+                "keep/sdks/$SDK.artifactbundle/swift-android/scripts/setup-android-sdk.sh"
+              fi
+              IFS=";" read -ra stack <<< "$STACK"
+              for entry in "${stack[@]}"; do
+                name="${entry%%:*}"
+                code=0
+                rm -f work/summary.md
+                tool/rule codes sweep server --repository "rule-codes/$name" --product "${entry#*:}" --sdk "$SDK" \
+                  --bundle "$RELEASE/$BUNDLE" --checksum "$CHECKSUM" --triple "$TRIPLE" || code=$?
+                echo "$code" > "out/$name.status"
+                if [ -e work/summary.md ]; then cp work/summary.md "out/$name.md"; fi
+              done'
+      - name: Say what is red
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PLATFORM: ${{ matrix.name }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          red="" unmeasured=""
+          IFS=';' read -ra stack <<< "$STACK"
+          for entry in "${stack[@]}"; do
+            name="${entry%%:*}"
+            status=$(cat "out/$name.status" 2>/dev/null || echo 2)
+            if [ -e "out/$name.md" ]; then cat "out/$name.md" >> "$GITHUB_STEP_SUMMARY"; fi
+            case "$status" in
+              0) ;;
+              1) red+=$(sed '/<details>/,$d' "out/$name.md")$'\n\n' ;;
+              *) unmeasured+=" $name" ;;
+            esac
+          done
+          alarm() { tool/rule codes sweep alarm --repository "$GITHUB_REPOSITORY" --check "$PLATFORM" --run "$RUN" "$@"; }
+          if [ -n "$unmeasured" ]; then alarm --reason "not built:$unmeasured"; else alarm --measured; fi
+          if [ -n "$red" ]; then alarm --red --reason "${red:0:50000}"; elif [ -z "$unmeasured" ]; then alarm --red --measured; fi
+          [ -z "$red$unmeasured" ]
+
+  freebsd:
+    name: Build · FreeBSD
+    needs: due
+    if: needs.due.outputs.due == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Take rule
+        uses: rule-codes/.github/.github/actions/rule@main
+      # swift.org releases no FreeBSD toolchain: this is its newest build of main, the one swiftlang/github-workflows
+      # tests FreeBSD with. The repositories are public, so the machine needs no token.
+      - name: Build each package of the stack in FreeBSD
+        uses: vmactions/freebsd-vm@6039daf7922cbb2e6f15e364505b13e777a06c45 # v1.6.2
+        with:
+          release: "14.3"
+          mem: 8192
+          cpu: 4
+          sync: rsync
+          usesh: true
+          envs: STACK
+          prepare: |
+            fetch -o /tmp/swift.tar.gz https://download.swift.org/tmp-ci-nightly/development/freebsd-14_ci_latest.tar.gz
+            mkdir -p /opt/swift
+            tar -xzf /tmp/swift.tar.gz -C /opt/swift
+            pkg install -y git sqlite3 libuuid python3 curl brotli bash
+            /opt/swift/usr/bin/swift --version
+          run: |
+            cat > /tmp/build.sh <<'EOF'
+            export PATH="/opt/swift/usr/bin:$PATH"
+            mkdir -p out
+            IFS=';' read -ra stack <<< "$STACK"
+            for entry in "${stack[@]}"; do
+              name="${entry%%:*}"
+              echo 2 > "out/$name.status"
+              git clone --depth 1 "https://github.com/rule-codes/$name" "/tmp/$name" || continue
+              ( cd "/tmp/$name" && swift package resolve ) || continue
+              head=$(git -C "/tmp/$name" rev-parse --short HEAD)
+              if ( cd "/tmp/$name" && swift build -c release --product "${entry#*:}" ) > "/tmp/$name.log" 2>&1; then
+                echo 0 > "out/$name.status"
+                printf '## %s for FreeBSD\n\nGreen at %s.\n' "${entry#*:}" "$head" > "out/$name.md"
+              else
+                echo 1 > "out/$name.status"
+                { printf '## %s for FreeBSD\n\nRed at %s.\n\n```\n' "${entry#*:}" "$head"; grep 'error:' "/tmp/$name.log" | head -40; printf '```\n'; } > "out/$name.md"
+              fi
+              cat "/tmp/$name.log"
+              rm -rf "/tmp/$name"
+            done
+            EOF
+            bash /tmp/build.sh
+      - name: Say what is red
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PLATFORM: FreeBSD
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          red="" unmeasured=""
+          IFS=';' read -ra stack <<< "$STACK"
+          for entry in "${stack[@]}"; do
+            name="${entry%%:*}"
+            status=$(cat "out/$name.status" 2>/dev/null || echo 2)
+            if [ -e "out/$name.md" ]; then cat "out/$name.md" >> "$GITHUB_STEP_SUMMARY"; fi
+            case "$status" in
+              0) ;;
+              1) red+=$(cat "out/$name.md")$'\n\n' ;;
+              *) unmeasured+=" $name" ;;
+            esac
+          done
+          alarm() { tool/rule codes sweep alarm --repository "$GITHUB_REPOSITORY" --check "$PLATFORM" --run "$RUN" "$@"; }
+          if [ -n "$unmeasured" ]; then alarm --reason "not built:$unmeasured"; else alarm --measured; fi
+          if [ -n "$red" ]; then alarm --red --reason "${red:0:50000}"; elif [ -z "$unmeasured" ]; then alarm --red --measured; fi
+          [ -z "$red$unmeasured" ]

@@ -169,14 +169,15 @@ jobs:
       # Only Linux follows every push (Coen, 27 December 2026, rule-codes/Issues#119): results of the other platforms
       # were old before their sweep ended. They are measured by name for a package at work, and whole once, right
       # before a release: start sweep-macos, sweep-windows, sweep-embedded, sweep-linux-release and
-      # sweep-linux-default by hand.
+      # sweep-linux-default by hand. platforms runs once a week, and starts the Embedded sweep for its own packages
+      # alone (rule-codes/.github#276).
       - name: Start each sweep
         env:
           GH_TOKEN: ${{ github.token }}
           MOVED: ${{ needs.read.outputs.names }}
         run: >-
           tool/rule codes sweep start --repository "${{ github.repository }}" --ref "${{ github.ref_name }}"
-          --workflows "sweep-linux census-requests"
+          --workflows "sweep-linux census-requests platforms"
           --moved "${MOVED:-[]}" --pins pins.resolved --server server-static
       # A check that a push leaves unmeasured until the next whole sweep, red at an older commit, is run again for the
       # pushed repositories alone (rule-codes/Issues#288).
