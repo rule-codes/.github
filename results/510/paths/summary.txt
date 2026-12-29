@@ -1,0 +1,64 @@
+build flyingfox 0
+{"name":"flyingfox","sha":"93fb3f1860c0e3191ea18ee3a7064b19ef6e8e90","platform":"macos","state":"green","detail":"it builds; its tests were not run","tests":null}
+build property 0
+{"name":"property","sha":"fbc0b8b83afc91e159ed62ba2024da8029ab7c97","platform":"macos","state":"green","detail":"it builds; its tests were not run","tests":null}
+build identified 1
+{"name":"identified","sha":"322d9ffeeba85c9f7c4984b39422ec7cc3c56597","platform":"macos","state":"notrun","detail":"the build failed without an error in a repository's files: error: The package product 'CollectionsBenchmark-product' requires minimum platform version 15.0 for the macOS platform, but this target supports 12.0","tests":null}
+fox: exit 1 after 4 s
+   1 ✘ Suite DirectoryHTTPHandlerTests failed after 0.023 seconds with 4 issues.
+   1 ✘ Test directoryHandler_returns304_whenIfModifiedSinceMatches() failed after 0.021 seconds with 1 issue.
+   1 ✘ Test directoryHandler_returns304_whenIfModifiedSinceMatches() recorded an issue at DirectoryHTTPHandlerTests.swift:104:32: Expectation failed: initial.headers[.lastModified]
+   1 ✘ Test directoryHandler_returns304_whenIfNoneMatchMatches() failed after 0.021 seconds with 1 issue.
+   1 ✘ Test directoryHandler_returns304_whenIfNoneMatchMatches() recorded an issue at DirectoryHTTPHandlerTests.swift:130:24: Expectation failed: initial.headers[.eTag]
+   1 ✘ Test directoryHandler_setsCacheHeaders_on200() failed after 0.022 seconds with 2 issues.
+   1 ✘ Test directoryHandler_setsCacheHeaders_on200() recorded an issue at DirectoryHTTPHandlerTests.swift:95:9: Expectation failed: response.headers[.lastModified]?.isEmpty == false
+   1 ✘ Test directoryHandler_setsCacheHeaders_on200() recorded an issue at DirectoryHTTPHandlerTests.swift:96:9: Expectation failed: response.headers[.eTag]?.isEmpty == false
+   1 ✘ Test run with 23 tests in 1 suite failed after 0.024 seconds with 4 issues.
+last:
+✘ Suite DirectoryHTTPHandlerTests failed after 0.023 seconds with 4 issues.
+✘ Test run with 23 tests in 1 suite failed after 0.024 seconds with 4 issues.
+Note: Some test targets reported failures:
+  - flyingfox (package) (Swift Testing)
+property-0: exit 1 after 4 s
+   1 ✘ Suite WarningTests failed after 0.007 seconds with 3 issues.
+   1 ✘ Test run with 3 tests in 1 suite failed after 0.007 seconds with 3 issues.
+   1 ✘ Test testErrorSupersedesWarning() failed after 0.004 seconds with 1 issue.
+   1 ✘ Test testErrorSupersedesWarning() recorded an issue at WarningTests.swift:62:9: Expectation failed: count.errors > 0
+   1 ✘ Test testWarningIssues() failed after 0.006 seconds with 2 issues.
+   1 ✘ Test testWarningIssues() recorded an issue at WarningTests.swift:24:9: Expectation failed: count.warnings > 0
+   1 ✘ Test testWarningIssues() recorded an issue at WarningTests.swift:34:9: Expectation failed: texts.contains(where: {
+last:
+✘ Suite WarningTests failed after 0.007 seconds with 3 issues.
+✘ Test run with 3 tests in 1 suite failed after 0.007 seconds with 3 issues.
+Note: Some test targets reported failures:
+  - property (package) (Swift Testing)
+property-6.3: exit 0 after 2 s
+   1 ✔ Test run with 3 tests in 1 suite passed after 0.003 seconds.
+last:
+✔ Test testWarningIssues() passed after 0.002 seconds.
+✔ Test testErrorSupersedesWarning() passed after 0.002 seconds.
+✔ Suite WarningTests passed after 0.002 seconds.
+✔ Test run with 3 tests in 1 suite passed after 0.003 seconds.
+comp-flyingfox/.build/out/Products/Debug/FlyingFox_FlyingFoxTests.bundle
+comp-flyingfox/.build/out/Products/Debug/flyingfox (package).xctest
+rule c07572395e38e313f53c6b91e07d5a68e850867b
+main's head: 686b047ab06e960d3e5cc46926368e5eef53aff1; this rule is not main's head
+release build rule-macos-arm64: c07572395e38e313f53c6b91e07d5a68e850867b; this rule is that build
+this rule does not follow main: it runs in CI (CI=true)
+comp-flyingfox/Package.swift:21:                .product(name: "flyingfox (sources)", package: "flyingfox"),
+comp-flyingfox/Package.swift:26:            name: "flyingfox (package)",
+comp-flyingfox/Package.swift:28:                .product(name: "flyingfox (tests)", package: "flyingfox"),
+comp-flyingfox/packages/flyingfox/Package.swift:197:        package.products.append(.library(name: "flyingfox (sources)", targets: sources))
+comp-flyingfox/packages/flyingfox/Package.swift:200:        package.products.append(.library(name: "flyingfox (tests)", targets: tests))
+named build 0
+[209 / 212] flyingfox-package-product
+[212 / 212] flyingfox-package-product
+Build complete! (58.09 sec)
+fox-named: exit 0 after 4 s
+   1 ✔ Test run with 23 tests in 1 suite passed after 0.030 seconds.
+last:
+✔ Test directoryHandler_Returns404WhenPathLeavesRoot() passed after 0.026 seconds.
+✔ Test directoryHandler_PlainInitialiser_ReturnsFile() passed after 0.027 seconds.
+✔ Suite DirectoryHTTPHandlerTests passed after 0.029 seconds.
+✔ Test run with 23 tests in 1 suite passed after 0.030 seconds.
+exit 0

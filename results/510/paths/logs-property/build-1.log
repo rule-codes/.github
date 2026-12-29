@@ -1,0 +1,83 @@
+$ swift build --build-tests -c debug
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 130]
+[Planning deferred tasks]
+[39 / 78]
+[40 / 79] PropertyBased
+[44 / 146]
+[48 / 146]
+[51 / 146]
+[53 / 146]
+[59 / 146]
+[61 / 146]
+[63 / 146]
+[64 / 146]
+[68 / 146]
+[69 / 146]
+[70 / 146]
+[73 / 146]
+[74 / 146]
+[76 / 146]
+[80 / 146]
+[81 / 146]
+[83 / 146]
+[86 / 146]
+[87 / 146]
+[91 / 146]
+[94 / 146]
+[97 / 146]
+[98 / 146]
+[99 / 146]
+[101 / 146]
+[103 / 146]
+[107 / 146] PropertyBased
+[108 / 146] PropertyBased
+[115 / 148]
+[117 / 150] Composed Sources
+[118 / 150] Composed Sources
+[124 / 150] PropertyBasedTests
+[125 / 156]
+[126 / 156]
+[129 / 156] PropertyBasedTests
+[130 / 156] PropertyBasedTests
+[131 / 156] PropertyBasedTests
+[138 / 156] PropertyBasedTests
+[141 / 156] PropertyBasedTests
+/Users/runner/work/_temp/w/comp-property/packages/property/Package.swift: PropertyBasedTests: ld: warning: object file (/Users/runner/work/_temp/w/comp-property/.build/out/Intermediates.noindex/PropertyBased.build/Debug/PropertyBasedTests-t.build/Objects-normal/arm64/ActorTests.o) was built for newer 'macOS' version (14.0) than being linked (12.0)
+/Users/runner/work/_temp/w/comp-property/packages/property/Package.swift: PropertyBasedTests: ld: warning: object file (/Users/runner/work/_temp/w/comp-property/.build/out/Intermediates.noindex/PropertyBased.build/Debug/PropertyBasedTests-t.build/Objects-normal/arm64/FixedSeedTests.o) was built for newer 'macOS' version (14.0) than being linked (12.0)
+/Users/runner/work/_temp/w/comp-property/packages/property/Package.swift: PropertyBasedTests: ld: warning: object file (/Users/runner/work/_temp/w/comp-property/.build/out/Intermediates.noindex/PropertyBased.build/Debug/PropertyBasedTests-t.build/Objects-normal/arm64/GenTests+Collection.o) was built for newer 'macOS' version (14.0) than being linked (12.0)
+/Users/runner/work/_temp/w/comp-property/packages/property/Package.swift: PropertyBasedTests: ld: warning: object file (/Users/runner/work/_temp/w/comp-property/.build/out/Intermediates.noindex/PropertyBased.build/Debug/PropertyBasedTests-t.build/Objects-normal/arm64/GenTests+Date.o) was built for newer 'macOS' version (14.0) than being linked (12.0)
+/Users/runner/work/_temp/w/comp-property/packages/property/Package.swift: PropertyBasedTests: ld: warning: object file (/Users/runner/work/_temp/w/comp-property/.build/out/Intermediates.noindex/PropertyBased.build/Debug/PropertyBasedTests-t.build/Objects-normal/arm64/GenTests+Frequency.o) was built for newer 'macOS' version (14.0) than being linked (12.0)
+/Users/runner/work/_temp/w/comp-property/packages/property/Package.swift: PropertyBasedTests: ld: warning: object file (/Users/runner/work/_temp/w/comp-property/.build/out/Intermediates.noindex/PropertyBased.build/Debug/PropertyBasedTests-t.build/Objects-normal/arm64/GenTests+SIMD.o) was built for newer 'macOS' version (14.0) than being linked (12.0)
+/Users/runner/work/_temp/w/comp-property/packages/property/Package.swift: PropertyBasedTests: ld: warning: object file (/Users/runner/work/_temp/w/comp-property/.build/out/Intermediates.noindex/PropertyBased.build/Debug/PropertyBasedTests-t.build/Objects-normal/arm64/GenTests+String.o) was built for newer 'macOS' version (14.0) than being linked (12.0)
+/Users/runner/work/_temp/w/comp-property/packages/property/Package.swift: PropertyBasedTests: ld: warning: object file (/Users/runner/work/_temp/w/comp-property/.build/out/Intermediates.noindex/PropertyBased.build/Debug/PropertyBasedTests-t.build/Objects-normal/arm64/GenTests.o) was built for newer 'macOS' version (14.0) than being linked (12.0)
+/Users/runner/work/_temp/w/comp-property/packages/property/Package.swift: PropertyBasedTests: ld: warning: object file (/Users/runner/work/_temp/w/comp-property/.build/out/Intermediates.noindex/PropertyBased.build/Debug/PropertyBasedTests-t.build/Objects-normal/arm64/IntegerAdditionTests.o) was built for newer 'macOS' version (14.0) than being linked (12.0)
+/Users/runner/work/_temp/w/comp-property/packages/property/Package.swift: PropertyBasedTests: ld: warning: object file (/Users/runner/work/_temp/w/comp-property/.build/out/Intermediates.noindex/PropertyBased.build/Debug/PropertyBasedTests-t.build/Objects-normal/arm64/MaximumAttemptsTraitTest.o) was built for newer 'macOS' version (14.0) than being linked (12.0)
+/Users/runner/work/_temp/w/comp-property/packages/property/Package.swift: PropertyBasedTests: ld: warning: object file (/Users/runner/work/_temp/w/comp-property/.build/out/Intermediates.noindex/PropertyBased.build/Debug/PropertyBasedTests-t.build/Objects-normal/arm64/PropertyCheckTests.o) was built for newer 'macOS' version (14.0) than being linked (12.0)
+/Users/runner/work/_temp/w/comp-property/packages/property/Package.swift: PropertyBasedTests: ld: warning: object file (/Users/runner/work/_temp/w/comp-property/.build/out/Intermediates.noindex/PropertyBased.build/Debug/PropertyBasedTests-t.build/Objects-normal/arm64/ShrinkTests+Array.o) was built for newer 'macOS' version (14.0) than being linked (12.0)
+/Users/runner/work/_temp/w/comp-property/packages/property/Package.swift: PropertyBasedTests: ld: warning: object file (/Users/runner/work/_temp/w/comp-property/.build/out/Intermediates.noindex/PropertyBased.build/Debug/PropertyBasedTests-t.build/Objects-normal/arm64/ShrinkTests+Bitset.o) was built for newer 'macOS' version (14.0) than being linked (12.0)
+/Users/runner/work/_temp/w/comp-property/packages/property/Package.swift: PropertyBasedTests: ld: warning: object file (/Users/runner/work/_temp/w/comp-property/.build/out/Intermediates.noindex/PropertyBased.build/Debug/PropertyBasedTests-t.build/Objects-normal/arm64/ShrinkTests+Date.o) was built for newer 'macOS' version (14.0) than being linked (12.0)
+/Users/runner/work/_temp/w/comp-property/packages/property/Package.swift: PropertyBasedTests: ld: warning: object file (/Users/runner/work/_temp/w/comp-property/.build/out/Intermediates.noindex/PropertyBased.build/Debug/PropertyBasedTests-t.build/Objects-normal/arm64/ShrinkTests+Dictionary.o) was built for newer 'macOS' version (14.0) than being linked (12.0)
+/Users/runner/work/_temp/w/comp-property/packages/property/Package.swift: PropertyBasedTests: ld: warning: object file (/Users/runner/work/_temp/w/comp-property/.build/out/Intermediates.noindex/PropertyBased.build/Debug/PropertyBasedTests-t.build/Objects-normal/arm64/ShrinkTests+Float.o) was built for newer 'macOS' version (14.0) than being linked (12.0)
+/Users/runner/work/_temp/w/comp-property/packages/property/Package.swift: PropertyBasedTests: ld: warning: object file (/Users/runner/work/_temp/w/comp-property/.build/out/Intermediates.noindex/PropertyBased.build/Debug/PropertyBasedTests-t.build/Objects-normal/arm64/ShrinkTests+Integer.o) was built for newer 'macOS' version (14.0) than being linked (12.0)
+/Users/runner/work/_temp/w/comp-property/packages/property/Package.swift: PropertyBasedTests: ld: warning: object file (/Users/runner/work/_temp/w/comp-property/.build/out/Intermediates.noindex/PropertyBased.build/Debug/PropertyBasedTests-t.build/Objects-normal/arm64/ShrinkTests+Tuple.o) was built for newer 'macOS' version (14.0) than being linked (12.0)
+/Users/runner/work/_temp/w/comp-property/packages/property/Package.swift: PropertyBasedTests: ld: warning: object file (/Users/runner/work/_temp/w/comp-property/.build/out/Intermediates.noindex/PropertyBased.build/Debug/PropertyBasedTests-t.build/Objects-normal/arm64/Utils.o) was built for newer 'macOS' version (14.0) than being linked (12.0)
+/Users/runner/work/_temp/w/comp-property/packages/property/Package.swift: PropertyBasedTests: ld: warning: object file (/Users/runner/work/_temp/w/comp-property/.build/out/Intermediates.noindex/PropertyBased.build/Debug/PropertyBasedTests-t.build/Objects-normal/arm64/WarningTests.o) was built for newer 'macOS' version (14.0) than being linked (12.0)
+/Users/runner/work/_temp/w/comp-property/packages/property/Package.swift: PropertyBasedTests: ld: warning: object file (/Users/runner/work/_temp/w/comp-property/.build/out/Intermediates.noindex/PropertyBased.build/Debug/PropertyBasedTests-t.build/Objects-normal/arm64/ZipTests.o) was built for newer 'macOS' version (14.0) than being linked (12.0)
+[146 / 157] property (package)-product
+[151 / 179]
+[154 / 179]
+[155 / 179]
+[157 / 179]
+[160 / 179]
+[162 / 179]
+[163 / 179]
+[164 / 179]
+[165 / 179]
+[168 / 179] property (package)-product
+[175 / 179] property (package)-product
+[177 / 179] property (package)-product
+Build complete! (32.46 sec)
+
+exited(code: 0)

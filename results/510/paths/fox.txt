@@ -1,0 +1,75 @@
+$ swift test --skip-build -c debug --test-product flyingfox (package) --filter DirectoryHTTPHandler --experimental-maximum-parallelization-width 4 --event-stream-version 0 --event-stream-output-path /Users/runner/work/_temp/w/fox.jsonl
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite DirectoryHTTPHandlerTests started.
+◇ Test directoryHandler_returns304_whenIfNoneMatchMatches() started.
+◇ Test directoryHandler_ReturnsFile() started.
+◇ Test fileURL_isNil_whenPathContainsParentSegment(path:) started.
+◇ Test serverPath_doesNotRequire_canBeEmpty() started.
+◇ Test directoryHandler_Returns404WhenPathLeavesRoot() started.
+◇ Test directoryHandler_returns200_whenIfNoneMatchDoesNotMatch() started.
+◇ Test fileURL_resolvesFileNames_containingDots() started.
+◇ Test fileURL_isRelative_toServerPath() started.
+◇ Test fileURL_isNil_whenPathContainsParentSegment_withoutServerPath() started.
+◇ Test directoryHandler_ReturnsSubDirectoryFile() started.
+◇ Test directoryHandler_returns200_whenIfModifiedSinceDoesNotMatch() started.
+◇ Test directoryHandler_streamsBody_fromFile() started.
+◇ Test directoryHandler_Returns404WhenRequestHasPathButFileDoesNotExist() started.
+◇ Test fileURL_resolvesFileName_startingWithCombiningScalar() started.
+◇ Test serverPath_doesNotRequier_leadingSlash() started.
+◇ Test fileURL_requiresPathComponentBoundary_notStringPrefix() started.
+◇ Test serverPath_IsNotRequired() started.
+◇ Test directoryHandler_PlainInitialiser_ReturnsFile() started.
+◇ Test directoryHandler_returns304_whenIfModifiedSinceMatches() started.
+◇ Test directoryHandler_setsCacheHeaders_on200() started.
+◇ Test serverPath_doesNotRequire_trailingSlash() started.
+◇ Test directoryHandler_Returns404WhenPathOnlySharesPrefixWithServerPath() started.
+◇ Test directoryHandler_Returns404WhenFileDoesNotExist() started.
+◇ Test case passing 1 argument path → "sub/../secret" to fileURL_isNil_whenPathContainsParentSegment(path:) started.
+◇ Test case passing 1 argument path → "sub/.." to fileURL_isNil_whenPathContainsParentSegment(path:) started.
+◇ Test case passing 1 argument path → "sub/../" to fileURL_isNil_whenPathContainsParentSegment(path:) started.
+◇ Test case passing 1 argument path → "sub/a/../../secret" to fileURL_isNil_whenPathContainsParentSegment(path:) started.
+◇ Test case passing 1 argument path → "sub/a/../b" to fileURL_isNil_whenPathContainsParentSegment(path:) started.
+◇ Test case passing 1 argument path → "sub/../́secret" to fileURL_isNil_whenPathContainsParentSegment(path:) started.
+◇ Test case passing 1 argument path → "sub/..\secret" to fileURL_isNil_whenPathContainsParentSegment(path:) started.
+✘ Test directoryHandler_returns304_whenIfNoneMatchMatches() recorded an issue at DirectoryHTTPHandlerTests.swift:130:24: Expectation failed: initial.headers[.eTag]
+↳ initial.headers[.eTag] → nil
+◇ Test case passing 1 argument path → "sub/a\..\..\secret" to fileURL_isNil_whenPathContainsParentSegment(path:) started.
+✘ Test directoryHandler_returns304_whenIfModifiedSinceMatches() recorded an issue at DirectoryHTTPHandlerTests.swift:104:32: Expectation failed: initial.headers[.lastModified]
+↳ initial.headers[.lastModified] → nil
+✔ Test serverPath_doesNotRequire_canBeEmpty() passed after 0.021 seconds.
+✔ Test directoryHandler_returns200_whenIfNoneMatchDoesNotMatch() passed after 0.021 seconds.
+✘ Test directoryHandler_returns304_whenIfNoneMatchMatches() failed after 0.021 seconds with 1 issue.
+✔ Test fileURL_isNil_whenPathContainsParentSegment(path:) with 8 test cases passed after 0.021 seconds.
+✘ Test directoryHandler_setsCacheHeaders_on200() recorded an issue at DirectoryHTTPHandlerTests.swift:95:9: Expectation failed: response.headers[.lastModified]?.isEmpty == false
+↳ response.headers[.lastModified]?.isEmpty == false → false
+↳   response.headers[.lastModified]?.isEmpty → nil
+↳     some → false
+✔ Test directoryHandler_ReturnsFile() passed after 0.021 seconds.
+✔ Test fileURL_resolvesFileNames_containingDots() passed after 0.021 seconds.
+✔ Test fileURL_isRelative_toServerPath() passed after 0.021 seconds.
+✔ Test fileURL_isNil_whenPathContainsParentSegment_withoutServerPath() passed after 0.021 seconds.
+✘ Test directoryHandler_setsCacheHeaders_on200() recorded an issue at DirectoryHTTPHandlerTests.swift:96:9: Expectation failed: response.headers[.eTag]?.isEmpty == false
+↳ response.headers[.eTag]?.isEmpty == false → false
+↳   response.headers[.eTag]?.isEmpty → nil
+↳     some → false
+✔ Test directoryHandler_streamsBody_fromFile() passed after 0.021 seconds.
+✔ Test directoryHandler_ReturnsSubDirectoryFile() passed after 0.021 seconds.
+✔ Test fileURL_resolvesFileName_startingWithCombiningScalar() passed after 0.021 seconds.
+✔ Test directoryHandler_returns200_whenIfModifiedSinceDoesNotMatch() passed after 0.021 seconds.
+✔ Test serverPath_doesNotRequier_leadingSlash() passed after 0.021 seconds.
+✔ Test fileURL_requiresPathComponentBoundary_notStringPrefix() passed after 0.021 seconds.
+✔ Test directoryHandler_Returns404WhenRequestHasPathButFileDoesNotExist() passed after 0.021 seconds.
+✔ Test serverPath_IsNotRequired() passed after 0.021 seconds.
+✔ Test serverPath_doesNotRequire_trailingSlash() passed after 0.021 seconds.
+✔ Test directoryHandler_PlainInitialiser_ReturnsFile() passed after 0.021 seconds.
+✔ Test directoryHandler_Returns404WhenPathOnlySharesPrefixWithServerPath() passed after 0.021 seconds.
+✘ Test directoryHandler_returns304_whenIfModifiedSinceMatches() failed after 0.021 seconds with 1 issue.
+✔ Test directoryHandler_Returns404WhenFileDoesNotExist() passed after 0.021 seconds.
+✔ Test directoryHandler_Returns404WhenPathLeavesRoot() passed after 0.022 seconds.
+✘ Test directoryHandler_setsCacheHeaders_on200() failed after 0.022 seconds with 2 issues.
+✘ Suite DirectoryHTTPHandlerTests failed after 0.023 seconds with 4 issues.
+✘ Test run with 23 tests in 1 suite failed after 0.024 seconds with 4 issues.
+Note: Some test targets reported failures:
+  - flyingfox (package) (Swift Testing)

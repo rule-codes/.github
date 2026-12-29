@@ -1,0 +1,13 @@
+$ swift test --skip-build -c debug --test-product property (package) --filter WarningTests --experimental-maximum-parallelization-width 4 --event-stream-version 6.3 --event-stream-output-path /Users/runner/work/_temp/w/property-6.3.jsonl
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite WarningTests started.
+◇ Test testFixedSeedUpgradesWarnings() started.
+◇ Test testErrorSupersedesWarning() started.
+◇ Test testWarningIssues() started.
+✔ Test testFixedSeedUpgradesWarnings() passed after 0.001 seconds.
+✔ Test testWarningIssues() passed after 0.002 seconds.
+✔ Test testErrorSupersedesWarning() passed after 0.002 seconds.
+✔ Suite WarningTests passed after 0.002 seconds.
+✔ Test run with 3 tests in 1 suite passed after 0.003 seconds.

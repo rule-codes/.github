@@ -1,0 +1,28 @@
+$ swift test --skip-build -c debug --test-product property (package) --filter WarningTests --experimental-maximum-parallelization-width 4 --event-stream-version 0 --event-stream-output-path /Users/runner/work/_temp/w/property-0.jsonl
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite WarningTests started.
+◇ Test testFixedSeedUpgradesWarnings() started.
+◇ Test testErrorSupersedesWarning() started.
+◇ Test testWarningIssues() started.
+✔ Test testFixedSeedUpgradesWarnings() passed after 0.003 seconds.
+✘ Test testWarningIssues() recorded an issue at WarningTests.swift:24:9: Expectation failed: count.warnings > 0
+↳ count.warnings > 0 → false
+↳   count.warnings → 0
+✘ Test testErrorSupersedesWarning() recorded an issue at WarningTests.swift:62:9: Expectation failed: count.errors > 0
+↳ count.errors > 0 → false
+↳   count.errors → 0
+✘ Test testErrorSupersedesWarning() failed after 0.004 seconds with 1 issue.
+✘ Test testWarningIssues() recorded an issue at WarningTests.swift:34:9: Expectation failed: texts.contains(where: {
+                $0.contains("Warning")
+            })
+↳ texts.contains(where: {
+                  $0.contains("Warning")
+              }) → false
+↳   texts → []
+✘ Test testWarningIssues() failed after 0.006 seconds with 2 issues.
+✘ Suite WarningTests failed after 0.007 seconds with 3 issues.
+✘ Test run with 3 tests in 1 suite failed after 0.007 seconds with 3 issues.
+Note: Some test targets reported failures:
+  - property (package) (Swift Testing)
