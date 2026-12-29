@@ -1,0 +1,19 @@
+===== SUMMARY (pkg rule-codes/tls@job-11474, exit 1) =====
+rule-codes/tls 0bd7c4c
+----- failed expectations -----
+----- error lines -----
+/Users/runner/work/_temp/w/src/tls/Tests/TLS Tests/TLS.Trust Reading Tests.swift:92:35: error: enum case 'entropyNotReady' is not available due to missing import of defining module 'Random' [#MemberImportVisibility]
+error: Build failed
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/tls/Tests/TLS\ Tests/TLS.Fixture.Tape.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/tls/Tests/TLS\ Tests/TLS.Fixture.Wildcard.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/tls/Tests/TLS\ Tests/TLS.Fixture.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/tls/Tests/TLS\ Tests/TLS.Handshake\ Refusal\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/tls/Tests/TLS\ Tests/TLS.Handshake\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/tls/Tests/TLS\ Tests/TLS.Reader\ Refusal\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/tls/Tests/TLS\ Tests/TLS.Signature\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/tls/Tests/TLS\ Tests/TLS.Suite\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/tls/Tests/TLS\ Tests/TLS.Trust\ Reading\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/tls/Tests/TLS\ Tests/TLS.Trust\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/tls/Tests/TLS\ Tests/TLS.Writer\ Tests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: fatalError
+macro expansion #expect:1:50: error: enum case 'entropyNotReady' is not available due to missing import of defining module 'Random' [#MemberImportVisibility]
