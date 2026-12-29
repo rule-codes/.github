@@ -1127,7 +1127,8 @@ jobs:
   # it (rule-codes/Issues#288). So no change of the generator makes the fleet red. A README that could not be pushed stays
   # red with the reason. The commit starts no CI run ([skip ci]): it changes README.md alone. This job runs no code of a
   # package: it holds the tokens that push to other repositories, which the workflow's own token cannot do. They are the
-  # harness's (harness.yml says what each one is). A probe and a run at a baseline write nothing.
+  # harness's (harness.yml says what each one is), and one for rule-forks; a README of an organization whose token is
+  # not set stays owed and turns nothing red. A probe and a run at a baseline write nothing.
   readmes:
     name: Generated READMEs
     needs: [heads, tool, reports]
@@ -1148,6 +1149,7 @@ jobs:
         if: inputs.at == '' && inputs.list == '' && (inputs.only == '' || inputs.again)
         env:
           PUSH_TOKEN_RULE_CODES: ${{ secrets.HARNESS_PUSH_TOKEN_RULE_CODES }}
+          PUSH_TOKEN_RULE_FORKS: ${{ secrets.HARNESS_PUSH_TOKEN_RULE_FORKS }}
           PUSH_TOKEN_RULE_INTERFACES: ${{ secrets.HARNESS_PUSH_TOKEN_RULE_INTERFACES }}
           PUSH_TOKEN_RULE_WORKS: ${{ secrets.HARNESS_PUSH_TOKEN_RULE_WORKS }}
         run: |
