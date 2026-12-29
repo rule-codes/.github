@@ -652,7 +652,7 @@ jobs:
       # of standard runners shows the limit). A sweep of the fleet on Linux takes up to 100 of them, for every job that
       # removed a declaration waits for its end; the other sweeps
       # are smaller, and the rest is for CI.
-      max-parallel: ${{ inputs.os != 'linux' && 4 || inputs.again && 8 || inputs.configuration == 'release' && 24 || 100 }}
+      max-parallel: ${{ inputs.os != 'linux' && 4 || inputs.again && 8 || inputs.configuration == 'release' && 24 || 50 }}
       matrix:
         part: ${{ fromJSON(needs.plan.outputs.parts) }}
     runs-on: ${{ inputs.os == 'linux' && 'ubuntu-latest' || 'xcode-27' }}
@@ -727,7 +727,7 @@ jobs:
         if: always()
         run: >-
           tool/rule codes sweep failures work/logs work/composed/logs
-          --whole "${{ inputs.only != '' && format('{0} test-chunk-', inputs.only) || '' }}"
+          --whole ""
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:

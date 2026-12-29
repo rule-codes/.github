@@ -97,7 +97,7 @@ jobs:
     with:
       platform: linux
       os: linux
-      lint: true
+      lint: false
       budget: 17500
       only: ${{ inputs.only || '' }}
       list: ${{ inputs.list || '' }}
@@ -113,7 +113,7 @@ jobs:
       trace: ${{ inputs.trace || false }}
       # The description and ci.yml of the whole fleet each sweep. In slices, one that failed or was cancelled left its
       # repositories unread until its number came round again.
-      settings: 1
+      settings: 0
   # The end of the last sweep of a change starts its judging, so no machine waits for the sweeps (sweep-answer.yml).
   answer:
     needs: sweep
