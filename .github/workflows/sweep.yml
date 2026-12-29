@@ -641,11 +641,18 @@ jobs:
       fail-fast: false
       # Hosted macOS gave no runner to a fifth part in three sweeps ("not acquired … after multiple attempts") while
       # four ran; a part held here waits for one of the four instead.
-      # GitHub runs 180 hosted jobs at once for us, macOS included, since the Enterprise plan of 28 December 2026 (its page
-      # of standard runners shows the limit). A sweep of the fleet on Linux takes up to 100 of them, for every job that
-      # removed a declaration waits for its end; the other sweeps
-      # are smaller, and the rest is for CI.
-      max-parallel: ${{ inputs.os != 'linux' && 4 || inputs.again && 8 || inputs.configuration == 'release' && 24 || 100 }}
+      # The shares of all sweeps (every max-parallel below and in sweep-daily.yml). GitHub runs 180 hosted jobs at
+      # once for us, macOS included, by its page of standard runners as read on 28 December 2026 (Enterprise plan); at
+      # least 119 were seen running at once on 29 December. It gives them in the order of asking, so shares that add up
+      # to more leave every short step of every sweep and the CI of a job waiting in the line.
+      #                          parts  lint  checks  reports  hidden  together
+      #   list sweep, each of 4    22     3     -        -       -       100 (jobs wait on their answers)
+      #   whole Linux sweep        20     4     -        -       -        24
+      #   whole release sweep       6     -     6        4       6        22
+      # That is 146: left are 34, about 15 for short steps (heads, parts, record) and the rest for CI. A run of named
+      # repositories or one started by again.yml takes 8 parts and counts against what is left, as do the platforms
+      # measured only before a release (macOS 4; sweep-daily.yml). Raise a share only by lowering another.
+      max-parallel: ${{ inputs.os != 'linux' && 4 || inputs.again && 8 || inputs.list != '' && (inputs.configuration == 'release' && 8 || 22) || inputs.only != '' && 8 || inputs.configuration == 'release' && 6 || 20 }}
       matrix:
         part: ${{ fromJSON(needs.plan.outputs.parts) }}
     runs-on: ${{ inputs.os == 'linux' && 'ubuntu-latest' || 'xcode-27' }}
@@ -851,7 +858,7 @@ jobs:
     strategy:
       fail-fast: false
       # See the parts. The record waits for every shard: two at a time took 70 minutes after the last part.
-      max-parallel: 16
+      max-parallel: ${{ inputs.list != '' && 3 || 4 }}
       matrix:
         shard: ${{ fromJSON(needs.heads.outputs.lint || '[]') }}
     runs-on: ubuntu-latest
@@ -912,7 +919,7 @@ jobs:
     strategy:
       fail-fast: false
       # See the parts.
-      max-parallel: ${{ inputs.again && 4 || 12 }}
+      max-parallel: ${{ inputs.again && 4 || 6 }}
       matrix:
         shard: ${{ fromJSON(needs.heads.outputs.checks || '[]') }}
     runs-on: ubuntu-latest
@@ -1001,7 +1008,7 @@ jobs:
     strategy:
       fail-fast: false
       # See the parts.
-      max-parallel: ${{ inputs.again && 4 || 10 }}
+      max-parallel: 4
       matrix:
         shard: ${{ fromJSON(needs.heads.outputs.checks || '[]') }}
     runs-on: ubuntu-latest
@@ -1225,7 +1232,7 @@ jobs:
     strategy:
       fail-fast: false
       # See the parts.
-      max-parallel: ${{ inputs.again && 3 || 8 }}
+      max-parallel: ${{ inputs.again && 3 || 6 }}
       matrix:
         shard: ${{ fromJSON(needs.heads.outputs.hidden || '[]') }}
     runs-on: ubuntu-latest
