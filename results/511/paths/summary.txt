@@ -1,0 +1,33 @@
+rule 3e55e2d5cf3df148a1b66af3e5a3e71cf8ec36f9
+main's head: 609108c553f2e8eb06c75102e5e16223ff9773fd; this rule is not main's head
+release build rule-macos-arm64: 3e55e2d5cf3df148a1b66af3e5a3e71cf8ec36f9; this rule is that build
+this rule does not follow main: it runs in CI (CI=true)
+build flyingfox 0
+{"name":"flyingfox","sha":"93fb3f1860c0e3191ea18ee3a7064b19ef6e8e90","platform":"macos","state":"green","detail":"it builds; its tests were not run","tests":null}
+build property 0
+{"name":"property","sha":"fbc0b8b83afc91e159ed62ba2024da8029ab7c97","platform":"macos","state":"green","detail":"it builds; its tests were not run","tests":null}
+build identified 1
+{"name":"identified","sha":"322d9ffeeba85c9f7c4984b39422ec7cc3c56597","platform":"macos","state":"notrun","detail":"the build failed without an error in a repository's files: error: The package product 'CollectionsBenchmark-product' requires minimum platform version 15.0 for the macOS platform, but this target supports 12.0","tests":null}
+fox: exit 0 after 6 s
+   1 ✔ Test run with 711 tests in 61 suites passed after 1.864 seconds.
+   1 ✔ Test run_DoesNotPreparePool_WhenPortIsInUse() passed after 1.048 seconds.
+   1 ✔ Test run_ReturnsBodyResult() passed after 0.904 seconds.
+   1 ✔ Test run_Throws_WhenAlreadyCancelled() passed after 0.905 seconds.
+   1 ✔ Test run_Throws_WhenConfigureListeningSocketThrows() passed after 1.449 seconds.
+   1 ✔ Test run_ThrowsBodyError() passed after 0.904 seconds.
+   1 ✔ Test run_ThrowsCancellationError_WhenCancelledWhileWaiting() passed after 0.218 seconds.
+last:
+✔ Test requests_larger_than_shared_buffer() passed after 1.469 seconds.
+✔ Test server_Returns500_WhenHandlerTimesout() passed after 1.815 seconds.
+✔ Suite HTTPServerTests passed after 1.860 seconds.
+✔ Test run with 711 tests in 61 suites passed after 1.864 seconds.
+property: exit 0 after 4 s
+   1 ✔ Test run with 108 tests in 20 suites passed after 0.178 seconds.
+last:
+✔ Test testGenerateLowercaseString() passed after 0.133 seconds.
+✔ Test testGenerateCharacters() passed after 0.145 seconds.
+✔ Suite GenStringTests passed after 0.175 seconds.
+✔ Test run with 108 tests in 20 suites passed after 0.178 seconds.
+comp-flyingfox/.build/out/Products/Debug/flyingfox-composed.xctest
+comp-flyingfox/.build/out/Products/Debug/FlyingFox_FlyingFoxTests.bundle
+exit 0

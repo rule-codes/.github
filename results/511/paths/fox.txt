@@ -1,0 +1,2186 @@
+$ swift test --skip-build -c debug --test-product flyingfox-composed --filter . --experimental-maximum-parallelization-width 4 --event-stream-version 6.3 --event-stream-output-path /Users/runner/work/_temp/w/fox.jsonl
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite SlotTableTests started.
+◇ Suite AsyncBufferedPrefixSequenceTests started.
+◇ Suite SocketErrorTests started.
+◇ Suite IdentifiableContinuationAsyncTests started.
+◇ Suite SocketTests started.
+◇ Suite AsyncSharedReplaySequenceTests started.
+◇ Suite LoggingTests started.
+◇ Suite SocketAddressTests started.
+◇ Suite MutexTests started.
+◇ Suite SocketPoolTests started.
+◇ Suite kQueueTests started.
+◇ Suite AsyncBufferedDataSequenceTests started.
+◇ Suite AsyncBufferedEmptySequenceTests started.
+◇ Suite AsyncSocketTests started.
+◇ Suite AsyncBufferingSequenceTests started.
+◇ Suite TaskTimeoutTests started.
+◇ Suite DisconnectedTests started.
+◇ Suite TaskImmediateTests started.
+◇ Suite AsyncHandoffTests started.
+◇ Suite PollTests started.
+◇ Suite ArrayOutputSpanTests started.
+◇ Suite HTTPStatusCodeTests started.
+◇ Suite LoggingOSLogTests started.
+◇ Suite WSFrameTests started.
+◇ Suite RedirectHTTPHandlerTests started.
+◇ Suite JSONValueTests started.
+◇ Suite HTTPMethodTests started.
+◇ Suite JSONPathTests started.
+◇ Suite HTTPDecoderScanHeadTests started.
+◇ Suite AsyncSequenceExtensionTests started.
+◇ Suite HTTPClientTests started.
+◇ Suite RoutedHTTPHandlerTests started.
+◇ Suite HTTPHandlerTests started.
+◇ Suite HTTPRequestTests started.
+◇ Suite HTTPDateTests started.
+◇ Suite HTTPBodySequenceTests started.
+◇ Suite HTTPRequestQueryItemTests started.
+◇ Suite WSFrameValidatorTests started.
+◇ Suite DirectoryHTTPHandlerTests started.
+◇ Suite HTTPRequestAddressTests started.
+◇ Suite HTTPRouteTests started.
+◇ Suite HTTPChunkedDecodedSequenceTests started.
+◇ Suite AsyncBufferedFileSequenceTests started.
+◇ Suite HTTPResponseTests started.
+◇ Suite JSONBodyPatternTests started.
+◇ Suite WSFrameEncoderTests started.
+◇ Suite HTTPEncoderTests started.
+◇ Suite URLSessionAsyncTests started.
+◇ Suite HTTPLoggingTests started.
+◇ Suite TaskCancellerTests started.
+◇ Suite WSHandlerTests started.
+◇ Suite WebSocketHTTPHandlerTests started.
+◇ Suite HTTPCacheControlTests started.
+◇ Suite HTTPDecoderTests started.
+◇ Suite HTTPRouteParameterValueTests started.
+◇ Suite HTTPConnectionTests started.
+◇ Suite HTTPHeadersTests started.
+◇ Suite WSFrameSequenceTests started.
+◇ Suite HTTPDecoderHeaderTests started.
+◇ Suite HTTPServerTests started.
+◇ Suite DeadlineTraitTests started.
+◇ Test take_ReturnsWaitersForEvents() started.
+◇ Test add_KeepsReaderAndWriter() started.
+◇ Test slot_KeepsEventsOfEachWaiter() started.
+◇ Test readyList_ResumesEveryWaiterOnce() started.
+◇ Test takeID_ReturnsOnlyThatWaiter() started.
+◇ Test markRemoved_TakesWaiters_AndMarksSocketUntilRemoved() started.
+◇ Test forgetRemoved_ForgetsEveryMark() started.
+◇ Test take_ReturnsWaiterForBothEvents_ForEither() started.
+◇ Test cancels_After_Created() started.
+◇ Test throwingCancels_Before_Created() started.
+◇ Test throwingResumesWithResult() started.
+◇ Test resumesWithValue() started.
+◇ Test throwingResumesWithError() started.
+◇ Test throwingResumesWithValue() started.
+◇ Test cancels_Before_Created() started.
+◇ Test throwingCancels_After_Created() started.
+◇ Test resumesWithVoid() started.
+◇ Test resumesWithResult() started.
+◇ Test socketError_errorDescription() started.
+◇ Test socketError_makeFailed() started.
+◇ Test next_terminates_after_count() started.
+◇ Test nextBuffer_terminates_when_base_terminates() started.
+◇ Test nextBuffer_terminates_after_count() started.
+◇ Test next_terminates_when_base_terminates() started.
+◇ Test socket_Sets_And_Gets_SendBufferSizeOption() started.
+◇ Test withPacketInfoControl_IP4_SetsSourceAddressInSpecDst() started.
+◇ Test withPacketInfoControl_IP4_SetsPktInfoLevelAndType() started.
+◇ Test socket_Sets_And_Gets_ReceiveBufferSize() started.
+◇ Test getSocketType_stream() started.
+◇ Test socketRead_ThrowsBlocked_WhenNoDataIsAvailable() started.
+◇ Test socketSetOption_ThrowsError_WhenInvalid() started.
+◇ Test socketGetFlags_ThrowsError_WhenInvalid() started.
+◇ Test socketListen_ThrowsError_WhenInvalid() started.
+◇ Test makes_datagram_ip6() started.
+◇ Test socketEvents() started.
+◇ Test socketType_rawValue() started.
+◇ Test socketWriteSpan_ThrowsDisconnected_WhenSocketIsClosed() started.
+◇ Test socketReads_DataThatIsSent() started.
+◇ Test socketWrite_Throws_WhenSocketIsNotConnected() started.
+◇ Test socketConnect_ToStorage() started.
+◇ Test socketEvents_Connection() started.
+◇ Test socketEvents_AreAnOptionSet() started.
+◇ Test socketReadIntoSpan_Throws_WhenSpanIsFull() started.
+◇ Test socketBind_ToStorage_ThrowsError_WhenInvalid() started.
+◇ Test socketListen_LeavesSocketOpen_WhenListenFails() started.
+◇ Test socketConnect_ThrowsError_WhenInvalid() started.
+◇ Test socketWriteSpan_Throws_WhenSocketIsNotConnected() started.
+◇ Test getSocketType_datagram() started.
+◇ Test socketReadsIntoSpan_AfterItsElements() started.
+◇ Test withPacketInfoControl_IP6_SetsPktInfoLevelAndType() started.
+◇ Test ntop_ThrowsError_WhenBufferIsTooSmall() started.
+◇ Test socketGetOption_ThrowsError_WhenInvalid() started.
+◇ Test socketSetFlags_ThrowsError_WhenInvalid() started.
+◇ Test socketWriteSpan_WritesBytes() started.
+◇ Test socket_Sets_And_Gets_TCPNoDelayOption() started.
+◇ Test socketWriteSpan_Throws_WhenSpanIsEmpty() started.
+◇ Test socketRead_ThrowsDisconnected_WhenPeerIsClosed() started.
+◇ Test socketType_init() started.
+◇ Test socketRemotePeer_ThrowsError_WhenInvalid() started.
+◇ Test socketWriteSpan_WritesPart_WhenBufferFills() started.
+◇ Test socket_sockname_ThrowsError_WhenInvalid() started.
+◇ Test makes_datagram_ip4() started.
+◇ Test socketBind_ToINET6_ThrowsError_WhenInvalid() started.
+◇ Test socketAccept_ThrowsError_WhenInvalid() started.
+◇ Test withPacketInfoControl_IP6_SetsSourceAddress() started.
+◇ Test socketBind_ToINET() started.
+◇ Test socketClose_ThrowsError_WhenInvalid() started.
+◇ Test socketConnect_RecognisesBlockedErrnos() started.
+◇ Test socket_Sets_And_Gets_Flags() started.
+◇ Test socket_Sets_And_Gets_BoolOption() started.
+◇ Test sequenceCanBeIteratorMultipleTimes() started.
+◇ Test socketWrite_ThrowsBlocked_WhenBufferIsFull() started.
+◇ Test sequenceCanBeIteratorMultipleTimesA() started.
+◇ Test maximumPathLengthForUnixDomainSocket() started.
+◇ Test unix_IsCorrectlyDecodedFromStorage() started.
+◇ Test canBeCancelled() started.
+◇ Test storage_ReportsFamilyAndLength_OfINET6() started.
+◇ Test sockaddrInToStorageConversion() started.
+◇ Test sockaddrIn6ToStorageConversion() started.
+◇ Test unixOverlongPath_TruncatesWithoutOverflow() started.
+◇ Test storage_ReportsFamilyAndLength_OfINET() started.
+◇ Test loopbackAddress_DecodesIP6() started.
+◇ Test memoryBoundsInMakeStorage() started.
+◇ Test address_DecodesIP6() started.
+◇ Test invalidIP4_ThrowsError() started.
+◇ Test sockaddrUnToStorageConversion() started.
+◇ Test INET6_ThrowsInvalidAddress_WhenFamilyIncorrect() started.
+◇ Test address_DecodesIP4() started.
+◇ Test IPX_ThrowsInvalidAddress() started.
+◇ Test invalidAddressFamily() started.
+◇ Test invalidIP6_ThrowsError() started.
+◇ Test unlinkUnix_Throws_WhenPathIsInvalid() started.
+◇ Test INET_IsCorrectlyDecodedFromStorage() started.
+◇ Test storage_ReportsFamilyAndLength_OfUnix() started.
+◇ Test INET6_IsCorrectlyDecodedFromStorage() started.
+◇ Test unixMaxLengthPath_IsCorrectlyDecodedFromStorage() started.
+◇ Test INET_ThrowsInvalidAddress_WhenFamilyIncorrect() started.
+◇ Test printLogger_output() started.
+◇ Test printLogger_SetsCategory() started.
+◇ Test pool_CanBeCancelled_WhileAWaitingTaskIsCancelled() started.
+◇ Test closedPeer_WakesReaderAndWriter() started.
+◇ Test cancellingPool_CancelsNewSockets() started.
+◇ Test pollPool_WakesSocket_SuspendedWhileIdle() started.
+◇ Test removeSocket_FailsLaterWaits_UntilSocketIsClosed() started.
+◇ Test socket_IsWoken_AfterAnEarlierWaitWasCancelled() started.
+◇ Test queueNotification_ResumesSocket() started.
+◇ Test queuePrepare() started.
+◇ Test pool_CanBeStoppedAndRestarted_Repeatedly() started.
+◇ Test readerAndWriter_WaitForTheSameSocket() started.
+◇ Test pollPool_CanBeCancelled_WhileIdle() started.
+◇ Test cancellingPollingPool_CancelsSuspendedSocket() started.
+◇ Test removeSocket_ResumesSuspendedSocket_WithDisconnected() started.
+◇ Test secondReader_ThrowsError_LeavingTheFirstSuspended() started.
+◇ Test closeSocket_ClosesSocket_ResumingItWithDisconnected() started.
+◇ Test removeSocket_WakesSuspendedSocket_BeforeItIsClosed() started.
+◇ Test removeSocket_ResumesReaderAndWriter() started.
+◇ Test pollPool_CanBeCancelled_AtAnyTime() started.
+◇ Test suspendedSockets_ThrowError_WhenCancelled() started.
+◇ Test reusedDescriptor_IsWoken_AfterTheSuspendedSocketIsReplacedAndCancelled() started.
+◇ Test kqueuePool() started.
+◇ Test socket_IsWoken_EachTimeItIsSuspended() started.
+◇ Test wait_ThrowsCancellationError_WhenAlreadyCancelled() started.
+◇ Test run_ThrowsCancellationError_WhenCancelledWhileWaiting() started.
+◇ Test queueRun_ThrowsError_WhenNotReady() started.
+◇ Test cancelledWait_IsRemoved() started.
+◇ Test queueNotificationError_ResumesSocket_WithError() started.
+◇ Test poll() started.
+◇ Test pollPool_RemovesEventsOfReaderAndWriter(when:) started.
+◇ Test withLock_ReturnsValue() started.
+◇ Test prepare_ForgetsRemovedSockets() started.
+◇ Test sequenceCanBeIteratorMultipleTimes() started.
+◇ Test withLock_ThrowsError() started.
+◇ Test removingOneEvent_KeepsTheOther() started.
+◇ Test sequenceBuffers() started.
+◇ Test queueReturnsEvents() started.
+◇ Test writeResult_CreatesNotification() started.
+◇ Test oneShotQueue_NotifiesOnce_UntilEventsAreAddedAgain() started.
+◇ Test readErrors_CreatesNotification() started.
+◇ Test queueThrowsError_Closes() started.
+◇ Test writeErrors_CreatesNotification() started.
+◇ Test errorsIgnored_WhenReadWithDataAvailable() started.
+◇ Test removingEventFromClosedSocket_ThrowsError_AndForgetsEvent() started.
+◇ Test queueThrowsError_Make() started.
+◇ Test queueCloses() started.
+◇ Test filterEvents() started.
+◇ Test stop_WakesNotificationsStartedAfterwards() started.
+◇ Test stop_WakesWaitingNotifications() started.
+◇ Test stop_LeavesDescriptorOpen_UntilClosed() started.
+◇ Test readResult_CreatesNotification() started.
+◇ Test addingEventToInvalidDescriptor_ThrowsError() started.
+◇ Test addingAndRemovingEvents() started.
+◇ Test queueReturnsReadAndWriteEvents() started.
+◇ Test invalidFilter_DoesNotCreateNotification() started.
+◇ Test queueThrowsErrorIfClosed() started.
+◇ Test completesImmediatley() started.
+◇ Test cancels_AfterWaiting() started.
+◇ Test cancels_Immediatley() started.
+◇ Test socket_doesNotChangeBytesAlreadyReturned() started.
+◇ Test emptyRead_isTriedAgain_beforeWaiting() started.
+◇ Test cancellation_isThrown_thenSourceIsReadAgain() started.
+◇ Test scanBuffer_isComplete_whenSourceEnds() started.
+◇ Test socket_waitsForBytes() started.
+◇ Test scanBuffer_throwsErrors() started.
+◇ Test sourceError_isThrown_thenSourceIsReadAgain() started.
+◇ Test nextBuffer_returnsWhatHasArrived_whenMoreIsSuggested() started.
+◇ Test socket_canBeReadAgain_afterCancellation() started.
+◇ Test emptyChunk_endsSequence() started.
+◇ Test nextBuffer_returnsBufferedElements_withoutReadingSource() started.
+◇ Test next_returnsBufferedElements_withoutReadingSource() started.
+◇ Test scanBuffer_refillsKeepingElements_untilResult() started.
+◇ Test scanBuffer_returnsResult_withoutReadingSource() started.
+◇ Test next_refillsFromSource() started.
+◇ Test iterators_shareBuffer() started.
+◇ Test concurrentRead_duringRefill_isFatal() started.
+◇ Test next_returnsNil_afterSourceEnds() started.
+◇ Test scanBuffer_returnsNil_whenSourceEndsWithoutResult() started.
+◇ Test emptyRead_waitsAtOnce_whenNoReadAgainIsAllowed() started.
+◇ Test socket_keepsBytes_whenScanNeedsMore() started.
+◇ Test socket_readsEveryByte_whenMoreThanBuffer() started.
+◇ Test emptyRead_isTriedAgainMoreOften_afterReadAgainFindsBytes() started.
+◇ Test socketWriteSpan_Throws_WhenSocketIsNotConnected() started.
+◇ Test scanBuffer_growsBuffer_whenItIsFull() started.
+◇ Test close_ResumesSuspendedRead_WithDisconnected() started.
+◇ Test messageSequence_sendsMessage_receivesMessage() started.
+◇ Test socketReadByte_Throws_WhenSocketIsNotOpen() started.
+➜ Test socket_Throws_WhenAlreadyClosed() skipped: "problematic test as file descriptor can be re-opened by another parallel test"
+◇ Test socketReadsChunk_WhenAvailable() started.
+◇ Test messageSequence_sendsData_receivesMessage() started.
+◇ Test datagramSocketReceivesChunk_WhenAvailable() started.
+◇ Test socketRead0Byte_ReturnsEmptyArray() started.
+◇ Test connected_ThrowsError_WhenConnectFails() started.
+◇ Test socketWrite_Throws_WhenSocketIsNotConnected() started.
+◇ Test messageSequence_sendsMessage_receivesTuple() started.
+◇ Test socketWrite_WaitsWhenBufferIsFull() started.
+➜ Test socketReadChunk_ThrowsDisconnected_WhenSocketIsClosed() skipped: "problematic test as file descriptor can be re-opened by another parallel test"
+➜ Test socketBytesReadChunk_Throws_WhenSocketIsClosed() skipped: "problematic test as file descriptor can be re-opened by another parallel test"
+◇ Test socketReadChunk_Throws_WhenSocketIsNotOpen() started.
+◇ Test receiveMessage_ParsesIPv6PacketInfo() started.
+◇ Test consume_ReturnsValue() started.
+◇ Test socketReadsByte_WhenAvailable() started.
+◇ Test withValue_KeepsValue_WhenBodyThrows() started.
+◇ Test withValue_MutatesValue() started.
+◇ Test socketWriteSpan_WritesBytes() started.
+◇ Test exchange_ReturnsPreviousValue() started.
+◇ Test socketWriteSpan_WritesNothing_WhenSpanIsEmpty() started.
+◇ Test socketSequence_Ends_WhenDisconnected() started.
+◇ Test sendMessage_WithPacketInfoIPv6_RoundTripsDatagram() started.
+◇ Test socketWriteSpan_ThrowsDisconnected_WhenSocketIsClosedWhileBlocked() started.
+➜ Test socketWrite_ThrowsDisconnected_WhenSocketIsClosed() skipped: "problematic test as file descriptor can be re-opened by another parallel test"
+➜ Test socketReadByte_ThrowsDisconnected_WhenSocketIsClosed() skipped: "problematic test as file descriptor can be re-opened by another parallel test"
+◇ Test sendMessage_WithPacketInfo_RoundTripsDatagram() started.
+◇ Test timeout_cancels() started.
+◇ Test socketBytesReadChunk_Throws_WhenSocketIsNotOpen() started.
+◇ Test timeoutCancels() started.
+◇ Test socketWriteSpan_WaitsWhenBufferIsFull() started.
+◇ Test deadline_ReturnsValue_WhenBodyCompletesAfterExpiring() started.
+◇ Test taskTimeoutZeroThrowsError() started.
+◇ Test taskTimeoutParentReturnsSuccess() started.
+◇ Test taskTimeoutParentThrowsError() started.
+◇ Test mainActor_ReturnsValue() started.
+◇ Test deadline_ThrowsBodyError() started.
+◇ Test actorThrowsError_WhenTimeoutExpires() started.
+◇ Test timeoutReturnsSuccess_WhenTimeoutDoesNotExpire() started.
+◇ Test taskTimeoutZeroReturnsSuccess() started.
+◇ Test actor_ReturnsValue() started.
+◇ Test taskTimeoutReturnsSuccess() started.
+◇ Test nonSendable_ReturnsValue() started.
+◇ Test mainActor_ReturnsValue_WhenBodyDoesNotSuspend() started.
+◇ Test mainActorThrowsError_WhenTimeoutExpires() started.
+◇ Test bodyIsCancelled_WhenCallerIsAlreadyCancelled() started.
+◇ Test sendable_ReturnsValue() started.
+◇ Test timeoutThrowsError_WhenTimeoutExpires() started.
+◇ Test send_ThrowsCancellationError_WhenSenderIsCancelled_WhileBufferHasSpace() started.
+◇ Test taskTimeoutThrowsError() started.
+◇ Test send_Suspends_UntilElementIsReceived() started.
+◇ Test send_ThrowsFinishedError_WhenFinished() started.
+◇ Test finish_DeliversBufferedElements_BeforeFinalElement() started.
+◇ Test send_Suspends_WhileBufferIsFull() started.
+◇ Test finish_DeliversError_ThenEnds() started.
+◇ Test send_DoesNotSuspend_WhileBufferHasSpace() started.
+◇ Test send_ThrowsCancellationError_WhenSenderIsCancelled() started.
+◇ Test next_ReturnsNil_WhenReceiverIsCancelled() started.
+◇ Test finish_EndsWaitingSenders() started.
+◇ Test finish_EndsReceiver() started.
+◇ Test finish_DeliversFinalElement_ThenEnds() started.
+◇ Test send_ThrowsCancellationError_WhenSenderIsCancelled_WhileBufferIsFull() started.
+◇ Test next_Suspends_UntilElementIsSent() started.
+◇ Test send_ThrowsCancellationError_WhenSenderIsCancelled_WhileReceiverWaits() started.
+◇ Test throwsError(allowsImmediate:) started.
+◇ Test returnsValue(allowsImmediate:) started.
+◇ Test inheritsCallersActor(allowsImmediate:) started.
+◇ Test fallback_DoesNotStart_UntilCallerSuspends() started.
+◇ Test append_offersRequestedCapacity(allowsInPlace:) started.
+◇ Test append_canAddNothing(allowsInPlace:) started.
+◇ Test append_addsElementsWritten(allowsInPlace:) started.
+◇ Test append_keepsElementsWritten_whenErrorIsThrown(allowsInPlace:) started.
+◇ Test readEntry_CreatesPollFD() started.
+◇ Test addingEventWhenNotOpen_ThrowsError() started.
+◇ Test writeResult_CreatesNotification() started.
+◇ Test connectionEntry_CreatesPollFD() started.
+◇ Test errorsIgnored_WhenReadWithDataAvailable() started.
+◇ Test getEventsWhenNotReady_ThrowsError() started.
+◇ Test writeHUP_CreatesNotification() started.
+◇ Test writeEntry_CreatesPollFD() started.
+◇ Test writeErrors_CreatesNotification() started.
+◇ Test readResult_CreatesNotification() started.
+◇ Test addingAndRemovingEvents() started.
+◇ Test unmatchedRevents_DoesNotCreateNotification() started.
+◇ Test interval() started.
+◇ Test getEvents_ReturnsEvents() started.
+◇ Test statusCodes5xx() started.
+◇ Test events_RoundTripThroughPollFD() started.
+◇ Test getEvents_ReturnsReadAndWriteEvents() started.
+◇ Test statusCodes1xx() started.
+◇ Test removingEventWhenNotOpen_ThrowsError() started.
+◇ Test statusCodes4xx() started.
+◇ Test statusCodes2xx() started.
+◇ Test info() started.
+◇ Test statusCodes3xx() started.
+◇ Test base_removes_serverPath() started.
+◇ Test location_is_not_replaced() started.
+◇ Test location_statuscode() started.
+◇ Test base_requiresPathComponentBoundary_notStringPrefix() started.
+◇ Test base_appends_request() started.
+◇ Test base_statuscode() started.
+◇ Test json_bool() started.
+◇ Test json_anyNone() started.
+◇ Test parses_JSON5() started.
+◇ Test json_int() started.
+◇ Test json_double() started.
+◇ Test json_optionalNone() started.
+◇ Test json_string() started.
+◇ Test json_nsnull() started.
+◇ Test stringValue() started.
+◇ Test json_optionalSome() started.
+◇ Test closeFrame() started.
+◇ Test json_invalid() started.
+◇ Test getValue() started.
+◇ Test parsesPath() started.
+◇ Test setValue() started.
+◇ Test booleanIsPreserved() started.
+◇ Test throwsError_For_InvalidPath() started.
+◇ Test collectStringsWithTrailingSeperatorA() started.
+◇ Test collectStringsWithTrailingSeperator() started.
+◇ Test collectStrings() started.
+◇ Test takeNextThrowsError_WhenSequenceEnds() started.
+◇ Test requestLineWithInvalidUTF8_Throws(line:) started.
+◇ Test handleMatchedRequest_skips() started.
+◇ Test invalidUTF8_Throws(bufferSize:) started.
+◇ Test routeParameters_AreOfReplacedRoute() started.
+◇ Test routeParameters_AreEmpty_WhenRouteHasNone() started.
+◇ Test routes_CanBeReplaced() started.
+◇ Test pathParameters() started.
+◇ Test parameterPackRoute() started.
+◇ Test handleMatchedRequest_matches() started.
+◇ Test scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test bodyPattern_IsEvaluated_OnlyWhenTheRestMatches() started.
+◇ Test client_sends_request() started.
+◇ Test routeParameters_AreOfInnermostRoute() started.
+◇ Test client_makes_request_on_callers_actor() started.
+◇ Test client_makes_request_with_local_address_IP6() started.
+◇ Test client_makes_request_with_local_address_IP4() started.
+◇ Test client_throws_error_from_makeRequest() started.
+◇ Test client_receives_headers_and_body_larger_than_read_buffer() started.
+◇ Test redirectHandler_ThrowsErrorWhenSuppliedLocationIsInvalid() started.
+◇ Test client_makes_request_with_local_address_UnixSocket() started.
+◇ Test proxyHandler_MakesRequestWithQuery() started.
+◇ Test fileHandler_init_namedInBundle() started.
+◇ Test proxyHandler_DoesNotForwardConnectionAndFramingHeaders() started.
+◇ Test fileHandler_ReturnsHeaders_WhenMethodIsHEAD() started.
+◇ Test fileHandler_Returns200WithData() started.
+◇ Test fileHandler_Returns206WhenPartialRangeRequested() started.
+◇ Test redirectHandler_Returns301WithSuppliedLocation() started.
+➜ Test proxyHandler_ReturnsResponse() skipped: "pie.dev appears to be down"
+◇ Test fileHandler_Returns416WhenRangeStartExceedsFileSize() started.
+◇ Test fileHandler_ReturnsSuppliedContentType() started.
+◇ Test routedHandler_CatchesUnhandledError() started.
+◇ Test proxyHandler_ReturnsResponseForHTTPURLResponse() started.
+◇ Test fileHandler_Returns404WhenPathDoesNotExist() started.
+◇ Test fileHandler_DetectsPartialRange() started.
+◇ Test fileHandler_Returns404WhenFileDoesNotExist() started.
+◇ Test fileHandler_DetectsCorrectContentType() started.
+◇ Test proxyHandler_ForwardsContentLength_WhenResponseHasNoBody(method:statusCode:) started.
+◇ Test proxyHandler_ThrowsErrorWhenBaseIsInvalid() started.
+◇ Test fileHandler_init_path() started.
+◇ Test fileHandler_ClampsRangeEndToFileSize() started.
+◇ Test unhandledHandler_ThrowsError() started.
+◇ Test proxyHandler_DoesNotFowardSomeHeaders() started.
+◇ Test proxyHandler_ThrowsErrorWhenResponseIsNotHTTPURLResponse() started.
+◇ Test connectionList_ContainsClose(value:expected:) started.
+◇ Test http11_closes_whenConnectionHeaderIsClose() started.
+◇ Test proxyHandler_MakesRequestWithHeaders() started.
+◇ Test http11_closes_whenCloseTokenAppearsAmongOthers() started.
+◇ Test pathIsCreated() started.
+◇ Test http10_keepsAlive_whenConnectionHeaderIsKeepAlive() started.
+◇ Test sequencePayload_ReturnsCount() started.
+◇ Test requestBodyData_CanBeChanged() started.
+◇ Test targetIsCreated() started.
+◇ Test connectionList_FoldsOnlyLetters() started.
+◇ Test dataPayload_ReturnsCount() started.
+◇ Test dataPayload_CanBeIteratedMultipleTimes() started.
+◇ Test http10_closesByDefault_whenConnectionHeaderAbsent() started.
+◇ Test sequencePayload_IsFlushed() started.
+◇ Test dataPayload_IsReturnedInOneIteration() started.
+◇ Test http10_closes_whenConnectionHeaderIsClose() started.
+◇ Test emptyPayload_ReturnNilBuffer() started.
+◇ Test emptyPayload_ReturnsEmptyData() started.
+◇ Test filePayloadCanReplay() started.
+◇ Test sequencePayload_CanBeIterated() started.
+◇ Test http11_keepsAlive_whenConnectionHeaderIsKeepAlive() started.
+◇ Test forAwaitOnActor_ReadsOnTheActor() started.
+◇ Test http11_keepsAliveByDefault_whenConnectionHeaderAbsent() started.
+◇ Test sequencePayload_CanBeReturned() started.
+◇ Test sequencePayloadA_IsFlushed() started.
+◇ Test http11_closes_whenConnectionHeaderIsCloseMixedCase() started.
+◇ Test stringFromDate_isIMFFixdate() started.
+◇ Test stringFromDate_zeroPadsDayOfMonth() started.
+◇ Test stringFromDate_matchesFormatter() started.
+◇ Test http11_keepsAlive_withMultiTokenConnectionHeader() started.
+◇ Test subscript_AddsItemIfDoesNotExist() started.
+◇ Test stringFromDate_roundTripsThroughIMFFixdateParser() started.
+◇ Test subscript_RemovesFirstItemWithName() started.
+◇ Test subscript_UpdatesFirstItemWithName() started.
+◇ Test subscript_ReturnsFirstItemWithName() started.
+◇ Test controlFrames_BetweenContinuations_AreHandled() started.
+◇ Test closeFrames_AreAccepted_WhenPayloadIsValid() started.
+◇ Test singleFrames() started.
+◇ Test closeFrames_ThrowError_WhenStatusCodeIsIncomplete() started.
+◇ Test controlFrames_throwError_whenPayloadExceeds125Bytes() started.
+◇ Test controlFrames_areAccepted_whenPayloadIsAtMost125Bytes() started.
+◇ Test closeFrames_ThrowError_WhenStatusCodeIsInvalid() started.
+◇ Test validation() started.
+◇ Test closeFrames_ThrowError_WhenReasonIsNotUTF8() started.
+◇ Test serverPath_IsNotRequired() started.
+◇ Test continuationFrames_AreAppended() started.
+◇ Test directoryHandler_Returns404WhenRequestHasPathButFileDoesNotExist() started.
+◇ Test serverPath_doesNotRequire_canBeEmpty() started.
+◇ Test controlFrames_ThrowError_WhenNotFin() started.
+◇ Test directoryHandler_returns200_whenIfNoneMatchDoesNotMatch() started.
+◇ Test fileURL_isNil_whenPathContainsParentSegment(path:) started.
+◇ Test directoryHandler_ReturnsFile() started.
+◇ Test fileURL_isRelative_toServerPath() started.
+◇ Test serverPath_doesNotRequire_trailingSlash() started.
+◇ Test fileURL_requiresPathComponentBoundary_notStringPrefix() started.
+◇ Test fileURL_isNil_whenPathContainsParentSegment_withoutServerPath() started.
+◇ Test fileURL_resolvesFileName_startingWithCombiningScalar() started.
+◇ Test fileURL_resolvesFileNames_containingDots() started.
+◇ Test serverPath_doesNotRequier_leadingSlash() started.
+◇ Test directoryHandler_setsCacheHeaders_on200() started.
+◇ Test directoryHandler_returns304_whenIfNoneMatchMatches() started.
+◇ Test directoryHandler_returns304_whenIfModifiedSinceMatches() started.
+◇ Test directoryHandler_returns200_whenIfModifiedSinceDoesNotMatch() started.
+◇ Test directoryHandler_Returns404WhenFileDoesNotExist() started.
+◇ Test directoryHandler_PlainInitialiser_ReturnsFile() started.
+◇ Test directoryHandler_ReturnsSubDirectoryFile() started.
+◇ Test directoryHandler_Returns404WhenPathOnlySharesPrefixWithServerPath() started.
+◇ Test directoryHandler_streamsBody_fromFile() started.
+◇ Test directoryHandler_Returns404WhenPathLeavesRoot() started.
+◇ Test decoder_DoesNotConsumeBeyondTerminator() started.
+◇ Test decoder_AcceptsUppercaseHexChunkSize() started.
+◇ Test decoder_RejectsChunkSizeExceedingIntMax() started.
+◇ Test decoder_HonorsSuggestedBufferCount() started.
+◇ Test percentEncodedQueryItems() started.
+◇ Test wildcardMethod_Matches() started.
+◇ Test header_MatchesRoute() started.
+◇ Test wildcard_MatchesPath() started.
+◇ Test multipleQueryItems_MatchesRoute() started.
+◇ Test multipleHeaders_MatchesRoute() started.
+◇ Test methodAndPathWithQuery() started.
+◇ Test routeParameterValuesA() started.
+◇ Test emptyWildcard_MatchesAllRoutes() started.
+◇ Test headerWildcard_MatchesRoute() started.
+◇ Test routeParameters() started.
+◇ Test queryItem_MatchesRoute() started.
+◇ Test description() started.
+◇ Test queryItemWildcard_MatchesRoute() started.
+◇ Test wildcardMethod_MatchesRoute() started.
+◇ Test wildcardPathWithQueryItem_MatchesRoute() started.
+◇ Test methods() started.
+◇ Test routeParameterValues() started.
+◇ Test pathParameters() started.
+◇ Test method_Matches() started.
+◇ Test localAddress_IP6() started.
+◇ Test remoteAddress_XForwardedFor() started.
+◇ Test remoteAddress_Unix() started.
+◇ Test percentEncodedPathComponents() started.
+◇ Test localAddress_IP4() started.
+◇ Test remoteAddress_IP4() started.
+◇ Test pathComponents() started.
+◇ Test remoteAddress_IP6() started.
+◇ Test localAddress_Unix() started.
+◇ Test readsEntireFile() started.
+◇ Test fileSize() started.
+◇ Test fileHandleRead() started.
+◇ Test readsPartialFile() started.
+◇ Test count() started.
+◇ Test unknownRouteParameter() started.
+◇ Test sequenceBodyData() started.
+◇ Test completeBodyData() started.
+◇ Test decodeClientFrame_ThrowsWhenUnmasked() started.
+◇ Test decodeFrame_ThrowsError_WhenPayloadExceedsMaxSize() started.
+◇ Test webSocketBodyData() started.
+◇ Test encodePayload() started.
+◇ Test decodePayload() started.
+◇ Test encodeFrame() started.
+◇ Test decodeFrame0() started.
+◇ Test decodeInvalidMask_ThrowsError() started.
+◇ Test decodeInvalidPayload_ThrowsError() started.
+◇ Test decodeClientFrame_ClearsMask() started.
+◇ Test encodeLength() started.
+◇ Test encodeFrame0() started.
+◇ Test decodeFrame_PreservesMask() started.
+◇ Test decodeFrame() started.
+◇ Test roundtripLength() started.
+◇ Test encodeFrame1() started.
+◇ Test decodeLength() started.
+◇ Test decodeInvalidLength_ThrowsError() started.
+◇ Test decodeMask() started.
+◇ Test decodeFrame_DecodesPayload_WhenAtMaxSize() started.
+◇ Test webSocketConnectionToVI() started.
+◇ Test route_MatchesJSONPath() started.
+◇ Test pattern_MatchesJSONPath() started.
+◇ Test encodesResponseHead_KeepingSuppliedContentLength() started.
+◇ Test responseHead_EndsWithEmptyLine() started.
+◇ Test encodesChunkedResponse() started.
+◇ Test headerLines_BeginWithStatusCode() started.
+◇ Test encodesResponseHead_WithoutPhrase() started.
+◇ Test encodesRequest() started.
+◇ Test encodesResponseHead_WithTransferEncoding_WhenBodyIsStreamed() started.
+◇ Test encodesResponseHead_AfterBytes_FollowedByBody() started.
+◇ Test encodesMultipleCookiesHeaders() started.
+◇ Test encodesResponseHead_CombiningRepeatedValues() started.
+◇ Test encodesResponseHead() started.
+◇ Test encodesResponseHead_SortingHeadersByName() started.
+◇ Test encodesResponseHead_WithoutHeaders() started.
+◇ Test headerLines_IncludeSuppliedHeaders() started.
+◇ Test headerLines_IncludesContentSize() started.
+◇ Test encodesResponseHead_WithoutValues() started.
+◇ Test session_CancelsRequest() started.
+◇ Test encodesResponseHead_RepeatingValuesThatCannotCombine() started.
+◇ Test encodesRequest_WithQuery() started.
+➜ Test session_MakesRequest() skipped: "pie.dev is down"
+◇ Test cancel_AfterRun_DoesNotCancelTheTask() started.
+◇ Test cancel_CancelsTheRunningTask() started.
+◇ Test run_ThrowsBodyError() started.
+◇ Test session_ReturnsError() started.
+◇ Test run_ReturnsBodyResult() started.
+◇ Test listeningLog_INET6Port() started.
+◇ Test listeningLog_INETPort() started.
+◇ Test run_Throws_WhenAlreadyCancelled() started.
+◇ Test listeningLog_UnixPath() started.
+◇ Test listeningLog_Invalid() started.
+◇ Test disabledLogger_DoesNotExecuteErrorClosure() started.
+◇ Test disabledLogger_DoesNotExecuteCriticalClosure() started.
+◇ Test listeningLog_INET6() started.
+◇ Test listeningLog_INET() started.
+◇ Test disabledLogger_DoesNotExecuteWarningClosure() started.
+◇ Test printLogger_DefaultCategory() started.
+◇ Test disabledLogger_DoesNotExecuteDebugClosure() started.
+◇ Test disabledLogger_DoesNotExecuteInfoClosure() started.
+◇ Test closeFrame_IsEchoed_AndDeliveredAsFinalMessage() started.
+◇ Test clientFrames_AreRead_OnlyAsMessagesAreReceived() started.
+◇ Test messagesOut_Ends_WhenCloseMessageIsSent() started.
+◇ Test emptyMessages_AreSentAsOneEmptyFrame() started.
+◇ Test messages_ThrowError_WhenAttemptedToBeConvertedToResponseFrames() started.
+◇ Test messages_AreSplitIntoMultipleFrames() started.
+◇ Test responseFramesEnds() started.
+◇ Test frames_CreateExpectedMessages() started.
+◇ Test messagesOut_ArePulled_OnlyAsFramesAreRead() started.
+◇ Test ping_IsAnswered_AfterMoreMessagesThanCapacity_WhenHandlerReleasesItsInput() started.
+◇ Test frames_CreatesCloseMessage() started.
+◇ Test frames_End_WhenClientEnds_WhileHandlerIgnoresCancellation() started.
+◇ Test responseFrames() started.
+◇ Test messages_CreateExpectedFrames() started.
+◇ Test messagesOut_YieldsFrames() started.
+◇ Test ping_IsAnswered_AfterMoreMessagesThanCapacity_WhenHandlerCancelsReadingItsInput() started.
+◇ Test close_IsEchoed_WhileHandlerIgnoresItsInput() started.
+◇ Test ping_IsAnswered_AfterManyMessages_WhenCapacityIsMax_AndHandlerKeepsItsInputUnread() started.
+◇ Test ping_IsAnswered_WhileHandlerIgnoresItsInput() started.
+◇ Test handlerVerifiesHeaders() started.
+◇ Test headerVerification() started.
+◇ Test handlerVerifiesRequestMethod() started.
+◇ Test webSocketKey_IsCreatedFromUUID() started.
+◇ Test responseIncludesExpectedHeaders() started.
+◇ Test invalidStatusLine_ThrowsError() started.
+◇ Test CUSTOMMethod_IsParsed() started.
+◇ Test body_IsParsed_WhenContentLength_IsProvided() started.
+◇ Test body_IsNotParsed_WhenContentLength_IsNotProvided() started.
+◇ Test removingDecodedDotSegments() started.
+◇ Test path_IsParsed() started.
+◇ Test invalidPathDecodes() started.
+◇ Test POSTMethod_IsParsed() started.
+◇ Test missingCRLFAfterChunkData_ThrowsError() started.
+◇ Test body_IsParsed_WhenTransferEncoding_IsChunked() started.
+◇ Test truncatedChunkSize_ThrowsError() started.
+◇ Test chunkExt_IsIgnored() started.
+◇ Test percentQueryStringDecodes() started.
+◇ Test bodySequence_CanNotReplay_WhenSizeIsGreaterThanMax() started.
+◇ Test responseBody_IsParsed_WhenContentLength_IsProvided() started.
+◇ Test naughtyPath_IsParsed() started.
+◇ Test standardizedPaths_AreUnchanged() started.
+◇ Test body_IsEmpty_WhenChunkedTerminatorOnly() started.
+◇ Test request_RemovesEncodedDotSegments_FromPath() started.
+◇ Test emptyQueryItem_Decodes() started.
+◇ Test truncatedChunkData_ThrowsError() started.
+◇ Test standardizedPath_RemovesEncodedDotSegments(path:expected:) started.
+◇ Test nonNumericContentLength_ThrowsError() started.
+◇ Test standardizedPath() started.
+◇ Test invalidChunkSize_ThrowsError() started.
+◇ Test chunkedBody_IgnoresTrailerHeaders() started.
+◇ Test percentEncodedPathDecodes() started.
+◇ Test contentLengthAndTransferEncoding_ThrowsError() started.
+◇ Test bodySequence_CanReplay_WhenSizeIsLessThanMax() started.
+◇ Test body_ThrowsError_WhenSequenceEnds() started.
+◇ Test GETMethod_IsParsed() started.
+◇ Test responseBody_IsNotParsed_WhenContentLength_IsNotProvided() started.
+◇ Test standardizedPath_IsDetected(path:) started.
+◇ Test responseInvalidStatusLine_ThrowsErrorM() started.
+◇ Test negativeContentLength_ThrowsError() started.
+◇ Test unstandardizedPath_IsDetected(path:) started.
+◇ Test headers_AreParsed() started.
+◇ Test unsupportedTransferEncoding_ThrowsError() started.
+◇ Test getETagValue_isStable_forSameFile() started.
+◇ Test getETagValue_differs_whenSizeDiffers() started.
+◇ Test getETagValue_collides_whenMtimeAndSizeMatchButContentsDiffer() started.
+◇ Test getETagValue_returnsNil_whenFileIsMissing() started.
+◇ Test getETagValue_isStrong_quoted_andHasNoWeakPrefix() started.
+◇ Test doubleConversion() started.
+◇ Test getETagValue_differs_whenMtimeDiffers() started.
+◇ Test floatConversion() started.
+◇ Test stringConversion() started.
+◇ Test boolConversion() started.
+◇ Test enumConversion() started.
+◇ Test intConversion() started.
+◇ Test float32Conversion() started.
+◇ Test uIntConversion() started.
+◇ Test connectionTunnel_ReceivesBytesSentWithTheRequest() started.
+◇ Test connectionDisconnects_WhenErrorIsReceived() started.
+◇ Test complete_LetsTheCurrentRequestFinish() started.
+◇ Test connection_ReceivesRequest() started.
+◇ Test webSocket_MaskedClientFrames_AreDeliveredToHandlerUnmasked() started.
+◇ Test webSocket_OversizedClientFrame_ClosesWithMessageTooBig() started.
+◇ Test connectionResponse_SendsSmallBodyWithHead_InOneWrite() started.
+◇ Test connectionResponse_IsSent() started.
+◇ Test connectionRequestsAreReceived_WhileConnectionIsKeptAlive() started.
+◇ Test webSocket_UnmaskedClientFrame_ClosesWithProtocolError() started.
+◇ Test connectionResponse_IncludesGeneratedDateHeader() started.
+◇ Test webSocket_ClientDisconnect_EndsConnectionWithoutError() started.
+◇ Test complete_EndsRequests_WhileWaitingForARequest() started.
+◇ Test connectionResponse_SendsStreamedBodyAfterHead() started.
+◇ Test connectionTunnel_SetsSocketOptions() started.
+◇ Test connectionResponse_SendsWholeBody(count:) started.
+◇ Test connectionHostName() started.
+◇ Test connectionResponses_DoNotIncludeBytesOfEarlierResponses() started.
+◇ Test values() started.
+◇ Test stringValue() started.
+◇ Test names_FoldOnlyLetters() started.
+◇ Test names_CompareIgnoringASCIICase() started.
+◇ Test lowercased_FoldsOnlyASCIILetters() started.
+◇ Test invalidUTF8InValue_Throws() started.
+◇ Test missingColon_Throws(line:) started.
+◇ Test invalidName_Throws(line:) started.
+◇ Test rawValue_IsKeptAsWritten() started.
+◇ Test bytes_TrimOptionalWhitespace(input:expected:) started.
+◇ Test bytes_ReadLines() started.
+◇ Test deleteInValue_Throws() started.
+◇ Test carriageReturnInValue_Throws(line:) started.
+◇ Test tokenCharacters() started.
+◇ Test controlCharacterInValue_Throws(byte:) started.
+◇ Test bytes_ReadPrefix() started.
+◇ Test bytes_RemoveLast() started.
+◇ Test bytes_EqualsIgnoringCase(token:expected:) started.
+◇ Test emptyName_Throws() started.
+◇ Test tabInsideValue_IsKept() started.
+◇ Test response_Throws_WhenHeaderIsInvalid() started.
+◇ Test unreservedCharacters() started.
+◇ Test whitespaceCharacters() started.
+◇ Test replacementCharacterInValue_IsRead() started.
+◇ Test whitespaceBeforeColon_Throws(line:) started.
+◇ Test statusLine_IsTrimmed() started.
+◇ Test bytes_MakeString() started.
+◇ Test nulInValue_Throws() started.
+◇ Test validHeader_IsRead(line:name:value:) started.
+◇ Test request_Throws_WhenHeaderIsInvalid(input:) started.
+◇ Test fieldValueControlCharacters() started.
+◇ Test bytes_TrimWhitespace() started.
+◇ Test protocolFrames_CloseStream_WithErrorsCloseCode() started.
+◇ Test bytes_ReadElements(input:expected:) started.
+◇ Test clientSequence_RejectsOversizedFrames() started.
+◇ Test protocolFrames_CallOnTermination_WhenReleasedBeforeTheEnd() started.
+◇ Test protocolFrames_CatchErrors_AndCloseStream() started.
+◇ Test protocolFrames_CallOnTermination_WhenReadToTheEnd() started.
+◇ Test clientSequence_DeliversMaskedFramesUnmasked() started.
+◇ Test sequenceDecodesFramesFromBytes() started.
+◇ Test clientSequence_RejectsUnmaskedFrames() started.
+◇ Test server_DisconnectsWaitingRequests_WhenStopped() started.
+◇ Test server_SetsTCPNoDelay_OnAcceptedConnections() started.
+◇ Test run_DoesNotPreparePool_WhenPortIsInUse() started.
+◇ Test connections_AreHandled_FallbackTaskGroup() started.
+◇ Test unhandledRequest_ResponseIncludesDateHeader() started.
+◇ Test handlerErrors_Return500() started.
+◇ Test keepAlive_IsAddedToResponses() started.
+◇ Test defaultLoggerFallback_IsPrintLogger() started.
+◇ Test waitUntilListing_ThrowsWhen_TaskIsCancelled() started.
+◇ Test requests_IncludeLocalAddress() started.
+◇ Test server_ReturnsWebSocketFramesToURLSession_16BitMessage() started.
+◇ Test tunnelHandlerReturns_ServerClosesConnection() started.
+◇ Test stop_LeavesListeningSocketOpen_WhileTheListenerIsUsingIt() started.
+◇ Test handlerError_ResponseIncludesDateHeader() started.
+◇ Test deadline_ThrowsTimeout_WhenTestTakesLonger() started.
+◇ Test deadline_ThrowsError_WhenTestThrows() started.
+◇ Test server_ClosesWebSocket_WhenFrameExceedsConfiguredMaxSize() started.
+◇ Test proxyHandler_ReturnsWholeBody_WhenUpstreamResponseIsCompressed() started.
+◇ Test deadline_Returns_WhenTestFinishesInTime() started.
+◇ Test throwsError_WhenSocketAlreadyListening() started.
+◇ Test server_StartsOnIP4Socket() started.
+◇ Test stop_ThrowsDisconnected_WhenCalledAsSoonAsListening() started.
+◇ Test waitUntilListing_ThrowsBindError_WhenRunHasAlreadyFailed() started.
+◇ Test server_ListeningAddress_IP6() started.
+◇ Test taskCanBeCancelled() started.
+◇ Test server_ReturnsWebSocketFramesToURLSession() started.
+◇ Test waitUntilListing_WaitsUntil_SocketIsListening() started.
+◇ Test taskCanBeCancelled_AsSoonAsListening() started.
+◇ Test throwsError_WhenAlreadyStarted() started.
+◇ Test waitUntilListing_ThrowsBindError_WhenPortIsInUse() started.
+◇ Test handlerTimeout_Returns500() started.
+◇ Test server_AllowsExistingConnectionsToDisconnect_WhenStopped() started.
+◇ Test server_StartsOnUnixSocket() started.
+◇ Test handlerTimeout_ResponseIncludesDateHeader() started.
+◇ Test requests_IncludeRemoteAddress() started.
+◇ Test stop_StopsAccepting_WhenConnectionsAreWaiting() started.
+◇ Test server_Returns500_WhenHandlerTimesout() started.
+◇ Test waitsUntilListening() started.
+◇ Test restarts_AfterStopped() started.
+◇ Test unmatchedRequests_Return404() started.
+◇ Test connections_AreHandled_DiscardingTaskGroup() started.
+◇ Test waitUntilListing_ThrowsWhen_TimeoutExpires() started.
+◇ Test taskCanBeCancelled_AfterServerIsStopped() started.
+◇ Test run_Throws_WhenConfigureListeningSocketThrows() started.
+◇ Test stop_ClosesListeningSocket() started.
+◇ Test requests_AreMatchedToHandlers_ViaRoute() started.
+◇ Test server_ConfiguresListeningSocket() started.
+◇ Test routes_To_ParamaterPackWithRequest() started.
+◇ Test server_ListeningAddress_Loopback() started.
+◇ Test stop_ReturnsBeforeTimeout_WhenTheListenerIsNotWaiting() started.
+◇ Test taskCanBeCancelled_WithoutLoggingAnError() started.
+◇ Test defaultLogger_IsOSLog() started.
+◇ Test requests_IncludeLocalAddress_UnixSocket() started.
+◇ Test requests_larger_than_shared_buffer() started.
+◇ Test stop_ReturnsBeforeTimeout_WhenServerIsIdle() started.
+◇ Test server_ReturnsWebSocketFrames() started.
+✔ Test add_KeepsReaderAndWriter() passed after 0.044 seconds.
+✔ Test take_ReturnsWaitersForEvents() passed after 0.044 seconds.
+✔ Test readyList_ResumesEveryWaiterOnce() passed after 0.044 seconds.
+✔ Test slot_KeepsEventsOfEachWaiter() passed after 0.045 seconds.
+✔ Test forgetRemoved_ForgetsEveryMark() passed after 0.044 seconds.
+✔ Test markRemoved_TakesWaiters_AndMarksSocketUntilRemoved() passed after 0.045 seconds.
+✔ Test takeID_ReturnsOnlyThatWaiter() passed after 0.045 seconds.
+✔ Test take_ReturnsWaiterForBothEvents_ForEither() passed after 0.045 seconds.
+✔ Test cancels_After_Created() passed after 0.045 seconds.
+✔ Test throwingResumesWithResult() passed after 0.045 seconds.
+✔ Suite SlotTableTests passed after 0.052 seconds.
+✔ Test resumesWithValue() passed after 0.045 seconds.
+✔ Test throwingResumesWithValue() passed after 0.045 seconds.
+✔ Test cancels_Before_Created() passed after 0.045 seconds.
+✔ Test throwingCancels_After_Created() passed after 0.045 seconds.
+✔ Test throwingCancels_Before_Created() passed after 0.045 seconds.
+✔ Test throwingResumesWithError() passed after 0.045 seconds.
+✔ Test resumesWithVoid() passed after 0.045 seconds.
+✔ Test socketError_errorDescription() passed after 0.045 seconds.
+✔ Test resumesWithResult() passed after 0.045 seconds.
+✔ Test nextBuffer_terminates_when_base_terminates() passed after 0.045 seconds.
+✔ Test nextBuffer_terminates_after_count() passed after 0.045 seconds.
+✔ Test socketError_makeFailed() passed after 0.046 seconds.
+✔ Test next_terminates_after_count() passed after 0.046 seconds.
+✔ Test next_terminates_when_base_terminates() passed after 0.046 seconds.
+✔ Suite IdentifiableContinuationAsyncTests passed after 0.054 seconds.
+✔ Test withPacketInfoControl_IP4_SetsPktInfoLevelAndType() passed after 0.046 seconds.
+✔ Test socket_Sets_And_Gets_SendBufferSizeOption() passed after 0.047 seconds.
+✔ Test socket_Sets_And_Gets_ReceiveBufferSize() passed after 0.047 seconds.
+✔ Suite SocketErrorTests passed after 0.055 seconds.
+✔ Test withPacketInfoControl_IP4_SetsSourceAddressInSpecDst() passed after 0.047 seconds.
+✔ Test getSocketType_stream() passed after 0.048 seconds.
+✔ Test socketRead_ThrowsBlocked_WhenNoDataIsAvailable() passed after 0.048 seconds.
+✔ Test socketListen_ThrowsError_WhenInvalid() passed after 0.048 seconds.
+✔ Suite AsyncBufferedPrefixSequenceTests passed after 0.056 seconds.
+✔ Test socketSetOption_ThrowsError_WhenInvalid() passed after 0.048 seconds.
+✔ Test socketGetFlags_ThrowsError_WhenInvalid() passed after 0.048 seconds.
+✔ Test makes_datagram_ip6() passed after 0.048 seconds.
+✔ Test socketType_rawValue() passed after 0.048 seconds.
+✔ Test socketEvents() passed after 0.048 seconds.
+✔ Test socketReads_DataThatIsSent() passed after 0.048 seconds.
+✔ Test socketWrite_Throws_WhenSocketIsNotConnected() passed after 0.048 seconds.
+✔ Test socketConnect_ToStorage() passed after 0.048 seconds.
+✔ Test socketEvents_Connection() passed after 0.049 seconds.
+✔ Test socketReadIntoSpan_Throws_WhenSpanIsFull() passed after 0.048 seconds.
+✔ Test socketBind_ToStorage_ThrowsError_WhenInvalid() passed after 0.048 seconds.
+✔ Test socketWriteSpan_ThrowsDisconnected_WhenSocketIsClosed() passed after 0.049 seconds.
+✔ Test socketEvents_AreAnOptionSet() passed after 0.049 seconds.
+✔ Test getSocketType_datagram() passed after 0.048 seconds.
+✔ Test socketListen_LeavesSocketOpen_WhenListenFails() passed after 0.049 seconds.
+✔ Test socketConnect_ThrowsError_WhenInvalid() passed after 0.049 seconds.
+✔ Test socketWriteSpan_Throws_WhenSocketIsNotConnected() passed after 0.049 seconds.
+✔ Test withPacketInfoControl_IP6_SetsPktInfoLevelAndType() passed after 0.049 seconds.
+✔ Test ntop_ThrowsError_WhenBufferIsTooSmall() passed after 0.049 seconds.
+✔ Test socketGetOption_ThrowsError_WhenInvalid() passed after 0.049 seconds.
+✔ Test socketReadsIntoSpan_AfterItsElements() passed after 0.049 seconds.
+✔ Test socketSetFlags_ThrowsError_WhenInvalid() passed after 0.049 seconds.
+✔ Test socketWriteSpan_WritesBytes() passed after 0.049 seconds.
+✔ Test socketRead_ThrowsDisconnected_WhenPeerIsClosed() passed after 0.049 seconds.
+✔ Test socketWriteSpan_Throws_WhenSpanIsEmpty() passed after 0.049 seconds.
+✔ Test socket_Sets_And_Gets_TCPNoDelayOption() passed after 0.049 seconds.
+✔ Test socketType_init() passed after 0.049 seconds.
+✔ Test socketRemotePeer_ThrowsError_WhenInvalid() passed after 0.049 seconds.
+✔ Test makes_datagram_ip4() passed after 0.049 seconds.
+✔ Test socket_sockname_ThrowsError_WhenInvalid() passed after 0.049 seconds.
+✔ Test socketAccept_ThrowsError_WhenInvalid() passed after 0.049 seconds.
+✔ Test socketBind_ToINET6_ThrowsError_WhenInvalid() passed after 0.049 seconds.
+✔ Test withPacketInfoControl_IP6_SetsSourceAddress() passed after 0.049 seconds.
+✔ Test socketBind_ToINET() passed after 0.049 seconds.
+✔ Test socket_Sets_And_Gets_Flags() passed after 0.049 seconds.
+✔ Test socketClose_ThrowsError_WhenInvalid() passed after 0.049 seconds.
+✔ Test socketConnect_RecognisesBlockedErrnos() passed after 0.049 seconds.
+✔ Test socket_Sets_And_Gets_BoolOption() passed after 0.049 seconds.
+✔ Test unix_IsCorrectlyDecodedFromStorage() passed after 0.049 seconds.
+✔ Test socketWrite_ThrowsBlocked_WhenBufferIsFull() passed after 0.049 seconds.
+✔ Test sequenceCanBeIteratorMultipleTimesA() passed after 0.050 seconds.
+✔ Test maximumPathLengthForUnixDomainSocket() passed after 0.050 seconds.
+✔ Test sequenceCanBeIteratorMultipleTimes() passed after 0.050 seconds.
+✔ Test sockaddrInToStorageConversion() passed after 0.050 seconds.
+✔ Test socketWriteSpan_WritesPart_WhenBufferFills() passed after 0.051 seconds.
+✔ Test storage_ReportsFamilyAndLength_OfINET6() passed after 0.050 seconds.
+✔ Test unixOverlongPath_TruncatesWithoutOverflow() passed after 0.050 seconds.
+✔ Test loopbackAddress_DecodesIP6() passed after 0.050 seconds.
+✔ Test sockaddrIn6ToStorageConversion() passed after 0.050 seconds.
+✔ Test memoryBoundsInMakeStorage() passed after 0.050 seconds.
+✔ Test storage_ReportsFamilyAndLength_OfINET() passed after 0.050 seconds.
+✔ Test address_DecodesIP6() passed after 0.050 seconds.
+✔ Test sockaddrUnToStorageConversion() passed after 0.050 seconds.
+✔ Suite SocketTests passed after 0.061 seconds.
+✔ Test address_DecodesIP4() passed after 0.050 seconds.
+✔ Test IPX_ThrowsInvalidAddress() passed after 0.050 seconds.
+✔ Test invalidIP4_ThrowsError() passed after 0.050 seconds.
+✔ Test INET6_ThrowsInvalidAddress_WhenFamilyIncorrect() passed after 0.050 seconds.
+✔ Test invalidAddressFamily() passed after 0.050 seconds.
+✔ Test invalidIP6_ThrowsError() passed after 0.050 seconds.
+✔ Test INET_IsCorrectlyDecodedFromStorage() passed after 0.050 seconds.
+✔ Test unlinkUnix_Throws_WhenPathIsInvalid() passed after 0.050 seconds.
+✔ Test storage_ReportsFamilyAndLength_OfUnix() passed after 0.050 seconds.
+[Fox] debug: alpha
+[Fox] info: bravo
+[Fox] warning: charlie
+[Fox] error: delta
+[Fox] critical: echo
+✔ Test INET6_IsCorrectlyDecodedFromStorage() passed after 0.050 seconds.
+✔ Test INET_ThrowsInvalidAddress_WhenFamilyIncorrect() passed after 0.050 seconds.
+✔ Test printLogger_output() passed after 0.050 seconds.
+✔ Test unixMaxLengthPath_IsCorrectlyDecodedFromStorage() passed after 0.050 seconds.
+✔ Test printLogger_SetsCategory() passed after 0.050 seconds.
+✔ Suite SocketAddressTests passed after 0.063 seconds.
+✔ Suite LoggingTests passed after 0.063 seconds.
+✔ Test canBeCancelled() passed after 0.100 seconds.
+✔ Suite AsyncSharedReplaySequenceTests passed after 0.111 seconds.
+disconnected
+disconnected
+✔ Test closedPeer_WakesReaderAndWriter() passed after 0.111 seconds.
+✔ Test socket_IsWoken_AfterAnEarlierWaitWasCancelled() passed after 0.132 seconds.
+✔ Test removeSocket_FailsLaterWaits_UntilSocketIsClosed() passed after 0.140 seconds.
+✔ Test queuePrepare() passed after 0.140 seconds.
+✔ Test queueNotification_ResumesSocket() passed after 0.147 seconds.
+CancellationError()
+✔ Test cancellingPool_CancelsNewSockets() passed after 0.151 seconds.
+✔ Test pool_CanBeStoppedAndRestarted_Repeatedly() passed after 0.156 seconds.
+✔ Test readerAndWriter_WaitForTheSameSocket() passed after 0.161 seconds.
+✔ Test removeSocket_ResumesSuspendedSocket_WithDisconnected() passed after 0.166 seconds.
+✔ Test pollPool_WakesSocket_SuspendedWhileIdle() passed after 0.166 seconds.
+✔ Test secondReader_ThrowsError_LeavingTheFirstSuspended() passed after 0.171 seconds.
+✔ Test closeSocket_ClosesSocket_ResumingItWithDisconnected() passed after 0.176 seconds.
+✔ Test pollPool_CanBeCancelled_WhileIdle() passed after 0.182 seconds.
+✔ Test removeSocket_ResumesReaderAndWriter() passed after 0.182 seconds.
+disconnected
+✔ Test removeSocket_WakesSuspendedSocket_BeforeItIsClosed() passed after 0.184 seconds.
+✔ Test reusedDescriptor_IsWoken_AfterTheSuspendedSocketIsReplacedAndCancelled() passed after 0.189 seconds.
+✔ Test suspendedSockets_ThrowError_WhenCancelled() passed after 0.189 seconds.
+✔ Test kqueuePool() passed after 0.189 seconds.
+✔ Test socket_IsWoken_EachTimeItIsSuspended() passed after 0.215 seconds.
+✔ Test wait_ThrowsCancellationError_WhenAlreadyCancelled() passed after 0.215 seconds.
+✔ Test run_ThrowsCancellationError_WhenCancelledWhileWaiting() passed after 0.218 seconds.
+✔ Test queueRun_ThrowsError_WhenNotReady() passed after 0.218 seconds.
+✔ Test cancelledWait_IsRemoved() passed after 0.223 seconds.
+✔ Test poll() passed after 0.223 seconds.
+✔ Test queueNotificationError_ResumesSocket_WithError() passed after 0.225 seconds.
+◇ Test case passing 1 argument exit → .notified to pollPool_RemovesEventsOfReaderAndWriter(when:) started.
+◇ Test case passing 1 argument exit → .cancelled to pollPool_RemovesEventsOfReaderAndWriter(when:) started.
+◇ Test case passing 1 argument exit → .removed to pollPool_RemovesEventsOfReaderAndWriter(when:) started.
+◇ Test case passing 1 argument exit → .closed to pollPool_RemovesEventsOfReaderAndWriter(when:) started.
+✔ Test withLock_ReturnsValue() passed after 0.243 seconds.
+✔ Test pollPool_RemovesEventsOfReaderAndWriter(when:) with 4 test cases passed after 0.243 seconds.
+✔ Test prepare_ForgetsRemovedSockets() passed after 0.248 seconds.
+✔ Test sequenceCanBeIteratorMultipleTimes() passed after 0.248 seconds.
+✔ Test sequenceBuffers() passed after 0.248 seconds.
+✔ Test withLock_ThrowsError() passed after 0.248 seconds.
+✔ Suite AsyncBufferedDataSequenceTests passed after 0.262 seconds.
+✔ Suite MutexTests passed after 0.263 seconds.
+✔ Test queueReturnsEvents() passed after 0.249 seconds.
+✔ Test removingOneEvent_KeepsTheOther() passed after 0.249 seconds.
+✔ Test writeResult_CreatesNotification() passed after 0.249 seconds.
+✔ Test oneShotQueue_NotifiesOnce_UntilEventsAreAddedAgain() passed after 0.249 seconds.
+✔ Test writeErrors_CreatesNotification() passed after 0.249 seconds.
+✔ Test queueThrowsError_Closes() passed after 0.249 seconds.
+✔ Test readErrors_CreatesNotification() passed after 0.249 seconds.
+✔ Test errorsIgnored_WhenReadWithDataAvailable() passed after 0.249 seconds.
+✔ Test queueThrowsError_Make() passed after 0.249 seconds.
+✔ Test queueCloses() passed after 0.249 seconds.
+✔ Test removingEventFromClosedSocket_ThrowsError_AndForgetsEvent() passed after 0.250 seconds.
+✔ Test filterEvents() passed after 0.249 seconds.
+✔ Test stop_WakesWaitingNotifications() passed after 0.353 seconds.
+✔ Test readResult_CreatesNotification() passed after 0.353 seconds.
+✔ Test stop_WakesNotificationsStartedAfterwards() passed after 0.353 seconds.
+✔ Test addingAndRemovingEvents() passed after 0.353 seconds.
+✔ Test addingEventToInvalidDescriptor_ThrowsError() passed after 0.353 seconds.
+✔ Test stop_LeavesDescriptorOpen_UntilClosed() passed after 0.354 seconds.
+✔ Test queueReturnsReadAndWriteEvents() passed after 0.353 seconds.
+✔ Test queueThrowsErrorIfClosed() passed after 0.353 seconds.
+✔ Test invalidFilter_DoesNotCreateNotification() passed after 0.354 seconds.
+✔ Suite kQueueTests passed after 0.369 seconds.
+✔ Test completesImmediatley() passed after 0.354 seconds.
+✔ Test socket_doesNotChangeBytesAlreadyReturned() passed after 0.354 seconds.
+✔ Test cancels_Immediatley() passed after 0.354 seconds.
+CancellationError()
+✔ Test cancellingPollingPool_CancelsSuspendedSocket() passed after 0.369 seconds.
+✔ Test socket_waitsForBytes() passed after 0.369 seconds.
+✔ Test emptyRead_isTriedAgain_beforeWaiting() passed after 0.369 seconds.
+✔ Test cancellation_isThrown_thenSourceIsReadAgain() passed after 0.369 seconds.
+✔ Test scanBuffer_isComplete_whenSourceEnds() passed after 0.369 seconds.
+✔ Test scanBuffer_throwsErrors() passed after 0.369 seconds.
+✔ Test sourceError_isThrown_thenSourceIsReadAgain() passed after 0.370 seconds.
+✔ Test socket_canBeReadAgain_afterCancellation() passed after 0.373 seconds.
+✔ Test nextBuffer_returnsWhatHasArrived_whenMoreIsSuggested() passed after 0.373 seconds.
+✔ Test emptyChunk_endsSequence() passed after 0.373 seconds.
+✔ Test next_returnsBufferedElements_withoutReadingSource() passed after 0.373 seconds.
+✔ Test nextBuffer_returnsBufferedElements_withoutReadingSource() passed after 0.373 seconds.
+✔ Test scanBuffer_returnsResult_withoutReadingSource() passed after 0.373 seconds.
+✔ Test scanBuffer_refillsKeepingElements_untilResult() passed after 0.373 seconds.
+✔ Test iterators_shareBuffer() passed after 0.373 seconds.
+✔ Test next_returnsNil_afterSourceEnds() passed after 0.373 seconds.
+✔ Test cancels_AfterWaiting() passed after 0.406 seconds.
+✔ Test scanBuffer_returnsNil_whenSourceEndsWithoutResult() passed after 0.405 seconds.
+✔ Test next_refillsFromSource() passed after 0.405 seconds.
+✔ Suite AsyncBufferedEmptySequenceTests passed after 0.422 seconds.
+✔ Test socket_keepsBytes_whenScanNeedsMore() passed after 0.408 seconds.
+✔ Test emptyRead_waitsAtOnce_whenNoReadAgainIsAllowed() passed after 0.408 seconds.
+✔ Test emptyRead_isTriedAgainMoreOften_afterReadAgainFindsBytes() passed after 0.408 seconds.
+✔ Test socket_readsEveryByte_whenMoreThanBuffer() passed after 0.413 seconds.
+✔ Test socketWriteSpan_Throws_WhenSocketIsNotConnected() passed after 0.414 seconds.
+✔ Test scanBuffer_growsBuffer_whenItIsFull() passed after 0.418 seconds.
+✔ Test messageSequence_sendsMessage_receivesMessage() passed after 0.418 seconds.
+✔ Test close_ResumesSuspendedRead_WithDisconnected() passed after 0.420 seconds.
+✔ Test socketReadByte_Throws_WhenSocketIsNotOpen() passed after 0.421 seconds.
+✔ Test socketReadsChunk_WhenAvailable() passed after 0.421 seconds.
+✔ Test datagramSocketReceivesChunk_WhenAvailable() passed after 0.422 seconds.
+✔ Test messageSequence_sendsData_receivesMessage() passed after 0.423 seconds.
+✔ Test socketRead0Byte_ReturnsEmptyArray() passed after 0.423 seconds.
+✔ Test connected_ThrowsError_WhenConnectFails() passed after 0.423 seconds.
+✔ Test messageSequence_sendsMessage_receivesTuple() passed after 0.423 seconds.
+✔ Test socketWrite_WaitsWhenBufferIsFull() passed after 0.424 seconds.
+✔ Test socketWrite_Throws_WhenSocketIsNotConnected() passed after 0.424 seconds.
+✔ Test socketReadChunk_Throws_WhenSocketIsNotOpen() passed after 0.424 seconds.
+✔ Test receiveMessage_ParsesIPv6PacketInfo() passed after 0.424 seconds.
+✔ Test socketReadsByte_WhenAvailable() passed after 0.424 seconds.
+✔ Test consume_ReturnsValue() passed after 0.424 seconds.
+✔ Test socketWriteSpan_WritesBytes() passed after 0.424 seconds.
+✔ Test withValue_KeepsValue_WhenBodyThrows() passed after 0.425 seconds.
+✔ Test withValue_MutatesValue() passed after 0.424 seconds.
+✔ Test exchange_ReturnsPreviousValue() passed after 0.424 seconds.
+✔ Test socketWriteSpan_WritesNothing_WhenSpanIsEmpty() passed after 0.425 seconds.
+✔ Suite DisconnectedTests passed after 0.443 seconds.
+✔ Test socketSequence_Ends_WhenDisconnected() passed after 0.425 seconds.
+✔ Test sendMessage_WithPacketInfoIPv6_RoundTripsDatagram() passed after 0.425 seconds.
+✔ Test socketWriteSpan_ThrowsDisconnected_WhenSocketIsClosedWhileBlocked() passed after 0.427 seconds.
+✔ Test sendMessage_WithPacketInfo_RoundTripsDatagram() passed after 0.427 seconds.
+✔ Test timeout_cancels() passed after 0.428 seconds.
+✔ Test socketBytesReadChunk_Throws_WhenSocketIsNotOpen() passed after 0.428 seconds.
+CancellationError()
+✔ Test timeoutCancels() passed after 0.428 seconds.
+✔ Test deadline_ReturnsValue_WhenBodyCompletesAfterExpiring() passed after 0.441 seconds.
+✔ Test concurrentRead_duringRefill_isFatal() passed after 0.456 seconds.
+✔ Suite AsyncBufferingSequenceTests passed after 0.473 seconds.
+✔ Test taskTimeoutParentReturnsSuccess() passed after 0.454 seconds.
+✔ Test taskTimeoutZeroThrowsError() passed after 0.455 seconds.
+✔ Test taskTimeoutParentThrowsError() passed after 0.455 seconds.
+✔ Test mainActor_ReturnsValue() passed after 0.456 seconds.
+✔ Test actorThrowsError_WhenTimeoutExpires() passed after 0.509 seconds.
+✔ Test deadline_ThrowsBodyError() passed after 0.510 seconds.
+✔ Test timeoutReturnsSuccess_WhenTimeoutDoesNotExpire() passed after 0.510 seconds.
+✔ Test taskTimeoutZeroReturnsSuccess() passed after 0.511 seconds.
+✔ Test actor_ReturnsValue() passed after 0.512 seconds.
+✔ Test taskTimeoutReturnsSuccess() passed after 0.513 seconds.
+✔ Test mainActor_ReturnsValue_WhenBodyDoesNotSuspend() passed after 0.513 seconds.
+✔ Test nonSendable_ReturnsValue() passed after 0.514 seconds.
+✔ Test bodyIsCancelled_WhenCallerIsAlreadyCancelled() passed after 0.514 seconds.
+✔ Test pollPool_CanBeCancelled_AtAnyTime() passed after 0.527 seconds.
+CancellationError()
+✔ Test timeoutThrowsError_WhenTimeoutExpires() passed after 0.532 seconds.
+✔ Test sendable_ReturnsValue() passed after 0.532 seconds.
+✔ Test send_ThrowsCancellationError_WhenSenderIsCancelled_WhileBufferHasSpace() passed after 0.532 seconds.
+✔ Test mainActorThrowsError_WhenTimeoutExpires() passed after 0.567 seconds.
+✔ Test send_Suspends_UntilElementIsReceived() passed after 0.567 seconds.
+✔ Test send_ThrowsFinishedError_WhenFinished() passed after 0.567 seconds.
+✔ Test finish_DeliversBufferedElements_BeforeFinalElement() passed after 0.567 seconds.
+✔ Test send_Suspends_WhileBufferIsFull() passed after 0.567 seconds.
+✔ Test finish_DeliversError_ThenEnds() passed after 0.567 seconds.
+✔ Test send_DoesNotSuspend_WhileBufferHasSpace() passed after 0.568 seconds.
+✔ Test send_ThrowsCancellationError_WhenSenderIsCancelled() passed after 0.568 seconds.
+✔ Test next_ReturnsNil_WhenReceiverIsCancelled() passed after 0.568 seconds.
+✔ Test finish_EndsReceiver() passed after 0.568 seconds.
+✔ Test finish_DeliversFinalElement_ThenEnds() passed after 0.568 seconds.
+✔ Test finish_EndsWaitingSenders() passed after 0.568 seconds.
+✔ Test send_ThrowsCancellationError_WhenSenderIsCancelled_WhileBufferIsFull() passed after 0.568 seconds.
+✔ Test next_Suspends_UntilElementIsSent() passed after 0.568 seconds.
+◇ Test case passing 1 argument allowsImmediate → true to throwsError(allowsImmediate:) started.
+◇ Test case passing 1 argument allowsImmediate → true to returnsValue(allowsImmediate:) started.
+✔ Test send_ThrowsCancellationError_WhenSenderIsCancelled_WhileReceiverWaits() passed after 0.620 seconds.
+◇ Test case passing 1 argument allowsImmediate → false to returnsValue(allowsImmediate:) started.
+◇ Test case passing 1 argument allowsImmediate → false to throwsError(allowsImmediate:) started.
+✔ Suite AsyncHandoffTests passed after 0.641 seconds.
+◇ Test case passing 1 argument allowsImmediate → true to inheritsCallersActor(allowsImmediate:) started.
+✔ Test returnsValue(allowsImmediate:) with 2 test cases passed after 0.621 seconds.
+✔ Test throwsError(allowsImmediate:) with 2 test cases passed after 0.621 seconds.
+◇ Test case passing 1 argument allowsImmediate → false to inheritsCallersActor(allowsImmediate:) started.
+✔ Test fallback_DoesNotStart_UntilCallerSuspends() passed after 0.622 seconds.
+◇ Test case passing 1 argument allowsInPlace → true to append_offersRequestedCapacity(allowsInPlace:) started.
+✔ Test inheritsCallersActor(allowsImmediate:) with 2 test cases passed after 0.622 seconds.
+◇ Test case passing 1 argument allowsInPlace → true to append_canAddNothing(allowsInPlace:) started.
+✔ Suite TaskImmediateTests passed after 0.643 seconds.
+◇ Test case passing 1 argument allowsInPlace → false to append_canAddNothing(allowsInPlace:) started.
+◇ Test case passing 1 argument allowsInPlace → false to append_offersRequestedCapacity(allowsInPlace:) started.
+✔ Test append_canAddNothing(allowsInPlace:) with 2 test cases passed after 0.623 seconds.
+◇ Test case passing 1 argument allowsInPlace → true to append_addsElementsWritten(allowsInPlace:) started.
+✔ Test append_offersRequestedCapacity(allowsInPlace:) with 2 test cases passed after 0.623 seconds.
+◇ Test case passing 1 argument allowsInPlace → false to append_addsElementsWritten(allowsInPlace:) started.
+◇ Test case passing 1 argument allowsInPlace → true to append_keepsElementsWritten_whenErrorIsThrown(allowsInPlace:) started.
+✔ Test append_addsElementsWritten(allowsInPlace:) with 2 test cases passed after 0.624 seconds.
+◇ Test case passing 1 argument allowsInPlace → false to append_keepsElementsWritten_whenErrorIsThrown(allowsInPlace:) started.
+✔ Test readEntry_CreatesPollFD() passed after 0.624 seconds.
+✔ Test append_keepsElementsWritten_whenErrorIsThrown(allowsInPlace:) with 2 test cases passed after 0.624 seconds.
+✔ Suite ArrayOutputSpanTests passed after 0.645 seconds.
+✔ Test addingEventWhenNotOpen_ThrowsError() passed after 0.625 seconds.
+✔ Test writeResult_CreatesNotification() passed after 0.625 seconds.
+✔ Test errorsIgnored_WhenReadWithDataAvailable() passed after 0.625 seconds.
+✔ Test connectionEntry_CreatesPollFD() passed after 0.625 seconds.
+✔ Test writeHUP_CreatesNotification() passed after 0.625 seconds.
+✔ Test writeEntry_CreatesPollFD() passed after 0.625 seconds.
+✔ Test getEventsWhenNotReady_ThrowsError() passed after 0.626 seconds.
+✔ Test writeErrors_CreatesNotification() passed after 0.626 seconds.
+✔ Test readResult_CreatesNotification() passed after 0.626 seconds.
+✔ Test addingAndRemovingEvents() passed after 0.626 seconds.
+✔ Test unmatchedRevents_DoesNotCreateNotification() passed after 0.626 seconds.
+✔ Test interval() passed after 0.627 seconds.
+✔ Test getEvents_ReturnsEvents() passed after 0.627 seconds.
+✔ Test events_RoundTripThroughPollFD() passed after 0.627 seconds.
+✔ Test taskTimeoutThrowsError() passed after 0.635 seconds.
+✔ Suite TaskTimeoutTests passed after 0.655 seconds.
+✔ Test statusCodes5xx() passed after 0.645 seconds.
+✔ Test statusCodes1xx() passed after 0.645 seconds.
+✔ Test statusCodes4xx() passed after 0.645 seconds.
+✔ Test statusCodes2xx() passed after 0.645 seconds.
+✔ Test info() passed after 0.646 seconds.
+✔ Test removingEventWhenNotOpen_ThrowsError() passed after 0.646 seconds.
+✔ Test statusCodes3xx() passed after 0.646 seconds.
+✔ Suite LoggingOSLogTests passed after 0.668 seconds.
+✔ Suite HTTPStatusCodeTests passed after 0.668 seconds.
+✔ Test base_removes_serverPath() passed after 0.681 seconds.
+✔ Test location_is_not_replaced() passed after 0.681 seconds.
+✔ Test location_statuscode() passed after 0.682 seconds.
+✔ Test base_requiresPathComponentBoundary_notStringPrefix() passed after 0.682 seconds.
+✔ Test base_appends_request() passed after 0.682 seconds.
+✔ Test base_statuscode() passed after 0.683 seconds.
+✔ Suite RedirectHTTPHandlerTests passed after 0.705 seconds.
+✔ Test json_anyNone() passed after 0.693 seconds.
+✔ Test parses_JSON5() passed after 0.694 seconds.
+✔ Test json_bool() passed after 0.694 seconds.
+✔ Test json_int() passed after 0.694 seconds.
+✔ Test json_double() passed after 0.694 seconds.
+✔ Test json_optionalNone() passed after 0.694 seconds.
+✔ Test json_string() passed after 0.694 seconds.
+✔ Test json_nsnull() passed after 0.694 seconds.
+✔ Test stringValue() passed after 0.694 seconds.
+✔ Test getEvents_ReturnsReadAndWriteEvents() passed after 0.695 seconds.
+✔ Test json_optionalSome() passed after 0.694 seconds.
+✔ Test closeFrame() passed after 0.695 seconds.
+✔ Suite HTTPMethodTests passed after 0.717 seconds.
+✔ Suite PollTests passed after 0.718 seconds.
+✔ Suite WSFrameTests passed after 0.718 seconds.
+✔ Test getValue() passed after 0.696 seconds.
+✔ Test parsesPath() passed after 0.698 seconds.
+✔ Test booleanIsPreserved() passed after 0.698 seconds.
+✔ Test throwsError_For_InvalidPath() passed after 0.699 seconds.
+✔ Test json_invalid() passed after 0.699 seconds.
+✔ Suite JSONValueTests passed after 0.722 seconds.
+✔ Test collectStringsWithTrailingSeperatorA() passed after 0.699 seconds.
+✔ Test takeNextThrowsError_WhenSequenceEnds() passed after 0.699 seconds.
+✔ Test collectStringsWithTrailingSeperator() passed after 0.699 seconds.
+✔ Test collectStrings() passed after 0.700 seconds.
+◇ Test case passing 1 argument line → "ÿ" to requestLineWithInvalidUTF8_Throws(line:) started.
+✔ Test handleMatchedRequest_skips() passed after 0.700 seconds.
+✔ Suite AsyncSequenceExtensionTests passed after 0.723 seconds.
+◇ Test case passing 1 argument line → "ÿ /a HTTP/1.1" to requestLineWithInvalidUTF8_Throws(line:) started.
+◇ Test case passing 1 argument line → "GET /ÿ HTTP/1.1" to requestLineWithInvalidUTF8_Throws(line:) started.
+◇ Test case passing 1 argument line → "GET /?ÿ HTTP/1.1" to requestLineWithInvalidUTF8_Throws(line:) started.
+◇ Test case passing 1 argument line → "GET /a ÿ" to requestLineWithInvalidUTF8_Throws(line:) started.
+◇ Test case passing 1 argument bufferSize → 1 to invalidUTF8_Throws(bufferSize:) started.
+✔ Test requestLineWithInvalidUTF8_Throws(line:) with 5 test cases passed after 0.701 seconds.
+◇ Test case passing 1 argument bufferSize → 4096 to invalidUTF8_Throws(bufferSize:) started.
+✔ Test setValue() passed after 0.703 seconds.
+✔ Test invalidUTF8_Throws(bufferSize:) with 2 test cases passed after 0.703 seconds.
+✔ Test routeParameters_AreOfReplacedRoute() passed after 0.703 seconds.
+✔ Suite JSONPathTests passed after 0.726 seconds.
+✔ Test routes_CanBeReplaced() passed after 0.703 seconds.
+✔ Test routeParameters_AreEmpty_WhenRouteHasNone() passed after 0.703 seconds.
+✔ Test pathParameters() passed after 0.703 seconds.
+✔ Test parameterPackRoute() passed after 0.703 seconds.
+◇ Test case passing 2 arguments input → "GET /hello?a=1 HTTP/1.1
+Host: localhost
+Fish: Chips
+
+", bufferSize → 1 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test handleMatchedRequest_matches() passed after 0.703 seconds.
+◇ Test case passing 2 arguments input → "GET /hello?a=1 HTTP/1.1
+Host: localhost
+Fish: Chips
+
+", bufferSize → 3 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test bodyPattern_IsEvaluated_OnlyWhenTheRestMatches() passed after 0.704 seconds.
+◇ Test case passing 2 arguments input → "GET /hello?a=1 HTTP/1.1
+Host: localhost
+Fish: Chips
+
+", bufferSize → 4096 to scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test case passing 2 arguments input → "GET /hello HTTP/1.1
+Host: localhost
+Fish: Chips
+
+", bufferSize → 1 to scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test case passing 2 arguments input → "GET /hello HTTP/1.1
+Host: localhost
+Fish: Chips
+
+", bufferSize → 3 to scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test case passing 2 arguments input → "GET /hello HTTP/1.1
+Host: localhost
+Fish: Chips
+
+", bufferSize → 4096 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test routeParameters_AreOfInnermostRoute() passed after 0.705 seconds.
+✔ Suite RoutedHTTPHandlerTests passed after 0.728 seconds.
+◇ Test case passing 2 arguments input → "GET /hello HTTP/1.1
+NoColon
+Fish: Chips
+fish: Shrimp
+
+", bufferSize → 1 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test client_makes_request_with_local_address_IP6() passed after 0.709 seconds.
+◇ Test case passing 2 arguments input → "GET /hello HTTP/1.1
+NoColon
+Fish: Chips
+fish: Shrimp
+
+", bufferSize → 3 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test client_sends_request() passed after 0.712 seconds.
+◇ Test case passing 2 arguments input → "GET /hello HTTP/1.1
+NoColon
+Fish: Chips
+fish: Shrimp
+
+", bufferSize → 4096 to scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test case passing 2 arguments input → "GET /hello HTTP/1.1
+Fish: Chips
+", bufferSize → 1 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test client_makes_request_on_callers_actor() passed after 0.714 seconds.
+◇ Test case passing 2 arguments input → "GET /hello HTTP/1.1
+Fish: Chips
+", bufferSize → 3 to scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test case passing 2 arguments input → "GET /hello HTTP/1.1
+Fish: Chips
+", bufferSize → 4096 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test client_makes_request_with_local_address_IP4() passed after 0.715 seconds.
+◇ Test case passing 2 arguments input → "GET /hello HTTP/1.1
+Fish: Chips", bufferSize → 1 to scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test case passing 2 arguments input → "GET /hello HTTP/1.1
+Fish: Chips", bufferSize → 3 to scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test case passing 2 arguments input → "GET /hello HTTP/1.1
+Fish: Chips", bufferSize → 4096 to scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test case passing 2 arguments input → "GET /hello HTTP/1.1", bufferSize → 1 to scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test case passing 2 arguments input → "GET /hello HTTP/1.1", bufferSize → 3 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test client_throws_error_from_makeRequest() passed after 0.716 seconds.
+◇ Test case passing 2 arguments input → "GET /hello HTTP/1.1", bufferSize → 4096 to scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test case passing 2 arguments input → "
+GET /hello HTTP/1.1
+
+", bufferSize → 1 to scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test case passing 2 arguments input → "
+GET /hello HTTP/1.1
+
+", bufferSize → 3 to scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test case passing 2 arguments input → "
+GET /hello HTTP/1.1
+
+", bufferSize → 4096 to scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test case passing 2 arguments input → "POST /fish HTTP/1.1
+Content-Length: 5
+
+hello", bufferSize → 1 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test redirectHandler_ThrowsErrorWhenSuppliedLocationIsInvalid() passed after 0.719 seconds.
+◇ Test case passing 2 arguments input → "POST /fish HTTP/1.1
+Content-Length: 5
+
+hello", bufferSize → 3 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test client_receives_headers_and_body_larger_than_read_buffer() passed after 0.720 seconds.
+◇ Test case passing 2 arguments input → "POST /fish HTTP/1.1
+Content-Length: 5
+
+hello", bufferSize → 4096 to scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test case passing 2 arguments input → "GET /a HTTP/1.1
+A: 1
+
+GET /b HTTP/1.1
+B: 2
+
+", bufferSize → 1 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test client_makes_request_with_local_address_UnixSocket() passed after 0.721 seconds.
+◇ Test case passing 2 arguments input → "GET /a HTTP/1.1
+A: 1
+
+GET /b HTTP/1.1
+B: 2
+
+", bufferSize → 3 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Suite HTTPClientTests passed after 0.745 seconds.
+◇ Test case passing 2 arguments input → "GET /a HTTP/1.1
+A: 1
+
+GET /b HTTP/1.1
+B: 2
+
+", bufferSize → 4096 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test proxyHandler_MakesRequestWithQuery() passed after 0.732 seconds.
+✔ Test fileHandler_init_namedInBundle() passed after 0.739 seconds.
+◇ Test case passing 2 arguments input → "POST /a HTTP/1.1
+Content-Length: 2
+
+hiGET /b HTTP/1.1
+
+", bufferSize → 1 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test proxyHandler_DoesNotForwardConnectionAndFramingHeaders() passed after 0.745 seconds.
+✔ Test fileHandler_ReturnsHeaders_WhenMethodIsHEAD() passed after 0.746 seconds.
+◇ Test case passing 2 arguments input → "POST /a HTTP/1.1
+Content-Length: 2
+
+hiGET /b HTTP/1.1
+
+", bufferSize → 3 to scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test case passing 2 arguments input → "POST /a HTTP/1.1
+Content-Length: 2
+
+hiGET /b HTTP/1.1
+
+", bufferSize → 4096 to scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test case passing 2 arguments input → "GET /a HTTP/1.1
+   
+B: 2
+
+", bufferSize → 1 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test fileHandler_Returns206WhenPartialRangeRequested() passed after 0.750 seconds.
+◇ Test case passing 2 arguments input → "GET /a HTTP/1.1
+   
+B: 2
+
+", bufferSize → 3 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test redirectHandler_Returns301WithSuppliedLocation() passed after 0.751 seconds.
+◇ Test case passing 2 arguments input → "GET /a HTTP/1.1
+   
+B: 2
+
+", bufferSize → 4096 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test fileHandler_Returns416WhenRangeStartExceedsFileSize() passed after 0.751 seconds.
+◇ Test case passing 2 arguments input → "GET /a HTTP/1.1
+A : 1
+
+", bufferSize → 1 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test fileHandler_Returns200WithData() passed after 0.752 seconds.
+◇ Test case passing 2 arguments input → "GET /a HTTP/1.1
+A : 1
+
+", bufferSize → 3 to scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test case passing 2 arguments input → "GET /a HTTP/1.1
+A : 1
+
+", bufferSize → 4096 to scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test case passing 2 arguments input → "GET /a HTTP/1.1
+: 1
+
+", bufferSize → 1 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test fileHandler_ReturnsSuppliedContentType() passed after 0.753 seconds.
+◇ Test case passing 2 arguments input → "GET /a HTTP/1.1
+: 1
+
+", bufferSize → 3 to scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test case passing 2 arguments input → "GET /a HTTP/1.1
+: 1
+
+", bufferSize → 4096 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test routedHandler_CatchesUnhandledError() passed after 0.753 seconds.
+◇ Test case passing 2 arguments input → "GET /a HTTP/1.1
+A: 12
+
+", bufferSize → 1 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test fileHandler_Returns404WhenPathDoesNotExist() passed after 0.754 seconds.
+◇ Test case passing 2 arguments input → "GET /a HTTP/1.1
+A: 12
+
+", bufferSize → 3 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test fileHandler_DetectsPartialRange() passed after 0.755 seconds.
+◇ Test case passing 2 arguments input → "GET /a HTTP/1.1
+A: 12
+
+", bufferSize → 4096 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test proxyHandler_ReturnsResponseForHTTPURLResponse() passed after 0.756 seconds.
+◇ Test case passing 2 arguments input → "  GET   /a  HTTP/1.1 extra 	
+Empty:
+Blank: 
+A::b
+Tab:	v	
+
+", bufferSize → 1 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test fileHandler_Returns404WhenFileDoesNotExist() passed after 0.759 seconds.
+◇ Test case passing 2 arguments input → "  GET   /a  HTTP/1.1 extra 	
+Empty:
+Blank: 
+A::b
+Tab:	v	
+
+", bufferSize → 3 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test fileHandler_DetectsCorrectContentType() passed after 0.759 seconds.
+◇ Test case passing 2 arguments method → HTTPMethod(rawValue: "HEAD"), statusCode → 200 to proxyHandler_ForwardsContentLength_WhenResponseHasNoBody(method:statusCode:) started.
+◇ Test case passing 2 arguments method → HTTPMethod(rawValue: "GET"), statusCode → 304 to proxyHandler_ForwardsContentLength_WhenResponseHasNoBody(method:statusCode:) started.
+✔ Test proxyHandler_ThrowsErrorWhenBaseIsInvalid() passed after 0.760 seconds.
+◇ Test case passing 2 arguments input → "  GET   /a  HTTP/1.1 extra 	
+Empty:
+Blank: 
+A::b
+Tab:	v	
+
+", bufferSize → 4096 to scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test case passing 2 arguments input → "GET /a  HTTP/1.1
+
+", bufferSize → 1 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test proxyHandler_ForwardsContentLength_WhenResponseHasNoBody(method:statusCode:) with 2 test cases passed after 0.762 seconds.
+◇ Test case passing 2 arguments input → "GET /a  HTTP/1.1
+
+", bufferSize → 3 to scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test case passing 2 arguments input → "GET /a  HTTP/1.1
+
+", bufferSize → 4096 to scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test case passing 2 arguments input → "GET  /a HTTP/1.1
+
+", bufferSize → 1 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test fileHandler_init_path() passed after 0.763 seconds.
+◇ Test case passing 2 arguments input → "GET  /a HTTP/1.1
+
+", bufferSize → 3 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test unhandledHandler_ThrowsError() passed after 0.763 seconds.
+◇ Test case passing 2 arguments input → "GET  /a HTTP/1.1
+
+", bufferSize → 4096 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test fileHandler_ClampsRangeEndToFileSize() passed after 0.764 seconds.
+✔ Test proxyHandler_DoesNotFowardSomeHeaders() passed after 0.764 seconds.
+◇ Test case passing 2 arguments input → "GET	/a HTTP/1.1
+
+", bufferSize → 1 to scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test case passing 2 arguments input → "GET	/a HTTP/1.1
+
+", bufferSize → 3 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test proxyHandler_ThrowsErrorWhenResponseIsNotHTTPURLResponse() passed after 0.764 seconds.
+◇ Test case passing 2 arguments input → "GET	/a HTTP/1.1
+
+", bufferSize → 4096 to scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test case passing 2 arguments value → "close", expected → true to connectionList_ContainsClose(value:expected:) started.
+✔ Test http11_closes_whenConnectionHeaderIsClose() passed after 0.765 seconds.
+◇ Test case passing 2 arguments value → "Close", expected → true to connectionList_ContainsClose(value:expected:) started.
+◇ Test case passing 2 arguments input → "GET /a	HTTP/1.1
+
+", bufferSize → 1 to scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test case passing 2 arguments value → "CLOSE", expected → true to connectionList_ContainsClose(value:expected:) started.
+✔ Test proxyHandler_MakesRequestWithHeaders() passed after 0.765 seconds.
+◇ Test case passing 2 arguments input → "GET /a	HTTP/1.1
+
+", bufferSize → 3 to scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test case passing 2 arguments value → " close ", expected → true to connectionList_ContainsClose(value:expected:) started.
+✔ Suite HTTPHandlerTests passed after 0.790 seconds.
+◇ Test case passing 2 arguments input → "GET /a	HTTP/1.1
+
+", bufferSize → 4096 to scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test case passing 2 arguments value → "	close	", expected → true to connectionList_ContainsClose(value:expected:) started.
+✔ Test http11_closes_whenCloseTokenAppearsAmongOthers() passed after 0.765 seconds.
+◇ Test case passing 2 arguments value → "keep-alive, close", expected → true to connectionList_ContainsClose(value:expected:) started.
+◇ Test case passing 2 arguments input → "GET /a
+
+", bufferSize → 1 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test pathIsCreated() passed after 0.766 seconds.
+◇ Test case passing 2 arguments value → "keep-alive,close", expected → true to connectionList_ContainsClose(value:expected:) started.
+◇ Test case passing 2 arguments value → "close,keep-alive", expected → true to connectionList_ContainsClose(value:expected:) started.
+◇ Test case passing 2 arguments value → "upgrade,,close", expected → true to connectionList_ContainsClose(value:expected:) started.
+◇ Test case passing 2 arguments input → "GET /a
+
+", bufferSize → 3 to scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test case passing 2 arguments value → ",close,", expected → true to connectionList_ContainsClose(value:expected:) started.
+✔ Test http10_keepsAlive_whenConnectionHeaderIsKeepAlive() passed after 0.766 seconds.
+◇ Test case passing 2 arguments value → "close, close", expected → true to connectionList_ContainsClose(value:expected:) started.
+◇ Test case passing 2 arguments value → "", expected → false to connectionList_ContainsClose(value:expected:) started.
+◇ Test case passing 2 arguments value → ",", expected → false to connectionList_ContainsClose(value:expected:) started.
+◇ Test case passing 2 arguments input → "GET /a
+
+", bufferSize → 4096 to scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test case passing 2 arguments value → " , ", expected → false to connectionList_ContainsClose(value:expected:) started.
+◇ Test case passing 2 arguments value → "keep-alive", expected → false to connectionList_ContainsClose(value:expected:) started.
+◇ Test case passing 2 arguments value → "closed", expected → false to connectionList_ContainsClose(value:expected:) started.
+✔ Test sequencePayload_ReturnsCount() passed after 0.766 seconds.
+◇ Test case passing 2 arguments value → "clos", expected → false to connectionList_ContainsClose(value:expected:) started.
+◇ Test case passing 2 arguments input → "GET /a 
+
+", bufferSize → 1 to scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test case passing 2 arguments input → "GET /a 
+
+", bufferSize → 3 to scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test case passing 2 arguments input → "GET /a 
+
+", bufferSize → 4096 to scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test case passing 2 arguments value → "c lose", expected → false to connectionList_ContainsClose(value:expected:) started.
+✔ Test requestBodyData_CanBeChanged() passed after 0.767 seconds.
+◇ Test case passing 2 arguments value → "close;q=1", expected → false to connectionList_ContainsClose(value:expected:) started.
+◇ Test case passing 2 arguments input → "GET
+
+", bufferSize → 1 to scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test case passing 2 arguments value → "close", expected → false to connectionList_ContainsClose(value:expected:) started.
+◇ Test case passing 2 arguments value → "close ", expected → false to connectionList_ContainsClose(value:expected:) started.
+◇ Test case passing 2 arguments value → "Ünïcode", expected → false to connectionList_ContainsClose(value:expected:) started.
+✔ Test targetIsCreated() passed after 0.767 seconds.
+◇ Test case passing 2 arguments input → "GET
+
+", bufferSize → 3 to scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test case passing 2 arguments value → "Ünïcode, close", expected → true to connectionList_ContainsClose(value:expected:) started.
+◇ Test case passing 2 arguments input → "GET
+
+", bufferSize → 4096 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test connectionList_ContainsClose(value:expected:) with 23 test cases passed after 0.768 seconds.
+◇ Test case passing 2 arguments input → "   
+A: 1
+
+", bufferSize → 1 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test connectionList_FoldsOnlyLetters() passed after 0.767 seconds.
+✔ Test dataPayload_ReturnsCount() passed after 0.767 seconds.
+◇ Test case passing 2 arguments input → "   
+A: 1
+
+", bufferSize → 3 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test dataPayload_CanBeIteratedMultipleTimes() passed after 0.767 seconds.
+◇ Test case passing 2 arguments input → "   
+A: 1
+
+", bufferSize → 4096 to scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test case passing 2 arguments input → "GET
+A : 1
+
+", bufferSize → 1 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test sequencePayload_IsFlushed() passed after 0.767 seconds.
+◇ Test case passing 2 arguments input → "GET
+A : 1
+
+", bufferSize → 3 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test http10_closesByDefault_whenConnectionHeaderAbsent() passed after 0.768 seconds.
+◇ Test case passing 2 arguments input → "GET
+A : 1
+
+", bufferSize → 4096 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test dataPayload_IsReturnedInOneIteration() passed after 0.768 seconds.
+◇ Test case passing 2 arguments input → "get /a http/1.0
+
+", bufferSize → 1 to scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test case passing 2 arguments input → "get /a http/1.0
+
+", bufferSize → 3 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test emptyPayload_ReturnNilBuffer() passed after 0.768 seconds.
+◇ Test case passing 2 arguments input → "get /a http/1.0
+
+", bufferSize → 4096 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test http10_closes_whenConnectionHeaderIsClose() passed after 0.768 seconds.
+◇ Test case passing 2 arguments input → "GET ? HTTP/1.1
+
+", bufferSize → 1 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test emptyPayload_ReturnsEmptyData() passed after 0.768 seconds.
+◇ Test case passing 2 arguments input → "GET ? HTTP/1.1
+
+", bufferSize → 3 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test filePayloadCanReplay() passed after 0.769 seconds.
+◇ Test case passing 2 arguments input → "GET ? HTTP/1.1
+
+", bufferSize → 4096 to scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test case passing 2 arguments input → "GET ?a=1 HTTP/1.1
+
+", bufferSize → 1 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test sequencePayload_CanBeIterated() passed after 0.769 seconds.
+◇ Test case passing 2 arguments input → "GET ?a=1 HTTP/1.1
+
+", bufferSize → 3 to scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test case passing 2 arguments input → "GET ?a=1 HTTP/1.1
+
+", bufferSize → 4096 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test forAwaitOnActor_ReadsOnTheActor() passed after 0.770 seconds.
+◇ Test case passing 2 arguments input → "GET /a? HTTP/1.1
+
+", bufferSize → 1 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test http11_keepsAliveByDefault_whenConnectionHeaderAbsent() passed after 0.770 seconds.
+✔ Test http11_keepsAlive_whenConnectionHeaderIsKeepAlive() passed after 0.770 seconds.
+◇ Test case passing 2 arguments input → "GET /a? HTTP/1.1
+
+", bufferSize → 3 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test sequencePayload_CanBeReturned() passed after 0.770 seconds.
+◇ Test case passing 2 arguments input → "GET /a? HTTP/1.1
+
+", bufferSize → 4096 to scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test case passing 2 arguments input → "GET /a?b=1?c=2&d HTTP/1.1
+
+", bufferSize → 1 to scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test case passing 2 arguments input → "GET /a?b=1?c=2&d HTTP/1.1
+
+", bufferSize → 3 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test sequencePayloadA_IsFlushed() passed after 0.770 seconds.
+◇ Test case passing 2 arguments input → "GET /a?b=1?c=2&d HTTP/1.1
+
+", bufferSize → 4096 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Suite HTTPBodySequenceTests passed after 0.796 seconds.
+✔ Test http11_closes_whenConnectionHeaderIsCloseMixedCase() passed after 0.770 seconds.
+◇ Test case passing 2 arguments input → "GET /a/../b//c/?d=%20e HTTP/1.1
+
+", bufferSize → 1 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test stringFromDate_isIMFFixdate() passed after 0.770 seconds.
+◇ Test case passing 2 arguments input → "GET /a/../b//c/?d=%20e HTTP/1.1
+
+", bufferSize → 3 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test stringFromDate_zeroPadsDayOfMonth() passed after 0.771 seconds.
+◇ Test case passing 2 arguments input → "GET /a/../b//c/?d=%20e HTTP/1.1
+
+", bufferSize → 4096 to scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test case passing 2 arguments input → "GET http://localhost/a/b?c=1 HTTP/1.1
+
+", bufferSize → 1 to scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test case passing 2 arguments input → "GET http://localhost/a/b?c=1 HTTP/1.1
+
+", bufferSize → 3 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test http11_keepsAlive_withMultiTokenConnectionHeader() passed after 0.771 seconds.
+◇ Test case passing 2 arguments input → "GET http://localhost/a/b?c=1 HTTP/1.1
+
+", bufferSize → 4096 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test subscript_AddsItemIfDoesNotExist() passed after 0.772 seconds.
+✔ Suite HTTPRequestTests passed after 0.798 seconds.
+◇ Test case passing 2 arguments input → "OPTIONS * HTTP/1.1
+
+", bufferSize → 1 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test stringFromDate_roundTripsThroughIMFFixdateParser() passed after 0.774 seconds.
+◇ Test case passing 2 arguments input → "OPTIONS * HTTP/1.1
+
+", bufferSize → 3 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test subscript_RemovesFirstItemWithName() passed after 0.774 seconds.
+◇ Test case passing 2 arguments input → "OPTIONS * HTTP/1.1
+
+", bufferSize → 4096 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test subscript_UpdatesFirstItemWithName() passed after 0.774 seconds.
+◇ Test case passing 2 arguments input → "GET /a HTTP/1.1
+Fish: Chips
+fish: Shrimp, Peas
+FISH: Cod
+
+", bufferSize → 1 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test subscript_ReturnsFirstItemWithName() passed after 0.775 seconds.
+◇ Test case passing 2 arguments input → "GET /a HTTP/1.1
+Fish: Chips
+fish: Shrimp, Peas
+FISH: Cod
+
+", bufferSize → 3 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test controlFrames_BetweenContinuations_AreHandled() passed after 0.777 seconds.
+✔ Suite HTTPRequestQueryItemTests passed after 0.803 seconds.
+◇ Test case passing 2 arguments input → "GET /a HTTP/1.1
+Fish: Chips
+fish: Shrimp, Peas
+FISH: Cod
+
+", bufferSize → 4096 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test singleFrames() passed after 0.777 seconds.
+✔ Test stringFromDate_matchesFormatter() passed after 0.778 seconds.
+◇ Test case passing 2 arguments input → "POST /a HTTP/1.1
+Content-Length: 9
+Content-Length: 2
+
+hi", bufferSize → 1 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test closeFrames_AreAccepted_WhenPayloadIsValid() passed after 0.779 seconds.
+✔ Suite HTTPDateTests passed after 0.805 seconds.
+✔ Test closeFrames_ThrowError_WhenStatusCodeIsIncomplete() passed after 0.779 seconds.
+✔ Test controlFrames_throwError_whenPayloadExceeds125Bytes() passed after 0.779 seconds.
+◇ Test case passing 2 arguments input → "POST /a HTTP/1.1
+Content-Length: 9
+Content-Length: 2
+
+hi", bufferSize → 3 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test controlFrames_areAccepted_whenPayloadIsAtMost125Bytes() passed after 0.779 seconds.
+◇ Test case passing 2 arguments input → "POST /a HTTP/1.1
+Content-Length: 9
+Content-Length: 2
+
+hi", bufferSize → 4096 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test closeFrames_ThrowError_WhenStatusCodeIsInvalid() passed after 0.781 seconds.
+✔ Test validation() passed after 0.782 seconds.
+◇ Test case passing 2 arguments input → "POST /a HTTP/1.1
+Transfer-Encoding: gzip, chunked
+
+2
+hi
+0
+
+", bufferSize → 1 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test closeFrames_ThrowError_WhenReasonIsNotUTF8() passed after 0.783 seconds.
+◇ Test case passing 2 arguments input → "POST /a HTTP/1.1
+Transfer-Encoding: gzip, chunked
+
+2
+hi
+0
+
+", bufferSize → 3 to scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test case passing 2 arguments input → "POST /a HTTP/1.1
+Transfer-Encoding: gzip, chunked
+
+2
+hi
+0
+
+", bufferSize → 4096 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test socketWriteSpan_WaitsWhenBufferIsFull() passed after 0.794 seconds.
+◇ Test case passing 2 arguments input → "POST /a HTTP/1.1
+Transfer-Encoding: chunked
+Content-Length: 2
+
+hi", bufferSize → 1 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test serverPath_IsNotRequired() passed after 0.785 seconds.
+✔ Suite AsyncSocketTests passed after 0.813 seconds.
+◇ Test case passing 2 arguments input → "POST /a HTTP/1.1
+Transfer-Encoding: chunked
+Content-Length: 2
+
+hi", bufferSize → 3 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test continuationFrames_AreAppended() passed after 0.786 seconds.
+◇ Test case passing 2 arguments input → "POST /a HTTP/1.1
+Transfer-Encoding: chunked
+Content-Length: 2
+
+hi", bufferSize → 4096 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test directoryHandler_Returns404WhenRequestHasPathButFileDoesNotExist() passed after 0.786 seconds.
+✔ Test serverPath_doesNotRequire_canBeEmpty() passed after 0.786 seconds.
+◇ Test case passing 2 arguments input → "GET /café HTTP/1.1
+Fish: Chips 
+X: Crème
+
+", bufferSize → 1 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test controlFrames_ThrowError_WhenNotFin() passed after 0.786 seconds.
+◇ Test case passing 2 arguments input → "GET /café HTTP/1.1
+Fish: Chips 
+X: Crème
+
+", bufferSize → 3 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test directoryHandler_returns200_whenIfNoneMatchDoesNotMatch() passed after 0.787 seconds.
+✔ Suite WSFrameValidatorTests passed after 0.814 seconds.
+◇ Test case passing 1 argument path → "sub/../secret" to fileURL_isNil_whenPathContainsParentSegment(path:) started.
+◇ Test case passing 1 argument path → "sub/.." to fileURL_isNil_whenPathContainsParentSegment(path:) started.
+◇ Test case passing 1 argument path → "sub/../" to fileURL_isNil_whenPathContainsParentSegment(path:) started.
+◇ Test case passing 1 argument path → "sub/a/../../secret" to fileURL_isNil_whenPathContainsParentSegment(path:) started.
+◇ Test case passing 2 arguments input → "GET /café HTTP/1.1
+Fish: Chips 
+X: Crème
+
+", bufferSize → 4096 to scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test case passing 1 argument path → "sub/a/../b" to fileURL_isNil_whenPathContainsParentSegment(path:) started.
+◇ Test case passing 1 argument path → "sub/../́secret" to fileURL_isNil_whenPathContainsParentSegment(path:) started.
+◇ Test case passing 1 argument path → "sub/..\secret" to fileURL_isNil_whenPathContainsParentSegment(path:) started.
+◇ Test case passing 1 argument path → "sub/a\..\..\secret" to fileURL_isNil_whenPathContainsParentSegment(path:) started.
+✔ Test directoryHandler_ReturnsFile() passed after 0.788 seconds.
+◇ Test case passing 2 arguments input → "", bufferSize → 1 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test fileURL_isNil_whenPathContainsParentSegment(path:) with 8 test cases passed after 0.788 seconds.
+✔ Test fileURL_isRelative_toServerPath() passed after 0.788 seconds.
+◇ Test case passing 2 arguments input → "", bufferSize → 3 to scannedHead_MatchesLines(input:bufferSize:) started.
+◇ Test case passing 2 arguments input → "", bufferSize → 4096 to scannedHead_MatchesLines(input:bufferSize:) started.
+✔ Test serverPath_doesNotRequire_trailingSlash() passed after 0.788 seconds.
+✔ Test fileURL_requiresPathComponentBoundary_notStringPrefix() passed after 0.789 seconds.
+✔ Test fileURL_isNil_whenPathContainsParentSegment_withoutServerPath() passed after 0.789 seconds.
+✔ Test fileURL_resolvesFileName_startingWithCombiningScalar() passed after 0.789 seconds.
+✔ Test fileURL_resolvesFileNames_containingDots() passed after 0.789 seconds.
+✔ Test serverPath_doesNotRequier_leadingSlash() passed after 0.789 seconds.
+✔ Test directoryHandler_setsCacheHeaders_on200() passed after 0.789 seconds.
+✔ Test directoryHandler_returns304_whenIfNoneMatchMatches() passed after 0.789 seconds.
+✔ Test directoryHandler_returns200_whenIfModifiedSinceDoesNotMatch() passed after 0.789 seconds.
+✔ Test directoryHandler_returns304_whenIfModifiedSinceMatches() passed after 0.789 seconds.
+✔ Test directoryHandler_Returns404WhenFileDoesNotExist() passed after 0.789 seconds.
+✔ Test directoryHandler_PlainInitialiser_ReturnsFile() passed after 0.789 seconds.
+✔ Test directoryHandler_Returns404WhenPathOnlySharesPrefixWithServerPath() passed after 0.789 seconds.
+✔ Test directoryHandler_streamsBody_fromFile() passed after 0.789 seconds.
+✔ Test scannedHead_MatchesLines(input:bufferSize:) with 114 test cases passed after 0.795 seconds.
+✔ Test directoryHandler_Returns404WhenPathLeavesRoot() passed after 0.790 seconds.
+✔ Test decoder_DoesNotConsumeBeyondTerminator() passed after 0.790 seconds.
+✔ Test decoder_HonorsSuggestedBufferCount() passed after 0.790 seconds.
+✔ Suite HTTPDecoderScanHeadTests passed after 0.818 seconds.
+✔ Test decoder_RejectsChunkSizeExceedingIntMax() passed after 0.790 seconds.
+✔ Test percentEncodedQueryItems() passed after 0.790 seconds.
+✔ Test wildcardMethod_Matches() passed after 0.790 seconds.
+✔ Test decoder_AcceptsUppercaseHexChunkSize() passed after 0.790 seconds.
+✔ Test header_MatchesRoute() passed after 0.790 seconds.
+✔ Test wildcard_MatchesPath() passed after 0.790 seconds.
+✔ Test multipleHeaders_MatchesRoute() passed after 0.790 seconds.
+✔ Suite HTTPChunkedDecodedSequenceTests passed after 0.818 seconds.
+✔ Test multipleQueryItems_MatchesRoute() passed after 0.790 seconds.
+✔ Test routeParameterValuesA() passed after 0.790 seconds.
+✔ Test methodAndPathWithQuery() passed after 0.790 seconds.
+✔ Test emptyWildcard_MatchesAllRoutes() passed after 0.790 seconds.
+✔ Test headerWildcard_MatchesRoute() passed after 0.790 seconds.
+✔ Test queryItem_MatchesRoute() passed after 0.790 seconds.
+✔ Test routeParameters() passed after 0.790 seconds.
+✔ Test queryItemWildcard_MatchesRoute() passed after 0.790 seconds.
+✔ Test description() passed after 0.790 seconds.
+✔ Test wildcardMethod_MatchesRoute() passed after 0.790 seconds.
+✔ Test methods() passed after 0.790 seconds.
+✔ Test wildcardPathWithQueryItem_MatchesRoute() passed after 0.790 seconds.
+✔ Test routeParameterValues() passed after 0.790 seconds.
+✔ Test method_Matches() passed after 0.790 seconds.
+✔ Test localAddress_IP6() passed after 0.790 seconds.
+✔ Test remoteAddress_XForwardedFor() passed after 0.790 seconds.
+✔ Test remoteAddress_Unix() passed after 0.790 seconds.
+✔ Test pathParameters() passed after 0.791 seconds.
+✔ Test percentEncodedPathComponents() passed after 0.790 seconds.
+✔ Test localAddress_IP4() passed after 0.790 seconds.
+✔ Test remoteAddress_IP4() passed after 0.790 seconds.
+✔ Test pathComponents() passed after 0.790 seconds.
+✔ Test remoteAddress_IP6() passed after 0.790 seconds.
+✔ Test localAddress_Unix() passed after 0.799 seconds.
+✔ Test directoryHandler_ReturnsSubDirectoryFile() passed after 0.813 seconds.
+✔ Suite HTTPRouteTests passed after 0.841 seconds.
+✔ Suite HTTPRequestAddressTests passed after 0.841 seconds.
+✔ Test fileHandleRead() passed after 0.812 seconds.
+✔ Test readsPartialFile() passed after 0.813 seconds.
+✔ Suite DirectoryHTTPHandlerTests passed after 0.843 seconds.
+✔ Test count() passed after 0.813 seconds.
+✔ Test unknownRouteParameter() passed after 0.813 seconds.
+✔ Test completeBodyData() passed after 0.813 seconds.
+✔ Test sequenceBodyData() passed after 0.814 seconds.
+✔ Test decodeFrame_ThrowsError_WhenPayloadExceedsMaxSize() passed after 0.814 seconds.
+✔ Test pool_CanBeCancelled_WhileAWaitingTaskIsCancelled() passed after 0.834 seconds.
+✔ Test decodeClientFrame_ThrowsWhenUnmasked() passed after 0.815 seconds.
+✔ Test webSocketBodyData() passed after 0.815 seconds.
+✔ Test encodePayload() passed after 0.815 seconds.
+✔ Test decodePayload() passed after 0.815 seconds.
+✔ Suite SocketPoolTests passed after 0.847 seconds.
+✔ Test decodeFrame0() passed after 0.815 seconds.
+✔ Test encodeFrame() passed after 0.815 seconds.
+✔ Suite HTTPResponseTests passed after 0.846 seconds.
+✔ Test decodeInvalidMask_ThrowsError() passed after 0.815 seconds.
+✔ Test decodeInvalidPayload_ThrowsError() passed after 0.815 seconds.
+✔ Test decodeClientFrame_ClearsMask() passed after 0.815 seconds.
+✔ Test encodeLength() passed after 0.815 seconds.
+✔ Test encodeFrame0() passed after 0.815 seconds.
+✔ Test decodeFrame_PreservesMask() passed after 0.815 seconds.
+✔ Test decodeFrame() passed after 0.816 seconds.
+✔ Test encodeFrame1() passed after 0.817 seconds.
+✔ Test roundtripLength() passed after 0.817 seconds.
+✔ Test decodeInvalidLength_ThrowsError() passed after 0.817 seconds.
+✔ Test decodeLength() passed after 0.817 seconds.
+✔ Test decodeFrame_DecodesPayload_WhenAtMaxSize() passed after 0.817 seconds.
+✔ Test decodeMask() passed after 0.818 seconds.
+✔ Test pattern_MatchesJSONPath() passed after 0.818 seconds.
+✔ Test encodesResponseHead_KeepingSuppliedContentLength() passed after 0.818 seconds.
+✔ Test responseHead_EndsWithEmptyLine() passed after 0.818 seconds.
+✔ Test encodesChunkedResponse() passed after 0.819 seconds.
+✔ Test headerLines_BeginWithStatusCode() passed after 0.819 seconds.
+✔ Test encodesResponseHead_WithoutPhrase() passed after 0.819 seconds.
+✔ Test encodesRequest() passed after 0.819 seconds.
+✔ Test encodesResponseHead_WithTransferEncoding_WhenBodyIsStreamed() passed after 0.819 seconds.
+✔ Test route_MatchesJSONPath() passed after 0.819 seconds.
+✔ Test encodesResponseHead_CombiningRepeatedValues() passed after 0.819 seconds.
+HTTP/1.1 200 OK
+Content-Length: 0
+Set-Cookie: Fish
+Set-Cookie: Chips
+
+
+✔ Test encodesResponseHead_AfterBytes_FollowedByBody() passed after 0.819 seconds.
+✔ Suite JSONBodyPatternTests passed after 0.851 seconds.
+✔ Test encodesMultipleCookiesHeaders() passed after 0.820 seconds.
+✔ Test encodesResponseHead() passed after 0.819 seconds.
+✔ Test encodesResponseHead_SortingHeadersByName() passed after 0.820 seconds.
+✔ Test encodesResponseHead_WithoutHeaders() passed after 0.820 seconds.
+✔ Test headerLines_IncludeSuppliedHeaders() passed after 0.820 seconds.
+✔ Test headerLines_IncludesContentSize() passed after 0.820 seconds.
+✔ Test encodesResponseHead_WithoutValues() passed after 0.820 seconds.
+✔ Test readsEntireFile() passed after 0.828 seconds.
+✔ Test encodesResponseHead_RepeatingValuesThatCannotCombine() passed after 0.825 seconds.
+✔ Test encodesRequest_WithQuery() passed after 0.825 seconds.
+✔ Test cancel_AfterRun_DoesNotCancelTheTask() passed after 0.825 seconds.
+✔ Suite HTTPEncoderTests passed after 0.858 seconds.
+✔ Test session_CancelsRequest() passed after 0.846 seconds.
+✔ Test fileSize() passed after 0.907 seconds.
+✔ Test run_ReturnsBodyResult() passed after 0.904 seconds.
+✔ Test run_ThrowsBodyError() passed after 0.904 seconds.
+✔ Suite AsyncBufferedFileSequenceTests passed after 0.937 seconds.
+✔ Test listeningLog_INETPort() passed after 0.905 seconds.
+✔ Test listeningLog_INET6Port() passed after 0.905 seconds.
+✔ Test run_Throws_WhenAlreadyCancelled() passed after 0.905 seconds.
+✔ Test cancel_CancelsTheRunningTask() passed after 0.905 seconds.
+✔ Test listeningLog_UnixPath() passed after 0.905 seconds.
+✔ Test listeningLog_Invalid() passed after 0.905 seconds.
+✔ Test disabledLogger_DoesNotExecuteErrorClosure() passed after 0.905 seconds.
+✔ Test disabledLogger_DoesNotExecuteCriticalClosure() passed after 0.905 seconds.
+✔ Test disabledLogger_DoesNotExecuteWarningClosure() passed after 0.905 seconds.
+✔ Suite TaskCancellerTests passed after 0.938 seconds.
+✔ Test listeningLog_INET() passed after 0.905 seconds.
+✔ Test listeningLog_INET6() passed after 0.905 seconds.
+✔ Test disabledLogger_DoesNotExecuteDebugClosure() passed after 0.906 seconds.
+✔ Test printLogger_DefaultCategory() passed after 0.905 seconds.
+✔ Test disabledLogger_DoesNotExecuteInfoClosure() passed after 0.906 seconds.
+✔ Suite HTTPLoggingTests passed after 0.939 seconds.
+✔ Test closeFrame_IsEchoed_AndDeliveredAsFinalMessage() passed after 0.907 seconds.
+✔ Test emptyMessages_AreSentAsOneEmptyFrame() passed after 0.907 seconds.
+✔ Test messagesOut_Ends_WhenCloseMessageIsSent() passed after 0.907 seconds.
+✔ Test messages_ThrowError_WhenAttemptedToBeConvertedToResponseFrames() passed after 0.907 seconds.
+✔ Test messages_AreSplitIntoMultipleFrames() passed after 0.907 seconds.
+✔ Test responseFramesEnds() passed after 0.907 seconds.
+✔ Test frames_CreateExpectedMessages() passed after 0.907 seconds.
+✔ Test ping_IsAnswered_AfterMoreMessagesThanCapacity_WhenHandlerReleasesItsInput() passed after 0.908 seconds.
+✔ Test frames_CreatesCloseMessage() passed after 0.908 seconds.
+✔ Test clientFrames_AreRead_OnlyAsMessagesAreReceived() passed after 0.971 seconds.
+✔ Test messagesOut_ArePulled_OnlyAsFramesAreRead() passed after 0.971 seconds.
+✔ Test frames_End_WhenClientEnds_WhileHandlerIgnoresCancellation() passed after 0.971 seconds.
+✔ Test messages_CreateExpectedFrames() passed after 0.971 seconds.
+✔ Test responseFrames() passed after 0.972 seconds.
+✔ Test messagesOut_YieldsFrames() passed after 0.972 seconds.
+✔ Test ping_IsAnswered_AfterMoreMessagesThanCapacity_WhenHandlerCancelsReadingItsInput() passed after 0.972 seconds.
+✔ Test close_IsEchoed_WhileHandlerIgnoresItsInput() passed after 0.972 seconds.
+✔ Test ping_IsAnswered_WhileHandlerIgnoresItsInput() passed after 0.972 seconds.
+✔ Test handlerVerifiesHeaders() passed after 0.973 seconds.
+✔ Test headerVerification() passed after 0.973 seconds.
+✔ Test ping_IsAnswered_AfterManyMessages_WhenCapacityIsMax_AndHandlerKeepsItsInputUnread() passed after 0.973 seconds.
+✔ Test handlerVerifiesRequestMethod() passed after 0.973 seconds.
+✔ Test webSocketKey_IsCreatedFromUUID() passed after 0.973 seconds.
+✔ Test invalidStatusLine_ThrowsError() passed after 0.973 seconds.
+✔ Suite WSHandlerTests passed after 1.007 seconds.
+✔ Test CUSTOMMethod_IsParsed() passed after 0.974 seconds.
+✔ Test responseIncludesExpectedHeaders() passed after 0.974 seconds.
+✔ Test body_IsNotParsed_WhenContentLength_IsNotProvided() passed after 0.974 seconds.
+✔ Test removingDecodedDotSegments() passed after 0.974 seconds.
+✔ Suite WebSocketHTTPHandlerTests passed after 1.008 seconds.
+✔ Test path_IsParsed() passed after 0.974 seconds.
+✔ Test invalidPathDecodes() passed after 0.974 seconds.
+✔ Test POSTMethod_IsParsed() passed after 0.974 seconds.
+✔ Test body_IsParsed_WhenContentLength_IsProvided() passed after 0.975 seconds.
+✔ Test missingCRLFAfterChunkData_ThrowsError() passed after 0.975 seconds.
+✔ Test truncatedChunkSize_ThrowsError() passed after 0.975 seconds.
+✔ Test body_IsParsed_WhenTransferEncoding_IsChunked() passed after 0.975 seconds.
+✔ Test bodySequence_CanNotReplay_WhenSizeIsGreaterThanMax() passed after 0.975 seconds.
+✔ Test percentQueryStringDecodes() passed after 0.975 seconds.
+✔ Test naughtyPath_IsParsed() passed after 0.976 seconds.
+✔ Test responseBody_IsParsed_WhenContentLength_IsProvided() passed after 0.977 seconds.
+✔ Test body_IsEmpty_WhenChunkedTerminatorOnly() passed after 0.977 seconds.
+✔ Test chunkExt_IsIgnored() passed after 0.977 seconds.
+✔ Test request_RemovesEncodedDotSegments_FromPath() passed after 0.977 seconds.
+✔ Test emptyQueryItem_Decodes() passed after 0.977 seconds.
+◇ Test case passing 2 arguments path → "/a/%2e%2e/b", expected → "/b" to standardizedPath_RemovesEncodedDotSegments(path:expected:) started.
+✔ Test truncatedChunkData_ThrowsError() passed after 0.978 seconds.
+◇ Test case passing 2 arguments path → "/a/%2E%2E/b", expected → "/b" to standardizedPath_RemovesEncodedDotSegments(path:expected:) started.
+◇ Test case passing 2 arguments path → "/a/.%2e/b", expected → "/b" to standardizedPath_RemovesEncodedDotSegments(path:expected:) started.
+◇ Test case passing 2 arguments path → "/a/..%2Fb", expected → "/b" to standardizedPath_RemovesEncodedDotSegments(path:expected:) started.
+◇ Test case passing 2 arguments path → "/a/%2e%2e%2fb", expected → "/b" to standardizedPath_RemovesEncodedDotSegments(path:expected:) started.
+◇ Test case passing 2 arguments path → "/a/b%2f..%2f..%2fc", expected → "/c" to standardizedPath_RemovesEncodedDotSegments(path:expected:) started.
+✔ Test nonNumericContentLength_ThrowsError() passed after 0.979 seconds.
+◇ Test case passing 2 arguments path → "/a/%2e/b", expected → "/a/b" to standardizedPath_RemovesEncodedDotSegments(path:expected:) started.
+◇ Test case passing 2 arguments path → "/a/%2e%2e", expected → "/" to standardizedPath_RemovesEncodedDotSegments(path:expected:) started.
+✔ Test standardizedPath() passed after 0.979 seconds.
+◇ Test case passing 2 arguments path → "/%2e%2e/%2e%2e/etc/hosts", expected → "/etc/hosts" to standardizedPath_RemovesEncodedDotSegments(path:expected:) started.
+◇ Test case passing 2 arguments path → "/a/%2e%2e/%2e%2e/%2e%2e/b", expected → "/b" to standardizedPath_RemovesEncodedDotSegments(path:expected:) started.
+◇ Test case passing 2 arguments path → "/fish%20chips/.%2e/peas", expected → "/peas" to standardizedPath_RemovesEncodedDotSegments(path:expected:) started.
+◇ Test case passing 2 arguments path → "/a/%2e%2eb/c", expected → "/a/..b/c" to standardizedPath_RemovesEncodedDotSegments(path:expected:) started.
+◇ Test case passing 2 arguments path → "/a/b%2e%2e/c", expected → "/a/b../c" to standardizedPath_RemovesEncodedDotSegments(path:expected:) started.
+◇ Test case passing 2 arguments path → "/a/%2e%2e%2e/c", expected → "/a/.../c" to standardizedPath_RemovesEncodedDotSegments(path:expected:) started.
+◇ Test case passing 2 arguments path → "/fish%20chips/peas", expected → "/fish chips/peas" to standardizedPath_RemovesEncodedDotSegments(path:expected:) started.
+✔ Test standardizedPath_RemovesEncodedDotSegments(path:expected:) with 15 test cases passed after 0.981 seconds.
+✔ Test percentEncodedPathDecodes() passed after 0.981 seconds.
+✔ Test chunkedBody_IgnoresTrailerHeaders() passed after 0.981 seconds.
+✔ Test invalidChunkSize_ThrowsError() passed after 0.981 seconds.
+✔ Test bodySequence_CanReplay_WhenSizeIsLessThanMax() passed after 0.981 seconds.
+✔ Test standardizedPaths_AreUnchanged() passed after 0.982 seconds.
+✔ Test GETMethod_IsParsed() passed after 0.981 seconds.
+◇ Test case passing 1 argument path → "/" to standardizedPath_IsDetected(path:) started.
+✔ Test contentLengthAndTransferEncoding_ThrowsError() passed after 0.981 seconds.
+✔ Test body_ThrowsError_WhenSequenceEnds() passed after 0.981 seconds.
+◇ Test case passing 1 argument path → "/user" to standardizedPath_IsDetected(path:) started.
+✔ Test responseInvalidStatusLine_ThrowsErrorM() passed after 0.981 seconds.
+◇ Test case passing 1 argument path → "/user/0" to standardizedPath_IsDetected(path:) started.
+◇ Test case passing 1 argument path → "/fish.html" to standardizedPath_IsDetected(path:) started.
+✔ Test negativeContentLength_ThrowsError() passed after 0.981 seconds.
+◇ Test case passing 1 argument path → "/a..b/c." to standardizedPath_IsDetected(path:) started.
+◇ Test case passing 1 argument path → "/~a_b-c" to standardizedPath_IsDetected(path:) started.
+◇ Test case passing 1 argument path → "" to unstandardizedPath_IsDetected(path:) started.
+✔ Test standardizedPath_IsDetected(path:) with 6 test cases passed after 0.981 seconds.
+✔ Test responseBody_IsNotParsed_WhenContentLength_IsNotProvided() passed after 0.981 seconds.
+◇ Test case passing 1 argument path → "a" to unstandardizedPath_IsDetected(path:) started.
+◇ Test case passing 1 argument path → "//" to unstandardizedPath_IsDetected(path:) started.
+✔ Test headers_AreParsed() passed after 0.982 seconds.
+◇ Test case passing 1 argument path → "//a" to unstandardizedPath_IsDetected(path:) started.
+◇ Test case passing 1 argument path → "/a/" to unstandardizedPath_IsDetected(path:) started.
+◇ Test case passing 1 argument path → "/a//b" to unstandardizedPath_IsDetected(path:) started.
+◇ Test case passing 1 argument path → "/." to unstandardizedPath_IsDetected(path:) started.
+◇ Test case passing 1 argument path → "/.." to unstandardizedPath_IsDetected(path:) started.
+◇ Test case passing 1 argument path → "/a/../b" to unstandardizedPath_IsDetected(path:) started.
+◇ Test case passing 1 argument path → "/.a" to unstandardizedPath_IsDetected(path:) started.
+◇ Test case passing 1 argument path → "/a%2e" to unstandardizedPath_IsDetected(path:) started.
+◇ Test case passing 1 argument path → "/a?b" to unstandardizedPath_IsDetected(path:) started.
+◇ Test case passing 1 argument path → "*" to unstandardizedPath_IsDetected(path:) started.
+◇ Test case passing 1 argument path → "http://a/b" to unstandardizedPath_IsDetected(path:) started.
+◇ Test case passing 1 argument path → "/é" to unstandardizedPath_IsDetected(path:) started.
+✔ Test unsupportedTransferEncoding_ThrowsError() passed after 0.982 seconds.
+✔ Test unstandardizedPath_IsDetected(path:) with 15 test cases passed after 0.982 seconds.
+✔ Suite HTTPDecoderTests passed after 1.018 seconds.
+✔ Test getETagValue_isStable_forSameFile() passed after 0.984 seconds.
+✔ Test getETagValue_collides_whenMtimeAndSizeMatchButContentsDiffer() passed after 1.004 seconds.
+✔ Test getETagValue_returnsNil_whenFileIsMissing() passed after 1.005 seconds.
+✔ Test getETagValue_differs_whenSizeDiffers() passed after 1.005 seconds.
+✔ Test doubleConversion() passed after 1.006 seconds.
+✔ Test getETagValue_isStrong_quoted_andHasNoWeakPrefix() passed after 1.006 seconds.
+✔ Test stringConversion() passed after 1.006 seconds.
+✔ Test boolConversion() passed after 1.006 seconds.
+✔ Test session_ReturnsError() passed after 1.010 seconds.
+✔ Test floatConversion() passed after 1.007 seconds.
+✔ Test enumConversion() passed after 1.007 seconds.
+✔ Test float32Conversion() passed after 1.007 seconds.
+✔ Suite URLSessionAsyncTests passed after 1.044 seconds.
+✔ Test connectionDisconnects_WhenErrorIsReceived() passed after 1.007 seconds.
+✔ Test uIntConversion() passed after 1.007 seconds.
+✔ Test complete_LetsTheCurrentRequestFinish() passed after 1.007 seconds.
+✔ Test getETagValue_differs_whenMtimeDiffers() passed after 1.008 seconds.
+✔ Test connection_ReceivesRequest() passed after 1.008 seconds.
+✔ Suite HTTPCacheControlTests passed after 1.044 seconds.
+✔ Test intConversion() passed after 1.009 seconds.
+✔ Test connectionResponse_IsSent() passed after 1.008 seconds.
+✔ Suite HTTPRouteParameterValueTests passed after 1.045 seconds.
+✔ Test connectionResponse_SendsSmallBodyWithHead_InOneWrite() passed after 1.008 seconds.
+✔ Test webSocket_MaskedClientFrames_AreDeliveredToHandlerUnmasked() passed after 1.010 seconds.
+✔ Test connectionTunnel_ReceivesBytesSentWithTheRequest() passed after 1.010 seconds.
+✔ Test connectionRequestsAreReceived_WhileConnectionIsKeptAlive() passed after 1.010 seconds.
+✔ Test webSocket_ClientDisconnect_EndsConnectionWithoutError() passed after 1.011 seconds.
+✔ Test webSocket_OversizedClientFrame_ClosesWithMessageTooBig() passed after 1.012 seconds.
+✔ Test webSocket_UnmaskedClientFrame_ClosesWithProtocolError() passed after 1.012 seconds.
+✔ Test connectionTunnel_SetsSocketOptions() passed after 1.012 seconds.
+◇ Test case passing 1 argument count → 0 to connectionResponse_SendsWholeBody(count:) started.
+✔ Test connectionResponse_SendsStreamedBodyAfterHead() passed after 1.013 seconds.
+◇ Test case passing 1 argument count → 1 to connectionResponse_SendsWholeBody(count:) started.
+◇ Test case passing 1 argument count → 4096 to connectionResponse_SendsWholeBody(count:) started.
+✔ Test connectionHostName() passed after 1.013 seconds.
+◇ Test case passing 1 argument count → 4097 to connectionResponse_SendsWholeBody(count:) started.
+✔ Test connectionResponse_IncludesGeneratedDateHeader() passed after 1.014 seconds.
+◇ Test case passing 1 argument count → 1000000 to connectionResponse_SendsWholeBody(count:) started.
+✔ Test connectionResponses_DoNotIncludeBytesOfEarlierResponses() passed after 1.016 seconds.
+✔ Test values() passed after 1.016 seconds.
+✔ Test names_FoldOnlyLetters() passed after 1.017 seconds.
+✔ Test lowercased_FoldsOnlyASCIILetters() passed after 1.017 seconds.
+✔ Test stringValue() passed after 1.017 seconds.
+✔ Test names_CompareIgnoringASCIICase() passed after 1.017 seconds.
+◇ Test case passing 1 argument line → "Fish" to missingColon_Throws(line:) started.
+✔ Test invalidUTF8InValue_Throws() passed after 1.018 seconds.
+◇ Test case passing 1 argument line → "Fish Chips" to missingColon_Throws(line:) started.
+◇ Test case passing 1 argument line → "   " to missingColon_Throws(line:) started.
+◇ Test case passing 1 argument line → "	" to missingColon_Throws(line:) started.
+✔ Test missingColon_Throws(line:) with 4 test cases passed after 1.019 seconds.
+◇ Test case passing 1 argument line → " Fish: Chips" to invalidName_Throws(line:) started.
+◇ Test case passing 1 argument line → "	Fish: Chips" to invalidName_Throws(line:) started.
+◇ Test case passing 1 argument line → " : Chips" to invalidName_Throws(line:) started.
+◇ Test case passing 1 argument line → "Fried Fish: Chips" to invalidName_Throws(line:) started.
+◇ Test case passing 1 argument line → "Fish(1): Chips" to invalidName_Throws(line:) started.
+◇ Test case passing 1 argument line → "Fish"@": Chips" to invalidName_Throws(line:) started.
+◇ Test case passing 1 argument line → "Fish: Chips" to invalidName_Throws(line:) started.
+✔ Test rawValue_IsKeptAsWritten() passed after 1.020 seconds.
+◇ Test case passing 1 argument line → "Fish◇ Test case passing 1 argument line → "Fish: Chips" to invalidName_Throws(line:) started.
+✔ Suite HTTPHeadersTests passed after 1.058 seconds.
+◇ Test case passing 2 arguments input → " 	 a b	 ", expected → "a b" to bytes_TrimOptionalWhitespace(input:expected:) started.
+◇ Test case passing 1 argument line → "Café: Crème" to invalidName_Throws(line:) started.
+◇ Test case passing 2 arguments input → "a", expected → "a" to bytes_TrimOptionalWhitespace(input:expected:) started.
+✔ Test invalidName_Throws(line:) with 10 test cases passed after 1.021 seconds.
+◇ Test case passing 2 arguments input → " 	 ", expected → "" to bytes_TrimOptionalWhitespace(input:expected:) started.
+◇ Test case passing 2 arguments input → "", expected → "" to bytes_TrimOptionalWhitespace(input:expected:) started.
+◇ Test case passing 2 arguments input → "a", expected → "a" to bytes_TrimOptionalWhitespace(input:expected:) started.
+✔ Test bytes_TrimOptionalWhitespace(input:expected:) with 5 test cases passed after 1.021 seconds.
+✔ Test bytes_ReadLines() passed after 1.021 seconds.
+◇ Test case passing 1 argument line → "Fish: FriedChips" to carriageReturnInValue_Throws(line:) started.
+✔ Test deleteInValue_Throws() passed after 1.021 seconds.
+◇ Test case passing 1 argument line → "Fish: Chips" to carriageReturnInValue_Throws(line:) started.
+◇ Test case passing 1 argument line → "Fish:Chips" to carriageReturnInValue_Throws(line:) started.
+✔ Test tokenCharacters() passed after 1.021 seconds.
+◇ Test case passing 1 argument byte → 1 to controlCharacterInValue_Throws(byte:) started.
+✔ Test carriageReturnInValue_Throws(line:) with 3 test cases passed after 1.022 seconds.
+◇ Test case passing 1 argument byte → 8 to controlCharacterInValue_Throws(byte:) started.
+◇ Test case passing 1 argument byte → 11 to controlCharacterInValue_Throws(byte:) started.
+◇ Test case passing 1 argument byte → 12 to controlCharacterInValue_Throws(byte:) started.
+✔ Test bytes_ReadPrefix() passed after 1.022 seconds.
+◇ Test case passing 1 argument byte → 27 to controlCharacterInValue_Throws(byte:) started.
+◇ Test case passing 1 argument byte → 31 to controlCharacterInValue_Throws(byte:) started.
+✔ Test controlCharacterInValue_Throws(byte:) with 6 test cases passed after 1.023 seconds.
+◇ Test case passing 2 arguments token → "keep-alive", expected → true to bytes_EqualsIgnoringCase(token:expected:) started.
+✔ Test bytes_RemoveLast() passed after 1.023 seconds.
+◇ Test case passing 2 arguments token → "keep-aliv", expected → false to bytes_EqualsIgnoringCase(token:expected:) started.
+✔ Test emptyName_Throws() passed after 1.023 seconds.
+◇ Test case passing 2 arguments token → "keep-alive2", expected → false to bytes_EqualsIgnoringCase(token:expected:) started.
+◇ Test case passing 2 arguments token → "", expected → false to bytes_EqualsIgnoringCase(token:expected:) started.
+✔ Test bytes_EqualsIgnoringCase(token:expected:) with 4 test cases passed after 1.023 seconds.
+✔ Test unreservedCharacters() passed after 1.023 seconds.
+✔ Test tabInsideValue_IsKept() passed after 1.023 seconds.
+✔ Test response_Throws_WhenHeaderIsInvalid() passed after 1.024 seconds.
+◇ Test case passing 1 argument line → "Fish : Chips" to whitespaceBeforeColon_Throws(line:) started.
+✔ Test whitespaceCharacters() passed after 1.024 seconds.
+◇ Test case passing 1 argument line → "Fish	: Chips" to whitespaceBeforeColon_Throws(line:) started.
+◇ Test case passing 1 argument line → "Fish 	 : Chips" to whitespaceBeforeColon_Throws(line:) started.
+✔ Test whitespaceBeforeColon_Throws(line:) with 3 test cases passed after 1.024 seconds.
+✔ Test replacementCharacterInValue_IsRead() passed after 1.024 seconds.
+✔ Test statusLine_IsTrimmed() passed after 1.024 seconds.
+✔ Test bytes_MakeString() passed after 1.024 seconds.
+✔ Test nulInValue_Throws() passed after 1.024 seconds.
+◇ Test case passing 3 arguments line → "Fish: Chips", name → "Fish", value → "Chips" to validHeader_IsRead(line:name:value:) started.
+◇ Test case passing 1 argument input → "GET /hello HTTP/1.1
+Fish : Chips
+
+" to request_Throws_WhenHeaderIsInvalid(input:) started.
+◇ Test case passing 1 argument input → "GET /hello HTTP/1.1
+: Chips
+
+" to request_Throws_WhenHeaderIsInvalid(input:) started.
+◇ Test case passing 1 argument input → "GET /hello HTTP/1.1
+Fish
+
+" to request_Throws_WhenHeaderIsInvalid(input:) started.
+◇ Test case passing 1 argument input → "GET /hello HTTP/1.1
+Fried Fish: Chips
+
+" to request_Throws_WhenHeaderIsInvalid(input:) started.
+◇ Test case passing 3 arguments line → "Fish: Chips", name → "Fish", value → "Chips" to validHeader_IsRead(line:name:value:) started.
+◇ Test case passing 1 argument input → "GET /hello HTTP/1.1
+Fish: Chips
+ Folded: Line
+
+" to request_Throws_WhenHeaderIsInvalid(input:) started.
+◇ Test case passing 1 argument input → "GET /hello HTTP/1.1
+Fish: FriedChips
+
+" to request_Throws_WhenHeaderIsInvalid(input:) started.
+◇ Test case passing 1 argument input → "GET /hello HTTP/1.1
+Fish: Fried◇ Test case passing 3 arguments line → "fish:chips", name → "fish", value → "chips" to validHeader_IsRead(line:name:value:) started.
+✔ Test request_Throws_WhenHeaderIsInvalid(input:) with 7 test cases passed after 1.026 seconds.
+◇ Test case passing 3 arguments line → "Fish: 	 Chips 	 ", name → "Fish", value → "Chips" to validHeader_IsRead(line:name:value:) started.
+◇ Test case passing 3 arguments line → "Fish:", name → "Fish", value → "" to validHeader_IsRead(line:name:value:) started.
+✔ Test fieldValueControlCharacters() passed after 1.026 seconds.
+◇ Test case passing 3 arguments line → "Fish: ", name → "Fish", value → "" to validHeader_IsRead(line:name:value:) started.
+✔ Test protocolFrames_CloseStream_WithErrorsCloseCode() passed after 1.026 seconds.
+◇ Test case passing 3 arguments line → "Fish: a:b", name → "Fish", value → "a:b" to validHeader_IsRead(line:name:value:) started.
+◇ Test case passing 3 arguments line → "Fish::b", name → "Fish", value → ":b" to validHeader_IsRead(line:name:value:) started.
+◇ Test case passing 3 arguments line → "!#$%&'*+-.^_`|~09azAZ: ok", name → "!#$%&'*+-.^_`|~09azAZ", value → "ok" to validHeader_IsRead(line:name:value:) started.
+✔ Test bytes_TrimWhitespace() passed after 1.027 seconds.
+◇ Test case passing 3 arguments line → "Fish: Crème Brûlée", name → "Fish", value → "Crème Brûlée" to validHeader_IsRead(line:name:value:) started.
+◇ Test case passing 3 arguments line → "Fish:  Chips ", name → "Fish", value → " Chips " to validHeader_IsRead(line:name:value:) started.
+✔ Test validHeader_IsRead(line:name:value:) with 11 test cases passed after 1.028 seconds.
+◇ Test case passing 2 arguments input → "a,b", expected → ["a", "b"] to bytes_ReadElements(input:expected:) started.
+◇ Test case passing 2 arguments input → "a", expected → ["a"] to bytes_ReadElements(input:expected:) started.
+◇ Test case passing 2 arguments input → "", expected → [] to bytes_ReadElements(input:expected:) started.
+✔ Test clientSequence_RejectsOversizedFrames() passed after 1.030 seconds.
+◇ Test case passing 2 arguments input → ",", expected → [""] to bytes_ReadElements(input:expected:) started.
+✔ Test protocolFrames_CallOnTermination_WhenReleasedBeforeTheEnd() passed after 1.030 seconds.
+◇ Test case passing 2 arguments input → "a,", expected → ["a"] to bytes_ReadElements(input:expected:) started.
+◇ Test case passing 2 arguments input → ",a,,b", expected → ["", "a", "", "b"] to bytes_ReadElements(input:expected:) started.
+✔ Test bytes_ReadElements(input:expected:) with 6 test cases passed after 1.031 seconds.
+✔ Suite HTTPDecoderHeaderTests passed after 1.072 seconds.
+✔ Test protocolFrames_CatchErrors_AndCloseStream() passed after 1.032 seconds.
+✔ Test sequenceDecodesFramesFromBytes() passed after 1.032 seconds.
+✔ Test clientSequence_DeliversMaskedFramesUnmasked() passed after 1.033 seconds.
+✔ Test clientSequence_RejectsUnmaskedFrames() passed after 1.033 seconds.
+✔ Test server_DisconnectsWaitingRequests_WhenStopped() passed after 1.036 seconds.
+✔ Test server_SetsTCPNoDelay_OnAcceptedConnections() passed after 1.040 seconds.
+✔ Test protocolFrames_CallOnTermination_WhenReadToTheEnd() passed after 1.042 seconds.
+✔ Suite WSFrameSequenceTests passed after 1.083 seconds.
+✔ Test webSocketConnectionToVI() passed after 1.053 seconds.
+✔ Suite WSFrameEncoderTests passed after 1.085 seconds.
+✔ Test run_DoesNotPreparePool_WhenPortIsInUse() passed after 1.048 seconds.
+✔ Test unhandledRequest_ResponseIncludesDateHeader() passed after 1.054 seconds.
+✔ Test keepAlive_IsAddedToResponses() passed after 1.055 seconds.
+✔ Test defaultLoggerFallback_IsPrintLogger() passed after 1.055 seconds.
+✔ Test handlerErrors_Return500() passed after 1.056 seconds.
+✔ Test connections_AreHandled_FallbackTaskGroup() passed after 1.057 seconds.
+✔ Test waitUntilListing_ThrowsWhen_TaskIsCancelled() passed after 1.058 seconds.
+✔ Test requests_IncludeLocalAddress() passed after 1.070 seconds.
+✔ Test complete_EndsRequests_WhileWaitingForARequest() passed after 1.075 seconds.
+✔ Test handlerError_ResponseIncludesDateHeader() passed after 1.077 seconds.
+✔ Test tunnelHandlerReturns_ServerClosesConnection() passed after 1.079 seconds.
+✔ Test stop_LeavesListeningSocketOpen_WhileTheListenerIsUsingIt() passed after 1.079 seconds.
+✔ Test server_ReturnsWebSocketFramesToURLSession_16BitMessage() passed after 1.081 seconds.
+✔ Test deadline_ThrowsError_WhenTestThrows() passed after 1.082 seconds.
+✔ Test server_ClosesWebSocket_WhenFrameExceedsConfiguredMaxSize() passed after 1.083 seconds.
+✔ Test deadline_Returns_WhenTestFinishesInTime() passed after 1.084 seconds.
+✔ Test throwsError_WhenSocketAlreadyListening() passed after 1.085 seconds.
+✔ Test server_StartsOnIP4Socket() passed after 1.089 seconds.
+✔ Test waitUntilListing_ThrowsBindError_WhenRunHasAlreadyFailed() passed after 1.090 seconds.
+✔ Test server_ListeningAddress_IP6() passed after 1.090 seconds.
+✔ Test proxyHandler_ReturnsWholeBody_WhenUpstreamResponseIsCompressed() passed after 1.098 seconds.
+✔ Test taskCanBeCancelled() passed after 1.098 seconds.
+✔ Test waitUntilListing_WaitsUntil_SocketIsListening() passed after 1.098 seconds.
+✔ Test stop_ThrowsDisconnected_WhenCalledAsSoonAsListening() passed after 1.114 seconds.
+✔ Test throwsError_WhenAlreadyStarted() passed after 1.114 seconds.
+✔ Test waitUntilListing_ThrowsBindError_WhenPortIsInUse() passed after 1.114 seconds.
+✔ Test taskCanBeCancelled_AsSoonAsListening() passed after 1.121 seconds.
+✔ Test deadline_ThrowsTimeout_WhenTestTakesLonger() passed after 1.134 seconds.
+✔ Suite DeadlineTraitTests passed after 1.177 seconds.
+✔ Test server_AllowsExistingConnectionsToDisconnect_WhenStopped() passed after 1.138 seconds.
+✔ Test server_StartsOnUnixSocket() passed after 1.140 seconds.
+✔ Test requests_IncludeRemoteAddress() passed after 1.144 seconds.
+✔ Test handlerTimeout_Returns500() passed after 1.277 seconds.
+✔ Test handlerTimeout_ResponseIncludesDateHeader() passed after 1.278 seconds.
+✔ Test stop_StopsAccepting_WhenConnectionsAreWaiting() passed after 1.282 seconds.
+✔ Test connectionResponse_SendsWholeBody(count:) with 5 test cases passed after 1.291 seconds.
+✔ Suite HTTPConnectionTests passed after 1.329 seconds.
+✔ Test restarts_AfterStopped() passed after 1.289 seconds.
+✔ Test unmatchedRequests_Return404() passed after 1.289 seconds.
+✔ Test connections_AreHandled_DiscardingTaskGroup() passed after 1.292 seconds.
+✔ Test waitsUntilListening() passed after 1.449 seconds.
+✔ Test run_Throws_WhenConfigureListeningSocketThrows() passed after 1.449 seconds.
+✔ Test waitUntilListing_ThrowsWhen_TimeoutExpires() passed after 1.449 seconds.
+✔ Test taskCanBeCancelled_AfterServerIsStopped() passed after 1.450 seconds.
+✔ Test server_ConfiguresListeningSocket() passed after 1.450 seconds.
+✔ Test server_ListeningAddress_Loopback() passed after 1.450 seconds.
+✔ Test stop_ReturnsBeforeTimeout_WhenTheListenerIsNotWaiting() passed after 1.451 seconds.
+✔ Test stop_ClosesListeningSocket() passed after 1.451 seconds.
+✔ Test taskCanBeCancelled_WithoutLoggingAnError() passed after 1.452 seconds.
+✔ Test defaultLogger_IsOSLog() passed after 1.452 seconds.
+✔ Test requests_IncludeLocalAddress_UnixSocket() passed after 1.455 seconds.
+✔ Test routes_To_ParamaterPackWithRequest() passed after 1.455 seconds.
+✔ Test stop_ReturnsBeforeTimeout_WhenServerIsIdle() passed after 1.456 seconds.
+✔ Test requests_AreMatchedToHandlers_ViaRoute() passed after 1.457 seconds.
+✔ Test server_ReturnsWebSocketFramesToURLSession() passed after 1.461 seconds.
+✔ Test server_ReturnsWebSocketFrames() passed after 1.461 seconds.
+✔ Test requests_larger_than_shared_buffer() passed after 1.469 seconds.
+✔ Test server_Returns500_WhenHandlerTimesout() passed after 1.815 seconds.
+✔ Suite HTTPServerTests passed after 1.860 seconds.
+✔ Test run with 711 tests in 61 suites passed after 1.864 seconds.
