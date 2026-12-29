@@ -1,0 +1,110 @@
+$ swift test --skip-build --disable-xctest --filter NIOPosixTests --experimental-maximum-parallelization-width 4
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "EventLoopFuture.getAbandoningOnCancel()" started.
+◇ Suite "NIORandomizedDNSResolverTest" started.
+◇ Suite NIOTransportAccessibleChannelCoreTests started.
+◇ Suite StrictCrashTests started.
+◇ Suite LoopBoundCrashTests started.
+◇ Suite EventLoopCrashTests started.
+◇ Suite "NIOThreadPoolTest" started.
+◇ Suite "EventLoopFutureTest" started.
+◇ Suite "MultiThreadedEventLoopGroupTests" started.
+◇ Test survivesCancellationRacingTheFuturesCompletion() started.
+◇ Suite SystemCrashTests started.
+◇ Test throwsCancellationErrorAndAbandonsTheFutureOnCancellation() started.
+◇ Test returnsValueOfAlreadySucceededFuture() started.
+◇ Test returnsValueOfFutureThatSucceedsLater() started.
+◇ Test throwsErrorOfFailedFuture() started.
+◇ Test throwsCancellationErrorIfTheTaskIsAlreadyCancelled() started.
+◇ Test defaultInitializerResolves() started.
+◇ Test setChecksEventLoop() started.
+◇ Test eventLoopScheduleAfterShutdown() started.
+◇ Test initChecksEventLoop() started.
+◇ Test setOfBoxChecksEventLoop() started.
+◇ Test initOfBoxChecksEventLoop() started.
+◇ Test getOfBoxChecksEventLoop() started.
+◇ Test getChecksEventLoop() started.
+◇ Test disablingSingletonsEnabledValueTwice() started.
+◇ Test enablingSingletonsEnabledValueTwice() started.
+◇ Test settingTheSuggestedSingletonGroupLoopCountToANegativeValue() started.
+◇ Test assertNotInEventLoop() started.
+◇ Test settingTheSuggestedSingletonGroupChangeAfterUse() started.
+◇ Test waitCrashesWhenOnEL() started.
+◇ Test usingTheSingletonBlockingPoolWhenDisabled() started.
+◇ Test usingTheSingletonGroupWhenDisabled() started.
+◇ Test multiThreadedELGCrashesOnZeroThreads() started.
+◇ Test schedulingEndlesslyInELShutdown() started.
+◇ Test preconditionNotInEventLoop() started.
+◇ Test settingTheSingletonEnabledValueAfterUse() started.
+◇ Test assertInEventLoop() started.
+◇ Test preconditionInEventLoop() started.
+◇ Test enablingThenDisablingSingletonsEnabledValue() started.
+◇ Test leakingAPromiseCrashes() started.
+◇ Test testAsyncThreadPoolNotActiveError() started.
+◇ Test settingTheSuggestedSingletonGroupCountTwice() started.
+◇ Test settingTheSuggestedSingletonGroupLoopCountToZero() started.
+◇ Test testAsyncThreadPoolErrorPropagation() started.
+◇ Test testThreadPoolStartsMultipleTimes() started.
+◇ Test testCanPinThreadsToCores() started.
+◇ Test testAsyncShutdownWorks() started.
+◇ Test testAsyncThreadPoolCancellation() started.
+◇ Test testThreadNamesAreSetUp() started.
+◇ Test testFutureFulfilledIfHasResult() started.
+◇ Test testSchedule() started.
+◇ Test testAsyncThreadPool() started.
+◇ Test ebadfIsUnacceptable() started.
+◇ Test testUnderlyingSocketAccessForSocketBasedChannel() started.
+◇ Test testUnderlyingTransportForUnsupportedChannels() started.
+◇ Test testUnderlyingTransportConformanceForExpectedChannels() started.
+✔ Test returnsValueOfFutureThatSucceedsLater() passed after 0.008 seconds.
+✔ Test returnsValueOfAlreadySucceededFuture() passed after 0.009 seconds.
+✔ Test throwsCancellationErrorAndAbandonsTheFutureOnCancellation() passed after 0.010 seconds.
+✔ Test throwsCancellationErrorIfTheTaskIsAlreadyCancelled() passed after 0.010 seconds.
+✔ Test throwsErrorOfFailedFuture() passed after 0.012 seconds.
+✔ Test setChecksEventLoop() passed after 0.133 seconds.
+✔ Test eventLoopScheduleAfterShutdown() passed after 0.136 seconds.
+✔ Suite StrictCrashTests passed after 0.775 seconds.
+✔ Test setOfBoxChecksEventLoop() passed after 0.776 seconds.
+✔ Test initChecksEventLoop() passed after 1.232 seconds.
+✔ Test initOfBoxChecksEventLoop() passed after 1.558 seconds.
+✔ Test getOfBoxChecksEventLoop() passed after 1.609 seconds.
+✔ Test getChecksEventLoop() passed after 2.513 seconds.
+✔ Suite LoopBoundCrashTests passed after 2.515 seconds.
+✔ Test disablingSingletonsEnabledValueTwice() passed after 2.516 seconds.
+✔ Test enablingSingletonsEnabledValueTwice() passed after 3.003 seconds.
+✔ Test defaultInitializerResolves() passed after 3.009 seconds.
+✔ Test settingTheSuggestedSingletonGroupLoopCountToANegativeValue() passed after 3.748 seconds.
+◇ Test dnsFailurePropagates() started.
+✔ Test settingTheSuggestedSingletonGroupChangeAfterUse() passed after 3.789 seconds.
+✔ Test assertNotInEventLoop() passed after 4.186 seconds.
+✔ Test waitCrashesWhenOnEL() passed after 4.719 seconds.
+✔ Test usingTheSingletonGroupWhenDisabled() passed after 5.001 seconds.
+✔ Test usingTheSingletonBlockingPoolWhenDisabled() passed after 5.235 seconds.
+✔ Test multiThreadedELGCrashesOnZeroThreads() passed after 5.805 seconds.
+✔ Test schedulingEndlesslyInELShutdown() passed after 6.103 seconds.
+✔ Test preconditionNotInEventLoop() passed after 6.560 seconds.
+✔ Test settingTheSingletonEnabledValueAfterUse() passed after 6.884 seconds.
+✔ Test assertInEventLoop() passed after 7.415 seconds.
+✔ Test enablingThenDisablingSingletonsEnabledValue() passed after 7.761 seconds.
+✔ Test preconditionInEventLoop() passed after 7.763 seconds.
+✔ Test leakingAPromiseCrashes() passed after 8.040 seconds.
+✔ Test testAsyncThreadPoolNotActiveError() passed after 8.043 seconds.
+✔ Test settingTheSuggestedSingletonGroupCountTwice() passed after 8.608 seconds.
+✔ Test testAsyncThreadPoolErrorPropagation() passed after 8.608 seconds.
+✔ Test testCanPinThreadsToCores() passed after 8.623 seconds.
+✔ Test testThreadPoolStartsMultipleTimes() passed after 8.625 seconds.
+✔ Test testAsyncShutdownWorks() passed after 8.645 seconds.
+✔ Test settingTheSuggestedSingletonGroupLoopCountToZero() passed after 8.646 seconds.
+✔ Test testFutureFulfilledIfHasResult() passed after 8.646 seconds.
+✔ Test testSchedule() passed after 8.652 seconds.
+✔ Suite EventLoopCrashTests passed after 8.655 seconds.
+◇ Test testFutureFulfilledIfHasError() started.
+◇ Test testFlatSchedule() started.
+✔ Test testAsyncThreadPoolCancellation() passed after 8.654 seconds.
+✔ Test testThreadNamesAreSetUp() passed after 8.654 seconds.
+✔ Test testAsyncThreadPool() passed after 8.656 seconds.
+✔ Suite "NIOThreadPoolTest" passed after 9.343 seconds.
+Note: Some test targets reported failures:
+  - NIOPosixTests (Swift Testing)

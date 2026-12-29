@@ -1,0 +1,470 @@
+$ swift test --skip-build --disable-xctest --filter NIOPosixTests --experimental-maximum-parallelization-width 2
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "EventLoopFuture.getAbandoningOnCancel()" started.
+◇ Suite "NIORandomizedDNSResolverTest" started.
+◇ Suite StrictCrashTests started.
+◇ Suite NIOTransportAccessibleChannelCoreTests started.
+◇ Suite "NIOThreadPoolTest" started.
+◇ Suite SystemCrashTests started.
+◇ Suite "EventLoopFutureTest" started.
+◇ Suite LoopBoundCrashTests started.
+◇ Suite EventLoopCrashTests started.
+◇ Test throwsErrorOfFailedFuture() started.
+◇ Test throwsCancellationErrorIfTheTaskIsAlreadyCancelled() started.
+◇ Test returnsValueOfFutureThatSucceedsLater() started.
+◇ Test returnsValueOfAlreadySucceededFuture() started.
+◇ Suite "MultiThreadedEventLoopGroupTests" started.
+◇ Test survivesCancellationRacingTheFuturesCompletion() started.
+◇ Test defaultInitializerResolves() started.
+◇ Test eventLoopScheduleAfterShutdown() started.
+◇ Test testUnderlyingSocketAccessForSocketBasedChannel() started.
+◇ Test testUnderlyingTransportForUnsupportedChannels() started.
+◇ Test testUnderlyingTransportConformanceForExpectedChannels() started.
+◇ Test testAsyncThreadPoolErrorPropagation() started.
+◇ Test testAsyncShutdownWorks() started.
+◇ Test testAsyncThreadPoolNotActiveError() started.
+◇ Test testAsyncThreadPoolCancellation() started.
+◇ Test testThreadNamesAreSetUp() started.
+◇ Test testAsyncThreadPool() started.
+◇ Test throwsCancellationErrorAndAbandonsTheFutureOnCancellation() started.
+◇ Test testThreadPoolStartsMultipleTimes() started.
+◇ Test ebadfIsUnacceptable() started.
+◇ Test initChecksEventLoop() started.
+◇ Test initOfBoxChecksEventLoop() started.
+◇ Test getChecksEventLoop() started.
+◇ Test setChecksEventLoop() started.
+◇ Test testCanPinThreadsToCores() started.
+◇ Test getOfBoxChecksEventLoop() started.
+◇ Test leakingAPromiseCrashes() started.
+◇ Test preconditionInEventLoop() started.
+◇ Test enablingSingletonsEnabledValueTwice() started.
+◇ Test assertInEventLoop() started.
+◇ Test setOfBoxChecksEventLoop() started.
+◇ Test settingTheSuggestedSingletonGroupCountTwice() started.
+◇ Test schedulingEndlesslyInELShutdown() started.
+◇ Test multiThreadedELGCrashesOnZeroThreads() started.
+◇ Test usingTheSingletonBlockingPoolWhenDisabled() started.
+◇ Test settingTheSuggestedSingletonGroupLoopCountToANegativeValue() started.
+◇ Test usingTheSingletonGroupWhenDisabled() started.
+◇ Test waitCrashesWhenOnEL() started.
+◇ Test settingTheSuggestedSingletonGroupChangeAfterUse() started.
+◇ Test assertNotInEventLoop() started.
+◇ Test settingTheSuggestedSingletonGroupLoopCountToZero() started.
+◇ Test preconditionNotInEventLoop() started.
+◇ Test enablingThenDisablingSingletonsEnabledValue() started.
+◇ Test settingTheSingletonEnabledValueAfterUse() started.
+◇ Test disablingSingletonsEnabledValueTwice() started.
+◇ Test testFutureFulfilledIfHasResult() started.
+◇ Test testSchedule() started.
+✔ Test throwsErrorOfFailedFuture() passed after 0.004 seconds.
+✔ Test throwsCancellationErrorIfTheTaskIsAlreadyCancelled() passed after 0.004 seconds.
+✔ Test returnsValueOfAlreadySucceededFuture() passed after 0.004 seconds.
+✔ Test returnsValueOfFutureThatSucceedsLater() passed after 0.004 seconds.
+✔ Test defaultInitializerResolves() passed after 0.005 seconds.
+◇ Test dnsFailurePropagates() started.
+✔ Test survivesCancellationRacingTheFuturesCompletion() passed after 0.159 seconds.
+✔ Test testUnderlyingSocketAccessForSocketBasedChannel() passed after 0.160 seconds.
+✔ Test eventLoopScheduleAfterShutdown() passed after 0.161 seconds.
+✔ Suite StrictCrashTests passed after 0.162 seconds.
+✔ Test testUnderlyingTransportForUnsupportedChannels() passed after 0.162 seconds.
+✔ Test testAsyncThreadPoolErrorPropagation() passed after 0.168 seconds.
+✔ Test testAsyncShutdownWorks() passed after 0.172 seconds.
+✔ Test testAsyncThreadPoolNotActiveError() passed after 0.173 seconds.
+✔ Test testAsyncThreadPoolCancellation() passed after 0.175 seconds.
+✔ Test testThreadNamesAreSetUp() passed after 0.176 seconds.
+✔ Test testUnderlyingTransportConformanceForExpectedChannels() passed after 0.176 seconds.
+✔ Suite NIOTransportAccessibleChannelCoreTests passed after 0.177 seconds.
+✔ Test testAsyncThreadPool() passed after 0.177 seconds.
+✔ Test throwsCancellationErrorAndAbandonsTheFutureOnCancellation() passed after 0.178 seconds.
+✔ Suite "EventLoopFuture.getAbandoningOnCancel()" passed after 0.179 seconds.
+✔ Test testThreadPoolStartsMultipleTimes() passed after 0.186 seconds.
+✔ Test ebadfIsUnacceptable() passed after 0.492 seconds.
+✔ Suite SystemCrashTests passed after 0.837 seconds.
+✔ Test initChecksEventLoop() passed after 1.276 seconds.
+✔ Test initOfBoxChecksEventLoop() passed after 1.703 seconds.
+✔ Test getChecksEventLoop() passed after 1.750 seconds.
+✔ Test testCanPinThreadsToCores() passed after 1.751 seconds.
+✔ Suite "NIOThreadPoolTest" passed after 2.677 seconds.
+✔ Test setChecksEventLoop() passed after 2.678 seconds.
+✔ Test getOfBoxChecksEventLoop() passed after 2.715 seconds.
+✔ Test leakingAPromiseCrashes() passed after 3.603 seconds.
+✔ Test preconditionInEventLoop() passed after 3.677 seconds.
+✔ Test enablingSingletonsEnabledValueTwice() passed after 4.395 seconds.
+✔ Test assertInEventLoop() passed after 4.567 seconds.
+✔ Test settingTheSuggestedSingletonGroupCountTwice() passed after 4.984 seconds.
+✔ Test setOfBoxChecksEventLoop() passed after 5.281 seconds.
+✔ Suite LoopBoundCrashTests passed after 5.579 seconds.
+✔ Test multiThreadedELGCrashesOnZeroThreads() passed after 5.771 seconds.
+✔ Test schedulingEndlesslyInELShutdown() passed after 5.830 seconds.
+✔ Test usingTheSingletonBlockingPoolWhenDisabled() passed after 6.435 seconds.
+✔ Test settingTheSuggestedSingletonGroupLoopCountToANegativeValue() passed after 6.751 seconds.
+✔ Test waitCrashesWhenOnEL() passed after 7.186 seconds.
+✔ Test usingTheSingletonGroupWhenDisabled() passed after 7.295 seconds.
+✔ Test assertNotInEventLoop() passed after 7.705 seconds.
+✔ Test settingTheSuggestedSingletonGroupChangeAfterUse() passed after 8.052 seconds.
+✔ Test preconditionNotInEventLoop() passed after 8.677 seconds.
+✔ Test settingTheSuggestedSingletonGroupLoopCountToZero() passed after 8.875 seconds.
+✔ Test enablingThenDisablingSingletonsEnabledValue() passed after 9.520 seconds.
+✔ Test settingTheSingletonEnabledValueAfterUse() passed after 9.549 seconds.
+✔ Test testFutureFulfilledIfHasResult() passed after 9.548 seconds.
+✔ Test testSchedule() passed after 9.899 seconds.
+◇ Test testFutureFulfilledIfHasError() started.
+◇ Test testFlatSchedule() started.
+✔ Test dnsFailurePropagates() passed after 9.897 seconds.
+✔ Test testFutureFulfilledIfHasError() passed after 0.002 seconds.
+✔ Test testFlatSchedule() passed after 0.002 seconds.
+◇ Test multipleAddressesAreReversed() started.
+◇ Test testFoldWithMultipleEventLoops() started.
+◇ Test testScheduleCancelled() started.
+✔ Test disablingSingletonsEnabledValueTwice() passed after 10.094 seconds.
+✔ Suite EventLoopCrashTests passed after 10.095 seconds.
+✔ Test multipleAddressesAreReversed() passed after 0.556 seconds.
+✔ Test testScheduleCancelled() passed after 0.536 seconds.
+◇ Test multipleV6AddressesAreReversed() started.
+◇ Test testFlatScheduleCancelled() started.
+✔ Test multipleV6AddressesAreReversed() passed after 0.026 seconds.
+✔ Test testFlatScheduleCancelled() passed after 0.026 seconds.
+◇ Test cancelQueriesForwardsToUnderlying() started.
+◇ Test testScheduleRepeatedTask() started.
+✔ Test cancelQueriesForwardsToUnderlying() passed after 0.009 seconds.
+✔ Suite "NIORandomizedDNSResolverTest" passed after 10.497 seconds.
+✔ Test testFoldWithMultipleEventLoops() passed after 0.609 seconds.
+◇ Test testFoldWithSuccessAndAllSuccesses() started.
+✔ Test testFoldWithSuccessAndAllSuccesses() passed after 0.001 seconds.
+◇ Test testFoldWithSuccessAndOneFailure() started.
+✔ Test testFoldWithSuccessAndOneFailure() passed after 0.002 seconds.
+◇ Test testFoldWithSuccessAndEmptyFutureList() started.
+✔ Test testFoldWithSuccessAndEmptyFutureList() passed after 0.001 seconds.
+◇ Test testFoldWithFailureAndEmptyFutureList() started.
+✔ Test testFoldWithFailureAndEmptyFutureList() passed after 0.001 seconds.
+◇ Test testFoldWithFailureAndAllSuccesses() started.
+✔ Test testFoldWithFailureAndAllSuccesses() passed after 0.001 seconds.
+◇ Test testFoldWithFailureAndAllUnfulfilled() started.
+✔ Test testFoldWithFailureAndAllUnfulfilled() passed after 0.001 seconds.
+◇ Test testFoldWithFailureAndAllFailures() started.
+✔ Test testFoldWithFailureAndAllFailures() passed after 0.001 seconds.
+◇ Test testAndAllWithEmptyFutureList() started.
+✔ Test testAndAllWithEmptyFutureList() passed after 0.001 seconds.
+◇ Test testAndAllWithAllSuccesses() started.
+✔ Test testAndAllWithAllSuccesses() passed after 0.005 seconds.
+◇ Test testAndAllWithAllFailures() started.
+✔ Test testAndAllWithAllFailures() passed after 0.002 seconds.
+◇ Test testAndAllWithOneFailure() started.
+✔ Test testAndAllWithOneFailure() passed after 0.001 seconds.
+◇ Test testReduceWithAllSuccesses() started.
+✔ Test testReduceWithAllSuccesses() passed after 0.001 seconds.
+◇ Test testReduceWithOnlyInitialValue() started.
+✔ Test testReduceWithOnlyInitialValue() passed after 0.001 seconds.
+◇ Test testReduceWithAllFailures() started.
+✔ Test testReduceWithAllFailures() passed after 0.002 seconds.
+◇ Test testReduceWithOneFailure() started.
+✔ Test testReduceWithOneFailure() passed after 0.004 seconds.
+◇ Test testReduceWhichDoesFailFast() started.
+✔ Test testReduceWhichDoesFailFast() passed after 0.001 seconds.
+◇ Test testReduceIntoWithAllSuccesses() started.
+✔ Test testReduceIntoWithAllSuccesses() passed after 0.001 seconds.
+◇ Test testReduceIntoWithEmptyFutureList() started.
+✔ Test testReduceIntoWithEmptyFutureList() passed after 0.001 seconds.
+◇ Test testReduceIntoWithAllFailure() started.
+✔ Test testReduceIntoWithAllFailure() passed after 0.001 seconds.
+◇ Test testReduceIntoWithMultipleEventLoops() started.
+✔ Test testReduceIntoWithMultipleEventLoops() passed after 0.001 seconds.
+◇ Test testThenThrowingWhichDoesNotThrow() started.
+✔ Test testThenThrowingWhichDoesNotThrow() passed after 0.001 seconds.
+◇ Test testThenThrowingWhichDoesThrow() started.
+✔ Test testThenThrowingWhichDoesThrow() passed after 0.001 seconds.
+◇ Test testflatMapErrorThrowingWhichDoesNotThrow() started.
+✔ Test testflatMapErrorThrowingWhichDoesNotThrow() passed after 0.001 seconds.
+◇ Test testflatMapErrorThrowingWhichDoesThrow() started.
+✔ Test testflatMapErrorThrowingWhichDoesThrow() passed after 0.001 seconds.
+◇ Test testOrderOfFutureCompletion() started.
+✔ Test testOrderOfFutureCompletion() passed after 0.001 seconds.
+◇ Test testEventLoopHoppingInThen() started.
+✔ Test testEventLoopHoppingInThen() passed after 0.002 seconds.
+◇ Test testEventLoopHoppingInThenWithFailures() started.
+✔ Test testEventLoopHoppingInThenWithFailures() passed after 0.007 seconds.
+◇ Test testEventLoopHoppingAndAll() started.
+✔ Test testEventLoopHoppingAndAll() passed after 0.003 seconds.
+◇ Test testEventLoopHoppingAndAllWithFailures() started.
+ERROR: Cannot schedule tasks on an EventLoop that has already shut down. This will be upgraded to a forced crash in future SwiftNIO versions.
+ERROR: Cannot schedule tasks on an EventLoop that has already shut down. This will be upgraded to a forced crash in future SwiftNIO versions.
+ERROR: Cannot schedule tasks on an EventLoop that has already shut down. This will be upgraded to a forced crash in future SwiftNIO versions.
+ERROR: Cannot schedule tasks on an EventLoop that has already shut down. This will be upgraded to a forced crash in future SwiftNIO versions.
+ERROR: Cannot schedule tasks on an EventLoop that has already shut down. This will be upgraded to a forced crash in future SwiftNIO versions.
+ERROR: Cannot schedule tasks on an EventLoop that has already shut down. This will be upgraded to a forced crash in future SwiftNIO versions.
+ERROR: Cannot schedule tasks on an EventLoop that has already shut down. This will be upgraded to a forced crash in future SwiftNIO versions.
+ERROR: Cannot schedule tasks on an EventLoop that has already shut down. This will be upgraded to a forced crash in future SwiftNIO versions.
+ERROR: Cannot schedule tasks on an EventLoop that has already shut down. This will be upgraded to a forced crash in future SwiftNIO versions.
+✔ Test testEventLoopHoppingAndAllWithFailures() passed after 0.003 seconds.
+◇ Test testFutureInVariousScenarios() started.
+✔ Test testScheduleRepeatedTask() passed after 0.089 seconds.
+◇ Test testScheduledTaskThatIsImmediatelyCancelledNeverFires() started.
+✔ Test testScheduledTaskThatIsImmediatelyCancelledNeverFires() passed after 0.001 seconds.
+◇ Test testScheduledTasksAreOrdered() started.
+✔ Test testScheduledTasksAreOrdered() passed after 0.001 seconds.
+◇ Test testFlatScheduledTaskThatIsImmediatelyCancelledNeverFires() started.
+✔ Test testFlatScheduledTaskThatIsImmediatelyCancelledNeverFires() passed after 0.001 seconds.
+◇ Test testRepeatedTaskThatIsImmediatelyCancelledNeverFires() started.
+✔ Test testRepeatedTaskThatIsImmediatelyCancelledNeverFires() passed after 0.207 seconds.
+◇ Test testScheduleRepeatedTaskCancelFromDifferentThread() started.
+✔ Test testScheduleRepeatedTaskCancelFromDifferentThread() passed after 0.007 seconds.
+◇ Test testScheduleRepeatedTaskToNotRetainRepeatedTask() started.
+✔ Test testScheduleRepeatedTaskToNotRetainRepeatedTask() passed after 0.001 seconds.
+◇ Test testScheduleRepeatedTaskToNotRetainEventLoop() started.
+✔ Test testScheduleRepeatedTaskToNotRetainEventLoop() passed after 0.001 seconds.
+◇ Test testScheduledRepeatedAsyncTask() started.
+✔ Test testScheduledRepeatedAsyncTask() passed after 0.001 seconds.
+◇ Test testScheduledRepeatedAsyncTaskIsJittered() started.
+✔ Test testScheduledRepeatedAsyncTaskIsJittered() passed after 0.001 seconds.
+◇ Test testEventLoopGroupMakeIterator() started.
+✔ Test testEventLoopGroupMakeIterator() passed after 0.001 seconds.
+◇ Test testEventLoopMakeIterator() started.
+✔ Test testEventLoopMakeIterator() passed after 0.001 seconds.
+◇ Test testMultipleShutdown() started.
+✔ Test testMultipleShutdown() passed after 0.070 seconds.
+◇ Test testShuttingDownFailsRegistration() started.
+✔ Test testShuttingDownFailsRegistration() passed after 0.002 seconds.
+◇ Test testEventLoopThreads() started.
+✔ Test testEventLoopThreads() passed after 0.001 seconds.
+◇ Test testEventLoopPinned() started.
+✔ Test testEventLoopPinned() passed after 0.001 seconds.
+◇ Test testEventLoopPinnedCPUIdsConstructor() started.
+✔ Test testEventLoopPinnedCPUIdsConstructor() passed after 0.001 seconds.
+◇ Test testCurrentEventLoop() started.
+✔ Test testCurrentEventLoop() passed after 0.001 seconds.
+◇ Test testShutdownWhileScheduledTasksNotReady() started.
+✔ Test testShutdownWhileScheduledTasksNotReady() passed after 0.001 seconds.
+◇ Test testCloseFutureNotifiedBeforeUnblock() started.
+✔ Test testCloseFutureNotifiedBeforeUnblock() passed after 0.003 seconds.
+◇ Test testScheduleMultipleTasks() started.
+✔ Test testScheduleMultipleTasks() passed after 1.004 seconds.
+◇ Test testRepeatedTaskThatIsImmediatelyCancelledNotifies() started.
+✔ Test testRepeatedTaskThatIsImmediatelyCancelledNotifies() passed after 0.228 seconds.
+◇ Test testRepeatedTaskThatIsCancelledAfterRunningAtLeastTwiceNotifies() started.
+✔ Test testRepeatedTaskThatIsCancelledAfterRunningAtLeastTwiceNotifies() passed after 1.117 seconds.
+◇ Test testRepeatedTaskThatCancelsItselfNotifiesOnlyWhenFinished() started.
+✔ Test testFutureInVariousScenarios() passed after 3.050 seconds.
+◇ Test testLoopHoppingHelperSuccess() started.
+✔ Test testLoopHoppingHelperSuccess() passed after 0.001 seconds.
+◇ Test testLoopHoppingHelperFailure() started.
+✔ Test testLoopHoppingHelperFailure() passed after 0.001 seconds.
+◇ Test testLoopHoppingHelperNoHopping() started.
+✔ Test testLoopHoppingHelperNoHopping() passed after 0.001 seconds.
+◇ Test testFlatMapResultHappyPath() started.
+✔ Test testFlatMapResultHappyPath() passed after 0.001 seconds.
+◇ Test testFlatMapResultFailurePath() started.
+✔ Test testFlatMapResultFailurePath() passed after 0.001 seconds.
+◇ Test testWhenAllSucceedFailsImmediately() started.
+✔ Test testWhenAllSucceedFailsImmediately() passed after 0.001 seconds.
+◇ Test testWhenAllSucceedResolvesAfterFutures() started.
+✔ Test testWhenAllSucceedResolvesAfterFutures() passed after 0.002 seconds.
+◇ Test testWhenAllSucceedIsIndependentOfFulfillmentOrder() started.
+✔ Test testWhenAllSucceedIsIndependentOfFulfillmentOrder() passed after 0.035 seconds.
+◇ Test testWhenAllCompleteResultsWithFailuresStillSucceed() started.
+✔ Test testWhenAllCompleteResultsWithFailuresStillSucceed() passed after 0.001 seconds.
+◇ Test testWhenAllCompleteResults() started.
+✔ Test testWhenAllCompleteResults() passed after 0.001 seconds.
+◇ Test testWhenAllCompleteResolvesAfterFutures() started.
+✔ Test testWhenAllCompleteResolvesAfterFutures() passed after 0.001 seconds.
+◇ Test testAlways() started.
+✔ Test testAlways() passed after 0.001 seconds.
+◇ Test testAlwaysWithFailingPromise() started.
+✔ Test testAlwaysWithFailingPromise() passed after 0.001 seconds.
+◇ Test testPromiseCompletedWithSuccessfulFuture() started.
+✔ Test testPromiseCompletedWithSuccessfulFuture() passed after 0.001 seconds.
+◇ Test testFutureFulfilledIfHasNonSendableResult() started.
+✔ Test testFutureFulfilledIfHasNonSendableResult() passed after 0.001 seconds.
+◇ Test testSucceededIsolatedFutureIsCompleted() started.
+✔ Test testSucceededIsolatedFutureIsCompleted() passed after 0.001 seconds.
+◇ Test testPromiseCompletedWithFailedFuture() started.
+✔ Test testPromiseCompletedWithFailedFuture() passed after 0.001 seconds.
+◇ Test testPromiseCompletedWithSuccessfulResult() started.
+✔ Test testPromiseCompletedWithSuccessfulResult() passed after 0.001 seconds.
+◇ Test testPromiseCompletedWithFailedResult() started.
+✔ Test testPromiseCompletedWithFailedResult() passed after 0.001 seconds.
+◇ Test testAndAllCompleteWithZeroFutures() started.
+✔ Test testAndAllCompleteWithZeroFutures() passed after 0.001 seconds.
+◇ Test testAndAllSucceedWithZeroFutures() started.
+✔ Test testAndAllSucceedWithZeroFutures() passed after 0.001 seconds.
+◇ Test testAndAllCompleteWithPreSucceededFutures() started.
+✔ Test testAndAllCompleteWithPreSucceededFutures() passed after 0.001 seconds.
+◇ Test testAndAllCompleteWithPreFailedFutures() started.
+✔ Test testAndAllCompleteWithPreFailedFutures() passed after 0.001 seconds.
+◇ Test testAndAllCompleteWithMixOfPreSuccededAndNotYetCompletedFutures() started.
+✔ Test testAndAllCompleteWithMixOfPreSuccededAndNotYetCompletedFutures() passed after 0.001 seconds.
+◇ Test testWhenAllCompleteWithMixOfPreSuccededAndNotYetCompletedFutures() started.
+✔ Test testWhenAllCompleteWithMixOfPreSuccededAndNotYetCompletedFutures() passed after 0.001 seconds.
+◇ Test testRepeatedTaskOffEventLoopGroupFuture() started.
+✔ Test testRepeatedTaskOffEventLoopGroupFuture() passed after 0.001 seconds.
+◇ Test testEventLoopFutureOrErrorNoThrow() started.
+✔ Test testEventLoopFutureOrErrorNoThrow() passed after 0.001 seconds.
+◇ Test testEventLoopFutureOrThrows() started.
+✔ Test testEventLoopFutureOrThrows() passed after 0.001 seconds.
+◇ Test testEventLoopFutureOrNoReplacement() started.
+✔ Test testEventLoopFutureOrNoReplacement() passed after 0.001 seconds.
+◇ Test testEventLoopFutureOrReplacement() started.
+✔ Test testEventLoopFutureOrReplacement() passed after 0.001 seconds.
+◇ Test testEventLoopFutureOrNoElse() started.
+✔ Test testEventLoopFutureOrNoElse() passed after 0.001 seconds.
+◇ Test testEventLoopFutureOrElse() started.
+✔ Test testEventLoopFutureOrElse() passed after 0.001 seconds.
+◇ Test testFlatBlockingMapOnto() started.
+✔ Test testFlatBlockingMapOnto() passed after 0.001 seconds.
+◇ Test testWhenSuccessBlocking() started.
+✔ Test testWhenSuccessBlocking() passed after 0.001 seconds.
+◇ Test testWhenFailureBlocking() started.
+✔ Test testWhenFailureBlocking() passed after 0.001 seconds.
+◇ Test testWhenCompleteBlockingSuccess() started.
+✔ Test testWhenCompleteBlockingSuccess() passed after 0.001 seconds.
+◇ Test testWhenCompleteBlockingFailure() started.
+✔ Test testWhenCompleteBlockingFailure() passed after 0.001 seconds.
+◇ Test testFlatMapWithEL() started.
+✔ Test testFlatMapWithEL() passed after 0.001 seconds.
+◇ Test testFlatMapErrorWithEL() started.
+✔ Test testFlatMapErrorWithEL() passed after 0.001 seconds.
+◇ Test testFoldWithEL() started.
+✔ Test testFoldWithEL() passed after 0.001 seconds.
+◇ Test testAssertSuccess() started.
+✔ Test testAssertSuccess() passed after 0.001 seconds.
+◇ Test testAssertFailure() started.
+✔ Test testAssertFailure() passed after 0.001 seconds.
+◇ Test testPreconditionSuccess() started.
+✔ Test testPreconditionSuccess() passed after 0.001 seconds.
+◇ Test testPreconditionFailure() started.
+✔ Test testPreconditionFailure() passed after 0.001 seconds.
+◇ Test testSetOrCascadeReplacesNil() started.
+✔ Test testSetOrCascadeReplacesNil() passed after 0.001 seconds.
+◇ Test testSetOrCascadeCascadesToExisting() started.
+✔ Test testSetOrCascadeCascadesToExisting() passed after 0.001 seconds.
+◇ Test testSetOrCascadeNoOpOnNil() started.
+✔ Test testSetOrCascadeNoOpOnNil() passed after 0.001 seconds.
+◇ Test testPromiseEquatable() started.
+✔ Test testPromiseEquatable() passed after 0.001 seconds.
+◇ Test testPromiseEquatable_WhenSucceeded() started.
+✔ Test testPromiseEquatable_WhenSucceeded() passed after 0.001 seconds.
+◇ Test testPromiseEquatable_WhenFailed() started.
+✔ Test testPromiseEquatable_WhenFailed() passed after 0.001 seconds.
+◇ Test testSucceedPromiseBySendingNonSendableValue() started.
+✔ Test testSucceedPromiseBySendingNonSendableValue() passed after 0.001 seconds.
+◇ Test testCompleteWithBySendingNonSendableResult() started.
+✔ Test testCompleteWithBySendingNonSendableResult() passed after 0.001 seconds.
+◇ Test testMakeSucceededFutureBySendingNonSendableValue() started.
+✔ Test testMakeSucceededFutureBySendingNonSendableValue() passed after 0.001 seconds.
+◇ Test testMakeCompletedFutureBySendingNonSendableResult() started.
+✔ Test testMakeCompletedFutureBySendingNonSendableResult() passed after 0.001 seconds.
+◇ Test testMakeCompletedFutureSendingWithResultOf() started.
+✔ Test testMakeCompletedFutureSendingWithResultOf() passed after 0.001 seconds.
+◇ Test testCompleteWithTaskSendingSuccess() started.
+✔ Test testCompleteWithTaskSendingSuccess() passed after 0.001 seconds.
+◇ Test testCompleteWithTaskSendingFailure() started.
+✔ Test testCompleteWithTaskSendingFailure() passed after 0.001 seconds.
+✔ Suite "EventLoopFutureTest" passed after 13.672 seconds.
+✔ Test testRepeatedTaskThatCancelsItselfNotifiesOnlyWhenFinished() passed after 1.160 seconds.
+◇ Test testRepeatedTaskIsJittered() started.
+✔ Test testRepeatedTaskIsJittered() passed after 0.001 seconds.
+◇ Test testCancelledScheduledTasksDoNotHoldOnToRunClosure() started.
+✔ Test testCancelledScheduledTasksDoNotHoldOnToRunClosure() passed after 0.001 seconds.
+◇ Test testCancelledScheduledTasksDoNotHoldOnToRunClosureEvenIfTheyWereTheNextTaskToExecute() started.
+✔ Test testCancelledScheduledTasksDoNotHoldOnToRunClosureEvenIfTheyWereTheNextTaskToExecute() passed after 0.001 seconds.
+◇ Test testIllegalCloseOfEventLoopFails() started.
+✔ Test testIllegalCloseOfEventLoopFails() passed after 0.001 seconds.
+◇ Test testSubtractingDeadlineFromPastAndFuturesDeadlinesWorks() started.
+✔ Test testSubtractingDeadlineFromPastAndFuturesDeadlinesWorks() passed after 0.126 seconds.
+◇ Test testCallingSyncShutdownGracefullyMultipleTimesShouldNotHang() started.
+✔ Test testCallingSyncShutdownGracefullyMultipleTimesShouldNotHang() passed after 0.001 seconds.
+◇ Test testCallingShutdownGracefullyMultipleTimesShouldExecuteAllCallbacks() started.
+✔ Test testCallingShutdownGracefullyMultipleTimesShouldExecuteAllCallbacks() passed after 0.001 seconds.
+◇ Test testEdgeCasesNIODeadlineMinusNIODeadline() started.
+✔ Test testEdgeCasesNIODeadlineMinusNIODeadline() passed after 0.001 seconds.
+◇ Test testEdgeCasesNIODeadlinePlusTimeAmount() started.
+✔ Test testEdgeCasesNIODeadlinePlusTimeAmount() passed after 0.001 seconds.
+◇ Test testEdgeCasesNIODeadlineMinusTimeAmount() started.
+✔ Test testEdgeCasesNIODeadlineMinusTimeAmount() passed after 0.001 seconds.
+◇ Test testSuccessfulFlatSubmit() started.
+✔ Test testSuccessfulFlatSubmit() passed after 0.001 seconds.
+◇ Test testFailingFlatSubmit() started.
+✔ Test testFailingFlatSubmit() passed after 0.001 seconds.
+◇ Test testSchedulingTaskOnTheEventLoopWithinTheEventLoopsOnlyTask() started.
+✔ Test testSchedulingTaskOnTheEventLoopWithinTheEventLoopsOnlyTask() passed after 0.001 seconds.
+◇ Test testSchedulingTaskOnTheEventLoopWithinTheEventLoopsOnlyIOOperation() started.
+✔ Test testSchedulingTaskOnTheEventLoopWithinTheEventLoopsOnlyIOOperation() passed after 0.003 seconds.
+◇ Test testCancellingTheLastOutstandingTask() started.
+✔ Test testCancellingTheLastOutstandingTask() passed after 0.102 seconds.
+◇ Test testSchedulingTaskOnTheEventLoopWithinTheEventLoopsOnlyScheduledTask() started.
+✔ Test testSchedulingTaskOnTheEventLoopWithinTheEventLoopsOnlyScheduledTask() passed after 0.001 seconds.
+◇ Test testSelectableEventLoopDescription() started.
+✔ Test testSelectableEventLoopDescription() passed after 0.001 seconds.
+◇ Test testMultiThreadedEventLoopGroupDescription() started.
+✔ Test testMultiThreadedEventLoopGroupDescription() passed after 0.001 seconds.
+◇ Test testSafeToExecuteTrue() started.
+✔ Test testSafeToExecuteTrue() passed after 0.001 seconds.
+◇ Test testSafeToExecuteFalse() started.
+✔ Test testSafeToExecuteFalse() passed after 0.001 seconds.
+◇ Test testTakeOverThreadAndAlsoTakeItBack() started.
+✔ Test testTakeOverThreadAndAlsoTakeItBack() passed after 0.001 seconds.
+◇ Test testThreadTakeoverUnsetsCurrentEventLoop() started.
+✔ Test testThreadTakeoverUnsetsCurrentEventLoop() passed after 0.001 seconds.
+◇ Test testWeCanDoTrulySingleThreadedNetworking() started.
+✔ Test testWeCanDoTrulySingleThreadedNetworking() passed after 0.003 seconds.
+◇ Test testWeFailOutstandingScheduledTasksOnELShutdown() started.
+✔ Test testWeFailOutstandingScheduledTasksOnELShutdown() passed after 0.001 seconds.
+◇ Test testSchedulingTaskOnFutureFailedByELShutdownDoesNotMakeUsExplode() started.
+✔ Test testSchedulingTaskOnFutureFailedByELShutdownDoesNotMakeUsExplode() passed after 0.001 seconds.
+◇ Test testEventLoopGroupProvider() started.
+✔ Test testEventLoopGroupProvider() passed after 0.001 seconds.
+◇ Test testScheduleMaximum() started.
+✔ Test testScheduleMaximum() passed after 0.001 seconds.
+◇ Test testEventLoopsWithPreSucceededFuturesCacheThem() started.
+✔ Test testEventLoopsWithPreSucceededFuturesCacheThem() passed after 0.001 seconds.
+◇ Test testEventLoopsWithoutPreSucceededFuturesDoNotCacheThem() started.
+✔ Test testEventLoopsWithoutPreSucceededFuturesDoNotCacheThem() passed after 0.001 seconds.
+◇ Test testSelectableEventLoopHasPreSucceededFuturesOnlyOnTheEventLoop() started.
+✔ Test testSelectableEventLoopHasPreSucceededFuturesOnlyOnTheEventLoop() passed after 0.001 seconds.
+◇ Test testMakeCompletedFuture() started.
+✔ Test testMakeCompletedFuture() passed after 0.001 seconds.
+◇ Test testMakeCompletedFutureWithResultOf() started.
+✔ Test testMakeCompletedFutureWithResultOf() passed after 0.001 seconds.
+◇ Test testMakeCompletedVoidFuture() started.
+✔ Test testMakeCompletedVoidFuture() passed after 0.001 seconds.
+◇ Test testEventLoopGroupsWithoutAnyImplementationAreValid() started.
+✔ Test testEventLoopGroupsWithoutAnyImplementationAreValid() passed after 0.001 seconds.
+◇ Test testCallingAnyOnAnMTELGThatIsNotSelfDoesNotReturnItself() started.
+✔ Test testCallingAnyOnAnMTELGThatIsNotSelfDoesNotReturnItself() passed after 0.002 seconds.
+◇ Test testMultiThreadedEventLoopGroupSupportsStickyAnyImplementation() started.
+✔ Test testMultiThreadedEventLoopGroupSupportsStickyAnyImplementation() passed after 0.001 seconds.
+◇ Test testAsyncToFutureConversionSuccess() started.
+✔ Test testAsyncToFutureConversionSuccess() passed after 0.001 seconds.
+◇ Test testAsyncToFutureConversionFailure() started.
+✔ Test testAsyncToFutureConversionFailure() passed after 0.001 seconds.
+◇ Test testAsyncToFutureConversionSendingSuccess() started.
+✔ Test testAsyncToFutureConversionSendingSuccess() passed after 0.001 seconds.
+◇ Test testAsyncToFutureConversionSendingFailure() started.
+✔ Test testAsyncToFutureConversionSendingFailure() passed after 0.001 seconds.
+◇ Test testNonStarvation() started.
+✔ Test testNonStarvation() passed after 0.016 seconds.
+◇ Test testMixedImmediateAndScheduledTasks() started.
+✔ Test testMixedImmediateAndScheduledTasks() passed after 0.001 seconds.
+◇ Test testLotsOfMixedImmediateAndScheduledTasks() started.
+✔ Test testLotsOfMixedImmediateAndScheduledTasks() passed after 1.242 seconds.
+◇ Test testLotsOfMixedImmediateAndScheduledTasksFromEventLoop() started.
+✔ Test testLotsOfMixedImmediateAndScheduledTasksFromEventLoop() passed after 0.975 seconds.
+◇ Test testImmediateTasksDontGetStuck() started.
+✔ Test testImmediateTasksDontGetStuck() passed after 0.045 seconds.
+◇ Test testInEventLoopABAProblem() started.
+✔ Test testInEventLoopABAProblem() passed after 0.151 seconds.
+◇ Test testStructuredConcurrencyMTELGStartStop() started.
+✔ Test testStructuredConcurrencyMTELGStartStop() passed after 0.001 seconds.
+◇ Test testStructuredConcurrencyMTELGStartStopUserCannotStopMidWay() started.
+✔ Test testStructuredConcurrencyMTELGStartStopUserCannotStopMidWay() passed after 0.001 seconds.
+◇ Test testStructuredConcurrencyMTELGStartStopCanDoBasicAsyncStuff() started.
+✔ Test testStructuredConcurrencyMTELGStartStopCanDoBasicAsyncStuff() passed after 0.017 seconds.
+◇ Test testRegressionSelectableEventLoopDeadlock() started.
+✔ Test testRegressionSelectableEventLoopDeadlock() passed after 0.044 seconds.
+◇ Test testAutoreleasePoolOnTaskRun() started.
+✔ Test testAutoreleasePoolOnTaskRun() passed after 0.001 seconds.
+◇ Test testAutoreleasePoolOnTaskDeinit() started.
+✔ Test testAutoreleasePoolOnTaskDeinit() passed after 0.054 seconds.
+✔ Suite "MultiThreadedEventLoopGroupTests" passed after 17.219 seconds.
+✔ Test run with 218 tests in 10 suites passed after 17.220 seconds.

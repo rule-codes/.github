@@ -1,0 +1,155 @@
+3
+build 0
+[1397 / 1397] NIOCoreTests-product
+Build complete! (199.91 sec)
+default-1: SILENT for 100 s after 108 s
+ 7337  1387   01:48   0.0 /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test --skip-build --disable-xctest --filter NIOPosixTests
+ 7681  7337   01:40   0.0 /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper --test-bundle-path /Users/runner/work/_temp/w/swift-nio/.build/out/Products/Debug/NIOPosixTests.xctest/Contents/MacOS/NIOPosixTe
+default-1: exit 1 after 118 s
+last:
+◇ Test throwsErrorOfFailedFuture() started.
+◇ Test testSchedule() started.
+Note: Some test targets reported failures:
+  - NIOPosixTests (Swift Testing)
+width4-1: SILENT for 100 s after 112 s
+11257  1387   01:52   0.0 /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test --skip-build --disable-xctest --filter NIOPosixTests --experimental-maximum-parallelization-width 4
+11289 11257   01:49   0.0 /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper --test-bundle-path /Users/runner/work/_temp/w/swift-nio/.build/out/Products/Debug/NIOPosixTests.xctest/Contents/MacOS/NIOPosixTe
+width4-1: exit 1 after 119 s
+last:
+✔ Test schedulingEndlesslyInELShutdown() passed after 2.062 seconds.
+✔ Test enablingThenDisablingSingletonsEnabledValue() passed after 2.072 seconds.
+Note: Some test targets reported failures:
+  - NIOPosixTests (Swift Testing)
+width2-1: exit 0 after 15 s
+   1 ✔ Test run with 218 tests in 10 suites passed after 10.133 seconds.
+last:
+◇ Test testAutoreleasePoolOnTaskDeinit() started.
+✔ Test testAutoreleasePoolOnTaskDeinit() passed after 0.052 seconds.
+✔ Suite "MultiThreadedEventLoopGroupTests" passed after 10.132 seconds.
+✔ Test run with 218 tests in 10 suites passed after 10.133 seconds.
+default-2: SILENT for 100 s after 107 s
+16136  1387   01:47   0.0 /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test --skip-build --disable-xctest --filter NIOPosixTests
+16158 16136   01:44   0.0 /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper --test-bundle-path /Users/runner/work/_temp/w/swift-nio/.build/out/Products/Debug/NIOPosixTests.xctest/Contents/MacOS/NIOPosixTe
+default-2: exit 1 after 114 s
+last:
+◇ Test ebadfIsUnacceptable() started.
+◇ Test testThreadNamesAreSetUp() started.
+Note: Some test targets reported failures:
+  - NIOPosixTests (Swift Testing)
+width4-2: SILENT for 100 s after 112 s
+20538  1387   01:52   0.0 /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test --skip-build --disable-xctest --filter NIOPosixTests --experimental-maximum-parallelization-width 4
+20555 20538   01:50   0.0 /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper --test-bundle-path /Users/runner/work/_temp/w/swift-nio/.build/out/Products/Debug/NIOPosixTests.xctest/Contents/MacOS/NIOPosixTe
+width4-2: exit 1 after 120 s
+last:
+✔ Test throwsCancellationErrorIfTheTaskIsAlreadyCancelled() passed after 7.461 seconds.
+✔ Test initOfBoxChecksEventLoop() passed after 7.461 seconds.
+Note: Some test targets reported failures:
+  - NIOPosixTests (Swift Testing)
+width2-2: exit 0 after 22 s
+   1 ✔ Test run with 218 tests in 10 suites passed after 16.258 seconds.
+last:
+◇ Test testAutoreleasePoolOnTaskDeinit() started.
+✔ Test testAutoreleasePoolOnTaskDeinit() passed after 0.055 seconds.
+✔ Suite "MultiThreadedEventLoopGroupTests" passed after 16.256 seconds.
+✔ Test run with 218 tests in 10 suites passed after 16.258 seconds.
+default-3: SILENT for 100 s after 107 s
+25328  1387   01:47   0.0 /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test --skip-build --disable-xctest --filter NIOPosixTests
+25620 25328   01:45   0.0 /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper --test-bundle-path /Users/runner/work/_temp/w/swift-nio/.build/out/Products/Debug/NIOPosixTests.xctest/Contents/MacOS/NIOPosixTe
+default-3: exit 1 after 115 s
+last:
+◇ Test multiThreadedELGCrashesOnZeroThreads() started.
+◇ Test assertNotInEventLoop() started.
+Note: Some test targets reported failures:
+  - NIOPosixTests (Swift Testing)
+width4-3: SILENT for 100 s after 116 s
+29609  1387   01:56   0.0 /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test --skip-build --disable-xctest --filter NIOPosixTests --experimental-maximum-parallelization-width 4
+29749 29609   01:54   0.0 /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper --test-bundle-path /Users/runner/work/_temp/w/swift-nio/.build/out/Products/Debug/NIOPosixTests.xctest/Contents/MacOS/NIOPosixTe
+width4-3: exit 1 after 124 s
+last:
+✔ Suite EventLoopCrashTests passed after 8.168 seconds.
+✔ Test initOfBoxChecksEventLoop() passed after 8.432 seconds.
+Note: Some test targets reported failures:
+  - NIOPosixTests (Swift Testing)
+width2-3: exit 0 after 21 s
+   1 ✔ Test run with 218 tests in 10 suites passed after 15.784 seconds.
+last:
+◇ Test testAutoreleasePoolOnTaskDeinit() started.
+✔ Test testAutoreleasePoolOnTaskDeinit() passed after 0.053 seconds.
+✔ Suite "MultiThreadedEventLoopGroupTests" passed after 15.783 seconds.
+✔ Test run with 218 tests in 10 suites passed after 15.784 seconds.
+default-4: SILENT for 100 s after 110 s
+34881  1387   01:50   0.0 /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test --skip-build --disable-xctest --filter NIOPosixTests
+34897 34881   01:48   0.0 /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper --test-bundle-path /Users/runner/work/_temp/w/swift-nio/.build/out/Products/Debug/NIOPosixTests.xctest/Contents/MacOS/NIOPosixTe
+default-4: exit 1 after 117 s
+last:
+◇ Test testUnderlyingTransportConformanceForExpectedChannels() started.
+◇ Test testSchedule() started.
+Note: Some test targets reported failures:
+  - NIOPosixTests (Swift Testing)
+width4-4: SILENT for 100 s after 115 s
+39012  1387   01:55   0.0 /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test --skip-build --disable-xctest --filter NIOPosixTests --experimental-maximum-parallelization-width 4
+39362 39012   01:53   0.0 /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper --test-bundle-path /Users/runner/work/_temp/w/swift-nio/.build/out/Products/Debug/NIOPosixTests.xctest/Contents/MacOS/NIOPosixTe
+width4-4: exit 1 after 123 s
+last:
+✔ Test testThreadNamesAreSetUp() passed after 6.883 seconds.
+✔ Test testAsyncThreadPoolErrorPropagation() passed after 6.886 seconds.
+Note: Some test targets reported failures:
+  - NIOPosixTests (Swift Testing)
+width2-4: exit 0 after 20 s
+   1 ✔ Test run with 218 tests in 10 suites passed after 16.501 seconds.
+last:
+◇ Test testAutoreleasePoolOnTaskDeinit() started.
+✔ Test testAutoreleasePoolOnTaskDeinit() passed after 0.054 seconds.
+✔ Suite "MultiThreadedEventLoopGroupTests" passed after 16.499 seconds.
+✔ Test run with 218 tests in 10 suites passed after 16.501 seconds.
+default-5: SILENT for 100 s after 107 s
+44142  1387   01:47   0.0 /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test --skip-build --disable-xctest --filter NIOPosixTests
+44162 44142   01:45   0.0 /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper --test-bundle-path /Users/runner/work/_temp/w/swift-nio/.build/out/Products/Debug/NIOPosixTests.xctest/Contents/MacOS/NIOPosixTe
+default-5: exit 1 after 115 s
+last:
+◇ Test preconditionInEventLoop() started.
+◇ Test testFutureFulfilledIfHasResult() started.
+Note: Some test targets reported failures:
+  - NIOPosixTests (Swift Testing)
+width4-5: SILENT for 100 s after 111 s
+48577  1387   01:51   0.0 /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test --skip-build --disable-xctest --filter NIOPosixTests --experimental-maximum-parallelization-width 4
+48597 48577   01:49   0.0 /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper --test-bundle-path /Users/runner/work/_temp/w/swift-nio/.build/out/Products/Debug/NIOPosixTests.xctest/Contents/MacOS/NIOPosixTe
+width4-5: exit 1 after 118 s
+last:
+✔ Test testAsyncThreadPool() passed after 8.656 seconds.
+✔ Suite "NIOThreadPoolTest" passed after 9.343 seconds.
+Note: Some test targets reported failures:
+  - NIOPosixTests (Swift Testing)
+width2-5: exit 0 after 22 s
+   1 ✔ Test run with 218 tests in 10 suites passed after 17.220 seconds.
+last:
+◇ Test testAutoreleasePoolOnTaskDeinit() started.
+✔ Test testAutoreleasePoolOnTaskDeinit() passed after 0.054 seconds.
+✔ Suite "MultiThreadedEventLoopGroupTests" passed after 17.219 seconds.
+✔ Test run with 218 tests in 10 suites passed after 17.220 seconds.
+default-6: SILENT for 100 s after 107 s
+53388  1387   01:47   0.0 /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test --skip-build --disable-xctest --filter NIOPosixTests
+53405 53388   01:45   0.0 /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper --test-bundle-path /Users/runner/work/_temp/w/swift-nio/.build/out/Products/Debug/NIOPosixTests.xctest/Contents/MacOS/NIOPosixTe
+default-6: exit 1 after 114 s
+last:
+◇ Test settingTheSuggestedSingletonGroupCountTwice() started.
+◇ Test assertNotInEventLoop() started.
+Note: Some test targets reported failures:
+  - NIOPosixTests (Swift Testing)
+width4-6: SILENT for 100 s after 107 s
+57343  1387   01:47   0.0 /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test --skip-build --disable-xctest --filter NIOPosixTests --experimental-maximum-parallelization-width 4
+57360 57343   01:45   0.0 /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper --test-bundle-path /Users/runner/work/_temp/w/swift-nio/.build/out/Products/Debug/NIOPosixTests.xctest/Contents/MacOS/NIOPosixTe
+width4-6: exit 1 after 114 s
+last:
+◇ Test testFutureFulfilledIfHasResult() started.
+◇ Test testSchedule() started.
+Note: Some test targets reported failures:
+  - NIOPosixTests (Swift Testing)
+width2-6: exit 0 after 21 s
+   1 ✔ Test run with 218 tests in 10 suites passed after 16.215 seconds.
+last:
+◇ Test testAutoreleasePoolOnTaskDeinit() started.
+✔ Test testAutoreleasePoolOnTaskDeinit() passed after 0.053 seconds.
+✔ Suite "MultiThreadedEventLoopGroupTests" passed after 16.214 seconds.
+✔ Test run with 218 tests in 10 suites passed after 16.215 seconds.
+exit 0

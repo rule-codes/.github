@@ -1,0 +1,79 @@
+$ swift test --skip-build --disable-xctest --filter NIOPosixTests --experimental-maximum-parallelization-width 4
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "EventLoopFutureTest" started.
+◇ Suite EventLoopCrashTests started.
+◇ Suite "NIORandomizedDNSResolverTest" started.
+◇ Suite NIOTransportAccessibleChannelCoreTests started.
+◇ Suite "EventLoopFuture.getAbandoningOnCancel()" started.
+◇ Suite "NIOThreadPoolTest" started.
+◇ Suite LoopBoundCrashTests started.
+◇ Suite "MultiThreadedEventLoopGroupTests" started.
+◇ Suite StrictCrashTests started.
+◇ Suite SystemCrashTests started.
+◇ Test settingTheSuggestedSingletonGroupChangeAfterUse() started.
+◇ Test leakingAPromiseCrashes() started.
+◇ Test assertInEventLoop() started.
+◇ Test preconditionNotInEventLoop() started.
+◇ Test multiThreadedELGCrashesOnZeroThreads() started.
+◇ Test enablingSingletonsEnabledValueTwice() started.
+◇ Test settingTheSuggestedSingletonGroupLoopCountToANegativeValue() started.
+◇ Test settingTheSuggestedSingletonGroupCountTwice() started.
+◇ Test settingTheSuggestedSingletonGroupLoopCountToZero() started.
+◇ Test usingTheSingletonGroupWhenDisabled() started.
+◇ Test waitCrashesWhenOnEL() started.
+◇ Test disablingSingletonsEnabledValueTwice() started.
+◇ Test assertNotInEventLoop() started.
+◇ Test usingTheSingletonBlockingPoolWhenDisabled() started.
+◇ Test preconditionInEventLoop() started.
+◇ Test schedulingEndlesslyInELShutdown() started.
+◇ Test enablingThenDisablingSingletonsEnabledValue() started.
+◇ Test testUnderlyingTransportConformanceForExpectedChannels() started.
+◇ Test defaultInitializerResolves() started.
+◇ Test throwsCancellationErrorIfTheTaskIsAlreadyCancelled() started.
+◇ Test settingTheSingletonEnabledValueAfterUse() started.
+◇ Test testUnderlyingSocketAccessForSocketBasedChannel() started.
+◇ Test throwsCancellationErrorAndAbandonsTheFutureOnCancellation() started.
+◇ Test testUnderlyingTransportForUnsupportedChannels() started.
+◇ Test throwsErrorOfFailedFuture() started.
+◇ Test survivesCancellationRacingTheFuturesCompletion() started.
+◇ Test returnsValueOfFutureThatSucceedsLater() started.
+◇ Test returnsValueOfAlreadySucceededFuture() started.
+◇ Test testAsyncThreadPoolErrorPropagation() started.
+◇ Test testThreadNamesAreSetUp() started.
+◇ Test testAsyncShutdownWorks() started.
+◇ Test testAsyncThreadPool() started.
+◇ Test testCanPinThreadsToCores() started.
+◇ Test testAsyncThreadPoolCancellation() started.
+◇ Test testAsyncThreadPoolNotActiveError() started.
+◇ Test setChecksEventLoop() started.
+◇ Test setOfBoxChecksEventLoop() started.
+◇ Test testThreadPoolStartsMultipleTimes() started.
+◇ Test getChecksEventLoop() started.
+◇ Test getOfBoxChecksEventLoop() started.
+◇ Test eventLoopScheduleAfterShutdown() started.
+◇ Test ebadfIsUnacceptable() started.
+◇ Test initChecksEventLoop() started.
+◇ Test initOfBoxChecksEventLoop() started.
+◇ Test testSchedule() started.
+◇ Test testFutureFulfilledIfHasResult() started.
+✔ Test assertInEventLoop() passed after 0.195 seconds.
+✔ Test multiThreadedELGCrashesOnZeroThreads() passed after 0.215 seconds.
+✔ Test leakingAPromiseCrashes() passed after 0.641 seconds.
+✔ Test settingTheSuggestedSingletonGroupChangeAfterUse() passed after 0.666 seconds.
+✔ Test preconditionNotInEventLoop() passed after 0.674 seconds.
+✔ Test enablingSingletonsEnabledValueTwice() passed after 0.933 seconds.
+✔ Test settingTheSuggestedSingletonGroupCountTwice() passed after 0.942 seconds.
+✔ Test settingTheSuggestedSingletonGroupLoopCountToANegativeValue() passed after 0.946 seconds.
+✔ Test settingTheSuggestedSingletonGroupLoopCountToZero() passed after 1.277 seconds.
+✔ Test waitCrashesWhenOnEL() passed after 1.292 seconds.
+✔ Test usingTheSingletonGroupWhenDisabled() passed after 1.356 seconds.
+✔ Test disablingSingletonsEnabledValueTwice() passed after 1.620 seconds.
+✔ Test usingTheSingletonBlockingPoolWhenDisabled() passed after 1.669 seconds.
+✔ Test assertNotInEventLoop() passed after 2.059 seconds.
+✔ Test preconditionInEventLoop() passed after 2.059 seconds.
+✔ Test schedulingEndlesslyInELShutdown() passed after 2.062 seconds.
+✔ Test enablingThenDisablingSingletonsEnabledValue() passed after 2.072 seconds.
+Note: Some test targets reported failures:
+  - NIOPosixTests (Swift Testing)

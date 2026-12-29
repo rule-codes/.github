@@ -1,0 +1,43 @@
+$ swift test --skip-build --disable-xctest --filter NIOPosixTests
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "EventLoopFuture.getAbandoningOnCancel()" started.
+◇ Suite StrictCrashTests started.
+◇ Suite LoopBoundCrashTests started.
+◇ Suite "MultiThreadedEventLoopGroupTests" started.
+◇ Suite "EventLoopFutureTest" started.
+◇ Suite "NIOThreadPoolTest" started.
+◇ Suite "NIORandomizedDNSResolverTest" started.
+◇ Suite NIOTransportAccessibleChannelCoreTests started.
+◇ Suite SystemCrashTests started.
+◇ Suite EventLoopCrashTests started.
+◇ Test survivesCancellationRacingTheFuturesCompletion() started.
+◇ Test throwsCancellationErrorAndAbandonsTheFutureOnCancellation() started.
+◇ Test returnsValueOfAlreadySucceededFuture() started.
+◇ Test returnsValueOfFutureThatSucceedsLater() started.
+◇ Test throwsErrorOfFailedFuture() started.
+◇ Test eventLoopScheduleAfterShutdown() started.
+◇ Test setChecksEventLoop() started.
+◇ Test initOfBoxChecksEventLoop() started.
+◇ Test initChecksEventLoop() started.
+◇ Test getOfBoxChecksEventLoop() started.
+◇ Test setOfBoxChecksEventLoop() started.
+◇ Test getChecksEventLoop() started.
+◇ Test testAsyncThreadPoolCancellation() started.
+◇ Test throwsCancellationErrorIfTheTaskIsAlreadyCancelled() started.
+◇ Test testThreadPoolStartsMultipleTimes() started.
+◇ Test testAsyncShutdownWorks() started.
+◇ Test testAsyncThreadPoolErrorPropagation() started.
+◇ Test testAsyncThreadPoolNotActiveError() started.
+◇ Test testAsyncThreadPool() started.
+◇ Test testCanPinThreadsToCores() started.
+◇ Test testSchedule() started.
+◇ Test defaultInitializerResolves() started.
+◇ Test testUnderlyingSocketAccessForSocketBasedChannel() started.
+◇ Test testUnderlyingTransportConformanceForExpectedChannels() started.
+◇ Test testUnderlyingTransportForUnsupportedChannels() started.
+◇ Test ebadfIsUnacceptable() started.
+◇ Test testThreadNamesAreSetUp() started.
+Note: Some test targets reported failures:
+  - NIOPosixTests (Swift Testing)
