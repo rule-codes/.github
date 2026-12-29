@@ -321,33 +321,6 @@ jobs:
             work/results-reused.jsonl
             work/keyed-*.jsonl
 
-  # rule.codes shows a sweep while it runs: it takes the plan here and reads the parts' progress from this run's jobs.
-  # A probe is not held by the census, so it posts no plan. This job never fails the sweep.
-  post:
-    name: Plan to rule.codes
-    needs: [heads, plan]
-    if: ${{ !cancelled() && needs.heads.result == 'success' && needs.heads.outputs.skip != 'true' && inputs.only == '' && inputs.list == '' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    permissions:
-      contents: read
-      # census post asks GitHub for the run's identity token, which rule.codes checks.
-      id-token: write
-    continue-on-error: true
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
-        with:
-          name: plan
-          path: work
-      - uses: ./.github/actions/census
-        with:
-          sha: ${{ needs.heads.outputs.census }}
-      - name: Post the plan to rule.codes
-        run: >-
-          out/census post --kind plan --platform "${{ inputs.platform }}" --started "${{ needs.heads.outputs.started }}"
-          --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" work/plan.json
-
   tool:
     name: rule
     needs: heads
@@ -467,6 +440,10 @@ jobs:
     if: "!cancelled() && needs.plan.result == 'success' && needs.plan.outputs.idle != 'true'"
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    permissions:
+      contents: read
+      # census post asks GitHub for the run's identity token, which rule.codes checks.
+      id-token: write
     outputs:
       # An earlier run measured the package that must fail on the same inputs, and it failed as it must: the job
       # control is skipped, and these are what it judged. Nothing was unmeasured, or the result was not shared.
@@ -517,6 +494,22 @@ jobs:
           compiler: ${{ needs.tool.outputs.compiler }}
           rule: ${{ needs.heads.outputs.rule }}
           workflow: .github/workflows/sweep.yml
+      # rule.codes shows a sweep of the fleet or of a list while it runs: it takes the plan here and reads the parts'
+      # progress from this run's jobs. It is posted here because this job has a machine and census already. A run of
+      # named repositories posts none. This never fails the sweep.
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        if: inputs.only == ''
+        continue-on-error: true
+        with:
+          name: plan
+          path: work
+      - name: Post the plan to rule.codes
+        if: inputs.only == ''
+        continue-on-error: true
+        timeout-minutes: 3
+        run: >-
+          out/census post --kind plan --platform "${{ inputs.platform }}" --started "${{ needs.heads.outputs.started }}"
+          --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" work/plan.json
 
   # A run counts only when a package that must fail does fail, measured as the run measures the fleet: the same rule,
   # runner, image, configuration and flags (rule-codes/Issues#119). When it does not, no part, lint or check runs and

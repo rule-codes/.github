@@ -248,6 +248,10 @@ jobs:
     if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.parts != '[]' }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    permissions:
+      contents: read
+      # census post asks GitHub for the run's identity token, which rule.codes checks.
+      id-token: write
     outputs:
       # An earlier run measured the package that must fail on the same inputs, and it failed as it must: the job
       # control is skipped.
@@ -307,6 +311,14 @@ jobs:
           compiler: ${{ needs.machine.outputs.compiler }}
           rule: ${{ steps.facts.outputs.rule }}
           workflow: .github/workflows/sweep-daily.yml
+      # rule.codes shows a sweep of the fleet or of a list while it runs, as sweep.yml says. This never fails the sweep.
+      - name: Post the plan to rule.codes
+        if: inputs.only == '' && !inputs.devices
+        continue-on-error: true
+        timeout-minutes: 3
+        run: >-
+          out/census post --kind plan --platform "${{ inputs.platform }}" --started "${{ needs.heads.outputs.started }}"
+          --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" work/plan.json
 
   # A run counts only when a package that must fail does fail, measured as the groups measure: the same rule, runner,
   # image and flags (rule-codes/Issues#119). When it does not, no group runs and nothing is recorded, so all of the
