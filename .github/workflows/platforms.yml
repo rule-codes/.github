@@ -217,8 +217,18 @@ jobs:
               name="${entry%%:*}"
               echo 2 > "out/$name.status"
               git clone --depth 1 "https://github.com/rule-codes/$name" "/tmp/$name" || continue
-              ( cd "/tmp/$name" && swift package resolve ) || continue
               head=$(git -C "/tmp/$name" rev-parse --short HEAD)
+              # A resolver that gives up is this platform's result (rule-codes/toolchain-issues#202), not a
+              # missing one; any other failure to resolve leaves the package unmeasured.
+              if ! ( cd "/tmp/$name" && swift package resolve ) > "/tmp/$name.log" 2>&1; then
+                cat "/tmp/$name.log"
+                if grep -q 'exhausted attempts to resolve the dependencies graph' "/tmp/$name.log"; then
+                  echo 1 > "out/$name.status"
+                  { printf '## %s for FreeBSD\n\nRed at %s: SwiftPM does not resolve it.\n\n```\n' "${entry#*:}" "$head"; grep -A20 '^error:' "/tmp/$name.log" | head -20; printf '```\n'; } > "out/$name.md"
+                fi
+                rm -rf "/tmp/$name"
+                continue
+              fi
               if ( cd "/tmp/$name" && swift build -c release --product "${entry#*:}" ) > "/tmp/$name.log" 2>&1; then
                 echo 0 > "out/$name.status"
                 printf '## %s for FreeBSD\n\nGreen at %s.\n' "${entry#*:}" "$head" > "out/$name.md"
