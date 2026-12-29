@@ -1,0 +1,69 @@
+$ swift test --skip-build -c debug --test-product swift-nio (package) --filter WebSocketServerEndToEndTests --experimental-maximum-parallelization-width 4 --event-stream-version 0 --event-stream-output-path /Users/runner/work/_temp/w/class.jsonl
+Test Suite 'Selected tests' started at 2026-12-29 05:14:31.042.
+Test Suite 'swift-nio (package).xctest' started at 2026-12-29 05:14:31.046.
+Test Suite 'TypedWebSocketServerEndToEndTests' started at 2026-12-29 05:14:31.046.
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testAutomaticErrorHandling]' started.
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testAutomaticErrorHandling]' passed (0.006 seconds).
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testBasicUpgradeDance]' started.
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testBasicUpgradeDance]' passed (0.001 seconds).
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testCanDelayAcceptingUpgrade]' started.
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testCanDelayAcceptingUpgrade]' passed (0.002 seconds).
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testCanRejectUpgrade]' started.
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testCanRejectUpgrade]' passed (0.001 seconds).
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testMaxFrameSize]' started.
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testMaxFrameSize]' passed (0.001 seconds).
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testMayRegisterMultipleWebSocketEndpoints]' started.
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testMayRegisterMultipleWebSocketEndpoints]' passed (0.001 seconds).
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testNoAutomaticErrorHandling]' started.
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testNoAutomaticErrorHandling]' passed (0.001 seconds).
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testRequiresKeyHeader]' started.
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testRequiresKeyHeader]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testRequiresVersion13]' started.
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testRequiresVersion13]' passed (0.001 seconds).
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testRequiresVersionHeader]' started.
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testRequiresVersionHeader]' passed (0.001 seconds).
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testSendAFewFrames]' started.
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testSendAFewFrames]' passed (0.001 seconds).
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testUpgradeMayAddCustomHeaders]' started.
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testUpgradeMayAddCustomHeaders]' passed (0.001 seconds).
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testUpgradeWithoutConnectionUpgradeHeaderDoesNotUpgrade]' started.
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testUpgradeWithoutConnectionUpgradeHeaderDoesNotUpgrade]' passed (0.001 seconds).
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testUpgradeWithProtocolName]' started.
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testUpgradeWithProtocolName]' passed (0.001 seconds).
+Test Suite 'TypedWebSocketServerEndToEndTests' passed at 2026-12-29 05:14:31.066.
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.017 (0.019) seconds
+Test Suite 'WebSocketServerEndToEndTests' started at 2026-12-29 05:14:31.066.
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testAutomaticErrorHandling]' started.
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testAutomaticErrorHandling]' passed (0.001 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testBasicUpgradeDance]' started.
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testBasicUpgradeDance]' passed (0.001 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testCanDelayAcceptingUpgrade]' started.
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testCanDelayAcceptingUpgrade]' passed (0.001 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testCanRejectUpgrade]' started.
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testCanRejectUpgrade]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testMaxFrameSize]' started.
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testMaxFrameSize]' passed (0.001 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testMayRegisterMultipleWebSocketEndpoints]' started.
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testMayRegisterMultipleWebSocketEndpoints]' passed (0.001 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testNoAutomaticErrorHandling]' started.
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testNoAutomaticErrorHandling]' passed (0.001 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testRequiresKeyHeader]' started.
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testRequiresKeyHeader]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testRequiresVersion13]' started.
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testRequiresVersion13]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testRequiresVersionHeader]' started.
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testRequiresVersionHeader]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testSendAFewFrames]' started.
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testSendAFewFrames]' passed (0.001 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testUpgradeMayAddCustomHeaders]' started.
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testUpgradeMayAddCustomHeaders]' passed (0.001 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testUpgradeWithoutConnectionUpgradeHeaderDoesNotUpgrade]' started.
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testUpgradeWithoutConnectionUpgradeHeaderDoesNotUpgrade]' passed (0.001 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testUpgradeWithProtocolName]' started.
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testUpgradeWithProtocolName]' passed (0.001 seconds).
+Test Suite 'WebSocketServerEndToEndTests' passed at 2026-12-29 05:14:31.075.
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.008 (0.010) seconds
+Test Suite 'swift-nio (package).xctest' passed at 2026-12-29 05:14:31.075.
+	 Executed 28 tests, with 0 failures (0 unexpected) in 0.025 (0.029) seconds
+Test Suite 'Selected tests' passed at 2026-12-29 05:14:31.075.
+	 Executed 28 tests, with 0 failures (0 unexpected) in 0.025 (0.033) seconds

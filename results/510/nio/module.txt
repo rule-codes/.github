@@ -1,0 +1,263 @@
+$ swift test --skip-build -c debug --test-product swift-nio (package) --filter NIOWebSocketTests --experimental-maximum-parallelization-width 4 --event-stream-version 0 --event-stream-output-path /Users/runner/work/_temp/w/module.jsonl
+Test Suite 'Selected tests' started at 2026-12-29 05:14:33.611.
+Test Suite 'swift-nio (package).xctest' started at 2026-12-29 05:14:33.613.
+Test Suite 'ByteBufferWebSocketTests' started at 2026-12-29 05:14:33.613.
+Test Case '-[NIOWebSocketTests.ByteBufferWebSocketTests testGetWebSocketErrorCode_EmptyBuffer]' started.
+Test Case '-[NIOWebSocketTests.ByteBufferWebSocketTests testGetWebSocketErrorCode_EmptyBuffer]' passed (0.001 seconds).
+Test Case '-[NIOWebSocketTests.ByteBufferWebSocketTests testGetWebSocketErrorCode_OutOfBoundsIndex]' started.
+Test Case '-[NIOWebSocketTests.ByteBufferWebSocketTests testGetWebSocketErrorCode_OutOfBoundsIndex]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.ByteBufferWebSocketTests testGetWebSocketErrorCode_RepeatedAccess]' started.
+Test Case '-[NIOWebSocketTests.ByteBufferWebSocketTests testGetWebSocketErrorCode_RepeatedAccess]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.ByteBufferWebSocketTests testGetWebSocketErrorCode_WithValidCode]' started.
+Test Case '-[NIOWebSocketTests.ByteBufferWebSocketTests testGetWebSocketErrorCode_WithValidCode]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.ByteBufferWebSocketTests testMultipleWritesAndReads]' started.
+Test Case '-[NIOWebSocketTests.ByteBufferWebSocketTests testMultipleWritesAndReads]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.ByteBufferWebSocketTests testPeekThenReadConsistency]' started.
+Test Case '-[NIOWebSocketTests.ByteBufferWebSocketTests testPeekThenReadConsistency]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.ByteBufferWebSocketTests testPeekWebSocketErrorCode_Normal]' started.
+Test Case '-[NIOWebSocketTests.ByteBufferWebSocketTests testPeekWebSocketErrorCode_Normal]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.ByteBufferWebSocketTests testPeekWebSocketErrorCode_NotEnoughBytes]' started.
+Test Case '-[NIOWebSocketTests.ByteBufferWebSocketTests testPeekWebSocketErrorCode_NotEnoughBytes]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.ByteBufferWebSocketTests testPeekWebSocketErrorCode_Repeated]' started.
+Test Case '-[NIOWebSocketTests.ByteBufferWebSocketTests testPeekWebSocketErrorCode_Repeated]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.ByteBufferWebSocketTests testReadWebSocketErrorCode_NotEnoughBytes]' started.
+Test Case '-[NIOWebSocketTests.ByteBufferWebSocketTests testReadWebSocketErrorCode_NotEnoughBytes]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.ByteBufferWebSocketTests testReadWebSocketErrorCode_Valid]' started.
+Test Case '-[NIOWebSocketTests.ByteBufferWebSocketTests testReadWebSocketErrorCode_Valid]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.ByteBufferWebSocketTests testWriteWebSocketErrorCode]' started.
+Test Case '-[NIOWebSocketTests.ByteBufferWebSocketTests testWriteWebSocketErrorCode]' passed (0.000 seconds).
+Test Suite 'ByteBufferWebSocketTests' passed at 2026-12-29 05:14:33.619.
+	 Executed 12 tests, with 0 failures (0 unexpected) in 0.004 (0.006) seconds
+Test Suite 'NIOWebSocketClientUpgraderTests' started at 2026-12-29 05:14:33.619.
+Test Case '-[NIOWebSocketTests.NIOWebSocketClientUpgraderTests testRandomRequestKey]' started.
+Test Case '-[NIOWebSocketTests.NIOWebSocketClientUpgraderTests testRandomRequestKey]' passed (0.002 seconds).
+Test Case '-[NIOWebSocketTests.NIOWebSocketClientUpgraderTests testRandomRequestKeyWithSystemRandomNumberGenerator]' started.
+Test Case '-[NIOWebSocketTests.NIOWebSocketClientUpgraderTests testRandomRequestKeyWithSystemRandomNumberGenerator]' passed (0.000 seconds).
+Test Suite 'NIOWebSocketClientUpgraderTests' passed at 2026-12-29 05:14:33.621.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'NIOWebSocketFrameAggregatorTests' started at 2026-12-29 05:14:33.621.
+Test Case '-[NIOWebSocketTests.NIOWebSocketFrameAggregatorTests testAlmostTooManyFramesDoNotThrow]' started.
+Test Case '-[NIOWebSocketTests.NIOWebSocketFrameAggregatorTests testAlmostTooManyFramesDoNotThrow]' passed (0.002 seconds).
+Test Case '-[NIOWebSocketTests.NIOWebSocketFrameAggregatorTests testCloseConnectionFrameIsForwarded]' started.
+Test Case '-[NIOWebSocketTests.NIOWebSocketFrameAggregatorTests testCloseConnectionFrameIsForwarded]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.NIOWebSocketFrameAggregatorTests testEmptyButFinalFrameIsForwardedEvenIfMinNonFinalFragmentSizeIsGreaterThanZero]' started.
+Test Case '-[NIOWebSocketTests.NIOWebSocketFrameAggregatorTests testEmptyButFinalFrameIsForwardedEvenIfMinNonFinalFragmentSizeIsGreaterThanZero]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.NIOWebSocketFrameAggregatorTests testFrameAggregationWithMask]' started.
+Test Case '-[NIOWebSocketTests.NIOWebSocketFrameAggregatorTests testFrameAggregationWithMask]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.NIOWebSocketFrameAggregatorTests testPingFrameIsForwarded]' started.
+Test Case '-[NIOWebSocketTests.NIOWebSocketFrameAggregatorTests testPingFrameIsForwarded]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.NIOWebSocketFrameAggregatorTests testPongFrameIsForwarded]' started.
+Test Case '-[NIOWebSocketTests.NIOWebSocketFrameAggregatorTests testPongFrameIsForwarded]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.NIOWebSocketFrameAggregatorTests testTextFrameIsStillATextFrameAfterAggregation]' started.
+Test Case '-[NIOWebSocketTests.NIOWebSocketFrameAggregatorTests testTextFrameIsStillATextFrameAfterAggregation]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.NIOWebSocketFrameAggregatorTests testTooBigAccumulatedFrameThrows]' started.
+Test Case '-[NIOWebSocketTests.NIOWebSocketFrameAggregatorTests testTooBigAccumulatedFrameThrows]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.NIOWebSocketFrameAggregatorTests testTooBigFrameThrows]' started.
+Test Case '-[NIOWebSocketTests.NIOWebSocketFrameAggregatorTests testTooBigFrameThrows]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.NIOWebSocketFrameAggregatorTests testTooManyFramesThrow]' started.
+Test Case '-[NIOWebSocketTests.NIOWebSocketFrameAggregatorTests testTooManyFramesThrow]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.NIOWebSocketFrameAggregatorTests testTooSmallAndNonFinalFrameThrows]' started.
+Test Case '-[NIOWebSocketTests.NIOWebSocketFrameAggregatorTests testTooSmallAndNonFinalFrameThrows]' passed (0.000 seconds).
+Test Suite 'NIOWebSocketFrameAggregatorTests' passed at 2026-12-29 05:14:33.628.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.005 (0.007) seconds
+Test Suite 'TypedWebSocketClientEndToEndTests' started at 2026-12-29 05:14:33.628.
+Test Case '-[NIOWebSocketTests.TypedWebSocketClientEndToEndTests testErrorHandlerMaskFrameForClient]' started.
+Test Case '-[NIOWebSocketTests.TypedWebSocketClientEndToEndTests testErrorHandlerMaskFrameForClient]' passed (0.002 seconds).
+Test Case '-[NIOWebSocketTests.TypedWebSocketClientEndToEndTests testReceiveAFewFrames]' started.
+Test Case '-[NIOWebSocketTests.TypedWebSocketClientEndToEndTests testReceiveAFewFrames]' passed (0.001 seconds).
+Test Case '-[NIOWebSocketTests.TypedWebSocketClientEndToEndTests testRejectUpgradeIfIncorrectAcceptKey]' started.
+Test Case '-[NIOWebSocketTests.TypedWebSocketClientEndToEndTests testRejectUpgradeIfIncorrectAcceptKey]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.TypedWebSocketClientEndToEndTests testRejectUpgradeIfMissingAcceptKey]' started.
+Test Case '-[NIOWebSocketTests.TypedWebSocketClientEndToEndTests testRejectUpgradeIfMissingAcceptKey]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.TypedWebSocketClientEndToEndTests testRejectUpgradeIfMissingConnectionUpgradeHeader]' started.
+Test Case '-[NIOWebSocketTests.TypedWebSocketClientEndToEndTests testRejectUpgradeIfMissingConnectionUpgradeHeader]' passed (0.003 seconds).
+Test Case '-[NIOWebSocketTests.TypedWebSocketClientEndToEndTests testRejectUpgradeIfNotWebsocket]' started.
+Test Case '-[NIOWebSocketTests.TypedWebSocketClientEndToEndTests testRejectUpgradeIfNotWebsocket]' passed (0.002 seconds).
+Test Case '-[NIOWebSocketTests.TypedWebSocketClientEndToEndTests testSendAFewFrames]' started.
+Test Case '-[NIOWebSocketTests.TypedWebSocketClientEndToEndTests testSendAFewFrames]' passed (0.008 seconds).
+Test Case '-[NIOWebSocketTests.TypedWebSocketClientEndToEndTests testSimpleUpgradeSucceeds]' started.
+Test Case '-[NIOWebSocketTests.TypedWebSocketClientEndToEndTests testSimpleUpgradeSucceeds]' passed (0.002 seconds).
+Test Suite 'TypedWebSocketClientEndToEndTests' passed at 2026-12-29 05:14:33.648.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.018 (0.020) seconds
+Test Suite 'TypedWebSocketServerEndToEndTests' started at 2026-12-29 05:14:33.648.
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testAutomaticErrorHandling]' started.
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testAutomaticErrorHandling]' passed (0.003 seconds).
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testBasicUpgradeDance]' started.
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testBasicUpgradeDance]' passed (0.001 seconds).
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testCanDelayAcceptingUpgrade]' started.
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testCanDelayAcceptingUpgrade]' passed (0.003 seconds).
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testCanRejectUpgrade]' started.
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testCanRejectUpgrade]' passed (0.002 seconds).
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testMaxFrameSize]' started.
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testMaxFrameSize]' passed (0.002 seconds).
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testMayRegisterMultipleWebSocketEndpoints]' started.
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testMayRegisterMultipleWebSocketEndpoints]' passed (0.001 seconds).
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testNoAutomaticErrorHandling]' started.
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testNoAutomaticErrorHandling]' passed (0.001 seconds).
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testRequiresKeyHeader]' started.
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testRequiresKeyHeader]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testRequiresVersion13]' started.
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testRequiresVersion13]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testRequiresVersionHeader]' started.
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testRequiresVersionHeader]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testSendAFewFrames]' started.
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testSendAFewFrames]' passed (0.001 seconds).
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testUpgradeMayAddCustomHeaders]' started.
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testUpgradeMayAddCustomHeaders]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testUpgradeWithoutConnectionUpgradeHeaderDoesNotUpgrade]' started.
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testUpgradeWithoutConnectionUpgradeHeaderDoesNotUpgrade]' passed (0.001 seconds).
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testUpgradeWithProtocolName]' started.
+Test Case '-[NIOWebSocketTests.TypedWebSocketServerEndToEndTests testUpgradeWithProtocolName]' passed (0.001 seconds).
+Test Suite 'TypedWebSocketServerEndToEndTests' passed at 2026-12-29 05:14:33.668.
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.018 (0.021) seconds
+Test Suite 'WebSocketClientEndToEndTests' started at 2026-12-29 05:14:33.669.
+Test Case '-[NIOWebSocketTests.WebSocketClientEndToEndTests testErrorHandlerMaskFrameForClient]' started.
+Test Case '-[NIOWebSocketTests.WebSocketClientEndToEndTests testErrorHandlerMaskFrameForClient]' passed (0.003 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketClientEndToEndTests testReceiveAFewFrames]' started.
+Test Case '-[NIOWebSocketTests.WebSocketClientEndToEndTests testReceiveAFewFrames]' passed (0.003 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketClientEndToEndTests testRejectUpgradeIfIncorrectAcceptKey]' started.
+Test Case '-[NIOWebSocketTests.WebSocketClientEndToEndTests testRejectUpgradeIfIncorrectAcceptKey]' passed (0.001 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketClientEndToEndTests testRejectUpgradeIfMissingAcceptKey]' started.
+Test Case '-[NIOWebSocketTests.WebSocketClientEndToEndTests testRejectUpgradeIfMissingAcceptKey]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketClientEndToEndTests testRejectUpgradeIfMissingConnectionUpgradeHeader]' started.
+Test Case '-[NIOWebSocketTests.WebSocketClientEndToEndTests testRejectUpgradeIfMissingConnectionUpgradeHeader]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketClientEndToEndTests testRejectUpgradeIfNotWebsocket]' started.
+Test Case '-[NIOWebSocketTests.WebSocketClientEndToEndTests testRejectUpgradeIfNotWebsocket]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketClientEndToEndTests testSendAFewFrames]' started.
+Test Case '-[NIOWebSocketTests.WebSocketClientEndToEndTests testSendAFewFrames]' passed (0.001 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketClientEndToEndTests testSimpleUpgradeSucceeds]' started.
+Test Case '-[NIOWebSocketTests.WebSocketClientEndToEndTests testSimpleUpgradeSucceeds]' passed (0.000 seconds).
+Test Suite 'WebSocketClientEndToEndTests' passed at 2026-12-29 05:14:33.679.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.009 (0.010) seconds
+Test Suite 'WebSocketFrameDecoderTest' started at 2026-12-29 05:14:33.679.
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testClosingSynchronouslyOnChannelRead]' started.
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testClosingSynchronouslyOnChannelRead]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testDecoderRejectsFragmentedControlFrames]' started.
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testDecoderRejectsFragmentedControlFrames]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testDecoderRejectsFragmentedControlFramesWithNoAutomaticErrorHandling]' started.
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testDecoderRejectsFragmentedControlFramesWithNoAutomaticErrorHandling]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testDecoderRejectsFragmentedControlFramesWithSeparateErrorHandling]' started.
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testDecoderRejectsFragmentedControlFramesWithSeparateErrorHandling]' passed (0.001 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testDecoderRejectsFramesWithOverflowingPayloadLength]' started.
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testDecoderRejectsFramesWithOverflowingPayloadLength]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testDecoderRejectsMultibyteControlFrameLengths]' started.
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testDecoderRejectsMultibyteControlFrameLengths]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testDecoderRejectsMultibyteControlFrameLengthsWithNoAutomaticErrorHandling]' started.
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testDecoderRejectsMultibyteControlFrameLengthsWithNoAutomaticErrorHandling]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testDecoderRejectsMultibyteControlFrameLengthsWithSeparateErrorHandling]' started.
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testDecoderRejectsMultibyteControlFrameLengthsWithSeparateErrorHandling]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testDecoderRejectsOverlongFrames]' started.
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testDecoderRejectsOverlongFrames]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testDecoderRejectsOverlongFramesWithNoAutomaticErrorHandling]' started.
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testDecoderRejectsOverlongFramesWithNoAutomaticErrorHandling]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testDecoderRejectsOverlongFramesWithSeparateErrorHandling]' started.
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testDecoderRejectsOverlongFramesWithSeparateErrorHandling]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testErrorHandlerDoesNotSwallowRandomErrors]' started.
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testErrorHandlerDoesNotSwallowRandomErrors]' passed (0.001 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testFramesWith16BitLengthsRoundTrip]' started.
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testFramesWith16BitLengthsRoundTrip]' passed (0.001 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testFramesWith64BitLengthsRoundTrip]' started.
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testFramesWith64BitLengthsRoundTrip]' passed (0.001 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testFramesWithExtensionDataCanBeRecovered]' started.
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testFramesWithExtensionDataCanBeRecovered]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testFramesWithExtensionDataDontRoundTrip]' started.
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testFramesWithExtensionDataDontRoundTrip]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testFramesWithoutBodies]' started.
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testFramesWithoutBodies]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testFramesWithReservedBitsSetRoundTrip]' started.
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testFramesWithReservedBitsSetRoundTrip]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testIgnoresFurtherDataAfterRejectedFrame]' started.
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testIgnoresFurtherDataAfterRejectedFrame]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testIgnoresFurtherDataAfterRejectedFrameWithNoAutomaticErrorHandling]' started.
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testIgnoresFurtherDataAfterRejectedFrameWithNoAutomaticErrorHandling]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testIgnoresFurtherDataAfterRejectedFrameWithSeparateErrorHandling]' started.
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testIgnoresFurtherDataAfterRejectedFrameWithSeparateErrorHandling]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testMaskedFramesRoundTripWithMaskingIntact]' started.
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testMaskedFramesRoundTripWithMaskingIntact]' passed (0.002 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testMaskedFramesRoundTripWithMaskingIntactEvenWithExtensions]' started.
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testMaskedFramesRoundTripWithMaskingIntactEvenWithExtensions]' passed (0.001 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testWebSocketFrameDebugDescription]' started.
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testWebSocketFrameDebugDescription]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testWebSocketFrameDescription]' started.
+Test Case '-[NIOWebSocketTests.WebSocketFrameDecoderTest testWebSocketFrameDescription]' passed (0.000 seconds).
+Test Suite 'WebSocketFrameDecoderTest' passed at 2026-12-29 05:14:33.695.
+	 Executed 25 tests, with 0 failures (0 unexpected) in 0.013 (0.016) seconds
+Test Suite 'WebSocketFrameEncoderTest' started at 2026-12-29 05:14:33.695.
+Test Case '-[NIOWebSocketTests.WebSocketFrameEncoderTest test16BitFrameLength]' started.
+Test Case '-[NIOWebSocketTests.WebSocketFrameEncoderTest test16BitFrameLength]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketFrameEncoderTest test64BitFrameLength]' started.
+Test Case '-[NIOWebSocketTests.WebSocketFrameEncoderTest test64BitFrameLength]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketFrameEncoderTest testBasicFrameEncoding]' started.
+Test Case '-[NIOWebSocketTests.WebSocketFrameEncoderTest testBasicFrameEncoding]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketFrameEncoderTest testEncodesEachReservedBitProperly]' started.
+Test Case '-[NIOWebSocketTests.WebSocketFrameEncoderTest testEncodesEachReservedBitProperly]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketFrameEncoderTest testEncodesExtensionDataCorrectly]' started.
+Test Case '-[NIOWebSocketTests.WebSocketFrameEncoderTest testEncodesExtensionDataCorrectly]' passed (0.001 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketFrameEncoderTest testFrameEncoderCanPrependHeaderToApplicationBuffer]' started.
+Test Case '-[NIOWebSocketTests.WebSocketFrameEncoderTest testFrameEncoderCanPrependHeaderToApplicationBuffer]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketFrameEncoderTest testFrameEncoderCanPrependHeaderToExtensionBuffer]' started.
+Test Case '-[NIOWebSocketTests.WebSocketFrameEncoderTest testFrameEncoderCanPrependHeaderToExtensionBuffer]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketFrameEncoderTest testFrameEncoderCanPrependLargeHeader]' started.
+Test Case '-[NIOWebSocketTests.WebSocketFrameEncoderTest testFrameEncoderCanPrependLargeHeader]' passed (0.017 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketFrameEncoderTest testFrameEncoderCanPrependMediumHeader]' started.
+Test Case '-[NIOWebSocketTests.WebSocketFrameEncoderTest testFrameEncoderCanPrependMediumHeader]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketFrameEncoderTest testFrameEncoderFailsToPrependHeaderWithInsufficientSpace]' started.
+Test Case '-[NIOWebSocketTests.WebSocketFrameEncoderTest testFrameEncoderFailsToPrependHeaderWithInsufficientSpace]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketFrameEncoderTest testFrameEncoderFailsToPrependLargeHeaderWithInsufficientSpace]' started.
+Test Case '-[NIOWebSocketTests.WebSocketFrameEncoderTest testFrameEncoderFailsToPrependLargeHeaderWithInsufficientSpace]' passed (0.017 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketFrameEncoderTest testFrameEncoderFailsToPrependMediumHeaderWithInsufficientSpace]' started.
+Test Case '-[NIOWebSocketTests.WebSocketFrameEncoderTest testFrameEncoderFailsToPrependMediumHeaderWithInsufficientSpace]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketFrameEncoderTest testFrameEncoderReusesHeaderBufferWherePossible]' started.
+Test Case '-[NIOWebSocketTests.WebSocketFrameEncoderTest testFrameEncoderReusesHeaderBufferWherePossible]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketFrameEncoderTest testMasksDataCorrectly]' started.
+Test Case '-[NIOWebSocketTests.WebSocketFrameEncoderTest testMasksDataCorrectly]' passed (0.000 seconds).
+Test Suite 'WebSocketFrameEncoderTest' passed at 2026-12-29 05:14:33.735.
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.039 (0.041) seconds
+Test Suite 'WebSocketMaskingKeyTests' started at 2026-12-29 05:14:33.735.
+Test Case '-[NIOWebSocketTests.WebSocketMaskingKeyTests testGetReservedBits]' started.
+Test Case '-[NIOWebSocketTests.WebSocketMaskingKeyTests testGetReservedBits]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketMaskingKeyTests testRandomMaskingKey]' started.
+Test Case '-[NIOWebSocketTests.WebSocketMaskingKeyTests testRandomMaskingKey]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketMaskingKeyTests testRandomMaskingKeyIsNotAlwaysZero]' started.
+Test Case '-[NIOWebSocketTests.WebSocketMaskingKeyTests testRandomMaskingKeyIsNotAlwaysZero]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketMaskingKeyTests testRandomMaskingKeyIsNotAlwaysZeroWithDefaultGenerator]' started.
+Test Case '-[NIOWebSocketTests.WebSocketMaskingKeyTests testRandomMaskingKeyIsNotAlwaysZeroWithDefaultGenerator]' passed (0.000 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketMaskingKeyTests testSetReservedBits]' started.
+Test Case '-[NIOWebSocketTests.WebSocketMaskingKeyTests testSetReservedBits]' passed (0.000 seconds).
+Test Suite 'WebSocketMaskingKeyTests' passed at 2026-12-29 05:14:33.737.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+Test Suite 'WebSocketServerEndToEndTests' started at 2026-12-29 05:14:33.737.
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testAutomaticErrorHandling]' started.
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testAutomaticErrorHandling]' passed (0.001 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testBasicUpgradeDance]' started.
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testBasicUpgradeDance]' passed (0.001 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testCanDelayAcceptingUpgrade]' started.
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testCanDelayAcceptingUpgrade]' passed (0.001 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testCanRejectUpgrade]' started.
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testCanRejectUpgrade]' passed (0.001 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testMaxFrameSize]' started.
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testMaxFrameSize]' passed (0.001 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testMayRegisterMultipleWebSocketEndpoints]' started.
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testMayRegisterMultipleWebSocketEndpoints]' passed (0.001 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testNoAutomaticErrorHandling]' started.
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testNoAutomaticErrorHandling]' passed (0.001 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testRequiresKeyHeader]' started.
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testRequiresKeyHeader]' passed (0.001 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testRequiresVersion13]' started.
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testRequiresVersion13]' passed (0.002 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testRequiresVersionHeader]' started.
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testRequiresVersionHeader]' passed (0.001 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testSendAFewFrames]' started.
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testSendAFewFrames]' passed (0.002 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testUpgradeMayAddCustomHeaders]' started.
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testUpgradeMayAddCustomHeaders]' passed (0.001 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testUpgradeWithoutConnectionUpgradeHeaderDoesNotUpgrade]' started.
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testUpgradeWithoutConnectionUpgradeHeaderDoesNotUpgrade]' passed (0.001 seconds).
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testUpgradeWithProtocolName]' started.
+Test Case '-[NIOWebSocketTests.WebSocketServerEndToEndTests testUpgradeWithProtocolName]' passed (0.001 seconds).
+Test Suite 'WebSocketServerEndToEndTests' passed at 2026-12-29 05:14:33.753.
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.013 (0.016) seconds
+Test Suite 'swift-nio (package).xctest' passed at 2026-12-29 05:14:33.753.
+	 Executed 113 tests, with 0 failures (0 unexpected) in 0.120 (0.139) seconds
+Test Suite 'Selected tests' passed at 2026-12-29 05:14:33.753.
+	 Executed 113 tests, with 0 failures (0 unexpected) in 0.120 (0.141) seconds

@@ -1,0 +1,58 @@
+// swift-tools-version: 6.1.0
+// Written by `rule codes compose`. Do not edit: the next run writes it again.
+
+import PackageDescription
+
+let package = Package(
+    name: "comp",
+    dependencies: [
+        .package(path: "packages/swift-nio"),
+    ],
+    targets: [
+        .target(
+            name: "Composed Sources",
+            dependencies: [
+                .product(name: "swift-nio (sources)", package: "swift-nio"),
+                .product(name: "NIOAsyncAwaitDemo", package: "swift-nio"),
+                .product(name: "NIOChatClient", package: "swift-nio"),
+                .product(name: "NIOChatServer", package: "swift-nio"),
+                .product(name: "NIOEchoClient", package: "swift-nio"),
+                .product(name: "NIOEchoServer", package: "swift-nio"),
+                .product(name: "NIOHTTP1Client", package: "swift-nio"),
+                .product(name: "NIOHTTP1Server", package: "swift-nio"),
+                .product(name: "NIOMulticastChat", package: "swift-nio"),
+                .product(name: "NIOPerformanceTester", package: "swift-nio"),
+                .product(name: "NIOTCPEchoClient", package: "swift-nio"),
+                .product(name: "NIOTCPEchoServer", package: "swift-nio"),
+                .product(name: "NIOUDPEchoClient", package: "swift-nio"),
+                .product(name: "NIOUDPEchoServer", package: "swift-nio"),
+                .product(name: "NIOWebSocketClient", package: "swift-nio"),
+                .product(name: "NIOWebSocketServer", package: "swift-nio"),
+            ],
+            path: "Sources/Composed Sources"
+        ),
+        .testTarget(
+            name: "swift-nio (package)",
+            dependencies: [
+                .product(name: "swift-nio (tests)", package: "swift-nio"),
+                .product(name: "NIOAsyncAwaitDemo", package: "swift-nio"),
+                .product(name: "NIOChatClient", package: "swift-nio"),
+                .product(name: "NIOChatServer", package: "swift-nio"),
+                .product(name: "NIOEchoClient", package: "swift-nio"),
+                .product(name: "NIOEchoServer", package: "swift-nio"),
+                .product(name: "NIOHTTP1Client", package: "swift-nio"),
+                .product(name: "NIOHTTP1Server", package: "swift-nio"),
+                .product(name: "NIOMulticastChat", package: "swift-nio"),
+                .product(name: "NIOPerformanceTester", package: "swift-nio"),
+                .product(name: "NIOTCPEchoClient", package: "swift-nio"),
+                .product(name: "NIOTCPEchoServer", package: "swift-nio"),
+                .product(name: "NIOUDPEchoClient", package: "swift-nio"),
+                .product(name: "NIOUDPEchoServer", package: "swift-nio"),
+                .product(name: "NIOWebSocketClient", package: "swift-nio"),
+                .product(name: "NIOWebSocketServer", package: "swift-nio"),
+            ],
+            path: "Tests/swift-nio",
+            swiftSettings: [.swiftLanguageMode(.v5)]
+        ),
+    ]
+)

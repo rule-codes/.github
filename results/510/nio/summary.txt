@@ -1,0 +1,74 @@
+build 0
+round 1: 1 packages, the build ended with exited(code: 0)
+built in 1 runs of the build tool
+1 of 1 repositories build; 0 do not
+comp/.build/out/Products/Debug/swift-nio (package).xctest
+class: exit 0 after 6 s
+   1 	 Executed 14 tests, with 0 failures (0 unexpected) in 0.008 (0.010) seconds
+   1 	 Executed 14 tests, with 0 failures (0 unexpected) in 0.017 (0.019) seconds
+   1 	 Executed 28 tests, with 0 failures (0 unexpected) in 0.025 (0.029) seconds
+   1 	 Executed 28 tests, with 0 failures (0 unexpected) in 0.025 (0.033) seconds
+last:
+Test Suite 'swift-nio (package).xctest' passed at 2026-12-29 05:14:31.075.
+	 Executed 28 tests, with 0 failures (0 unexpected) in 0.025 (0.029) seconds
+Test Suite 'Selected tests' passed at 2026-12-29 05:14:31.075.
+	 Executed 28 tests, with 0 failures (0 unexpected) in 0.025 (0.033) seconds
+module: exit 0 after 4 s
+   1 	 Executed 11 tests, with 0 failures (0 unexpected) in 0.005 (0.007) seconds
+   1 	 Executed 113 tests, with 0 failures (0 unexpected) in 0.120 (0.139) seconds
+   1 	 Executed 113 tests, with 0 failures (0 unexpected) in 0.120 (0.141) seconds
+   1 	 Executed 12 tests, with 0 failures (0 unexpected) in 0.004 (0.006) seconds
+   1 	 Executed 14 tests, with 0 failures (0 unexpected) in 0.013 (0.016) seconds
+   1 	 Executed 14 tests, with 0 failures (0 unexpected) in 0.018 (0.021) seconds
+   1 	 Executed 14 tests, with 0 failures (0 unexpected) in 0.039 (0.041) seconds
+   1 	 Executed 2 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+   1 	 Executed 25 tests, with 0 failures (0 unexpected) in 0.013 (0.016) seconds
+   1 	 Executed 5 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+   1 	 Executed 8 tests, with 0 failures (0 unexpected) in 0.009 (0.010) seconds
+   1 	 Executed 8 tests, with 0 failures (0 unexpected) in 0.018 (0.020) seconds
+last:
+Test Suite 'swift-nio (package).xctest' passed at 2026-12-29 05:14:33.753.
+	 Executed 113 tests, with 0 failures (0 unexpected) in 0.120 (0.139) seconds
+Test Suite 'Selected tests' passed at 2026-12-29 05:14:33.753.
+	 Executed 113 tests, with 0 failures (0 unexpected) in 0.120 (0.141) seconds
+whole: SILENT for 100 s after 279 s
+12375  6473   01:52   0.0 /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper --test-bundle-path /Users/runner/work/_temp/w/comp/.build/out/Products/Debug/swift-nio (package).xctest/Contents/MacOS/swift-nio
+whole: exit 1 after 289 s
+   1 	 Executed 8 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+   2 	 Executed 8 tests, with 0 failures (0 unexpected) in 0.003 (0.005) seconds
+   2 	 Executed 8 tests, with 0 failures (0 unexpected) in 0.005 (0.006) seconds
+   1 	 Executed 8 tests, with 0 failures (0 unexpected) in 0.010 (0.013) seconds
+   1 	 Executed 8 tests, with 0 failures (0 unexpected) in 0.607 (0.608) seconds
+   1 	 Executed 8 tests, with 0 failures (0 unexpected) in 2.048 (2.053) seconds
+   1 	 Executed 80 tests, with 16 tests skipped and 0 failures (0 unexpected) in 11.780 (11.893) seconds
+   1 	 Executed 84 tests, with 3 tests skipped and 0 failures (0 unexpected) in 1.387 (1.404) seconds
+   1 	 Executed 88 tests, with 0 failures (0 unexpected) in 2.420 (2.439) seconds
+   1 	 Executed 9 tests, with 0 failures (0 unexpected) in 0.007 (0.008) seconds
+   1 	 Executed 9 tests, with 0 failures (0 unexpected) in 0.007 (0.010) seconds
+   1 	 Executed 9 tests, with 0 failures (0 unexpected) in 0.030 (0.031) seconds
+last:
+✔ Test settingTheSuggestedSingletonGroupLoopCountToZero() passed after 5.564 seconds.
+✔ Test settingTheSuggestedSingletonGroupLoopCountToANegativeValue() passed after 6.791 seconds.
+Note: Some test targets reported failures:
+  - swift-nio (package) (Swift Testing)
+plain: SILENT for 100 s after 302 s
+23763 16394   02:15   0.4 /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/usr/bin/xctest /Users/runner/work/_temp/w/swift-nio/.build/out/Products/Debug/NIOPosixTests.xctest
+/Users/runner/work/.github/.github/self/.github/probe/common.sh: line 17: 16394 Killed: 9               ( cd "$dir" && set -m && exec "$@" >> "$log" 2>&1 < /dev/null )
+plain: exit 137 after 310 s
+   1 	 Executed 7 tests, with 0 failures (0 unexpected) in 0.021 (0.024) seconds
+   1 	 Executed 78 tests, with 0 failures (0 unexpected) in 0.024 (0.032) seconds
+   2 	 Executed 8 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+   1 	 Executed 8 tests, with 0 failures (0 unexpected) in 0.007 (0.008) seconds
+   1 	 Executed 8 tests, with 0 failures (0 unexpected) in 0.015 (0.017) seconds
+   1 	 Executed 8 tests, with 0 failures (0 unexpected) in 0.509 (0.510) seconds
+   1 	 Executed 8 tests, with 0 failures (0 unexpected) in 2.059 (2.061) seconds
+   1 	 Executed 80 tests, with 16 tests skipped and 0 failures (0 unexpected) in 6.581 (6.592) seconds
+   1 	 Executed 9 tests, with 0 failures (0 unexpected) in 0.005 (0.006) seconds
+   1 	 Executed 9 tests, with 0 failures (0 unexpected) in 0.036 (0.039) seconds
+   1 /Users/runner/work/_temp/w/swift-nio/Tests/NIOPosixTests/ChannelNotificationTest.swift:552: error: -[NIOPosixTests.ChannelNotificationTest testNoActiveInactiveNotificationsWhenDirectlyClosed] : failed - There should be no events when the channel is closed directly.
+   1 /Users/runner/work/_temp/w/swift-nio/Tests/NIOPosixTests/ChannelNotificationTest.swift:556: error: -[NIOPosixTests.ChannelNotificationTest testNoActiveInactiveNotificationsWhenDirectlyClosed] : failed - There should be no events when the channel is closed directly.
+last:
+Test Case '-[NIOFSTests.BufferedStreamTests testIteratorDeinitialized_whenFinished]' started.
+Test Case '-[NIOFSTests.BufferedStreamTests testIteratorDeinitialized_whenFinished]' passed (0.002 seconds).
+Test Case '-[NIOFSTests.BufferedStreamTests testIteratorDeinitialized_whenInitial]' started.
+Test Case '-[NIOFSTesexit 0
