@@ -105,10 +105,10 @@ jobs:
           tool/rule codes sweep within --image "$SWIFT_IMAGE" -- \
             tool/rule codes sweep change "$REPOSITORY" --before "$BEFORE" --after "$AFTER" "${also[@]}" --work work --fleet fleet --sweeps work/sweeps | tee change.txt
           tail -3 change.txt >> "$GITHUB_OUTPUT"
-      - name: Push the lists
-        if: steps.change.outputs.before != ''
+      # A change with no dependent has no list and no sweep: its answer is written already, and the host waits for it.
+      - name: Push the lists or the answer
         run: >-
-          tool/rule codes sweep keep --directory work/sweeps --branch sweeps --message "The lists of a change of ${{ steps.change.outputs.dependents }} dependents"
+          tool/rule codes sweep keep --directory work/sweeps --branch sweeps --message "A change of ${{ steps.change.outputs.dependents }} dependents"
           --body "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
       # Each sweep is a run of its own: two in one run would write the same artifacts. A run of a list has a group of
       # its own, so it waits behind no sweep of the fleet and replaces none that waits.
