@@ -1,0 +1,108 @@
+name: guidance-delivery
+
+# The program guidance-delivery, a leaf of the product rule.codes (rule-works/rule.codes, rule.codes-cli), built for
+# Linux (x86_64) and macOS (Apple silicon) and published in the release `guidance-delivery` of this repository. The
+# product's repository is private, so its own releases ask for a sign-in, and a session's setup has none:
+#   https://github.com/rule-codes/.github/releases/download/guidance-delivery/guidance-delivery-linux-x86_64.xz
+#   https://github.com/rule-codes/.github/releases/download/guidance-delivery/guidance-delivery-macos-arm64.gz
+# Beside each stands guidance-delivery-<platform>.commit, the commit of rule-works/rule.codes it was built from. It is
+# built each day at the newest heads, and by hand after a push that a session needs at once.
+#
+# RULE_WORKS_READING_TOKEN reads the leaf; every package the leaf takes is public. The native build system is named
+# because the default one linked Apple's Foundation into a program that does not import it.
+
+on:
+  schedule:
+    - cron: "40 3 * * *"
+  workflow_dispatch:
+
+# A running build ends, and only the newest start waits.
+concurrency:
+  group: guidance-delivery
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash -euo pipefail {0}
+
+permissions:
+  contents: write
+
+env:
+  RELEASE: guidance-delivery
+
+jobs:
+  linux:
+    name: guidance-delivery for Linux
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ASSET: guidance-delivery-linux-x86_64
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: rule-works/rule.codes
+          token: ${{ secrets.RULE_WORKS_READING_TOKEN }}
+          persist-credentials: false
+      - name: Build it
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          docker run --rm -e ASSET -v "$PWD/rule.codes-cli:/w" -v "$RUNNER_TEMP/out:/out" -w /w mirror.gcr.io/library/swift:6.4-noble bash -c '
+            swift build --build-system native -c release --product guidance-delivery --static-swift-stdlib \
+              && cp "$(swift build --build-system native -c release --show-bin-path)/guidance-delivery" "/out/$ASSET"'
+          built="$RUNNER_TEMP/out/$ASSET"
+          ldd "$built"
+          # The standard library is inside the file, so Foundation would be too: its symbols carry its mangled name.
+          if nm "$built" | grep -q '10Foundation'; then echo "guidance-delivery holds Foundation"; exit 1; fi
+          # It runs: it answers from an empty store.
+          test "$(GUIDANCE_DELIVERY_HOME="$RUNNER_TEMP/store" "$built" status)" = on
+      - name: Publish it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cd "$RUNNER_TEMP/out"
+          xz -T0 -9 -c "$ASSET" > "$ASSET.xz"
+          git -C "$GITHUB_WORKSPACE" rev-parse HEAD > "$ASSET.commit"
+          gh release view "$RELEASE" > /dev/null 2>&1 || gh release create "$RELEASE" --latest=false \
+            --title "guidance-delivery" --notes "The program guidance-delivery of rule.codes, built from its newest commit." ||
+            gh release view "$RELEASE" > /dev/null
+          gh release upload "$RELEASE" "$ASSET.xz" "$ASSET.commit" --clobber
+
+  macos:
+    name: guidance-delivery for macOS
+    runs-on: xcode-27
+    timeout-minutes: 90
+    env:
+      XCODE_VERSION: "27.3"
+      ASSET: guidance-delivery-macos-arm64
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: rule-works/rule.codes
+          token: ${{ secrets.RULE_WORKS_READING_TOKEN }}
+          persist-credentials: false
+      - name: Xcode
+        run: sudo xcode-select -s "/Applications/Xcode_${XCODE_VERSION}.app"
+      - name: Build it
+        run: |
+          test "$(uname -m)" = arm64
+          mkdir -p "$RUNNER_TEMP/out"
+          built="$RUNNER_TEMP/out/$ASSET"
+          swift build --package-path rule.codes-cli --build-system native -c release --product guidance-delivery
+          cp "$(swift build --package-path rule.codes-cli --build-system native -c release --show-bin-path)/guidance-delivery" "$built"
+          otool -L "$built"
+          if otool -L "$built" | grep -q -E '/(Foundation\.framework|libFoundation)'; then echo "guidance-delivery links Foundation"; exit 1; fi
+          test "$(GUIDANCE_DELIVERY_HOME="$RUNNER_TEMP/store" "$built" status)" = on
+      - name: Publish it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cd "$RUNNER_TEMP/out"
+          gzip -9 -k "$ASSET"
+          git -C "$GITHUB_WORKSPACE" rev-parse HEAD > "$ASSET.commit"
+          gh release view "$RELEASE" > /dev/null 2>&1 || gh release create "$RELEASE" --latest=false \
+            --title "guidance-delivery" --notes "The program guidance-delivery of rule.codes, built from its newest commit." ||
+            gh release view "$RELEASE" > /dev/null
+          gh release upload "$RELEASE" "$ASSET.gz" "$ASSET.commit" --clobber
