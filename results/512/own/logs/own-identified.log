@@ -1,0 +1,56 @@
+$ swift build --build-tests -c debug
+Fetching https://github.com/apple/swift-docc-plugin
+Fetching https://github.com/apple/swift-collections-benchmark from cache
+warning: 'swift-collections-benchmark': skipping cache due to an error: The file “maintenance.lock” doesn’t exist.
+[1/2416] Fetching swift-docc-plugin
+Fetched https://github.com/apple/swift-docc-plugin (0.99s)
+Fetching https://github.com/apple/swift-collections from cache
+[1/971] Fetching swift-collections-benchmark
+Fetched https://github.com/apple/swift-collections from cache (0.60s)
+Fetched https://github.com/apple/swift-collections-benchmark (1.63s)
+Computing version for https://github.com/apple/swift-collections-benchmark
+Computed https://github.com/apple/swift-collections-benchmark at 0.0.5 (2.12s)
+Fetching https://github.com/apple/swift-system from cache
+Fetching https://github.com/swiftlang/swift-subprocess from cache
+Fetched https://github.com/apple/swift-system from cache (0.56s)
+Fetching https://github.com/apple/swift-argument-parser from cache
+Fetched https://github.com/swiftlang/swift-subprocess from cache (0.74s)
+Fetched https://github.com/apple/swift-argument-parser from cache (0.66s)
+Computing version for https://github.com/apple/swift-system
+Computed https://github.com/apple/swift-system at 1.9.1 (2.13s)
+Computing version for https://github.com/apple/swift-argument-parser
+Computed https://github.com/apple/swift-argument-parser at 1.8.2 (0.53s)
+Computing version for https://github.com/swiftlang/swift-subprocess
+Computed https://github.com/swiftlang/swift-subprocess at 1.0.3 (0.49s)
+Computing version for https://github.com/apple/swift-docc-plugin
+Computed https://github.com/apple/swift-docc-plugin at 1.5.0 (1.43s)
+Fetching https://github.com/swiftlang/swift-docc-symbolkit
+[1/3889] Fetching swift-docc-symbolkit
+Fetched https://github.com/swiftlang/swift-docc-symbolkit (1.04s)
+Computing version for https://github.com/swiftlang/swift-docc-symbolkit
+Computed https://github.com/swiftlang/swift-docc-symbolkit at 1.0.0 (2.13s)
+Computing version for https://github.com/apple/swift-collections
+Computed https://github.com/apple/swift-collections at 1.7.8 (0.68s)
+Creating working copy for https://github.com/swiftlang/swift-docc-symbolkit
+Working copy of https://github.com/swiftlang/swift-docc-symbolkit resolved at 1.0.0
+Creating working copy for https://github.com/apple/swift-collections
+Working copy of https://github.com/apple/swift-collections resolved at 1.7.8
+Creating working copy for https://github.com/swiftlang/swift-subprocess
+Working copy of https://github.com/swiftlang/swift-subprocess resolved at 1.0.3
+Creating working copy for https://github.com/apple/swift-docc-plugin
+Working copy of https://github.com/apple/swift-docc-plugin resolved at 1.5.0
+Creating working copy for https://github.com/apple/swift-system
+Working copy of https://github.com/apple/swift-system resolved at 1.9.1
+Creating working copy for https://github.com/apple/swift-collections-benchmark
+Working copy of https://github.com/apple/swift-collections-benchmark resolved at 0.0.5
+Creating working copy for https://github.com/apple/swift-argument-parser
+Working copy of https://github.com/apple/swift-argument-parser resolved at 1.8.2
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 436]
+[Planning 407 / 436]
+[Planning deferred tasks]
+error: The package product 'CollectionsBenchmark-product' requires minimum platform version 15.0 for the macOS platform, but this target supports 12.0
+error: Build failed
+
+exited(code: 1)
