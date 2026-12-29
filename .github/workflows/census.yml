@@ -95,7 +95,9 @@ jobs:
     name: Read what moved
     if: inputs.at == ''
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    # A new version of the reader reads every repository again: building census took 29 minutes and reading 967
+    # repositories over an hour (run 52456364580, ended by a limit of 90 with nothing sent).
+    timeout-minutes: 300
     permissions:
       contents: read
       # census post asks GitHub for the run's identity token, which rule.codes checks.
