@@ -1,0 +1,9 @@
+===== SUMMARY (pkg rule-codes/apple-darwin@job-11513, exit 1) =====
+rule-codes/apple-darwin 8178f69
+----- failed expectations -----
+----- error lines -----
+    |                                  |- error: call can throw but is not marked with 'try'
+/Users/runner/work/_temp/w/src/apple-darwin/.build/checkouts/plist/Sources/Plist/Plist.XML.swift:278:34: error: call can throw but is not marked with 'try'
+error: Build failed
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/apple-darwin/.build/checkouts/plist/Sources/Plist/Plist.XML.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: fatalError
