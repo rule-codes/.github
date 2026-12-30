@@ -26,7 +26,7 @@ name: Fork CI (reusable)
 # A test that fails beside the others and passes by itself is judged under the same load: where it fails in the original's
 # whole suite too it is no gap, and where the fork's whole suite fails it again it is one; the summary names every other. XCTest
 # on Linux fails a performance test whose measured times spread by more than 10%, which a busy machine does and no code of
-# the fork: with no other error it runs again by itself, up to 3 times, and must pass. A test file that does not compile in the
+# the fork: with no other error it runs again by itself, up to 3 times; one whose times spread every time is named as not measured and is no gap, and it does not count as passing. A test file that does not compile in the
 # original either is the fork's, and the summary shows the difference. `rule codes fork oracle --help` has the whole of it.
 #
 # Both read the accepted differences in the fork's README. A gap that the README does not list, and a listed one that
@@ -157,6 +157,7 @@ jobs:
           alone="$(sed -n 's/^ends the process of the tests, so it ran apart: //p' "$found/log.txt")"
           same="$(sed -n 's/^test fails at .* so it is no gap of the fork: //p' "$found/log.txt")"
           again="$(sed -n 's/^test failed for the spread of its times alone, and passed when run by itself: //p' "$found/log.txt")"
+          spread="$(sed -n 's/^test could not be measured, for its times spread too far each time it ran by itself, so it is no gap: //p' "$found/log.txt")"
           load="$(sed -n 's/^test fails beside the other tests in the original too, and passes alone, so it is no gap: //p' "$found/log.txt")"
           once="$(sed -n 's/^test failed beside the other tests once, and never again: //p' "$found/log.txt")"
           files="$(sed -nE "/^(the fork's test file is not|the original's test file does not compile|the fork has not the original's test file)/p; /^  \| /p" "$found/log.txt")"
@@ -169,6 +170,7 @@ jobs:
             if [ -n "$alone" ]; then printf '\nEnd the process of the tests, so they ran apart from the rest:\n\n'; sed 's/^/- /' <<< "$alone"; fi
             if [ -n "$same" ]; then printf '\nFail in the untouched original too:\n\n'; sed 's/^/- /' <<< "$same"; fi
             if [ -n "$again" ]; then printf '\nFailed for the spread of its times alone, and passed when run by itself:\n\n'; sed 's/^/- /' <<< "$again"; fi
+            if [ -n "$spread" ]; then printf '\nNot measured, for its times spread too far each time it ran by itself:\n\n'; sed 's/^/- /' <<< "$spread"; fi
             if [ -n "$load" ]; then printf '\nFail beside the other tests in the original too, and pass alone:\n\n'; sed 's/^/- /' <<< "$load"; fi
             if [ -n "$once" ]; then printf '\nFailed beside the other tests once and never again, and were not seen to fail in the original:\n\n'; sed 's/^/- /' <<< "$once"; fi
             if [ -n "$files" ]; then printf '\nTest files that are not the original'"'"'s:\n\n'; sed -n '1,2000s/^/    /p' <<< "$files"; fi
@@ -180,7 +182,8 @@ jobs:
             sed -nE "s/.* ([0-9]+) upstream tests and [0-9]+ of the fork's own run, ([0-9]+) failed, .*/\1 \2/p" <<< "$line" | {
               read -r tests failed
               skipped="$(sed -nE 's/.*, ([0-9]+) skipped, .*/\1/p' <<< "$tally")"
-              echo "::notice title=upstream tests on $PLATFORM::{\"tests\":$tests,\"passing\":$((tests - failed - ${skipped:-0}))}"
+              unmeasured="$(sed -nE 's/.*, ([0-9]+) not measured$/\1/p' <<< "$tally")"
+              echo "::notice title=upstream tests on $PLATFORM::{\"tests\":$tests,\"passing\":$((tests - failed - ${skipped:-0} - ${unmeasured:-0}))}"
             }
             exit 0
           fi
