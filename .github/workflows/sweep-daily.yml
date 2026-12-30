@@ -1,6 +1,6 @@
 name: sweep-daily
 
-# The daily sweep of one platform the composed sweep (sweep.yml) does not cover: windows, linux-default or embedded;
+# The sweep of one platform the composed sweep (sweep.yml) does not cover: windows, linux-default or embedded;
 # or, only when asked (sweep-devices.yml), some of Apple's device platforms: ios, tvos, watchos and visionos. Every public
 # repository of rule-codes, rule-forks, rule-interfaces and rule-works at the head of its main, read once at the start, each package built on its own from
 # nothing, in groups. A composed build on these platforms is not proven, so each package resolves its own graph;
@@ -132,7 +132,7 @@ jobs:
           census="$(GH_TOKEN="$READING" gh api repos/rule-works/census/commits/main --jq .sha)"
           tool/rule codes sweep heads --forks --into work/heads.json --at "${{ inputs.at }}" \
             ${{ inputs.list != '' && format('--list "{0}" --only "{1}"', inputs.list, inputs.only) || '' }} --output --pin "census=$census"
-      # The night's whole sweep (Coen, 12 December 2026: "Yes, moved plus dependents"): a sweep census's run started
+      # The night's whole sweep (decision 1986): a sweep census's run started
       # is whole when no whole sweep of this platform started since the hour `night` last passed; whole sweeps on the
       # same kind of runner start at least an hour apart (job 2225). A narrow sweep census started waits for its window
       # and its hours, so the daily sweeps do not take the organization's hosted jobs at once.
@@ -149,8 +149,8 @@ jobs:
         # rule.codes' inventory is read with retries: one try without them failed when rule.codes timed out.
         run: tool/rule codes sweep fetch --heads work/heads.json --into fleet --inventory work/inventory.json --graph work/graph.json
       # A sweep census's run started (after a push) is narrow: it builds the repositories whose head moved since
-      # the platform's last sweep and every repository that depends on them (Coen, 12 December 2026: "Yes,
-      # moved plus dependents"). The night's sweep, or one started by hand, is whole.
+      # the platform's last sweep and every repository that depends on them (decision 1986). The
+      # night's sweep, or one started by hand, is whole.
       - name: Choose what to build
         id: choose
         if: steps.skip.outputs.skip != 'true'
@@ -581,7 +581,7 @@ jobs:
     if: ${{ !cancelled() && needs.plan.result == 'success' && (needs.control.result == 'success' || needs.take.outputs.shared == 'true') && needs.plan.outputs.parts != '[]' && inputs.devices }}
     strategy:
       fail-fast: false
-      # Hosted macOS runners are few (Coen, 7 December 2026: "we need to run those only when absolutely necessary").
+      # Hosted macOS runners are few (decision 1990).
       max-parallel: 2
       matrix:
         part: ${{ fromJSON(needs.plan.outputs.parts) }}

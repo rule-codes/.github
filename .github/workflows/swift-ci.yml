@@ -1,11 +1,11 @@
 name: Swift CI (reusable)
 
 # The run of each repository on each push: the package built alone on Linux and its tests, with every trait on
-# (Coen, 20 October 2026: packages declare no default traits, so without --enable-all-traits the code behind a
-# trait is never compiled). Every repository's ci.yml calls this file in one hop.
+# (packages declare no default traits, so without --enable-all-traits the code behind a trait is never compiled).
+# Every repository's ci.yml calls this file in one hop.
 #
 # Everything else is checked by the fleet sweep (sweep-linux.yml, sweep-macos.yml): the fleet at its newest
-# heads, composed, on Linux and macOS. Coen, 2 December 2026: "Keep the small run" and "Cut it down now".
+# heads, composed, on Linux and macOS. The run stays small (decision 1991).
 #
 # INPUTS. A package that needs nothing extra passes none. Each input adds a leg; the standard leg always runs.
 #

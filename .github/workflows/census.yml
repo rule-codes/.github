@@ -168,7 +168,7 @@ jobs:
           GH_TOKEN: ${{ secrets.RULE_WORKS_READING_TOKEN }}
         run: >-
           gh api repos/rule-works/rule-codes-host/contents/Package.resolved -H 'Accept: application/vnd.github.raw' > pins.resolved
-      # Only Linux follows every push (Coen, 27 December 2026, rule-codes/Issues#119): results of the other platforms
+      # Only Linux follows every push (decision 1982): results of the other platforms
       # were old before their sweep ended. They are measured by name for a package at work, and whole once, right
       # before a release: start sweep-macos, sweep-windows, sweep-embedded, sweep-linux-release and
       # sweep-linux-default by hand. platforms runs once a week, and starts the Embedded sweep for its own packages

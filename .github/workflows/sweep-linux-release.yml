@@ -1,6 +1,6 @@
 name: sweep-linux-release
 
-# Once a day, the fleet at its newest heads on Linux, in the release configuration.
+# The fleet at its newest heads on Linux, in the release configuration.
 # sweep.yml says what a sweep does; its record is that of the platform linux-release.
 
 # The title tells a sweep of the fleet from a run of named repositories, which holds up no sweep of the fleet
@@ -8,15 +8,13 @@ name: sweep-linux-release
 run-name: sweep-linux-release${{ inputs.list != '' && format(' of the list {0}', inputs.list) || (inputs.at != '' || inputs.only != '') && ' of named repositories' || '' }}
 
 on:
-  # rule.codes starts census's reader after each push and every hour; a run of it that read a moved head starts this
-  # sweep with census set (Coen, 2 December 2026: "The host starts them"). A run that read nothing starts none.
-  # Once a night the whole fleet (Coen, 12 December 2026: "Yes, moved plus dependents"): the first sweep census's run
-  # starts after the hour `night` tests the whole fleet; every other one is narrow, the moved repositories and those
-  # that depend on them. GitHub's schedule never started a run in this repository, so no sweep waits for one.
+  # No push and no hour starts this sweep: census's run starts only the Linux sweep (census.yml, decision 1982). It is
+  # started for named repositories, for a list of commits (sweep-change.yml), or, right before a release, for the
+  # whole fleet. GitHub's schedule starts no run in this repository.
   workflow_dispatch:
     inputs:
       census:
-        description: Started by census's run, which read a moved head; the sweep's own hour rules apply.
+        description: Build only the repositories that moved since the last sweep and those that depend on them; the run ends at once when an earlier sweep of the fleet still goes.
         type: boolean
         default: false
       only:
@@ -56,8 +54,8 @@ permissions:
 
 jobs:
   start:
-    # A start by census's run goes on only when no earlier run of this sweep is still going.
-    # One started by hand goes on without waiting for a runner to say so.
+    # A start with `census` goes on only when no earlier run of this sweep is still going.
+    # Any other start goes on without waiting for a runner to say so.
     if: github.event.inputs.census == 'true'
     uses: ./.github/workflows/sweep-start.yml
   sweep:
@@ -85,12 +83,10 @@ jobs:
       list: ${{ inputs.list || '' }}
       again: ${{ inputs.again || false }}
       at: ${{ inputs.at || '' }}
-      # Only what changed runs; once a week the night's sweep measures everything (Coen, 24 December 2026: "Once a week").
+      # Only what changed runs; a run with `full` measures everything.
       reuse: true
       full: ${{ inputs.full || false }}
       force: ${{ inputs.force || false }}
-      # The hour (UTC) from which the night's whole sweep is owed.
-      night: 2
       # The allocation count and the repository rules of every repository, for census's readiness.
       checks: true
       # The interface, coverage, laws and conformances of every repository, and whether an RFC package covers its document,
@@ -98,9 +94,6 @@ jobs:
       reports: true
       # The hidden-dependency count of every repository, in release with default traits.
       hidden: true
-      # Once a day, from 02:00 UTC: a start after a push sweeps only then, and 20 hours or more after the last.
-      every: 20
-      window: 2
   # The end of the last sweep of a change starts its judging, so no machine waits for the sweeps (sweep-answer.yml).
   answer:
     needs: sweep

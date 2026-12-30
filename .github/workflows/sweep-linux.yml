@@ -13,10 +13,9 @@ run-name: sweep-linux${{ inputs.list != '' && format(' of the list {0}', inputs.
 
 on:
   # rule.codes starts census's reader after each push and every hour; a run of it that read a moved head starts this
-  # sweep with census set (Coen, 2 December 2026: "The host starts them"). A run that read nothing starts none.
-  # Once a night the whole fleet (Coen, 12 December 2026: "Yes, moved plus dependents"): the first sweep census's run
-  # starts after the hour `night` tests the whole fleet; every other one is narrow, the moved repositories and those
-  # that depend on them. GitHub's schedule never started a run in this repository, so no sweep waits for one.
+  # sweep with census set (decision 1987). A run that read nothing starts none. The first one after the hour
+  # `night` tests the whole fleet; every other one is narrow, the moved repositories and those that depend on them
+  # (decision 1986). GitHub's schedule starts no run in this repository.
   workflow_dispatch:
     inputs:
       census:
@@ -103,7 +102,7 @@ jobs:
       list: ${{ inputs.list || '' }}
       again: ${{ inputs.again || false }}
       at: ${{ inputs.at || '' }}
-      # Only what changed runs; once a week the night's sweep measures everything (Coen, 24 December 2026: "Once a week").
+      # Only what changed runs; once a week the night's sweep measures everything (decision 1983).
       reuse: true
       full: ${{ inputs.full || false }}
       force: ${{ inputs.force || false }}

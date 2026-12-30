@@ -1,9 +1,8 @@
 name: sweep-devices
 
 # Named repositories built with Xcode for iOS, tvOS, watchOS and visionOS, at their pushed heads or at heads named,
-# and posted to rule.codes as the checks ios, tvos, watchos and visionos. sweep-daily.yml says what a daily sweep
-# does. It runs only when started by hand: hosted macOS runners are few (Coen, 7 December 2026: "macos runners are
-# very limited so we can't have the others run every time. We need to run those only when absolutely necessary").
+# and posted to rule.codes as the checks ios, tvos, watchos and visionos. sweep-daily.yml says what the sweep
+# does. It runs only when started by hand: hosted macOS runners are few (decision 1990).
 # rule-codes/Issues#134.
 
 on:
