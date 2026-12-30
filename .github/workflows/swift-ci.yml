@@ -135,7 +135,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # A committed Package.resolved holds the pins of the last release; a run on main is at the newest heads.
       - name: Take the newest heads
-        if: inputs.private
         shell: bash
         run: rm -f Package.resolved
       # The build system knows a source file by its size and time, and a checkout gives every file a new time. So
@@ -203,7 +202,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # A committed Package.resolved holds the pins of the last release; a run on main is at the newest heads.
       - name: Take the newest heads
-        if: inputs.private
         shell: bash
         run: rm -f Package.resolved
       - name: Take rule
@@ -238,7 +236,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # A committed Package.resolved holds the pins of the last release; a run on main is at the newest heads.
       - name: Take the newest heads
-        if: inputs.private
         shell: bash
         run: rm -f Package.resolved
       - uses: rule-codes/.github/.github/actions/install-system-deps@1d165acae2f828f8cd46d6e5be14f56671b9826f
@@ -270,7 +267,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # A committed Package.resolved holds the pins of the last release; a run on main is at the newest heads.
       - name: Take the newest heads
-        if: inputs.private
         shell: bash
         run: rm -f Package.resolved
       - uses: rule-codes/.github/.github/actions/install-system-deps@1d165acae2f828f8cd46d6e5be14f56671b9826f
@@ -303,7 +299,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # A committed Package.resolved holds the pins of the last release; a run on main is at the newest heads.
       - name: Take the newest heads
-        if: inputs.private
         shell: bash
         run: rm -f Package.resolved
       - uses: SwiftyLab/setup-swift@38f54a76b70d989321de9dc7c840618c08cf56e9 # v1.14.0
