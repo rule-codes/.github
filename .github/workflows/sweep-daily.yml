@@ -10,7 +10,9 @@ name: sweep-daily
 # build and tests on Linux with no trait flag, so each package has its own default traits and each dependency only
 # the traits the manifests ask for: a trait a package uses and does not name is red here (rule-codes/.github#219),
 # not first in a consumer's build. Embedded: the atoms,
-# built in Embedded Swift on the toolchain the old Embedded job used. The device platforms: the named packages, each
+# built twice: first for Embedded WebAssembly with the released toolchain that `rule codes shader` names, as a web
+# client is built (rule installs it, so no version stands here; a red of this build names it), then in Embedded Swift
+# on a main nightly, in EMBEDDED_IMAGE. The device platforms: the named packages, each
 # built with Xcode for a generic device of each platform, on hosted macOS, without tests. One group builds them all for a
 # package, from one resolve and with what its macros need on the Mac built once; the record of each platform is its own. A package whose platforms, as census's
 # inventory states them, leave out this platform is excepted.
@@ -537,9 +539,9 @@ jobs:
         part: ${{ fromJSON(needs.plan.outputs.parts) }}
     runs-on: ubuntu-latest
     container: mirror.gcr.io/swiftlang/swift@sha256:0b99a1af4bca83951e44c0939e77d3e44d2390177dc950374113fdd9e50707d9
-    timeout-minutes: 80
+    timeout-minutes: 160
     steps:
-      # The job's own clock: the group's deadline is 70 minutes after the job's start, 10 before its timeout of 80.
+      # The job's own clock: the group's deadline is 150 minutes after the job's start, 10 before its timeout of 160.
       - name: Start the clock
         run: echo "STARTED=$(date +%s)" >> "$GITHUB_ENV"
       - name: Tools
@@ -553,7 +555,7 @@ jobs:
           name: plan
           path: work
       - name: Build
-        run: tool/rule codes sweep package embedded "${{ matrix.part }}" --work work --deadline 4200 --started "$STARTED" --image "$EMBEDDED_IMAGE"
+        run: tool/rule codes sweep package embedded "${{ matrix.part }}" --work work --deadline 9000 --started "$STARTED" --image "$EMBEDDED_IMAGE"
       - name: Failing tests
         if: always()
         run: tool/rule codes sweep failures work/logs
