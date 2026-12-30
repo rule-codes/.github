@@ -1,0 +1,218 @@
+rule-forks/groue-grdbquery 276d673
+$ swift package update
+Fetching https://github.com/rule-forks/groue-GRDB.swift
+[1/77497] Fetching groue-grdb.swift
+Fetched https://github.com/rule-forks/groue-GRDB.swift (4.99s)
+Fetching https://github.com/rule-codes/sqlite
+[1/6263] Fetching sqlite
+Fetched https://github.com/rule-codes/sqlite (1.19s)
+Fetching https://github.com/rule-codes/cardinal
+[1/582] Fetching cardinal
+Fetched https://github.com/rule-codes/cardinal (0.89s)
+Fetching https://github.com/rule-codes/ordinal
+[1/342] Fetching ordinal
+Fetched https://github.com/rule-codes/ordinal (0.77s)
+Fetching https://github.com/rule-codes/magnitude
+[1/183] Fetching magnitude
+Fetched https://github.com/rule-codes/magnitude (0.66s)
+Fetching https://github.com/rule-codes/addition
+[1/143] Fetching addition
+Fetched https://github.com/rule-codes/addition (0.66s)
+Fetching https://github.com/rule-codes/subtraction
+[1/131] Fetching subtraction
+Fetched https://github.com/rule-codes/subtraction (0.75s)
+Fetching https://github.com/rule-codes/tagged
+[1/210] Fetching tagged
+Fetched https://github.com/rule-codes/tagged (0.75s)
+Fetching https://github.com/rule-codes/carrier
+[1/242] Fetching carrier
+Fetched https://github.com/rule-codes/carrier (0.66s)
+Fetching https://github.com/rule-codes/property
+[1/304] Fetching property
+Fetched https://github.com/rule-codes/property (0.66s)
+Fetching https://github.com/rule-codes/standard-library-extensions
+[1/1029] Fetching standard-library-extensions
+Fetched https://github.com/rule-codes/standard-library-extensions (0.76s)
+Fetching https://github.com/rule-codes/difference
+[1/209] Fetching difference
+Fetched https://github.com/rule-codes/difference (0.95s)
+Fetching https://github.com/rule-codes/polarity
+[1/79] Fetching polarity
+Fetched https://github.com/rule-codes/polarity (0.61s)
+Fetching https://github.com/rule-codes/ownership
+[1/394] Fetching ownership
+Fetched https://github.com/rule-codes/ownership (0.73s)
+Fetching https://github.com/rule-codes/pair
+[1/115] Fetching pair
+Fetched https://github.com/rule-codes/pair (0.66s)
+Creating working copy for https://github.com/rule-codes/cardinal
+Working copy of https://github.com/rule-codes/cardinal resolved at main (1a3df10)
+Creating working copy for https://github.com/rule-codes/pair
+Working copy of https://github.com/rule-codes/pair resolved at main (62314a7)
+Creating working copy for https://github.com/rule-codes/property
+Working copy of https://github.com/rule-codes/property resolved at main (7884597)
+Creating working copy for https://github.com/rule-codes/standard-library-extensions
+Working copy of https://github.com/rule-codes/standard-library-extensions resolved at main (8de0ae9)
+Creating working copy for https://github.com/rule-codes/ownership
+Working copy of https://github.com/rule-codes/ownership resolved at main (2d94b60)
+Creating working copy for https://github.com/rule-codes/polarity
+Working copy of https://github.com/rule-codes/polarity resolved at main (b30a294)
+Creating working copy for https://github.com/rule-codes/difference
+Working copy of https://github.com/rule-codes/difference resolved at main (67c4f15)
+Creating working copy for https://github.com/rule-codes/carrier
+Working copy of https://github.com/rule-codes/carrier resolved at main (8045c04)
+Creating working copy for https://github.com/rule-forks/groue-GRDB.swift
+Working copy of https://github.com/rule-forks/groue-GRDB.swift resolved at main (bdcbf61)
+Creating working copy for https://github.com/rule-codes/subtraction
+Working copy of https://github.com/rule-codes/subtraction resolved at main (90944da)
+Creating working copy for https://github.com/rule-codes/ordinal
+Working copy of https://github.com/rule-codes/ordinal resolved at main (e08e657)
+Creating working copy for https://github.com/rule-codes/sqlite
+Working copy of https://github.com/rule-codes/sqlite resolved at main (bd4e827)
+Creating working copy for https://github.com/rule-codes/addition
+Working copy of https://github.com/rule-codes/addition resolved at main (642d4aa)
+Creating working copy for https://github.com/rule-codes/tagged
+Working copy of https://github.com/rule-codes/tagged resolved at main (5d2422f)
+Creating working copy for https://github.com/rule-codes/magnitude
+Working copy of https://github.com/rule-codes/magnitude resolved at main (a683aff)
+$ env -u MACOS_READ_RULE_CODES -u MACOS_READ_RULE_WORKS swift test --filter ZZProbeTests
+Building for debugging...
+[Computing dependencies]
+[Constructing description]
+[Pre-planning 1 / 718]
+[Planning 9 / 718]
+[Planning 493 / 718]
+[Planning deferred tasks]
+[Starting]
+[8 / 315]
+[147 / 315] GRDB_GRDB
+[150 / 315]
+[154 / 319] Pair
+[158 / 331]
+[159 / 335]
+[162 / 335] Pair
+[176 / 335] Standard Library Extensions Span
+[179 / 335] Carrier
+[187 / 335] Carrier
+[193 / 335] SQLite Handle Error-product
+[196 / 335] Pair-product
+[197 / 335] Pair-product
+[203 / 336] Standard Library Extensions Span
+[206 / 337] Carrier
+[209 / 338] Carrier
+[211 / 341] Polarity
+[214 / 341] Polarity
+[224 / 363]
+[231 / 368] Addition
+[235 / 368] Addition
+[244 / 373] Subtraction
+[248 / 373] Subtraction
+[251 / 373] Subtraction
+[260 / 373]
+[265 / 373] Tagged
+[266 / 373] Tagged
+[268 / 373] Tagged
+[280 / 373] Tagged-product
+[283 / 374]
+[287 / 378] Standard Library Extensions
+[295 / 378] Ownership
+[297 / 380]
+[301 / 388] Magnitude
+[311 / 388] Ownership
+[320 / 388] Property
+[324 / 389] Magnitude
+[324 / 389] Cardinal
+[328 / 393] Cardinal
+[335 / 394]
+[335 / 394] Difference
+[338 / 398] Difference
+[340 / 398] Difference
+[348 / 399]
+[350 / 403] Ordinal
+[351 / 403] Ordinal
+[352 / 403] Ordinal
+[353 / 403] Ordinal
+[359 / 403] Ordinal-product
+[362 / 404] Ordinal
+[362 / 404] Difference
+[363 / 404] Ordinal
+[363 / 404] SQLite Handle
+[364 / 410]
+[369 / 410] SQLite Handle
+[370 / 410] SQLite Handle
+[376 / 411] SQLite Handle
+[378 / 411] GRDB
+[382 / 441]
+[385 / 441]
+[386 / 441]
+[388 / 441]
+[391 / 441]
+[394 / 441]
+[396 / 441]
+[397 / 441]
+[398 / 441]
+[402 / 441] GRDB
+[403 / 441] GRDB
+[405 / 441] GRDB
+[411 / 441] GRDB
+[412 / 441] GRDB-product
+[413 / 441] GRDB-product
+[414 / 441] GRDB
+[415 / 442]
+[417 / 477]
+[418 / 477]
+[419 / 477]
+[420 / 477]
+[422 / 477]
+[423 / 477]
+[425 / 477]
+[428 / 477]
+[430 / 477]
+[432 / 477]
+[434 / 477]
+[436 / 477]
+[438 / 477]
+[440 / 477]
+[443 / 477]
+[445 / 477]
+[446 / 477]
+[447 / 477]
+[452 / 477] GRDBQuery
+[453 / 477] GRDBQuery
+[454 / 477] GRDBQuery
+[467 / 478] GRDBQuery-product
+[467 / 478] GRDBQueryTests-product
+[469 / 487]
+[471 / 487]
+[472 / 487]
+[476 / 487] GRDBQueryTests-product
+[477 / 487] GRDBQueryTests-product
+[483 / 487] GRDBQueryTests-product
+[484 / 487] GRDBQueryTests-product
+[487 / 487] AllIncludingTests
+Build complete! (60.87 sec)
+Test Suite 'Selected tests' started at 2026-12-30 13:14:45.157.
+Test Suite 'GRDBQueryTests.xctest' started at 2026-12-30 13:14:45.159.
+Test Suite 'ZZProbeTests' started at 2026-12-30 13:14:45.159.
+Test Case '-[GRDBQueryTests.ZZProbeTests test_counts]' started.
+Test Case '-[GRDBQueryTests.ZZProbeTests test_counts]' passed (5.251 seconds).
+Test Suite 'ZZProbeTests' passed at 2026-12-30 13:14:50.411.
+	 Executed 1 test, with 0 failures (0 unexpected) in 5.251 (5.252) seconds
+Test Suite 'GRDBQueryTests.xctest' passed at 2026-12-30 13:14:50.412.
+	 Executed 1 test, with 0 failures (0 unexpected) in 5.251 (5.252) seconds
+Test Suite 'Selected tests' passed at 2026-12-30 13:14:50.412.
+	 Executed 1 test, with 0 failures (0 unexpected) in 5.251 (5.254) seconds
+PROBE clang (0, "")
+PROBE /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/usr/bin/xctest /Users/runner/work/_temp/w/src/groue-grdbquery/.build/out/Products/Debug/GRDBQueryTests.xctest ["DYLD_FRAMEWORK_PATH=/Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks:/Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks", "DYLD_LIBRARY_PATH=/Users/runner/work/_temp/w/src/groue-grdbquery/.build/out/Products/Debug:/Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib"]
+PROBE GRDBQueryTests.RuleForkEvalNothing exit 0 {"allocations":106615,"instructions":0,"cpu":145756000,"wall":70834000} | 	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds | Test Suite 'Selected tests' passed at 2026-12-30 13:14:47.736. / 	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+PROBE GRDBQueryTests.RuleForkEvalNothing exit 0 {"allocations":106615,"instructions":0,"cpu":137336000,"wall":67106000} | 	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds | Test Suite 'Selected tests' passed at 2026-12-30 13:14:47.995. / 	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+PROBE GRDBQueryTests.DatabaseContextTests/none exit 0 {"allocations":8705,"instructions":0,"cpu":124034000,"wall":30035000} | 	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds | Test Suite 'Selected tests' passed at 2026-12-30 13:14:48.210. / 	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+PROBE GRDBQueryTests.DatabaseContextTests/none exit 0 {"allocations":8675,"instructions":0,"cpu":119919000,"wall":38785000} | 	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds | Test Suite 'Selected tests' passed at 2026-12-30 13:14:48.445. / 	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+PROBE GRDBQueryTests.DatabaseContextTests exit 0 {"allocations":10373,"instructions":0,"cpu":117273000,"wall":34636000} | 	 Executed 1 test, with 0 failures (0 unexpected) in 0.002 (0.004) seconds | Test Suite 'Selected tests' passed at 2026-12-30 13:14:48.711. / 	 Executed 1 test, with 0 failures (0 unexpected) in 0.002 (0.004) seconds
+PROBE GRDBQueryTests.DatabaseContextTests exit 0 {"allocations":10375,"instructions":0,"cpu":121702000,"wall":29828000} | 	 Executed 1 test, with 0 failures (0 unexpected) in 0.001 (0.002) seconds | Test Suite 'Selected tests' passed at 2026-12-30 13:14:48.983. / 	 Executed 1 test, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+PROBE GRDBQueryTests.DeferredOnMainActorTests exit 0 {"allocations":12851,"instructions":0,"cpu":108225000,"wall":32004000} | 	 Executed 3 tests, with 0 failures (0 unexpected) in 0.006 (0.010) seconds | Test Suite 'Selected tests' passed at 2026-12-30 13:14:49.218. / 	 Executed 3 tests, with 0 failures (0 unexpected) in 0.006 (0.010) seconds
+PROBE GRDBQueryTests.DeferredOnMainActorTests exit 0 {"allocations":12846,"instructions":0,"cpu":95073000,"wall":26726000} | 	 Executed 3 tests, with 0 failures (0 unexpected) in 0.002 (0.004) seconds | Test Suite 'Selected tests' passed at 2026-12-30 13:14:49.448. / 	 Executed 3 tests, with 0 failures (0 unexpected) in 0.002 (0.004) seconds
+PROBE GRDBQueryTests.FetchQueryableTests exit 0 {"allocations":14655,"instructions":0,"cpu":117660000,"wall":36123000} | 	 Executed 3 tests, with 0 failures (0 unexpected) in 0.005 (0.007) seconds | Test Suite 'Selected tests' passed at 2026-12-30 13:14:49.703. / 	 Executed 3 tests, with 0 failures (0 unexpected) in 0.005 (0.007) seconds
+PROBE GRDBQueryTests.FetchQueryableTests exit 0 {"allocations":14650,"instructions":0,"cpu":110789000,"wall":26458000} | 	 Executed 3 tests, with 0 failures (0 unexpected) in 0.003 (0.005) seconds | Test Suite 'Selected tests' passed at 2026-12-30 13:14:49.950. / 	 Executed 3 tests, with 0 failures (0 unexpected) in 0.003 (0.005) seconds
+PROBE GRDBQueryTests.QueryableTests exit 0 {"allocations":10350,"instructions":0,"cpu":99454000,"wall":28412000} | 	 Executed 1 test, with 0 failures (0 unexpected) in 0.001 (0.002) seconds | Test Suite 'Selected tests' passed at 2026-12-30 13:14:50.173. / 	 Executed 1 test, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+PROBE GRDBQueryTests.QueryableTests exit 0 {"allocations":10317,"instructions":0,"cpu":96817000,"wall":28575000} | 	 Executed 1 test, with 0 failures (0 unexpected) in 0.001 (0.004) seconds | Test Suite 'Selected tests' passed at 2026-12-30 13:14:50.346. / 	 Executed 1 test, with 0 failures (0 unexpected) in 0.001 (0.004) seconds
