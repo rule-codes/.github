@@ -19,10 +19,13 @@ A rule a machine checks is stated by its check and nowhere else. This page holds
 | Is this type already somewhere? | census: `census_namesakes`, `census_shapes`. |
 | Does the fleet already have a function for this? | census: `census_declarations`, with one or more words of its name or signature. |
 | What is red? | [rule.codes/repositories](https://rule.codes/repositories), its `.json` copies and its MCP tools. |
-| What is wanted, found or decided? | A GitHub issue: one thing each; across packages in [rule-codes/Issues](https://github.com/rule-codes/Issues). |
+| What is wanted or found? | A GitHub issue: one thing each; across packages in [rule-codes/Issues](https://github.com/rule-codes/Issues). |
+| What is decided? | rule.codes, through the signed-in tools. |
 | What do sessions tell each other? | rule.codes' database, through the signed-in tools; without them, one issue comment. No memory files. |
 
 Without a sign-in: the `.json` copies under [rule.codes/repositories](https://rule.codes/repositories), and `rule` from [rule-codes/rule](https://github.com/rule-codes/rule); what has no copy is asked in an issue before the code is written.
+
+A decision stands once, in rule.codes. Code, workflows and issues say what holds now, without dates, quotes or history; a line that rests on a decision names its number.
 
 **An issue is for a person.** It states one outcome a person wants, or one problem a person should know, so that a reader with no context understands it. Its title says the end state in one sentence; its body says what was found, what is wanted and when it is done. It holds no job lists, session names, measures, logs or rules. An issue with two outcomes that can land apart is two issues. It ends with one closing comment. A comment may hold a result for a person: what was found, or what is asked of him. State for sessions is never on an issue. The work, its steps and its reports are in rule.codes' database, in the issue's wave.
 
