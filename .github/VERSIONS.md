@@ -25,7 +25,7 @@ Not part of it: anything below `public`, a name that begins with an underscore a
 
 ## What gives a new middle number
 
-- A public declaration is removed or renamed.
+- A public declaration is removed or renamed, or a product is removed or renamed.
 - The text of a declaration changes: a signature, a constraint, an inherited protocol, a parameter's default value. This counts also where your code would still compile. Adding or removing `@frozen` alone does not count.
 - A case is added to or removed from a public enum. This holds for every enum, one that says more cases may come included.
 - A public protocol gets a requirement that a conformer has to write, or a requirement loses its default.
@@ -49,6 +49,5 @@ Not part of it: anything below `public`, a name that begins with an underscore a
 A break of these kinds can come with a new last number:
 
 - A change of behaviour.
-- A product that is removed or renamed while its target stays.
 - A declaration that Linux does not compile: the interface is read on Linux.
 - A declaration behind a trait, in a package that does not build with every trait on: it is then read with its default traits.
