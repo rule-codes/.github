@@ -2,12 +2,20 @@
 # is empty) in the image `image` with the Swift standard library inside it, and kept in the cache for that commit, at
 # out/census. It runs on the runner itself: `out/census ...`. With `sha` empty it is the newest commit whose reader
 # version is the one the live server stores: the server refuses any other, so a raised version waits for its release.
+#
+# census is read with `token`, whether it is public or private. git takes the token from `rule codes sweep credential`;
+# no file, cache or log holds it. git sends it with the first request (proactiveAuth), so a token that does not read
+# census fails while census is still public too. The build's container gets no token: census is fetched before it
+# starts, and every package census takes is public.
 name: census
-description: The census command built from rule-codes/census's head, at out/census.
+description: The census command built from rule-works/census, at out/census.
 inputs:
   image:
     description: The Swift image the command is built and run in.
     default: "mirror.gcr.io/library/swift:6.4"
+  token:
+    description: A token that reads the contents of rule-works/census; the secret RULE_WORKS_READING_TOKEN.
+    required: true
   sha:
     description: The commit of census to build; empty is the newest one the live server accepts. A sweep pins it at its start, so that the census that reads its results is the one it checked them against.
     default: ""
@@ -23,17 +31,41 @@ runs:
         into: ""
     - id: head
       shell: bash
+      env:
+        GIT_CONFIG_COUNT: "3"
+        GIT_CONFIG_KEY_0: credential.helper
+        GIT_CONFIG_VALUE_0: "!rule codes sweep credential"
+        GIT_CONFIG_KEY_1: credential.useHttpPath
+        GIT_CONFIG_VALUE_1: "true"
+        GIT_CONFIG_KEY_2: http.https://github.com/rule-works/.proactiveAuth
+        GIT_CONFIG_VALUE_2: basic
+        MACOS_READ_RULE_WORKS: ${{ inputs.token }}
       run: rule codes sweep reader --commit "${{ inputs.sha }}"
     - id: cache
       uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: out/census
         key: census-static-${{ inputs.image }}-${{ steps.head.outputs.sha }}
+    # The log of this repository is public, and a compiler's message quotes the source: of the build only rule's own
+    # lines are printed. The workflow of rule-works/census builds the same package and shows why it fails.
     - if: steps.cache.outputs.cache-hit != 'true'
       shell: bash
-      run: >-
-        rule codes sweep build --repository rule-works/census --commit "${{ steps.head.outputs.sha }}" --path census-server
-        --product census --configuration debug --into out/census --image "${{ inputs.image }}" --source work-census
+      env:
+        GIT_CONFIG_COUNT: "3"
+        GIT_CONFIG_KEY_0: credential.helper
+        GIT_CONFIG_VALUE_0: "!rule codes sweep credential"
+        GIT_CONFIG_KEY_1: credential.useHttpPath
+        GIT_CONFIG_VALUE_1: "true"
+        GIT_CONFIG_KEY_2: http.https://github.com/rule-works/.proactiveAuth
+        GIT_CONFIG_VALUE_2: basic
+        MACOS_READ_RULE_WORKS: ${{ inputs.token }}
+      run: |
+        status=0
+        rule codes sweep build --repository rule-works/census --commit "${{ steps.head.outputs.sha }}" --path census-server \
+          --product census --configuration debug --into out/census --image "${{ inputs.image }}" --source work-census \
+          > "$RUNNER_TEMP/census-build.txt" 2>&1 || status=$?
+        grep -E '^(::error::|census of |rule codes sweep build: )' "$RUNNER_TEMP/census-build.txt" || true
+        exit "$status"
     # Kept as soon as it is built, so that a later step that fails does not cost the build again.
     - if: steps.cache.outputs.cache-hit != 'true'
       uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0

@@ -281,6 +281,8 @@ jobs:
       - name: Push the record to the branch sweeps
         run: tool/rule codes sweep keep --directory work/sweeps --branch sweeps --message "The harness (${{ inputs.tool }}) of ${{ needs.heads.outputs.started }}" --body "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
       - uses: ./.github/actions/census
+        with:
+          token: ${{ secrets.RULE_WORKS_READING_TOKEN }}
       # census shows the latest result of each repository and tool (census_harness, /repositories/harness).
       - name: Post the record to rule.codes
         run: out/census post --kind harness work/sweeps/harness/${{ inputs.tool }}/*-${{ github.run_id }}.json

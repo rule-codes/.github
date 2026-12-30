@@ -39,6 +39,7 @@ jobs:
       - id: again
         uses: ./.github/actions/again
         with:
+          census-token: ${{ secrets.RULE_WORKS_READING_TOKEN }}
           token: ${{ github.token }}
 
   release:

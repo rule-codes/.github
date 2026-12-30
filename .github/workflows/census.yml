@@ -81,6 +81,7 @@ jobs:
       - name: Take the census command
         uses: ./.github/actions/census
         with:
+          token: ${{ secrets.RULE_WORKS_READING_TOKEN }}
           image: ${{ env.SWIFT_IMAGE }}
       - name: Read it
         env:
@@ -123,6 +124,7 @@ jobs:
         id: census
         uses: ./.github/actions/census
         with:
+          token: ${{ secrets.RULE_WORKS_READING_TOKEN }}
           image: ${{ env.SWIFT_IMAGE }}
       # A run in which nothing differs ends here; the names (owner/name) are for the start of the sweeps and of
       # server-static.
@@ -185,6 +187,7 @@ jobs:
         id: again
         uses: ./.github/actions/again
         with:
+          census-token: ${{ secrets.RULE_WORKS_READING_TOKEN }}
           image: ${{ env.SWIFT_IMAGE }}
           sha: ${{ needs.read.outputs.census }}
           token: ${{ github.token }}
@@ -244,6 +247,7 @@ jobs:
       - name: Take the census command
         uses: ./.github/actions/census
         with:
+          token: ${{ secrets.RULE_WORKS_READING_TOKEN }}
           image: ${{ env.SWIFT_IMAGE }}
           sha: ${{ needs.read.outputs.census }}
       # Where each public repository of the owners census's inventory holds is held. The listing states nothing of
@@ -360,6 +364,7 @@ jobs:
       - name: Take the census command
         uses: ./.github/actions/census
         with:
+          token: ${{ secrets.RULE_WORKS_READING_TOKEN }}
           image: ${{ env.SWIFT_IMAGE }}
       # census reads each README as `census fork --readme` does, and lists the forks whose items are not the ones held.
       - name: List the forks whose README differs

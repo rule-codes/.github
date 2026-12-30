@@ -94,12 +94,13 @@ jobs:
       matrix:
         # package: the folder of the server's package. growth: the variable that names the file of its lines.
         # instance: the memory of the server's instance, in bytes. held: what the server itself holds of it, resident.
-        # private: the server, or a package it uses, is private. flags: what its suite needs besides the release build.
+        # private: the server, or a package it uses, is private; census is read as one, since it becomes private.
+        # flags: what its suite needs besides the release build.
         include:
           # rule.codes answers the requests of census and coordination, on one Clever Cloud instance of size S, 2 GB. It
           # held at most 1082 MiB in 24 hours of its log, to 23 December 2026 15:47 UTC (rule-works/rule-codes-host#17).
           # Both change with the deployment: a repair of what it holds, or another size, moves them here.
-          - { name: census, package: census-server, growth: CENSUS_GROWTH, instance: 2147483648, held: 1134559232 }
+          - { name: census, package: census-server, growth: CENSUS_GROWTH, instance: 2147483648, held: 1134559232, private: true }
           - { name: coordination, package: ., growth: COORDINATION_GROWTH, instance: 2147483648, held: 1134559232, private: true }
           # Not deployed, so this is an assumption: one nano, 512 MB. `held` is a glibc release build over an empty
           # PostgreSQL 16 database, read from /proc on 23 December 2026: delivery@d27f734 30200 kB after 100 requests
@@ -174,6 +175,7 @@ jobs:
       - name: Take the census command
         uses: ./.github/actions/census
         with:
+          token: ${{ secrets.RULE_WORKS_READING_TOKEN }}
           image: ${{ env.SWIFT_IMAGE }}
       - name: Write the record
         env:

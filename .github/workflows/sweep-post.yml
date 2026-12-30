@@ -37,6 +37,8 @@ jobs:
       - name: Check out the branch sweeps
         run: tool/rule codes sweep checkout --directory work/sweeps --branch sweeps
       - uses: ./.github/actions/census
+        with:
+          token: ${{ secrets.RULE_WORKS_READING_TOKEN }}
       - name: Post the records
         env:
           RECORDS: ${{ inputs.records }}

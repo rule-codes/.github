@@ -123,12 +123,15 @@ jobs:
         id: heads
         env:
           GH_TOKEN: ${{ github.token }}
+          READING: ${{ secrets.RULE_WORKS_READING_TOKEN }}
         # census's commit, pinned at the start: the jobs take and record build this census, so the census that
         # records the results is the one take checked them against. (rule here is its release build, not pinned.)
+        # The heads are those of public repositories, so census's own is read with a token that reads it private too.
         # A head asked for (--at) takes the place of the pushed one.
-        run: >-
-          tool/rule codes sweep heads --forks --into work/heads.json --at "${{ inputs.at }}"
-          ${{ inputs.list != '' && format('--list "{0}" --only "{1}"', inputs.list, inputs.only) || '' }} --output --pin census
+        run: |
+          census="$(GH_TOKEN="$READING" gh api repos/rule-works/census/commits/main --jq .sha)"
+          tool/rule codes sweep heads --forks --into work/heads.json --at "${{ inputs.at }}" \
+            ${{ inputs.list != '' && format('--list "{0}" --only "{1}"', inputs.list, inputs.only) || '' }} --output --pin "census=$census"
       # The night's whole sweep (Coen, 12 December 2026: "Yes, moved plus dependents"): a sweep census's run started
       # is whole when no whole sweep of this platform started since the hour `night` last passed; whole sweeps on the
       # same kind of runner start at least an hour apart (job 2225). A narrow sweep census started waits for its window
@@ -271,6 +274,7 @@ jobs:
         run: tool/rule codes sweep package "${{ inputs.platform }}" probe --work probe --deadline 300 --image probe
       - uses: ./.github/actions/census
         with:
+          token: ${{ secrets.RULE_WORKS_READING_TOKEN }}
           sha: ${{ needs.heads.outputs.census }}
       - name: Record the result with this run's census
         # A census that refuses the result fails this step with its reason, and no group runs.
@@ -735,6 +739,7 @@ jobs:
           done
       - uses: ./.github/actions/census
         with:
+          token: ${{ secrets.RULE_WORKS_READING_TOKEN }}
           sha: ${{ needs.heads.outputs.census }}
       # A part that was cancelled or got no runner makes the sweep partial: `census record` says what that changes.
       - name: Write the record

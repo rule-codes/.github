@@ -173,10 +173,12 @@ jobs:
           AT: ${{ inputs.at }}
           ONLY: ${{ inputs.only }}
           LIST: ${{ inputs.list }}
+          READING: ${{ secrets.RULE_WORKS_READING_TOKEN }}
         # census's and rule's commits, pinned here: every job of the run builds this census, so the census that
         # records the results is the one the job take checked them against, and the job tool builds this rule.
         # A head asked for (--at) takes the place of the pushed one: census keeps its results as the fork's baseline
         # (rule-codes/.github#228). Such a run is a probe of the repositories in `only`, so it needs that list.
+        # The heads are those of public repositories, so census's own is read with a token that reads it private too.
         # rule is the newest commit whose build for this system its release holds, so that no sweep builds it; one that
         # `at` names is built.
         run: |
@@ -185,9 +187,10 @@ jobs:
             commits="$(curl -sSfL --retry 5 --retry-all-errors "https://github.com/rule-codes/rule/releases/download/build/rule-${{ inputs.os == 'linux' && 'linux-x86_64' || 'macos-arm64' }}.commits")"
             pin="rule=${commits%%$'\n'*}"
           fi
+          census="$(GH_TOKEN="$READING" gh api repos/rule-works/census/commits/main --jq .sha)"
           list=()
           if [ -n "$LIST" ]; then list=(--list "$LIST"); fi
-          tool/rule codes sweep heads --forks --into work/heads.json --at "$AT" --only "$ONLY" "${list[@]}" --output --pin census --pin "$pin"
+          tool/rule codes sweep heads --forks --into work/heads.json --at "$AT" --only "$ONLY" "${list[@]}" --output --pin "census=$census" --pin "$pin"
       # The binary of that release, kept now: the job tool may wait hours for a runner, and the release then holds a
       # newer build, which would make it build this commit itself.
       - name: Keep the release's build of rule
@@ -412,6 +415,7 @@ jobs:
       - if: inputs.os == 'linux' && inputs.checks
         uses: ./self/.github/actions/census
         with:
+          token: ${{ secrets.RULE_WORKS_READING_TOKEN }}
           image: mirror.gcr.io/library/swift:6.4-noble
           sha: ${{ needs.heads.outputs.census }}
       - if: inputs.os == 'linux' && inputs.checks
@@ -424,6 +428,7 @@ jobs:
       - if: inputs.os == 'linux' && inputs.reports
         uses: ./self/.github/actions/census
         with:
+          token: ${{ secrets.RULE_WORKS_READING_TOKEN }}
           image: ${{ env.SWIFT_IMAGE }}
           sha: ${{ needs.heads.outputs.census }}
       - if: inputs.os == 'linux' && inputs.reports
@@ -459,6 +464,7 @@ jobs:
           path: probe
       - uses: ./.github/actions/census
         with:
+          token: ${{ secrets.RULE_WORKS_READING_TOKEN }}
           sha: ${{ needs.heads.outputs.census }}
       - name: Record the result with this run's census
         # A census that refuses the result fails this step with its reason, and no part runs.
@@ -1206,6 +1212,8 @@ jobs:
         uses: rule-codes/.github/.github/actions/rule@main
       # census asks GitHub: rule names no code host (rule-codes/Issues#189).
       - uses: ./.github/actions/census
+        with:
+          token: ${{ secrets.RULE_WORKS_READING_TOKEN }}
       # Whether each repository of the fleet has a description and the standard ci.yml; it sets nothing,
       # since GitHub holds the other settings itself (rule-codes/Issues#119). Both are public, so the workflow's own token
       # reads them; census asks its API only about a repository whose description the inventory does not hold.
@@ -1342,6 +1350,7 @@ jobs:
         run: tool/rule codes sweep settle --work work --sweeps work/sweeps --platform "${{ inputs.platform }}" ${{ (inputs.at != '' || inputs.list != '') && '--aside' || '' }}
       - uses: ./.github/actions/census
         with:
+          token: ${{ secrets.RULE_WORKS_READING_TOKEN }}
           sha: ${{ needs.heads.outputs.census }}
       # A part that was cancelled or got no runner makes the sweep partial: `census record` says what that changes.
       - name: Write the record

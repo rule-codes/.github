@@ -13,6 +13,9 @@ inputs:
   token:
     description: A token that lists the public repositories.
     required: true
+  census-token:
+    description: A token that reads the contents of rule-works/census; the secret RULE_WORKS_READING_TOKEN.
+    required: true
   hours:
     description: The checks of a repository pushed within this many hours are run again.
     default: "6"
@@ -36,6 +39,7 @@ runs:
       with:
         image: ${{ inputs.image }}
         sha: ${{ inputs.sha }}
+        token: ${{ inputs.census-token }}
     - name: Read what rule.codes holds and which repositories were pushed
       shell: bash -euo pipefail {0}
       env:
