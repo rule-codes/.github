@@ -6,7 +6,10 @@ name: Vendor update (reusable)
 #   Sources/<Name> Generator    the target that writes its Generated folders (trait Generator)
 #   Tests/Fixtures/source.json  the files it takes from its vendor: a list of {"url", "file"}; with
 #                               "unchanged": true the run stops when the file differs (a licence); with
-#                               "version", an https address, the text there replaces {version} in the url
+#                               "version", an https address, the text there replaces {version} in the url. Where
+#                               no file holds the newest name, "pick" is a jq program that takes it from the JSON
+#                               there. "writes" lists files of the package that write the name, which "taken"
+#                               holds: a new name replaces it there
 #   .github/workflows/update.yml  the weekly time, the permissions and the call of this file
 #
 # It stops, pushes nothing and opens an issue in the package when a recorded name would change or vanish (generate
@@ -54,22 +57,41 @@ jobs:
         shell: bash
         env:
           PREPARED: ${{ inputs.prepared }}
+          # Reads only, and goes to GitHub's API alone: a listing without it soon meets GitHub's limit.
+          GH_TOKEN: ${{ github.token }}
         run: |
           {
             command -v jq > /dev/null || { apt-get update -qq && apt-get install -y -qq --no-install-recommends jq > /dev/null; }
             list=Tests/Fixtures/source.json
             [ "$(jq 'length' "$list")" -gt 0 ]
-            jq -r '.[] | [.url, .file, (.unchanged // false), (.version // "")] | @tsv' "$list" > "$RUNNER_TEMP/sources"
-            while IFS=$'\t' read -r url file unchanged version; do
+            jq -r 'to_entries[] | [.key, .value.url, .value.file, (.value.unchanged // false), (.value.version // "")] | @tsv' \
+              "$list" > "$RUNNER_TEMP/sources"
+            while IFS=$'\t' read -r index url file unchanged version; do
               if [ -n "$version" ]; then
                 case "$version" in https://*) ;; *) echo "Not an https address: $version"; exit 1 ;; esac
                 case "$url" in *"{version}"*) ;; *) echo "No {version} in: $url"; exit 1 ;; esac
-                name=$(curl -sSfL --proto '=https' --retry 5 --retry-delay 15 --retry-all-errors "$version")
+                authorization=()
+                case "$version" in https://api.github.com/*) authorization=(-H "Authorization: Bearer $GH_TOKEN") ;; esac
+                name=$(curl -sSfL --proto '=https' --retry 5 --retry-delay 15 --retry-all-errors "${authorization[@]}" "$version")
+                pick=$(jq -r --argjson i "$index" '.[$i].pick // empty' "$list")
+                if [ -n "$pick" ]; then name=$(jq -r "$pick" <<< "$name"); fi
                 if ! [[ "$name" =~ ^[A-Za-z0-9][A-Za-z0-9._+-]{0,63}$ ]] || [[ "$name" == *..* ]]; then
                   printf 'Not a version name at %s: %q\n' "$version" "${name:0:200}"
                   exit 1
                 fi
                 url=${url//"{version}"/$name}
+                echo "The newest version is $name: $url"
+                taken=$(jq -r --argjson i "$index" '.[$i].taken // empty' "$list")
+                if [ -n "$taken" ] && [ "$taken" != "$name" ]; then
+                  jq -r --argjson i "$index" '.[$i].writes // [] | .[]' "$list" > "$RUNNER_TEMP/writes"
+                  while IFS= read -r written; do
+                    case "$written" in Sources/*|Tests/*) ;; *) echo "Not under Sources or Tests: $written"; exit 1 ;; esac
+                    case "$written" in *..*) echo "Not under Sources or Tests: $written"; exit 1 ;; esac
+                    sed -i -E "s/(^|[^0-9.])${taken//./\\.}($|[^0-9.]|\.$|\.[^0-9])/\1$name\2/g" "$written"
+                  done < "$RUNNER_TEMP/writes"
+                  jq --argjson i "$index" --arg name "$name" '.[$i].taken = $name' "$list" > "$RUNNER_TEMP/list"
+                  cp "$RUNNER_TEMP/list" "$list"
+                fi
               fi
               case "$url" in https://*) ;; *) echo "Not an https address: $url"; exit 1 ;; esac
               case "$file" in Tests/Fixtures/*) ;; *) echo "Not under Tests/Fixtures: $file"; exit 1 ;; esac
