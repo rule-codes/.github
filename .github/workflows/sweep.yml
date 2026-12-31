@@ -14,7 +14,7 @@ name: sweep
 #
 # With `list`, the digest of a list of commits (rule-codes/Issues#309), the run measures that list and not main: `rule codes
 # sweep heads --list` writes the list's commits as the heads that every job reads, `rule codes sweep list` puts a list on the
-# branch sweeps, and what rule-codes/rule calls a key decides what is measured again. The run is recorded as a probe whose
+# branch sweeps, and what rule-codes/fleet calls a key decides what is measured again. The run is recorded as a probe whose
 # record names the digest. It writes nothing that speaks of main: no README, no settings, no report to
 # rule.codes, no alarm.
 #
@@ -185,7 +185,7 @@ jobs:
           if [[ " $AT" =~ " rule-codes-rules@"([0-9a-f]+) ]]; then
             pin="rule=${BASH_REMATCH[1]}"
           else
-            commits="$(curl -sSfL --retry 5 --retry-all-errors "https://github.com/rule-codes/rule/releases/download/build/rule-${{ inputs.os == 'linux' && 'linux-x86_64' || 'macos-arm64' }}.commits")"
+            commits="$(curl -sSfL --retry 5 --retry-all-errors "https://github.com/rule-works/rule-codes-rules/releases/download/build/rule-${{ inputs.os == 'linux' && 'linux-x86_64' || 'macos-arm64' }}.commits")"
             pin="rule=${commits%%$'\n'*}"
           fi
           census="$(GH_TOKEN="$READING" gh api repos/rule-works/census/commits/main --jq .sha)"
@@ -198,7 +198,7 @@ jobs:
         run: |
           mkdir -p released
           asset="${{ inputs.os == 'linux' && 'rule-linux-x86_64.xz' || 'rule-macos-arm64.gz' }}"
-          curl -sSfL --retry 5 --retry-all-errors -o "released/$asset" "https://github.com/rule-codes/rule/releases/download/build/$asset"
+          curl -sSfL --retry 5 --retry-all-errors -o "released/$asset" "https://github.com/rule-works/rule-codes-rules/releases/download/build/$asset"
           case "$asset" in *.xz) xz -d "released/$asset" ;; *) gzip -d "released/$asset" ;; esac
           mv released/rule-* released/rule
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -800,20 +800,13 @@ jobs:
       # The rule that lints: the one the job tool names, whatever a list holds.
       - name: Fetch rule at the head the sweep builds
         if: steps.kept.outputs.cache-hit != 'true'
-        # A commit of the release is one of rule-codes/rule until the sweeps take their rule from the release of
-        # rule-codes-rules (job 11198 of the fleet's coordination).
-        env:
-          AT: ${{ inputs.at }}
         run: |
           mkdir -p lints
-          owner=rule-codes name=rule
-          if [[ " $AT" == *" rule-codes-rules@"* ]]; then owner=rule-works name=rule-codes-rules; fi
-          echo '[{"name":"'"$name"'","owner":"'"$owner"'","sha":"${{ needs.tool.outputs.sha }}"}]' > lints/heads.json
-          tool/rule codes sweep fetch --heads lints/heads.json --into subject "$name"
-          if [ "$name" != rule ]; then mv "subject/$name" subject/rule; fi
+          echo '[{"name":"rule-codes-rules","owner":"rule-works","sha":"${{ needs.tool.outputs.sha }}"}]' > lints/heads.json
+          tool/rule codes sweep fetch --heads lints/heads.json --into subject rule-codes-rules
       - name: Build the tools
         if: steps.kept.outputs.cache-hit != 'true'
-        working-directory: subject/rule
+        working-directory: subject/rule-codes-rules
         run: ../../tool/rule codes lint --rules --inventory ../../work/inventory.json --roles ../../work/roles.json > /dev/null
       - name: Keep the tools
         if: steps.kept.outputs.cache-hit != 'true'
@@ -971,7 +964,7 @@ jobs:
       # An artifact keeps no file mode.
       - name: Make the tools runnable
         run: chmod +x tool/rule out/census
-      # A fork's calls are judged against the untouched original's (rule-codes/rule): its counts are kept between runs,
+      # A fork's calls are judged against the untouched original's (rule-codes/fleet): its counts are kept between runs,
       # by baseline and by the rule that counted, so a sweep does not count the same baseline twice.
       - name: Restore the originals' counts
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -979,7 +972,7 @@ jobs:
           path: work/baselines
           key: baselines-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: baselines-${{ matrix.shard }}-
-      # An allocation count that a shard's time stops keeps what it counted in work/parts (rule-codes/rule), and a
+      # An allocation count that a shard's time stops keeps what it counted in work/parts (rule-codes/fleet), and a
       # later sweep goes on with what is left, in whatever shard the repository then is: the job `parts` joins what the
       # shards kept. A sweep of a list or of other commits resolves other dependencies, and takes and keeps none.
       - name: Restore the unfinished counts

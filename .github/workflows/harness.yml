@@ -1,6 +1,6 @@
 name: harness
 
-# The harness of rule-codes/rule#41, step B: automated changes to the fleet, kept only when they are proven. For
+# The harness of rule-codes/fleet#41, step B: automated changes to the fleet, kept only when they are proven. For
 # the repositories it is given (empty is every public repository), at their newest heads, it runs a tool in each,
 # builds and tests each one in the sweep's parts with the repositories below it, and lints it again. A change is
 # kept when the build and the tests pass, the count of findings (errors and warnings) fell and no rule's count
