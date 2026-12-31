@@ -29,7 +29,10 @@ name: Fork CI (reusable)
 # the fork: with no other error it runs again by itself, up to 3 times; one whose times spread every time is named as not measured and is no gap, and it does not count as passing. A test file that does not compile in the
 # original either is the fork's, and the summary shows the difference. `rule codes fork oracle --help` has the whole of it.
 #
-# Both read the accepted differences in the fork's README. A gap that the README does not list, and a listed one that
+# The accepted differences are those that census's inventory states of the fork, each with its kind
+# (https://rule.codes/repositories/placement.json, a public file that needs no sign-in); while it states none, those of the
+# fork's README, whose list is otherwise made from the inventory. A command that cannot read the inventory stops
+# unmeasured and says so. A gap that is not listed, and a listed one that
 # is gone, each make the run red, as does an item whose kind or platform the command does not know, and each is named as an error of the run and in its summary. Census's inventory names
 # the original and the version it matches; a fork that it states for Apple's platforms alone runs on macOS only.
 #
