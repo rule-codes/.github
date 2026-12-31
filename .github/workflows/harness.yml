@@ -30,7 +30,7 @@ on:
         type: string
         default: ""
       rule:
-        description: The commit of rule-codes/rule to run; empty is its main.
+        description: The commit of rule-works/rule-codes-rules to run; empty is its main.
         type: string
         default: ""
       platform:
@@ -82,8 +82,11 @@ jobs:
         id: heads
         env:
           GH_TOKEN: ${{ github.token }}
-        # rule's commit is the one asked for, or else its pushed head.
-        run: tool/rule codes sweep heads --into work/heads.json --output --pin "rule=${{ inputs.rule }}"
+          RULE: ${{ inputs.rule }}
+        # rule's commit is the one asked for, or else the pushed head of the repository it is built from.
+        run: |
+          rule="${RULE:-$(gh api repos/rule-works/rule-codes-rules/commits/main --jq .sha)}"
+          tool/rule codes sweep heads --into work/heads.json --output --pin "rule=$rule"
       - name: Fetch every repository and read the graph
         # rule.codes' inventory is read with retries: one try without them failed when rule.codes timed out.
         run: tool/rule codes sweep fetch --heads work/heads.json --into fleet --inventory work/inventory.json --graph work/graph.json
@@ -115,7 +118,7 @@ jobs:
           into: ""
       - name: Build rule
         if: steps.kept.outputs.cache-hit != 'true'
-        run: rule codes sweep build --commit "${{ needs.heads.outputs.rule }}" --into out/rule --image mirror.gcr.io/library/swift:6.4-noble
+        run: rule codes sweep build --repository rule-works/rule-codes-rules --product rule --commit "${{ needs.heads.outputs.rule }}" --into out/rule --image mirror.gcr.io/library/swift:6.4-noble
       - name: Keep rule
         if: steps.kept.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -222,7 +225,7 @@ jobs:
         with:
           into: ""
       - name: Build rule
-        run: rule codes sweep build --commit "${{ needs.heads.outputs.rule }}" --into tool/rule
+        run: rule codes sweep build --repository rule-works/rule-codes-rules --product rule --commit "${{ needs.heads.outputs.rule }}" --into tool/rule
       - name: Uses
         run: |
           tool/rule codes sweep harness "${{ matrix.part }}" --tool uses --work work --rule "$PWD/tool/rule" --platform macos

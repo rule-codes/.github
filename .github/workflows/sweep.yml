@@ -2,7 +2,7 @@ name: sweep
 
 # One sweep of the fleet on one platform: every public repository of rule-codes, rule-forks, rule-interfaces and
 # rule-works at the head of its main, built and tested as composed packages written by `rule codes compose`
-# (rule-codes/rule, built from its main). One
+# (the program of rule-works/rule-codes-rules over the engine rule-codes/fleet). One
 # composition of the whole fleet needs more memory than a hosted runner has, so the fleet is built in parts: each
 # part tests some repositories of one layer group and holds everything they depend on, with those tests off.
 #
@@ -180,10 +180,11 @@ jobs:
         # (rule-codes/.github#228). Such a run is a probe of the repositories in `only`, so it needs that list.
         # The heads are those of public repositories, so census's own is read with a token that reads it private too.
         # rule is the newest commit whose build for this system its release holds, so that no sweep builds it; one that
-        # `at` names is built.
+        # `at` names, as rule-codes-rules@<commit>, is built from there.
         run: |
-          pin=rule
-          if [[ " $AT" != *" rule@"* ]]; then
+          if [[ " $AT" =~ " rule-codes-rules@"([0-9a-f]+) ]]; then
+            pin="rule=${BASH_REMATCH[1]}"
+          else
             commits="$(curl -sSfL --retry 5 --retry-all-errors "https://github.com/rule-codes/rule/releases/download/build/rule-${{ inputs.os == 'linux' && 'linux-x86_64' || 'macos-arm64' }}.commits")"
             pin="rule=${commits%%$'\n'*}"
           fi
@@ -380,7 +381,8 @@ jobs:
       - name: Build rule
         if: steps.kept.outputs.cache-hit != 'true' && steps.same.outputs.taken != 'true'
         run: >-
-          rule codes sweep build --commit "${{ needs.heads.outputs.rule }}" --into out/rule
+          rule codes sweep build --repository rule-works/rule-codes-rules --product rule
+          --commit "${{ needs.heads.outputs.rule }}" --into out/rule
           ${{ inputs.os == 'linux' && '--image mirror.gcr.io/library/swift:6.4-noble' || '' }}
       - name: Keep rule
         if: steps.kept.outputs.cache-hit != 'true'
@@ -798,10 +800,17 @@ jobs:
       # The rule that lints: the one the job tool names, whatever a list holds.
       - name: Fetch rule at the head the sweep builds
         if: steps.kept.outputs.cache-hit != 'true'
+        # A commit of the release is one of rule-codes/rule until the sweeps take their rule from the release of
+        # rule-codes-rules (job 11198 of the fleet's coordination).
+        env:
+          AT: ${{ inputs.at }}
         run: |
           mkdir -p lints
-          echo '[{"name":"rule","owner":"rule-codes","sha":"${{ needs.tool.outputs.sha }}"}]' > lints/heads.json
-          tool/rule codes sweep fetch --heads lints/heads.json --into subject rule
+          owner=rule-codes name=rule
+          if [[ " $AT" == *" rule-codes-rules@"* ]]; then owner=rule-works name=rule-codes-rules; fi
+          echo '[{"name":"'"$name"'","owner":"'"$owner"'","sha":"${{ needs.tool.outputs.sha }}"}]' > lints/heads.json
+          tool/rule codes sweep fetch --heads lints/heads.json --into subject "$name"
+          if [ "$name" != rule ]; then mv "subject/$name" subject/rule; fi
       - name: Build the tools
         if: steps.kept.outputs.cache-hit != 'true'
         working-directory: subject/rule
