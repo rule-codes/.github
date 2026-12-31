@@ -1,0 +1,399 @@
+✔ Test "a file truncates by path and by descriptor" passed after 0.025 seconds.
+✔ Test "a file handle reads and writes its file" passed after 0.025 seconds.
+✔ Test "file times are set by path and by descriptor" passed after 0.025 seconds.
+✔ Test "failed reads, writes and seeks name the bad handle" passed after 0.025 seconds.
+✔ Test "a handle error keeps what failed" passed after 0.025 seconds.
+✔ Test "a canonical path resolves a link" passed after 0.025 seconds.
+✔ Test "a handle reads and writes at an offset" passed after 0.025 seconds.
+✔ Test "option values and the read end of a pipe" passed after 0.025 seconds.
+✔ Test "lent segments are written and read in order" passed after 0.025 seconds.
+✔ Test "lent segments are refused by the wrong end of a pipe" passed after 0.025 seconds.
+✔ Test "a file moves and is then deleted" passed after 0.026 seconds.
+✔ Test "a buffer without memory reads and writes nothing" passed after 0.033 seconds.
+✔ Test "a read fills an output after what it already holds" passed after 0.033 seconds.
+✔ Test "sixteen segments are always taken, and more than the system's limit never" passed after 0.033 seconds.
+✔ Test "vectored writes and reads gather and scatter the bytes" passed after 0.033 seconds.
+✔ Test "a duplicate is another number for the same file" passed after 0.032 seconds.
+✔ Test "a mode opens a file for what it names" passed after 0.033 seconds.
+✔ Test "a handle refuses what its descriptor was not opened for, and closes" passed after 0.032 seconds.
+✔ Test "the write end of a pipe closes and leaves the read end at its end" passed after 0.032 seconds.
+✔ Test "the read end of a pipe closes, which its write end is told" passed after 0.032 seconds.
+✔ Test "the times of a link itself are set without those of its file" passed after 0.032 seconds.
+✔ Test "every call on a path that is not there throws" passed after 0.032 seconds.
+✔ Test "every call on a bad descriptor throws" passed after 0.032 seconds.
+✔ Test "the target of a symbolic link is read whole, whatever its length" with 5 test cases passed after 0.032 seconds.
+◇ Test "each error states its number" started.
+◇ Test "POSIX.1-2024 lseek whence values are SEEK_SET, SEEK_CUR and SEEK_END" started.
+✔ Test "standard input is lent apart from standard output" passed after 0.032 seconds.
+◇ Test "empty mode has neither flag set" started.
+◇ Test ".readWrite combines both flags" started.
+◇ Test ".read and .write are distinct modes" started.
+◇ Test "explicit init sets read/write fields" started.
+◇ Test ".write constant is write-only" started.
+◇ Test "Mode is Hashable" started.
+◇ Test "Mode is Equatable" started.
+◇ Test ".read constant is read-only" started.
+◇ Test ".readWrite constant is read+write" started.
+◇ Test "Mode is Sendable" started.
+✔ Test "a lent descriptor is duplicated at or above the number asked for" passed after 0.032 seconds.
+✔ Test "a lent read end gives the bytes of the pipe" passed after 0.032 seconds.
+✔ Test "closing what is not open is refused" passed after 0.033 seconds.
+✔ Test "an unchecked filename takes any text, and a checked one refuses it" passed after 0.032 seconds.
+✔ Test "a file is linked, moved and deleted by every form of address" passed after 0.033 seconds.
+✔ Test "a filename is appended with exactly one separator" passed after 0.185 seconds.
+✔ Test "other refusals keep a bad descriptor apart from the rest" passed after 0.224 seconds.
+✔ Test "a path has the names between its separators, from both ends" passed after 0.233 seconds.
+✔ Test "setting times names why the system refused" passed after 0.233 seconds.
+✔ Test "both ends of a pipe close on exec" passed after 0.233 seconds.
+✔ Test "deleting names why the system refused" passed after 0.233 seconds.
+✔ Test "making and reading a symbolic link name why the system refused" passed after 0.233 seconds.
+✔ Test "a refusal gives back the number the system gave" passed after 0.233 seconds.
+✔ Test "the space available is the number of blocks times their size, or an error above 64 bits" passed after 0.233 seconds.
+✔ Test "reading and writing tell a wait apart from a failure" passed after 0.233 seconds.
+✔ Test "seeking names why the system refused" passed after 0.233 seconds.
+✔ Test "linking names why the system refused" passed after 0.233 seconds.
+◇ Suite Stats started.
+✔ Test "changing permissions names why the system refused" passed after 0.233 seconds.
+✔ Test "a handle tells an interruption apart from a failure" passed after 0.233 seconds.
+✔ Test "a status time holds nanoseconds below a second, and is refused otherwise" passed after 0.233 seconds.
+✔ Test "moving names why the system refused" passed after 0.233 seconds.
+✔ Test "changing the owner names why the system refused" passed after 0.233 seconds.
+✔ Test "each file type of a mode has its kind" passed after 0.233 seconds.
+✔ Test "relative(to:) strips the base, or gives dot" passed after 0.227 seconds.
+✔ Test "parent climbs to the root, then stops" passed after 0.227 seconds.
+✔ Test "appending joins with exactly one separator" passed after 0.227 seconds.
+✔ Test "hasPrefix compares components and absoluteness" passed after 0.227 seconds.
+✔ Test "components skip empty segments" passed after 0.227 seconds.
+✔ Test "absolute, relative and root" passed after 0.227 seconds.
+✔ Test "the grammar reaches the unique and small stores" passed after 0.227 seconds.
+✔ Test "filenames reject separators and control characters" passed after 0.227 seconds.
+✔ Test "duplicating names why the system refused, in words too" passed after 0.235 seconds.
+✔ Test "a platform-native filename keeps control characters" passed after 0.227 seconds.
+✔ Test "an interpolated literal spells a path, and runtime text a component by throwing" passed after 0.227 seconds.
+✔ Test "a path starts with another when both are absolute or not and its names do" passed after 0.236 seconds.
+◇ Suite "Get Test" started.
+✔ Suite "ISO 9945.Kernel.File.Operations Tests" passed after 0.242 seconds.
+✔ Test "the components of a relative path are walked from both ends" passed after 0.215 seconds.
+✔ Test "a pipe error keeps a bad descriptor apart from other errors" passed after 0.215 seconds.
+✔ Test "deleting relative to a closed descriptor is refused" passed after 0.215 seconds.
+✔ Test "the last component of a relative path of one name is that name" passed after 0.215 seconds.
+✔ Test "reading and writing a closed descriptor is refused" passed after 0.215 seconds.
+✔ Suite "ISO 9945.Kernel.File.Relative Tests" passed after 0.242 seconds.
+✔ Suite "ISO.9945.Kernel.IO.Vector.Lent Tests" passed after 0.242 seconds.
+✔ Test "each error states its number" passed after 0.207 seconds.
+✔ Test "POSIX.1-2024 lseek whence values are SEEK_SET, SEEK_CUR and SEEK_END" passed after 0.207 seconds.
+✔ Suite "ISO.9945.Kernel.Descriptor.Lent Tests" passed after 0.242 seconds.
+✔ Test "empty mode has neither flag set" passed after 0.208 seconds.
+✔ Test ".readWrite combines both flags" passed after 0.208 seconds.
+✔ Test ".read and .write are distinct modes" passed after 0.208 seconds.
+✔ Test "explicit init sets read/write fields" passed after 0.208 seconds.
+✔ Test ".write constant is write-only" passed after 0.208 seconds.
+✔ Test "Mode is Hashable" passed after 0.208 seconds.
+✔ Test "Mode is Equatable" passed after 0.208 seconds.
+✔ Test ".read constant is read-only" passed after 0.208 seconds.
+✔ Test ".readWrite constant is read+write" passed after 0.208 seconds.
+✔ Test "Mode is Sendable" passed after 0.208 seconds.
+✔ Suite "ISO 9945.Kernel.File.Errno Tests" passed after 0.243 seconds.
+✔ Suite "ISO.9945.Kernel.Pipe Tests" passed after 0.243 seconds.
+◇ Suite "Edge Case" started.
+✔ Suite "Path + POSIX grammar" passed after 0.243 seconds.
+✔ Test "a pipe is refused when no descriptor is left" passed after 0.244 seconds.
+✔ Suite "ISO 9945.Kernel.File.Failure Tests" passed after 0.245 seconds.
+✔ Suite "Path+POSIX Tests" passed after 0.245 seconds.
+✔ Suite Unit passed after 0.243 seconds.
+✔ Suite "Edge Case" passed after 0.243 seconds.
+✔ Suite Unit passed after 0.243 seconds.
+◇ Test "a descriptor whose device number is negative stats without trapping" started.
+✔ Suite Test passed after 0.294 seconds.
+✔ Suite Test passed after 0.294 seconds.
+✔ Suite "ISO 9945.Kernel.File.Refusal Tests" passed after 0.301 seconds.
+✔ Suite "ISO.9945.Kernel.File.Seek Tests" passed after 0.301 seconds.
+✔ Suite "ISO.9945.Kernel.File.Open.Mode Tests" passed after 0.301 seconds.
+✔ Test "a descriptor whose device number is negative stats without trapping" passed after 0.081 seconds.
+✔ Suite "Edge Case" passed after 0.153 seconds.
+✔ Suite "Get Test" passed after 0.155 seconds.
+✔ Suite Stats passed after 0.165 seconds.
+✔ Suite File passed after 0.633 seconds.
+✔ Suite Kernel passed after 0.657 seconds.
+✔ Suite "9945" passed after 0.659 seconds.
+✔ Suite ISO passed after 0.659 seconds.
+✔ Test "the previous component is asked from past the start of the path" passed after 1.697 seconds.
+✔ Test "a component stands at a position of the path" passed after 1.713 seconds.
+✔ Test "the next component is asked from a position of the path" passed after 1.888 seconds.
+✔ Suite "ISO 9945.Components Tests" passed after 1.890 seconds.
+✔ Test run with 95 tests in 26 suites passed after 1.891 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "ISO.9945.Kernel.Environment Tests" started.
+◇ Suite "ISO 9945.Kernel.Environment.Error Tests" started.
+◇ Test "a result that is not zero is the current error" started.
+◇ Test "the current error keeps a refused permission apart" started.
+◇ Suite "ISO 9945.Kernel.Environment.Entries Tests" started.
+◇ Suite Test started.
+◇ Test "an error says what it holds" started.
+◇ Suite Unit started.
+◇ Test "any number of entries without an equals sign is passed over" started.
+◇ Test "an entry ends its name at the first equals sign, and one without any is passed over" started.
+◇ Test "an environment without an array has no entries" started.
+✔ Test "the current error keeps a refused permission apart" passed after 0.001 seconds.
+◇ Test "get returns nil for unset variable" started.
+✔ Test "an error says what it holds" passed after 0.001 seconds.
+✔ Test "an entry ends its name at the first equals sign, and one without any is passed over" passed after 0.001 seconds.
+✔ Test "an environment without an array has no entries" passed after 0.001 seconds.
+✔ Test "get returns nil for unset variable" passed after 0.001 seconds.
+◇ Test "get returns value for PATH" started.
+✔ Test "get returns value for PATH" passed after 0.001 seconds.
+◇ Test "set then get roundtrips and unset removes" started.
+✔ Test "set then get roundtrips and unset removes" passed after 0.001 seconds.
+◇ Test "set without overwrite preserves existing value" started.
+✔ Test "set without overwrite preserves existing value" passed after 0.001 seconds.
+◇ Test "entries yields the set variable with its value" started.
+✔ Test "entries yields the set variable with its value" passed after 0.001 seconds.
+◇ Test "abandoned iteration leaves getenv intact" started.
+✔ Test "abandoned iteration leaves getenv intact" passed after 0.001 seconds.
+✔ Suite Unit passed after 0.003 seconds.
+◇ Suite "Edge Case" started.
+◇ Test "set with empty name throws emptyName" started.
+✔ Test "set with empty name throws emptyName" passed after 0.001 seconds.
+◇ Test "set with equals in name throws nameContainsEquals" started.
+✔ Test "set with equals in name throws nameContainsEquals" passed after 0.001 seconds.
+◇ Test "unset with empty name throws emptyName" started.
+✔ Test "unset with empty name throws emptyName" passed after 0.001 seconds.
+✔ Suite "Edge Case" passed after 0.001 seconds.
+✔ Suite Test passed after 0.004 seconds.
+✔ Suite "ISO.9945.Kernel.Environment Tests" passed after 0.005 seconds.
+✔ Test "a result that is not zero is the current error" passed after 0.009 seconds.
+✔ Suite "ISO 9945.Kernel.Environment.Error Tests" passed after 0.009 seconds.
+✔ Test "any number of entries without an equals sign is passed over" passed after 0.134 seconds.
+✔ Suite "ISO 9945.Kernel.Environment.Entries Tests" passed after 0.135 seconds.
+✔ Test run with 15 tests in 6 suites passed after 0.137 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "ISO.9945.Kernel.Directory.Remove Tests" started.
+◇ Suite "ISO.9945.Kernel.Directory.Create Tests" started.
+◇ Suite "ISO.9945.Kernel.Directory Tests" started.
+◇ Suite "ISO.9945.Kernel.Directory.Stream+relative Tests" started.
+◇ Suite "ISO.9945.Kernel.Directory.Stream Tests" started.
+◇ Suite "ISO.9945.Kernel.Directory.Entry+dirent Tests" started.
+◇ Test "each error number the system gives has its meaning" started.
+◇ Test "only an empty directory is removed, and only once" started.
+◇ Test "each error number the system gives has its meaning" started.
+◇ Test "a directory cannot be created below a missing one" started.
+◇ Test "a relative path needs an open descriptor" started.
+◇ Test "a created directory is listed in its parent and cannot be created again" started.
+◇ Test "an absolute path ignores the descriptor it is relative to" started.
+◇ Test "only a directory that exists is opened" started.
+◇ Test "a path through a link to itself leads to no directory" started.
+◇ Suite "ISO.9945.Kernel.Directory.Working Tests" started.
+◇ Test "each error number the system gives has its meaning" started.
+◇ Test "a link to a directory is not followed" started.
+◇ Test "a record that ends where mapped memory ends is read within the record" started.
+◇ Test "every name of a directory larger than the read buffer is listed whole" started.
+◇ Test "the kind of a record is read" started.
+◇ Test case passing 2 arguments number → 2, meaning → directory not found to "each error number the system gives has its meaning" started.
+◇ Test case passing 2 arguments number → 13, meaning → permission denied to "each error number the system gives has its meaning" started.
+◇ Test case passing 2 arguments number → 1, meaning → operation not permitted to "each error number the system gives has its meaning" started.
+◇ Test case passing 2 arguments number → 66, meaning → directory not empty to "each error number the system gives has its meaning" started.
+◇ Test case passing 2 arguments number → 20, meaning → not a directory to "each error number the system gives has its meaning" started.
+◇ Test case passing 2 arguments number → 2, meaning → path component not found to "each error number the system gives has its meaning" started.
+◇ Test case passing 2 arguments number → 13, meaning → permission denied to "each error number the system gives has its meaning" started.
+◇ Test case passing 2 arguments number → 1, meaning → operation not permitted to "each error number the system gives has its meaning" started.
+◇ Test case passing 2 arguments number → 16, meaning → directory busy to "each error number the system gives has its meaning" started.
+◇ Test case passing 2 arguments number → 17, meaning → path already exists to "each error number the system gives has its meaning" started.
+◇ Test case passing 2 arguments number → 20, meaning → path component is not a directory to "each error number the system gives has its meaning" started.
+◇ Test case passing 2 arguments number → 30, meaning → read-only filesystem to "each error number the system gives has its meaning" started.
+◇ Test case passing 2 arguments number → 30, meaning → read-only filesystem to "each error number the system gives has its meaning" started.
+◇ Test case passing 2 arguments number → 28, meaning → no space left on device to "each error number the system gives has its meaning" started.
+◇ Test case passing 2 arguments number → 62, meaning → too many symbolic links to "each error number the system gives has its meaning" started.
+◇ Test case passing 2 arguments number → 63, meaning → path name too long to "each error number the system gives has its meaning" started.
+◇ Test case passing 2 arguments number → 62, meaning → too many symbolic links to "each error number the system gives has its meaning" started.
+◇ Test case passing 2 arguments number → 5, meaning → posix(5) to "each error number the system gives has its meaning" started.
+◇ Test case passing 2 arguments number → 63, meaning → path name too long to "each error number the system gives has its meaning" started.
+◇ Test case passing 2 arguments number → 5, meaning → posix(5) to "each error number the system gives has its meaning" started.
+◇ Test case passing 2 arguments text → "/nonexistent/directory", expected → directory not found to "only a directory that exists is opened" started.
+◇ Test case passing 2 arguments text → "/dev/null", expected → not a directory to "only a directory that exists is opened" started.
+◇ Test "an entry is asked, opened and removed through the directory that holds it" started.
+◇ Test case passing 1 argument count → 1 to "a record that ends where mapped memory ends is read within the record" started.
+◇ Test case passing 1 argument count → 2 to "a record that ends where mapped memory ends is read within the record" started.
+◇ Test case passing 1 argument count → 3 to "a record that ends where mapped memory ends is read within the record" started.
+◇ Test case passing 1 argument count → 4 to "a record that ends where mapped memory ends is read within the record" started.
+◇ Test case passing 1 argument count → 5 to "a record that ends where mapped memory ends is read within the record" started.
+◇ Test case passing 1 argument count → 6 to "a record that ends where mapped memory ends is read within the record" started.
+◇ Test case passing 1 argument count → 7 to "a record that ends where mapped memory ends is read within the record" started.
+◇ Test case passing 1 argument count → 8 to "a record that ends where mapped memory ends is read within the record" started.
+◇ Test case passing 1 argument count → 12 to "a record that ends where mapped memory ends is read within the record" started.
+◇ Test case passing 1 argument count → 13 to "a record that ends where mapped memory ends is read within the record" started.
+◇ Test case passing 1 argument count → 60 to "a record that ends where mapped memory ends is read within the record" started.
+◇ Test case passing 1 argument count → 254 to "a record that ends where mapped memory ends is read within the record" started.
+◇ Test case passing 2 arguments number → 2, meaning → directory not found to "each error number the system gives has its meaning" started.
+◇ Test case passing 1 argument count → 255 to "a record that ends where mapped memory ends is read within the record" started.
+◇ Test case passing 2 arguments number → 20, meaning → not a directory to "each error number the system gives has its meaning" started.
+◇ Test case passing 2 arguments number → 24, meaning → too many open files to "each error number the system gives has its meaning" started.
+◇ Test case passing 2 arguments number → 23, meaning → too many open files to "each error number the system gives has its meaning" started.
+◇ Test case passing 2 arguments number → 5, meaning → posix(5) to "each error number the system gives has its meaning" started.
+◇ Test case passing 2 arguments number → 8, kind → .regular to "the kind of a record is read" started.
+✔ Test "each error number the system gives has its meaning" with 10 test cases passed after 0.174 seconds.
+◇ Test "an empty directory lists itself and its parent" started.
+◇ Test "a failed read is an input or output error when the system says so" started.
+◇ Test "a closed stream refuses to read" started.
+✔ Test "only an empty directory is removed, and only once" passed after 0.174 seconds.
+✔ Test "each error number the system gives has its meaning" with 10 test cases passed after 0.174 seconds.
+◇ Test case passing 2 arguments number → 4, kind → .directory to "the kind of a record is read" started.
+◇ Test case passing 2 arguments number → 10, kind → .link((extension in ISO_9945):ISO.ISO.`9945`.Kernel.File.Stats.Kind.Link.symbolic) to "the kind of a record is read" started.
+◇ Test case passing 2 arguments number → 2, kind → .device((extension in ISO_9945):ISO.ISO.`9945`.Kernel.File.Stats.Kind.Device.character) to "the kind of a record is read" started.
+◇ Test case passing 2 arguments number → 6, kind → .device((extension in ISO_9945):ISO.ISO.`9945`.Kernel.File.Stats.Kind.Device.block) to "the kind of a record is read" started.
+◇ Test case passing 2 arguments number → 1, kind → .fifo to "the kind of a record is read" started.
+◇ Test case passing 2 arguments number → 12, kind → .socket to "the kind of a record is read" started.
+◇ Test case passing 2 arguments number → 0, kind → nil to "the kind of a record is read" started.
+✔ Test "a relative path needs an open descriptor" passed after 0.174 seconds.
+✔ Test "a created directory is listed in its parent and cannot be created again" passed after 0.174 seconds.
+✔ Test "an absolute path ignores the descriptor it is relative to" passed after 0.174 seconds.
+✔ Test "only a directory that exists is opened" with 2 test cases passed after 0.174 seconds.
+◇ Test case passing 2 arguments number → 13, meaning → permission denied to "each error number the system gives has its meaning" started.
+◇ Test "a path longer than the limit is refused" started.
+◇ Test "every way to ask for the working directory gives the same path" started.
+◇ Test "the path is whole from any first capacity" started.
+◇ Test "an error of the path is told apart from one of the system" started.
+◇ Test "a buffer that cannot hold the path is refused" started.
+✔ Test "a directory cannot be created below a missing one" passed after 0.218 seconds.
+✔ Test "a link to a directory is not followed" passed after 0.218 seconds.
+✔ Test "a record that ends where mapped memory ends is read within the record" with 13 test cases passed after 0.218 seconds.
+✔ Test "a path through a link to itself leads to no directory" passed after 0.218 seconds.
+✔ Test "each error number the system gives has its meaning" with 6 test cases passed after 0.218 seconds.
+✔ Test "the kind of a record is read" with 8 test cases passed after 0.217 seconds.
+◇ Test case passing 1 argument capacity → -9223372036854775808 to "the path is whole from any first capacity" started.
+◇ Test case passing 1 argument capacity → 0 to "the path is whole from any first capacity" started.
+◇ Test case passing 1 argument capacity → 1 to "the path is whole from any first capacity" started.
+◇ Test case passing 1 argument capacity → 2 to "the path is whole from any first capacity" started.
+◇ Test case passing 1 argument capacity → 1024 to "the path is whole from any first capacity" started.
+✔ Suite "ISO.9945.Kernel.Directory.Remove Tests" passed after 0.227 seconds.
+✔ Test "an empty directory lists itself and its parent" passed after 0.052 seconds.
+✔ Test "a failed read is an input or output error when the system says so" passed after 0.052 seconds.
+✔ Test "a closed stream refuses to read" passed after 0.052 seconds.
+✔ Suite "ISO.9945.Kernel.Directory.Create Tests" passed after 0.227 seconds.
+✔ Suite "ISO.9945.Kernel.Directory Tests" passed after 0.227 seconds.
+✔ Test "a path longer than the limit is refused" passed after 0.007 seconds.
+✔ Test "an entry is asked, opened and removed through the directory that holds it" passed after 0.054 seconds.
+✔ Test "the path is whole from any first capacity" with 5 test cases passed after 0.007 seconds.
+✔ Test "an error of the path is told apart from one of the system" passed after 0.007 seconds.
+✔ Test "a buffer that cannot hold the path is refused" passed after 0.007 seconds.
+✔ Suite "ISO.9945.Kernel.Directory.Stream Tests" passed after 0.227 seconds.
+✔ Suite "ISO.9945.Kernel.Directory.Stream+relative Tests" passed after 0.227 seconds.
+✔ Test "every way to ask for the working directory gives the same path" passed after 0.013 seconds.
+✔ Suite "ISO.9945.Kernel.Directory.Working Tests" passed after 0.234 seconds.
+✔ Test "every name of a directory larger than the read buffer is listed whole" passed after 0.583 seconds.
+✔ Suite "ISO.9945.Kernel.Directory.Entry+dirent Tests" passed after 0.586 seconds.
+✔ Test run with 23 tests in 7 suites passed after 0.587 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite Clock started.
+◇ Suite "timespec Tests" started.
+◇ Suite "ISO 9945.Clock.CPU.Value Tests" started.
+◇ Suite CPU started.
+◇ Test "a reading is its seconds and nanoseconds together" started.
+◇ Suite Thread started.
+◇ Test "the processor time of the process does not run backwards" started.
+◇ Suite Test started.
+◇ Test case passing 3 arguments seconds → 0, nanoseconds → 0, total → 0 to "a reading is its seconds and nanoseconds together" started.
+◇ Suite Monotonic started.
+◇ Suite Integration started.
+◇ Suite Unit started.
+✔ Suite Integration passed after 0.001 seconds.
+◇ Suite "Edge Case" started.
+✔ Suite "Edge Case" passed after 0.001 seconds.
+◇ Test case passing 3 arguments seconds → 0, nanoseconds → 1, total → 1 to "a reading is its seconds and nanoseconds together" started.
+◇ Test case passing 3 arguments seconds → 1, nanoseconds → 999999999, total → 1999999999 to "a reading is its seconds and nanoseconds together" started.
+◇ Test case passing 3 arguments seconds → 18446744073, nanoseconds → 709551615, total → 18446744073709551615 to "a reading is its seconds and nanoseconds together" started.
+◇ Suite Test started.
+◇ Suite Unit started.
+✔ Test "a reading is its seconds and nanoseconds together" with 4 test cases passed after 0.001 seconds.
+◇ Test "now advances while the calling thread consumes CPU" started.
+◇ Test "POSIX.1-2024 CLOCK_MONOTONIC never reads an earlier instant" started.
+✔ Suite "timespec Tests" passed after 0.001 seconds.
+✔ Test "the processor time of the process does not run backwards" passed after 0.001 seconds.
+✔ Test "POSIX.1-2024 CLOCK_MONOTONIC never reads an earlier instant" passed after 0.001 seconds.
+✔ Suite Unit passed after 0.001 seconds.
+✔ Suite Test passed after 0.001 seconds.
+✔ Suite Monotonic passed after 0.001 seconds.
+✔ Suite "ISO 9945.Clock.CPU.Value Tests" passed after 0.001 seconds.
+✔ Test "now advances while the calling thread consumes CPU" passed after 0.021 seconds.
+✔ Suite Unit passed after 0.021 seconds.
+✔ Suite Test passed after 0.021 seconds.
+✔ Suite Thread passed after 0.021 seconds.
+✔ Suite CPU passed after 0.021 seconds.
+✔ Suite Clock passed after 0.022 seconds.
+✔ Test run with 4 tests in 12 suites passed after 0.022 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "ISO.9945.Glob.Fnmatch Tests" started.
+◇ Suite "ISO.9945.Glob.Expand Tests" started.
+◇ Suite Test started.
+◇ Suite Test started.
+◇ Suite Unit started.
+◇ Suite "Edge Case" started.
+◇ Suite Unit started.
+◇ Test "star wildcard matches suffix" started.
+◇ Test "without casefold rejects different case" started.
+◇ Test "star matches empty prefix" started.
+◇ Test "character class matches member" started.
+◇ Test "exact literal rejects different name" started.
+◇ Test "a result of fnmatch that is no answer is an error" started.
+◇ Test "casefold matches different case" started.
+◇ Test "question mark rejects multi-character" started.
+◇ Test "exact literal matches" started.
+◇ Test "negated class rejects member" started.
+◇ Test "character class rejects non-member" started.
+◇ Test "negated class matches non-member" started.
+◇ Test "star wildcard rejects non-matching suffix" started.
+◇ Test "question mark matches single character" started.
+◇ Test "without pathname star matches slash" started.
+◇ Test "period flag prevents star from matching leading dot" started.
+◇ Test "period flag allows literal dot match" started.
+◇ Test "pathname flag prevents star from matching slash" started.
+◇ Test "every option can be asked at once" started.
+◇ Test "POSIX.1-2024 glob GLOB_MARK appends a slash to matched directories" started.
+◇ Test "non-existent pattern throws noMatch" started.
+◇ Test "each result of glob has its error" started.
+◇ Test "POSIX.1-2024 glob GLOB_NOCHECK returns the pattern when nothing matches" started.
+◇ Test "a flag that the options do not name is refused" started.
+◇ Test case passing 1 argument flag → 512 to "a flag that the options do not name is refused" started.
+◇ Test case passing 1 argument flag → 16384 to "a flag that the options do not name is refused" started.
+◇ Test case passing 1 argument flag → -1 to "a flag that the options do not name is refused" started.
+✔ Test "star matches empty prefix" passed after 0.003 seconds.
+✔ Test "character class matches member" passed after 0.003 seconds.
+✔ Test "exact literal rejects different name" passed after 0.003 seconds.
+✔ Test "without casefold rejects different case" passed after 0.003 seconds.
+✔ Test "casefold matches different case" passed after 0.003 seconds.
+✔ Test "question mark rejects multi-character" passed after 0.003 seconds.
+✔ Test "negated class rejects member" passed after 0.003 seconds.
+✔ Test "character class rejects non-member" passed after 0.003 seconds.
+✔ Test "exact literal matches" passed after 0.003 seconds.
+✔ Test "negated class matches non-member" passed after 0.003 seconds.
+✔ Test "star wildcard rejects non-matching suffix" passed after 0.003 seconds.
+✔ Test "question mark matches single character" passed after 0.003 seconds.
+✔ Test "without pathname star matches slash" passed after 0.003 seconds.
+✔ Test "period flag prevents star from matching leading dot" passed after 0.003 seconds.
+✔ Test "period flag allows literal dot match" passed after 0.003 seconds.
+✔ Test "star wildcard matches suffix" passed after 0.003 seconds.
+✔ Test "every option can be asked at once" passed after 0.003 seconds.
+✔ Test "pathname flag prevents star from matching slash" passed after 0.003 seconds.
+✔ Test "POSIX.1-2024 glob GLOB_MARK appends a slash to matched directories" passed after 0.003 seconds.
+✔ Test "non-existent pattern throws noMatch" passed after 0.003 seconds.
+✔ Test "POSIX.1-2024 glob GLOB_NOCHECK returns the pattern when nothing matches" passed after 0.003 seconds.
+✔ Test "each result of glob has its error" passed after 0.003 seconds.
+✔ Test "a result of fnmatch that is no answer is an error" passed after 0.003 seconds.
+✔ Test "a flag that the options do not name is refused" with 3 test cases passed after 0.003 seconds.
+✔ Suite Unit passed after 0.005 seconds.
+✔ Suite "Edge Case" passed after 0.005 seconds.
+✔ Suite Test passed after 0.005 seconds.
+✔ Suite Unit passed after 0.005 seconds.
+✔ Suite "ISO.9945.Glob.Fnmatch Tests" passed after 0.005 seconds.
+✔ Suite Test passed after 0.005 seconds.
+✔ Suite "ISO.9945.Glob.Expand Tests" passed after 0.005 seconds.
+✔ Test run with 24 tests in 7 suites passed after 0.006 seconds.
+Note: Some test targets reported failures:
+  - ISO 9945 Kernel Socket Tests (Swift Testing)
