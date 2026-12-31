@@ -1,0 +1,199 @@
+name: Vendor update (reusable)
+
+# The weekly update of a generated package: fetch the vendor's description, generate, build and test, push. It
+# serves every generated package. A package joins by what it holds, with no list of packages anywhere:
+#
+#   Sources/<Name> Generator    the target that writes its Generated folders (trait Generator)
+#   Tests/Fixtures/source.json  the files it takes from its vendor: a list of {"url", "file"}; with
+#                               "unchanged": true the run stops when the file differs (a licence)
+#   .github/workflows/update.yml  the weekly time, the permissions and the call of this file
+#
+# It stops, pushes nothing and opens an issue in the package when a recorded name would change or vanish (generate
+# refuses), when a file marked unchanged differs, or when the fetch, the build or a test fails.
+#
+# The vendor's description is input from outside, and its code is compiled and run here. So the job that does that
+# holds no token that writes: it hands over a patch, and the job that pushes runs none of it.
+
+on:
+  workflow_call:
+    inputs:
+      prepared:
+        description: A jq filter applied to the first fetched file, to try the workflow on a prepared change.
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    name: Fetch, generate, test
+    if: ${{ github.event.repository.visibility != 'private' }}
+    runs-on: ubuntu-latest
+    container: mirror.gcr.io/library/swift:6.4
+    timeout-minutes: 150
+    outputs:
+      changed: ${{ steps.patch.outputs.changed }}
+      base: ${{ steps.base.outputs.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Note the commit that is updated
+        id: base
+        shell: bash
+        run: |
+          git config --global --add safe.directory "$PWD"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Take the newest heads
+        shell: bash
+        run: rm -f Package.resolved
+      - uses: rule-codes/.github/.github/actions/install-system-deps@1d165acae2f828f8cd46d6e5be14f56671b9826f
+      - name: Fetch the vendor's files
+        shell: bash
+        env:
+          PREPARED: ${{ inputs.prepared }}
+        run: |
+          {
+            command -v jq > /dev/null || { apt-get update -qq && apt-get install -y -qq --no-install-recommends jq > /dev/null; }
+            list=Tests/Fixtures/source.json
+            [ "$(jq 'length' "$list")" -gt 0 ]
+            jq -r '.[] | [.url, .file, (.unchanged // false)] | @tsv' "$list" > "$RUNNER_TEMP/sources"
+            while IFS=$'\t' read -r url file unchanged; do
+              case "$url" in https://*) ;; *) echo "Not an https address: $url"; exit 1 ;; esac
+              case "$file" in Tests/Fixtures/*) ;; *) echo "Not under Tests/Fixtures: $file"; exit 1 ;; esac
+              case "$file" in *..*) echo "Not under Tests/Fixtures: $file"; exit 1 ;; esac
+              curl -sSfL --proto '=https' --retry 5 --retry-delay 15 --retry-all-errors -o "$RUNNER_TEMP/fetched" "$url"
+              if [ "$unchanged" = true ] && ! cmp -s "$RUNNER_TEMP/fetched" "$file"; then
+                echo "$url differs from $file, which may not change without a person reading it."
+                exit 1
+              fi
+              cp "$RUNNER_TEMP/fetched" "$file"
+            done < "$RUNNER_TEMP/sources"
+            if [ -n "$PREPARED" ]; then
+              file=$(jq -r '.[0].file' "$list")
+              echo "A prepared change is applied to $file: $PREPARED"
+              jq -c "$PREPARED" "$file" > "$RUNNER_TEMP/fetched"
+              cp "$RUNNER_TEMP/fetched" "$file"
+            fi
+          } 2>&1 | tee -a "$RUNNER_TEMP/update.log"
+      # Its own build folder, removed afterwards: the runner's disk does not hold it beside the release build.
+      - name: Generate
+        shell: bash
+        run: |
+          {
+            generator=$(cd Sources && echo *" Generator")
+            swift run --scratch-path "$RUNNER_TEMP/generator" --traits Generator "$generator" generate
+            rm -rf "$RUNNER_TEMP/generator"
+          } 2>&1 | tee -a "$RUNNER_TEMP/update.log"
+      - name: Stage what changed
+        id: patch
+        shell: bash
+        run: |
+          git add -A -- Sources Tests
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "The vendor's files and the generated code are as before." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            git diff --cached --binary > "$RUNNER_TEMP/update.patch"
+            git diff --cached --shortstat | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Bound the tests that run at once
+        if: steps.patch.outputs.changed == 'true'
+        shell: bash
+        run: echo "SWT_EXPERIMENTAL_MAXIMUM_PARALLELIZATION_WIDTH=$(nproc)" >> "$GITHUB_ENV"
+      - name: Build and test
+        if: steps.patch.outputs.changed == 'true'
+        shell: bash
+        run: rule codes test 2>&1 | tee -a "$RUNNER_TEMP/update.log"
+      - name: Keep the patch
+        if: steps.patch.outputs.changed == 'true'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: update-patch
+          path: ${{ runner.temp }}/update.patch
+          if-no-files-found: error
+      - name: Keep the log of a stop
+        if: failure()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: update-log
+          path: ${{ runner.temp }}/update.log
+          if-no-files-found: ignore
+
+  push:
+    name: Push
+    needs: update
+    if: needs.update.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.update.outputs.base }}
+          fetch-depth: 0
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: update-patch
+          path: ${{ runner.temp }}
+      # What landed on main during the build is kept. Where it touches the same lines, nothing is pushed and the
+      # next run starts from it.
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git apply --index --binary "$RUNNER_TEMP/update.patch"
+          git commit -q -m "Generate again from the vendor's description of today"
+          git pull -q --rebase origin main
+          git push origin HEAD:main
+          echo "Pushed $(git rev-parse HEAD)." >> "$GITHUB_STEP_SUMMARY"
+      # A push with the workflow's own token starts no run, so the package's CI is started here.
+      - name: Start the package's CI
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref main
+
+  report:
+    name: Open an issue
+    needs: update
+    if: ${{ always() && needs.update.result == 'failure' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      actions: read
+      issues: write
+    steps:
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        continue-on-error: true
+        with:
+          name: update-log
+          path: ${{ runner.temp }}
+      # One open issue at a time: a later stop is a comment on it.
+      - name: Open or continue the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: The weekly update from the vendor's description stopped
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          {
+            echo "The update changed nothing on main. Its run: $RUN"
+            echo
+            echo "Wanted: the package follows its vendor again. Where a name would change or vanish, decide whether the old name is kept (in the profile) or goes (its entry is taken out of the record); else repair what failed."
+            echo
+            echo "The end of the run's log:"
+            echo
+            echo '~~~~'
+            tail -n 80 "$RUNNER_TEMP/update.log" 2>/dev/null | cut -c1-400 | tail -c 40000
+            echo '~~~~'
+          } > "$RUNNER_TEMP/body"
+          number=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"$TITLE\"" \
+            --json number,title --jq "[.[] | select(.title == env.TITLE)][0].number // empty")
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/body"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body-file "$RUNNER_TEMP/body"
+          fi
