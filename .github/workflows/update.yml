@@ -143,8 +143,9 @@ jobs:
         if: steps.patch.outputs.changed == 'true'
         shell: bash
         run: rule codes test 2>&1 | tee -a "$RUNNER_TEMP/update.log"
+      # Also after a stop: a cloud session may not reach the vendor, and reads from the patch what changed.
       - name: Keep the patch
-        if: steps.patch.outputs.changed == 'true'
+        if: ${{ !cancelled() && steps.patch.outputs.changed == 'true' }}
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: update-patch
