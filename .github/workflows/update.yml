@@ -5,7 +5,8 @@ name: Vendor update (reusable)
 #
 #   Sources/<Name> Generator    the target that writes its Generated folders (trait Generator)
 #   Tests/Fixtures/source.json  the files it takes from its vendor: a list of {"url", "file"}; with
-#                               "unchanged": true the run stops when the file differs (a licence)
+#                               "unchanged": true the run stops when the file differs (a licence); with
+#                               "version", an https address, the text there replaces {version} in the url
 #   .github/workflows/update.yml  the weekly time, the permissions and the call of this file
 #
 # It stops, pushes nothing and opens an issue in the package when a recorded name would change or vanish (generate
@@ -58,8 +59,18 @@ jobs:
             command -v jq > /dev/null || { apt-get update -qq && apt-get install -y -qq --no-install-recommends jq > /dev/null; }
             list=Tests/Fixtures/source.json
             [ "$(jq 'length' "$list")" -gt 0 ]
-            jq -r '.[] | [.url, .file, (.unchanged // false)] | @tsv' "$list" > "$RUNNER_TEMP/sources"
-            while IFS=$'\t' read -r url file unchanged; do
+            jq -r '.[] | [.url, .file, (.unchanged // false), (.version // "")] | @tsv' "$list" > "$RUNNER_TEMP/sources"
+            while IFS=$'\t' read -r url file unchanged version; do
+              if [ -n "$version" ]; then
+                case "$version" in https://*) ;; *) echo "Not an https address: $version"; exit 1 ;; esac
+                case "$url" in *"{version}"*) ;; *) echo "No {version} in: $url"; exit 1 ;; esac
+                name=$(curl -sSfL --proto '=https' --retry 5 --retry-delay 15 --retry-all-errors "$version")
+                if ! [[ "$name" =~ ^[A-Za-z0-9][A-Za-z0-9._+-]{0,63}$ ]] || [[ "$name" == *..* ]]; then
+                  printf 'Not a version name at %s: %q\n' "$version" "${name:0:200}"
+                  exit 1
+                fi
+                url=${url//"{version}"/$name}
+              fi
               case "$url" in https://*) ;; *) echo "Not an https address: $url"; exit 1 ;; esac
               case "$file" in Tests/Fixtures/*) ;; *) echo "Not under Tests/Fixtures: $file"; exit 1 ;; esac
               case "$file" in *..*) echo "Not under Tests/Fixtures: $file"; exit 1 ;; esac
