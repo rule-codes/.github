@@ -1236,6 +1236,39 @@ jobs:
           path: work/readme-*.jsonl
           if-no-files-found: ignore
 
+  # The canonical part of each repository's .gitignore comes from rule's canon and is written by the sweep alone. It
+  # holds the tokens that push, so it runs no code of a package. It starts no CI run ([skip ci]).
+  gitignores:
+    name: Generated .gitignore files
+    needs: [heads, tool]
+    if: ${{ !cancelled() && needs.heads.result == 'success' && needs.tool.result == 'success' && needs.heads.outputs.skip != 'true' && inputs.settings > 0 && inputs.at == '' && inputs.list == '' && inputs.only == '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: plan
+          path: work
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: rule
+          path: tool
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: rule-works/rule-codes-rules
+          token: ${{ secrets.RULE_WORKS_READING_TOKEN }}
+          path: rules
+          sparse-checkout: canon
+          persist-credentials: false
+      - name: Write each .gitignore that differs from its canon
+        env:
+          PUSH_TOKEN_RULE_CODES: ${{ secrets.HARNESS_PUSH_TOKEN_RULE_CODES }}
+          PUSH_TOKEN_RULE_FORKS: ${{ secrets.HARNESS_PUSH_TOKEN_RULE_FORKS }}
+          PUSH_TOKEN_RULE_INTERFACES: ${{ secrets.HARNESS_PUSH_TOKEN_RULE_INTERFACES }}
+        run: |
+          chmod +x tool/rule
+          tool/rule codes sweep gitignores --work work --canon rules/canon --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
   answers:
     name: Answers
     needs: [heads, tool]
