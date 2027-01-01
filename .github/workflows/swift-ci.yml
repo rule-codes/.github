@@ -164,6 +164,9 @@ jobs:
         shell: bash
         run: if [ -d .build ]; then swift package update --enable-all-traits; fi
       - uses: rule-codes/.github/.github/actions/install-system-deps@1d165acae2f828f8cd46d6e5be14f56671b9826f
+      # A test may run a program under valgrind and compile against its headers, as on the sweep's Linux runner.
+      - name: Install valgrind
+        run: apt-get update -qq && apt-get install -y -qq --no-install-recommends valgrind > /dev/null
       # Release, every trait on: swift test where the manifest declares a test target, else swift build; then the
       # package under Tests. Line by line, so a test that hangs leaves a line that names it.
       # Not more tests at once than cores: with all at once, tests that start builds ran past their time limits.

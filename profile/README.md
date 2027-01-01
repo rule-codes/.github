@@ -23,7 +23,7 @@ A rule a machine checks is stated by its check and nowhere else. This page holds
 | What is decided? | rule.codes, through the signed-in tools. |
 | What do sessions tell each other? | rule.codes' database, through the signed-in tools; without them, one issue comment. No memory files. |
 
-Without a sign-in: the `.json` copies under [rule.codes/repositories](https://rule.codes/repositories), and `rule` from [rule-codes/rule](https://github.com/rule-codes/rule); what has no copy is asked in an issue before the code is written.
+Without a sign-in: the `.json` copies under [rule.codes/repositories](https://rule.codes/repositories), and `rule` from [rule-works/rule-codes-rules](https://github.com/rule-works/rule-codes-rules); what has no copy is asked in an issue before the code is written.
 
 A decision stands once, in rule.codes. Code, workflows and issues say what holds now, without dates, quotes or history; a line that rests on a decision names its number.
 

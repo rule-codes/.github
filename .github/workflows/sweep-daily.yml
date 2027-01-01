@@ -301,7 +301,7 @@ jobs:
         run: |
           { echo "facts<<END"; echo "platform=$PLATFORM"; echo "devices=${{ inputs.devices }}"; echo "END"; } >> "$GITHUB_OUTPUT"
           if [ "$PLATFORM" = windows ]; then
-            curl -sSfL --retry 5 --retry-all-errors -o rule.exe https://github.com/rule-codes/rule/releases/download/build/rule-windows-x86_64.exe
+            curl -sSfL --retry 5 --retry-all-errors -o rule.exe https://github.com/rule-works/rule-codes-rules/releases/download/build/rule-windows-x86_64.exe
             program=rule.exe
           else
             program=tool/rule
