@@ -15,7 +15,7 @@ on:
         description: The platform whose red checks are run again.
         type: choice
         required: true
-        options: [linux-release, linux-default, windows, embedded]
+        options: [linux-release, linux-default, fetch, windows, embedded]
 
 concurrency:
   group: again-${{ inputs.platform }}
