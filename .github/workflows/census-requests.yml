@@ -6,8 +6,8 @@ name: census requests
 # request with its growth and its budget (census_counts, /repositories/counts). "What a request allocates", in
 # rule-works/census, census-server/README.md, says how.
 #
-# A release build takes about 15 minutes and a measurement 2 to 10, on free runners of a public repository. census's
-# run starts it when it read a moved head of a repository that a measured server depends on (census.yml), not on a
+# A release build and measurement take up to an hour a server, on free runners of a public repository.
+# census's run starts it when it read a moved head of a repository that a measured server depends on (census.yml), not on a
 # clock: GitHub starts a scheduled run here hours late. One run at a time; of the starts that come while one goes, the
 # newest waits and the others are dropped, so they become one run. It also runs when started by hand and when this file
 # changes.
@@ -47,8 +47,26 @@ env:
   AT_ONCE: "10"
 
 jobs:
+  # The census command, built once for every server at one commit: a build takes 20 to 30 minutes, which a measure
+  # job's time limit does not hold beside its measurement.
+  command:
+    name: Build the census command
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    outputs:
+      sha: ${{ steps.census.outputs.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Take the census command
+        id: census
+        uses: ./.github/actions/census
+        with:
+          token: ${{ secrets.RULE_WORKS_READING_TOKEN }}
+          image: ${{ env.SWIFT_IMAGE }}
+
   measure:
     name: Measure ${{ matrix.name }}'s requests
+    needs: command
     runs-on: ubuntu-latest
     timeout-minutes: 90
     permissions:
@@ -105,6 +123,13 @@ jobs:
           persist-credentials: false
       - name: Take rule
         uses: rule-codes/.github/.github/actions/rule@main
+      # Before the measurement, while the build of the job above is surely still in the cache.
+      - name: Take the census command
+        uses: ./.github/actions/census
+        with:
+          token: ${{ secrets.RULE_WORKS_READING_TOKEN }}
+          image: ${{ env.SWIFT_IMAGE }}
+          sha: ${{ needs.command.outputs.sha }}
       # The log of this repository is public: a private server's build and tests are not printed, so a red run says
       # only that they failed. The command, run in its checkout, shows why.
       # git reads the private packages through rule codes sweep credential, which takes each organization's token from
@@ -139,11 +164,6 @@ jobs:
             "$SWIFT_IMAGE" \
             sh -c 'export PATH=/rule:$PATH; swift test -c release $FLAGS --filter "Request Growth Tests"; status=$?; chmod -R a+rwX "$1"; exit $status' sh "/$NAME"
           test -s "$NAME/requests.jsonl"
-      - name: Take the census command
-        uses: ./.github/actions/census
-        with:
-          token: ${{ secrets.RULE_WORKS_READING_TOKEN }}
-          image: ${{ env.SWIFT_IMAGE }}
       - name: Write the record
         env:
           NAME: ${{ matrix.name }}
