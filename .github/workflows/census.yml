@@ -147,8 +147,9 @@ jobs:
   # - server-static starts only when a moved repository is one of the server's pins (its Package.resolved) or is
   #   this repository, which holds server-static.yml.
   # - census-requests starts only when a moved repository is a pin of rule-codes-host, which holds the packages of
-  #   census, coordination and delivery, or of identity-server, or is this repository. It is started also while an
-  #   earlier run goes: its one-at-a-time group keeps the newest start that waits.
+  #   census, coordination and delivery, or of identity-server, or is rule-works/identity, which holds identity-server
+  #   and what it takes by path, or is this repository. It is started also while an earlier run goes: its
+  #   one-at-a-time group keeps the newest start that waits.
   # - platforms is started after every moved head and compares what its packages resolve to with its last run.
   # A test that cannot be made starts the workflow.
   sweeps:
@@ -172,8 +173,8 @@ jobs:
           GH_TOKEN: ${{ secrets.RULE_WORKS_READING_TOKEN }}
         run: |
           gh api repos/rule-works/rule-codes-host/contents/Package.resolved -H 'Accept: application/vnd.github.raw' > pins.resolved
-          gh api repos/rule-works/identity-server/contents/Package.resolved -H 'Accept: application/vnd.github.raw' > identity.resolved
-          jq -s '{pins: (map(.pins) | add)}' pins.resolved identity.resolved > requests.resolved
+          gh api repos/rule-works/identity/contents/identity-server/Package.resolved -H 'Accept: application/vnd.github.raw' > identity.resolved
+          jq -s '{pins: (map(.pins) | add + [{location: "https://github.com/rule-works/identity"}])}' pins.resolved identity.resolved > requests.resolved
       # Only Linux follows every push (decision 1982): results of the other platforms
       # were old before their sweep ended. They are measured by name for a package at work, and whole once, right
       # before a release: start sweep-macos, sweep-windows, sweep-embedded, sweep-linux-release,
