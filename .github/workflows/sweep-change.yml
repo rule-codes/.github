@@ -1,15 +1,17 @@
 name: sweep-change
 
-# What a change of one repository does to every package that depends on it (rule-codes/Issues#119): each dependent, near
-# or far, is built and tested with the repository at the commit before the change and at the commit of the change, with
-# every other package at one set of commits. The run makes two lists that differ in the changed repository alone, starts
-# the sweep of each platform for each list, and ends: green means that the sweeps started. The last sweep to end writes
-# one answer to comparisons/ on the branch sweeps (sweep-answer.yml): passed, broken by the change, red before as well,
-# or not checked with the reason. No machine waits for the sweeps: on 28 December 2026 all 22 machines this repository
-# had waited so, for sweeps that waited for a machine. A result that is kept for the same inputs is not measured again.
-# Every runner is a hosted one of GitHub's.
-# A change that stands in several repositories, such as a rename, is judged as one set: `also` names each further one,
-# the lists then differ in all of them, and each has its answer, with the dependents of the set and `together`.
+# What the changes that wait for it do to every package that depends on them (rule-codes/Issues#119, #392): each
+# dependent, near or far, is built and tested once with all those changes in, every other package at one set of commits.
+# The run makes two lists that differ in the changed repositories alone, before the changes and after them, starts the
+# sweep of each platform for the list after, and ends: green means that the sweeps started. The sweep that ends last
+# judges (sweep-answer.yml): what passes passed for every change; what fails is measured without the changes, and then
+# with part of them, until the one that breaks it is found. The answers go to comparisons/ on the branch sweeps, one for
+# each changed repository: passed, broken by the change, red before as well, or not checked with the reason. No machine
+# waits for the sweeps: on 28 December 2026 all 22 machines this repository had waited so, for sweeps that waited for a
+# machine. A result that is kept for the same inputs is not measured again. Every runner is a hosted one of GitHub's.
+# A change that stands in several repositories, such as a rename, is never split: `also` names each further repository
+# of the first change, and `others` each further change. rule.codes starts one run for all the changes that wait, as
+# soon as no such run and no sweep of a list goes; what arrives meanwhile goes into the next.
 # Only public repositories are read, so a private dependent is neither measured nor named: whoever knows the private
 # ones judges each that the answer does not list by another measurement, or counts it as not checked.
 # Until the release it measures Linux alone, as a push does: the other platforms are measured whole right before it
@@ -21,7 +23,7 @@ on:
   workflow_dispatch:
     inputs:
       repository:
-        description: The changed repository, as its name or owner/name.
+        description: The first changed repository, as its name or owner/name.
         type: string
         required: true
       before:
@@ -33,7 +35,11 @@ on:
         type: string
         required: true
       also:
-        description: 'Further repositories of the same change, each as "owner/name before after", separated by ";".'
+        description: 'Further repositories of that same change, each as "owner/name before after", separated by ";".'
+        type: string
+        default: ""
+      others:
+        description: 'Further changes measured together with this one, separated by ";", each as its repositories "owner/name before after", separated by ",".'
         type: string
         default: ""
       platforms:
@@ -81,8 +87,9 @@ jobs:
           REPOSITORY: ${{ inputs.repository }}
           AFTER: ${{ inputs.after }}
           ALSO: ${{ inputs.also }}
+          OTHERS: ${{ inputs.others }}
         run: |
-          held=(--while "$REPOSITORY $AFTER"); IFS=';' read -ra changes <<< "$ALSO"
+          held=(--while "$REPOSITORY $AFTER"); IFS=';,' read -ra changes <<< "$ALSO;$OTHERS"
           for change in "${changes[@]}"; do
             read -r name _ after _ <<< "$change" || true
             [ -z "$name" ] || held+=(--while "$name $after")
@@ -99,9 +106,12 @@ jobs:
           BEFORE: ${{ inputs.before }}
           AFTER: ${{ inputs.after }}
           ALSO: ${{ inputs.also }}
+          OTHERS: ${{ inputs.others }}
         run: |
           also=(); IFS=';' read -ra changes <<< "$ALSO"
           for change in "${changes[@]}"; do [ -z "${change// /}" ] || also+=(--also "$change"); done
+          IFS=';' read -ra changes <<< "$OTHERS"
+          for change in "${changes[@]}"; do [ -z "${change// /}" ] || also+=(--other "$change"); done
           tool/rule codes sweep within --image "$SWIFT_IMAGE" -- \
             tool/rule codes sweep change "$REPOSITORY" --before "$BEFORE" --after "$AFTER" "${also[@]}" --work work --fleet fleet --sweeps work/sweeps | tee change.txt
           tail -3 change.txt >> "$GITHUB_OUTPUT"
@@ -111,7 +121,8 @@ jobs:
           tool/rule codes sweep keep --directory work/sweeps --branch sweeps --message "A change of ${{ steps.change.outputs.dependents }} dependents"
           --body "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
       # Each sweep is a run of its own: two in one run would write the same artifacts. A run of a list has a group of
-      # its own, so it waits behind no sweep of the fleet and replaces none that waits.
+      # its own, so it waits behind no sweep of the fleet and replaces none that waits. The list before is measured only
+      # where something fails (sweep-answer.yml).
       - name: Start the sweeps
         if: steps.change.outputs.before != ''
         env:
@@ -119,8 +130,6 @@ jobs:
           PLATFORMS: ${{ inputs.platforms }}
         run: |
           for platform in $PLATFORMS; do
-            for list in "${{ steps.change.outputs.before }}" "${{ steps.change.outputs.after }}"; do
-              gh workflow run "sweep-$platform.yml" --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f list="$list" \
-                -f change="${{ steps.change.outputs.before }} ${{ steps.change.outputs.after }} $PLATFORMS"
-            done
+            gh workflow run "sweep-$platform.yml" --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f list="${{ steps.change.outputs.after }}" \
+              -f change="${{ steps.change.outputs.before }} ${{ steps.change.outputs.after }} $PLATFORMS"
           done

@@ -1,9 +1,11 @@
 name: sweep-answer
 
-# Judges a change of one repository from the sweeps of its two lists (sweep-change.yml), once all of them have ended:
-# the last of them to end calls this. While one still goes it writes nothing, since an answer written then calls every
-# dependent not checked, and the host asks for no other (rule-codes/Issues#119, job 11183). Started by hand it judges a
-# change again from the results that are kept.
+# Judges the changes that were measured together (sweep-change.yml) once every sweep of their lists has ended: the last of
+# them to end calls this. While one still goes it writes nothing, since an answer written then calls every dependent not
+# checked, and the host asks for no other (rule-codes/Issues#119, job 11183). Where a dependent fails, it writes what is
+# known, starts the sweep of the further list that `rule codes sweep compare` asks for, and that sweep calls this again,
+# until each failure is laid to one change, or to none because it failed before (rule-codes/Issues#392). Started by hand
+# it judges again from the results that are kept, and starts a further list's sweep again when none of it goes.
 
 run-name: sweep-answer of ${{ inputs.change }}
 
@@ -35,7 +37,13 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: write
-      actions: read
+      # It starts the sweep of a further list.
+      actions: write
+    # Two sweeps that end at once judge one after the other, so that the second sees what the first started.
+    concurrency:
+      group: sweep-answer-${{ inputs.change }}
+      cancel-in-progress: false
+      queue: max
     steps:
       # A sweep that has come to its own judging has ended: of two that end at once, at least one sees the other so.
       - name: See whether every sweep of the change has ended
@@ -86,9 +94,30 @@ jobs:
           tool/rule codes sweep compare "$BEFORE" "$AFTER" --sweeps work/sweeps "${platforms[@]}" > compare.txt || status=$?
           cat compare.txt; { echo '```'; cat compare.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           [ "$status" -le 1 ] || exit "$status"
+          grep -E '^(next|lacking)=' compare.txt >> "$GITHUB_OUTPUT" || true
       # What the answer says is the host's to judge: a dependent that fails makes no sweep red.
       - name: Push the answer
         if: steps.ended.outputs.before != ''
         run: >-
           tool/rule codes sweep keep --directory work/sweeps --branch sweeps --message "The answer on a change's dependents"
           --body "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+      # A sweep that ended without a record of the list would be started for ever, so a sweep's own judging starts a list
+      # once; by hand it is started again.
+      - name: Start the sweep of the further list
+        if: steps.compare.outputs.next != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHANGE: ${{ inputs.change }}
+          NEXT: ${{ steps.compare.outputs.next }}
+          LACKING: ${{ steps.compare.outputs.lacking }}
+          AGAIN: ${{ github.workflow == 'sweep-answer' }}
+        run: |
+          for platform in $LACKING; do
+            started="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/sweep-$platform.yml/runs?per_page=100" \
+              --jq "[.workflow_runs[] | select((.display_title | contains(\"$NEXT\")) and (\"$AGAIN\" != \"true\" or .status != \"completed\"))] | length")"
+            if [ "$started" -gt 0 ]; then
+              echo "The sweep of $NEXT on $platform was started before." | tee -a "$GITHUB_STEP_SUMMARY"
+            else
+              gh workflow run "sweep-$platform.yml" --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f list="$NEXT" -f change="$CHANGE"
+            fi
+          done

@@ -100,7 +100,7 @@ jobs:
     if: ${{ !cancelled() && inputs.change != '' }}
     permissions:
       contents: write
-      actions: read
+      actions: write
     uses: ./.github/workflows/sweep-answer.yml
     with:
       change: ${{ inputs.change }}
