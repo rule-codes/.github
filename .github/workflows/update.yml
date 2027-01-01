@@ -128,7 +128,8 @@ jobs:
         id: patch
         shell: bash
         run: |
-          git add -A -- Sources Tests
+          # Package.swift too: generate changes its targets when the split into modules changes.
+          git add -A -- Package.swift Sources Tests
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "The vendor's files and the generated code are as before." | tee -a "$GITHUB_STEP_SUMMARY"
