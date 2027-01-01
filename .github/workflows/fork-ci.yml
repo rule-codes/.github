@@ -19,7 +19,7 @@ name: Fork CI (reusable)
 #                             are off by default it is compared with every trait on and with the default ones alone.
 #
 #   rule codes fork input     where the fork holds Tests/Same Input: the same 10,000 inputs, made from a seed, given to the
-#                             fork and to the original, and every difference explained by a cause that the README
+#                             fork and to the original, and every difference explained by a cause that census
 #                             lists. `rule codes fork input --help` says how a fork gets such a test. A fork without the
 #                             folder skips it.
 #
@@ -30,9 +30,8 @@ name: Fork CI (reusable)
 # original either is the fork's, and the summary shows the difference. `rule codes fork oracle --help` has the whole of it.
 #
 # The accepted differences are those that census's inventory states of the fork, each with its kind
-# (https://rule.codes/repositories/placement.json, a public file that needs no sign-in); while it states none, those of the
-# fork's README, whose list is otherwise made from the inventory. A command that cannot read the inventory stops
-# unmeasured and says so. A gap that is not listed, and a listed one that
+# (https://rule.codes/repositories/placement.json, a public file that needs no sign-in). `rule codes readme` writes the
+# README's list from it, and nothing reads that list. A command that cannot read the inventory stops unmeasured and says so. A gap that is not listed, and a listed one that
 # is gone, each make the run red, as does an item whose kind or platform the command does not know, and each is named as an error of the run and in its summary. Census's inventory names
 # the original and the version it matches; a fork that it states for Apple's platforms alone runs on macOS only.
 #
@@ -177,11 +176,11 @@ jobs:
             if [ -n "$load" ]; then printf '\nFail beside the other tests in the original too, and pass alone:\n\n'; sed 's/^/- /' <<< "$load"; fi
             if [ -n "$once" ]; then printf '\nFailed beside the other tests once and never again, and were not seen to fail in the original:\n\n'; sed 's/^/- /' <<< "$once"; fi
             if [ -n "$files" ]; then printf '\nTest files that are not the original'"'"'s:\n\n'; sed -n '1,2000s/^/    /p' <<< "$files"; fi
-            jq -rs 'map(select(.kind != "unchecked") | "- \(.kind) `\(.symbol)`\(if .listed == true then " (listed in the README)" else "" end): \(.message)")
+            jq -rs 'map("- \(.kind) `\(.symbol)`\(if .listed == true then " (listed)" else "" end): \(.message)")
               | if length > 0 then "\nGaps:\n\n" + join("\n") else empty end' "$found/gaps.jsonl"
           } >> "$GITHUB_STEP_SUMMARY"
           if [ "$status" = 0 ]; then
-            # Of a green run every failed test fails in the original too, or is listed in the README. A skipped test did not pass.
+            # Of a green run every failed test fails in the original too, or is listed as an accepted difference. A skipped test did not pass.
             sed -nE "s/.* ([0-9]+) upstream tests and [0-9]+ of the fork's own run, ([0-9]+) failed, .*/\1 \2/p" <<< "$line" | {
               read -r tests failed
               skipped="$(sed -nE 's/.*, ([0-9]+) skipped, .*/\1/p' <<< "$tally")"
@@ -190,7 +189,7 @@ jobs:
             }
             exit 0
           fi
-          jq -r 'select(.kind != "unchecked" and .listed != true)
+          jq -r 'select(.listed != true)
             | "::error title=the original'"'"'s tests on \(env.PLATFORM)::\(.kind) \(.symbol): \(.message)" | gsub("%"; "%25") | gsub("\r?\n"; " ")' "$found/gaps.jsonl"
           if [ ! -s "$found/gaps.jsonl" ]; then echo "::error title=the original's tests on $PLATFORM::$(tail -1 "$found/log.txt")"; fi
           exit "$status"
@@ -207,12 +206,12 @@ jobs:
             echo
             if [ "$status" = 2 ]; then echo "No result: $(tail -1 "$found/log.txt")"; fi
             sed -n 's/^rule codes fork surface: rule-forks.*/&\n/p' "$found/log.txt"
-            jq -rs 'map(select(.kind != "unchecked" and .listed != true) | "- \(.kind) `\(if (.module // "") == "" then "" else .module + "." end)\(.symbol)`: \(.message)")
-              | if length > 0 then "\nDifferences that the README does not list, and items without one:\n\n" + join("\n") else empty end' "$found/gaps.jsonl"
+            jq -rs 'map(select(.listed != true) | "- \(.kind) `\(if (.module // "") == "" then "" else .module + "." end)\(.symbol)`: \(.message)")
+              | if length > 0 then "\nDifferences that census does not list, and items without one:\n\n" + join("\n") else empty end' "$found/gaps.jsonl"
           } >> "$GITHUB_STEP_SUMMARY"
           if [ "$status" = 0 ]; then exit 0; fi
           # What only the fork has (added) makes no run red.
-          jq -r 'select(.kind != "unchecked" and .kind != "added" and .listed != true)
+          jq -r 'select(.kind != "added" and .listed != true)
             | "::error title=the public API on \(env.PLATFORM)::\(.kind) \(if (.module // "") == "" then "" else .module + "." end)\(.symbol): \(.message)" | gsub("%"; "%25") | gsub("\r?\n"; " ")' "$found/gaps.jsonl"
           if [ ! -s "$found/gaps.jsonl" ]; then echo "::error title=the public API on $PLATFORM::$(tail -1 "$found/log.txt")"; fi
           exit "$status"
@@ -229,7 +228,7 @@ jobs:
             echo "### The same input to both, on $PLATFORM: $([ "$status" = 0 ] && echo green || echo red)"
             echo
             echo "${line:-No result: $(tail -1 "$found/log.txt")}"
-            jq -rs 'map("- `\(.symbol)`\(if .listed == true then " (listed in the README)" else "" end): \(.message)")
+            jq -rs 'map("- `\(.symbol)`\(if .listed == true then " (listed)" else "" end): \(.message)")
               | if length > 0 then "\nDifferences:\n\n" + join("\n") else empty end' "$found/gaps.jsonl"
           } >> "$GITHUB_STEP_SUMMARY"
           if [ "$status" = 0 ]; then echo "::notice title=the same input on $PLATFORM::$line"; exit 0; fi
