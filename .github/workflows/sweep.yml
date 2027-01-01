@@ -9,7 +9,7 @@ name: sweep
 # The jobs: `heads` reads every head once; `tool` also names the image and compiler; `plan` leaves out what a stored result answers and plans the parts; `tool` builds rule; `part` builds and tests one
 # part at exactly those heads; `lint` lints one shard; `checks` runs the allocation count and the repository rules
 # of one shard, and reads which public names no dependent uses (`unused`) and posts them to rule.codes; `parts` keeps what the shards counted of an allocation count their time stopped, for the next sweep; `reports` reads the interface, coverage, laws and conformances of one shard, checks each README against that interface, and checks that a package whose tests name a clause covers its document (rule-codes/Issues#303), counts the tests of the packages in scope of rule-codes/Issues#270, and posts them to rule.codes; `readmes` commits each README that the generator writes differently now to its repository's main;
-# `settings` reads the description and ci.yml of each repository; `hidden` counts the hidden dependencies of one shard on Linux, and its hops on the same build; `record` writes the record to the branch `sweeps` and posts it to rule.codes. `control` comes before every job that measures: a package that must fail is measured first, and `alarm` opens or closes the issue of a check that did not measure. A check that builds nothing (validate, lint, interface, coverage, conformances, readme, standard, hops, hidden) is judged the same way, the lint in `lint-control` after its tools; one that does not fail as it must leaves its results out of the run. What census decides from stored facts (settings, conformances, lint, growth, replay, package cycle, unlinked parts, body copy) census judges itself (`census controls`), and the run only raises or closes the alarm. The callers (sweep-linux.yml, sweep-macos.yml) hold the triggers and the one-at-a-time group.
+# `settings` reads the description and ci.yml of each repository; `hidden` counts the hidden dependencies of one shard on Linux, and on the same build its hops and the secrets check; `record` writes the record to the branch `sweeps` and posts it to rule.codes. `control` comes before every job that measures: a package that must fail is measured first, and `alarm` opens or closes the issue of a check that did not measure. A check that builds nothing (validate, lint, interface, coverage, conformances, readme, standard, hops, hidden) is judged the same way, the lint in `lint-control` after its tools; one that does not fail as it must leaves its results out of the run. What census decides from stored facts (settings, conformances, lint, growth, replay, package cycle, unlinked parts, body copy) census judges itself (`census controls`), and the run only raises or closes the alarm. The callers (sweep-linux.yml, sweep-macos.yml) hold the triggers and the one-at-a-time group.
 # Each step is one command of `rule codes sweep` (fetch, graph, choose, plan, part, lint, checks, reports) or of census (settings among them).
 #
 # With `list`, the digest of a list of commits (rule-codes/Issues#309), the run measures that list and not main: `rule codes
@@ -1354,7 +1354,7 @@ jobs:
         run: chmod +x tool/rule
       # Each repository built in release with its default traits, so an integration behind a trait that is off by
       # default is not counted: only the load-bearing code is.
-      - name: Count the hidden dependencies, and the hops on the same build
+      - name: Count the hidden dependencies, and on the same build the hops and the secrets
         run: tool/rule codes sweep checks "${{ matrix.shard }}" --hidden --work work --rule "$PWD/tool/rule" --deadline 18000 --image "${{ needs.heads.outputs.image }}"
       - name: Leave out the counts that did not fail as they must
         if: always()
@@ -1364,6 +1364,8 @@ jobs:
           for check in hidden hops; do
             case "$UNMEASURED" in *" $check "*) rm -f work/"$check"-*.jsonl work/keyed-"$check"--*.jsonl ;; esac
           done
+          # The secrets check reads the same build as the hidden count and has no control of its own.
+          case "$UNMEASURED" in *" hidden "*) rm -f work/secrets-*.jsonl work/keyed-secrets--*.jsonl ;; esac
       # Named checks-hidden-*, so the record takes it with the checks.
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -1372,6 +1374,7 @@ jobs:
           path: |
             work/hidden-*.jsonl
             work/hops-*.jsonl
+            work/secrets-*.jsonl
             work/keyed-*.jsonl
           if-no-files-found: ignore
       - if: always()
