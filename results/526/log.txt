@@ -1,0 +1,14 @@
+rule-forks/swift-nio-ssl 0c0ed22
+Working copy of https://github.com/apple/swift-certificates.git resolved at 1.23.1
+Working copy of https://github.com/apple/swift-asn1.git resolved at 1.8.1
+Working copy of https://github.com/apple/swift-collections.git resolved at 1.7.8
+Working copy of https://github.com/apple/swift-atomics.git resolved at 1.3.1
+Working copy of https://github.com/apple/swift-system.git resolved at 1.9.1
+Working copy of https://github.com/apple/swift-nio.git resolved at 2.106.1
+Working copy of https://github.com/apple/swift-crypto.git resolved at 5.4.0
+rule codes fork surface: rule-forks/swift-nio-ssl: the dump cannot read a C++ target of this package, so the modules of its library products are compared from a build (NIOSSL); its other targets, which no library product names, are not compared
+rule codes fork surface: rule-forks/swift-nio-ssl@0c0ed2288831 against https://github.com/apple/swift-nio-ssl 2.39.1: 401 upstream symbols, 0 missing, 0 different, 0 relationships missing, 0 added, 0 SPI
+rule codes fork surface: rule-forks/swift-nio-ssl: 0 gaps not listed in the README, 0 listed without a gap, 0 not read, 0 README differences not checked
+rule codes fork surface: the gaps are in /Users/runner/work/_temp/w/out/surface.jsonl
+rule codes fork surface exit 0
+lint --fix on rule-forks/swift-nio-ssl: exit 2, 1 files changed in a copy
