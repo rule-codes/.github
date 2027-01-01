@@ -1,0 +1,95 @@
+name: sweep-fetch
+
+# Each package of rule-codes at its newest head as a new user takes it: a new project with the lines of the package's own
+# README, in the form its release gets, takes it by version from copies on the machine that runs it, imports each product
+# the README names and builds on Linux. No tag and no repository is made on GitHub. Packages of the other organizations
+# are not measured. sweep-daily.yml says what the sweep does; its record is that of the platform fetch.
+
+# The title tells a sweep of the fleet from a run of named repositories, which holds up no sweep of the fleet
+# (`rule codes sweep start` and `going` read it: rule-codes/Issues#290).
+run-name: sweep-fetch${{ inputs.list != '' && format(' of the list {0}', inputs.list) || inputs.only != '' && ' of named repositories' || '' }}
+
+on:
+  # No push and no hour starts this sweep: census's run starts only the Linux sweep (census.yml, decision 1982). It is
+  # started for named repositories, for a list of commits (sweep-change.yml), or, right before a release, for the
+  # whole fleet. No schedule is set: GitHub starts a scheduled run here hours late.
+  workflow_dispatch:
+    inputs:
+      census:
+        description: Build only the repositories that moved since the last sweep and those that depend on them; the run ends at once when an earlier sweep of the fleet still goes.
+        type: boolean
+        default: false
+      only:
+        description: Test only these repositories (separated by spaces); empty is the whole fleet.
+        type: string
+        default: ""
+      list:
+        description: The digest of a list of commits (lists/ on the branch sweeps, written by `rule codes sweep list`); its packages are measured at its commits, and main is not read.
+        type: string
+        default: ""
+      change:
+        description: 'With list, set by sweep-change: "<digest before> <digest after> <platforms>". When this sweep and the others of the change have ended, the change is judged.'
+        type: string
+        default: ""
+      again:
+        description: With only, post the results to census as checks run again; without it they are a probe, which census does not take.
+        type: boolean
+        default: false
+      full:
+        description: Measure everything and reuse no stored result.
+        type: boolean
+        default: false
+      force:
+        description: Sweep even when no head moved since the last sweep.
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: read
+  # The sweep it calls asks GitHub for the run's identity token, which rule.codes checks.
+  id-token: write
+
+jobs:
+  start:
+    # A start with `census` goes on only when no earlier run of this sweep is still going.
+    # Any other start goes on without waiting for a runner to say so.
+    if: github.event.inputs.census == 'true'
+    uses: ./.github/workflows/sweep-start.yml
+  sweep:
+    needs: start
+    if: "!cancelled() && (needs.start.result == 'skipped' || needs.start.outputs.start == 'true')"
+    # One sweep at a time; a sweep started by hand while one goes waits here.
+    concurrency:
+      # A run of named repositories, or of a list, has a group of its own: it waits behind no whole sweep and replaces none that waits.
+      group: ${{ (inputs.only != '' || inputs.list != '') && format('sweep-fetch-{0}', github.run_id) || 'sweep-fetch' }}
+      cancel-in-progress: false
+    # The called workflow's alarm job alone takes issues: write; its other jobs are held to less.
+    permissions:
+      contents: write
+      actions: read
+      id-token: write
+      issues: write
+    uses: ./.github/workflows/sweep-daily.yml
+    secrets: inherit
+    with:
+      platform: fetch
+      budget: 30000
+      most: 40
+      only: ${{ inputs.only || '' }}
+      list: ${{ inputs.list || '' }}
+      again: ${{ inputs.again || false }}
+      # Only what changed runs; a run with `full` measures everything.
+      reuse: true
+      full: ${{ inputs.full || false }}
+      force: ${{ inputs.force || false }}
+  # The end of the last sweep of a change starts its judging, so no machine waits for the sweeps (sweep-answer.yml).
+  answer:
+    needs: sweep
+    if: ${{ !cancelled() && inputs.change != '' }}
+    permissions:
+      contents: write
+      actions: read
+    uses: ./.github/workflows/sweep-answer.yml
+    with:
+      change: ${{ inputs.change }}

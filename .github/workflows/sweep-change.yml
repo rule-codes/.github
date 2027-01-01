@@ -71,7 +71,7 @@ jobs:
         run: |
           [ -n "${PLATFORMS// /}" ] || { echo "::error::no platform is named"; exit 1; }
           for platform in $PLATFORMS; do
-            case "$platform" in linux | linux-default | linux-release | macos | windows | embedded) ;; *) echo "::error::no sweep measures $platform"; exit 1 ;; esac
+            case "$platform" in linux | linux-default | fetch | linux-release | macos | windows | embedded) ;; *) echo "::error::no sweep measures $platform"; exit 1 ;; esac
           done
       # Where main has moved on since the change, the other packages are read as they stood while the change was the head:
       # an old commit does not fit packages that changed after it.

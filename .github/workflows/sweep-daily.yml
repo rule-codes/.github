@@ -1,6 +1,6 @@
 name: sweep-daily
 
-# The sweep of one platform the composed sweep (sweep.yml) does not cover: windows, linux-default or embedded;
+# The sweep of one platform the composed sweep (sweep.yml) does not cover: windows, linux-default, fetch or embedded;
 # or, only when asked (sweep-devices.yml), some of Apple's device platforms: ios, tvos, watchos and visionos. Every public
 # repository of rule-codes, rule-forks, rule-interfaces and rule-works at the head of its main, read once at the start, each package built on its own from
 # nothing, in groups. A composed build on these platforms is not proven, so each package resolves its own graph;
@@ -9,7 +9,8 @@ name: sweep-daily
 # Windows: every package, every trait on, build and tests, on hosted windows-latest. linux-default: every package,
 # build and tests on Linux with no trait flag, so each package has its own default traits and each dependency only
 # the traits the manifests ask for: a trait a package uses and does not name is red here (rule-codes/.github#219),
-# not first in a consumer's build. Embedded: the atoms,
+# not first in a consumer's build. fetch: each package of rule-codes on Linux as a new user takes it, by version and with
+# the lines of its README, from a new project; its own tests are not part of it. Embedded: the atoms,
 # built twice: first for Embedded WebAssembly with the released toolchain that `rule codes shader` names, as a web
 # client is built (rule installs it, so no version stands here; a red of this build names it), then in Embedded Swift
 # on a main nightly, in EMBEDDED_IMAGE. The device platforms: the named packages, each
@@ -19,13 +20,13 @@ name: sweep-daily
 #
 # The jobs: `heads` reads every head and plans the groups (`rule codes sweep groups`); `windows`, `linux`, `embedded` or `devices` (`rule codes sweep package`) builds one group; `record`
 # writes the record to the branch `sweeps` (`census record`) and posts it to rule.codes
-# (`census post`). The callers (sweep-windows.yml, sweep-linux-default.yml, sweep-embedded.yml) hold the triggers and the one-at-a-time group.
+# (`census post`). The callers (sweep-windows.yml, sweep-linux-default.yml, sweep-fetch.yml, sweep-embedded.yml) hold the triggers and the one-at-a-time group.
 
 on:
   workflow_call:
     inputs:
       platform:
-        description: windows, linux-default or embedded; with devices, some of ios, tvos, watchos and visionos, joined by commas.
+        description: windows, linux-default, fetch or embedded; with devices, some of ios, tvos, watchos and visionos, joined by commas.
         type: string
         required: true
       devices:
@@ -84,7 +85,7 @@ env:
   # The site of the instance that runs census: census reads its hook and its inventory there.
   CENSUS_SITE: https://rule.codes
   XCODE_VERSION: "27.3"
-  # The image linux-default builds in: the one the composed Linux sweep (sweep.yml) builds in.
+  # The image linux-default and fetch build in: the one the composed Linux sweep (sweep.yml) builds in.
   SWIFT_IMAGE: "mirror.gcr.io/library/swift:6.4"
   # A Swift main nightly (nightly-main-noble of 3 December 2026). The older pin, the old Embedded job's, asserts in
   # IRGen on a generic ~Copyable deinit in an enum payload (rule-codes/toolchain-issues), which main has fixed.
@@ -359,10 +360,10 @@ jobs:
         run: >-
           tool/rule codes sweep package windows fixture --work "$FIXTURE" --scratch C:/b --flag=--build-system --flag=native
           --deadline 3600 --started "$STARTED" --image "${ImageOS:-windows} ${ImageVersion:-}"
-      - name: Measure it with default traits on Linux
-        if: inputs.platform == 'linux-default'
+      - name: Measure it with default traits, or as a new user takes it, on Linux
+        if: inputs.platform == 'linux-default' || inputs.platform == 'fetch'
         run: >-
-          tool/rule codes sweep package linux-default fixture --work "$FIXTURE" --deadline 3600 --started "$STARTED"
+          tool/rule codes sweep package "${{ inputs.platform }}" fixture --work "$FIXTURE" --deadline 3600 --started "$STARTED"
           --container "$SWIFT_IMAGE" --seccomp .github/docker/seccomp.json
       - name: Measure it in Embedded Swift
         if: inputs.platform == 'embedded'
@@ -468,7 +469,7 @@ jobs:
   linux:
     name: Group
     needs: [heads, plan, take, control]
-    if: ${{ !cancelled() && needs.plan.result == 'success' && (needs.control.result == 'success' || needs.take.outputs.shared == 'true') && needs.plan.outputs.parts != '[]' && inputs.platform == 'linux-default' }}
+    if: ${{ !cancelled() && needs.plan.result == 'success' && (needs.control.result == 'success' || needs.take.outputs.shared == 'true') && needs.plan.outputs.parts != '[]' && (inputs.platform == 'linux-default' || inputs.platform == 'fetch') }}
     strategy:
       fail-fast: false
       max-parallel: 4
@@ -493,7 +494,7 @@ jobs:
       # In the Swift image, with the seccomp profile of the Linux sweep (sweep.yml); rule names the image by its digest.
       - name: Build and test
         run: >-
-          tool/rule codes sweep package linux-default "${{ matrix.part }}" --work work --deadline 4200 --started "$STARTED"
+          tool/rule codes sweep package "${{ inputs.platform }}" "${{ matrix.part }}" --work work --deadline 4200 --started "$STARTED"
           --container "$SWIFT_IMAGE" --seccomp .github/docker/seccomp.json
       - name: Failing tests
         if: always()
@@ -641,7 +642,7 @@ jobs:
       id-token: write
     env:
       PLATFORMS: ${{ inputs.platform }}
-      PARTIAL: ${{ needs.plan.outputs.parts != '[]' && ((inputs.platform == 'windows' && needs.windows.result != 'success') || (inputs.platform == 'linux-default' && needs.linux.result != 'success') || (inputs.platform == 'embedded' && needs.embedded.result != 'success') || (inputs.devices && needs.devices.result != 'success')) }}
+      PARTIAL: ${{ needs.plan.outputs.parts != '[]' && ((inputs.platform == 'windows' && needs.windows.result != 'success') || ((inputs.platform == 'linux-default' || inputs.platform == 'fetch') && needs.linux.result != 'success') || (inputs.platform == 'embedded' && needs.embedded.result != 'success') || (inputs.devices && needs.devices.result != 'success')) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Take rule

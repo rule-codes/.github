@@ -176,8 +176,8 @@ jobs:
           jq -s '{pins: (map(.pins) | add)}' pins.resolved identity.resolved > requests.resolved
       # Only Linux follows every push (decision 1982): results of the other platforms
       # were old before their sweep ended. They are measured by name for a package at work, and whole once, right
-      # before a release: start sweep-macos, sweep-windows, sweep-embedded, sweep-linux-release and
-      # sweep-linux-default by hand. platforms runs when its packages or what they depend on moved, and then starts
+      # before a release: start sweep-macos, sweep-windows, sweep-embedded, sweep-linux-release,
+      # sweep-linux-default and sweep-fetch by hand. platforms runs when its packages or what they depend on moved, and then starts
       # the Embedded sweep for those packages alone (rule-codes/.github#276).
       - name: Start each sweep
         env:
@@ -206,10 +206,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           LINUX_RELEASE: ${{ steps.again.outputs.linux-release }}
           LINUX_DEFAULT: ${{ steps.again.outputs.linux-default }}
+          FETCH: ${{ steps.again.outputs.fetch }}
           WINDOWS: ${{ steps.again.outputs.windows }}
           EMBEDDED: ${{ steps.again.outputs.embedded }}
         run: |
-          for pair in "linux-release=$LINUX_RELEASE" "linux-default=$LINUX_DEFAULT" "windows=$WINDOWS" "embedded=$EMBEDDED"; do
+          for pair in "linux-release=$LINUX_RELEASE" "linux-default=$LINUX_DEFAULT" "fetch=$FETCH" "windows=$WINDOWS" "embedded=$EMBEDDED"; do
             if [ -n "${pair#*=}" ]; then
               gh workflow run again.yml --repo "${{ github.repository }}" --ref "${{ github.ref_name }}" -f platform="${pair%%=*}"
             fi

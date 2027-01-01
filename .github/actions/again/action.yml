@@ -23,6 +23,9 @@ outputs:
   linux-default:
     description: The repositories for linux-default, separated by spaces.
     value: ${{ steps.again.outputs.linux-default }}
+  fetch:
+    description: The repositories for fetch, separated by spaces.
+    value: ${{ steps.again.outputs.fetch }}
   windows:
     description: The repositories for windows, separated by spaces.
     value: ${{ steps.again.outputs.windows }}
