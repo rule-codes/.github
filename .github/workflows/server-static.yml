@@ -13,6 +13,11 @@ name: server-static
 # Some repositories of the server's graph are private: the server, rule-works/rule.codes, rule-works/coordination,
 # rule-works/identity and, once it is made so, rule-works/census. A token of GitHub reads one organization, so two
 # secrets read them: RULE_WORKS_READING_TOKEN and RULE_CODES_READING_TOKEN, each with read access to the contents of its organization's repositories.
+#
+# The same push shows what Embedded Swift refuses in a web client, which no build for the server's own platform does:
+# each product's <name>-web package is built for Embedded WebAssembly with the SDK its release builds with, at the
+# newest heads, in the folder of its product's repository. A web client takes libraries the server takes, so the same
+# moved heads start both; a run with `at` builds the server alone.
 
 on:
   workflow_dispatch:
@@ -48,6 +53,9 @@ env:
   SDK_BUNDLE: https://download.swift.org/swift-6.4.4-release/static-sdk/swift-6.4.4-RELEASE/swift-6.4.4-RELEASE_static-linux-0.1.0.artifactbundle.tar.gz
   SDK_CHECKSUM: 3360d7f1266fa76c74dd5ab91faab000486d536b3fcebea7166e36580c398e2c
   TRIPLE: x86_64-swift-linux-musl
+  WASM_SDK: swift-6.4.4-RELEASE_wasm-embedded
+  WASM_BUNDLE: https://download.swift.org/swift-6.4.4-release/wasm-sdk/swift-6.4.4-RELEASE/swift-6.4.4-RELEASE_wasm.artifactbundle.tar.gz
+  WASM_CHECKSUM: 01e9c7af493f398d545050d5279901fff0fd9f3d0bd2fb345fd5ea862063a734
 
 jobs:
   build:
@@ -90,3 +98,37 @@ jobs:
         with:
           path: keep
           key: server-static-${{ env.SDK }}-${{ steps.day.outputs.day }}
+
+  web:
+    name: Build · ${{ matrix.product }}
+    if: inputs.at == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - { repository: rule-works/census, product: census-web }
+          - { repository: rule-works/coordination, product: coordination-web }
+          - { repository: rule-works/guestbook, product: guestbook-web }
+          - { repository: rule-works/identity, product: identity-web }
+          - { repository: rule-works/rule.codes, product: rule-codes-web }
+    steps:
+      - name: Take rule
+        uses: rule-codes/.github/.github/actions/rule@main
+      # SwiftPM's default build system runs out of this machine's memory on a graph of hundreds of packages
+      # (rule-codes/toolchain-issues#160).
+      - name: Build at the newest heads
+        env:
+          MACOS_READ_RULE_CODES: ${{ secrets.RULE_CODES_READING_TOKEN }}
+          MACOS_READ_RULE_WORKS: ${{ secrets.RULE_WORKS_READING_TOKEN }}
+          REPOSITORY: ${{ matrix.repository }}
+          CLIENT: ${{ matrix.product }}
+        run: >-
+          tool/rule codes sweep within --image "$SWIFT_IMAGE" --environment MACOS_READ_RULE_CODES --environment MACOS_READ_RULE_WORKS --
+          tool/rule codes sweep server --repository "$REPOSITORY" --folder "$CLIENT" --product "$CLIENT" --sdk "$WASM_SDK"
+          --bundle "$WASM_BUNDLE" --checksum "$WASM_CHECKSUM" --triple "$WASM_SDK" --build-system native
+      - name: Show which packages fail and the heads built
+        if: always() && hashFiles('work/summary.md') != ''
+        run: cat work/summary.md >> "$GITHUB_STEP_SUMMARY"
