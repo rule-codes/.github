@@ -147,8 +147,9 @@ jobs:
   # - server-static starts only when a moved repository is one of the server's pins (its Package.resolved) or is
   #   this repository, which holds server-static.yml.
   # - census-requests starts only when a moved repository is a pin of rule-codes-host, which holds the packages of
-  #   census, coordination and delivery, or of identity-server, or is this repository. It is started also while an
-  #   earlier run goes: its one-at-a-time group keeps the newest start that waits.
+  #   census, coordination and delivery, or of identity-server, or is rule-works/identity, which holds identity-server
+  #   and what it takes by path, or is this repository. It is started also while an earlier run goes: its
+  #   one-at-a-time group keeps the newest start that waits.
   # - platforms is started after every moved head and compares what its packages resolve to with its last run.
   # A test that cannot be made starts the workflow.
   sweeps:
@@ -172,8 +173,8 @@ jobs:
           GH_TOKEN: ${{ secrets.RULE_WORKS_READING_TOKEN }}
         run: |
           gh api repos/rule-works/rule-codes-host/contents/Package.resolved -H 'Accept: application/vnd.github.raw' > pins.resolved
-          gh api repos/rule-works/identity-server/contents/Package.resolved -H 'Accept: application/vnd.github.raw' > identity.resolved
-          jq -s '{pins: (map(.pins) | add)}' pins.resolved identity.resolved > requests.resolved
+          gh api repos/rule-works/identity/contents/identity-server/Package.resolved -H 'Accept: application/vnd.github.raw' > identity.resolved
+          jq -s '{pins: (map(.pins) | add + [{location: "https://github.com/rule-works/identity"}])}' pins.resolved identity.resolved > requests.resolved
       # Only Linux follows every push (decision 1982): results of the other platforms
       # were old before their sweep ended. They are measured by name for a package at work, and whole once, right
       # before a release: start sweep-macos, sweep-windows, sweep-embedded, sweep-linux-release,
@@ -226,14 +227,25 @@ jobs:
     permissions:
       actions: write
       contents: read
+    outputs:
+      list: ${{ steps.named.outputs.list }}
     steps:
-      - name: Start it when a list is named and today has no run
+      - name: Read which list is named
+        id: named
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           lists="$(gh api "repos/$GITHUB_REPOSITORY/git/trees/sweeps:lists" --jq '.tree[].path')" || { echo "the branch sweeps has no list"; exit 0; }
           grep -qx named <<< "$lists" || { echo "no list is named"; exit 0; }
           list="$(gh api "repos/$GITHUB_REPOSITORY/contents/lists/named?ref=sweeps" -H "Accept: application/vnd.github.raw" | tr -d '[:space:]')"
+          [[ "$list" =~ ^[0-9a-f]{64}$ ]] || { echo "::error::lists/named holds no digest of a list"; exit 1; }
+          echo "list=$list" >> "$GITHUB_OUTPUT"
+      - name: Start it when today has no run
+        if: steps.named.outputs.list != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          list: ${{ steps.named.outputs.list }}
+        run: |
           runs="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/sweep-outside.yml/runs?event=workflow_dispatch&created=$(date -u +%F)&per_page=100" \
             --jq "[.workflow_runs[] | select(.display_title | contains(\"$list\"))] | length")"
           if [ "$runs" = 0 ]; then
@@ -241,6 +253,38 @@ jobs:
           else
             echo "today's comparison was started"
           fi
+
+  # census counts a sweep of a list only when it holds that list, so the named list is sent on every run, drawn by the
+  # author and at the time of the commit that named it. A list census holds already changes nothing.
+  list:
+    name: Send the named list
+    needs: outside
+    # Also when the comparison could not be started.
+    if: ${{ !cancelled() && needs.outside.outputs.list != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      # census post asks GitHub for the run's identity token, which rule.codes checks.
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Take the census command
+        uses: ./.github/actions/census
+        with:
+          token: ${{ secrets.RULE_WORKS_READING_TOKEN }}
+          image: ${{ env.SWIFT_IMAGE }}
+      - name: Send it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LIST: ${{ needs.outside.outputs.list }}
+        run: |
+          mkdir -p work/lists
+          gh api "repos/$GITHUB_REPOSITORY/contents/lists/$LIST.json?ref=sweeps" -H "Accept: application/vnd.github.raw" > "work/lists/$LIST.json"
+          named="$(gh api "repos/$GITHUB_REPOSITORY/commits?sha=sweeps&path=lists/named&per_page=1" --jq '.[0].commit.author')"
+          author="$(jq -er .name <<< "$named")"
+          date="$(jq -er .date <<< "$named")"
+          out/census post --kind list --census "$CENSUS" --by "$author" --started "$date" "work/lists/$LIST.json"
 
   # Only after a moved head, or a run that asks for every repository or one fork.
   place:

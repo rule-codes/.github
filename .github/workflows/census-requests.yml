@@ -91,11 +91,11 @@ jobs:
           # PostgreSQL 16 database, read from /proc on 23 December 2026: delivery@d27f734 30200 kB after 100 requests
           # (28332 kB before them).
           - { name: delivery, package: delivery-server, growth: DELIVERY_GROWTH, instance: 536870912, held: 30924800 }
-          # identity.rule.codes answers from identity-server on one Clever Cloud nano, 512 MB, as it was set up. `held`
-          # is a glibc release build over a new PostgreSQL 16 database, read from /proc on 27 December 2026:
-          # identity-server@72dde7f 80584 kB after 250 requests (64844 kB before them). The suite imports the server
-          # with @testable.
-          - { name: identity-server, package: ., growth: IDENTITY_GROWTH, instance: 536870912, held: 82518016, private: true, flags: -Xswiftc -enable-testing }
+          # identity.rule.codes answers from identity-server, a package in rule-works/identity, on one Clever Cloud nano,
+          # 512 MB, as it was set up. `held` is a glibc release build over a new PostgreSQL 16 database, read from /proc
+          # on 27 December 2026: 80584 kB after 250 requests (64844 kB before them), at commit 72dde7f of the archived
+          # repository identity-server. The suite imports the server with @testable.
+          - { name: identity, package: identity-server, growth: IDENTITY_GROWTH, instance: 536870912, held: 82518016, private: true, flags: -Xswiftc -enable-testing }
     services:
       postgres:
         # Google's mirror of Docker Hub: ECR refused pulls on 23 December 2026 ("Data limit exceeded").
