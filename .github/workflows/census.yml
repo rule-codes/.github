@@ -227,14 +227,25 @@ jobs:
     permissions:
       actions: write
       contents: read
+    outputs:
+      list: ${{ steps.named.outputs.list }}
     steps:
-      - name: Start it when a list is named and today has no run
+      - name: Read which list is named
+        id: named
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           lists="$(gh api "repos/$GITHUB_REPOSITORY/git/trees/sweeps:lists" --jq '.tree[].path')" || { echo "the branch sweeps has no list"; exit 0; }
           grep -qx named <<< "$lists" || { echo "no list is named"; exit 0; }
           list="$(gh api "repos/$GITHUB_REPOSITORY/contents/lists/named?ref=sweeps" -H "Accept: application/vnd.github.raw" | tr -d '[:space:]')"
+          [[ "$list" =~ ^[0-9a-f]{64}$ ]] || { echo "::error::lists/named holds no digest of a list"; exit 1; }
+          echo "list=$list" >> "$GITHUB_OUTPUT"
+      - name: Start it when today has no run
+        if: steps.named.outputs.list != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          list: ${{ steps.named.outputs.list }}
+        run: |
           runs="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/sweep-outside.yml/runs?event=workflow_dispatch&created=$(date -u +%F)&per_page=100" \
             --jq "[.workflow_runs[] | select(.display_title | contains(\"$list\"))] | length")"
           if [ "$runs" = 0 ]; then
@@ -242,6 +253,38 @@ jobs:
           else
             echo "today's comparison was started"
           fi
+
+  # census counts a sweep of a list only when it holds that list, so the named list is sent on every run, drawn by the
+  # author and at the time of the commit that named it. A list census holds already changes nothing.
+  list:
+    name: Send the named list
+    needs: outside
+    # Also when the comparison could not be started.
+    if: ${{ !cancelled() && needs.outside.outputs.list != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      # census post asks GitHub for the run's identity token, which rule.codes checks.
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Take the census command
+        uses: ./.github/actions/census
+        with:
+          token: ${{ secrets.RULE_WORKS_READING_TOKEN }}
+          image: ${{ env.SWIFT_IMAGE }}
+      - name: Send it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LIST: ${{ needs.outside.outputs.list }}
+        run: |
+          mkdir -p work/lists
+          gh api "repos/$GITHUB_REPOSITORY/contents/lists/$LIST.json?ref=sweeps" -H "Accept: application/vnd.github.raw" > "work/lists/$LIST.json"
+          named="$(gh api "repos/$GITHUB_REPOSITORY/commits?sha=sweeps&path=lists/named&per_page=1" --jq '.[0].commit.author')"
+          author="$(jq -er .name <<< "$named")"
+          date="$(jq -er .date <<< "$named")"
+          out/census post --kind list --census "$CENSUS" --by "$author" --started "$date" "work/lists/$LIST.json"
 
   # Only after a moved head, or a run that asks for every repository or one fork.
   place:
