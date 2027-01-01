@@ -1,0 +1,93 @@
+===== SUMMARY (pkg rule-codes/apple-darwin@job-12770 --repeat 100, exit 1) =====
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.003) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.004) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.005) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.006) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.007) seconds
+repeat: 100 of 100 runs failed
+repeat: failed in 100 of 100 runs: "a set quality of service is the calling thread's"
+repeat: run 10 of 100, exit 1
+repeat: run 100 of 100, exit 1
+repeat: run 11 of 100, exit 1
+repeat: run 12 of 100, exit 1
+repeat: run 13 of 100, exit 1
+repeat: run 14 of 100, exit 1
+repeat: run 15 of 100, exit 1
+repeat: run 16 of 100, exit 1
+repeat: run 17 of 100, exit 1
+repeat: run 18 of 100, exit 1
+repeat: run 19 of 100, exit 1
+repeat: run 2 of 100, exit 1
+repeat: run 20 of 100, exit 1
+repeat: run 21 of 100, exit 1
+repeat: run 22 of 100, exit 1
+repeat: run 23 of 100, exit 1
+repeat: run 24 of 100, exit 1
+repeat: run 25 of 100, exit 1
+repeat: run 26 of 100, exit 1
+repeat: run 27 of 100, exit 1
+repeat: run 28 of 100, exit 1
+----- failed expectations -----
+✘ Test "a set quality of service is the calling thread's" recorded an issue at Apple.Darwin.Kernel.Thread.Current Tests.swift:19:17: Expectation failed: qos_class_self() == QOS_CLASS_UTILITY
+↳ qos_class_self() == QOS_CLASS_UTILITY → false
+↳   qos_class_self() → qos_class_t(rawValue: 21)
+↳     rawValue → 21
+↳   QOS_CLASS_UTILITY → qos_class_t(rawValue: 17)
+✘ Test "a set quality of service is the calling thread's" recorded an issue at Apple.Darwin.Kernel.Thread.Current Tests.swift:19:17: Expectation failed: qos_class_self() == QOS_CLASS_UTILITY
+↳ qos_class_self() == QOS_CLASS_UTILITY → false
+↳   qos_class_self() → qos_class_t(rawValue: 21)
+↳     rawValue → 21
+↳   QOS_CLASS_UTILITY → qos_class_t(rawValue: 17)
+✘ Test "a set quality of service is the calling thread's" recorded an issue at Apple.Darwin.Kernel.Thread.Current Tests.swift:19:17: Expectation failed: qos_class_self() == QOS_CLASS_UTILITY
+↳ qos_class_self() == QOS_CLASS_UTILITY → false
+↳   qos_class_self() → qos_class_t(rawValue: 21)
+↳     rawValue → 21
+↳   QOS_CLASS_UTILITY → qos_class_t(rawValue: 17)
+✘ Test "a set quality of service is the calling thread's" recorded an issue at Apple.Darwin.Kernel.Thread.Current Tests.swift:19:17: Expectation failed: qos_class_self() == QOS_CLASS_UTILITY
+↳ qos_class_self() == QOS_CLASS_UTILITY → false
+↳   qos_class_self() → qos_class_t(rawValue: 21)
+↳     rawValue → 21
+↳   QOS_CLASS_UTILITY → qos_class_t(rawValue: 17)
+✘ Test "a set quality of service is the calling thread's" recorded an issue at Apple.Darwin.Kernel.Thread.Current Tests.swift:19:17: Expectation failed: qos_class_self() == QOS_CLASS_UTILITY
+↳ qos_class_self() == QOS_CLASS_UTILITY → false
+↳   qos_class_self() → qos_class_t(rawValue: 21)
+↳     rawValue → 21
+↳   QOS_CLASS_UTILITY → qos_class_t(rawValue: 17)
+✘ Test "a set quality of service is the calling thread's" recorded an issue at Apple.Darwin.Kernel.Thread.Current Tests.swift:19:17: Expectation failed: qos_class_self() == QOS_CLASS_UTILITY
+↳ qos_class_self() == QOS_CLASS_UTILITY → false
+↳   qos_class_self() → qos_class_t(rawValue: 21)
+↳     rawValue → 21
+↳   QOS_CLASS_UTILITY → qos_class_t(rawValue: 17)
+✘ Test "a set quality of service is the calling thread's" recorded an issue at Apple.Darwin.Kernel.Thread.Current Tests.swift:19:17: Expectation failed: qos_class_self() == QOS_CLASS_UTILITY
+↳ qos_class_self() == QOS_CLASS_UTILITY → false
+↳   qos_class_self() → qos_class_t(rawValue: 21)
+↳     rawValue → 21
+↳   QOS_CLASS_UTILITY → qos_class_t(rawValue: 17)
+✘ Test "a set quality of service is the calling thread's" recorded an issue at Apple.Darwin.Kernel.Thread.Current Tests.swift:19:17: Expectation failed: qos_class_self() == QOS_CLASS_UTILITY
+↳ qos_class_self() == QOS_CLASS_UTILITY → false
+↳   qos_class_self() → qos_class_t(rawValue: 21)
+↳     rawValue → 21
+↳   QOS_CLASS_UTILITY → qos_class_t(rawValue: 17)
+✘ Test "a set quality of service is the calling thread's" recorded an issue at Apple.Darwin.Kernel.Thread.Current Tests.swift:19:17: Expectation failed: qos_class_self() == QOS_CLASS_UTILITY
+↳ qos_class_self() == QOS_CLASS_UTILITY → false
+↳   qos_class_self() → qos_class_t(rawValue: 21)
+↳     rawValue → 21
+↳   QOS_CLASS_UTILITY → qos_class_t(rawValue: 17)
+✘ Test "a set quality of service is the calling thread's" recorded an issue at Apple.Darwin.Kernel.Thread.Current Tests.swift:19:17: Expectation failed: qos_class_self() == QOS_CLASS_UTILITY
+↳ qos_class_self() == QOS_CLASS_UTILITY → false
+↳   qos_class_self() → qos_class_t(rawValue: 21)
+↳     rawValue → 21
+↳   QOS_CLASS_UTILITY → qos_class_t(rawValue: 17)
+✘ Test "a set quality of service is the calling thread's" recorded an issue at Apple.Darwin.Kernel.Thread.Current Tests.swift:19:17: Expectation failed: qos_class_self() == QOS_CLASS_UTILITY
+↳ qos_class_self() == QOS_CLASS_UTILITY → false
+↳   qos_class_self() → qos_class_t(rawValue: 21)
+↳     rawValue → 21
+↳   QOS_CLASS_UTILITY → qos_class_t(rawValue: 17)
+✘ Test "a set quality of service is the calling thread's" recorded an issue at Apple.Darwin.Kernel.Thread.Current Tests.swift:19:17: Expectation failed: qos_class_self() == QOS_CLASS_UTILITY
+↳ qos_class_self() == QOS_CLASS_UTILITY → false
+↳   qos_class_self() → qos_class_t(rawValue: 21)
+↳     rawValue → 21
+↳   QOS_CLASS_UTILITY → qos_class_t(rawValue: 17)
+----- error lines -----
