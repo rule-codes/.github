@@ -7,14 +7,16 @@ name: census requests
 # rule-works/census, census-server/README.md, says how.
 #
 # A release build takes about 15 minutes and a measurement 2 to 10, on free runners of a public repository. census's
-# run starts it after it read a moved head, and it goes on once a day: GitHub's schedule never started a run in this
-# repository. It also runs when started by hand and when this file changes.
+# run starts it when it read a moved head of a repository that a measured server depends on (census.yml), not on a
+# clock: GitHub starts a scheduled run here hours late. One run at a time; of the starts that come while one goes, the
+# newest waits and the others are dropped, so they become one run. It also runs when started by hand and when this file
+# changes.
 
 on:
   workflow_dispatch:
     inputs:
       census:
-        description: Started by census's run, which read a moved head; it goes on at most once a day.
+        description: Started by census's run, which read a moved head of a repository that a measured server depends on.
         type: boolean
         default: false
   push:
@@ -45,43 +47,8 @@ env:
   AT_ONCE: "10"
 
 jobs:
-  start:
-    # A start by census's run goes on only when no earlier run of this workflow is still going.
-    uses: ./.github/workflows/sweep-start.yml
-  due:
-    name: Once a day
-    needs: start
-    if: needs.start.outputs.start == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    outputs:
-      due: ${{ steps.due.outputs.due }}
-    steps:
-      # The mark is an artifact each measurement leaves at its start, so a red one is not repeated on every start.
-      - name: Compare the last measurement's start with now
-        id: due
-        env:
-          GH_TOKEN: ${{ github.token }}
-          CENSUS_STARTED: ${{ inputs.census || false }}
-        run: |
-          last=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=requests-started&per_page=1" --jq '.artifacts[0].created_at // "1970-01-01T00:00:00Z"')
-          due=true
-          if [ "$CENSUS_STARTED" = true ] && [ $(($(date +%s) - $(date -d "$last" +%s))) -lt 72000 ]; then due=false; fi
-          echo "last measurement: $last, due: $due"
-          echo "due=$due" >> "$GITHUB_OUTPUT"
-          date -u > started
-      - name: Mark the start
-        if: steps.due.outputs.due == 'true'
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
-        with:
-          name: requests-started
-          path: started
-          retention-days: 3
-
   measure:
     name: Measure ${{ matrix.name }}'s requests
-    needs: due
-    if: needs.due.outputs.due == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     permissions:

@@ -1,6 +1,6 @@
 # The checks to run again (rule-codes/Issues#288): those census shows red at an older commit than the head it holds,
-# of public repositories pushed in the last `hours`. `census again` (rule-works/census) chooses them. The answer is
-# read anew each time, so a start that another one replaced loses nothing: the next one finds the same checks.
+# of every public repository, however long ago it was pushed. `census again` (rule-works/census) chooses them. The
+# answer is read anew each time, so a start that another one replaced loses nothing: the next one finds the same checks.
 name: again
 description: For each platform's sweep, the repositories whose red checks are to be run again.
 inputs:
@@ -16,9 +16,6 @@ inputs:
   census-token:
     description: A token that reads the contents of rule-works/census; the secret RULE_WORKS_READING_TOKEN.
     required: true
-  hours:
-    description: The checks of a repository pushed within this many hours are run again.
-    default: "6"
 outputs:
   linux-release:
     description: The repositories for linux-release, separated by spaces.
@@ -40,22 +37,20 @@ runs:
         image: ${{ inputs.image }}
         sha: ${{ inputs.sha }}
         token: ${{ inputs.census-token }}
-    - name: Read what rule.codes holds and which repositories were pushed
+    - name: Read what rule.codes holds and which repositories are public
       shell: bash -euo pipefail {0}
       env:
         GH_TOKEN: ${{ inputs.token }}
-        HOURS: ${{ inputs.hours }}
       run: |
         curl -fsS --create-dirs --retry 5 --retry-all-errors -m 120 -o again/held.json https://rule.codes/hooks/census
         curl -fsS --retry 5 --retry-all-errors -m 300 -o again/checks.json https://rule.codes/repositories/checks.json
-        since=$(date -u -d "$HOURS hours ago" +%Y-%m-%dT%H:%M:%SZ)
-        : > again/pushed.txt
+        : > again/public.txt
         for owner in $(jq -r '.owners[]' again/held.json); do
           gh api --paginate "orgs/$owner/repos?type=public&per_page=100" \
-            --jq ".[] | select(.pushed_at > \"$since\") | .full_name" >> again/pushed.txt
+            --jq '.[] | select(.archived | not) | .full_name' >> again/public.txt
         done
-        echo "$(wc -l < again/pushed.txt) repositories pushed since $since"
+        echo "$(wc -l < again/public.txt) public repositories"
     - id: again
       name: Choose the checks to run again
       shell: bash -euo pipefail {0}
-      run: out/census again --checks again/checks.json --held again/held.json --pushed again/pushed.txt --output "$GITHUB_OUTPUT"
+      run: out/census again --checks again/checks.json --held again/held.json --pushed again/public.txt --output "$GITHUB_OUTPUT"

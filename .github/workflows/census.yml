@@ -8,7 +8,7 @@ name: census
 # timer. One run at a time for each kind of start: a start that waits is as good as any later start of its kind, because each
 # run reads whatever differs when it runs; a full reading and a partial one may run at the same time. A run in which nothing differs takes seconds. A run that read at least one head that moved starts the
 # sweeps (sweep-*.yml) at its end; a run that read nothing starts none, and after them
-# again.yml for each platform with a red check of a repository pushed lately.
+# again.yml for each platform with a check that is red at an older commit.
 
 on:
   workflow_dispatch:
@@ -146,6 +146,10 @@ jobs:
   # - A sweep whose earlier run still goes is not started: its first job (sweep-start.yml) would end it at once.
   # - server-static starts only when a moved repository is one of the server's pins (its Package.resolved) or is
   #   this repository, which holds server-static.yml.
+  # - census-requests starts only when a moved repository is a pin of rule-codes-host, which holds the packages of
+  #   census, coordination and delivery, or of identity-server, or is this repository. It is started also while an
+  #   earlier run goes: its one-at-a-time group keeps the newest start that waits.
+  # - platforms is started after every moved head and compares what its packages resolve to with its last run.
   # A test that cannot be made starts the workflow.
   sweeps:
     name: Start the sweeps
@@ -166,23 +170,29 @@ jobs:
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.RULE_WORKS_READING_TOKEN }}
-        run: >-
+        run: |
           gh api repos/rule-works/rule-codes-host/contents/Package.resolved -H 'Accept: application/vnd.github.raw' > pins.resolved
+          gh api repos/rule-works/identity-server/contents/Package.resolved -H 'Accept: application/vnd.github.raw' > identity.resolved
+          jq -s '{pins: (map(.pins) | add)}' pins.resolved identity.resolved > requests.resolved
       # Only Linux follows every push (decision 1982): results of the other platforms
       # were old before their sweep ended. They are measured by name for a package at work, and whole once, right
       # before a release: start sweep-macos, sweep-windows, sweep-embedded, sweep-linux-release and
-      # sweep-linux-default by hand. platforms runs once a week, and starts the Embedded sweep for its own packages
-      # alone (rule-codes/.github#276).
+      # sweep-linux-default by hand. platforms runs when its packages or what they depend on moved, and then starts
+      # the Embedded sweep for those packages alone (rule-codes/.github#276).
       - name: Start each sweep
         env:
           GH_TOKEN: ${{ github.token }}
           MOVED: ${{ needs.read.outputs.names }}
-        run: >-
-          tool/rule codes sweep start --repository "${{ github.repository }}" --ref "${{ github.ref_name }}"
-          --workflows "sweep-linux census-requests platforms"
-          --moved "${MOVED:-[]}" --pins pins.resolved --server server-static
-      # A check that a push leaves unmeasured until the next whole sweep, red at an older commit, is run again for the
-      # pushed repositories alone (rule-codes/Issues#288).
+        run: |
+          start() {
+            tool/rule codes sweep start --repository "${{ github.repository }}" --ref "${{ github.ref_name }}" \
+              --moved "${MOVED:-[]}" "$@"
+          }
+          start --workflows "sweep-linux" --pins pins.resolved --server server-static
+          start --pins requests.resolved --server census-requests
+          gh workflow run platforms.yml --repo "${{ github.repository }}" --ref "${{ github.ref_name }}" -f census=true
+      # A check that a push leaves unmeasured until the next whole sweep, red at an older commit, is run again for its
+      # repository alone (rule-codes/Issues#288).
       - name: Choose the checks to run again
         id: again
         uses: ./.github/actions/again

@@ -110,14 +110,6 @@ on:
         description: Sweep even when no head moved since the last sweep.
         type: boolean
         default: false
-      every:
-        description: When started after a push, sweep only if the last sweep started at least this many hours ago; 0 is always.
-        type: number
-        default: 0
-      window:
-        description: When started after a push, sweep only from this hour (UTC) to three hours later; -1 is any hour.
-        type: number
-        default: -1
       night:
         description: The hour (UTC) from which the night's whole sweep is owed; the first sweep after a push from then tests the whole fleet. -1 is none.
         type: number
@@ -215,7 +207,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: >-
           tool/rule codes sweep skip --work work --platform "${{ inputs.platform }}" --kind "${{ inputs.os }}"
-          --night=${{ inputs.night }} --window=${{ inputs.window }} --every=${{ inputs.every }} --only "${{ inputs.only }}"
+          --night=${{ inputs.night }} --only "${{ inputs.only }}"
           ${{ inputs.lint && '--lint' || '' }} ${{ inputs.relint && '--relint' || '' }} ${{ (inputs.force || inputs.at != '' || inputs.list != '') && '--force' || '' }} ${{ github.event.inputs.census == 'true' && '--census' || '' }}
       # The checks and the hidden-dependency count run in this image by its digest, which each of their lines keeps in
       # its measurement (rule-codes/Issues#119). When the registry does not answer, the tag stands in.

@@ -10,7 +10,7 @@ run-name: sweep-linux-release${{ inputs.list != '' && format(' of the list {0}',
 on:
   # No push and no hour starts this sweep: census's run starts only the Linux sweep (census.yml, decision 1982). It is
   # started for named repositories, for a list of commits (sweep-change.yml), or, right before a release, for the
-  # whole fleet. GitHub's schedule starts no run in this repository.
+  # whole fleet. No schedule is set: GitHub starts a scheduled run here hours late.
   workflow_dispatch:
     inputs:
       census:

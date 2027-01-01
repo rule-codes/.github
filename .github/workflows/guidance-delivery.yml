@@ -6,7 +6,8 @@ name: guidance-delivery
 #   https://github.com/rule-codes/.github/releases/download/guidance-delivery/guidance-delivery-linux-x86_64.xz
 #   https://github.com/rule-codes/.github/releases/download/guidance-delivery/guidance-delivery-macos-arm64.gz
 # Beside each stands guidance-delivery-<platform>.commit, the commit of rule-works/rule.codes it was built from. It is
-# built each day at the newest heads, and by hand after a push that a session needs at once.
+# built at the newest heads when it is started (workflow_dispatch): rule.codes is to start it after a push to it. Until
+# that is live it is also built each day; GitHub starts that scheduled run hours late.
 #
 # RULE_WORKS_READING_TOKEN reads the leaf; every package the leaf takes is public. The native build system is named
 # because the default one linked Apple's Foundation into a program that does not import it.

@@ -6,9 +6,10 @@ name: platforms
 # traits, so what it takes is built with it. Embedded Swift is the Embedded sweep's measure: this run starts that sweep
 # for the six, which posts its results to rule.codes.
 #
-# Once a week, not on each push: runners are scarce. census's run starts it after it read a moved head, and it goes on
-# when the last one started six days ago or more: GitHub's schedule never started a run in this repository. It also
-# runs when started by hand and when this file changes.
+# census's run starts it after it read a moved head, and it builds only when one of the six, or a package one of them
+# resolves, moved since its last run: runners are scarce. One run at a time; a running one ends, and of the starts that
+# come meanwhile the newest waits. No clock starts it: GitHub starts a scheduled run here hours late. It also runs when
+# started by hand and when this file changes.
 #
 # A platform that fails opens the issue "The <platform> build is red" here, and the next green run closes it. A
 # platform that could not be measured opens "The <platform> check of the sweep does not measure".
@@ -17,7 +18,7 @@ on:
   workflow_dispatch:
     inputs:
       census:
-        description: Started by census's run, which read a moved head; it goes on at most once a week.
+        description: Started by census's run, which read a moved head; it builds only when the stack's packages moved.
         type: boolean
         default: false
   push:
@@ -46,32 +47,53 @@ env:
   RELEASE: https://download.swift.org/swift-6.4.4-release
 
 jobs:
-  start:
-    # A start by census's run goes on only when no earlier run of this workflow is still going.
-    uses: ./.github/workflows/sweep-start.yml
-
   due:
-    name: Once a week
-    needs: start
-    if: needs.start.outputs.start == 'true'
+    name: What moved
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 30
     outputs:
       due: ${{ steps.due.outputs.due }}
     steps:
-      # The mark is an artifact each run leaves at its start, so a red one is not repeated on every start.
-      - name: Compare the last run's start with now
+      # The mark is an artifact each run leaves at its start, so a red one is not repeated while nothing moved. It holds
+      # the head of each of the six and every package one of them resolves, with its commit. What cannot be resolved
+      # is built: the build says why.
+      - name: Compare what the stack resolves to with the last run's
         id: due
         env:
           GH_TOKEN: ${{ github.token }}
           CENSUS_STARTED: ${{ inputs.census || false }}
         run: |
-          last=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=platforms-started&per_page=1" --jq '.artifacts[0].created_at // "1970-01-01T00:00:00Z"')
+          for attempt in 1 2 3 4 5 6; do
+            docker pull "$SWIFT_IMAGE" && break
+            sleep $((attempt * 30))
+          done
+          mkdir -p resolved
+          code=0
+          docker run --rm -v "$PWD/resolved:/out" -e STACK "$SWIFT_IMAGE" bash -euo pipefail -c '
+            IFS=";" read -ra stack <<< "$STACK"
+            for entry in "${stack[@]}"; do
+              name="${entry%%:*}"
+              git clone -q --depth 1 "https://github.com/rule-codes/$name" "/tmp/$name"
+              echo "$name $(git -C "/tmp/$name" rev-parse HEAD)" >> /out/heads
+              swift package --package-path "/tmp/$name" resolve > /dev/null
+              if [ -e "/tmp/$name/Package.resolved" ]; then cp "/tmp/$name/Package.resolved" "/out/$name.resolved"; fi
+            done' || code=$?
+          if [ "$code" = 0 ]; then
+            shopt -s nullglob
+            { cat resolved/heads; for file in resolved/*.resolved; do jq -r '.pins[] | "\(.location) \(.state.revision)"' "$file"; done; } | sort -u > started
+          else
+            echo "unresolved in run $GITHUB_RUN_ID" > started
+          fi
           due=true
-          if [ "$CENSUS_STARTED" = true ] && [ $(($(date +%s) - $(date -d "$last" +%s))) -lt 518400 ]; then due=false; fi
-          echo "last run: $last, due: $due"
+          if [ "$CENSUS_STARTED" = true ]; then
+            last=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=platforms-started&per_page=1" --jq '.artifacts[] | select(.expired | not) | .id')
+            if [ -n "$last" ]; then
+              gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$last/zip" > last.zip
+              if unzip -p last.zip started | cmp -s - started; then due=false; fi
+            fi
+          fi
+          echo "$(wc -l < started) lines, due: $due"
           echo "due=$due" >> "$GITHUB_OUTPUT"
-          date -u > started
       - name: Mark the start
         if: steps.due.outputs.due == 'true'
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1

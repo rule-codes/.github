@@ -1,7 +1,7 @@
 name: again
 
-# The red checks of repositories pushed lately, run again on one platform (rule-codes/Issues#288: a repair is measured
-# within 2 hours of its push). census.yml starts it after a push for each platform that has such a check. Only free
+# The checks red at an older commit than the repository's head, run again on one platform (rule-codes/Issues#288).
+# census.yml starts it after a push for each platform that has such a check. Only free
 # runners: Linux and Windows, never macOS. Linux itself and the lint are measured after every push by sweep-linux.
 #
 # It is not a sweep of its own name, so that a sweep's start never waits for it (sweep-start.yml). One run at a time
