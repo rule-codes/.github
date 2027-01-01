@@ -1,0 +1,399 @@
+◇ Test "a map without a region is unmapped in every call" started.
+◇ Test "a map whose length no buffer can have hands out no bytes" started.
+◇ Test "an extent holds the bytes before the start, the length and whole pages" started.
+◇ Test "subscript at last valid index" started.
+◇ Test "offset at allocation granularity boundary" started.
+◇ Test "a range of a file with a length no mapping can have is refused" started.
+◇ Test "a coordinated mapping locks the file for other processes until it is unmapped" started.
+◇ Test "a map without a region has no bytes" started.
+◇ Test "a file that is only read takes no exclusive lock and stays unmapped" started.
+◇ Test "zero-length bytes range behavior" started.
+◇ Test "unmap consumes mapping" started.
+◇ Test "static factory anonymous() works" started.
+◇ Test "anonymous mapping uses unchecked safety" started.
+◇ Test "copy-on-write does not modify original" started.
+◇ Test "static factory open() works" started.
+◇ Test "withUnsafeMutableBytes provides write access" started.
+◇ Test "withUnsafeBytes provides read access" started.
+◇ Test "Sequential write throughput" started.
+◇ Test "sync async flag" started.
+◇ Test "protect changes access" started.
+◇ Test "anonymous mapping default access is read/write" started.
+◇ Test "protect restores write access" started.
+◇ Test "anonymous mapping creates valid region" started.
+◇ Test "anonymous mapping read-only" started.
+◇ Test "remap to new range" started.
+◇ Test "bytes range with offset and length" started.
+◇ Test "sync on anonymous mapping" started.
+◇ Test "debug description" started.
+◇ Test "Map/unmap cycle" started.
+◇ Test "file-backed mapping with read/write modifies file" started.
+◇ Test "file-backed mapping reads content" started.
+◇ Test "anonymous mapping read/write" started.
+◇ Test "a name with a zero byte in it names no shared memory" started.
+◇ Test "unlink non-existent fails" started.
+◇ Test "open non-existent read-only fails" started.
+◇ Test "open and unlink shared memory" started.
+◇ Test "mode is equatable" started.
+◇ Test "mode read" started.
+◇ Test "mode from array literal" started.
+◇ Test "mode create truncate" started.
+◇ Test "a mode allows only what its elements allow" started.
+◇ Test "open existing shared memory" started.
+◇ Test "exclusive create fails if exists" started.
+◇ Test "mode with create option" started.
+◇ Test "mode create exclusive" started.
+◇ Test "unlink removes shared memory" started.
+◇ Test "whole range offset is zero" started.
+◇ Test "bytes range length" started.
+◇ Test "range is equatable" started.
+◇ Test "bytes range with zero offset" started.
+◇ Test "bytes range with large offset" started.
+◇ Test "bytes range offset" started.
+◇ Test "whole range length is nil" started.
+◇ Test case passing 1 argument length → 0 to "a length no mapping can have is refused" started.
+◇ Test case passing 1 argument length → -1 to "a length no mapping can have is refused" started.
+◇ Test case passing 1 argument length → -9223372036854775808 to "a length no mapping can have is refused" started.
+◇ Test case passing 1 argument length → 9223372036854775807 to "a length no mapping can have is refused" started.
+◇ Test case passing 1 argument length → 0 to "a range of a file with a length no mapping can have is refused" started.
+◇ Test case passing 1 argument safety → .coordinated(Memory.Memory.Lock.Kind.exclusive, scope: Memory.Memory.Map.Safety.Scope.file) to "a coordinated mapping locks the file for other processes until it is unmapped" started.
+◇ Test case passing 1 argument safety → nil to "a coordinated mapping locks the file for other processes until it is unmapped" started.
+◇ Test case passing 1 argument length → -1 to "a range of a file with a length no mapping can have is refused" started.
+◇ Test case passing 1 argument length → 9223372036854775807 to "a range of a file with a length no mapping can have is refused" started.
+◇ Test "coordinated exclusive safety" started.
+◇ Test "default write safety" started.
+◇ Test "default read safety" started.
+◇ Test "coordinated with different scopes are not equal" started.
+◇ Test "scope file" started.
+◇ Test "scope is equatable" started.
+◇ Test "unchecked safety" started.
+◇ Test "safety is equatable" started.
+◇ Test "scope mapped" started.
+◇ Test "coordinated with different kinds are not equal" started.
+◇ Test "coordinated shared safety" started.
+◇ Test "read-only validates" started.
+◇ Test "empty access" started.
+◇ Test "access is equatable" started.
+◇ Test "write permission" started.
+◇ Test "read-write permission" started.
+◇ Test "read-write validates" started.
+◇ Test "each access has its own protection" started.
+◇ Test "access is hashable" started.
+◇ Test "write-only validation fails" started.
+◇ Test "sharing is equatable" started.
+◇ Test "anonymous mapping with private" started.
+◇ Test "anonymous mapping with shared" started.
+◇ Test "empty access validation succeeds" started.
+◇ Test "read permission" started.
+◇ Test "anonymous mapping default is private" started.
+◇ Test "shared mode" started.
+◇ Test "private mode" started.
+◇ Test "advise method on map" started.
+◇ Test "forget advice on mapping" started.
+◇ Test "random advice on mapping" started.
+◇ Test "prefetch advice on mapping" started.
+◇ Test "sequential advice on mapping" started.
+◇ Test "normal advice on mapping" started.
+◇ Test "a page no mapping holds cannot be locked or unlocked" started.
+◇ Test "a map without a region has no page to lock" started.
+◇ Test "lock and unlock memory map" started.
+◇ Test "lock and unlock by address" started.
+◇ Test "the null address is no mapping to lock or unlock" started.
+✔ Test "convenience init from shared error" passed after 0.006 seconds.
+✔ Test "shared error wrapper has description" passed after 0.006 seconds.
+✔ Test "size error has description" passed after 0.006 seconds.
+✔ Test "convenience init from memory lock error" passed after 0.006 seconds.
+✔ Test "unmapped error has description" passed after 0.006 seconds.
+✔ Test "access error has description" passed after 0.006 seconds.
+✔ Test "convenience init from map error" passed after 0.006 seconds.
+✔ Test "map error wrapper has description" passed after 0.006 seconds.
+✔ Test "a failed file lock and a failed stat name what failed" passed after 0.006 seconds.
+✔ Test "lock error wrapper has description" passed after 0.006 seconds.
+✔ Test "write-only access throws" passed after 0.009 seconds.
+✔ Test "a descriptor that is closed gives no lock and a lock on it ends quietly" passed after 0.011 seconds.
+✔ Test "a mapping that is only read stores nothing" passed after 0.011 seconds.
+✔ Test "a length no mapping can have is refused" with 4 test cases passed after 0.011 seconds.
+✔ Test "subscript at first index" passed after 0.011 seconds.
+✔ Test "advice reaches the kernel under its own name" passed after 0.011 seconds.
+✔ Test "non-page-aligned length is rounded up" passed after 0.011 seconds.
+✔ Test "an index past the end reads and stores nothing" passed after 0.011 seconds.
+✔ Test "a map without a region is unmapped in every call" passed after 0.012 seconds.
+✔ Test "a map whose length no buffer can have hands out no bytes" passed after 0.012 seconds.
+✔ Test "a region no mapping holds cannot be protected, synced or unmapped" passed after 0.012 seconds.
+✔ Test "subscript at last valid index" passed after 0.012 seconds.
+✔ Test "an extent holds the bytes before the start, the length and whole pages" passed after 0.016 seconds.
+✔ Test "a map without a region has no bytes" passed after 0.016 seconds.
+✔ Test "static factory anonymous() works" passed after 0.016 seconds.
+✔ Test "unmap consumes mapping" passed after 0.016 seconds.
+✔ Test "anonymous mapping uses unchecked safety" passed after 0.016 seconds.
+✔ Test "withUnsafeMutableBytes provides write access" passed after 0.017 seconds.
+✔ Test "withUnsafeBytes provides read access" passed after 0.017 seconds.
+✔ Test "protect changes access" passed after 0.017 seconds.
+✔ Test "anonymous mapping default access is read/write" passed after 0.017 seconds.
+✔ Test "protect restores write access" passed after 0.017 seconds.
+✔ Test "anonymous mapping creates valid region" passed after 0.017 seconds.
+✔ Test "anonymous mapping read-only" passed after 0.017 seconds.
+✔ Test "sync on anonymous mapping" passed after 0.018 seconds.
+✔ Test "Map/unmap cycle" passed after 0.018 seconds.
+✔ Test "debug description" passed after 0.018 seconds.
+✔ Test "a mapping the system refuses is reported" passed after 0.020 seconds.
+✔ Test "anonymous mapping read/write" passed after 0.020 seconds.
+✔ Test "a name with a zero byte in it names no shared memory" passed after 0.020 seconds.
+✔ Test "unlink non-existent fails" passed after 0.020 seconds.
+✔ Test "open and unlink shared memory" passed after 0.020 seconds.
+✔ Test "open non-existent read-only fails" passed after 0.020 seconds.
+✔ Test "mode read" passed after 0.020 seconds.
+✔ Test "mode from array literal" passed after 0.020 seconds.
+✔ Test "mode is equatable" passed after 0.020 seconds.
+✔ Test "mode create truncate" passed after 0.020 seconds.
+✔ Test "a mode allows only what its elements allow" passed after 0.020 seconds.
+✔ Test "open existing shared memory" passed after 0.020 seconds.
+✔ Test "mode with create option" passed after 0.020 seconds.
+✔ Test "exclusive create fails if exists" passed after 0.020 seconds.
+✔ Test "unlink removes shared memory" passed after 0.020 seconds.
+✔ Test "mode create exclusive" passed after 0.020 seconds.
+✔ Test "whole range offset is zero" passed after 0.020 seconds.
+✔ Test "bytes range length" passed after 0.020 seconds.
+✔ Test "range is equatable" passed after 0.020 seconds.
+✔ Test "bytes range with large offset" passed after 0.020 seconds.
+✔ Test "bytes range with zero offset" passed after 0.020 seconds.
+✔ Test "bytes range offset" passed after 0.020 seconds.
+✔ Test "whole range length is nil" passed after 0.020 seconds.
+✔ Test "Sequential write throughput" passed after 0.023 seconds.
+✔ Test "coordinated exclusive safety" passed after 0.111 seconds.
+✔ Test "default write safety" passed after 0.111 seconds.
+✔ Test "default read safety" passed after 0.111 seconds.
+✔ Test "coordinated with different scopes are not equal" passed after 0.111 seconds.
+✔ Test "scope file" passed after 0.111 seconds.
+✔ Test "scope is equatable" passed after 0.111 seconds.
+✔ Test "unchecked safety" passed after 0.111 seconds.
+✔ Test "safety is equatable" passed after 0.111 seconds.
+✔ Test "scope mapped" passed after 0.111 seconds.
+✔ Test "coordinated with different kinds are not equal" passed after 0.111 seconds.
+✔ Test "coordinated shared safety" passed after 0.111 seconds.
+✔ Test "read-only validates" passed after 0.123 seconds.
+✔ Test "empty access" passed after 0.123 seconds.
+✔ Test "access is equatable" passed after 0.123 seconds.
+✔ Test "read-write permission" passed after 0.123 seconds.
+✔ Test "write permission" passed after 0.123 seconds.
+✔ Test "read-write validates" passed after 0.123 seconds.
+✔ Test "each access has its own protection" passed after 0.123 seconds.
+✔ Test "access is hashable" passed after 0.123 seconds.
+✔ Test "write-only validation fails" passed after 0.123 seconds.
+✔ Test "sharing is equatable" passed after 0.123 seconds.
+✔ Test "anonymous mapping with private" passed after 0.123 seconds.
+✔ Test "anonymous mapping with shared" passed after 0.123 seconds.
+✔ Test "empty access validation succeeds" passed after 0.123 seconds.
+✔ Test "read permission" passed after 0.123 seconds.
+✔ Test "anonymous mapping default is private" passed after 0.123 seconds.
+✔ Test "shared mode" passed after 0.123 seconds.
+✔ Test "private mode" passed after 0.123 seconds.
+✔ Test "advise method on map" passed after 0.122 seconds.
+✔ Test "forget advice on mapping" passed after 0.122 seconds.
+✔ Test "random advice on mapping" passed after 0.122 seconds.
+✔ Test "sequential advice on mapping" passed after 0.122 seconds.
+✔ Test "prefetch advice on mapping" passed after 0.122 seconds.
+✔ Test "normal advice on mapping" passed after 0.122 seconds.
+✔ Test "a page no mapping holds cannot be locked or unlocked" passed after 0.122 seconds.
+✔ Test "a map without a region has no page to lock" passed after 0.122 seconds.
+✔ Test "lock and unlock memory map" passed after 0.122 seconds.
+✔ Test "lock and unlock by address" passed after 0.122 seconds.
+✔ Suite Unit passed after 0.130 seconds.
+✔ Test "the null address is no mapping to lock or unlock" passed after 0.122 seconds.
+✔ Suite "Edge Case" passed after 0.130 seconds.
+✔ Suite Unit passed after 0.130 seconds.
+✔ Suite Test passed after 0.131 seconds.
+✔ Suite Unit passed after 0.130 seconds.
+✔ Suite Unit passed after 0.130 seconds.
+✔ Suite Unit passed after 0.130 seconds.
+✔ Suite "Edge Case" passed after 0.132 seconds.
+✔ Suite Unit passed after 0.132 seconds.
+✔ Suite Test passed after 0.133 seconds.
+✔ Suite Unit passed after 0.132 seconds.
+✔ Suite "Edge Case" passed after 0.132 seconds.
+✔ Suite Unit passed after 0.132 seconds.
+✔ Suite Error passed after 0.133 seconds.
+✔ Suite Test passed after 0.133 seconds.
+✔ Test "non-granularity-aligned offset works" passed after 0.132 seconds.
+✔ Test "a start inside a page reads the byte at that start" passed after 0.132 seconds.
+✔ Test "empty file throws size error" passed after 0.131 seconds.
+✔ Test "writing without reading is refused for every mapping of a file" passed after 0.131 seconds.
+✔ Test "a range of a file with a length no mapping can have is refused" with 3 test cases passed after 0.131 seconds.
+✔ Test "offset at allocation granularity boundary" passed after 0.131 seconds.
+✔ Suite Test passed after 0.133 seconds.
+✔ Test "a file that is only read takes no exclusive lock and stays unmapped" passed after 0.131 seconds.
+✔ Test "zero-length bytes range behavior" passed after 0.131 seconds.
+✔ Test "copy-on-write does not modify original" passed after 0.131 seconds.
+✔ Test "remap to new range" passed after 0.131 seconds.
+✔ Test "bytes range with offset and length" passed after 0.131 seconds.
+✔ Test "file-backed mapping with read/write modifies file" passed after 0.131 seconds.
+✔ Suite Test passed after 0.133 seconds.
+✔ Test "sync async flag" passed after 0.137 seconds.
+✔ Suite Test passed after 0.139 seconds.
+✔ Suite Shared passed after 0.140 seconds.
+✔ Suite Test passed after 0.139 seconds.
+✔ Suite Test passed after 0.139 seconds.
+✔ Suite Range passed after 0.140 seconds.
+✔ Test "static factory open() works" passed after 0.138 seconds.
+✔ Test "file-backed mapping reads content" passed after 0.137 seconds.
+✔ Suite Safety passed after 0.140 seconds.
+✔ Suite Access passed after 0.140 seconds.
+✔ Suite Sharing passed after 0.140 seconds.
+✔ Suite Advice passed after 0.140 seconds.
+✔ Suite Lock passed after 0.140 seconds.
+✔ Suite Unit passed after 0.140 seconds.
+✔ Suite Page passed after 0.140 seconds.
+✔ Test "a mapping that is only read has no writable bytes to hand out" passed after 0.139 seconds.
+✔ Suite Map passed after 0.141 seconds.
+✔ Suite Memory passed after 0.141 seconds.
+✔ Test "a mapping moved to another range still locks the file" passed after 0.151 seconds.
+✔ Test "a coordinated mapping locks the file for other processes until it is unmapped" with 2 test cases passed after 0.260 seconds.
+✔ Suite "Edge Case" passed after 0.261 seconds.
+✔ Suite Test passed after 0.262 seconds.
+✔ Suite Map passed after 0.262 seconds.
+✔ Suite Memory passed after 0.263 seconds.
+✔ Test run with 118 tests in 53 suites passed after 0.264 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Memory.Allocation.collect Tests" started.
+◇ Suite "Memory.Allocation.Count Tests" started.
+◇ Suite "Memory.Allocation.Trace Tests" started.
+◇ Test "a collect leaves the memory in use as it was" started.
+◇ Test "the bytes a call takes are in the count" started.
+◇ Test "a count since an earlier one is what came between, in calls and in bytes" started.
+◇ Test "two callers of one function are told apart, in the folded form too" started.
+◇ Test "calls that find no room are counted as lost" started.
+◇ Test "a recording inside a recording has its own calls, and the outer one has them too" started.
+◇ Test "a function that allocates five times is named with its calls, their bytes, its module and offset" started.
+◇ Suite Memory started.
+◇ Test "a recording changes no count" started.
+◇ Test "calls before and after a recording are not in it" started.
+◇ Test "bytes that no count can hold end the trace" started.
+◇ Test "a frame without a name says its module and offset" started.
+◇ Test "the calls of several threads are recorded" started.
+◇ Test "calls from one place are one stack, the most calls first, then the most bytes, then the lowest address" started.
+◇ Test "the folded form adds up the calls of stacks that read alike" started.
+◇ Test "a seventeenth recording at once is refused and its body does not run" started.
+◇ Suite Test started.
+✔ Test "a count since an earlier one is what came between, in calls and in bytes" passed after 0.207 seconds.
+✔ Test "a collect leaves the memory in use as it was" passed after 0.207 seconds.
+✔ Test "calls that find no room are counted as lost" passed after 0.209 seconds.
+◇ Suite "Edge Case" started.
+◇ Suite Integration started.
+✔ Suite Integration passed after 0.001 seconds.
+◇ Suite Unit started.
+✔ Test "a function that allocates five times is named with its calls, their bytes, its module and offset" passed after 0.210 seconds.
+✔ Test "bytes that no count can hold end the trace" passed after 0.210 seconds.
+✔ Test "a frame without a name says its module and offset" passed after 0.210 seconds.
+✔ Test "calls from one place are one stack, the most calls first, then the most bytes, then the lowest address" passed after 0.210 seconds.
+✔ Test "the folded form adds up the calls of stacks that read alike" passed after 0.215 seconds.
+✔ Test "two callers of one function are told apart, in the folded form too" passed after 0.218 seconds.
+✔ Test "calls before and after a recording are not in it" passed after 0.218 seconds.
+✔ Suite "Memory.Allocation.collect Tests" passed after 0.444 seconds.
+◇ Test "histogram over a wide span keeps the requested bucket count and every value" started.
+◇ Test "histogram whose values span fewer integers than buckets clamps the bucket count" started.
+◇ Test "a delta of two unlike observations says what they do not share" started.
+◇ Test "histogram of no values or no buckets is empty" started.
+◇ Test "histogram of a single value has one bucket holding it" started.
+◇ Test "histogram of the smallest and the largest integer covers every integer" started.
+◇ Test "histogram of unsorted values puts the remainder in the last bucket" started.
+◇ Test "histogram buckets touch, are equally wide but the last, and count what lies in them" started.
+◇ Test "platform allocation observation is real and labelled" started.
+◇ Test "allocation delta preserves observation semantics" started.
+◇ Test case passing 1 argument bound → 9223372036854775807 to "histogram buckets touch, are equally wide but the last, and count what lies in them" started.
+◇ Test case passing 1 argument bound → 9223372036854775806 to "histogram buckets touch, are equally wide but the last, and count what lies in them" started.
+◇ Test case passing 1 argument bound → 1000 to "histogram buckets touch, are equally wide but the last, and count what lies in them" started.
+◇ Test case passing 1 argument bound → 7 to "histogram buckets touch, are equally wide but the last, and count what lies in them" started.
+◇ Test case passing 1 argument bound → 1 to "histogram buckets touch, are equally wide but the last, and count what lies in them" started.
+◇ Test case passing 1 argument bound → 0 to "histogram buckets touch, are equally wide but the last, and count what lies in them" started.
+✔ Test "histogram over a wide span keeps the requested bucket count and every value" passed after 0.025 seconds.
+✔ Test "histogram whose values span fewer integers than buckets clamps the bucket count" passed after 0.025 seconds.
+✔ Test "histogram of no values or no buckets is empty" passed after 0.025 seconds.
+✔ Test "histogram of a single value has one bucket holding it" passed after 0.026 seconds.
+✔ Test "histogram of the smallest and the largest integer covers every integer" passed after 0.026 seconds.
+✔ Test "histogram of unsorted values puts the remainder in the last bucket" passed after 0.026 seconds.
+✔ Test "a delta of two unlike observations says what they do not share" passed after 0.026 seconds.
+✔ Test "allocation delta preserves observation semantics" passed after 0.026 seconds.
+✔ Test "histogram buckets touch, are equally wide but the last, and count what lies in them" with 6 test cases passed after 0.026 seconds.
+✔ Test "platform allocation observation is real and labelled" passed after 0.026 seconds.
+✔ Test "the bytes a call takes are in the count" passed after 0.480 seconds.
+✔ Suite "Edge Case" passed after 0.270 seconds.
+✔ Suite Unit passed after 0.269 seconds.
+✔ Suite "Memory.Allocation.Count Tests" passed after 0.480 seconds.
+✔ Test "a recording inside a recording has its own calls, and the outer one has them too" passed after 0.479 seconds.
+✔ Suite Test passed after 0.275 seconds.
+✔ Test "a recording changes no count" passed after 0.479 seconds.
+✔ Test "a seventeenth recording at once is refused and its body does not run" passed after 0.479 seconds.
+✔ Suite Memory passed after 0.480 seconds.
+✔ Test "the calls of several threads are recorded" passed after 1.149 seconds.
+✔ Suite "Memory.Allocation.Trace Tests" passed after 1.149 seconds.
+✔ Test run with 25 tests in 8 suites passed after 1.150 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Benchmark.Probe+Allocations Tests" started.
+◇ Suite Test started.
+◇ Suite Unit started.
+◇ Test "each measurement counts the allocation calls of its batch" started.
+✔ Test "each measurement counts the allocation calls of its batch" passed after 0.179 seconds.
+✔ Suite Unit passed after 0.179 seconds.
+✔ Suite Test passed after 0.179 seconds.
+✔ Suite "Benchmark.Probe+Allocations Tests" passed after 0.180 seconds.
+✔ Test run with 1 test in 3 suites passed after 0.180 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Loader Tests" started.
+◇ Suite "Loader.Section Tests" started.
+◇ Suite Test started.
+◇ Suite Test started.
+◇ Suite Unit started.
+◇ Suite Unit started.
+◇ Test "discovery is repeatable" started.
+◇ Test "a record that names no usable type is passed over" started.
+◇ Test "a name matched by no type yields no results" started.
+◇ Test "a part of a name finds its type" started.
+◇ Test "a section without memory holds no types" started.
+◇ Test "a record names its descriptor itself or by a slot that holds the address" started.
+◇ Test "a type declared in this module is discoverable by name" started.
+◇ Test "test content sections enumerate without fault" started.
+◇ Test "every discovered section bound spans a non-empty buffer" started.
+◇ Test "type metadata sections are discoverable in the loaded image" started.
+◇ Test "enumeration is repeatable" started.
+✔ Test "a record that names no usable type is passed over" passed after 0.074 seconds.
+✔ Test "discovery is repeatable" passed after 0.074 seconds.
+✔ Test "a section without memory holds no types" passed after 0.074 seconds.
+✔ Test "a record names its descriptor itself or by a slot that holds the address" passed after 0.076 seconds.
+✔ Test "a type declared in this module is discoverable by name" passed after 0.076 seconds.
+✔ Test "test content sections enumerate without fault" passed after 0.076 seconds.
+✔ Test "every discovered section bound spans a non-empty buffer" passed after 0.076 seconds.
+✔ Test "type metadata sections are discoverable in the loaded image" passed after 0.076 seconds.
+✔ Test "enumeration is repeatable" passed after 0.076 seconds.
+✔ Suite Unit passed after 0.077 seconds.
+✔ Suite Test passed after 0.077 seconds.
+✔ Suite "Loader.Section Tests" passed after 0.077 seconds.
+✔ Test "a part of a name finds its type" passed after 0.078 seconds.
+✔ Test "a name matched by no type yields no results" passed after 0.081 seconds.
+✔ Suite Unit passed after 0.081 seconds.
+✔ Suite Test passed after 0.081 seconds.
+✔ Suite "Loader Tests" passed after 0.081 seconds.
+✔ Test run with 11 tests in 6 suites passed after 0.082 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Dependency.Generator.Date Tests" started.
+◇ Test "A chained key path reads now" started.
+◇ Test "The live value reads the system clock" started.
+◇ Test "A custom generator is called on every read" started.
+◇ Test "The test value is constant" started.
+◇ Test "A constant override is served" started.
+◇ Test "A child task sees the same constant" started.
+✔ Test "The test value is constant" passed after 0.050 seconds.
+✔ Test "A constant override is served" passed after 0.050 seconds.
+✔ Test "A chained key path reads now" passed after 0.050 seconds.
+✔ Test "A child task sees the same constant" passed after 0.051 seconds.
+✔ Test "A custom generator is called on every read" passed after 0.051 seconds.
+✔ Test "The live value reads the system clock" passed after 0.052 seconds.
+✔ Suite "Dependency.Generator.Date Tests" passed after 0.053 seconds.
+✔ Test run with 6 tests in 1 suite passed after 0.053 seconds.
