@@ -13,7 +13,9 @@ name: Vendor update (reusable)
 #   .github/workflows/update.yml  the weekly time, the permissions and the call of this file
 #
 # The run calls `generate` with no arguments: where the vendor's description is not Tests/Fixtures/openapi.json,
-# Tests/Fixtures/profile.json names its file under "description".
+# Tests/Fixtures/profile.json names its file under "description". A package that needs several runs holds a further
+# profile, Tests/Fixtures/profile-<name>.json, for each: the one call also runs every such profile that states its
+# own "description", with Tests/Fixtures/record-<name>.json.
 #
 # It stops, pushes nothing and opens an issue in the package when a recorded name would change or vanish (generate
 # refuses), when a file marked unchanged differs, or when the fetch, the build or a test fails.
