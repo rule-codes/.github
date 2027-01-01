@@ -32,10 +32,6 @@ on:
         description: The platform names Apple's device platforms, built with Xcode on hosted macOS.
         type: boolean
         default: false
-      compare:
-        description: With devices, build each group again, each platform on its own and all with Xcode's compilation cache, and keep the times as artifacts (job 7832).
-        type: boolean
-        default: false
       budget:
         description: The Swift files one group may build, each package counted with everything it depends on.
         type: number
@@ -575,12 +571,14 @@ jobs:
     if: ${{ !cancelled() && needs.plan.result == 'success' && (needs.control.result == 'success' || needs.take.outputs.shared == 'true') && needs.plan.outputs.parts != '[]' && inputs.devices }}
     strategy:
       fail-fast: false
-      # Hosted macOS runners are few (decision 1990).
+      # Hosted macOS runners are few (decision 1990). One build for the four platforms took 252 seconds for a package
+      # on average, where four builds took 521 (ten packages, run 53149198393). About 635 packages are then 44 to 88
+      # machine hours. Xcode's compilation cache saved 3 percent and is not used.
       max-parallel: 2
       matrix:
         part: ${{ fromJSON(needs.plan.outputs.parts) }}
     runs-on: xcode-27
-    timeout-minutes: ${{ inputs.compare && 350 || 80 }}
+    timeout-minutes: 80
     env:
       DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
     steps:
@@ -620,36 +618,6 @@ jobs:
         with:
           name: logs-${{ matrix.part }}
           path: work/logs/*.log
-          if-no-files-found: ignore
-          retention-days: 14
-      # What the shared build saves, and what Xcode's compilation cache saves on top of it, where a later package takes
-      # what an earlier one compiled. Neither changes a verdict.
-      - name: Compare the forms of the build
-        if: inputs.compare
-        continue-on-error: true
-        env:
-          PLATFORMS: ${{ inputs.platform }}
-          PART: ${{ matrix.part }}
-          MACHINE: Xcode ${{ env.XCODE_VERSION }}
-        run: |
-          prepare() { mkdir -p "$1"; cp work/plan.json work/heads.json work/graph.json "$1/"; }
-          for platform in $(tr , ' ' <<< "$PLATFORMS"); do
-            prepare "compare/alone-$platform"
-            tool/rule codes sweep package "$platform" "$PART" --work "compare/alone-$platform" --deadline 4800 --image "$MACHINE"
-          done
-          prepare compare/cached
-          tool/rule codes sweep package "$PLATFORMS" "$PART" --work compare/cached --deadline 4800 --image "$MACHINE" \
-            --flag=COMPILATION_CACHE_ENABLE_CACHING=YES --flag=COMPILATION_CACHE_CAS_PATH="$PWD/compare/cas"
-          du -sh compare/cas || true
-      - if: always() && inputs.compare
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
-        with:
-          name: compare-${{ matrix.part }}
-          path: |
-            compare/*/timing*.json
-            compare/*/results*.jsonl
-            compare/*/*/results*.jsonl
-            compare/*/logs/*.log
           if-no-files-found: ignore
           retention-days: 14
 

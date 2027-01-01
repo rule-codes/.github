@@ -24,10 +24,6 @@ on:
         description: The platforms, separated by spaces, of ios, tvos, watchos and visionos.
         type: string
         default: ios tvos watchos visionos
-      compare:
-        description: Also measure what the shared build and Xcode's compilation cache save (job 7832); it takes several times as long.
-        type: boolean
-        default: false
 
 permissions:
   contents: write
@@ -62,11 +58,11 @@ jobs:
     with:
       platform: ${{ needs.platforms.outputs.platforms }}
       devices: true
-      compare: ${{ inputs.compare }}
       # Each package is built on its own; the named ones fit in one group or a few.
       budget: 20000
-      # A list may name the whole fleet.
-      most: ${{ inputs.list != '' && inputs.repositories == '' && 40 || 2 }}
+      # A list may name the whole fleet: about 140 groups of this budget, each about 40 minutes of its 70. A matrix
+      # holds at most 256 jobs.
+      most: ${{ inputs.list != '' && inputs.repositories == '' && 250 || 2 }}
       only: ${{ inputs.repositories }}
       list: ${{ inputs.list }}
       at: ${{ inputs.at }}
