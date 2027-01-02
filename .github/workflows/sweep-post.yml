@@ -1,19 +1,22 @@
-# Posts sweep records from the branch `sweeps` to rule.codes again, oldest first: after rule.codes missed a post,
-# or to load the records written before it took them. A record posted twice changes nothing there, and an earlier
-# record never replaces a later one. The run prints one line per record and fails when rule.codes did not take one.
+# Posts the records of one sweep to rule.codes again, after rule.codes missed a post. They come from the artifacts post-*
+# of the sweep's run, which hold the bodies it posted, byte for byte, for 14 days. A record posted twice changes nothing
+# there, and an earlier record never replaces a later one. The run prints one line per record and fails when the run has
+# no such artifact or rule.codes did not take a record.
 
 name: Post sweep records
 
 on:
   workflow_dispatch:
     inputs:
-      records:
-        description: The records to post, as a glob under records/ on the branch sweeps.
+      run:
+        description: The number of the sweep's run, as in the address of the run.
         type: string
-        default: "*/*.json"
+        required: true
 
 permissions:
   contents: read
+  # The artifacts of another run are read with the run's token.
+  actions: read
   # census post asks GitHub for the run's identity token, which rule.codes checks.
   id-token: write
 
@@ -32,17 +35,26 @@ jobs:
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Take rule
-        uses: rule-codes/.github/.github/actions/rule@main
-      - name: Check out the branch sweeps
-        run: tool/rule codes sweep checkout --directory work/sweeps --branch sweeps
+      - name: Take the bodies the run posted
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          run-id: ${{ inputs.run }}
+          github-token: ${{ github.token }}
+          pattern: post-*
+          path: work/post/records
+          merge-multiple: true
+      - name: See that there is one
+        env:
+          RUN: ${{ inputs.run }}
+        run: |
+          if ! compgen -G 'work/post/records/*/*.json' > /dev/null; then
+            echo "::error::Run $RUN keeps no record to post: it posted none, or it is older than 14 days."
+            exit 1
+          fi
+          sha256sum work/post/records/*/*.json
       - uses: ./.github/actions/census
         with:
           token: ${{ secrets.RULE_WORKS_READING_TOKEN }}
+      # census post tries each record again while rule.codes does not answer or refuses with 401, 429 or a 5xx.
       - name: Post the records
-        env:
-          RECORDS: ${{ inputs.records }}
-        # Oldest first: census post sends the files a pattern matches in the order of their names, which begin with
-        # the sweep's time, whatever its platform. It tries each record again while rule.codes does not answer or
-        # refuses with 401, 429 or a 5xx.
-        run: out/census post --strict "work/sweeps/records/$RECORDS"
+        run: out/census post --strict work/post/records/*/*.json

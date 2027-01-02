@@ -1568,12 +1568,25 @@ jobs:
           ${{ needs.heads.outputs.full == 'true' && inputs.only == '' && needs.heads.outputs.narrow != 'true' && needs.part.result == 'success' && '--full' || '' }}
       - name: Push the record
         run: tool/rule codes sweep keep --directory work/sweeps --branch sweeps --message "The ${{ inputs.platform }} sweep of ${{ needs.heads.outputs.started }}" --body "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-      # census record wrote the body to post beside the branch: the record with the sites of the lint findings, which
-      # the branch does not keep. census post tries again while rule.codes does not answer or refuses with 401, 429
-      # or a 5xx, over ten minutes; with --strict it fails after the last try and says how to post the record again.
+      # census record wrote the body to post beside the branch: the whole record, with every check and the sites of the
+      # lint findings. The branch keeps its header and its results only, so the body stays with the run for 14 days, from
+      # where sweep-post.yml posts it again. What it holds stands in this run's other artifacts already.
+      - name: Keep the body that is posted
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: post-${{ inputs.platform }}
+          path: work/post/records
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 14
+      # census post tries again while rule.codes does not answer or refuses with 401, 429 or a 5xx, over ten minutes;
+      # with --strict it fails after the last try and says how to post the record again. The digest in the log shows
+      # that a later post sends the same bytes.
       - name: Post the record to rule.codes
         timeout-minutes: 45
-        run: out/census post --strict work/post/records/*/*-${{ github.run_id }}.json
+        run: |
+          sha256sum work/post/records/*/*-${{ github.run_id }}.json
+          out/census post --strict work/post/records/*/*-${{ github.run_id }}.json
 
   # A check that does not measure says so in one issue of this repository, which the next run that measures closes
   # (rule-codes/Issues#119). The workflow's own token writes it; when it cannot, the alarm is in the run's summary.

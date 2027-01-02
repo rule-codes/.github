@@ -740,8 +740,27 @@ jobs:
           done
       - name: Push the record
         run: tool/rule codes sweep keep --directory work/sweeps --branch sweeps --message "The ${{ inputs.platform }} sweep of ${{ needs.heads.outputs.started }}" --body "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+      # census record wrote the body to post beside the branch, for each platform in its own work folder: the whole
+      # record, of which the branch keeps the header and the results only. The bodies stay with the run for 14 days, from
+      # where sweep-post.yml posts them again.
+      - name: Gather the bodies that are posted
+        run: |
+          for platform in $(tr , ' ' <<< "$PLATFORMS"); do
+            if [ "$platform" != "$PLATFORMS" ]; then mkdir -p work/post/records; cp -R "work/$platform/post/records/." work/post/records/; fi
+          done
+      - name: Keep the bodies that are posted
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: post-${{ inputs.platform }}
+          path: work/post/records
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 14
+      # The digest in the log shows that a later post sends the same bytes.
       - name: Post the record to rule.codes
-        run: out/census post --kind sweep work/sweeps/records/*/*-${{ github.run_id }}.json
+        run: |
+          sha256sum work/post/records/*/*-${{ github.run_id }}.json
+          out/census post --kind sweep work/post/records/*/*-${{ github.run_id }}.json
 
   # A check that does not measure says so in one issue of this repository, which the next run that measures closes
   # (rule-codes/Issues#119). The workflow's own token writes it; when it cannot, the alarm is in the run's summary.

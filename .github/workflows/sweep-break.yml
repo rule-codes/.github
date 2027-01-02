@@ -263,10 +263,23 @@ jobs:
           echo "written=true" >> "$GITHUB_OUTPUT"
       - name: Push what was kept and the record
         run: tool/rule codes sweep keep --directory work/sweeps --branch sweeps --message "The break sweep of ${{ needs.plan.outputs.started }}" --body "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+      # The whole record, of which the branch keeps the header and the results only; sweep-post.yml posts it again from here.
+      - name: Keep the body that is posted
+        if: steps.record.outputs.written == 'true'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: post-break
+          path: work/post/records
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 14
+      # The digest in the log shows that a later post sends the same bytes.
       - name: Post the record to rule.codes
         if: steps.record.outputs.written == 'true'
         timeout-minutes: 20
-        run: out/census post --strict work/post/records/*/*-${{ github.run_id }}.json
+        run: |
+          sha256sum work/post/records/*/*-${{ github.run_id }}.json
+          out/census post --strict work/post/records/*/*-${{ github.run_id }}.json
       # Census joins these places with the reasons stated there; until they arrive a red package stays red.
       - name: Post the places to rule.codes
         if: ${{ !cancelled() && hashFiles('work/reports/break/*.json') != '' }}
