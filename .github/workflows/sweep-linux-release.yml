@@ -94,6 +94,8 @@ jobs:
       reports: true
       # The hidden-dependency count of every repository, in release with default traits.
       hidden: true
+      # The places that can crash and those without the check for data races, for census's readiness (rule-codes/Issues#119).
+      places: true
   # The end of the last sweep of a change starts its judging, so no machine waits for the sweeps (sweep-answer.yml).
   answer:
     needs: sweep
