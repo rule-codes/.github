@@ -1,0 +1,99 @@
+===== SUMMARY (pkg rule-codes/fleet@4391c2794b31ca8d4bb88a3d0842baff6cb4540d --experimental-maximum-parallelization-width 3 --filter ^.extension.in.Fleet_Command.:Fleet.Fleet/[B-Z] --filter ^.extension.in.Fleet_Command.:Fleet.Fleet/Application/[A-RT-Z] --filter ^.extension.in.Fleet_Command.:Fleet.Fleet/Application/S[a-v], exit 1) =====
+rule-codes/fleet 4391c279
+✔ Test run with 76 tests in 21 suites passed after 874.950 seconds.
+✔ Test run with 86 tests in 18 suites passed after 23.271 seconds.
+✘ Suite Test failed after 166.994 seconds with 5 issues.
+✘ Test "a benchmark module that the build made is used as it is" failed after 31.718 seconds with 1 issue.
+✘ Test "a benchmark module that the build made is used as it is" recorded an issue at Fleet.Application.Lint.Counted+faked Tests.swift:57:23: Expectation failed: counted.notes == notes
+✘ Test "a change that no count uses compiles nothing, and one that keeps the counts says nothing" failed after 27.138 seconds with 3 issues.
+✘ Test "a change that no count uses compiles nothing, and one that keeps the counts says nothing" recorded an issue at Fleet.Application.Lint.Counted+faked Tests.swift:57:23: Expectation failed: counted.notes == notes
+✘ Test "a change that no count uses compiles nothing, and one that keeps the counts says nothing" recorded an issue at Fleet.Application.Lint.Counted+faked Tests.swift:78:17: Expectation failed: typecheck.hasPrefix("swiftc -typecheck -parse-as-library -swift-version 6 -suppress-warnings -diagnostic-style llvm -module-name Core_Allocations ")
+✘ Test "a change that no count uses compiles nothing, and one that keeps the counts says nothing" recorded an issue at Fleet.Application.Lint.Counted+faked Tests.swift:79:17: Expectation failed: typecheck.hasSuffix("-I \(kept.root)/built -I \(kept.root)/built/Modules -I \(core)/.build/hand-counts/stand -I \(core)/Sources/CShims/include "
+✘ Test "a rule is due once in ten minutes, by the stamp in the cache folder" failed after 162.971 seconds with 5 issues.
+✘ Test "a rule is due once in ten minutes, by the stamp in the cache folder" recorded an issue at Fleet.Application.Version Tests.swift:351:27: Expectation failed: Version.due() == isDue
+✘ Test "a rule is due once in ten minutes, by the stamp in the cache folder" recorded an issue at Fleet.Application.Version Tests.swift:351:27: Expectation failed: set.code == 0
+✘ Test "an error that origin/main has not is a failure, each once, and what it has too is a note" failed after 28.468 seconds with 3 issues.
+✘ Test "an error that origin/main has not is a failure, each once, and what it has too is a note" recorded an issue at Fleet.Application.Lint.Counted+faked Tests.swift:100:14: Caught error: cannot read /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-517cc62da55b5581c1515f0ea7474651/core/.build/hand-counts/base/Package.resolved: left(Open failed: path: not found)
+✘ Test "an error that origin/main has not is a failure, each once, and what it has too is a note" recorded an issue at Fleet.Application.Lint.Counted+faked Tests.swift:57:23: Expectation failed: counted.failing == failing
+✘ Test "an error that origin/main has not is a failure, each once, and what it has too is a note" recorded an issue at Fleet.Application.Lint.Counted+faked Tests.swift:57:23: Expectation failed: counted.notes == notes
+✘ Test "errors that cannot be held against origin/main pass, and a line says why" failed after 32.846 seconds with 2 issues.
+✘ Test "errors that cannot be held against origin/main pass, and a line says why" recorded an issue at Fleet.Application.Lint.Counted+faked Tests.swift:57:23: Expectation failed: counted.notes == notes
+✘ Test "the pinned steps refuse a preparation of another package, and the counts are kept only when asked" failed after 59.192 seconds with 1 issue.
+✘ Test "the pinned steps refuse a preparation of another package, and the counts are kept only when asked" recorded an issue at Fleet.Application.Lint+outcome Tests.swift:349:23: Expectation failed: Fleet.Error.self
+✘ Test "two targets that both fail are held against one checkout of origin/main, and a change of a support target reaches its users" failed after 32.647 seconds with 3 issues.
+✘ Test "two targets that both fail are held against one checkout of origin/main, and a change of a support target reaches its users" recorded an issue at Fleet.Application.Lint.Counted+faked Tests.swift:162:17: Expectation failed: try stage.calls.count { $0.contains("hand-counts/base --target") } == 1
+✘ Test "two targets that both fail are held against one checkout of origin/main, and a change of a support target reaches its users" recorded an issue at Fleet.Application.Lint.Counted+faked Tests.swift:57:23: Expectation failed: counted.failing == failing
+✘ Test "two targets that both fail are held against one checkout of origin/main, and a change of a support target reaches its users" recorded an issue at Fleet.Application.Lint.Counted+faked Tests.swift:57:23: Expectation failed: counted.notes == notes
+✘ Test "what cannot be compiled is a note with its cause, never a failure" failed after 30.816 seconds with 2 issues.
+✘ Test "what cannot be compiled is a note with its cause, never a failure" recorded an issue at Fleet.Application.Lint.Counted+faked Tests.swift:57:23: Expectation failed: counted.notes == notes
+✘ Test run with 146 tests in 16 suites failed after 169.674 seconds with 5 issues.
+✘ Test run with 153 tests in 30 suites failed after 59.195 seconds with 15 issues.
+----- failed expectations -----
+✘ Test "a rule is due once in ten minutes, by the stamp in the cache folder" recorded an issue at Fleet.Application.Version Tests.swift:351:27: Expectation failed: set.code == 0
+↳ set.code == 0 → false
+↳   set.code → 1
+✘ Test "a rule is due once in ten minutes, by the stamp in the cache folder" recorded an issue at Fleet.Application.Version Tests.swift:351:27: Expectation failed: Version.due() == isDue
+↳ -10 minutes
+✘ Test "a rule is due once in ten minutes, by the stamp in the cache folder" recorded an issue at Fleet.Application.Version Tests.swift:351:27: Expectation failed: Version.due() == isDue
+↳ -10 minutes
+↳ Version.due() == isDue → false
+↳   Version.due() → false
+↳   isDue → true
+✘ Test "a rule is due once in ten minutes, by the stamp in the cache folder" recorded an issue at Fleet.Application.Version Tests.swift:351:27: Expectation failed: set.code == 0
+↳ set.code == 0 → false
+↳   set.code → 1
+✘ Test "a rule is due once in ten minutes, by the stamp in the cache folder" recorded an issue at Fleet.Application.Version Tests.swift:351:27: Expectation failed: set.code == 0
+↳ set.code == 0 → false
+✘ Test "a rule is due once in ten minutes, by the stamp in the cache folder" recorded an issue at Fleet.Application.Version Tests.swift:351:27: Expectation failed: set.code == 0
+↳ set.code == 0 → false
+↳   set.code → 1
+✘ Test "a rule is due once in ten minutes, by the stamp in the cache folder" recorded an issue at Fleet.Application.Version Tests.swift:351:27: Expectation failed: Version.due() == isDue
+↳ +1 hour
+✘ Test "a rule is due once in ten minutes, by the stamp in the cache folder" recorded an issue at Fleet.Application.Version Tests.swift:351:27: Expectation failed: Version.due() == isDue
+↳ +1 hour
+↳ Version.due() == isDue → false
+↳   Version.due() → false
+↳   isDue → true
+✘ Test "a change that no count uses compiles nothing, and one that keeps the counts says nothing" recorded an issue at Fleet.Application.Lint.Counted+faked Tests.swift:57:23: Expectation failed: counted.notes == notes
+↳ counted.notes == notes → false
+↳   counted.notes → ["rule codes lint: hand-written allocation counts: nothing was compiled: swiftc -print-target-info gave no JSON: Empty input"]
+↳   notes → []
+✘ Test "a change that no count uses compiles nothing, and one that keeps the counts says nothing" recorded an issue at Fleet.Application.Lint.Counted+faked Tests.swift:78:17: Expectation failed: typecheck.hasPrefix("swiftc -typecheck -parse-as-library -swift-version 6 -suppress-warnings -diagnostic-style llvm -module-name Core_Allocations ")
+✘ Test "a change that no count uses compiles nothing, and one that keeps the counts says nothing" recorded an issue at Fleet.Application.Lint.Counted+faked Tests.swift:78:17: Expectation failed: typecheck.hasPrefix("swiftc -typecheck -parse-as-library -swift-version 6 -suppress-warnings -diagnostic-style llvm -module-name Core_Allocations ")
+↳ typecheck.hasPrefix("swiftc -typecheck -parse-as-library -swift-version 6 -suppress-warnings -diagnostic-style llvm -module-name Core_Allocations ") → false
+↳   typecheck → "swiftc -print-target-info"
+✘ Test "a change that no count uses compiles nothing, and one that keeps the counts says nothing" recorded an issue at Fleet.Application.Lint.Counted+faked Tests.swift:79:17: Expectation failed: typecheck.hasSuffix("-I \(kept.root)/built -I \(kept.root)/built/Modules -I \(core)/.build/hand-counts/stand -I \(core)/Sources/CShims/include "
+                            + "\(core)/.build/hand-counts/stand/Allocations.swift \(core)/Tests/Allocations/Core/Core Tests.swift")
+✘ Test "a change that no count uses compiles nothing, and one that keeps the counts says nothing" recorded an issue at Fleet.Application.Lint.Counted+faked Tests.swift:79:17: Expectation failed: typecheck.hasSuffix("-I \(kept.root)/built -I \(kept.root)/built/Modules -I \(core)/.build/hand-counts/stand -I \(core)/Sources/CShims/include "
+                            + "\(core)/.build/hand-counts/stand/Allocations.swift \(core)/Tests/Allocations/Core/Core Tests.swift")
+↳ typecheck.hasSuffix("-I \(kept.root)/built -I \(kept.root)/built/Modules -I \(core)/.build/hand-counts/stand -I \(core)/Sources/CShims/include "
+                              + "\(core)/.build/hand-counts/stand/Allocations.swift \(core)/Tests/Allocations/Core/Core Tests.swift") → false
+↳   typecheck → "swiftc -print-target-info"
+✘ Test "what cannot be compiled is a note with its cause, never a failure" recorded an issue at Fleet.Application.Lint.Counted+faked Tests.swift:57:23: Expectation failed: counted.notes == notes
+↳ counted.notes == notes → false
+↳   counted.notes → ["rule codes lint: hand-written allocation counts: nothing was compiled: swiftc -print-target-info gave no JSON: Empty input"]
+↳   notes → ["rule codes lint: hand-written allocation counts: those of Core were not compiled: no such module \'Core\'"]
+✘ Test "an error that origin/main has not is a failure, each once, and what it has too is a note" recorded an issue at Fleet.Application.Lint.Counted+faked Tests.swift:57:23: Expectation failed: counted.failing == failing
+✘ Test "an error that origin/main has not is a failure, each once, and what it has too is a note" recorded an issue at Fleet.Application.Lint.Counted+faked Tests.swift:57:23: Expectation failed: counted.failing == failing
+↳ counted.failing == failing → false
+↳   counted.failing → []
+↳   failing → ["Core.swift:1:2: error: [hand count] this change breaks a hand-written allocation count: new"]
+✘ Test "an error that origin/main has not is a failure, each once, and what it has too is a note" recorded an issue at Fleet.Application.Lint.Counted+faked Tests.swift:57:23: Expectation failed: counted.notes == notes
+✘ Test "an error that origin/main has not is a failure, each once, and what it has too is a note" recorded an issue at Fleet.Application.Lint.Counted+faked Tests.swift:57:23: Expectation failed: counted.notes == notes
+↳ counted.notes == notes → false
+↳   counted.notes → ["rule codes lint: hand-written allocation counts: nothing was compiled: swiftc -print-target-info gave no JSON: Empty input"]
+↳   notes → ["Core.swift:1:2: note: [hand count] it did not compile at origin/main either: old"]
+✘ Test "an error that origin/main has not is a failure, each once, and what it has too is a note" recorded an issue at Fleet.Application.Lint.Counted+faked Tests.swift:100:14: Caught error: cannot read /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-517cc62da55b5581c1515f0ea7474651/core/.build/hand-counts/base/Package.resolved: left(Open failed: path: not found)
+✘ Test "an error that origin/main has not is a failure, each once, and what it has too is a note" recorded an issue at Fleet.Application.Lint.Counted+faked Tests.swift:100:14: Caught error: cannot read /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-517cc62da55b5581c1515f0ea7474651/core/.build/hand-counts/base/Package.resolved: left(Open failed: path: not found)
+✘ Test "an error that origin/main has not is a failure, each once, and what it has too is a note" failed after 28.468 seconds with 3 issues.
+✔ Test "a commit that Git cannot check out names the commit" passed after 29.171 seconds.
+✔ Test "a clone of an earlier origin/main is made anew when it has not the commit" passed after 30.363 seconds.
+✘ Test "what cannot be compiled is a note with its cause, never a failure" recorded an issue at Fleet.Application.Lint.Counted+faked Tests.swift:57:23: Expectation failed: counted.notes == notes
+----- error lines -----
+the original does not build with the versions its Package.resolved pins (the compiler wrote no symbol graphs of the upstream (/private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-pins-a6b7f7a0557a1adabf5ee10c06ad8d41/work/rule-forks-a-m/upstream/Sources/M/M.swift:2:50: error: type 'Low
+the original does not compile on macos (Sources/M/M.swift:1:44: error: cannot find 'nothing' in scope), so its tests are judged as the fork's own copies of them, not as the original's
+the original's traits are not tried, because it does not compile here: Sources/M/M.swift:1:44: error: cannot find 'nothing' in scope
+↳   failing → ["Core.swift:1:2: error: [hand count] this change breaks a hand-written allocation count: new"]
+↳   failing → ["Same.swift:1:2: error: [hand count] this change breaks a hand-written allocation count: old"]
+◇ Test case passing 2 arguments build → "echo 'error: no space left'; exit 1", detail → "the build failed without an error in a repository's files: error: no space left" to "a build that fails in no repository gives none a verdict" started.
+✘ Test "an error that origin/main has not is a failure, each once, and what it has too is a note" recorded an issue at Fleet.Application.Lint.Counted+faked Tests.swift:100:14: Caught error: cannot read /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-517cc62da55b5581c1515f0ea74746

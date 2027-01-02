@@ -1,0 +1,399 @@
+◇ Suite "Copies Test" started.
+◇ Test "an executable outside a checkout says nothing" started.
+◇ Suite Test started.
+◇ Test "--rule without --fix is refused, and its names lose the white space around them" started.
+◇ Suite "Compare Test" started.
+◇ Test "--changed measures the changed files alone, and --report the whole package" started.
+◇ Test "findings stand by severity, then file, then place, then the rule that found them" started.
+◇ Test "an incomplete report is unmeasured and compared with nothing" started.
+◇ Test "what was compared counts as notes" started.
+◇ Test "--changed with no Swift file left to lint asks no tool" started.
+◇ Test "--changed compiles the hand-written counts, also where it only removes a file" started.
+◇ Test "a baseline that cannot be read leaves the lint unmeasured" started.
+◇ Test "the upstream's commits that a follow merged are not judged, and the fork's own are" started.
+◇ Test "the class of a library is not taken from --class" started.
+◇ Test "a fork's own code is measured in the line before the outcome" started.
+◇ Test "a branch without an upstream is read from origin/main, and a folder that is no checkout has no commits" started.
+◇ Test "only the commits that are not on the remote are read" started.
+◇ Test "a message of white space has no fault, and a second line of white space is empty" started.
+◇ Test "a checkout that Git cannot read, a folder without a package and a report that does not parse are refused" started.
+◇ Test "rule codes lint ends with the lint's exit status, and with 2 when it cannot lint" started.
+◇ Test "a subject of 72 characters and a body of five lines pass" started.
+◇ Test "a clean package is measured, compared with its first parent and says that CI would pass" started.
+◇ Test "a long subject, a second line and a long body are each a fault" started.
+◇ Test "a finding is named by its path under the root, or by its file's name when it has no path" started.
+◇ Test "--rules prints the rules of the kind asked for and lints nothing" started.
+◇ Test "with tools that find nothing, the pinned steps mend and repair nothing and print the linter's rules" started.
+◇ Test "a working tree with changes says so, and its counts are not kept as the commit's" started.
+◇ Test "an error finding, a rule over its limit and a long commit message each fail the lint" started.
+◇ Test "the folder of a package is its path under the checkout, and none for the checkout itself or another" started.
+◇ Test "--fix mends, then repairs, and measures what they left" started.
+◇ Test "--fix that repairs nothing prepares once and keeps no counts" started.
+◇ Test "what the manifest says of its leaf and of each target is stated" started.
+◇ Test "an added function is looked up in census, and a census that does not answer fails no lint" started.
+◇ Test "a checkout without a package at this place names the folders that hold one" started.
+◇ Test "the rules whose check is wanted end the first group, with and without guidance" started.
+◇ Test "a part is printed alone by its id, and an id no part has is refused" started.
+◇ Test "past the bound the rules are counted and the command that prints them is named" started.
+◇ Test "an address that refuses the facts is asked again without them, and the address in the program is the default" started.
+◇ Test "no package in the checkout is said in both parts" started.
+◇ Test "the command prints the texts of the address in the environment, and says when the rules cannot be listed" started.
+◇ Suite "Refused Test" started.
+◇ Test "a file that holds a word of a part brings it, and one that does not names it" started.
+◇ Test "a reply that is not an answer says no guidance was received" started.
+◇ Test "with nothing stated and nothing changed it is every kind, and the targets are named" started.
+◇ Test "a rule list that fails is said, and the answer ends with 1" started.
+◇ Test "the paths give the package, the targets and the kinds, whether the files exist or not" started.
+◇ Test "without a statement the changed files of the package are the work" started.
+◇ Test "the rules of the package are listed by its class, for the kinds of the work" started.
+◇ Test "an answer without a release or facts says so, and one that sent all says that" started.
+◇ Test "the line of the work names what was changed elsewhere, and says why the changes are not known" started.
+◇ Test "a README the sweep does not write is not judged" started.
+◇ Test "curl that says nothing is named by how it ended, and no curl at all is said" started.
+◇ Test "a hand-made change to the Start section is refused, and fix puts the file back" started.
+◇ Test "a checkout without a commit has no rules to list" started.
+◇ Test "an answer from the address prints as markdown, each part under its id with its reason" started.
+◇ Test "parts the answer could not judge are named, never counted as none" started.
+◇ Test "a committed change stays an error until the restored file is committed" started.
+◇ Test "a changed README is found, and fix puts back the file of origin main" started.
+◇ Test "an address that does not answer fails, and says no guidance was received" started.
+◇ Test "a silent host is said first in its part, the rules a tool checks still follow, and the exit status is 1" started.
+◇ Test "a README where origin main has none is removed" started.
+◇ Test "a README that origin main holds with a person's text is not judged" started.
+◇ Test "a list past the bound is counted, and printed whole when it is asked for alone" started.
+◇ Test "a folder of a nested package gives that package and its dependencies" started.
+◇ Test "when the facts of rule.codes are not read the rules are listed all the same, and it is said" started.
+◇ Test "the command takes paths, targets, kinds and a part" started.
+◇ Test "a folder that is stated is work in it, and a folder outside Git is refused" started.
+◇ Test "the query names the folder of a nested package, and none for the package at the top" started.
+◇ Test "a part that was not judged names the classes that would make it fit" started.
+◇ Test "a store test shows what is at home, and a statement brings its part" started.
+◇ Test "the files of the work are read, those of a stated folder too, and one not yet written is none" started.
+◇ Test "a place knows its root, its packages and the package of a changed file" started.
+◇ Test "the checkout holds origin's repository, the manifest's dependencies and the stated targets and kinds" started.
+◇ Test "the place of a candidate is found in the folder its module is named after" started.
+◇ Test "a census that does not answer is one line and no note" started.
+◇ Test "census is not asked about a function that a generator wrote" started.
+◇ Test "a committed function is noted with the candidate of a package taken" started.
+◇ Test "uncommitted and new files are changed, and a deleted one is not listed" started.
+◇ Test "a checkout without origin/main is unmeasured" started.
+◇ Test "a committed file that is not pushed is changed" started.
+◇ Test "what another session pushed and the branch merged is not changed" started.
+◇ Test "a package in a folder of its repository compares its own files" started.
+◇ Test "a committed file that a repair changed is named as still to commit" started.
+◇ Test "an empty selection says what it compared with and claims no check" started.
+◇ Test "without a tools directory nothing is kept" started.
+◇ Test "a rule whose name would break the record is left out of it" started.
+◇ Test "kept counts are read back for the same commit and measurer only" started.
+◇ Test "a text that is not a whole record is no counts" started.
+◇ Test "a line of a record has a rule and a count, and no more" started.
+◇ Test "counts that cannot be kept are not, and a record that is no text of counts is not read" started.
+◇ Test "a record whose place is taken by a folder is not kept" started.
+◇ Test "the text of counts reads back as the same counts" started.
+◇ Test "a target that origin/main has not has no errors there" started.
+◇ Test "what cannot be compiled is a note with its cause, never a failure" started.
+◇ Test "a build is stale for a target whose file is newer, or whose folder lost one, and not by itself" started.
+◇ Test "a change that no count uses compiles nothing, and one that keeps the counts says nothing" started.
+◇ Test "an error of the compiler is read from a line that names a Swift file, and no other" started.
+◇ Test "an error that origin/main has not is a failure, each once, and what it has too is a note" started.
+◇ Test "a commit that Git cannot check out names the commit" started.
+◇ Test "a clone of an earlier origin/main is made anew when it has not the commit" started.
+◇ Test "a benchmark module that the build made is used as it is" started.
+◇ Test "errors that cannot be held against origin/main pass, and a line says why" started.
+◇ Test "two targets that both fail are held against one checkout of origin/main, and a change of a support target reaches its users" started.
+◇ Test "an unmeasured attempt is made again after a longer pause each time, and another error is not" started.
+◇ Test "a wait that is cut short goes on to the next attempt" started.
+◇ Test "git names the parent of a commit, and none for the first commit" started.
+◇ Test "a remote is unreachable by any word git has for it" started.
+◇ Test "a commit the remote does not hold is named with what git said" started.
+◇ Test "a dependency that cannot be linked is named" started.
+◇ Test "a repository's address is its place at GitHub" started.
+◇ Test "a baseline without a manifest is not measured" started.
+◇ Test "a remote that refuses the connection is tried again and then unmeasured" started.
+◇ Test "a remote that answers is read, and a first commit has no baseline" started.
+◇ Test "a nested package is held to its own count at the first parent, and the root to the root's" started.
+◇ Test "a first commit has nothing to compare with, and a baseline that cannot be measured compares nothing" started.
+◇ Test "the baseline is read while other work holds every thread of the shared pool" started.
+◇ Test "a baseline reads the dependency checkouts of the head, so that a finding counts the same at both" started.
+◇ Test "an unreachable remote is told from one that answered" started.
+◇ Test "without Package.resolved nothing is compared, and a line says so" started.
+◇ Test "a generated file and a file that is no Swift beneath are not compared" started.
+◇ Test "a copy that a protocol of the type asks for gives no error" started.
+◇ Test "of two packages beneath with the function, the first by its name is said" started.
+◇ Test "a package beneath without sources is not passed over in silence" started.
+◇ Test "a function beneath that cannot be called gives no error" started.
+◇ Test "an added initializer that a package beneath makes public is found by the name of its type" started.
+◇ Test "the overruns come in the order of the rules' names" started.
+◇ Test "an added function that a package beneath makes public is an error at its line" started.
+◇ Test "a strict run fails on an overrun and an advisory one doesn't" started.
+◇ Test "a rule that finds as much at the baseline never fails by itself" started.
+◇ Test "only the findings of rule's own linter are held to the ratchet" started.
+◇ Test "a rule the baseline has no finding of may have none" started.
+◇ Test "a note is not counted, a warning and an error are" started.
+◇ Test "counts at or under the baseline's pass" started.
+◇ Test "a count over the baseline's names the rule, both counts and the baseline commit" started.
+◇ Test "a note over no baseline count is no overrun" started.
+◇ Test "a package whose interface cannot be read keeps its candidates, by the result they give" started.
+◇ Test "census that gives no text is unmeasured, and a file that is read is its answer" started.
+◇ Test "census's interface that is older than the commit taken gives no note, and a line names the packages" started.
+◇ Test "without Package.resolved nothing is compared, and a line says so" started.
+◇ Test "a function whose body stood in the package before is not new, nor is a short one" started.
+◇ Test "an answer that census cut is said, and a match with no candidate gives no note" started.
+◇ Test "the nearest candidate comes first, with its place in the checkout, and at most ten are named" started.
+◇ Test "the line of an empty selection counts each kind of error, and exits 1 for either" started.
+◇ Test "a file is read as it was at the commit, by its path in the package" started.
+◇ Test "a history that shares nothing with origin/main says so, and a shallow clone how to end it" started.
+◇ Test "only the deleted Swift files of the package are named, by their path in it" started.
+◇ Test "a file that was dirty before the repair, or is new, is not named as changed by it" started.
+◇ Test "what Git refuses is unmeasured, with what was asked of it" started.
+✔ Test "the rows of the places without a reason are all that is printed" passed after 0.598 seconds.
+✔ Test "json gives one line per place, then the reasons that do not count and the numbers" passed after 0.617 seconds.
+✔ Test "a folder that is no checkout is an error" passed after 0.787 seconds.
+✔ Test "each opt-out of a file git holds is a line, with its reason where one counts" passed after 1.022 seconds.
+✔ Test "two places with one digest are both printed and marked shared" passed after 1.188 seconds.
+✔ Test "an executable built at origin/main says nothing" passed after 1.188 seconds.
+✔ Suite Test passed after 1.192 seconds.
+✔ Suite Waivers passed after 1.445 seconds.
+✔ Test "an executable built from an older commit than origin/main says so in one line" passed after 1.742 seconds.
+✔ Test "an executable outside a checkout says nothing" passed after 1.742 seconds.
+✔ Test "--rule without --fix is refused, and its names lose the white space around them" passed after 1.743 seconds.
+✔ Test "the commits it is behind are counted, and a commit origin/main does not hold says nothing" passed after 1.784 seconds.
+✔ Suite "Stale Test" passed after 1.784 seconds.
+✔ Test "findings stand by severity, then file, then place, then the rule that found them" passed after 1.785 seconds.
+✔ Test "an incomplete report is unmeasured and compared with nothing" passed after 2.472 seconds.
+✔ Test "what was compared counts as notes" passed after 2.473 seconds.
+◇ Test case passing 1 argument removes → true to "--changed compiles the hand-written counts, also where it only removes a file" started.
+✔ Test "--changed with no Swift file left to lint asks no tool" passed after 3.957 seconds.
+✔ Test "--changed measures the changed files alone, and --report the whole package" passed after 3.975 seconds.
+◇ Test case passing 1 argument removes → false to "--changed compiles the hand-written counts, also where it only removes a file" started.
+✔ Test "a baseline that cannot be read leaves the lint unmeasured" passed after 4.440 seconds.
+✔ Test "--changed compiles the hand-written counts, also where it only removes a file" with 2 test cases passed after 5.763 seconds.
+✔ Test "the class of a library is not taken from --class" passed after 5.943 seconds.
+✔ Test "the upstream's commits that a follow merged are not judged, and the fork's own are" passed after 5.972 seconds.
+✔ Test "a branch without an upstream is read from origin/main, and a folder that is no checkout has no commits" passed after 6.740 seconds.
+✔ Test "only the commits that are not on the remote are read" passed after 6.740 seconds.
+✔ Test "a message of white space has no fault, and a second line of white space is empty" passed after 6.740 seconds.
+✔ Test "a checkout that Git cannot read, a folder without a package and a report that does not parse are refused" passed after 7.008 seconds.
+✔ Test "a subject of 72 characters and a body of five lines pass" passed after 7.008 seconds.
+✔ Test "a clean package is measured, compared with its first parent and says that CI would pass" passed after 7.473 seconds.
+✔ Test "a fork's own code is measured in the line before the outcome" passed after 7.935 seconds.
+✔ Test "a long subject, a second line and a long body are each a fault" passed after 7.935 seconds.
+✔ Suite "Message Test" passed after 7.935 seconds.
+✔ Test "a finding is named by its path under the root, or by its file's name when it has no path" passed after 7.935 seconds.
+✔ Test "rule codes lint ends with the lint's exit status, and with 2 when it cannot lint" passed after 8.275 seconds.
+✔ Test "--rules prints the rules of the kind asked for and lints nothing" passed after 8.297 seconds.
+✔ Test "with tools that find nothing, the pinned steps mend and repair nothing and print the linter's rules" passed after 8.832 seconds.
+✔ Test "a working tree with changes says so, and its counts are not kept as the commit's" passed after 8.862 seconds.
+✔ Test "the folder of a package is its path under the checkout, and none for the checkout itself or another" passed after 8.862 seconds.
+✔ Test "--fix mends, then repairs, and measures what they left" passed after 10.227 seconds.
+✔ Test "an error finding, a rule over its limit and a long commit message each fail the lint" passed after 10.643 seconds.
+✔ Test "what the manifest says of its leaf and of each target is stated" passed after 10.643 seconds.
+✔ Test "--fix that repairs nothing prepares once and keeps no counts" passed after 10.799 seconds.
+✔ Test "an added function is looked up in census, and a census that does not answer fails no lint" passed after 11.322 seconds.
+✔ Test "the rules whose check is wanted end the first group, with and without guidance" passed after 11.342 seconds.
+✔ Test "a part is printed alone by its id, and an id no part has is refused" passed after 11.343 seconds.
+✔ Test "past the bound the rules are counted and the command that prints them is named" passed after 11.343 seconds.
+✔ Test "a checkout without a package at this place names the folders that hold one" passed after 11.509 seconds.
+✔ Test "an address that refuses the facts is asked again without them, and the address in the program is the default" passed after 12.372 seconds.
+✔ Test "no package in the checkout is said in both parts" passed after 12.490 seconds.
+✔ Test "a file that holds a word of a part brings it, and one that does not names it" passed after 12.490 seconds.
+✔ Test "a reply that is not an answer says no guidance was received" passed after 13.235 seconds.
+✔ Test "with nothing stated and nothing changed it is every kind, and the targets are named" passed after 13.594 seconds.
+✔ Test "a rule list that fails is said, and the answer ends with 1" passed after 13.594 seconds.
+✔ Test "the command prints the texts of the address in the environment, and says when the rules cannot be listed" passed after 14.635 seconds.
+✔ Test "the paths give the package, the targets and the kinds, whether the files exist or not" passed after 14.635 seconds.
+✔ Test "without a statement the changed files of the package are the work" passed after 14.813 seconds.
+✔ Test "an answer without a release or facts says so, and one that sent all says that" passed after 15.247 seconds.
+✔ Test "the rules of the package are listed by its class, for the kinds of the work" passed after 15.502 seconds.
+✔ Test "the line of the work names what was changed elsewhere, and says why the changes are not known" passed after 15.933 seconds.
+✔ Test "curl that says nothing is named by how it ended, and no curl at all is said" passed after 16.089 seconds.
+✔ Test "a README the sweep does not write is not judged" passed after 16.507 seconds.
+✔ Test "a hand-made change to the Start section is refused, and fix puts the file back" passed after 17.064 seconds.
+✔ Test "an answer from the address prints as markdown, each part under its id with its reason" passed after 17.064 seconds.
+✔ Test "parts the answer could not judge are named, never counted as none" passed after 17.064 seconds.
+✔ Test "a checkout without a commit has no rules to list" passed after 17.119 seconds.
+✔ Test "a changed README is found, and fix puts back the file of origin main" passed after 18.150 seconds.
+✔ Test "an address that does not answer fails, and says no guidance was received" passed after 18.150 seconds.
+✔ Test "a committed change stays an error until the restored file is committed" passed after 18.161 seconds.
+✔ Test "a silent host is said first in its part, the rules a tool checks still follow, and the exit status is 1" passed after 18.832 seconds.
+✔ Test "a README where origin main has none is removed" passed after 18.835 seconds.
+✔ Test "a README that origin main holds with a person's text is not judged" passed after 20.070 seconds.
+✔ Suite Test passed after 20.087 seconds.
+✔ Suite Readme passed after 20.087 seconds.
+✔ Test "a list past the bound is counted, and printed whole when it is asked for alone" passed after 20.086 seconds.
+✔ Test "a folder of a nested package gives that package and its dependencies" passed after 20.631 seconds.
+✔ Test "the command takes paths, targets, kinds and a part" passed after 20.753 seconds.
+✔ Test "when the facts of rule.codes are not read the rules are listed all the same, and it is said" passed after 21.448 seconds.
+✔ Test "a folder that is stated is work in it, and a folder outside Git is refused" passed after 21.449 seconds.
+✔ Test "a part that was not judged names the classes that would make it fit" passed after 21.470 seconds.
+✔ Test "a store test shows what is at home, and a statement brings its part" passed after 21.744 seconds.
+✔ Test "the query names the folder of a nested package, and none for the package at the top" passed after 21.744 seconds.
+✔ Test "a place knows its root, its packages and the package of a changed file" passed after 22.130 seconds.
+✔ Test "the files of the work are read, those of a stated folder too, and one not yet written is none" passed after 22.130 seconds.
+✔ Test "the checkout holds origin's repository, the manifest's dependencies and the stated targets and kinds" passed after 22.396 seconds.
+✔ Suite Test passed after 22.635 seconds.
+✔ Suite Context passed after 22.649 seconds.
+✔ Test "the place of a candidate is found in the folder its module is named after" passed after 22.647 seconds.
+✔ Test "a census that does not answer is one line and no note" passed after 22.950 seconds.
+✔ Test "census is not asked about a function that a generator wrote" passed after 23.454 seconds.
+✔ Test "a committed function is noted with the candidate of a package taken" passed after 23.643 seconds.
+✔ Test "uncommitted and new files are changed, and a deleted one is not listed" passed after 23.752 seconds.
+✔ Test "a checkout without origin/main is unmeasured" passed after 24.074 seconds.
+✔ Test "a committed file that is not pushed is changed" passed after 24.465 seconds.
+✔ Test "what another session pushed and the branch merged is not changed" passed after 24.514 seconds.
+✔ Test "a package in a folder of its repository compares its own files" passed after 24.739 seconds.
+✔ Test "a committed file that a repair changed is named as still to commit" passed after 24.739 seconds.
+✔ Test "without a tools directory nothing is kept" passed after 24.739 seconds.
+✔ Test "a rule whose name would break the record is left out of it" passed after 24.743 seconds.
+✔ Test "kept counts are read back for the same commit and measurer only" passed after 24.743 seconds.
+✔ Test "a text that is not a whole record is no counts" passed after 24.743 seconds.
+✔ Test "a line of a record has a rule and a count, and no more" passed after 24.746 seconds.
+✔ Test "counts that cannot be kept are not, and a record that is no text of counts is not read" passed after 24.748 seconds.
+✔ Test "a record whose place is taken by a folder is not kept" passed after 24.748 seconds.
+✔ Test "the text of counts reads back as the same counts" passed after 24.748 seconds.
+✔ Suite Test passed after 24.762 seconds.
+✔ Suite Record passed after 24.762 seconds.
+✔ Test "an empty selection says what it compared with and claims no check" passed after 24.861 seconds.
+✔ Test "a target that origin/main has not has no errors there" passed after 24.956 seconds.
+✔ Test "a build is stale for a target whose file is newer, or whose folder lost one, and not by itself" passed after 25.215 seconds.
+✘ Test "a change that no count uses compiles nothing, and one that keeps the counts says nothing" recorded an issue at Fleet.Application.Lint.Counted+faked Tests.swift:57:23: Expectation failed: counted.notes == notes
+↳ counted.notes == notes → false
+↳   counted.notes → ["rule codes lint: hand-written allocation counts: nothing was compiled: swiftc -print-target-info gave no JSON: Empty input"]
+↳   notes → []
+✘ Test "a change that no count uses compiles nothing, and one that keeps the counts says nothing" recorded an issue at Fleet.Application.Lint.Counted+faked Tests.swift:78:17: Expectation failed: typecheck.hasPrefix("swiftc -typecheck -parse-as-library -swift-version 6 -suppress-warnings -diagnostic-style llvm -module-name Core_Allocations ")
+↳ typecheck.hasPrefix("swiftc -typecheck -parse-as-library -swift-version 6 -suppress-warnings -diagnostic-style llvm -module-name Core_Allocations ") → false
+↳   typecheck → "swiftc -print-target-info"
+✘ Test "a change that no count uses compiles nothing, and one that keeps the counts says nothing" recorded an issue at Fleet.Application.Lint.Counted+faked Tests.swift:79:17: Expectation failed: typecheck.hasSuffix("-I \(kept.root)/built -I \(kept.root)/built/Modules -I \(core)/.build/hand-counts/stand -I \(core)/Sources/CShims/include "
+                            + "\(core)/.build/hand-counts/stand/Allocations.swift \(core)/Tests/Allocations/Core/Core Tests.swift")
+↳ typecheck.hasSuffix("-I \(kept.root)/built -I \(kept.root)/built/Modules -I \(core)/.build/hand-counts/stand -I \(core)/Sources/CShims/include "
+                              + "\(core)/.build/hand-counts/stand/Allocations.swift \(core)/Tests/Allocations/Core/Core Tests.swift") → false
+↳   typecheck → "swiftc -print-target-info"
+↳   "-I \(kept.root)/built -I \(kept.root)/built/Modules -I \(core)/.build/hand-counts/stand -I \(core)/Sources/CShims/include "
+                                + "\(core)/.build/hand-counts/stand/Allocations.swift \(core)/Tests/Allocations/Core/Core Tests.swift" → "-I /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-607597d88c86b765ea9246c9c5b595d8/built -I /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-607597d88c86b765ea9246c9c5b595d8/built/Modules -I /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-607597d88c86b765ea9246c9c5b595d8/core/.build/hand-counts/stand -I /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-607597d88c86b765ea9246c9c5b595d8/core/Sources/CShims/include /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-607597d88c86b765ea9246c9c5b595d8/core/.build/hand-counts/stand/Allocations.swift /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-607597d88c86b765ea9246c9c5b595d8/core/Tests/Allocations/Core/Core Tests.swift"
+✘ Test "a change that no count uses compiles nothing, and one that keeps the counts says nothing" failed after 27.138 seconds with 3 issues.
+✔ Test "an error of the compiler is read from a line that names a Swift file, and no other" passed after 27.138 seconds.
+✘ Test "what cannot be compiled is a note with its cause, never a failure" recorded an issue at Fleet.Application.Lint.Counted+faked Tests.swift:57:23: Expectation failed: counted.notes == notes
+↳ counted.notes == notes → false
+↳   counted.notes → ["rule codes lint: hand-written allocation counts: nothing was compiled: swiftc -print-target-info gave no JSON: Empty input"]
+↳   notes → ["rule codes lint: hand-written allocation counts: those of Core were not compiled: no such module \'Core\'"]
+✘ Test "an error that origin/main has not is a failure, each once, and what it has too is a note" recorded an issue at Fleet.Application.Lint.Counted+faked Tests.swift:57:23: Expectation failed: counted.failing == failing
+↳ counted.failing == failing → false
+↳   counted.failing → []
+↳   failing → ["Core.swift:1:2: error: [hand count] this change breaks a hand-written allocation count: new"]
+✘ Test "an error that origin/main has not is a failure, each once, and what it has too is a note" recorded an issue at Fleet.Application.Lint.Counted+faked Tests.swift:57:23: Expectation failed: counted.notes == notes
+↳ counted.notes == notes → false
+↳   counted.notes → ["rule codes lint: hand-written allocation counts: nothing was compiled: swiftc -print-target-info gave no JSON: Empty input"]
+↳   notes → ["Core.swift:1:2: note: [hand count] it did not compile at origin/main either: old"]
+✘ Test "an error that origin/main has not is a failure, each once, and what it has too is a note" recorded an issue at Fleet.Application.Lint.Counted+faked Tests.swift:100:14: Caught error: cannot read /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-517cc62da55b5581c1515f0ea7474651/core/.build/hand-counts/base/Package.resolved: left(Open failed: path: not found)
+✘ Test "an error that origin/main has not is a failure, each once, and what it has too is a note" failed after 28.468 seconds with 3 issues.
+✔ Test "a commit that Git cannot check out names the commit" passed after 29.171 seconds.
+✔ Test "a clone of an earlier origin/main is made anew when it has not the commit" passed after 30.363 seconds.
+✘ Test "what cannot be compiled is a note with its cause, never a failure" recorded an issue at Fleet.Application.Lint.Counted+faked Tests.swift:57:23: Expectation failed: counted.notes == notes
+↳ counted.notes == notes → false
+↳   counted.notes → ["rule codes lint: hand-written allocation counts: nothing was compiled: swiftc -print-target-info gave no JSON: Empty input"]
+↳   notes → ["rule codes lint: hand-written allocation counts: nothing was compiled: swiftc -typecheck ended with 4: crashed\n"]
+✘ Test "what cannot be compiled is a note with its cause, never a failure" failed after 30.816 seconds with 2 issues.
+✘ Test "a benchmark module that the build made is used as it is" recorded an issue at Fleet.Application.Lint.Counted+faked Tests.swift:57:23: Expectation failed: counted.notes == notes
+↳ counted.notes == notes → false
+↳   counted.notes → ["rule codes lint: hand-written allocation counts: nothing was compiled: swiftc -print-target-info gave no JSON: Empty input"]
+↳   notes → []
+✘ Test "a benchmark module that the build made is used as it is" failed after 31.718 seconds with 1 issue.
+✘ Test "errors that cannot be held against origin/main pass, and a line says why" recorded an issue at Fleet.Application.Lint.Counted+faked Tests.swift:57:23: Expectation failed: counted.notes == notes
+↳ counted.notes == notes → false
+↳   counted.notes → ["rule codes lint: hand-written allocation counts: nothing was compiled: swiftc -print-target-info gave no JSON: Empty input"]
+↳   notes → ["Core Tests.swift:1:2: note: [hand count] it did not compile at origin/main either: x", "rule codes lint: hand-written allocation counts: origin/main was not compiled, so they pass: Core does not build there: err\nout\n"]
+✘ Test "two targets that both fail are held against one checkout of origin/main, and a change of a support target reaches its users" recorded an issue at Fleet.Application.Lint.Counted+faked Tests.swift:57:23: Expectation failed: counted.failing == failing
+↳ counted.failing == failing → false
+↳   counted.failing → []
+↳   failing → ["Same.swift:1:2: error: [hand count] this change breaks a hand-written allocation count: old"]
+✘ Test "two targets that both fail are held against one checkout of origin/main, and a change of a support target reaches its users" recorded an issue at Fleet.Application.Lint.Counted+faked Tests.swift:57:23: Expectation failed: counted.notes == notes
+↳ counted.notes == notes → false
+↳   counted.notes → ["rule codes lint: hand-written allocation counts: nothing was compiled: swiftc -print-target-info gave no JSON: Empty input"]
+↳   notes → ["Same.swift:1:2: note: [hand count] it did not compile at origin/main either: old"]
+✘ Test "two targets that both fail are held against one checkout of origin/main, and a change of a support target reaches its users" recorded an issue at Fleet.Application.Lint.Counted+faked Tests.swift:162:17: Expectation failed: try stage.calls.count { $0.contains("hand-counts/base --target") } == 1
+↳ try stage.calls.count { $0.contains("hand-counts/base --target") } == 1 → false
+✘ Test "two targets that both fail are held against one checkout of origin/main, and a change of a support target reaches its users" failed after 32.647 seconds with 3 issues.
+✔ Test "an unmeasured attempt is made again after a longer pause each time, and another error is not" passed after 32.650 seconds.
+✘ Test "errors that cannot be held against origin/main pass, and a line says why" recorded an issue at Fleet.Application.Lint.Counted+faked Tests.swift:57:23: Expectation failed: counted.notes == notes
+↳ counted.notes == notes → false
+↳   counted.notes → ["rule codes lint: hand-written allocation counts: nothing was compiled: swiftc -print-target-info gave no JSON: Empty input"]
+↳   notes → ["Core Tests.swift:1:2: note: [hand count] it did not compile at origin/main either: x", "rule codes lint: hand-written allocation counts: origin/main was not compiled, so they pass: no such module \'B\'"]
+✔ Test "a wait that is cut short goes on to the next attempt" passed after 32.828 seconds.
+✘ Test "errors that cannot be held against origin/main pass, and a line says why" failed after 32.846 seconds with 2 issues.
+✔ Test "a remote is unreachable by any word git has for it" passed after 32.846 seconds.
+✘ Suite "Faked Test" failed after 33.050 seconds with 14 issues.
+✘ Suite Counted failed after 33.050 seconds with 14 issues.
+✔ Test "a commit the remote does not hold is named with what git said" passed after 33.153 seconds.
+✔ Test "git names the parent of a commit, and none for the first commit" passed after 33.222 seconds.
+✔ Test "a repository's address is its place at GitHub" passed after 33.222 seconds.
+✔ Test "a dependency that cannot be linked is named" passed after 33.246 seconds.
+✔ Test "a remote that refuses the connection is tried again and then unmeasured" passed after 33.725 seconds.
+✔ Test "a baseline without a manifest is not measured" passed after 33.945 seconds.
+✔ Test "a remote that answers is read, and a first commit has no baseline" passed after 34.087 seconds.
+◇ Test case passing 2 arguments root → 8, leaf → 50 to "a nested package is held to its own count at the first parent, and the root to the root's" started.
+✔ Test "the baseline is read while other work holds every thread of the shared pool" passed after 34.705 seconds.
+✔ Test "a first commit has nothing to compare with, and a baseline that cannot be measured compares nothing" passed after 36.461 seconds.
+◇ Test case passing 2 arguments root → 8, leaf → 2 to "a nested package is held to its own count at the first parent, and the root to the root's" started.
+✔ Test "a baseline reads the dependency checkouts of the head, so that a finding counts the same at both" passed after 37.061 seconds.
+✔ Test "an unreachable remote is told from one that answered" passed after 37.905 seconds.
+◇ Test case passing 1 argument place → "Generated/Lower.swift" to "a generated file and a file that is no Swift beneath are not compared" started.
+✔ Test "without Package.resolved nothing is compared, and a line says so" passed after 38.366 seconds.
+◇ Test case passing 1 argument place → "Lower.md" to "a generated file and a file that is no Swift beneath are not compared" started.
+✔ Test "a generated file and a file that is no Swift beneath are not compared" with 2 test cases passed after 39.370 seconds.
+✔ Test "a nested package is held to its own count at the first parent, and the root to the root's" with 2 test cases passed after 39.587 seconds.
+✔ Suite Test passed after 40.146 seconds.
+✔ Suite Baseline passed after 40.146 seconds.
+✔ Test "of two packages beneath with the function, the first by its name is said" passed after 40.144 seconds.
+✔ Test "a copy that a protocol of the type asks for gives no error" passed after 40.421 seconds.
+✔ Test "a package beneath without sources is not passed over in silence" passed after 40.670 seconds.
+✔ Test "a function beneath that cannot be called gives no error" passed after 40.948 seconds.
+✔ Test "the overruns come in the order of the rules' names" passed after 40.948 seconds.
+✔ Test "an added initializer that a package beneath makes public is found by the name of its type" passed after 41.249 seconds.
+✔ Test "a strict run fails on an overrun and an advisory one doesn't" passed after 41.249 seconds.
+✔ Test "a rule that finds as much at the baseline never fails by itself" passed after 41.249 seconds.
+✔ Test "only the findings of rule's own linter are held to the ratchet" passed after 41.249 seconds.
+✔ Test "a rule the baseline has no finding of may have none" passed after 41.250 seconds.
+✔ Test "a note is not counted, a warning and an error are" passed after 41.250 seconds.
+✔ Test "counts at or under the baseline's pass" passed after 41.250 seconds.
+✔ Test "a count over the baseline's names the rule, both counts and the baseline commit" passed after 41.250 seconds.
+✔ Test "a note over no baseline count is no overrun" passed after 41.250 seconds.
+✔ Suite Test passed after 41.479 seconds.
+✔ Suite Ratchet passed after 41.480 seconds.
+✔ Suite Source passed after 41.480 seconds.
+✔ Suite Command passed after 41.480 seconds.
+✔ Test "an added function that a package beneath makes public is an error at its line" passed after 41.478 seconds.
+✔ Suite CI passed after 41.480 seconds.
+✔ Suite "Copies Test" passed after 41.650 seconds.
+✔ Test "census that gives no text is unmeasured, and a file that is read is its answer" passed after 41.649 seconds.
+✔ Test "a package whose interface cannot be read keeps its candidates, by the result they give" passed after 41.760 seconds.
+✔ Test "without Package.resolved nothing is compared, and a line says so" passed after 42.249 seconds.
+✔ Test "census's interface that is older than the commit taken gives no note, and a line names the packages" passed after 42.824 seconds.
+✔ Test "a function whose body stood in the package before is not new, nor is a short one" passed after 43.015 seconds.
+✔ Test "an answer that census cut is said, and a match with no candidate gives no note" passed after 43.361 seconds.
+✔ Test "the nearest candidate comes first, with its place in the checkout, and at most ten are named" passed after 43.643 seconds.
+✔ Suite "Compare Test" passed after 43.772 seconds.
+✔ Suite Test passed after 43.773 seconds.
+✔ Suite Lower passed after 43.773 seconds.
+✔ Test "the line of an empty selection counts each kind of error, and exits 1 for either" passed after 43.771 seconds.
+✔ Test "a file is read as it was at the commit, by its path in the package" passed after 43.967 seconds.
+✔ Test "a history that shares nothing with origin/main says so, and a shallow clone how to end it" passed after 44.513 seconds.
+◇ Test case passing 2 arguments verb → "ls-files", said → "cannot compare the Git checkout at " to "what Git refuses is unmeasured, with what was asked of it" started.
+✔ Test "only the deleted Swift files of the package are named, by their path in it" passed after 44.865 seconds.
+◇ Test case passing 2 arguments verb → "merge-base", said → "cannot find where the Git checkout at " to "what Git refuses is unmeasured, with what was asked of it" started.
+✔ Test "a file that was dirty before the repair, or is new, is not named as changed by it" passed after 44.890 seconds.
+◇ Test case passing 2 arguments verb → "cat-file", said → "cannot read the changed files as they were at " to "what Git refuses is unmeasured, with what was asked of it" started.
+✔ Test "what Git refuses is unmeasured, with what was asked of it" with 3 test cases passed after 45.711 seconds.
+✔ Suite "Refused Test" passed after 45.713 seconds.
+✔ Suite Test passed after 45.714 seconds.
+✔ Suite Comparison passed after 45.714 seconds.
+✘ Test "the pinned steps refuse a preparation of another package, and the counts are kept only when asked" recorded an issue at Fleet.Application.Lint+outcome Tests.swift:349:23: Expectation failed: Fleet.Error.self
+↳ Fleet.Error.self → false
+✘ Test "the pinned steps refuse a preparation of another package, and the counts are kept only when asked" failed after 59.192 seconds with 1 issue.
+✘ Suite "Outcome Test" failed after 59.193 seconds with 1 issue.
+✘ Suite Lint failed after 59.193 seconds with 15 issues.
+✘ Suite Application failed after 59.193 seconds with 15 issues.
+✘ Suite Fleet failed after 59.194 seconds with 15 issues.
+✘ Test run with 153 tests in 30 suites failed after 59.195 seconds with 15 issues.
+Note: Some test targets reported failures:
+  - Fleet Command Release Tests (Swift Testing)
+  - Fleet Command Lint Tests (Swift Testing)
