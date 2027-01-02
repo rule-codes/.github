@@ -1,0 +1,399 @@
+core: allocations green (2 calls counted, 0 over, 0 to count by hand, 0 the tool failed on), validate green, unused green (1 of 3 public names used by none of 1 dependents), 0 s
+shard 2: 1 repositories in 0 s
+✔ Test "a repository is counted, validated and read for unused names, each by its command in its checkout" passed after 193.332 seconds.
+◇ Test case passing 1 argument hidden → false to "a repository without a head is refused, and a shard file without shards holds none" started.
+✔ Test "the places are read with the sweep's reasons, waivers from the checkout as it was fetched, and given to census" passed after 193.345 seconds.
+core: the shard's time ran out before this repository
+shard 1: 1 repositories in 0 s
+◇ Test case passing 1 argument hidden → true to "a repository without a head is refused, and a shard file without shards holds none" started.
+core: allocations empty (no public call), validate green, unused notrun (rule codes unused --json ended with 0), 0 s
+shard 2: 1 repositories in 0 s
+✔ Test "a repository that the graph does not name is counted without a key" passed after 198.266 seconds.
+core: hidden notrun (the shard's time ran out before this repository)
+core: hops notrun (the shard's time ran out before this repository)
+core: secrets notrun (the shard's time ran out before this repository)
+◇ Test case passing 3 arguments code → 1, late → false, said → "core/A.swift:1:2: error: no" to "a library that does not compile, or that the time stops, leaves the package uncounted" started.
+✔ Test "a repository without a head is refused, and a shard file without shards holds none" with 2 test cases passed after 201.597 seconds.
+core: the shard's time ran out while this repository was checked: counting Kit; left after them: Low, Bare
+shard 2: 1 repositories in 1 s
+◇ Test case passing 1 argument stopped → "allocations" to "an allocation count that the shard's time stops is notrun, and a finished one stays when a later step is stopped" started.
+✔ Test "a count that the shard's time stops names the targets it was at and those left" passed after 202.969 seconds.
+core: hidden notrun (not built in release: core/A.swift:1:2: error: no)
+core: hops notrun (not built in release: core/A.swift:1:2: error: no)
+core: secrets notrun (not built in release: core/A.swift:1:2: error: no)
+◇ Test case passing 1 argument stopped → "unused" to "an allocation count that the shard's time stops is notrun, and a finished one stays when a later step is stopped" started.
+core: the shard's time ran out while this repository was checked
+shard 2: 1 repositories in 1 s
+◇ Test case passing 1 argument stopped → "report" to "an allocation count that the shard's time stops is notrun, and a finished one stays when a later step is stopped" started.
+core: allocations green (2 calls counted, 0 over, 0 to count by hand, 0 the tool failed on), validate green, unused notrun (the shard's time ran out while this repository was checked), 0 s
+shard 2: 1 repositories in 1 s
+core: allocations green (2 calls counted, 0 over, 0 to count by hand, 0 the tool failed on), validate green, unused notrun (the shard's time ran out while this repository was checked), 0 s
+shard 2: 1 repositories in 1 s
+✔ Test "an allocation count that the shard's time stops is notrun, and a finished one stays when a later step is stopped" with 3 test cases passed after 211.586 seconds.
+core: hidden green (0 of 4 functions read state they are not given, 1 could not be followed)
+core: hops green (2 of 4 functions can change executor)
+core: secrets green (2 functions take a secret: 0 steps depend on it, 1 unknown)
+◇ Test case passing 3 arguments code → 124, late → true, said → "the shard's time ran out while this repository was checked" to "a library that does not compile, or that the time stops, leaves the package uncounted" started.
+✔ Test "a build that fails on the dependencies resolved for the package before it is made again without them" passed after 215.634 seconds.
+✔ Test "a repository that is not there yet is fetched from GitHub" passed after 216.434 seconds.
+core: waivers green (0 of 0 places left, 0 reasons that count)
+core: traps red (1 of 1 places left (1 finding), 0 reasons that count: Sources/A.swift:4)
+core: hidden notrun (the shard's time ran out while this repository was checked)
+core: hops notrun (the shard's time ran out while this repository was checked)
+core: secrets notrun (the shard's time ran out while this repository was checked)
+◇ Test case passing 1 argument shard → 0 to "a shard that the work does not hold is refused" started.
+✔ Test "a library that does not compile, or that the time stops, leaves the package uncounted" with 2 test cases passed after 222.395 seconds.
+core: waivers green (0 of 0 places left, 0 reasons that count)
+core: traps red (1 of 1 places left (1 finding), 0 reasons that count: Sources/A.swift:4)
+rule codes sweep reports: nothing beneath a package is pinned: cannot read /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-sweep-reports-9256f37b992a11964949ad30d18fc621/graph.json: left(Open failed: path: not found)
+a: interface notrun, readme notrun, coverage notrun (the shard's time ran out before this repository), laws notrun (the shard's time ran out before this repository), conformances notrun (the shard's time ran out before this repository), standard notrun (the shard's time ran out before this repository)
+shard 1: 1 repositories in 0 s
+◇ Test case passing 1 argument shard → 3 to "a shard that the work does not hold is refused" started.
+✔ Test "the reports, not the checks, write the README line, also for a repository reached after the deadline" passed after 226.974 seconds.
+core: waivers green (0 of 0 places left, 0 reasons that count)
+core: traps red (1 of 1 places left (1 finding), 0 reasons that count: Sources/A.swift:4)
+✔ Test "a shard that the work does not hold is refused" with 2 test cases passed after 230.777 seconds.
+✔ Test "the first of two nodes of one name is the graph's" passed after 230.777 seconds.
+a: hidden notrun (the shard's time ran out before this repository)
+a: hops notrun (the shard's time ran out before this repository)
+a: secrets notrun (the shard's time ran out before this repository)
+b: hidden notrun (the shard's time ran out before this repository)
+b: hops notrun (the shard's time ran out before this repository)
+b: secrets notrun (the shard's time ran out before this repository)
+✔ Test "the hidden-dependency count also writes the hop count of each repository, with the key of its build" passed after 230.838 seconds.
+core: waivers green (0 of 0 places left, 0 reasons that count)
+core: traps red (1 of 1 places left (1 finding), 0 reasons that count: Sources/A.swift:4)
+core: waivers green (0 of 0 places left, 0 reasons that count)
+core: traps red (1 of 1 places left (1 finding), 0 reasons that count: Sources/A.swift:4)
+✔ Test "a safe reason of a package beneath moves the key of traps, and no reason moves that of waivers" passed after 237.325 seconds.
+core: allocations green (2 calls counted, 0 over, 0 to count by hand, 0 the tool failed on), validate green, unused notrun (a sweep of a list reads no unused name), 1 s
+shard 2: 1 repositories in 1 s
+✔ Test "a package from outside that gets a new version is found with both versions and its takers" passed after 242.883 seconds.
+✔ Suite Test passed after 242.890 seconds.
+✔ Suite Outside passed after 242.891 seconds.
+core: allocations notrun (a dependency did not resolve at the sweep's head: leaf is at 1e64443, not be0f4d4), validate green, unused green (1 of 3 public names used by none of 1 dependents), 1 s
+shard 2: 1 repositories in 1 s
+core: hidden green (0 of 4 functions read state they are not given, 1 could not be followed)
+core: hops green (2 of 4 functions can change executor)
+core: secrets green (2 functions take a secret: 0 steps depend on it, 1 unknown)
+leaf: allocations green (2 calls counted, 0 over, 0 to count by hand, 0 the tool failed on), validate green, unused notrun (rule codes unused --json ended with 0), 0 s
+core: hidden notrun (a dependency did not resolve at the sweep's head: leaf is at b704151, not be0f4d4)
+core: hops notrun (a dependency did not resolve at the sweep's head: leaf is at b704151, not be0f4d4)
+core: secrets notrun (a dependency did not resolve at the sweep's head: leaf is at b704151, not be0f4d4)
+core: allocations green (2 calls counted, 0 over, 0 to count by hand, 0 the tool failed on), validate green, unused notrun (rule codes unused --json ended with 0), 0 s
+shard 1: 2 repositories in 1 s
+✔ Test "a count in which a dependency resolved to another commit is notrun" passed after 250.577 seconds.
+✔ Test "a slow repository leaves the others their share of the shard's time, and is counted again after them" passed after 250.646 seconds.
+core: allocations and validate reused from 
+shard 2: 1 repositories in 0 s
+core: allocations green (2 calls counted, 0 over, 0 to count by hand, 0 the tool failed on), validate green, unused green (1 of 3 public names used by none of 1 dependents), 0 s
+core: allocations green (2 calls counted, 0 over, 0 to count by hand, 0 the tool failed on), validate notrun, unused green (1 of 3 public names used by none of 1 dependents), 0 s
+shard 2: 1 repositories in 0 s
+shard 2: 1 repositories in 0 s
+◇ Test case passing 5 arguments name → "build", code → 1, late → false, hidden → "notrun: not built in release", hops → "notrun: not built in release" to "a build or a count that fails or is stopped is said in the lines it was for" started.
+✔ Test "a validate that the shard's time stops is notrun" passed after 255.816 seconds.
+core: allocations green (2 calls counted, 0 over, 0 to count by hand, 0 the tool failed on), validate green, unused green (1 of 3 public names used by none of 1 dependents), 0 s
+shard 2: 1 repositories in 0 s
+✔ Test "the inventory of the work goes to both commands, and its facts of the repository into the key of validate" passed after 260.842 seconds.
+core: allocations and validate reused from 
+shard 2: 1 repositories in 0 s
+core: hidden notrun (not built in release)
+core: hops notrun (not built in release)
+core: secrets notrun (not built in release)
+✔ Test "a shard without repositories writes empty counts" passed after 265.767 seconds.
+shard 2: 1 repositories in 0 s
+core: allocations green (2 calls counted, 0 over, 0 to count by hand, 0 the tool failed on), validate green, unused notrun (a sweep of a list reads no unused name), 1 s
+shard 2: 1 repositories in 1 s
+shard 2: 1 repositories in 0 s
+◇ Test case passing 1 argument manifest → "" to "a failed build of a package with no readable manifest, or no library product, stays the failure of that build" started.
+✔ Test "a repository or a dependency that cannot be fetched is notrun, and the reason is kept in a log" passed after 269.265 seconds.
+core: waivers green (0 of 0 places left, 0 reasons that count)
+core: traps red (1 of 1 places left (1 finding), 0 reasons that count: Sources/A.swift:4)
+core: hidden green (0 of 4 functions read state they are not given, 1 could not be followed (reused from  of : nothing it was measured on has changed))
+core: hops green (2 of 4 functions can change executor (reused from  of : nothing it was measured on has changed))
+core: secrets green (2 functions take a secret: 0 steps depend on it, 1 unknown (reused from  of : nothing it was measured on has changed))
+core: waivers green (0 of 0 places left, 0 reasons that count (reused from  of : nothing it was measured on has changed))
+core: traps red (1 of 1 places left (1 finding), 0 reasons that count: Sources/A.swift:4 (reused from  of : nothing it was measured on has changed))
+core: hidden notrun (not built in release: core/A.swift:1:2: error: no)
+core: hops notrun (not built in release: core/A.swift:1:2: error: no)
+core: secrets notrun (not built in release: core/A.swift:1:2: error: no)
+◇ Test case passing 1 argument manifest → "// swift-tools-version: 6.2
+import PackageDescription
+let package = Package(name: "core", targets: [.executableTarget(name: "tool")])
+" to "a failed build of a package with no readable manifest, or no library product, stays the failure of that build" started.
+core: waivers green (0 of 0 places left, 0 reasons that count)
+core: traps red (1 of 1 places left (1 finding), 0 reasons that count: Sources/A.swift:4)
+◇ Test case passing 5 arguments name → "build", code → 124, late → true, hidden → "notrun: the shard's time ran out while this repository was checked", hops → "notrun: the shard's time ran out while this repository was checked" to "a build or a count that fails or is stopped is said in the lines it was for" started.
+✔ Test "the places of a list are used again until a safe reason changes" passed after 279.901 seconds.
+shard 2: 1 repositories in 0 s
+✔ Test "a line that a frozen list keeps is used again, and a list without what the count is made with counts nothing" passed after 280.152 seconds.
+✔ Test "the command ends with 2 and says why when the work cannot be read" passed after 280.402 seconds.
+core: hidden notrun (not built in release: core/A.swift:1:2: error: no)
+core: hops notrun (not built in release: core/A.swift:1:2: error: no)
+core: secrets notrun (not built in release: core/A.swift:1:2: error: no)
+✔ Test "a failed build of a package with no readable manifest, or no library product, stays the failure of that build" with 2 test cases passed after 283.330 seconds.
+✔ Test "the command takes its shard, its work and the programs it runs" passed after 283.330 seconds.
+core: hidden notrun (the shard's time ran out while this repository was checked)
+core: hops notrun (the shard's time ran out while this repository was checked)
+core: secrets notrun (the shard's time ran out while this repository was checked)
+◇ Test case passing 5 arguments name → "hidden", code → 124, late → true, hidden → "notrun: the shard's time ran out while this repository was checked", hops → "green: 2 of 4 functions can change executor" to "a build or a count that fails or is stopped is said in the lines it was for" started.
+core: hidden green (0 of 4 functions read state they are not given, 1 could not be followed; of its library products alone, as the whole package is not built in release: /w/checkfleet/core/Sources/Benchmarks/B.swift:3:18: error: module 'Core' was not compiled for testing)
+core: hops green (2 of 4 functions can change executor; of its library products alone, as the whole package is not built in release: /w/checkfleet/core/Sources/Benchmarks/B.swift:3:18: error: module 'Core' was not compiled for testing)
+core: secrets green (2 functions take a secret: 0 steps depend on it, 1 unknown; of its library products alone, as the whole package is not built in release: /w/checkfleet/core/Sources/Benchmarks/B.swift:3:18: error: module 'Core' was not compiled for testing)
+✔ Test "a package of which only the libraries compile is counted on them, and its lines say so with the first error" passed after 287.545 seconds.
+core: hidden green (0 of 4 functions read state they are not given, 1 could not be followed)
+core: hops green (2 of 4 functions can change executor)
+core: secrets green (2 functions take a secret: 0 steps depend on it, 1 unknown)
+✔ Test "the hidden-dependency count, the secrets and the hop count run on one release build" passed after 289.017 seconds.
+core: hidden notrun (the shard's time ran out while this repository was checked)
+core: hops green (2 of 4 functions can change executor)
+core: secrets green (2 functions take a secret: 0 steps depend on it, 1 unknown)
+core: allocations green (2 calls counted, 0 over, 0 to count by hand, 0 the tool failed on), validate green, unused green (1 of 3 public names used by none of 1 dependents; 1 dependents not fetched), 0 s
+shard 2: 1 repositories in 0 s
+core: allocations green (2 calls counted, 0 over, 0 to count by hand, 0 the tool failed on), validate green, unused green (1 of 3 public names used by none of 1 dependents), 0 s
+shard 2: 1 repositories in 1 s
+core: allocations green (2 calls counted, 0 over, 0 to count by hand, 0 the tool failed on), validate green, unused notrun (no build), 0 s
+shard 2: 1 repositories in 0 s
+✔ Test "what census says when it writes no record, and each dependent that is not fetched, is kept in a log" passed after 294.825 seconds.
+core: waivers notrun (the shard's time ran out while this repository was checked)
+core: traps notrun (rule codes traps: the package does not build)
+core: hidden green (0 of 4 functions read state they are not given, 1 could not be followed)
+core: hops green (2 of 4 functions can change executor)
+core: secrets green (2 functions take a secret: 0 steps depend on it, 1 unknown)
+◇ Test case passing 5 arguments name → "hidden", code → 2, late → false, hidden → "notrun: rule codes hidden --json ended with 2", hops → "green: 2 of 4 functions can change executor" to "a build or a count that fails or is stopped is said in the lines it was for" started.
+✔ Test "a count reads the release form with its dependencies pinned, and validate the checkout as it was fetched" passed after 299.567 seconds.
+core: waivers notrun (the shard's time ran out while this repository was checked)
+core: traps notrun (rule codes traps took longer than 60 minutes)
+core: the shard's time ran out while this repository was checked
+leaf: the shard's time ran out while this repository was checked
+shard 1: 2 repositories in 1 s
+✔ Test "every repository of the shard is validated before any is counted" passed after 301.503 seconds.
+core: hidden notrun (rule codes hidden --json ended with 2)
+core: hops green (2 of 4 functions can change executor)
+core: secrets green (2 functions take a secret: 0 steps depend on it, 1 unknown)
+core: waivers notrun (the shard's time ran out before this repository)
+core: traps notrun (the shard's time ran out before this repository)
+✔ Test "a build or a count that fails or is stopped is said in the lines it was for" with 4 test cases passed after 304.412 seconds.
+core: waivers notrun (it takes a repository this runner cannot read)
+core: traps notrun (it takes a repository this runner cannot read)
+moved=true
+owed=0
+started=
+record=
+shards=[]
+places=[1]
+moved=true
+owed=0
+started=
+record=
+shards=[]
+places=[]
+moved=true
+owed=0
+started=
+record=
+shards=[]
+places=[1]
+moved=true
+owed=0
+started=
+record=
+shards=[]
+places=[1]
+✔ Test "places are owed until the state holds their code, and again when a safe reason beneath changes" passed after 308.859 seconds.
+core: waivers notrun (not fetched)
+core: traps notrun (not fetched)
+✔ Test "places that could not be measured are notrun and give census nothing" passed after 311.301 seconds.
+a: the shard's time ran out before this repository
+b: the shard's time ran out before this repository
+shard 1: 2 repositories in 0 s
+✔ Test "a repository reached after the deadline gets a notrun line for each check, and none is fetched" passed after 311.365 seconds.
+core: allocations notrun (it takes a repository this runner cannot read), validate green, unused notrun (it takes a repository this runner cannot read), 0 s
+shard 2: 1 repositories in 0 s
+✔ Test "a package that takes a repository this runner cannot read is only validated" passed after 315.004 seconds.
+✔ Test "a repository whose turn comes again after the time is spent is said to have been cut, in its line and in the output" passed after 319.323 seconds.
+core: allocations offplatform (its inventory row names platforms android, not apple), validate green, unused green (1 of 3 public names used by none of 1 dependents), 0 s
+shard 2: 1 repositories in 0 s
+◇ Test case passing 1 argument stopped → true to "the parts of a count are kept while the shard's time stops it, and removed when it ends" started.
+✔ Test "a repository that is not for this platform is not counted, and is validated all the same" passed after 321.173 seconds.
+core: hidden green (0 of 4 functions read state they are not given, 1 could not be followed)
+core: hops green (2 of 4 functions can change executor)
+core: secrets notrun (the shard's time ran out while this repository was checked)
+core: the shard's time ran out while this repository was checked
+shard 2: 1 repositories in 1 s
+◇ Test case passing 1 argument stopped → false to "the parts of a count are kept while the shard's time stops it, and removed when it ends" started.
+core: hidden notrun (it takes a repository this runner cannot read)
+core: hops notrun (it takes a repository this runner cannot read)
+core: secrets notrun (it takes a repository this runner cannot read)
+core: hidden notrun (not fetched)
+core: hops notrun (not fetched)
+core: secrets notrun (not fetched)
+✔ Test "secrets that the time stops, an unreadable repository and one not fetched are notrun in the counts" passed after 330.915 seconds.
+core: allocations green (2 calls counted, 0 over, 0 to count by hand, 0 the tool failed on), validate green, unused green (1 of 3 public names used by none of 1 dependents), 3 s
+shard 2: 1 repositories in 3 s
+✔ Test "the parts of a count are kept while the shard's time stops it, and removed when it ends" with 2 test cases passed after 335.226 seconds.
+✔ Test "a crash is told by its signal, and a stopped program is none" passed after 335.227 seconds.
+✔ Test "on Windows the tests a fork's crash left out run apart, and only a listed crash stays green" passed after 335.256 seconds.
+✔ Test "a run that has not read the compiler's version yet has no shard" passed after 335.312 seconds.
+✔ Test "a run that has read no compiler's version installs the released toolchain" passed after 335.721 seconds.
+✔ Test "a group without a package writes no result" passed after 336.252 seconds.
+✔ Test "each repository and the shard are told in the output" passed after 340.501 seconds.
+✔ Suite Test passed after 340.523 seconds.
+✔ Suite Checks passed after 340.524 seconds.
+✔ Test "a fork's tests are read from its event stream or its reports, and those that did not pass are named" passed after 345.601 seconds.
+✔ Test "with --container the group runs in that image and ends with its code" passed after 346.296 seconds.
+✔ Test "a repository this runner cannot read, and one the time did not reach, are not run" passed after 348.538 seconds.
+✔ Test "a line is said without the package's own colour and at most 300 characters of the last" passed after 348.556 seconds.
+◇ Test case passing 3 arguments file → "answers/checksum", answer → "exit 1", said → "swift package compute-checksum" to "an SDK that cannot be measured, is another one, or cannot be installed leaves the package notrun" started.
+✔ Test "a folder imports a test framework when one Swift file in it does" passed after 348.556 seconds.
+✔ Test "for a device each package's scheme is built by Xcode, on every platform its row admits" passed after 349.061 seconds.
+◇ Test case passing 3 arguments file → "answers/checksum", answer → "echo 0000; exit 0", said → "0000" to "an SDK that cannot be measured, is another one, or cannot be installed leaves the package notrun" started.
+✔ Test "a library that only the released toolchain cannot build is red and names it" passed after 351.457 seconds.
+◇ Test case passing 3 arguments file → "answers/./sdk", answer → "exit 1", said → "swift sdk install" to "an SDK that cannot be measured, is another one, or cannot be installed leaves the package notrun" started.
+✔ Test "a fatal error is the first error" passed after 351.457 seconds.
+✔ Test "an SDK that cannot be measured, is another one, or cannot be installed leaves the package notrun" with 3 test cases passed after 353.354 seconds.
+✔ Test "an answer is whole when at most five repositories fewer were read, for any count" passed after 353.354 seconds.
+✔ Test "the organizations are what a census holds, and a lost page gives the status 1" passed after 353.587 seconds.
+✔ Test "a log that holds only the warning says that the step wrote nothing" passed after 353.587 seconds.
+✔ Test "a released toolchain that cannot be installed leaves the package notrun" passed after 354.723 seconds.
+✔ Test "a pinned repository takes the commit given, or its pushed head" passed after 354.723 seconds.
+✔ Test "gh that cannot be started is named" passed after 354.870 seconds.
+✔ Test "the folder of a file is what stands before its last slash" passed after 354.871 seconds.
+◇ Test case passing 1 argument info → "" to "a compiler that names no usable folder of libraries links none" started.
+✔ Test "the first error is the compiler's, named from its checkout, and at most 400 characters of it" passed after 354.871 seconds.
+◇ Test case passing 1 argument info → "{"paths": {"runtimeResourcePath": "/a\u0000b"}, "target": {"triple": "t"}}" to "a compiler that names no usable folder of libraries links none" started.
+✔ Test "a compiler that names no usable folder of libraries links none" with 2 test cases passed after 359.734 seconds.
+✔ Test "a library that only the Embedded build cannot build is red with its error" passed after 362.213 seconds.
+✔ Test "on Windows and with default traits, each way a package can end has its own state and reason" passed after 363.751 seconds.
+✔ Test "a commit that names no repository, or that GitHub gives no time of, is refused" passed after 363.821 seconds.
+✔ Test "a log without an error line gives its last lines, not the build system's warning" passed after 363.821 seconds.
+✔ Test "an answer gives a head for each repository with a name and a commit, and no other organization's profile" passed after 363.821 seconds.
+✔ Test "a list's result is kept, taken again for the same commit, and each build has the list's versions" passed after 366.656 seconds.
+the scratch folder /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-b051b70bbf52325aae85d0bda2e0cde4/s could not be removed: stat(posix(2))
+✔ Test "a scratch folder whose removal fails is passed over" passed after 366.664 seconds.
+✔ Test "a list gives its own commits, is kept beside the file with its earlier results, and pins tools at their pushed heads" passed after 366.969 seconds.
+✔ Test "what cannot be asked or read is named, with the status 2" passed after 367.690 seconds.
+✔ Test "a package of tests beside the package is measured too, and its tests are added" passed after 368.873 seconds.
+✔ Test "a folder that cannot be written stops the group, and each package without a result says so" passed after 369.508 seconds.
+✔ Test "a repository without an owner has a mirror under its own name" passed after 369.508 seconds.
+✔ Test "the output holds the start and each pinned head" passed after 369.736 seconds.
+✔ Test "where no scratch folder can be removed, that is said" passed after 369.736 seconds.
+✔ Test "a list with other commits, another digest or without a repository asked for is refused" passed after 370.071 seconds.
+✔ Test "the organizations read are the census's own, else the three, and the forks where they are asked for" passed after 370.071 seconds.
+✔ Test "a head asked for takes the place of the pushed one, whatever the capitals" passed after 370.072 seconds.
+✔ Test "a compile error in a checkout is owned by that dependency, one of the package itself by nobody" passed after 370.072 seconds.
+✔ Test "the heads of three organizations are written, with those asked for in their place" passed after 370.913 seconds.
+✔ Test "a file of heads is sorted by name and owner, and holds only text that JSON reads back" passed after 370.913 seconds.
+✔ Test "a platform or a group that does not exist is refused before anything is written" passed after 371.400 seconds.
+--only also names text, which is no public repository
+✔ Test "a repository asked for in other capitals is spelled out, one of several that is not there is said, and none at all is refused" passed after 371.400 seconds.
+✔ Test "on Windows a fork whose tests its original cannot compile there either is built and not tested, and a gap of the fork stays red" passed after 371.699 seconds.
+✔ Test "a list is read from the repository of the run, and no earlier result is no fault" passed after 371.966 seconds.
+build: no after 0 builds, 0 s
+the part is divided: the build was killed (round 1); it may have run out of memory
+build 2 of the part: 1 repositories tested, 1 members
+red alpha its sources do not compile: alpha
+build: yes after 0 builds, 1 s
+✔ Test "an old commit gives the heads of the last moment it was one, and a commit that still is one the pushed heads" passed after 373.767 seconds.
+✔ Suite Test passed after 373.776 seconds.
+✔ Test "a part that tests one repository has the longer deadline, and one run of its tests stays longer under a later one" passed after 373.767 seconds.
+✔ Suite Heads passed after 373.777 seconds.
+build: no after 0 builds, 1 s
+the part is divided: the build was killed (round 1); it may have run out of memory
+build 2 of the part: 1 repositories tested, 1 members
+listing: exited(code: 1) after 2 s
+tests: 2 s
+build 3 of the part: 1 repositories tested, 1 members
+notrun beta the part's time ran out before its build could start
+✔ Test "a half whose turn comes after the time is spent is not built" passed after 375.582 seconds.
+✔ Test "a build that its halves would lighten leaves them a third of the time" passed after 375.582 seconds.
+red alpha its sources do not compile: alpha
+build: yes after 0 builds, 1 s
+✔ Test "the record joins the results of the parts with their pushes, and its summary is added to the step's" passed after 376.294 seconds.
+◇ Test case passing 1 argument condition → "On" to "tests that should run and did not are given no reason" started.
+✔ Test "the harness record is named by tool, start and run" passed after 376.294 seconds.
+✔ Suite Test passed after 376.304 seconds.
+✔ Suite Record passed after 376.305 seconds.
+✔ Suite Harness passed after 376.306 seconds.
+◇ Test case passing 1 argument condition → "Inner" to "tests that should run and did not are given no reason" started.
+◇ Test case passing 1 argument condition → "!Lid" to "tests that should run and did not are given no reason" started.
+✔ Test "a test file is set aside only where each file that does not compile is a test" passed after 378.383 seconds.
+◇ Test case passing 1 argument condition → "Custom" to "tests that should run and did not are given no reason" started.
+◇ Test case passing 1 argument condition → "os(Linux)" to "tests that should run and did not are given no reason" started.
+✔ Test "tests that should run and did not are given no reason" with 5 test cases passed after 378.416 seconds.
+listing: exited(code: 1) after 2 s
+tests: 2 s
+build 3 of the part: 1 repositories tested, 1 members
+red beta its sources do not compile: beta
+build: yes after 0 builds, 1 s
+listing: exited(code: 1) after 2 s
+tests: 2 s
+✔ Test "a part whose build is killed is divided, and each half has a result of its own" passed after 381.848 seconds.
+✔ Test "a package whose every test file is for another platform has that as its reason" passed after 381.923 seconds.
+offplatform alpha its inventory row names platforms apple, not linux
+build: yes after 0 builds, 1 s
+listing: exited(code: 1) after 2 s
+green beta it builds; no test of it was found
+tests: 2 s
+✔ Test "a package for other platforms is offplatform, although its sources do not compile here" passed after 385.333 seconds.
+✔ Test "a build of several repositories that did not end says that the part's time ran out" passed after 385.333 seconds.
+✔ Test "a test that is not a call is named as it stands" passed after 385.334 seconds.
+red alpha a
+build: yes after 0 builds, 0 s
+✔ Test "for Embedded Swift each library target is built by itself and each Embedded test program is run" passed after 385.707 seconds.
+✔ Suite Test passed after 385.719 seconds.
+✔ Suite Run passed after 385.720 seconds.
+✔ Suite Package passed after 385.721 seconds.
+◇ Test case passing 1 argument condition → "Lid" to "tests that all stand behind a trait off by default have that as their reason" started.
+✔ Test "another platform has reasons of its own, one that is unknown and a folder that cannot be told have none" passed after 385.765 seconds.
+◇ Test case passing 1 argument condition → "Lid && !os(Windows)" to "tests that all stand behind a trait off by default have that as their reason" started.
+◇ Test case passing 1 argument condition → "Lid && !DEBUG" to "tests that all stand behind a trait off by default have that as their reason" started.
+✔ Test "no stored result is reused for a package for other platforms" passed after 385.801 seconds.
+◇ Test case passing 1 argument condition → "Lid || os(Windows)" to "tests that all stand behind a trait off by default have that as their reason" started.
+✔ Test "tests that all stand behind a trait off by default have that as their reason" with 4 test cases passed after 385.842 seconds.
+✔ Test "only the files of a trace are kept, and what cannot be moved or written is said" passed after 386.192 seconds.
+listing: exited(code: 1) after 2 s
+tests: 2 s
+build 2 of the part: 1 repositories tested, 1 members
+red beta its sources do not compile: beta
+build: yes after 0 builds, 1 s
+listing: exited(code: 1) after 2 s
+tests: 2 s
+✔ Test "a fork left out of the graph of its part is built after the others" passed after 391.292 seconds.
+build: no after 0 builds, 1 s
+the part is divided: the build was killed (round 1); it may have run out of memory
+build 2 of the part: 1 repositories tested, 1 members
+notrun alpha the build did not end before the part's deadline: the part's time ran out on one build of 2 repositories: rule: time limit of 10 s reached
+notrun beta the build did not end before the part's deadline: the part's time ran out on one build of 2 repositories: rule: time limit of 10 s reached
+✔ Test "a first build that has the whole time and does not end names the build" passed after 396.480 seconds.
+the part is divided: the build wrote no output for 10 s: rule: no output for 10 s
+build 2 of the part: 1 repositories tested, 1 members
+✔ Test "a program that is past the limit is ended, and what still ran is named" passed after 397.632 seconds.
+✔ Test "a limit that has passed leaves a second, so that the program is ended and not started without one" passed after 397.632 seconds.
+✔ Test "what is said is a line of its own, and nothing is no line" passed after 397.632 seconds.
+✔ Test "a program's output is said under its command, and the last 400 lines are kept where asked" passed after 397.764 seconds.
+✔ Suite Test passed after 397.774 seconds.
+✔ Suite Log passed after 397.775 seconds.
+✔ Suite Macos passed after 397.776 seconds.
+✔ Test "test files that declare no test, and a sweep of every trait, give no reason" passed after 397.795 seconds.
+red alpha its sources do not compile: alpha
+build: yes after 0 builds, 1 s
+listing: exited(code: 1) after 2 s
+tests: 2 s
+build 3 of the part: 1 repositories tested, 1 members
+red beta its sources do not compile: beta
+build: yes after 0 builds, 1 s
+listing: exited(code: 1) after 2 s
+tests: 2 s
+✔ Test "a part whose build stalls is divided, and each half has a result of its own" passed after 404.109 seconds.
+notrun alpha the part's time ran out before its build ended: rule: time limit of 20 s reached
+build 3 of the part: 1 repositories tested, 1 members
+notrun beta the part's time ran out before its build could start
+✔ Test "a half that still builds when the time is spent names the time of the part, not its own build" passed after 411.764 seconds.
+✔ Suite Test passed after 411.774 seconds.
+✔ Suite Run passed after 411.775 seconds.
+✔ Suite Part passed after 411.777 seconds.
+✔ Suite Sweep passed after 411.779 seconds.
+✔ Suite Application passed after 411.783 seconds.
+✔ Suite Fleet passed after 411.784 seconds.
+✔ Test run with 438 tests in 102 suites passed after 411.785 seconds.

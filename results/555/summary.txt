@@ -1,0 +1,48 @@
+===== SUMMARY (pkg rule-codes/fleet@4391c2794b31ca8d4bb88a3d0842baff6cb4540d --experimental-maximum-parallelization-width 3 --filter ^.extension.in.Fleet_Command.:Fleet.Fleet/Application/Sweep/, exit 0) =====
+red c error: Dependencies could not be resolved because no versions of 'c' match the requirement 0.5.0 and root depends on 'c' 0.5.0.
+red must-fail error: Dependencies could not be resolved because no versions of 'must-fail' match the requirement 999.0.0 and root depends on 'must-fail' 999.0.0.
+red slow ✘ Test a() failed after 0.1 seconds with 1 issue.
+rule-codes/fleet 4391c279
+the packages of its group do not resolve in one project: error: Dependencies could not be resolved because root depends on 'b' 0.1.0..<0.2.0 and root depends on 'c' 0.1.0..<0.2.0.
+◇ Test case passing 1 argument line → "Executed 12 tests, with 0 failures" to "a line that names none" started.
+◇ Test case passing 1 argument line → "Executed 12 tests, with 0 failures" to "a line that says how the run went is marked" started.
+◇ Test case passing 1 argument line → "Executed 12 tests, with 1 failure" to "a line that names a failure" started.
+◇ Test case passing 1 argument line → "Test run with 1 test" to "a line that says how the run went is marked" started.
+◇ Test case passing 1 argument line → "Test run with 3 tests in 1 suite passed" to "a line that names none" started.
+◇ Test case passing 1 argument line → "a: error: could not y" to "a line that says how the run went is marked" started.
+◇ Test case passing 1 argument line → "error: failed to z" to "a line that says how the run went is marked" started.
+◇ Test case passing 1 argument line → "error: x not found" to "a line that says how the run went is marked" started.
+◇ Test case passing 1 argument line → "✘ Suite A failed" to "any other line is not marked" started.
+◇ Test case passing 1 argument line → "✘ Test a() failed after 1 s" to "a line that says how the run went is marked" started.
+◇ Test case passing 1 argument line → "✘ Test a() failed" to "a line that says how the run went is marked" started.
+◇ Test case passing 1 argument line → "✘ Test one() recorded an issue at A.swift:3:9" to "a line that names a failure" started.
+◇ Test case passing 1 argument line → "✘ Test run with 3 tests in 1 suite failed after 0.1 seconds" to "a line that names a failure" started.
+◇ Test case passing 1 argument line → "􀢄 Test a() recorded an issue" to "a line that says how the run went is marked" started.
+✔ Test run with 438 tests in 102 suites passed after 411.785 seconds.
+----- failed expectations -----
+◇ Test case passing 1 argument line → "✘ Test one() recorded an issue at A.swift:3:9" to "a line that names a failure" started.
+✔ Test "a line that names none" with 4 test cases passed after 121.856 seconds.
+◇ Test case passing 1 argument line → "/w/A.swift:3:9: error: cannot find x" to "a line that names a failure" started.
+✔ Test "each failing line is kept with the three after it, and at most 200 lines of 400 characters" passed after 121.881 seconds.
+◇ Test case passing 1 argument line → "Fatal error: out of range" to "a line that names a failure" started.
+◇ Test case passing 1 argument line → "􀢄 Test a() recorded an issue" to "a line that says how the run went is marked" started.
+✔ Test "a run is one whose output says that tests ran" passed after 163.983 seconds.
+◇ Test case passing 1 argument line → "ab abc1234" to "any other line is not marked" started.
+✔ Test "a line that says how the run went is marked" with 15 test cases passed after 163.983 seconds.
+◇ Test case passing 1 argument line → "a/b abc1234 x" to "any other line is not marked" started.
+----- error lines -----
+red c error: Dependencies could not be resolved because no versions of 'c' match the requirement 0.5.0 and root depends on 'c' 0.5.0.
+red must-fail error: Dependencies could not be resolved because no versions of 'must-fail' match the requirement 999.0.0 and root depends on 'must-fail' 999.0.0.
+the packages of its group do not resolve in one project: error: Dependencies could not be resolved because root depends on 'b' 0.1.0..<0.2.0 and root depends on 'c' 0.1.0..<0.2.0.
+◇ Test case passing 1 argument line → "/w/A.swift:3:9: error: cannot find x" to "a line that names a failure" started.
+◇ Test case passing 1 argument line → "Fatal error: out of range" to "a line that names a failure" started.
+◇ Test case passing 1 argument line → "a: error: could not y" to "a line that says how the run went is marked" started.
+◇ Test case passing 1 argument line → "error: failed to z" to "a line that says how the run went is marked" started.
+◇ Test case passing 1 argument line → "error: x not found" to "a line that says how the run went is marked" started.
+◇ Test case passing 1 argument line → "error: x" to "any other line is not marked" started.
+◇ Test case passing 2 arguments line → "1error: a", isError → true to "an error line has the word error, not the end of a longer one" started.
+◇ Test case passing 2 arguments line → "Xerror: a", isError → true to "an error line has the word error, not the end of a longer one" started.
+◇ Test case passing 2 arguments line → "a.swift:1:2: error: a", isError → true to "an error line has the word error, not the end of a longer one" started.
+◇ Test case passing 2 arguments line → "error: a", isError → true to "an error line has the word error, not the end of a longer one" started.
+◇ Test case passing 2 arguments line → "terror: error: a", isError → true to "an error line has the word error, not the end of a longer one" started.
+◇ Test case passing 3 arguments code → 1, late → false, said → "core/A.swift:1:2: error: no" to "a library that does not compile, or that the time stops, leaves the package uncounted" started.
