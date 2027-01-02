@@ -8,7 +8,7 @@ name: sweep
 #
 # The jobs: `heads` reads every head once; `tool` also names the image and compiler; `plan` leaves out what a stored result answers and plans the parts; `tool` builds rule; `part` builds and tests one
 # part at exactly those heads; `lint` lints one shard; `checks` runs the allocation count and the repository rules
-# of one shard, and reads which public names no dependent uses (`unused`) and posts them to rule.codes; `parts` keeps what the shards counted of an allocation count their time stopped, for the next sweep; `reports` reads the interface, coverage, laws and conformances of one shard, checks each README against that interface, and checks that a package whose tests name a clause covers its document (rule-codes/Issues#303), counts the tests of the packages in scope of rule-codes/Issues#270, and posts them to rule.codes; `readmes` commits each README that the generator writes differently now to its repository's main;
+# of one shard, and reads which public names no dependent uses (`unused`) and posts them, and the declarations the allocation count leaves out, to rule.codes; `parts` keeps what the shards counted of an allocation count their time stopped, for the next sweep; `reports` reads the interface, coverage, laws and conformances of one shard, checks each README against that interface, and checks that a package whose tests name a clause covers its document (rule-codes/Issues#303), counts the tests of the packages in scope of rule-codes/Issues#270, and posts them to rule.codes; `readmes` commits each README that the generator writes differently now to its repository's main;
 # `settings` reads the description and ci.yml of each repository; `hidden` counts the hidden dependencies of one shard on Linux, and on the same build its hops and the secrets check; `places` lists the places of one shard that can crash and those that switch off the check for data races, and posts them to rule.codes; `record` writes the record to the branch `sweeps` and posts it to rule.codes. `control` comes before every job that measures: a package that must fail is measured first, and `alarm` opens or closes the issue of a check that did not measure. A check that builds nothing (validate, lint, interface, coverage, conformances, readme, standard, hops, hidden, traps, waivers) is judged the same way, the lint in `lint-control` after its tools; one that does not fail as it must leaves its results out of the run. What census decides from stored facts (settings, conformances, lint, growth, replay, package cycle, unlinked parts, body copy) census judges itself (`census controls`), and the run only raises or closes the alarm. The callers (sweep-linux.yml, sweep-macos.yml) hold the triggers and the one-at-a-time group.
 # Each step is one command of `rule codes sweep` (fetch, graph, choose, plan, part, lint, checks, reports) or of census (settings among them).
 #
@@ -1009,6 +1009,11 @@ jobs:
       - name: Post the unused names to rule.codes
         if: always() && inputs.list == ''
         run: out/census post --kind unused work/reports/unused/
+      # Census joins the places of the public declarations the count leaves out with the reasons stated there. Only a
+      # whole count writes its record. A probe and a run at a baseline say nothing of main.
+      - name: Post the declarations not counted to rule.codes
+        if: ${{ !cancelled() && inputs.at == '' && inputs.list == '' && (inputs.again || inputs.only == '') }}
+        run: if compgen -G "work/reports/uncounted/*.json" > /dev/null; then out/census post --kind reasons --strict work/reports/uncounted/; fi
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
