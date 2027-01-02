@@ -1,0 +1,12 @@
+===== SUMMARY (pkg rule-codes/fleet --filter Fleet_Trap_Tests, exit 1) =====
+rule-codes/fleet 4c4c734b
+✘ Test "a keyed container, a lent text and a boxed number take every value, and a capacity or a setting does not" failed after 108.906 seconds with 1 issue.
+✘ Test "a keyed container, a lent text and a boxed number take every value, and a capacity or a setting does not" recorded an issue at Fleet.Trap Tests.swift:1988:13: Expectation failed: try Self.places(source) == ["unseen NSMutableArray(capacity: n)", "unseen kept.set(text, forKey: text)"]
+✘ Test run with 398 tests in 22 suites failed after 109.497 seconds with 1 issue.
+----- failed expectations -----
+✘ Test "a keyed container, a lent text and a boxed number take every value, and a capacity or a setting does not" recorded an issue at Fleet.Trap Tests.swift:1988:13: Expectation failed: try Self.places(source) == ["unseen NSMutableArray(capacity: n)", "unseen kept.set(text, forKey: text)"]
+↳ try Self.places(source) == ["unseen NSMutableArray(capacity: n)", "unseen kept.set(text, forKey: text)"] → false
+◇ Test case passing 3 arguments span → "OutputSpan<Int>", name → "withUnsafeMutableBufferPointer", buffer → "UnsafeMutableBufferPointer<Int>" to "a count the library checks when a closure returns is a place where it is written" started.
+◇ Test case passing 3 arguments span → "OutputRawSpan", name → "withUnsafeMutableBytes", buffer → "UnsafeMutableRawBufferPointer" to "a count the library checks when a closure returns is a place where it is written" started.
+◇ Test case passing 1 argument edit → ("Slot {", "Slot: Codable {") to "a reason ends when the type that keeps the bound gets an initializer from a conformance" started.
+----- error lines -----
