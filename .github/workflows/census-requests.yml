@@ -4,7 +4,7 @@ name: census requests
 # `Request Growth Tests` fills a store at two sizes and makes each request; this run measures each server at the head
 # of its main, in release on Linux against PostgreSQL, and posts one record a server to rule.codes, which shows each
 # request with its growth and its budget (census_counts, /repositories/counts). "What a request allocates", in
-# rule-works/census, census-server/README.md, says how.
+# rule-works/census, census-cli/README.md, says how.
 #
 # A release build and measurement take up to an hour a server, on free runners of a public repository.
 # census's run starts it when it read a moved head of a repository that a measured server depends on (census.yml), not on a
@@ -85,7 +85,7 @@ jobs:
           # rule.codes answers the requests of census and coordination, on one Clever Cloud instance of size S, 2 GB. It
           # held at most 1082 MiB in 24 hours of its log, to 23 December 2026 15:47 UTC (rule-works/rule-codes-host#17).
           # Both change with the deployment: a repair of what it holds, or another size, moves them here.
-          - { name: census, package: census-server, growth: CENSUS_GROWTH, instance: 2147483648, held: 1134559232, private: true }
+          - { name: census, package: census-cli, growth: CENSUS_GROWTH, instance: 2147483648, held: 1134559232, private: true }
           - { name: coordination, package: ., growth: COORDINATION_GROWTH, instance: 2147483648, held: 1134559232, private: true }
           # Not deployed, so this is an assumption: one nano, 512 MB. `held` is a glibc release build over an empty
           # PostgreSQL 16 database, read from /proc on 23 December 2026: delivery@d27f734 30200 kB after 100 requests

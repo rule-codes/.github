@@ -1,4 +1,4 @@
-# The `census` command (rule-works/census, its census-server leaf), built from the commit `sha` (chosen when it
+# The `census` command (rule-works/census, its census-cli leaf), built from the commit `sha` (chosen when it
 # is empty) in the image `image` with the Swift standard library inside it, and kept in the cache for that commit, at
 # out/census. It runs on the runner itself: `out/census ...`. With `sha` empty it is the newest commit whose reader
 # version is the one the live server stores: the server refuses any other, so a raised version waits for its release.
@@ -62,7 +62,14 @@ runs:
         MACOS_READ_RULE_WORKS: ${{ inputs.token }}
       run: |
         status=0
-        rule codes sweep build --repository rule-works/census --commit "${{ steps.head.outputs.sha }}" --path census-server \
+        # A commit from before 2 January 2027 holds the command in census-server, which now names the server. This goes
+        # once the live server stores reader version 37 or later: then no commit from before that day is chosen.
+        sha="${{ steps.head.outputs.sha }}"
+        git clone --quiet --filter=blob:none --no-checkout https://github.com/rule-works/census "$RUNNER_TEMP/census-folder"
+        folder=census-server
+        if [ -n "$(git -C "$RUNNER_TEMP/census-folder" ls-tree "$sha" census-cli)" ]; then folder=census-cli; fi
+        rm -rf "$RUNNER_TEMP/census-folder"
+        rule codes sweep build --repository rule-works/census --commit "$sha" --path "$folder" \
           --product census --configuration release --into out/census --image "${{ inputs.image }}" --source work-census \
           > "$RUNNER_TEMP/census-build.txt" 2>&1 || status=$?
         grep -E '^(::error::|census of |rule codes sweep build: )' "$RUNNER_TEMP/census-build.txt" || true
