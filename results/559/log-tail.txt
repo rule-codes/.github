@@ -1,0 +1,399 @@
+◇ Suite Unit started.
+◇ Test "a colour read from red, green and blue is written back as the same three" started.
+◇ Test "a colour lighter than white is written as white, the last step" started.
+◇ Test "a terminal of sixteen colours gets the palette colour of the strong channels, bright when the colour is light" started.
+◇ Test "a grey is written as a step of the grey ramp, any other colour as a place in the cube" started.
+◇ Test "an index of 256 is a palette colour, a place in the cube or a grey" started.
+◇ Test "each capability has its own form" started.
+◇ Test "every palette colour has its xterm value" started.
+◇ Test "linear light survives the way through a colour" started.
+◇ Test "a colour shows its red, green, blue and alpha when debugged" started.
+◇ Test "an error says which component is wrong and with what value" started.
+◇ Test "Half a turn is never turned round, and only the longer arc goes a whole turn between equal hues" started.
+◇ Suite Unit started.
+◇ Suite Test started.
+◇ Suite Unit started.
+◇ Test "A grey takes the hue of the other colour" started.
+◇ Test "A colour outside sRGB is mixed unclipped in sRGB" started.
+◇ Test "Shares of zero and one, and shares beyond them, give the ends" started.
+◇ Test "Each arc goes its own way round" started.
+◇ Test "Two transparent colours give the clear colour" started.
+◇ Test "Transparency weighs the components in sRGB" started.
+◇ Test "A mix is the same from both sides" started.
+◇ Test "An increasing hue one way is a decreasing hue the other way" started.
+◇ Test "A transparent colour gives its transparency and no colour" started.
+◇ Suite Unit started.
+◇ Test "A share next to an end gives a colour next to that end" started.
+◇ Test "Two greys give a grey" started.
+◇ Test "A share of zero gives the colour, and transparency is kept" started.
+◇ Test "Lighter and darker move the lightness by the share, keep the hue and stay in the gamut" started.
+◇ Test "Mapping leaves a colour inside the gamut as it is" started.
+◇ Test "The whole share gives white and black" started.
+◇ Test "Mapping into a gamut gives up chroma only" started.
+◇ Test case passing 3 arguments red → 0, green → 0, blue → 0 to "a colour read from red, green and blue is written back as the same three" started.
+◇ Test case passing 3 arguments red → 255, green → 255, blue → 255 to "a colour read from red, green and blue is written back as the same three" started.
+◇ Test case passing 3 arguments red → 255, green → 0, blue → 0 to "a colour read from red, green and blue is written back as the same three" started.
+◇ Test case passing 3 arguments red → 128, green → 64, blue → 32 to "a colour read from red, green and blue is written back as the same three" started.
+◇ Test case passing 4 arguments red → 0, green → 0, blue → 0, palette → .black to "a terminal of sixteen colours gets the palette colour of the strong channels, bright when the colour is light" started.
+◇ Test case passing 4 arguments red → 120, green → 135, blue → 120, palette → .brightBlack to "a terminal of sixteen colours gets the palette colour of the strong channels, bright when the colour is light" started.
+◇ Test case passing 4 arguments red → 60, green → 60, blue → 60, palette → .black to "a terminal of sixteen colours gets the palette colour of the strong channels, bright when the colour is light" started.
+◇ Test case passing 3 arguments red → 1, green → 2, blue → 3 to "a colour read from red, green and blue is written back as the same three" started.
+◇ Test case passing 4 arguments red → 140, green → 110, blue → 145, palette → .brightBlack to "a terminal of sixteen colours gets the palette colour of the strong channels, bright when the colour is light" started.
+◇ Test case passing 3 arguments red → 254, green → 127, blue → 200 to "a colour read from red, green and blue is written back as the same three" started.
+◇ Test case passing 4 arguments red → 130, green → 130, blue → 130, palette → .white to "a terminal of sixteen colours gets the palette colour of the strong channels, bright when the colour is light" started.
+◇ Test case passing 4 arguments index → 9, red → 255, green → 0, blue → 0 to "an index of 256 is a palette colour, a place in the cube or a grey" started.
+◇ Test case passing 4 arguments red → 230, green → 230, blue → 230, palette → .brightWhite to "a terminal of sixteen colours gets the palette colour of the strong channels, bright when the colour is light" started.
+◇ Test case passing 4 arguments red → 0, green → 0, blue → 0, index → 232 to "a grey is written as a step of the grey ramp, any other colour as a place in the cube" started.
+◇ Test case passing 4 arguments red → 120, green → 0, blue → 0, palette → .red to "a terminal of sixteen colours gets the palette colour of the strong channels, bright when the colour is light" started.
+◇ Test case passing 4 arguments index → 17, red → 0, green → 0, blue → 95 to "an index of 256 is a palette colour, a place in the cube or a grey" started.
+◇ Test case passing 4 arguments red → 0, green → 100, blue → 0, palette → .green to "a terminal of sixteen colours gets the palette colour of the strong channels, bright when the colour is light" started.
+◇ Test case passing 4 arguments index → 16, red → 0, green → 0, blue → 0 to "an index of 256 is a palette colour, a place in the cube or a grey" started.
+◇ Test case passing 4 arguments red → 0, green → 0, blue → 200, palette → .blue to "a terminal of sixteen colours gets the palette colour of the strong channels, bright when the colour is light" started.
+◇ Test case passing 4 arguments index → 52, red → 95, green → 0, blue → 0 to "an index of 256 is a palette colour, a place in the cube or a grey" started.
+◇ Test case passing 4 arguments red → 100, green → 100, blue → 0, palette → .yellow to "a terminal of sixteen colours gets the palette colour of the strong channels, bright when the colour is light" started.
+◇ Test case passing 4 arguments red → 20, green → 20, blue → 20, index → 233 to "a grey is written as a step of the grey ramp, any other colour as a place in the cube" started.
+◇ Test case passing 4 arguments index → 110, red → 135, green → 175, blue → 215 to "an index of 256 is a palette colour, a place in the cube or a grey" started.
+◇ Test case passing 4 arguments red → 100, green → 0, blue → 100, palette → .magenta to "a terminal of sixteen colours gets the palette colour of the strong channels, bright when the colour is light" started.
+◇ Test case passing 4 arguments index → 231, red → 255, green → 255, blue → 255 to "an index of 256 is a palette colour, a place in the cube or a grey" started.
+◇ Test case passing 4 arguments index → 232, red → 8, green → 8, blue → 8 to "an index of 256 is a palette colour, a place in the cube or a grey" started.
+◇ Test case passing 4 arguments red → 0, green → 100, blue → 100, palette → .cyan to "a terminal of sixteen colours gets the palette colour of the strong channels, bright when the colour is light" started.
+◇ Test case passing 4 arguments red → 100, green → 100, blue → 160, palette → .white to "a terminal of sixteen colours gets the palette colour of the strong channels, bright when the colour is light" started.
+◇ Test case passing 4 arguments index → 255, red → 238, green → 238, blue → 238 to "an index of 256 is a palette colour, a place in the cube or a grey" started.
+◇ Test case passing 4 arguments red → 128, green → 128, blue → 128, index → 244 to "a grey is written as a step of the grey ramp, any other colour as a place in the cube" started.
+◇ Test case passing 4 arguments red → 70, green → 30, blue → 20, palette → .black to "a terminal of sixteen colours gets the palette colour of the strong channels, bright when the colour is light" started.
+◇ Test case passing 4 arguments red → 255, green → 76, blue → 76, palette → .brightRed to "a terminal of sixteen colours gets the palette colour of the strong channels, bright when the colour is light" started.
+◇ Test case passing 4 arguments red → 0, green → 255, blue → 0, palette → .brightGreen to "a terminal of sixteen colours gets the palette colour of the strong channels, bright when the colour is light" started.
+◇ Test case passing 4 arguments red → 255, green → 255, blue → 255, index → 255 to "a grey is written as a step of the grey ramp, any other colour as a place in the cube" started.
+◇ Test case passing 4 arguments red → 255, green → 255, blue → 0, palette → .brightYellow to "a terminal of sixteen colours gets the palette colour of the strong channels, bright when the colour is light" started.
+◇ Test case passing 4 arguments red → 255, green → 76, blue → 255, palette → .brightMagenta to "a terminal of sixteen colours gets the palette colour of the strong channels, bright when the colour is light" started.
+◇ Test case passing 4 arguments arc → .shorter, start → 0.0, end → 180.0, middle → 90.0 to "Half a turn is never turned round, and only the longer arc goes a whole turn between equal hues" started.
+◇ Test case passing 4 arguments red → 0, green → 255, blue → 255, palette → .brightCyan to "a terminal of sixteen colours gets the palette colour of the strong channels, bright when the colour is light" started.
+◇ Test case passing 4 arguments arc → .shorter, start → 180.0, end → 0.0, middle → 90.0 to "Half a turn is never turned round, and only the longer arc goes a whole turn between equal hues" started.
+◇ Test case passing 4 arguments arc → .longer, start → 0.0, end → 180.0, middle → 90.0 to "Half a turn is never turned round, and only the longer arc goes a whole turn between equal hues" started.
+◇ Test case passing 4 arguments red → 255, green → 200, blue → 150, palette → .brightWhite to "a terminal of sixteen colours gets the palette colour of the strong channels, bright when the colour is light" started.
+◇ Test case passing 4 arguments arc → .longer, start → 180.0, end → 0.0, middle → 90.0 to "Half a turn is never turned round, and only the longer arc goes a whole turn between equal hues" started.
+◇ Test case passing 4 arguments arc → .longer, start → 40.0, end → 40.0, middle → 220.0 to "Half a turn is never turned round, and only the longer arc goes a whole turn between equal hues" started.
+◇ Test case passing 4 arguments red → 128, green → 120, blue → 128, index → 243 to "a grey is written as a step of the grey ramp, any other colour as a place in the cube" started.
+◇ Test case passing 4 arguments arc → .increasing, start → 40.0, end → 40.0, middle → 40.0 to "Half a turn is never turned round, and only the longer arc goes a whole turn between equal hues" started.
+◇ Test case passing 4 arguments arc → .decreasing, start → 40.0, end → 40.0, middle → 40.0 to "Half a turn is never turned round, and only the longer arc goes a whole turn between equal hues" started.
+◇ Test "Oklab to sRGB - mid gray" started.
+◇ Test "Oklab arbitrary color round-trip" started.
+◇ Test "Oklab to sRGB - white" started.
+◇ Test "sRGB to Oklab - blue" started.
+◇ Test "Oklch converted(to:) convenience method" started.
+◇ Test "sRGB to Oklab - red" started.
+◇ Test "Oklch round-trip" started.
+◇ Test "sRGB -> Oklab -> sRGB round-trip" started.
+◇ Test "Oklab converted(to:) convenience method" started.
+◇ Test "Oklab to sRGB - black" started.
+◇ Test "sRGB -> Oklch -> sRGB round-trip" started.
+◇ Test "Oklab white round-trip" started.
+◇ Test "Oklab black round-trip" started.
+◇ Test "sRGB to Oklab - green" started.
+◇ Test case passing 1 argument level → 0.0 to "A grey takes the hue of the other colour" started.
+◇ Test case passing 4 arguments red → 128, green → 110, blue → 128, index → 139 to "a grey is written as a step of the grey ramp, any other colour as a place in the cube" started.
+◇ Test case passing 1 argument level → 0.01 to "A grey takes the hue of the other colour" started.
+◇ Test case passing 1 argument level → 0.2 to "A grey takes the hue of the other colour" started.
+◇ Test case passing 1 argument level → 0.5 to "A grey takes the hue of the other colour" started.
+◇ Test case passing 1 argument level → 0.8 to "A grey takes the hue of the other colour" started.
+◇ Test case passing 1 argument level → 0.99 to "A grey takes the hue of the other colour" started.
+◇ Test case passing 1 argument level → 1.0 to "A grey takes the hue of the other colour" started.
+◇ Test case passing 4 arguments red → 255, green → 0, blue → 0, index → 196 to "a grey is written as a step of the grey ramp, any other colour as a place in the cube" started.
+◇ Test case passing 1 argument space → .sRGB to "Shares of zero and one, and shares beyond them, give the ends" started.
+◇ Test case passing 1 argument space → .linear to "Shares of zero and one, and shares beyond them, give the ends" started.
+◇ Test case passing 1 argument space → .lab to "Shares of zero and one, and shares beyond them, give the ends" started.
+◇ Test case passing 4 arguments arc → .shorter, start → 40.0, end → 60.0, middle → 50.0 to "Each arc goes its own way round" started.
+◇ Test case passing 1 argument space → .oklab to "Shares of zero and one, and shares beyond them, give the ends" started.
+◇ Test case passing 4 arguments red → 0, green → 255, blue → 0, index → 46 to "a grey is written as a step of the grey ramp, any other colour as a place in the cube" started.
+◇ Test case passing 4 arguments arc → .shorter, start → 330.0, end → 30.0, middle → 0.0 to "Each arc goes its own way round" started.
+◇ Test case passing 4 arguments arc → .shorter, start → 30.0, end → 330.0, middle → 0.0 to "Each arc goes its own way round" started.
+◇ Test case passing 4 arguments arc → .longer, start → 40.0, end → 60.0, middle → 230.0 to "Each arc goes its own way round" started.
+◇ Test case passing 4 arguments arc → .longer, start → 60.0, end → 40.0, middle → 230.0 to "Each arc goes its own way round" started.
+◇ Test case passing 4 arguments arc → .longer, start → 330.0, end → 30.0, middle → 180.0 to "Each arc goes its own way round" started.
+◇ Test case passing 4 arguments arc → .increasing, start → 60.0, end → 40.0, middle → 230.0 to "Each arc goes its own way round" started.
+◇ Test case passing 4 arguments red → 0, green → 0, blue → 255, index → 21 to "a grey is written as a step of the grey ramp, any other colour as a place in the cube" started.
+◇ Test case passing 4 arguments arc → .increasing, start → 40.0, end → 60.0, middle → 50.0 to "Each arc goes its own way round" started.
+◇ Test case passing 4 arguments arc → .decreasing, start → 40.0, end → 60.0, middle → 230.0 to "Each arc goes its own way round" started.
+◇ Test case passing 4 arguments arc → .decreasing, start → 60.0, end → 40.0, middle → 50.0 to "Each arc goes its own way round" started.
+◇ Test case passing 1 argument space → .lch(Color.Color.Space.Arc.shorter) to "Shares of zero and one, and shares beyond them, give the ends" started.
+◇ Test case passing 1 argument space → .lch(Color.Color.Space.Arc.longer) to "Shares of zero and one, and shares beyond them, give the ends" started.
+◇ Test case passing 1 argument space → .lch(Color.Color.Space.Arc.increasing) to "Shares of zero and one, and shares beyond them, give the ends" started.
+◇ Test case passing 1 argument space → .lch(Color.Color.Space.Arc.decreasing) to "Shares of zero and one, and shares beyond them, give the ends" started.
+◇ Test case passing 1 argument space → .oklch(Color.Color.Space.Arc.shorter) to "Shares of zero and one, and shares beyond them, give the ends" started.
+◇ Test case passing 4 arguments red → 120, green → 0, blue → 0, index → 88 to "a grey is written as a step of the grey ramp, any other colour as a place in the cube" started.
+◇ Test case passing 1 argument space → .oklch(Color.Color.Space.Arc.longer) to "Shares of zero and one, and shares beyond them, give the ends" started.
+◇ Test case passing 1 argument space → .oklch(Color.Color.Space.Arc.increasing) to "Shares of zero and one, and shares beyond them, give the ends" started.
+◇ Test case passing 1 argument space → .oklch(Color.Color.Space.Arc.decreasing) to "Shares of zero and one, and shares beyond them, give the ends" started.
+◇ Test case passing 1 argument space → .sRGB to "A mix is the same from both sides" started.
+◇ Test case passing 1 argument space → .hsl(Color.Color.Space.Arc.shorter) to "Shares of zero and one, and shares beyond them, give the ends" started.
+◇ Test case passing 1 argument space → .linear to "A mix is the same from both sides" started.
+◇ Test case passing 1 argument space → .hsl(Color.Color.Space.Arc.longer) to "Shares of zero and one, and shares beyond them, give the ends" started.
+◇ Test case passing 1 argument space → .lab to "A mix is the same from both sides" started.
+◇ Test case passing 1 argument space → .oklab to "A mix is the same from both sides" started.
+◇ Test case passing 1 argument space → .hwb(Color.Color.Space.Arc.shorter) to "Shares of zero and one, and shares beyond them, give the ends" started.
+◇ Test case passing 1 argument space → .hwb(Color.Color.Space.Arc.longer) to "Shares of zero and one, and shares beyond them, give the ends" started.
+◇ Test case passing 1 argument space → .lch(Color.Color.Space.Arc.shorter) to "A mix is the same from both sides" started.
+◇ Test case passing 1 argument space → .lch(Color.Color.Space.Arc.longer) to "A mix is the same from both sides" started.
+◇ Test case passing 1 argument space → .oklch(Color.Color.Space.Arc.longer) to "A mix is the same from both sides" started.
+◇ Test case passing 1 argument space → .oklch(Color.Color.Space.Arc.shorter) to "A mix is the same from both sides" started.
+◇ Test case passing 1 argument space → .hsl(Color.Color.Space.Arc.shorter) to "A mix is the same from both sides" started.
+◇ Test case passing 4 arguments red → 0, green → 100, blue → 0, index → 28 to "a grey is written as a step of the grey ramp, any other colour as a place in the cube" started.
+◇ Test case passing 1 argument space → .sRGB to "A transparent colour gives its transparency and no colour" started.
+◇ Test case passing 1 argument space → .hsl(Color.Color.Space.Arc.longer) to "A mix is the same from both sides" started.
+◇ Test case passing 1 argument space → .linear to "A transparent colour gives its transparency and no colour" started.
+◇ Test case passing 1 argument space → .lab to "A transparent colour gives its transparency and no colour" started.
+◇ Test case passing 1 argument space → .hwb(Color.Color.Space.Arc.shorter) to "A mix is the same from both sides" started.
+◇ Test case passing 1 argument space → .oklab to "A transparent colour gives its transparency and no colour" started.
+◇ Test case passing 1 argument space → .hwb(Color.Color.Space.Arc.longer) to "A mix is the same from both sides" started.
+◇ Test case passing 1 argument space → .lch(Color.Color.Space.Arc.shorter) to "A transparent colour gives its transparency and no colour" started.
+◇ Test case passing 1 argument space → .lch(Color.Color.Space.Arc.longer) to "A transparent colour gives its transparency and no colour" started.
+◇ Test case passing 1 argument space → .lch(Color.Color.Space.Arc.increasing) to "A transparent colour gives its transparency and no colour" started.
+◇ Test case passing 1 argument space → .lch(Color.Color.Space.Arc.decreasing) to "A transparent colour gives its transparency and no colour" started.
+◇ Test case passing 1 argument space → .sRGB to "A share next to an end gives a colour next to that end" started.
+◇ Test case passing 1 argument space → .oklch(Color.Color.Space.Arc.shorter) to "A transparent colour gives its transparency and no colour" started.
+◇ Test case passing 1 argument space → .oklch(Color.Color.Space.Arc.longer) to "A transparent colour gives its transparency and no colour" started.
+◇ Test case passing 1 argument space → .linear to "A share next to an end gives a colour next to that end" started.
+◇ Test case passing 1 argument space → .oklch(Color.Color.Space.Arc.increasing) to "A transparent colour gives its transparency and no colour" started.
+◇ Test case passing 1 argument space → .lab to "A share next to an end gives a colour next to that end" started.
+◇ Test case passing 4 arguments red → 0, green → 0, blue → 200, index → 20 to "a grey is written as a step of the grey ramp, any other colour as a place in the cube" started.
+◇ Test case passing 1 argument space → .oklab to "A share next to an end gives a colour next to that end" started.
+◇ Test case passing 1 argument space → .oklch(Color.Color.Space.Arc.decreasing) to "A transparent colour gives its transparency and no colour" started.
+◇ Test case passing 1 argument space → .lch(Color.Color.Space.Arc.shorter) to "A share next to an end gives a colour next to that end" started.
+◇ Test case passing 1 argument space → .hsl(Color.Color.Space.Arc.shorter) to "A transparent colour gives its transparency and no colour" started.
+◇ Test case passing 1 argument space → .hsl(Color.Color.Space.Arc.longer) to "A transparent colour gives its transparency and no colour" started.
+◇ Test case passing 1 argument space → .lch(Color.Color.Space.Arc.increasing) to "A share next to an end gives a colour next to that end" started.
+◇ Test case passing 1 argument space → .lch(Color.Color.Space.Arc.longer) to "A share next to an end gives a colour next to that end" started.
+◇ Test case passing 1 argument space → .hwb(Color.Color.Space.Arc.shorter) to "A transparent colour gives its transparency and no colour" started.
+◇ Test case passing 1 argument space → .lch(Color.Color.Space.Arc.decreasing) to "A share next to an end gives a colour next to that end" started.
+◇ Test case passing 1 argument space → .hwb(Color.Color.Space.Arc.longer) to "A transparent colour gives its transparency and no colour" started.
+◇ Test "Primary red round-trip" started.
+◇ Test case passing 1 argument space → .oklch(Color.Color.Space.Arc.shorter) to "A share next to an end gives a colour next to that end" started.
+◇ Test case passing 1 argument space → .oklch(Color.Color.Space.Arc.longer) to "A share next to an end gives a colour next to that end" started.
+◇ Test "White round-trip" started.
+◇ Test "Black round-trip" started.
+◇ Test "Gray round-trip" started.
+◇ Test case passing 1 argument space → .oklch(Color.Color.Space.Arc.increasing) to "A share next to an end gives a colour next to that end" started.
+◇ Test "sRGB to Color preserves luminance relationship" started.
+◇ Test "Primary green round-trip" started.
+◇ Test "Primary blue round-trip" started.
+◇ Test case passing 1 argument space → .oklch(Color.Color.Space.Arc.decreasing) to "A share next to an end gives a colour next to that end" started.
+◇ Test "sRGB converted(to:) convenience method" started.
+◇ Test "Arbitrary color round-trip" started.
+◇ Test case passing 1 argument space → .hsl(Color.Color.Space.Arc.shorter) to "A share next to an end gives a colour next to that end" started.
+◇ Test case passing 4 arguments red → 255, green → 200, blue → 150, index → 223 to "a grey is written as a step of the grey ramp, any other colour as a place in the cube" started.
+◇ Test case passing 1 argument space → .hsl(Color.Color.Space.Arc.longer) to "A share next to an end gives a colour next to that end" started.
+◇ Test case passing 1 argument space → .hwb(Color.Color.Space.Arc.shorter) to "A share next to an end gives a colour next to that end" started.
+◇ Test case passing 1 argument space → .hwb(Color.Color.Space.Arc.longer) to "A share next to an end gives a colour next to that end" started.
+◇ Test case passing 1 argument space → .sRGB to "Two greys give a grey" started.
+◇ Test "with(alpha:) creates new instance" started.
+◇ Test case passing 1 argument space → .linear to "Two greys give a grey" started.
+◇ Test case passing 1 argument space → .lab to "Two greys give a grey" started.
+◇ Test case passing 1 argument space → .oklab to "Two greys give a grey" started.
+◇ Test "a colour value comes back from its canonical colour" started.
+◇ Test case passing 1 argument space → .lch(Color.Color.Space.Arc.shorter) to "Two greys give a grey" started.
+◇ Test "White constant" started.
+◇ Test case passing 1 argument space → .lch(Color.Color.Space.Arc.longer) to "Two greys give a grey" started.
+◇ Test case passing 1 argument space → .lch(Color.Color.Space.Arc.increasing) to "Two greys give a grey" started.
+◇ Test "Color conforms to Color.Protocol" started.
+◇ Test "split keeps the alpha beside the converted value" started.
+◇ Test case passing 1 argument space → .lch(Color.Color.Space.Arc.decreasing) to "Two greys give a grey" started.
+◇ Test "The same color under D50 and D65 compares equal" started.
+◇ Test case passing 1 argument space → .oklch(Color.Color.Space.Arc.shorter) to "Two greys give a grey" started.
+◇ Test "with(alpha:) clamps values" started.
+◇ Test "an Oklab color with a nonfinite axis converts to terminal colors without trapping" started.
+◇ Test case passing 1 argument space → .oklch(Color.Color.Space.Arc.longer) to "Two greys give a grey" started.
+◇ Test "a LAB color with a nonfinite axis converts to terminal colors without trapping" started.
+◇ Test "Converting to another space drops alpha, and with(alpha:) gives it back" started.
+◇ Test "Converting a color to Color keeps alpha" started.
+◇ Test case passing 1 argument space → .oklch(Color.Color.Space.Arc.increasing) to "Two greys give a grey" started.
+◇ Test "A color from LAB is stored under the D65 white point" started.
+◇ Test "Color equality" started.
+◇ Test case passing 1 argument space → .oklch(Color.Color.Space.Arc.decreasing) to "Two greys give a grey" started.
+◇ Test "Clear constant" started.
+◇ Test case passing 1 argument space → .hsl(Color.Color.Space.Arc.shorter) to "Two greys give a grey" started.
+◇ Test case passing 1 argument space → .hsl(Color.Color.Space.Arc.longer) to "Two greys give a grey" started.
+◇ Test case passing 1 argument space → .hwb(Color.Color.Space.Arc.shorter) to "Two greys give a grey" started.
+◇ Test case passing 1 argument space → .hwb(Color.Color.Space.Arc.longer) to "Two greys give a grey" started.
+◇ Test case passing 2 arguments color → Color(r: 0.999999918662032, g: 1.7030280947600163e-06, b: 0.0, a: 1.0), share → 0.1 to "Lighter and darker move the lightness by the share, keep the hue and stay in the gamut" started.
+◇ Test case passing 2 arguments color → Color(r: 0.999999918662032, g: 1.7030280947600163e-06, b: 0.0, a: 1.0), share → 0.5 to "Lighter and darker move the lightness by the share, keep the hue and stay in the gamut" started.
+◇ Test "Black constant" started.
+◇ Test case passing 2 arguments color → Color(r: 0.999999918662032, g: 1.7030280947600163e-06, b: 0.0, a: 1.0), share → 0.9 to "Lighter and darker move the lightness by the share, keep the hue and stay in the gamut" started.
+◇ Test case passing 2 arguments color → Color(r: 5.226930709720246e-07, g: 0.9999999999999999, b: 0.0, a: 1.0), share → 0.1 to "Lighter and darker move the lightness by the share, keep the hue and stay in the gamut" started.
+◇ Test case passing 2 arguments color → Color(r: 5.226930709720246e-07, g: 0.9999999999999999, b: 0.0, a: 1.0), share → 0.5 to "Lighter and darker move the lightness by the share, keep the hue and stay in the gamut" started.
+◇ Test case passing 2 arguments color → Color(r: 5.226930709720246e-07, g: 0.9999999999999999, b: 0.0, a: 1.0), share → 0.9 to "Lighter and darker move the lightness by the share, keep the hue and stay in the gamut" started.
+◇ Test case passing 2 arguments color → Color(r: 6.46985278121015e-07, g: 0.0, b: 0.9999999999999999, a: 1.0), share → 0.1 to "Lighter and darker move the lightness by the share, keep the hue and stay in the gamut" started.
+◇ Test case passing 2 arguments color → Color(r: 6.46985278121015e-07, g: 0.0, b: 0.9999999999999999, a: 1.0), share → 0.5 to "Lighter and darker move the lightness by the share, keep the hue and stay in the gamut" started.
+◇ Test case passing 2 arguments color → Color(r: 1.1696783486447871e-06, g: 0.9999999999999999, b: 0.9999999971855588, a: 1.0), share → 0.1 to "Lighter and darker move the lightness by the share, keep the hue and stay in the gamut" started.
+◇ Test case passing 2 arguments color → Color(r: 6.46985278121015e-07, g: 0.0, b: 0.9999999999999999, a: 1.0), share → 0.9 to "Lighter and darker move the lightness by the share, keep the hue and stay in the gamut" started.
+◇ Test case passing 2 arguments color → Color(r: 1.1696783486447871e-06, g: 0.9999999999999999, b: 0.9999999971855588, a: 1.0), share → 0.5 to "Lighter and darker move the lightness by the share, keep the hue and stay in the gamut" started.
+◇ Test case passing 2 arguments color → Color(r: 1.1696783486447871e-06, g: 0.9999999999999999, b: 0.9999999971855588, a: 1.0), share → 0.9 to "Lighter and darker move the lightness by the share, keep the hue and stay in the gamut" started.
+◇ Test case passing 2 arguments color → Color(r: 0.9999999406747232, g: 1.4807343254333306e-06, b: 0.9999999999999999, a: 1.0), share → 0.1 to "Lighter and darker move the lightness by the share, keep the hue and stay in the gamut" started.
+◇ Test "Oklab of a colour is the coordinates of its linear sRGB, bit for bit" started.
+◇ Test case passing 2 arguments color → Color(r: 0.9999999406747232, g: 1.4807343254333306e-06, b: 0.9999999999999999, a: 1.0), share → 0.5 to "Lighter and darker move the lightness by the share, keep the hue and stay in the gamut" started.
+◇ Test "encoded sRGB reaches the same Oklab as its linear components" started.
+◇ Test "the canonical colour of a place is its linear sRGB taken to XYZ" started.
+◇ Test case passing 2 arguments color → Color(r: 0.9999999406747232, g: 1.4807343254333306e-06, b: 0.9999999999999999, a: 1.0), share → 0.9 to "Lighter and darker move the lightness by the share, keep the hue and stay in the gamut" started.
+◇ Test case passing 2 arguments color → Color(r: 0.9999999364458697, g: 0.9999999999999999, b: 0.0, a: 1.0), share → 0.1 to "Lighter and darker move the lightness by the share, keep the hue and stay in the gamut" started.
+◇ Test case passing 2 arguments color → Color(r: 0.9999999364458697, g: 0.9999999999999999, b: 0.0, a: 1.0), share → 0.9 to "Lighter and darker move the lightness by the share, keep the hue and stay in the gamut" started.
+◇ Test case passing 2 arguments color → Color(r: 0.9999999364458697, g: 0.9999999999999999, b: 0.0, a: 1.0), share → 0.5 to "Lighter and darker move the lightness by the share, keep the hue and stay in the gamut" started.
+◇ Test case passing 2 arguments color → Color(r: 0.300000003556814, g: 0.5000000166212312, b: 0.39999999291902744, a: 1.0), share → 0.1 to "Lighter and darker move the lightness by the share, keep the hue and stay in the gamut" started.
+◇ Test case passing 2 arguments color → Color(r: 0.300000003556814, g: 0.5000000166212312, b: 0.39999999291902744, a: 1.0), share → 0.5 to "Lighter and darker move the lightness by the share, keep the hue and stay in the gamut" started.
+◇ Test case passing 2 arguments color → Color(r: 0.300000003556814, g: 0.5000000166212312, b: 0.39999999291902744, a: 1.0), share → 0.9 to "Lighter and darker move the lightness by the share, keep the hue and stay in the gamut" started.
+✔ Test "a colour read from red, green and blue is written back as the same three" with 6 test cases passed after 0.011 seconds.
+✔ Test "a colour lighter than white is written as white, the last step" passed after 0.011 seconds.
+✔ Test "a terminal of sixteen colours gets the palette colour of the strong channels, bright when the colour is light" with 20 test cases passed after 0.011 seconds.
+✔ Test "an index of 256 is a palette colour, a place in the cube or a grey" with 8 test cases passed after 0.011 seconds.
+✔ Test "a grey is written as a step of the grey ramp, any other colour as a place in the cube" with 13 test cases passed after 0.011 seconds.
+✔ Test "linear light survives the way through a colour" passed after 0.010 seconds.
+✔ Test "each capability has its own form" passed after 0.010 seconds.
+✔ Test "a colour shows its red, green, blue and alpha when debugged" passed after 0.010 seconds.
+✔ Test "every palette colour has its xterm value" passed after 0.010 seconds.
+✔ Test "an error says which component is wrong and with what value" passed after 0.010 seconds.
+✔ Test "Half a turn is never turned round, and only the longer arc goes a whole turn between equal hues" with 7 test cases passed after 0.010 seconds.
+◇ Test "the weights are the printed matrix's Y row, in Float as written in Float" started.
+◇ Test "luminance is the Y of the printed reverse matrix" started.
+◇ Test "white has luminance 1 and black 0" started.
+◇ Test "luminance is linear" started.
+◇ Test "LAB to sRGB - white" started.
+◇ Test "LAB to sRGB - black" started.
+◇ Test "LAB white round-trip" started.
+◇ Test "LAB arbitrary color round-trip" started.
+◇ Test "LCH converted(to:) convenience method" started.
+◇ Test "sRGB to LAB - red" started.
+◇ Test "sRGB to LAB - green" started.
+◇ Test "LAB to sRGB - mid gray" started.
+◇ Test "sRGB to LAB - blue" started.
+◇ Test "LCH round-trip" started.
+◇ Test "LAB black round-trip" started.
+◇ Test "LAB converted(to:) convenience method" started.
+◇ Test "sRGB through tristimulus values is unchanged" started.
+◇ Test "a D50 colour is adapted to D65 first, and back to the digits of the Bradford matrices" started.
+◇ Test "tristimulus values are the colour's own XYZ relative to D65" started.
+✔ Test "A colour outside sRGB is mixed unclipped in sRGB" passed after 0.011 seconds.
+✔ Test "A grey takes the hue of the other colour" with 7 test cases passed after 0.011 seconds.
+✔ Test "Two transparent colours give the clear colour" passed after 0.011 seconds.
+✔ Test "Shares of zero and one, and shares beyond them, give the ends" with 16 test cases passed after 0.011 seconds.
+✔ Test "Transparency weighs the components in sRGB" passed after 0.011 seconds.
+✔ Test "Each arc goes its own way round" with 10 test cases passed after 0.011 seconds.
+✔ Test "An increasing hue one way is a decreasing hue the other way" passed after 0.011 seconds.
+✔ Test "A mix is the same from both sides" with 12 test cases passed after 0.011 seconds.
+✔ Test "A transparent colour gives its transparency and no colour" with 16 test cases passed after 0.011 seconds.
+◇ Test "a colour with no response anywhere in the range gets weight 0" started.
+◇ Test "each colour's weights add up to 1" started.
+◇ Test "five wavelengths over 400 to 700 nm give the reference's literal weights" started.
+◇ Test "a range the eye does not see gives every colour weight 0" started.
+◇ Test "weights are the response divided by its sum, and never negative" started.
+◇ Test "the response is the forward matrix applied to the observer, held at 0" started.
+◇ Test "every count from 2 to 32 gives the reference's weights, rounded to Float" started.
+◇ Test "three wavelengths over 400 to 700 nm give the reference's literal weights" started.
+✔ Test "A share next to an end gives a colour next to that end" with 16 test cases passed after 0.011 seconds.
+◇ Test "a count of zero gives no wavelengths" started.
+✔ Test "A share of zero gives the colour, and transparency is kept" passed after 0.011 seconds.
+✔ Test "Two greys give a grey" with 16 test cases passed after 0.011 seconds.
+◇ Test case passing 1 argument value → nan to "an Oklab color with a nonfinite axis converts to terminal colors without trapping" started.
+◇ Test case passing 1 argument value → inf to "an Oklab color with a nonfinite axis converts to terminal colors without trapping" started.
+◇ Test case passing 1 argument value → nan to "a LAB color with a nonfinite axis converts to terminal colors without trapping" started.
+◇ Test case passing 1 argument value → inf to "a LAB color with a nonfinite axis converts to terminal colors without trapping" started.
+◇ Test case passing 1 argument value → -inf to "an Oklab color with a nonfinite axis converts to terminal colors without trapping" started.
+◇ Test case passing 1 argument value → -inf to "a LAB color with a nonfinite axis converts to terminal colors without trapping" started.
+✔ Test "Mapping leaves a colour inside the gamut as it is" passed after 0.011 seconds.
+✔ Test "Lighter and darker move the lightness by the share, keep the hue and stay in the gamut" with 21 test cases passed after 0.011 seconds.
+✔ Test "Mapping into a gamut gives up chroma only" passed after 0.011 seconds.
+✔ Test "Oklab to sRGB - mid gray" passed after 0.010 seconds.
+✔ Test "Oklab arbitrary color round-trip" passed after 0.010 seconds.
+✔ Test "sRGB to Oklab - blue" passed after 0.010 seconds.
+✔ Test "Oklch converted(to:) convenience method" passed after 0.010 seconds.
+✔ Test "Oklab to sRGB - white" passed after 0.010 seconds.
+✔ Test "sRGB -> Oklab -> sRGB round-trip" passed after 0.010 seconds.
+✔ Test "Oklch round-trip" passed after 0.010 seconds.
+✔ Test "Oklab converted(to:) convenience method" passed after 0.010 seconds.
+✔ Test "sRGB -> Oklch -> sRGB round-trip" passed after 0.010 seconds.
+✔ Test "Oklab white round-trip" passed after 0.010 seconds.
+✔ Test "sRGB to Oklab - red" passed after 0.010 seconds.
+✔ Test "Oklab to sRGB - black" passed after 0.010 seconds.
+✔ Test "The whole share gives white and black" passed after 0.012 seconds.
+✔ Test "Oklab black round-trip" passed after 0.010 seconds.
+✔ Test "sRGB to Oklab - green" passed after 0.010 seconds.
+✔ Test "White round-trip" passed after 0.007 seconds.
+✔ Test "Primary red round-trip" passed after 0.008 seconds.
+✔ Test "Black round-trip" passed after 0.007 seconds.
+✔ Test "Gray round-trip" passed after 0.007 seconds.
+✔ Test "sRGB to Color preserves luminance relationship" passed after 0.007 seconds.
+✔ Test "Primary blue round-trip" passed after 0.007 seconds.
+✔ Test "Primary green round-trip" passed after 0.007 seconds.
+✔ Test "Arbitrary color round-trip" passed after 0.007 seconds.
+✔ Test "sRGB converted(to:) convenience method" passed after 0.007 seconds.
+✔ Test "with(alpha:) creates new instance" passed after 0.007 seconds.
+✔ Test "White constant" passed after 0.007 seconds.
+✔ Test "Color conforms to Color.Protocol" passed after 0.007 seconds.
+✔ Test "split keeps the alpha beside the converted value" passed after 0.007 seconds.
+✔ Test "with(alpha:) clamps values" passed after 0.007 seconds.
+✔ Test "a colour value comes back from its canonical colour" passed after 0.007 seconds.
+✔ Test "The same color under D50 and D65 compares equal" passed after 0.007 seconds.
+✔ Test "an Oklab color with a nonfinite axis converts to terminal colors without trapping" with 3 test cases passed after 0.007 seconds.
+✔ Test "a LAB color with a nonfinite axis converts to terminal colors without trapping" with 3 test cases passed after 0.007 seconds.
+✔ Test "Converting a color to Color keeps alpha" passed after 0.007 seconds.
+✔ Test "Converting to another space drops alpha, and with(alpha:) gives it back" passed after 0.007 seconds.
+✔ Test "A color from LAB is stored under the D65 white point" passed after 0.007 seconds.
+✔ Test "Clear constant" passed after 0.007 seconds.
+✔ Test "Black constant" passed after 0.006 seconds.
+✔ Test "encoded sRGB reaches the same Oklab as its linear components" passed after 0.005 seconds.
+✔ Test "Color equality" passed after 0.007 seconds.
+✔ Suite "Color Description Tests" passed after 0.016 seconds.
+✔ Suite "Color.Space.Arc Tests" passed after 0.016 seconds.
+✔ Suite "Color ECMA 48 Tests" passed after 0.016 seconds.
+✔ Test "the canonical colour of a place is its linear sRGB taken to XYZ" passed after 0.005 seconds.
+✔ Test "Oklab of a colour is the coordinates of its linear sRGB, bit for bit" passed after 0.005 seconds.
+✔ Test "luminance is the Y of the printed reverse matrix" passed after 0.004 seconds.
+✔ Test "white has luminance 1 and black 0" passed after 0.004 seconds.
+✔ Test "luminance is linear" passed after 0.004 seconds.
+✔ Test "LAB white round-trip" passed after 0.004 seconds.
+✔ Test "LAB to sRGB - white" passed after 0.004 seconds.
+✔ Test "LAB to sRGB - black" passed after 0.004 seconds.
+✔ Test "LAB arbitrary color round-trip" passed after 0.004 seconds.
+✔ Test "LCH converted(to:) convenience method" passed after 0.004 seconds.
+✔ Test "sRGB to LAB - red" passed after 0.004 seconds.
+✔ Test "sRGB to LAB - green" passed after 0.004 seconds.
+✔ Test "LAB to sRGB - mid gray" passed after 0.004 seconds.
+✔ Test "sRGB to LAB - blue" passed after 0.004 seconds.
+✔ Test "LCH round-trip" passed after 0.004 seconds.
+✔ Test "LAB black round-trip" passed after 0.004 seconds.
+✔ Test "LAB converted(to:) convenience method" passed after 0.004 seconds.
+✔ Test "a D50 colour is adapted to D65 first, and back to the digits of the Bradford matrices" passed after 0.003 seconds.
+✔ Test "sRGB through tristimulus values is unchanged" passed after 0.003 seconds.
+✔ Test "tristimulus values are the colour's own XYZ relative to D65" passed after 0.003 seconds.
+✔ Test "a colour with no response anywhere in the range gets weight 0" passed after 0.003 seconds.
+✔ Test "the weights are the printed matrix's Y row, in Float as written in Float" passed after 0.004 seconds.
+✔ Test "five wavelengths over 400 to 700 nm give the reference's literal weights" passed after 0.003 seconds.
+✔ Suite "Color.Space Tests" passed after 0.016 seconds.
+✔ Test "each colour's weights add up to 1" passed after 0.003 seconds.
+✔ Test "a range the eye does not see gives every colour weight 0" passed after 0.003 seconds.
+✔ Test "the response is the forward matrix applied to the observer, held at 0" passed after 0.003 seconds.
+✔ Test "three wavelengths over 400 to 700 nm give the reference's literal weights" passed after 0.003 seconds.
+✔ Test "weights are the response divided by its sum, and never negative" passed after 0.003 seconds.
+✔ Suite "Color.Gamut Tests" passed after 0.016 seconds.
+✔ Test "a count of zero gives no wavelengths" passed after 0.003 seconds.
+✔ Suite Test passed after 0.016 seconds.
+✔ Suite Test passed after 0.016 seconds.
+✔ Suite "Nonfinite components" passed after 0.016 seconds.
+✔ Suite Test passed after 0.016 seconds.
+✔ Suite Unit passed after 0.016 seconds.
+✔ Suite Unit passed after 0.015 seconds.
+✔ Suite Unit passed after 0.015 seconds.
+✔ Suite Test passed after 0.015 seconds.
+✔ Suite "Bottosson.Oklab Color Tests" passed after 0.016 seconds.
+✔ Suite "IEC.61966.2.1.SRGB Tests" passed after 0.016 seconds.
+✔ Suite "Nonfinite Component Tests" passed after 0.016 seconds.
+✔ Suite Test passed after 0.016 seconds.
+✔ Suite "Color Tests" passed after 0.016 seconds.
+✔ Suite Test passed after 0.016 seconds.
+✔ Suite Test passed after 0.016 seconds.
+✔ Suite "Bottosson.Oklab Linear Color Tests" passed after 0.016 seconds.
+✔ Suite "ISO.11664.4.LAB Color Tests" passed after 0.016 seconds.
+✔ Suite "ISO.11664.3.Tristimulus Color Tests" passed after 0.016 seconds.
+✔ Suite "Color Luminance Tests" passed after 0.016 seconds.
+✔ Test "every count from 2 to 32 gives the reference's weights, rounded to Float" passed after 0.006 seconds.
+✔ Suite Unit passed after 0.018 seconds.
+✔ Suite Test passed after 0.019 seconds.
+✔ Suite "Color.Spectrum Tests" passed after 0.019 seconds.
+✔ Test run with 96 tests in 27 suites passed after 0.020 seconds.
