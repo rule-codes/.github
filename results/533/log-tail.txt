@@ -1,0 +1,399 @@
+  output:
+  Working copy of https://github.com/a/upstream resolved at 1.0.0 (abc)
+  Working copy of https://github.com/a/package resolved at 1.0.0 (abc)
+  rule codes fork: UNMEASURED: cannot read census's comparison of rule-forks/a-m from https://rule.codes/packages/rule-forks/a-m/comparison.json (1 of 4 attempts): curl ended exited(code: 22): 404; give a copy with --comparison <path>; whether the original compiles is seen here
+  rule codes fork surface: .: not compared: cannot read the manifest of /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-11fde8e249a914030216546b86715d41/work/rule-forks-a-m/package: manifest
+  
+↳ result → nil
+✔ Test "a test that fails alone too is a gap where the original's tests cannot be built" passed after 422.426 seconds.
+✔ Test "tests that the original never fails together are gaps, and the fork does not run them so" passed after 422.426 seconds.
+✔ Test "a package in the fork's Benchmarks that holds no benchmark gives no measure and no reason" passed after 422.378 seconds.
+✔ Test "a trait the fork does not declare is a gap, and is not tried" passed after 422.428 seconds.
+✔ Test "what a test writes when it runs apart, alone or again is shown with its failure" with 3 test cases passed after 422.427 seconds.
+✔ Test "benchmarks of the original that gave no measure are named by their folder, and their package is not the fork's own load" passed after 422.378 seconds.
+✔ Test "a test that fails beside the others and passes alone is no gap where the original's fails so too" passed after 422.427 seconds.
+✘ Test "a collections benchmark is counted for each pass, and its instructions only where its time is worse" failed after 422.377 seconds with 2 issues.
+✘ Test "the forks that the fork's manifest takes stand in the place of their originals in its benchmarks" failed after 422.377 seconds with 2 issues.
+✔ Test "classes in Objective-C are the original's tests too" passed after 422.429 seconds.
+✔ Test "an original whose manifest declares no test target runs with the fork's, and its failures are no gap" passed after 422.428 seconds.
+✔ Test "one trait that only the fork cannot build stops the command" passed after 422.429 seconds.
+✔ Test "a performance test whose times alone spread runs alone until it passes, and no more than three times" passed after 422.428 seconds.
+✘ Test "the original's plain benchmark programs run on both sides, a gap is named, and what gave no count is too" failed after 422.391 seconds with 2 issues.
+✔ Test "a package that stands on the fork is raised to the fork's macOS on both sides, in a copy" passed after 422.392 seconds.
+✔ Test "where the time for more runs of the original is spent, the gap says so" passed after 422.442 seconds.
+✔ Test "the original's whole run that showed a failure is its first run beside the others too" passed after 422.442 seconds.
+✔ Test "one that the original fails only in a later run is no gap, and the counts of both are said" passed after 422.442 seconds.
+✔ Test "what an earlier run left in the work folder has no part in the next" passed after 422.386 seconds.
+✔ Test "an original that does not compile leaves the fork's own tests in place, and each difference is shown" passed after 422.386 seconds.
+✘ Test "a test file that does not compile in the fork is set aside on both sides" failed after 422.393 seconds with 2 issues.
+✔ Test "a compiler's error in a file that compiles in the original is a gap of its build" passed after 422.386 seconds.
+✘ Test "a program that valgrind cannot run on one side has no instructions" failed after 422.394 seconds with 2 issues.
+✘ Test "an original that does not build with the versions it pins is built once more without them" failed after 422.394 seconds with 2 issues.
+✔ Test "each tag after the version the fork matches gets one issue, and the newest names the gaps" passed after 422.622 seconds.
+✔ Test "an input program whose sides answer no input alike measures nothing" passed after 422.752 seconds.
+✔ Test "an original that does not compile is named by its own first error" passed after 410.372 seconds.
+✔ Test "a file that compiles nowhere is a gap where the fork has none of its path, or the same one" passed after 422.745 seconds.
+✔ Test "what differs between two test files is shown line by line" passed after 403.065 seconds.
+◇ Test "a line of a refused call is valid JSON" started.
+✔ Test "a fork's checkout is found in the inventory by origin's address, with its commit" passed after 422.752 seconds.
+Working copy of file:///var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-pins-4cb1628844f08f39e37b5e0e92b6a2dd/lower resolved at 1.0.0
+Working copy of file:///var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-pins-5cd905ccbf2d5c3e6627a7354c2bce0b/lower resolved at 1.0.0
+Working copy of file:///var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-pins-604d0b32834c32d2cdae388c578fb9c6/lower resolved at 1.0.0
+Working copy of file:///var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-pins-87fcbc53885387fe79782fd2cb983983/lower resolved at 1.0.0
+the original does not build with the versions its Package.resolved pins (the compiler wrote no symbol graphs of the upstream (/private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-pins-4cb1628844f08f39e37b5e0e92b6a2dd/work/rule-forks-a-m/upstream/Sources/M/M.swift:2:50: error: type 'Lower' has no member 'second'); see /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-pins-4cb1628844f08f39e37b5e0e92b6a2dd/work/rule-forks-a-m/logs/upstream.log), so it is built once more without that file
+✔ Test "a placement that cannot be read ends with the status 2" passed after 406.078 seconds.
+✔ Test "a run that cannot be started leaves no mark and ends with the status 2, after the runs behind it" passed after 406.078 seconds.
+✔ Test "a placement that cannot be read ends with exit status 2" passed after 406.078 seconds.
+✔ Test "a fork that grew is named, one compared already or that matches is not, and the count goes to the output" passed after 406.078 seconds.
+✘ Test "sides that share no suite, and suites whose runs leave no counts, are said" recorded an issue at Fleet.Application.Fork.Eval Tests.swift:492:17: Expectation failed: try await silent.eval(exit: 2).contains("a run of no test left no counts")
+↳ try await silent.eval(exit: 2).contains("a run of no test left no counts") → false
+✔ Test "a build that never compiles ends after its rounds" passed after 430.038 seconds.
+✔ Test "a line of a refused call is valid JSON" passed after 7.294 seconds.
+✔ Suite "Fleet.Application.Fork Tests" passed after 430.143 seconds.
+✔ Test "package-benchmark's thresholds are read on both sides, and a benchmark without one in the fork is named" passed after 430.195 seconds.
+✔ Test "inputs that only the original answers otherwise are counted and are no gap" passed after 429.447 seconds.
+✔ Test "a listed cause that ten thousand inputs do not show is a gap, and the original takes its patch first" passed after 429.447 seconds.
+✔ Test "a package that only the fork's checkouts hold is raised there alone, and a copy that is not made stops the load" passed after 430.194 seconds.
+✔ Test "a fork's own declarations are counted beside those of the version it matches" passed after 430.737 seconds.
+✔ Test "many inputs are asked in parts, and each part is answered" passed after 430.682 seconds.
+✘ Test "a fork that cannot be compared is named with the cause, and the next one still is compared" recorded an issue at Fleet.Application.Fork.Surface Tests.swift:442:21: Expectation failed: next.out.contains(" 1 missing, ")
+↳ next.out.contains(" 1 missing, ") → false
+↳   next.out → "rule codes fork surface: /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-a52c68c91311e637b2c03fec15c00d90/none: not compared: cannot resolve /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-a52c68c91311e637b2c03fec15c00d90/none: Path canonicalization failed: path canonicalization: not found
+    Working copy of https://github.com/a/upstream resolved at 1.0.0 (abc)
+    Working copy of https://github.com/a/package resolved at 1.0.0 (abc)
+    rule codes fork: UNMEASURED: cannot read census's comparison of rule-forks/a-m from https://rule.codes/packages/rule-forks/a-m/comparison.json (1 of 4 attempts): curl ended exited(code: 22): 404; give a copy with --comparison <path>; whether the original compiles is seen here
+    rule codes fork surface: .: not compared: cannot read the manifest of /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-a52c68c91311e637b2c03fec15c00d90/work/rule-forks-a-m/package: manifest
+    "
+✘ Test "a fork that cannot be compared is named with the cause, and the next one still is compared" recorded an issue at Fleet.Application.Fork.Surface Tests.swift:443:21: Expectation failed: next.out.contains("the gaps are in")
+↳ next.out.contains("the gaps are in") → false
+↳   next.out → "rule codes fork surface: /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-a52c68c91311e637b2c03fec15c00d90/none: not compared: cannot resolve /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-a52c68c91311e637b2c03fec15c00d90/none: Path canonicalization failed: path canonicalization: not found
+    Working copy of https://github.com/a/upstream resolved at 1.0.0 (abc)
+    Working copy of https://github.com/a/package resolved at 1.0.0 (abc)
+    rule codes fork: UNMEASURED: cannot read census's comparison of rule-forks/a-m from https://rule.codes/packages/rule-forks/a-m/comparison.json (1 of 4 attempts): curl ended exited(code: 22): 404; give a copy with --comparison <path>; whether the original compiles is seen here
+    rule codes fork surface: .: not compared: cannot read the manifest of /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-a52c68c91311e637b2c03fec15c00d90/work/rule-forks-a-m/package: manifest
+    "
+✘ Test "an original that does not build with its pins is built without them" failed after 411.140 seconds with 2 issues.
+✘ Test "the commit asked for is measured, and a comparison that cannot be read stops nothing" failed after 430.786 seconds with 2 issues.
+✘ Test "what the fork lacks is a gap that fails, until the inventory lists it" failed after 411.139 seconds with 2 issues.
+✔ Test "on macOS each declaration that is obsolete there is named once, of either build" passed after 411.140 seconds.
+✔ Test "an original that does not compile here is not compared, and that is no failure" passed after 411.139 seconds.
+✘ Test "an accepted difference without a gap fails, and what only the fork has does not" failed after 411.140 seconds with 2 issues.
+✘ Test "both packages are built without their programs, with the module maps of their own targets" failed after 411.140 seconds with 2 issues.
+✘ Test "with a trait that is off by default the gaps of both builds count, each once" failed after 411.140 seconds with 2 issues.
+✘ Test "where the dump cannot read a C++ target the modules of the library products are compared from a build" failed after 411.140 seconds with 2 issues.
+✘ Test "an SPI declaration that the fork lacks is a gap of its own kind" failed after 411.139 seconds with 2 issues.
+✔ Test "the report XCTest finished before the other half hung counts, and one cut short does not" passed after 433.712 seconds.
+✔ Test "one that the original never fails so runs again in the fork's suite, and is a gap when it fails again" passed after 433.713 seconds.
+✔ Test "the fork's own tests are counted beside the original's, and an extension's by the target that lists it" passed after 433.714 seconds.
+✔ Test "a failed build in a folder of the original beside Tests sets that file aside, and the fork's own stops the command" passed after 433.714 seconds.
+✔ Test "without a token the issues go to the summary, and the fork is named again next time" passed after 433.657 seconds.
+✔ Test "issues that cannot be read or opened are named with GitHub's answer, and the mark goes" passed after 433.662 seconds.
+✔ Test "a run is started for the forks not measured at their baseline, and each gets its mark" passed after 414.017 seconds.
+✔ Test "a comparison is that of the version the fork matches, and any other is refused" passed after 446.725 seconds.
+✔ Test "a gap that the inventory lists is no failure, and an item without a gap is one" passed after 459.099 seconds.
+✔ Test "eval builds the tests of an original whose Package.resolved cannot be resolved" passed after 439.527 seconds.
+✔ Test "a test file that does not compile is set aside with each of its errors, and an error elsewhere stops the command" passed after 459.208 seconds.
+✔ Test "an original without a test target gets the fork's targets of its own tests, and builds them against its own code" passed after 439.527 seconds.
+✔ Suite "Fleet.Application.Fork.Own Tests" passed after 469.509 seconds.
+✔ Test "a program that ends is an answer, and goes on with the operation after it" passed after 469.657 seconds.
+✔ Test "an upstream that is not on GitHub has no advisories to read" passed after 469.659 seconds.
+✔ Test "traits that no test asks for are not tried, and a manifest that names none is left as it is" passed after 469.716 seconds.
+✔ Test "a later run of the original that cannot be read ends its runs, and one of the fork stops the command" passed after 469.715 seconds.
+✔ Test "an original that builds only without its pins is laid once more without them" passed after 469.659 seconds.
+✘ Test "sides that share no suite, and suites whose runs leave no counts, are said" failed after 469.666 seconds with 1 issue.
+✔ Test "more than fifty failed tests do not run alone" passed after 469.715 seconds.
+✔ Test "tests that hang only beside each other are a gap where the original's do not, and none where they do" passed after 469.716 seconds.
+✘ Suite "Fleet.Application.Fork.Oracle.keeper Tests" failed after 489.909 seconds with 2 issues.
+✔ Suite Test passed after 489.065 seconds.
+✔ Test "no fork that grew leaves an empty list, and a folder that cannot be made or a file that cannot be written ends with the status 2" passed after 470.165 seconds.
+◇ Test "a count with a call that crashes and one that hangs ends, names both and counts the rest" started.
+✔ Test "the command's options name its files, and without them the gaps are in the first fork's work directory" passed after 489.890 seconds.
+✔ Suite Test passed after 489.885 seconds.
+✔ Suite Test passed after 489.190 seconds.
+the original does not compile on macos (Sources/M/M.swift:1:44: error: cannot find 'nothing' in scope), so its tests are judged as the fork's own copies of them, not as the original's
+✔ Suite Baselines passed after 501.924 seconds.
+✘ Test "a fork that cannot be compared is named with the cause, and the next one still is compared" failed after 482.289 seconds with 2 issues.
+✔ Suite "Fleet.Application.Fork.Issues Tests" passed after 502.033 seconds.
+✔ Test "without marks each fork that grew is named, and the one asked for whatever it matches" passed after 482.291 seconds.
+✔ Suite "Fleet.Application.Fork.Oracle.Judged Tests" passed after 502.035 seconds.
+✘ Test "a program that cannot be run or has no time left is an error that says how far it came" failed after 501.930 seconds with 1 issue.
+✔ Suite "Fleet.Application.Fork.Oracle.loaded Tests" passed after 502.035 seconds.
+the fork's test file is not the original's: Tests/M.Tests/A.swift
+  | @@ -1,3 +1,3 @@
+  |  import Testing
+  |  import M
+  | -@Test func value() { #expect(!M.shared) }
+  | +@Test func value() { #expect(M.shared) }
+Working copy of /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-pins-4cb1628844f08f39e37b5e0e92b6a2dd/lower resolved at 1.1.0
+Working copy of file:///var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-pins-7c50978f7a650ba80d76856c7a0f6a66/lower resolved at 1.0.0
+✔ Suite Test passed after 599.757 seconds.
+  M_Tests.value() says: Expectation failed: M.shared M.shared → false shared → false
+✔ Test "a fork without the folder has nothing to compare, and one that answers alike has no gap" passed after 600.439 seconds.
+✔ Suite Grew passed after 601.225 seconds.
+✔ Test "a listed cause is accepted, and an input without one is a gap" passed after 600.489 seconds.
+✔ Test "an input that differs only until the original answers again is no gap, and one whose fork answer changed is one" passed after 601.229 seconds.
+rule codes fork oracle: census holds no complete list of the original's failing tests on macos, so the original's tests run here
+✔ Test "a list that census has not or that is cut short makes the original's tests run here, and one that cannot run is said" passed after 608.019 seconds.
+rule codes allocations: reading 2 targets
+rule codes allocations: planning 1 of 2: Gate
+rule codes allocations: planning 2 of 2: Gate Contracts 1
+rule codes allocations: resolving the scratch package
+✔ Test "a run that loses tests which end well apart, or names no failure, is a gap of the run" passed after 633.987 seconds.
+  M_Tests.both() says: Expectation failed: Bool(false) Bool(false) → false false → ()
+  M_Tests.ours() says: Expectation failed: !M.shared !M.shared → false M.shared → true shared → true
+build 1: 1 errors, 1 test files set aside
+✔ Test "a clone of a folder is taken from the repository that the folder's origin names" passed after 635.959 seconds.
+✔ Suite "Fleet.Application.Fork.Oracle+run Tests" passed after 635.960 seconds.
+✘ Test "a compiler that writes no graph, or one that cannot be read, is named with its log" failed after 616.218 seconds with 1 issue.
+✘ Test "a checkout that is not clean, a tag the upstream has not and a tag that is not newer are refused" recorded an issue at Fleet.Application.Fork.Follow Tests.swift:117:10: Time limit was exceeded: 600.000 seconds
+✘ Test "more files than one call of git takes are all merged" recorded an issue at Fleet.Application.Fork.Follow Tests.swift:252:10: Time limit was exceeded: 600.000 seconds
+✘ Test "what the upstream renamed and removed is told, a manifest it left alone is no step, and the scratch files go" recorded an issue at Fleet.Application.Fork.Follow Tests.swift:199:10: Time limit was exceeded: 600.000 seconds
+✘ Test "a tree with a path no checkout can hold, and a checkout whose index is broken, are refused" recorded an issue at Fleet.Application.Fork.Follow Tests.swift:162:10: Time limit was exceeded: 600.000 seconds
+✘ Test "a checkout with a part of its history, and one that shares no commit with the upstream, are refused" recorded an issue at Fleet.Application.Fork.Follow Tests.swift:226:10: Time limit was exceeded: 600.000 seconds
+✘ Test "a new tag gives the upstream's tests and unchanged sources, the fork's own sources, and one merge commit on both histories" recorded an issue at Fleet.Application.Fork.Follow Tests.swift:88:10: Time limit was exceeded: 600.000 seconds
+✘ Test "an upstream that cannot be reached is named with what git says, not as a tag it lacks" recorded an issue at Fleet.Application.Fork.Follow Tests.swift:239:10: Time limit was exceeded: 600.000 seconds
+✘ Test "a fork without a baseline, a counter that does not compile and a build that names no folder are refused by name" recorded an issue at Fleet.Application.Fork.Eval Tests.swift:495:14: Time limit was exceeded: 600.000 seconds
+✘ Test "the traits the folder states build both sides in place of the default traits" recorded an issue at Fleet.Application.Fork.Input Tests.swift:181:10: Time limit was exceeded: 600.000 seconds
+✘ Test "a difference that does not come back gets no cause, and shows what both sides gave then" recorded an issue at Fleet.Application.Fork.Input Tests.swift:92:10: Time limit was exceeded: 600.000 seconds
+✘ Test "each cause that is needed is named, alone, beside another and beside a refusal" recorded an issue at Fleet.Application.Fork.Input Tests.swift:245:10: Time limit was exceeded: 600.000 seconds
+✘ Test "what a program does not show is left out of the message" recorded an issue at Fleet.Application.Fork.Input Tests.swift:337:10: Time limit was exceeded: 600.000 seconds
+✘ Test "a program that imports Testing finds its library and answers" recorded an issue at Fleet.Application.Fork.Input Tests.swift:117:10: Time limit was exceeded: 600.000 seconds
+✘ Test "a difference is known by its cause, a fault beside it is a gap, and a trap is an answer" recorded an issue at Fleet.Application.Fork.Input Tests.swift:67:10: Time limit was exceeded: 600.000 seconds
+✘ Test "twenty inputs without a cause are shown in full, and the rest are named" recorded an issue at Fleet.Application.Fork.Input Tests.swift:280:10: Time limit was exceeded: 600.000 seconds
+✘ Test "an input that answers less is a gap, with what it gave before a cause was taken out" recorded an issue at Fleet.Application.Fork.Input Tests.swift:297:10: Time limit was exceeded: 600.000 seconds
+✘ Test "the program builds where the clone's folder is named as a side is" recorded an issue at Fleet.Application.Fork.Input Tests.swift:555:14: Time limit was exceeded: 600.000 seconds
+✘ Test "what stops the comparison is told, with the exit status 2" recorded an issue at Fleet.Application.Fork.Input Tests.swift:593:14: Time limit was exceeded: 600.000 seconds
+✘ Test "an input that answers less is a gap, with what it gave before a cause was taken out" recorded an issue at Fleet.Application.Fork.Input Tests.swift:297:10: Caught error: the time was up; /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-5e086313354cde93b350217be2a29554/Same: 0 of 2 inputs answered, no end of the process
+✘ Test "each cause that is needed is named, alone, beside another and beside a refusal" recorded an issue at Fleet.Application.Fork.Input Tests.swift:245:10: Caught error: the time was up; /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-31d3bea65c69daabc97a433ae73bc0df/Same: 0 of 3 inputs answered, no end of the process
+✘ Test "twenty inputs without a cause are shown in full, and the rest are named" recorded an issue at Fleet.Application.Fork.Input Tests.swift:280:10: Caught error: the time was up; /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-14fc19ce4f45756603f1e842f2271d71/Same: 0 of 22 inputs answered, no end of the process
+✘ Test "what a program does not show is left out of the message" recorded an issue at Fleet.Application.Fork.Input Tests.swift:337:10: Caught error: the time was up; /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-fc0a4032c1adf47bbad9f330fea99ed5/Same: 0 of 1 inputs answered, no end of the process
+✘ Test "an input that answers less is a gap, with what it gave before a cause was taken out" failed after 666.074 seconds with 2 issues.
+✘ Test "each cause that is needed is named, alone, beside another and beside a refusal" failed after 666.074 seconds with 2 issues.
+✘ Test "twenty inputs without a cause are shown in full, and the rest are named" failed after 666.074 seconds with 2 issues.
+✘ Test "what a program does not show is left out of the message" failed after 666.075 seconds with 2 issues.
+✔ Test "the command prints the lines of the checkout it stands in" passed after 666.173 seconds.
+✘ Test "a fork without a baseline, a counter that does not compile and a build that names no folder are refused by name" failed after 666.083 seconds with 1 issue.
+✘ Test "a tree with a path no checkout can hold, and a checkout whose index is broken, are refused" failed after 666.137 seconds with 1 issue.
+✘ Suite "Fleet.Application.Fork.Eval Tests" failed after 666.179 seconds with 24 issues.
+✘ Test "an upstream that cannot be reached is named with what git says, not as a tag it lacks" failed after 669.448 seconds with 1 issue.
+build 2: 1 errors, 1 test files set aside
+✘ Test "the program builds where the clone's folder is named as a side is" failed after 697.163 seconds with 1 issue.
+✘ Test "a checkout with a part of its history, and one that shares no commit with the upstream, are refused" failed after 701.707 seconds with 1 issue.
+✘ Test "a checkout that is not clean, a tag the upstream has not and a tag that is not newer are refused" failed after 702.276 seconds with 1 issue.
+✘ Test "more files than one call of git takes are all merged" failed after 703.194 seconds with 1 issue.
+✘ Test "a program that imports Testing finds its library and answers" failed after 704.975 seconds with 1 issue.
+✘ Test "the traits the folder states build both sides in place of the default traits" failed after 706.198 seconds with 1 issue.
+✘ Test "a difference that does not come back gets no cause, and shows what both sides gave then" failed after 706.198 seconds with 1 issue.
+✘ Test "a difference is known by its cause, a fault beside it is a gap, and a trap is an answer" failed after 706.563 seconds with 1 issue.
+build 1: 1 errors, 1 test files set aside
+  M_Tests.S.second() says: Expectation failed: !(M.shared && isTouched) !(M.shared && isTouched) → false M.shared && isTouched → true M.shared → true isTouched → true
+  M_Tests.S.second() says: Expectation failed: !(M.shared && isTouched) !(M.shared && isTouched) → false M.shared && isTouched → true M.shared → true isTouched → true
+✘ Test "what stops the comparison is told, with the exit status 2" failed after 746.791 seconds with 1 issue.
+✘ Suite Command failed after 747.629 seconds with 2 issues.
+✘ Suite "Fleet.Application.Fork.Input Tests" failed after 747.634 seconds with 15 issues.
+✘ Test "a new tag gives the upstream's tests and unchanged sources, the fork's own sources, and one merge commit on both histories" failed after 756.272 seconds with 1 issue.
+✘ Test "what the upstream renamed and removed is told, a manifest it left alone is no step, and the scratch files go" failed after 762.096 seconds with 1 issue.
+✘ Suite "Fleet.Application.Fork.Follow Tests" failed after 762.138 seconds with 7 issues.
+  M_Tests.value() says: Expectation failed: M.shared M.shared → false shared → false
+rule codes fork oracle: census holds no complete list of the original's failing tests on macos, so the original's tests run here
+Working copy of file:///var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-pins-03b6dcdbeb928fe83adc565043b30d55/lower resolved at 1.0.0
+the tests run once more, with the traits Unstable on
+rule codes fork oracle: the oracle ended `swift test` at its time limit (no output for 60 s), so this is no crash of the tests; started and not ended: M_Tests.second(), M_Tests.first()
+rule codes fork oracle: the Swift Testing half hung, so it runs once more one test at a time
+  M_Tests.S.second() says: Expectation failed: Bool(false) Bool(false) → false false → ()
+the original's traits are not tried, because it does not compile here: Sources/M/M.swift:1:44: error: cannot find 'nothing' in scope
+the original's tests ran with the default traits; the counts are those with the default traits
+compile (build 1): Tests/M.Tests/B.swift:2:37: cannot convert value of type 'String' to specified type 'Int'
+the original's tests: 1 listed, 1 ran, 1 passed, 0 failed, 0 skipped, 0 not measured
+rule codes fork oracle: rule-forks/a-m@bcec49085b74 against /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-oracle-check-4d5703488d0c7edfe35a8770cefd8964/upstream 1.0.0: 1 test files set aside in 2 builds, 1 upstream tests and 0 of the fork's own run, 0 failed, 0 of them at the upstream's tag too, 1 gaps, 1 not listed, 0 listed without a gap, 0 not read
+✔ Test "an original that does not compile is seen without census, the fork's own tests run, and its checkout stays whole" passed after 784.639 seconds.
+build 1: 1 errors, 1 test files set aside
+rule codes fork oracle: the oracle ended `swift test` at its time limit (no output for 60 s), so this is no crash of the tests; started and not ended: M_Tests.endless()
+rule codes fork oracle: the Swift Testing half hung, so it runs once more one test at a time
+rule codes fork oracle: the oracle ended `swift test` at its time limit (no output for 60 s), so this is no crash of the tests; started and not ended: M_Tests.first(), M_Tests.second()
+rule codes fork oracle: the Swift Testing half hung, so it runs once more one test at a time
+rule codes fork oracle: the oracle ended `swift test` at its time limit (no output for 60 s), so this is no crash of the tests; started and not ended: N_Tests.endless()
+rule codes fork oracle: the Swift Testing half hung, so it runs once more one test at a time
+  M_Tests.second() says: Expectation failed: !isMet !isMet → false isMet → true
+  M_Tests.first() says: Expectation failed: !isMet !isMet → false isMet → true
+test fails beside the other tests in the original too, and passes alone, so it is no gap: M_Tests.S/second()
+the original's tests ran with the default traits; the counts are those with the default traits
+the original's tests: 2 listed, 2 ran, 2 passed, 0 failed, 0 skipped, 0 not measured
+rule codes fork oracle: rule-forks/a-m@a915b00f585c against /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-oracle-check-4462c5175c0ad56248f54d017543d5cd/upstream 1.0.0: 0 test files set aside in 1 builds, 2 upstream tests and 0 of the fork's own run, 0 failed, 0 of them at the upstream's tag too, 0 gaps, 0 not listed, 0 listed without a gap, 0 not read
+✔ Test "a test that fails beside another one is no gap where it fails in the original too" passed after 817.713 seconds.
+the Swift Testing half ran one test at a time, because with its tests beside each other these hung: M_Tests.second(), M_Tests.first()
+✘ Test "a package with a trait that is off by default is compared with it on, and with the default traits alone" recorded an issue at Fleet.Application.Fork.Surface Tests.swift:45:14: Time limit was exceeded: 600.000 seconds
+✘ Test "what a re-exported type's module declares in an extension is not missing, and what it declares nowhere is" recorded an issue at Fleet.Application.Fork.Surface Tests.swift:70:14: Time limit was exceeded: 600.000 seconds
+✘ Test "what the original obsoletes at the fork's version of macOS is not missing, and what it still offers there is" recorded an issue at Fleet.Application.Fork.Surface Tests.swift:18:18: Time limit was exceeded: 600.000 seconds
+✘ Test "surface builds an original without its Package.resolved where that cannot be resolved" recorded an issue at Fleet.Application.Fork.Pins Tests.swift:17:14: Time limit was exceeded: 600.000 seconds
+✘ Test "a fork is compared with its upstream's newest tag and marked, and one that cannot be is a warning" recorded an issue at Fleet.Application.Fork.Upstreams Tests.swift:28:14: Time limit was exceeded: 600.000 seconds
+✘ Test "the oracle sees that a test fails in an original whose Package.resolved cannot be resolved" recorded an issue with 1 argument state → "green" at Fleet.Application.Fork.Pins Tests.swift:47:14: Time limit was exceeded: 600.000 seconds
+✘ Test "the oracle sees that a test fails in an original whose Package.resolved cannot be resolved" recorded an issue with 1 argument state → "" at Fleet.Application.Fork.Pins Tests.swift:47:14: Time limit was exceeded: 600.000 seconds
+✘ Test "surface builds an original with other versions where it does not compile with the pinned ones" recorded an issue at Fleet.Application.Fork.Pins Tests.swift:37:14: Time limit was exceeded: 600.000 seconds
+✘ Test "surface builds an original with the versions its author pinned where that works" recorded an issue at Fleet.Application.Fork.Pins Tests.swift:27:14: Time limit was exceeded: 600.000 seconds
+✘ Test "a test that fails beside another one is a gap where the original's never does" recorded an issue at Fleet.Application.Fork.Oracle.check Tests.swift:13:14: Time limit was exceeded: 600.000 seconds
+✘ Test "a Swift Testing test that never ends is named by the gap of the run" recorded an issue at Fleet.Application.Fork.Oracle.check Tests.swift:121:18: Time limit was exceeded: 600.000 seconds
+✘ Test "a test the original fails only after its third run is no gap, and one it never fails stays a gap after the bound" recorded an issue at Fleet.Application.Fork.Oracle.check Tests.swift:44:14: Time limit was exceeded: 600.000 seconds
+✘ Test "tests that hang only beside each other are no gap where the original's do too" recorded an issue at Fleet.Application.Fork.Oracle.check Tests.swift:137:18: Time limit was exceeded: 600.000 seconds
+✘ Test "where census's list does not name a failure the original runs here, and where it names every one it does not" recorded an issue at Fleet.Application.Fork.Oracle.check Tests.swift:29:14: Time limit was exceeded: 600.000 seconds
+✘ Test "a test behind a trait that is off by default runs too, and its gap and a trait the fork lacks are named" recorded an issue at Fleet.Application.Fork.Oracle.check Tests.swift:103:14: Time limit was exceeded: 600.000 seconds
+✘ Test "two tests that disturb each other as processes are no gap, and a pair that only the fork fails under load stays a gap" recorded an issue at Fleet.Application.Fork.Oracle.check Tests.swift:58:14: Time limit was exceeded: 600.000 seconds
+✘ Test "an XCTest test that never ends is named by the gap of the run" recorded an issue at Fleet.Application.Fork.Oracle.check Tests.swift:129:18: Time limit was exceeded: 600.000 seconds
+✘ Test "with several test targets a test that hangs alone beside others that hang only together stays a gap" recorded an issue at Fleet.Application.Fork.Oracle.check Tests.swift:155:14: Time limit was exceeded: 600.000 seconds
+✘ Test "tests that hang only beside each other are a gap where the original's do not" recorded an issue at Fleet.Application.Fork.Oracle.check Tests.swift:145:18: Time limit was exceeded: 600.000 seconds
+✘ Test "a test file that does not compile in the original either is taken from the fork, and one that compiles there is a gap" recorded an issue at Fleet.Application.Fork.Oracle.check Tests.swift:71:14: Time limit was exceeded: 600.000 seconds
+test fails at /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-pins-03b6dcdbeb928fe83adc565043b30d55/upstream 1.0.0 too (the original run on this machine), so it is no gap of the fork: M_Tests.value(): Expectation failed: M.shared M.shared → false shared → false
+the original's tests ran with the default traits; the counts are those with the default traits
+the original's tests: 1 listed, 1 ran, 0 passed, 1 failed, 0 skipped, 0 not measured
+rule codes fork oracle: rule-forks/a-m@a22aaa491d90 against /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-pins-03b6dcdbeb928fe83adc565043b30d55/upstream 1.0.0: 0 test files set aside in 1 builds, 1 upstream tests and 0 of the fork's own run, 1 failed, 1 of them at the upstream's tag too, 0 gaps, 0 not listed, 0 listed without a gap, 0 not read
+the original's test file does not compile at the original's own tag either, so the fork's file of that path is in its place: Tests/M.Tests/Old.swift
+  | @@ -1,2 +1,2 @@
+  |  import Testing
+  | -@Test func old() { let one: Int = "1" }
+  | +@Test func old() { #expect(1 == 1) }
+test fails at /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-oracle-check-9e57f4a6bd6c24527afe6ac012e54627/upstream 1.0.0 too (the original run on this machine), so it is no gap of the fork: M_Tests.both(): Expectation failed: Bool(false) Bool(false) → false false → ()
+the original's tests ran with the default traits; the counts are those with the default traits
+test: M_Tests.ours(): Expectation failed: !M.shared !M.shared → false M.shared → true shared → true
+the original's tests: 2 listed, 2 ran, 0 passed, 2 failed, 0 skipped, 0 not measured
+rule codes fork oracle: rule-forks/a-m@f950af470e58 against /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-oracle-check-9e57f4a6bd6c24527afe6ac012e54627/upstream 1.0.0: 0 test files set aside in 1 builds, 2 upstream tests and 0 of the fork's own run, 2 failed, 1 of them at the upstream's tag too, 1 gaps, 1 not listed, 0 listed without a gap, 0 not read
+rule codes fork surface: rule-forks/a-m@aa22e9f9cfce against /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-pins-4cb1628844f08f39e37b5e0e92b6a2dd/upstream 1.0.0: 2 upstream symbols, 0 missing, 0 different, 0 relationships missing, 0 added, 0 SPI
+rule codes fork surface: rule-forks/a-m: 0 gaps not listed, 0 listed without a gap, 0 not read
+✘ Test "surface builds an original with other versions where it does not compile with the pinned ones" failed after 844.238 seconds with 1 issue.
+rule codes fork oracle: the oracle ended `swift test` at its time limit (no output for 60 s), so this is no crash of the tests; started and not ended: M_Tests.X/testStuck
+the original's tests ran with the default traits; the counts are those with the default traits
+run: the oracle ended `swift test` at its time limit (no output for 60 s), so this is no crash of the tests; started and not ended: M_Tests.X/testStuck
+the original's tests: 1 listed, 0 ran, 0 passed, 0 failed, 0 skipped, 0 not measured
+rule codes fork oracle: rule-forks/a-m@a7c4e1aeb1bb against /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-oracle-check-ef5eaf97068ace6bd442ec433fd73fa4/upstream 1.0.0: 0 test files set aside in 1 builds, 0 upstream tests and 0 of the fork's own run, 0 failed, 0 of them at the upstream's tag too, 1 gaps, 1 not listed, 0 listed without a gap, 0 not read
+build 1: 1 errors, 1 test files set aside
+✘ Test "an XCTest test that never ends is named by the gap of the run" failed after 864.878 seconds with 1 issue.
+the Swift Testing half ran one test at a time, because with its tests beside each other these hung: M_Tests.first(), M_Tests.second()
+test fails beside the other tests again, so it is a gap though it passes alone: M_Tests.S/second(): the fork failed 2 of 2 runs, the original 0 of 3
+  M_Tests.S.second() says: Expectation failed: !(M.shared && isTouched) !(M.shared && isTouched) → false M.shared && isTouched → true M.shared → true isTouched → true
+the original's tests ran with the default traits; the counts are those with the default traits
+test: M_Tests.S.second(): Expectation failed: !(M.shared && isTouched) !(M.shared && isTouched) → false M.shared && isTouched → true M.shared → true isTouched → true
+the original's tests: 2 listed, 2 ran, 1 passed, 1 failed, 0 skipped, 0 not measured
+rule codes fork oracle: rule-forks/a-m@9f096a2ff9a9 against /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-oracle-check-82a96f550ac7d5493ea6be081415c815/upstream 1.0.0: 0 test files set aside in 1 builds, 2 upstream tests and 0 of the fork's own run, 1 failed, 0 of them at the upstream's tag too, 1 gaps, 1 not listed, 0 listed without a gap, 0 not read
+✘ Test "a test that fails beside another one is a gap where the original's never does" failed after 882.135 seconds with 1 issue.
+test fails at /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-pins-7c50978f7a650ba80d76856c7a0f6a66/upstream 1.0.0 too (the original run on this machine), so it is no gap of the fork: M_Tests.value(): Expectation failed: M.shared M.shared → false shared → false
+the original's tests ran with the default traits; the counts are those with the default traits
+the original's tests: 1 listed, 1 ran, 0 passed, 1 failed, 0 skipped, 0 not measured
+rule codes fork oracle: rule-forks/a-m@26695484f210 against /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-pins-7c50978f7a650ba80d76856c7a0f6a66/upstream 1.0.0: 0 test files set aside in 1 builds, 1 upstream tests and 0 of the fork's own run, 1 failed, 1 of them at the upstream's tag too, 0 gaps, 0 not listed, 0 listed without a gap, 0 not read
+✘ Test "the oracle sees that a test fails in an original whose Package.resolved cannot be resolved" with 2 test cases failed after 893.903 seconds with 2 issues.
+rule codes fork oracle: the oracle ended `swift test` at its time limit (no output for 60 s), so this is no crash of the tests; started and not ended: M_Tests.endless()
+the original's tests ran with the default traits; the counts are those with the default traits
+run: the oracle ended `swift test` at its time limit (no output for 60 s), so this is no crash of the tests; started and not ended: M_Tests.endless()
+the original's tests: 1 listed, 0 ran, 0 passed, 0 failed, 0 skipped, 0 not measured
+rule codes fork oracle: rule-forks/a-m@98807bdbc606 against /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-oracle-check-104a75bf2bf36af3233cf908f2742031/upstream 1.0.0: 0 test files set aside in 1 builds, 0 upstream tests and 0 of the fork's own run, 0 failed, 0 of them at the upstream's tag too, 1 gaps, 1 not listed, 0 listed without a gap, 0 not read
+✘ Test "a Swift Testing test that never ends is named by the gap of the run" failed after 900.026 seconds with 1 issue.
+rule codes fork oracle: the oracle ended `swift test` at its time limit (no output for 60 s), so this is no crash of the tests; started and not ended: N_Tests.endless()
+the original's tests ran with the default traits; the counts are those with the default traits
+run: the oracle ended `swift test` at its time limit (no output for 60 s), so this is no crash of the tests; started and not ended: N_Tests.endless()
+the original's tests: 3 listed, 0 ran, 0 passed, 0 failed, 0 skipped, 0 not measured
+rule codes fork oracle: rule-forks/a-m@f71540716d01 against /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-oracle-check-3f7c87d58741911155b139c878f9ad7d/upstream 1.0.0: 0 test files set aside in 1 builds, 0 upstream tests and 0 of the fork's own run, 0 failed, 0 of them at the upstream's tag too, 1 gaps, 1 not listed, 0 listed without a gap, 0 not read
+✘ Test "with several test targets a test that hangs alone beside others that hang only together stays a gap" failed after 906.035 seconds with 1 issue.
+rule codes fork surface: rule-forks/a-m: compared with every trait of each package on, as `swift package dump-symbol-graph` has it (2 upstream symbols; off by default: Unstable), and with the default traits alone (1 upstream symbols; on: none)
+rule codes fork surface: rule-forks/a-m@b530bc7da99f against /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-surface-traits-c8e45a161a189201fde09e141d97524c/upstream 1.0.0: 2 upstream symbols, 2 missing, 0 different, 0 relationships missing, 0 added, 0 SPI
+rule codes fork surface: rule-forks/a-m: 2 gaps not listed, 0 listed without a gap, 0 not read
+✘ Test "a package with a trait that is off by default is compared with it on, and with the default traits alone" failed after 919.072 seconds with 1 issue.
+the original's tests ran with the default traits; the counts are those with the default traits
+compile (build 1): Tests/M.Tests/New.swift:3:51: type 'M' has no member 'only'
+the original's tests: 1 listed, 1 ran, 1 passed, 0 failed, 0 skipped, 0 not measured
+rule codes fork oracle: rule-forks/a-m@f23efa5dd8e0 against /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-oracle-check-f869d89d286e9b534c8ef0a7f8250113/upstream 1.0.0: 1 test files set aside in 5 builds, 1 upstream tests and 0 of the fork's own run, 0 failed, 0 of them at the upstream's tag too, 1 gaps, 1 not listed, 0 listed without a gap, 0 not read
+✘ Test "a test file that does not compile in the original either is taken from the fork, and one that compiles there is a gap" failed after 924.636 seconds with 1 issue.
+the original's tests ran with the default traits, and with Unstable on too; the counts are those with Unstable on too
+the original's tests: 2 listed, 2 ran, 2 passed, 0 failed, 0 skipped, 0 not measured
+rule codes fork oracle: rule-forks/a-m@84cca074b408 against /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-oracle-check-bc58fedadbc90b8aed3d0d194222333e/upstream 1.0.0: 0 test files set aside in 2 builds, 2 upstream tests and 0 of the fork's own run, 0 failed, 0 of them at the upstream's tag too, 0 gaps, 0 not listed, 0 listed without a gap, 0 not read
+the original's tests ran with the default traits; the counts are those with the default traits
+run: these tests hang beside each other, where the original's do not: M_Tests.second(), M_Tests.first()
+the original's tests: 3 listed, 6 ran, 6 passed, 0 failed, 0 skipped, 0 not measured
+rule codes fork oracle: rule-forks/a-m@bbbbd817efdf against /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-oracle-check-f25cc71d7c7c97033691b871bb8de3af/upstream 1.0.0: 0 test files set aside in 1 builds, 6 upstream tests and 0 of the fork's own run, 0 failed, 0 of them at the upstream's tag too, 1 gaps, 1 not listed, 0 listed without a gap, 0 not read
+✘ Test "tests that hang only beside each other are a gap where the original's do not" failed after 943.385 seconds with 1 issue.
+✘ Test "a fork is compared with its upstream's newest tag and marked, and one that cannot be is a warning" failed after 950.447 seconds with 1 issue.
+✘ Suite Test failed after 969.351 seconds with 1 issue.
+✘ Suite Upstreams failed after 970.088 seconds with 1 issue.
+test fails beside the other tests in the original too, and passes alone, so it is no gap: M_Tests.S/second(): the fork failed 2 of 2 runs, the original 1 of 5
+the original's tests ran with the default traits; the counts are those with the default traits
+the original's tests: 2 listed, 2 ran, 2 passed, 0 failed, 0 skipped, 0 not measured
+rule codes fork oracle: rule-forks/a-m@a1010adb16b3 against /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-oracle-check-b4e6c938fad276ba65acbc6a2b23948b/upstream 1.0.0: 0 test files set aside in 1 builds, 2 upstream tests and 0 of the fork's own run, 0 failed, 0 of them at the upstream's tag too, 0 gaps, 0 not listed, 0 listed without a gap, 0 not read
+  M_Tests.both() says: Expectation failed: Bool(false) Bool(false) → false false → ()
+  M_Tests.ours() says: Expectation failed: !M.shared !M.shared → false M.shared → true shared → true
+test fails at /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-oracle-check-e89267f3157d6988e7beb6fcbac51f6b/upstream 1.0.0 too (census's list for macos), so it is no gap of the fork: M_Tests.both(): Expectation failed: Bool(false) Bool(false) → false false → ()
+test fails at /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-oracle-check-e89267f3157d6988e7beb6fcbac51f6b/upstream 1.0.0 too (census's list for macos), so it is no gap of the fork: M_Tests.ours(): Expectation failed: !M.shared !M.shared → false M.shared → true shared → true
+the original's tests ran with the default traits; the counts are those with the default traits
+the original's tests: 2 listed, 2 ran, 0 passed, 2 failed, 0 skipped, 0 not measured
+rule codes fork oracle: rule-forks/a-m@40a9d5c88e50 against /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-oracle-check-e89267f3157d6988e7beb6fcbac51f6b/upstream 1.0.0: 0 test files set aside in 1 builds, 2 upstream tests and 0 of the fork's own run, 2 failed, 2 of them at the upstream's tag too, 0 gaps, 0 not listed, 0 listed without a gap, 0 not read
+✘ Test "where census's list does not name a failure the original runs here, and where it names every one it does not" failed after 977.546 seconds with 1 issue.
+test fails beside the other failed tests in the original too, each in its own process, so it is no gap: M_Tests.first(): the original failed 1 of 1 rounds together, the fork 1 of 1
+test fails beside the other failed tests in the original too, each in its own process, so it is no gap: M_Tests.second(): the original failed 1 of 1 rounds together, the fork 1 of 1
+the original's tests ran with the default traits; the counts are those with the default traits
+the original's tests: 2 listed, 2 ran, 2 passed, 0 failed, 0 skipped, 0 not measured
+rule codes fork oracle: rule-forks/a-m@6c5f265a3d88 against /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-oracle-check-6f646598f0d875689fc9fc98405a1d50/upstream 1.0.0: 0 test files set aside in 1 builds, 2 upstream tests and 0 of the fork's own run, 0 failed, 0 of them at the upstream's tag too, 0 gaps, 0 not listed, 0 listed without a gap, 0 not read
+rule codes fork oracle: the oracle ended `swift test` at its time limit (no output for 60 s), so this is no crash of the tests; started and not ended: M_Tests.first(), M_Tests.second()
+rule codes fork oracle: the Swift Testing half hung, so it runs once more one test at a time
+the tests run once more, with the traits Unstable on
+the original's Swift Testing tests hang beside each other too, so it is no gap of the fork
+the original's tests ran with the default traits; the counts are those with the default traits
+the original's tests: 3 listed, 6 ran, 6 passed, 0 failed, 0 skipped, 0 not measured
+rule codes fork oracle: rule-forks/a-m@75bc5ecac240 against /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-oracle-check-833fd39e4f35bbff02a9454f797aa7ee/upstream 1.0.0: 0 test files set aside in 1 builds, 6 upstream tests and 0 of the fork's own run, 0 failed, 0 of them at the upstream's tag too, 0 gaps, 0 not listed, 0 listed without a gap, 0 not read
+✘ Test "tests that hang only beside each other are no gap where the original's do too" failed after 1059.242 seconds with 1 issue.
+rule codes fork surface: rule-forks/a-m@a8e2d0369b57 against /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-surface-reexport-e18275f2dd7486f99b40497f202bc287/upstream 1.0.0: 4 upstream symbols, 1 missing, 0 different, 0 relationships missing, 0 added, 0 SPI
+rule codes fork surface: rule-forks/a-m: 1 gaps not listed, 0 listed without a gap, 0 not read
+rule codes fork surface: rule-forks/a-m: the original has 2 symbols only below macOS 15.0, the version the fork declares, so a fork without them lacks nothing: M.Old, M.Old.value
+rule codes fork surface: rule-forks/a-m@a31a2c4f72c8 against /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-surface-version-bcc45e55bf7d4f2ecd9ccf765d175e5f/upstream 1.0.0: 3 upstream symbols, 1 missing, 0 different, 0 relationships missing, 0 added, 0 SPI
+rule codes fork surface: rule-forks/a-m: 1 gaps not listed, 0 listed without a gap, 0 not read
+✘ Test "what a re-exported type's module declares in an extension is not missing, and what it declares nowhere is" failed after 1082.204 seconds with 1 issue.
+✘ Test "what the original obsoletes at the fork's version of macOS is not missing, and what it still offers there is" failed after 1082.300 seconds with 1 issue.
+✘ Suite Test failed after 1101.200 seconds with 20 issues.
+✘ Suite Surface failed after 1101.936 seconds with 20 issues.
+rule codes fork surface: rule-forks/a-m@26695484f210 against /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-pins-5cd905ccbf2d5c3e6627a7354c2bce0b/upstream 1.0.0: 2 upstream symbols, 0 missing, 0 different, 0 relationships missing, 0 added, 0 SPI
+rule codes fork surface: rule-forks/a-m: 0 gaps not listed, 0 listed without a gap, 0 not read
+✘ Test "surface builds an original with the versions its author pinned where that works" failed after 1086.134 seconds with 1 issue.
+rule codes fork surface: rule-forks/a-m@f129e41f8284 against /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-pins-604d0b32834c32d2cdae388c578fb9c6/upstream 1.0.0: 2 upstream symbols, 0 missing, 0 different, 0 relationships missing, 0 added, 0 SPI
+rule codes fork surface: rule-forks/a-m: 0 gaps not listed, 0 listed without a gap, 0 not read
+✘ Test "surface builds an original without its Package.resolved where that cannot be resolved" failed after 1087.830 seconds with 1 issue.
+✘ Suite Test failed after 1106.731 seconds with 5 issues.
+✘ Suite Pins failed after 1107.468 seconds with 5 issues.
+  M_Tests.S.second() says: Expectation failed: Bool(false) Bool(false) → false false → ()
+  M_Tests.behind() says: Expectation failed: !M.shared !M.shared → false M.shared → true shared → true
+  M_Tests.first() says: Expectation failed: !isMet !isMet → false isMet → true
+  M_Tests.second() says: Expectation failed: !isMet !isMet → false isMet → true
+test fails beside the other tests again, so it is a gap though it passes alone: M_Tests.S/second(): the fork failed 2 of 2 runs, the original 0 of 5
+  M_Tests.S.second() says: Expectation failed: Bool(false) Bool(false) → false false → ()
+the original's tests ran with the default traits; the counts are those with the default traits
+test: M_Tests.S.second(): Expectation failed: Bool(false) Bool(false) → false false → ()
+the original's tests: 2 listed, 2 ran, 1 passed, 1 failed, 0 skipped, 0 not measured
+rule codes fork oracle: rule-forks/a-m@bc9c2ef36ed2 against /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-oracle-check-1dc880a2d352945176058bf6e66f8dc4/upstream 1.0.0: 0 test files set aside in 1 builds, 2 upstream tests and 0 of the fork's own run, 1 failed, 0 of them at the upstream's tag too, 1 gaps, 1 not listed, 0 listed without a gap, 0 not read
+✘ Test "a test the original fails only after its third run is no gap, and one it never fails stays a gap after the bound" failed after 1137.994 seconds with 1 issue.
+the original's tests ran with the default traits, and with Unstable on too; the counts are those with Unstable on too
+test: M_Tests.behind(): Expectation failed: !M.shared !M.shared → false M.shared → true shared → true (with the traits Unstable on)
+the original's tests: 2 listed, 2 ran, 1 passed, 1 failed, 0 skipped, 0 not measured
+rule codes fork oracle: rule-forks/a-m@0245eaec49f2 against /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-oracle-check-f4f1cd1d69786b9f3d52f994383ff3f9/upstream 1.0.0: 0 test files set aside in 2 builds, 2 upstream tests and 0 of the fork's own run, 1 failed, 0 of them at the upstream's tag too, 1 gaps, 1 not listed, 0 listed without a gap, 0 not read
+the original's tests ran with the default traits; the counts are those with the default traits
+run: the fork's manifest declares no trait Unstable, which the original's tests ask for
+the original's tests: 1 listed, 1 ran, 1 passed, 0 failed, 0 skipped, 0 not measured
+rule codes fork oracle: rule-forks/a-m@7b2c5ee960fd against /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-oracle-check-57b037ff1bab1f3eda9fd74590218824/upstream 1.0.0: 0 test files set aside in 1 builds, 1 upstream tests and 0 of the fork's own run, 0 failed, 0 of them at the upstream's tag too, 1 gaps, 1 not listed, 0 listed without a gap, 0 not read
+✘ Test "a test behind a trait that is off by default runs too, and its gap and a trait the fork lacks are named" failed after 1232.288 seconds with 1 issue.
+test fails beside the other tests again, so it is a gap though it passes alone: M_Tests.first(): the fork failed 2 of 2 runs, the original 0 of 3, and 0 of 10 rounds beside the other failed tests
+test fails beside the other tests again, so it is a gap though it passes alone: M_Tests.second(): the fork failed 2 of 2 runs, the original 0 of 3, and 0 of 10 rounds beside the other failed tests
+  M_Tests.second() says: Expectation failed: !isMet !isMet → false isMet → true
+  M_Tests.first() says: Expectation failed: !isMet !isMet → false isMet → true
+the original's tests ran with the default traits; the counts are those with the default traits
+test: M_Tests.first(): Expectation failed: !isMet !isMet → false isMet → true
+test: M_Tests.second(): Expectation failed: !isMet !isMet → false isMet → true
+the original's tests: 2 listed, 2 ran, 0 passed, 2 failed, 0 skipped, 0 not measured
+rule codes fork oracle: rule-forks/a-m@51fd76180882 against /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-oracle-check-78be85b914995f1e199f2e6dff4538f5/upstream 1.0.0: 0 test files set aside in 1 builds, 2 upstream tests and 0 of the fork's own run, 2 failed, 0 of them at the upstream's tag too, 2 gaps
+rule: time limit of 4137 s reached
+
+still running when it was ended:
+git -C /private/tmp/rule-allocations-built-3902289641831616715/allocations/.build/repositories/affine-36508f3f --git-dir /private/tmp/rule-allocations-built-3902289641831616715/allocations/.build/repositories/affine-36508f3f remote -v update -p
+
+/opt/homebrew/opt/git/libexec/git-core/git fetch --prune -v --multiple --all
+
+/opt/homebrew/opt/git/libexec/git-core/git remote-https origin https://github.com/rule-codes/affine
+
+/opt/homebrew/opt/git/libexec/git-core/git-remote-https origin https://github.com/rule-codes/affine
+
+/Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper --test-bundle-path /Users/runner/work/_temp/w/src/fleet/.build/out/Products/Debug/Fleet Command Measurement Tests.xctest/Contents/MacOS/Fleet Command Measurement Tests --enable-all-traits /Users/runner/work/_temp/w/src/fleet/.build/out/Products/Debug/Fleet Command Measurement Tests.xctest/Contents/MacOS/Fleet Command Measurement Tests --testing-library swift-testing
+
+/Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package update --package-path /tmp/rule-allocations-built-3902289641831616715/allocations
+

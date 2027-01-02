@@ -1,0 +1,108 @@
+===== SUMMARY (pkg rule-codes/fleet@64f4b76ec875c6021e3e12d8d0032cdde0906bac, exit -1) =====
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.003) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.004) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.006) seconds
+", first → "error: the runner could not start" to "failing tests are named by the first of them, or by what stopped the run" started.
+", first → "✘ Test "a cursor ends" recorded an issue at A.swift:3:9: Expectation failed: 1 == 2" to "failing tests are named by the first of them, or by what stopped the run" started.
+red c error: Dependencies could not be resolved because no versions of 'c' match the requirement 0.5.0 and root depends on 'c' 0.5.0.
+red must-fail error: Dependencies could not be resolved because no versions of 'must-fail' match the requirement 999.0.0 and root depends on 'must-fail' 999.0.0.
+red slow ✘ Test a() failed after 0.1 seconds with 1 issue.
+rule-codes/fleet 64f4b76e
+the packages of its group do not resolve in one project: error: Dependencies could not be resolved because root depends on 'b' 0.1.0..<0.2.0 and root depends on 'c' 0.1.0..<0.2.0.
+◇ Test case passing 1 argument line → "Executed 12 tests, with 0 failures" to "a line that names none" started.
+◇ Test case passing 1 argument line → "Executed 12 tests, with 0 failures" to "a line that says how the run went is marked" started.
+◇ Test case passing 1 argument line → "Executed 12 tests, with 1 failure" to "a line that names a failure" started.
+◇ Test case passing 1 argument line → "Test run with 1 test" to "a line that says how the run went is marked" started.
+◇ Test case passing 1 argument line → "Test run with 3 tests in 1 suite passed" to "a line that names none" started.
+◇ Test case passing 1 argument line → "a: error: could not y" to "a line that says how the run went is marked" started.
+◇ Test case passing 1 argument line → "error: Dependencies could not be resolved because 'a' depends on 'b'" to "another line names no package" started.
+◇ Test case passing 1 argument line → "error: failed to z" to "a line that says how the run went is marked" started.
+◇ Test case passing 1 argument line → "error: x not found" to "a line that says how the run went is marked" started.
+◇ Test case passing 1 argument line → "✘ Suite A failed" to "any other line is not marked" started.
+◇ Test case passing 1 argument line → "✘ Test a() failed after 1 s" to "a line that says how the run went is marked" started.
+◇ Test case passing 1 argument line → "✘ Test a() failed" to "a line that says how the run went is marked" started.
+◇ Test case passing 1 argument line → "✘ Test one() recorded an issue at A.swift:3:9" to "a line that names a failure" started.
+◇ Test case passing 1 argument line → "✘ Test run with 3 tests in 1 suite failed after 0.1 seconds" to "a line that names a failure" started.
+◇ Test case passing 1 argument line → "􀢄 Test a() recorded an issue" to "a line that says how the run went is marked" started.
+◇ Test case passing 2 arguments log → "error: the runner could not start
+◇ Test case passing 2 arguments log → "✘ Test "a cursor ends" recorded an issue at A.swift:3:9: Expectation failed: 1 == 2
+✔ Test run with 0 tests in 0 suites passed after 0.1 seconds.
+----- failed expectations -----
+✘ Test "a keyed container, a lent text and a boxed number take every value, and a capacity or a setting does not" recorded an issue at Fleet.Trap Tests.swift:1988:13: Expectation failed: try Self.places(source) == ["unseen NSMutableArray(capacity: n)", "unseen kept.set(text, forKey: text)"]
+↳ try Self.places(source) == ["unseen NSMutableArray(capacity: n)", "unseen kept.set(text, forKey: text)"] → false
+◇ Test case passing 1 argument edit → ("Slot {", "Slot: Codable {") to "a reason ends when the type that keeps the bound gets an initializer from a conformance" started.
+◇ Test case passing 1 argument edit → ("// more", "extension Slot: Codable {}") to "a reason ends when the type that keeps the bound gets an initializer from a conformance" started.
+◇ Test case passing 1 argument text → "[1]" to "a tree that names no kind has none" started.
+◇ Test case passing 2 arguments log → "✘ Test "a cursor ends" recorded an issue at A.swift:3:9: Expectation failed: 1 == 2
+✘ Test "a cursor ends" failed after 0.1 seconds with 1 issue.
+", first → "✘ Test "a cursor ends" recorded an issue at A.swift:3:9: Expectation failed: 1 == 2" to "failing tests are named by the first of them, or by what stopped the run" started.
+◇ Test case passing 2 arguments log → "A/A.swift:9: Fatal error: Index out of range
+", first → "A/A.swift:9: Fatal error: Index out of range" to "failing tests are named by the first of them, or by what stopped the run" started.
+", first → "✘ Test "a cursor ends" recorded an issue at A.swift:3:9: Expectation failed: 1 == 2" to "failing tests are named by the first of them, or by what stopped the run" started.
+◇ Test case passing 2 arguments log → "A/A.swift:9: Fatal error: Index out of range
+", first → "A/A.swift:9: Fatal error: Index out of range" to "failing tests are named by the first of them, or by what stopped the run" started.
+◇ Test case passing 2 arguments log → "error: the runner could not start
+
+✘ Test "an entry of the search path that is no path is passed over" recorded an issue at Fleet.Source.Acquisition.acquire Tests.swift:299:13: Expectation failed: found.description == tool
+↳ found.description == tool → false
+↳   found.description → "/private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/source-1F27DDB1-863E-4C25-A6D0-798758492ED8/bin/tool"
+↳   tool → "/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/source-1F27DDB1-863E-4C25-A6D0-798758492ED8/bin/tool"
+✔ Test "the changed files and the manifests are linted, every other file is not" passed after 2.065 seconds.
+✘ Test "a tool runs in its folder with its environment, and says its status and what it wrote" recorded an issue at Fleet.Source.Application.files Tests.swift:106:17: Expectation failed: await Self.run("pwd; echo wrong >&2; exit 3", in: folder.path) == (3, "\(folder.path)\n", "wrong\n")
+↳ await Self.run("pwd; echo wrong >&2; exit 3", in: folder.path) == (3, "\(folder.path)\n", "wrong\n") → false
+✔ Test "a shorthand that would name another type is recognised" passed after 3.471 seconds.
+✔ Test "a local recursive lock and another lock are found in the upstream's type" passed after 3.986 seconds.
+✔ Test "a recursive lock passes in a type where the upstream stores one" passed after 3.990 seconds.
+✘ Test "a folder that cannot be read or copied is refused" recorded an issue at Fleet.Application.Conformances Tests.swift:780:27: Expectation failed: an error was expected but none was thrown
+↳ Fleet.Error.self → false
+✔ Test "a tree of each of many files is kept, and more than one job is asked of the compiler by its option" passed after 26.555 seconds.
+✔ Test "coverage counts a library function under a trait of the package" passed after 26.557 seconds.
+✔ Test "coverage runs the tests of the package under Tests beside the package's own" passed after 26.557 seconds.
+✘ Test "with an image the shard runs in its container, and the command ends as the container does" recorded an issue at Fleet.Application.Sweep.Reports Tests.swift:645:19: Expectation failed: expected exit status ".exitCode(7)", but ".exitCode(2)" was reported instead
+↳ .exitCode(7) → .exitCode(2)
+↳   exitCode → 2
+✘ Test "with an image the shard runs in its container, and the command ends as the container does" recorded an issue at Fleet.Application.Sweep.Reports Tests.swift:641:10: Caught error: cannot read /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-scene-f9fe84d7f1e279e230c4d3c6c37dd715/asked: left(Open failed: path: not found)
+✔ Test "a repository without a head, and heads or a graph that do not name it, end the command with 2" passed after 26.559 seconds.
+✘ Test "with an image the shard runs in its container, and the command ends as the container does" recorded an issue at Fleet.Application.Sweep.Reports Tests.swift:641:10: Caught error: cannot read /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-scene-f9fe84d7f1e279e230c4d3c6c37dd715/asked: left(Open failed: path: not found)
+✔ Test "a repository without a head, and heads or a graph that do not name it, end the command with 2" passed after 26.559 seconds.
+--only also names text, which is no public repository
+◇ Test case passing 1 argument answer → "" to "a run that cannot be read never stops a sweep" started.
+◇ Test case passing 1 argument answer → "{" to "a run that cannot be read never stops a sweep" started.
+◇ Test case passing 1 argument line → "􀢄 Test a() recorded an issue" to "a line that says how the run went is marked" started.
+◇ Test "a limit that has passed leaves a second, so that the program is ended and not started without one" started.
+◇ Test "a program's output is said under its command, and the last 400 lines are kept where asked" started.
+◇ Test "what is said is a line of its own, and nothing is no line" started.
+◇ Test "a program that is past the limit is ended, and what still ran is named" started.
+◇ Test case passing 1 argument line → "✘ Test one() recorded an issue at A.swift:3:9" to "a line that names a failure" started.
+◇ Test case passing 1 argument line → "/w/A.swift:3:9: error: cannot find x" to "a line that names a failure" started.
+◇ Test case passing 1 argument line → "Fatal error: out of range" to "a line that names a failure" started.
+◇ Test case passing 1 argument line → "✘ Test run with 3 tests in 1 suite failed after 0.1 seconds" to "a line that names a failure" started.
+◇ Test case passing 1 argument line → "Test Case 'A.b' failed (0.1 seconds)" to "a line that names a failure" started.
+✘ Test "a write that another claim beat is tried five times, each after a longer wait, and then the sweep goes on" recorded an issue at Fleet.Application.Sweep.Claim Tests.swift:217:40: Expectation failed: long.code == -1
+↳ long.code == -1 → false
+↳   long.code → 127
+✔ Test "the harness record is named by tool, start and run" passed after 38.730 seconds.
+offplatform alpha its inventory row names platforms apple, not linux
+✘ Test "with --container the group runs in that image and ends with its code" recorded an issue at Fleet.Application.Sweep.Package.Run Tests.swift:588:44: Expectation failed: expected exit status ".exitCode(7)", but ".exitCode(2)" was reported instead
+↳ .exitCode(code) → .exitCode(2)
+↳   exitCode → 2
+✘ Test "with --container the group runs in that image and ends with its code" recorded an issue at Fleet.Application.Sweep.Package.Run Tests.swift:588:44: Expectation failed: result
+↳ rule sweep package embedded g --container i --seccomp s.json did not end with 7
+----- error lines -----
+◇ Test case passing 2 arguments line → "error: a", isError → true to "an error line has the word error, not the end of a longer one" started.
+◇ Test case passing 2 arguments line → "terror: error: a", isError → true to "an error line has the word error, not the end of a longer one" started.
+◇ Test case passing 2 arguments log → "A/A.swift:9: Fatal error: Index out of range
+◇ Test case passing 2 arguments log → "error: the runner could not start
+◇ Test case passing 2 arguments run → "apart", answer → "[ -z "$filters" ] && { echo 'Fatal error: gone'; exit 132; }; failing='M_Tests.S/a()'" to "what a test writes when it runs apart, alone or again is shown with its failure" started.
+◇ Test case passing 2 arguments text → "error: x
+◇ Test case passing 3 arguments code → 1, late → false, said → "core/A.swift:1:2: error: no" to "a library that does not compile, or that the time stops, leaves the package uncounted" started.
+◇ Test case passing 5 arguments line → "/a/b:c.swift:3:8: error: no 'X': error: twice", path → "/a/b:c.swift", row → 3, column → 8, message → "no 'X': error: twice" to "the place of an error is its path, line and column" started.
+◇ Test case passing 5 arguments line → "error: /a/12:b.swift:3:8 unable to find 'X'", path → "/a/12:b.swift", row → 3, column → 8, message → "unable to find 'X'" to "the place of an error is its path, line and column" started.
+✘ Test "a compiler that writes no graph, or one that cannot be read, is named with its log" recorded an issue at Fleet.Application.Fork.Surface Tests.swift:499:21: Expectation failed: unbuilt.out.contains("the fork-default does not build (error: no build); see \(work)/logs/fork-default.log")
+✘ Test "an input that answers less is a gap, with what it gave before a cause was taken out" recorded an issue at Fleet.Application.Fork.Input Tests.swift:297:10: Caught error: the time was up; /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-5e086313354cde93b350217be2a29554/Same:
+✘ Test "each cause that is needed is named, alone, beside another and beside a refusal" recorded an issue at Fleet.Application.Fork.Input Tests.swift:245:10: Caught error: the time was up; /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-31d3bea65c69daabc97a433ae73bc0df/Same: 0 of
+✘ Test "twenty inputs without a cause are shown in full, and the rest are named" recorded an issue at Fleet.Application.Fork.Input Tests.swift:280:10: Caught error: the time was up; /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-14fc19ce4f45756603f1e842f2271d71/Same: 0 of 22 inp
+✘ Test "what a program does not show is left out of the message" recorded an issue at Fleet.Application.Fork.Input Tests.swift:337:10: Caught error: the time was up; /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-fc0a4032c1adf47bbad9f330fea99ed5/Same: 0 of 1 inputs answered, no 
+✘ Test "with an image the shard runs in its container, and the command ends as the container does" recorded an issue at Fleet.Application.Sweep.Reports Tests.swift:641:10: Caught error: cannot read /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-scene-f9fe84d7f1e279e230c4d3c6c37dd715/a
