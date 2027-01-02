@@ -9,7 +9,7 @@ name: sweep
 # The jobs: `heads` reads every head once; `tool` also names the image and compiler; `plan` leaves out what a stored result answers and plans the parts; `tool` builds rule; `part` builds and tests one
 # part at exactly those heads; `lint` lints one shard; `checks` runs the allocation count and the repository rules
 # of one shard, and reads which public names no dependent uses (`unused`) and posts them to rule.codes; `parts` keeps what the shards counted of an allocation count their time stopped, for the next sweep; `reports` reads the interface, coverage, laws and conformances of one shard, checks each README against that interface, and checks that a package whose tests name a clause covers its document (rule-codes/Issues#303), counts the tests of the packages in scope of rule-codes/Issues#270, and posts them to rule.codes; `readmes` commits each README that the generator writes differently now to its repository's main;
-# `settings` reads the description and ci.yml of each repository; `hidden` counts the hidden dependencies of one shard on Linux, and on the same build its hops and the secrets check; `record` writes the record to the branch `sweeps` and posts it to rule.codes. `control` comes before every job that measures: a package that must fail is measured first, and `alarm` opens or closes the issue of a check that did not measure. A check that builds nothing (validate, lint, interface, coverage, conformances, readme, standard, hops, hidden) is judged the same way, the lint in `lint-control` after its tools; one that does not fail as it must leaves its results out of the run. What census decides from stored facts (settings, conformances, lint, growth, replay, package cycle, unlinked parts, body copy) census judges itself (`census controls`), and the run only raises or closes the alarm. The callers (sweep-linux.yml, sweep-macos.yml) hold the triggers and the one-at-a-time group.
+# `settings` reads the description and ci.yml of each repository; `hidden` counts the hidden dependencies of one shard on Linux, and on the same build its hops and the secrets check; `places` lists the places of one shard that can crash and those that switch off the check for data races, and posts them to rule.codes; `record` writes the record to the branch `sweeps` and posts it to rule.codes. `control` comes before every job that measures: a package that must fail is measured first, and `alarm` opens or closes the issue of a check that did not measure. A check that builds nothing (validate, lint, interface, coverage, conformances, readme, standard, hops, hidden, traps, waivers) is judged the same way, the lint in `lint-control` after its tools; one that does not fail as it must leaves its results out of the run. What census decides from stored facts (settings, conformances, lint, growth, replay, package cycle, unlinked parts, body copy) census judges itself (`census controls`), and the run only raises or closes the alarm. The callers (sweep-linux.yml, sweep-macos.yml) hold the triggers and the one-at-a-time group.
 # Each step is one command of `rule codes sweep` (fetch, graph, choose, plan, part, lint, checks, reports) or of census (settings among them).
 #
 # With `list`, the digest of a list of commits (rule-codes/Issues#309), the run measures that list and not main: `rule codes
@@ -68,6 +68,10 @@ on:
         default: 0
       hidden:
         description: Count the functions of each repository's release build, with default traits, that read state they are not given (Linux only).
+        type: boolean
+        default: false
+      places:
+        description: List the places of each repository that can crash, and those that switch off the check for data races (Linux only).
         type: boolean
         default: false
       budget:
@@ -149,6 +153,7 @@ jobs:
       lint: ${{ steps.lint.outputs.shards }}
       checks: ${{ steps.lint.outputs.checks }}
       hidden: ${{ steps.lint.outputs.hidden }}
+      places: ${{ steps.lint.outputs.places }}
       narrow: ${{ steps.lint.outputs.narrow }}
       started: ${{ steps.heads.outputs.started }}
       census: ${{ steps.heads.outputs.census }}
@@ -215,7 +220,7 @@ jobs:
       # its measurement (rule-codes/Issues#119). When the registry does not answer, the tag stands in.
       - name: Name the checks' image by its digest
         id: image
-        if: steps.skip.outputs.skip != 'true' && inputs.os == 'linux' && (inputs.checks || inputs.hidden)
+        if: steps.skip.outputs.skip != 'true' && inputs.os == 'linux' && (inputs.checks || inputs.hidden || inputs.places)
         run: |
           digest="$(docker buildx imagetools inspect "$SWIFT_IMAGE-noble" --format '{{.Manifest.Digest}}' || true)"
           case "$digest" in sha256:*) echo "image=${SWIFT_IMAGE%:*}@$digest" ;; *) echo "image=$SWIFT_IMAGE-noble" ;; esac >> "$GITHUB_OUTPUT"
@@ -230,7 +235,9 @@ jobs:
       # Every repository whose head is not the commit its last lint read, in shards of about 25. With `relint`, every
       # repository; with `only`, those repositories. With `checks`, every repository (or those of `only`) gets the two
       # checks, in shards of about 25. With `hidden`, each repository whose head, a dependency's head or the Swift
-      # image is not what its last count read (or those of `only`) gets the hidden-dependency count and the hop count. A sweep census's run started (after a push) is narrow: it tests the
+      # image is not what its last count read (or those of `only`) gets the hidden-dependency count and the hop count. With `places`,
+      # each repository whose code, the code beneath it or the safe reasons of either changed since its places were listed (or
+      # those of `only`) has them listed again. A sweep census's run started (after a push) is narrow: it tests the
       # repositories whose head moved since the platform's last sweep and every repository that depends on them, and
       # checks those only (decision 1986). The night's sweep, or one started by
       # hand, is whole.
@@ -241,7 +248,7 @@ jobs:
           tool/rule codes sweep choose --work work --output --only "${{ inputs.only }}"
           ${{ github.event.inputs.census == 'true' && inputs.only == '' && steps.skip.outputs.whole != 'true' && '--narrow' || '' }}
           ${{ !inputs.lint && '--without-lint' || '' }} ${{ inputs.relint && '--relint' || '' }} ${{ inputs.checks && '--checks' || '' }}
-          ${{ inputs.hidden && '--hidden --toolchain "$SWIFT_IMAGE-noble"' || '' }}
+          ${{ inputs.hidden && '--hidden --toolchain "$SWIFT_IMAGE-noble"' || '' }} ${{ inputs.places && '--places' || '' }}
       - if: steps.skip.outputs.skip != 'true'
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
@@ -266,7 +273,7 @@ jobs:
     outputs:
       parts: ${{ steps.plan.outputs.parts }}
       # Nothing is left to measure, so no job of the runner under test starts.
-      idle: ${{ steps.plan.outputs.parts == '[]' && !inputs.checks && !inputs.reports && !inputs.hidden && (!inputs.lint || needs.heads.outputs.lint == '[]') }}
+      idle: ${{ steps.plan.outputs.parts == '[]' && !inputs.checks && !inputs.reports && !inputs.hidden && !inputs.places && (!inputs.lint || needs.heads.outputs.lint == '[]') }}
     steps:
       - name: Take rule
         uses: rule-codes/.github/.github/actions/rule@main
@@ -409,13 +416,13 @@ jobs:
             probe/plan.json
             probe/results-probe.jsonl
       # census, for the checks' unused records, built in the image the checks run in.
-      - if: inputs.os == 'linux' && inputs.checks
+      - if: inputs.os == 'linux' && (inputs.checks || inputs.places)
         uses: ./self/.github/actions/census
         with:
           token: ${{ secrets.RULE_WORKS_READING_TOKEN }}
           image: mirror.gcr.io/library/swift:6.4-noble
           sha: ${{ needs.heads.outputs.census }}
-      - if: inputs.os == 'linux' && inputs.checks
+      - if: inputs.os == 'linux' && (inputs.checks || inputs.places)
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: census
@@ -483,7 +490,8 @@ jobs:
             checks=${{ inputs.checks }}
             reports=${{ inputs.reports }}
             hidden=${{ inputs.hidden }}
-            image=${{ !(inputs.checks || inputs.hidden) && 'none' || contains(needs.heads.outputs.image, '@') && needs.heads.outputs.image || '' }}
+            places=${{ inputs.places }}
+            image=${{ !(inputs.checks || inputs.hidden || inputs.places) && 'none' || contains(needs.heads.outputs.image, '@') && needs.heads.outputs.image || '' }}
             census=${{ !inputs.reports && 'none' || needs.heads.outputs.census }}
         run: |
           { echo "facts<<END"; echo "$FACTS"; echo "END"; } >> "$GITHUB_OUTPUT"
@@ -586,6 +594,7 @@ jobs:
           VALIDATE: ${{ inputs.checks && inputs.os == 'linux' }}
           REPORTS: ${{ inputs.reports && inputs.os == 'linux' }}
           HIDDEN: ${{ inputs.hidden && inputs.os == 'linux' }}
+          PLACES: ${{ inputs.places && inputs.os == 'linux' }}
         run: |
           judged=" " unmeasured=" "
           judge() {
@@ -605,6 +614,11 @@ jobs:
             tool/rule codes sweep fixture --check hidden --into hidden
             tool/rule codes sweep within --image "$IMAGE" -- tool/rule codes sweep checks 1 --hidden --work hidden --rule "$PWD/tool/rule" --deadline 3600 --image "$IMAGE" || true
             for check in hidden hops; do judge "$check" hidden; done
+          fi
+          if [ "$PLACES" = true ]; then
+            tool/rule codes sweep fixture --check traps --into places
+            tool/rule codes sweep within --image "$IMAGE" -- tool/rule codes sweep checks 1 --places --work places --rule "$PWD/tool/rule" --deadline 3600 --image "$IMAGE" || true
+            for check in traps waivers; do judge "$check" places; done
           fi
           # census judges its own made-up packages (rule-codes/Issues#119) and refuses those results itself; a census
           # without the command says nothing.
@@ -1385,9 +1399,90 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
+  # The places that can crash (`rule codes traps`) and those that switch off the check for data races (`rule codes
+  # waivers`), each judged by the written reasons the job heads asked for. The places go to rule.codes before the record,
+  # where census joins them with the reasons: one stated afterwards turns its own place green without a new run.
+  places:
+    name: Places
+    needs: [heads, tool, take, control]
+    if: "!cancelled() && (needs.control.result == 'success' || needs.take.outputs.shared == 'true') && inputs.places && inputs.os == 'linux' && needs.heads.outputs.places != '[]'"
+    strategy:
+      fail-fast: false
+      # See the parts.
+      max-parallel: ${{ inputs.again && 3 || 6 }}
+      matrix:
+        shard: ${{ fromJSON(needs.heads.outputs.places || '[]') }}
+    runs-on: ubuntu-latest
+    # The image the parts test in, on noble, where rule was built.
+    container: ${{ needs.heads.outputs.image || 'mirror.gcr.io/library/swift:6.4-noble' }}
+    timeout-minutes: 340
+    permissions:
+      contents: read
+      # census post asks GitHub for the run's identity token, which rule.codes checks.
+      id-token: write
+    steps:
+      - name: Tools
+        run: |
+          apt-get update -qq && apt-get install -y -qq libsqlite3-dev uuid-dev libssl-dev zlib1g-dev libcurl4-openssl-dev curl > /dev/null
+          git config --global --add safe.directory "*"
+          swift --version
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: plan
+          path: work
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: rule
+          path: tool
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: census
+          path: out
+      # An artifact keeps no file mode.
+      - name: Make the tools runnable
+        run: chmod +x tool/rule out/census
+      - name: List the places that can crash and those without the check for data races
+        run: >-
+          tool/rule codes sweep checks "${{ matrix.shard }}" --places --work work --rule "$PWD/tool/rule" --census "$PWD/out/census"
+          --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          --deadline 18000 --image "${{ needs.heads.outputs.image }}"
+      - name: Leave out the places of a check that did not fail as it must
+        if: always()
+        env:
+          UNMEASURED: ${{ needs.control.outputs.unmeasured }}
+        run: |
+          for check in traps waivers; do
+            case "$UNMEASURED" in *" $check "*) rm -rf work/"$check"-*.jsonl work/keyed-"$check"--*.jsonl work/reports/"$check" ;; esac
+          done
+      # A probe and a run at a baseline say nothing of main.
+      - name: Post the places to rule.codes
+        if: ${{ !cancelled() && inputs.at == '' && inputs.list == '' && (inputs.again || inputs.only == '') }}
+        run: |
+          for check in traps waivers; do
+            if compgen -G "work/reports/$check/*.json" > /dev/null; then out/census post --kind reasons --strict "work/reports/$check/"; fi
+          done
+      # Named checks-places-*, so the record takes it with the checks.
+      - if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: checks-places-${{ matrix.shard }}
+          path: |
+            work/traps-*.jsonl
+            work/waivers-*.jsonl
+            work/keyed-*.jsonl
+          if-no-files-found: ignore
+      - if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: placelogs-${{ matrix.shard }}
+          path: work/checklogs
+          if-no-files-found: ignore
+          retention-days: 14
+
   record:
     name: Record
-    needs: [heads, plan, tool, take, control, part, lint-control, lint, checks, reports, readmes, settings, hidden]
+    needs: [heads, plan, tool, take, control, part, lint-control, lint, checks, reports, readmes, settings, hidden, places]
     # Not after a census that refused the run's results (that record would hold only notrun), nor after a package that
     # must fail did not.
     if: always() && needs.heads.result == 'success' && needs.heads.outputs.skip != 'true' && ((needs.take.result == 'success' && (needs.control.result == 'success' || needs.take.outputs.shared == 'true')) || (needs.plan.result == 'success' && needs.plan.outputs.idle == 'true'))
