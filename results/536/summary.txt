@@ -1,0 +1,98 @@
+===== SUMMARY (pkg rule-codes/fleet@07186567afaa89855efcf5de31e89172e6a0ce4d --filter Fork.Eval --filter Oracle.keeper, exit 1) =====
+rule-codes/fleet 07186567
+✔ Test run with 30 tests in 2 suites passed after 0.062 seconds.
+✘ Test "a collections benchmark is counted for each pass, and its instructions only where its time is worse" failed after 86.880 seconds with 2 issues.
+✘ Test "a collections benchmark is counted for each pass, and its instructions only where its time is worse" recorded an issue at Fleet.Application.Stage.Measured.swift:95:39: Expectation failed: expected exit status ".exitCode(EXIT_SUCCESS)", but ".exitCode(2)" was reported instead
+✘ Test "a collections benchmark is counted for each pass, and its instructions only where its time is worse" recorded an issue at Fleet.Application.Stage.Measured.swift:95:39: Expectation failed: result
+✘ Test "a package of benchmarks that only the fork holds runs against the original too" failed after 86.879 seconds with 2 issues.
+✘ Test "a package of benchmarks that only the fork holds runs against the original too" recorded an issue at Fleet.Application.Stage.Measured.swift:95:39: Expectation failed: expected exit status ".exitCode(EXIT_SUCCESS)", but ".exitCode(2)" was reported instead
+✘ Test "a package of benchmarks that only the fork holds runs against the original too" recorded an issue at Fleet.Application.Stage.Measured.swift:95:39: Expectation failed: result
+✘ Test "a program that valgrind cannot run on one side has no instructions" failed after 86.879 seconds with 2 issues.
+✘ Test "a program that valgrind cannot run on one side has no instructions" recorded an issue at Fleet.Application.Stage.Measured.swift:95:39: Expectation failed: expected exit status ".exitCode(EXIT_SUCCESS)", but ".exitCode(2)" was reported instead
+✘ Test "a program that valgrind cannot run on one side has no instructions" recorded an issue at Fleet.Application.Stage.Measured.swift:95:39: Expectation failed: result
+✘ Test "a test file that does not compile in the fork is set aside on both sides" failed after 87.216 seconds with 2 issues.
+✘ Test "a test file that does not compile in the fork is set aside on both sides" recorded an issue at Fleet.Application.Stage.Measured.swift:95:39: Expectation failed: expected exit status ".exitCode(EXIT_SUCCESS)", but ".exitCode(2)" was reported instead
+✘ Test "a test file that does not compile in the fork is set aside on both sides" recorded an issue at Fleet.Application.Stage.Measured.swift:95:39: Expectation failed: result
+✘ Test "an original that does not build with the versions it pins is built once more without them" failed after 86.879 seconds with 2 issues.
+✘ Test "an original that does not build with the versions it pins is built once more without them" recorded an issue at Fleet.Application.Stage.Measured.swift:95:39: Expectation failed: expected exit status ".exitCode(EXIT_SUCCESS)", but ".exitCode(2)" was reported instead
+✘ Test "an original that does not build with the versions it pins is built once more without them" recorded an issue at Fleet.Application.Stage.Measured.swift:95:39: Expectation failed: result
+✘ Test "each operation of the fork's input program is counted by itself over the inputs both sides answer alike" failed after 86.882 seconds with 2 issues.
+✘ Test "each operation of the fork's input program is counted by itself over the inputs both sides answer alike" recorded an issue at Fleet.Application.Stage.Measured.swift:95:39: Expectation failed: expected exit status ".exitCode(EXIT_SUCCESS)", but ".exitCode(2)" was reported instead
+✘ Test "each operation of the fork's input program is counted by itself over the inputs both sides answer alike" recorded an issue at Fleet.Application.Stage.Measured.swift:95:39: Expectation failed: result
+✘ Test "each suite of the original's tests is a process of its own, less what a run of nothing costs" failed after 86.879 seconds with 2 issues.
+✘ Test "each suite of the original's tests is a process of its own, less what a run of nothing costs" recorded an issue at Fleet.Application.Stage.Measured.swift:95:39: Expectation failed: expected exit status ".exitCode(EXIT_SUCCESS)", but ".exitCode(2)" was reported instead
+✘ Test "each suite of the original's tests is a process of its own, less what a run of nothing costs" recorded an issue at Fleet.Application.Stage.Measured.swift:95:39: Expectation failed: result
+✘ Test "the commit asked for is measured, and a comparison that cannot be read stops nothing" failed after 92.533 seconds with 2 issues.
+✘ Test "the commit asked for is measured, and a comparison that cannot be read stops nothing" recorded an issue at Fleet.Application.Fork.Eval Tests.swift:528:56: Expectation failed: expected exit status ".exitCode(EXIT_SUCCESS)", but ".exitCode(2)" was reported instead
+✘ Test "the commit asked for is measured, and a comparison that cannot be read stops nothing" recorded an issue at Fleet.Application.Fork.Eval Tests.swift:528:56: Expectation failed: result
+✘ Test "the forks that the fork's manifest takes stand in the place of their originals in its benchmarks" failed after 86.879 seconds with 2 issues.
+✘ Test "the forks that the fork's manifest takes stand in the place of their originals in its benchmarks" recorded an issue at Fleet.Application.Stage.Measured.swift:95:39: Expectation failed: expected exit status ".exitCode(EXIT_SUCCESS)", but ".exitCode(2)" was reported instead
+✘ Test "the forks that the fork's manifest takes stand in the place of their originals in its benchmarks" recorded an issue at Fleet.Application.Stage.Measured.swift:95:39: Expectation failed: result
+✘ Test "the original's plain benchmark programs run on both sides, a gap is named, and what gave no count is too" failed after 86.879 seconds with 2 issues.
+----- failed expectations -----
+✘ Test "two files that are no text are said to differ, and a file Git cannot be asked about is an error" recorded an issue at Fleet.Application.Fork.Oracle.keeper Tests.swift:31:31: Expectation failed: an error was expected but none was thrown and "["the two are not the same, and are no text"]" was returned
+↳ Fleet.Error.self → false
+✘ Test "two files that are no text are said to differ, and a file Git cannot be asked about is an error" recorded an issue at Fleet.Application.Fork.Oracle.keeper Tests.swift:32:13: Expectation failed: error.map { "\($0)".hasPrefix("cannot run git diff on \(long): ") } == true
+↳ error.map { "\($0)".hasPrefix("cannot run git diff on \(long): ") } == true → false
+↳   error.map { "\($0)".hasPrefix("cannot run git diff on \(long): ") } → nil
+✘ Test "two files that are no text are said to differ, and a file Git cannot be asked about is an error" recorded an issue at Fleet.Application.Fork.Oracle.keeper Tests.swift:32:13: Expectation failed: error.map { "\($0)".hasPrefix("cannot run git diff on \(long): ") } == true
+↳ error.map { "\($0)".hasPrefix("cannot run git diff on \(long): ") } == true → false
+↳   error.map { "\($0)".hasPrefix("cannot run git diff on \(long): ") } → nil
+↳     some → true
+✔ Test "an error of Git is thrown with what it said" passed after 1.698 seconds.
+✘ Test "without valgrind no instructions are counted" recorded an issue at Fleet.Application.Stage.Measured.swift:95:39: Expectation failed: expected exit status ".exitCode(EXIT_SUCCESS)", but ".exitCode(2)" was reported instead
+↳ .exitCode(code) → .exitCode(2)
+↳   EXIT_SUCCESS → 0
+✘ Test "without valgrind no instructions are counted" recorded an issue at Fleet.Application.Stage.Measured.swift:95:39: Expectation failed: result
+↳ rule fork eval /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-c3264737d4677c9a2bbaa8466d5df5e1/checkout --work /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-c3264737d4677c9a2bbaa8466d5df5e1/work --inventory /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-c3264737d4677c9a2bbaa8466d5df5e1/inventory.json --comparison /private/var/folder
+✘ Test "without valgrind no instructions are counted" recorded an issue at Fleet.Application.Stage.Measured.swift:95:39: Expectation failed: result
+↳ rule fork eval /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-c3264737d4677c9a2bbaa8466d5df5e1/checkout --work /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-c3264737d4677c9a2bbaa8466d5df5e1/work --inventory /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-c3264737d4677c9a2bbaa8466d5df5e1/inventory.json --comparison /private/var/folder
+  standard error:
+  
+  output:
+✘ Test "the original's plain benchmark programs run on both sides, a gap is named, and what gave no count is too" recorded an issue at Fleet.Application.Stage.Measured.swift:95:39: Expectation failed: expected exit status ".exitCode(EXIT_SUCCESS)", but ".exitCode(2)" was reported instead
+↳ .exitCode(code) → .exitCode(2)
+↳   EXIT_SUCCESS → 0
+✘ Test "the original's plain benchmark programs run on both sides, a gap is named, and what gave no count is too" recorded an issue at Fleet.Application.Stage.Measured.swift:95:39: Expectation failed: result
+↳ rule fork eval /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-54ec34865ab1b2ec72ef1bf9fc847bbb/checkout --work /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-54ec34865ab1b2ec72ef1bf9fc847bbb/work --inventory /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-54ec34865ab1b2ec72ef1bf9fc847bbb/inventory.json --comparison /private/var/folder
+✘ Test "the original's plain benchmark programs run on both sides, a gap is named, and what gave no count is too" recorded an issue at Fleet.Application.Stage.Measured.swift:95:39: Expectation failed: result
+↳ rule fork eval /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-54ec34865ab1b2ec72ef1bf9fc847bbb/checkout --work /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-54ec34865ab1b2ec72ef1bf9fc847bbb/work --inventory /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-54ec34865ab1b2ec72ef1bf9fc847bbb/inventory.json --comparison /private/var/folder
+  standard error:
+  
+  output:
+✘ Test "the forks that the fork's manifest takes stand in the place of their originals in its benchmarks" recorded an issue at Fleet.Application.Stage.Measured.swift:95:39: Expectation failed: expected exit status ".exitCode(EXIT_SUCCESS)", but ".exitCode(2)" was reported instead
+↳ .exitCode(code) → .exitCode(2)
+↳   EXIT_SUCCESS → 0
+✘ Test "the forks that the fork's manifest takes stand in the place of their originals in its benchmarks" recorded an issue at Fleet.Application.Stage.Measured.swift:95:39: Expectation failed: result
+↳ rule fork eval /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-1613e742f1668c892425fbf10ce8eab8/checkout --work /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-1613e742f1668c892425fbf10ce8eab8/work --inventory /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-1613e742f1668c892425fbf10ce8eab8/inventory.json --comparison /private/var/folder
+✘ Test "the forks that the fork's manifest takes stand in the place of their originals in its benchmarks" recorded an issue at Fleet.Application.Stage.Measured.swift:95:39: Expectation failed: result
+↳ rule fork eval /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-1613e742f1668c892425fbf10ce8eab8/checkout --work /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-1613e742f1668c892425fbf10ce8eab8/work --inventory /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-1613e742f1668c892425fbf10ce8eab8/inventory.json --comparison /private/var/folder
+  standard error:
+  
+  output:
+✘ Test "an original that does not build with the versions it pins is built once more without them" recorded an issue at Fleet.Application.Stage.Measured.swift:95:39: Expectation failed: expected exit status ".exitCode(EXIT_SUCCESS)", but ".exitCode(2)" was reported instead
+↳ .exitCode(code) → .exitCode(2)
+↳   EXIT_SUCCESS → 0
+✘ Test "an original that does not build with the versions it pins is built once more without them" recorded an issue at Fleet.Application.Stage.Measured.swift:95:39: Expectation failed: result
+↳ rule fork eval /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-8f739b5dd919396d8374b2f8868225b1/checkout --work /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-8f739b5dd919396d8374b2f8868225b1/work --inventory /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-8f739b5dd919396d8374b2f8868225b1/inventory.json --comparison /private/var/folder
+✘ Test "an original that does not build with the versions it pins is built once more without them" recorded an issue at Fleet.Application.Stage.Measured.swift:95:39: Expectation failed: result
+↳ rule fork eval /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-8f739b5dd919396d8374b2f8868225b1/checkout --work /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-8f739b5dd919396d8374b2f8868225b1/work --inventory /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-8f739b5dd919396d8374b2f8868225b1/inventory.json --comparison /private/var/folder
+  standard error:
+  
+  output:
+✘ Test "a program that valgrind cannot run on one side has no instructions" recorded an issue at Fleet.Application.Stage.Measured.swift:95:39: Expectation failed: expected exit status ".exitCode(EXIT_SUCCESS)", but ".exitCode(2)" was reported instead
+↳ .exitCode(code) → .exitCode(2)
+↳   EXIT_SUCCESS → 0
+✘ Test "a program that valgrind cannot run on one side has no instructions" recorded an issue at Fleet.Application.Stage.Measured.swift:95:39: Expectation failed: result
+↳ rule fork eval /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-6f86c0c9011c418dbe91f12666ab19ae/checkout --work /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-6f86c0c9011c418dbe91f12666ab19ae/work --inventory /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-6f86c0c9011c418dbe91f12666ab19ae/inventory.json --comparison /private/var/folder
+✘ Test "a program that valgrind cannot run on one side has no instructions" recorded an issue at Fleet.Application.Stage.Measured.swift:95:39: Expectation failed: result
+↳ rule fork eval /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-6f86c0c9011c418dbe91f12666ab19ae/checkout --work /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-6f86c0c9011c418dbe91f12666ab19ae/work --inventory /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-6f86c0c9011c418dbe91f12666ab19ae/inventory.json --comparison /private/var/folder
+  standard error:
+  
+  output:
+----- error lines -----
+    |                                                                                                                      `- error: argument 'products' must precede argument 'dependencies'
+  /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-1613e742f1668c892425fbf10ce8eab8/work/rule-forks-a-m/fork/m/Package.swift:3:118: error: argument 'products' must precede argument 'dependencies'
+  error: 'm': Invalid manifest (compiled with: ["/Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc", "-vfsoverlay", "/private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-1613e742f1668c892425fbf10ce8eab8/TemporaryDirect
+  error: invalid manifests at [<AbsolutePath:"/private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-1613e742f1668c892425fbf10ce8eab8/work/rule-forks-a-m/fork/m">]
+  the original does not build with the versions its Package.resolved pins (build 2 failed outside the upstream's tests: error: no such version; see /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-8f739b5dd919396d8374b2f8868225b1/work/rule-forks-a-m/original-tests-2.log), so it is
