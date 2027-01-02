@@ -4,14 +4,15 @@ name: harness
 # the repositories it is given (empty is every public repository), at their newest heads, it runs a tool in each,
 # builds and tests each one in the sweep's parts with the repositories below it, and lints it again. A change is
 # kept when the build and the tests pass, the count of findings (errors and warnings) fell and no rule's count
-# rose. Each repository gets one result; the results go to the branch `sweeps` as harness/<tool>/<time>-<run>.json,
-# and each kept change is a patch in the artifact `patches`. `rule codes sweep push` then pushes each kept change to
-# its repository's main while main still stands at the head the change was proven on; the record names each change
-# it pushed, and each it left and why. Pushing to other repositories takes one secret per organization,
-# HARNESS_PUSH_TOKEN_RULE_CODES, HARNESS_PUSH_TOKEN_RULE_INTERFACES and HARNESS_PUSH_TOKEN_RULE_WORKS (a fine-grained
-# token with contents: write on that organization's repositories): the workflow's own token writes only this
-# repository, so a kept change in an organization without its secret is left with the refusal as its reason. The job
-# readmes of sweep.yml takes the same three and HARNESS_PUSH_TOKEN_RULE_FORKS, to commit the READMEs the generator writes.
+# rose. Each repository gets one result; the run keeps the record of them for 14 days in the artifact `record`,
+# census shows the latest result of each repository and tool (census_harness), and each kept change is a patch in
+# the artifact `patches`. `rule codes sweep push` then pushes each kept change to its repository's main while main
+# still stands at the head the change was proven on; the record names each change it pushed, and each it left and
+# why. Pushing to other repositories takes one secret per organization, HARNESS_PUSH_TOKEN_RULE_CODES,
+# HARNESS_PUSH_TOKEN_RULE_INTERFACES and HARNESS_PUSH_TOKEN_RULE_WORKS (a fine-grained token with contents: write on
+# that organization's repositories): the workflow's own token writes no repository, so a kept change in an
+# organization without its secret is left with the refusal as its reason. The job readmes of sweep.yml takes the
+# same three and HARNESS_PUSH_TOKEN_RULE_FORKS, to commit the READMEs the generator writes.
 #
 # Tools (`rule codes sweep harness --help` says what each does): fix (step B1); uses, rename and retire (step B2).
 # A retire with the runs of uses on Linux and macOS deletes forwarders in any repository; without them, only where
@@ -241,7 +242,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     permissions:
-      contents: write
+      contents: read
       # census post asks GitHub for the run's identity token, which rule.codes checks.
       id-token: write
     steps:
@@ -273,19 +274,20 @@ jobs:
           name: patches
           path: work/patches
           if-no-files-found: ignore
-      - name: Check out the branch sweeps
-        run: tool/rule codes sweep checkout --directory work/sweeps --branch sweeps
       - name: Write the record
         run: >-
           tool/rule codes sweep harness-record --work work --tool "${{ inputs.tool }}"
           --started "${{ needs.heads.outputs.started }}" --rule "${{ needs.heads.outputs.rule }}"
           --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          --into "work/sweeps/harness/${{ inputs.tool }}"
-      - name: Push the record to the branch sweeps
-        run: tool/rule codes sweep keep --directory work/sweeps --branch sweeps --message "The harness (${{ inputs.tool }}) of ${{ needs.heads.outputs.started }}" --body "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          --into work/record
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: record
+          path: work/record
+          retention-days: 14
       - uses: ./.github/actions/census
         with:
           token: ${{ secrets.RULE_WORKS_READING_TOKEN }}
       # census shows the latest result of each repository and tool (census_harness, /repositories/harness).
       - name: Post the record to rule.codes
-        run: out/census post --kind harness work/sweeps/harness/${{ inputs.tool }}/*-${{ github.run_id }}.json
+        run: out/census post --kind harness work/record/*-${{ github.run_id }}.json
