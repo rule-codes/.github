@@ -415,9 +415,10 @@ jobs:
             probe/heads.json
             probe/plan.json
             probe/results-probe.jsonl
-      # census, for the checks' unused records, built in the image the checks run in.
+      # census, for the checks' unused records, built in the image the checks run in. The action is main's, not this run's:
+      # a run may wait a day for its group, and it then builds the newest census, which the action of its own day may not fit.
       - if: inputs.os == 'linux' && (inputs.checks || inputs.places)
-        uses: ./self/.github/actions/census
+        uses: rule-codes/.github/.github/actions/census@main
         with:
           token: ${{ secrets.RULE_WORKS_READING_TOKEN }}
           image: mirror.gcr.io/library/swift:6.4-noble
@@ -430,7 +431,7 @@ jobs:
       # census for the reports, built once in the image they run in: every shard reads one head of census, and no
       # shard builds it.
       - if: inputs.os == 'linux' && inputs.reports
-        uses: ./self/.github/actions/census
+        uses: rule-codes/.github/.github/actions/census@main
         with:
           token: ${{ secrets.RULE_WORKS_READING_TOKEN }}
           image: ${{ env.SWIFT_IMAGE }}
@@ -466,7 +467,7 @@ jobs:
         with:
           name: probe
           path: probe
-      - uses: ./.github/actions/census
+      - uses: rule-codes/.github/.github/actions/census@main
         with:
           token: ${{ secrets.RULE_WORKS_READING_TOKEN }}
           sha: ${{ needs.heads.outputs.census }}
@@ -1317,7 +1318,7 @@ jobs:
       - name: Take rule
         uses: rule-codes/.github/.github/actions/rule@main
       # census asks GitHub: rule names no code host (rule-codes/Issues#189).
-      - uses: ./.github/actions/census
+      - uses: rule-codes/.github/.github/actions/census@main
         with:
           token: ${{ secrets.RULE_WORKS_READING_TOKEN }}
       # Whether each repository of the fleet has a description and the standard ci.yml; it sets nothing,
@@ -1538,7 +1539,7 @@ jobs:
       - name: Hold the results against the runs before
         id: settle
         run: tool/rule codes sweep settle --work work --sweeps work/sweeps --platform "${{ inputs.platform }}" ${{ (inputs.at != '' || inputs.list != '') && '--aside' || '' }}
-      - uses: ./.github/actions/census
+      - uses: rule-codes/.github/.github/actions/census@main
         with:
           token: ${{ secrets.RULE_WORKS_READING_TOKEN }}
           sha: ${{ needs.heads.outputs.census }}
