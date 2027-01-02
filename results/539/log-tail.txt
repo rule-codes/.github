@@ -1,0 +1,399 @@
+[4295 / 4472] Apple CloudKit Sync
+[4297 / 4472] Apple CloudKit Test Support
+[4299 / 4472]
+[4301 / 4472] Apple CloudKit Sync UIKit
+[4305 / 4472] ISO 9075-11
+[4306 / 4472]
+[4307 / 4472] SQL
+[4308 / 4472] SQL Macros
+[4311 / 4472] Array
+[4316 / 4474] Hash Table Indexed
+[4318 / 4476] Apple CloudKit Sync UIKit
+[4326 / 4477] Array
+[4328 / 4481] Apple Darwin Kernel System
+[4329 / 4481] Apple Darwin Kernel System
+[4331 / 4481] Apple Darwin Kernel System
+[4339 / 4481] Set
+[4342 / 4485] Apple CloudKit Test Support
+[4345 / 4485] Apple CloudKit-product
+[4347 / 4485] Apple CloudKit Sync Test Support
+[4351 / 4486] Apple CloudKit Sync Test Support
+[4356 / 4486] Apple CloudKit Sync Test Support-product
+[4357 / 4486] IETF RFC 8259-product
+[4359 / 4486]
+[4361 / 4487] Darwin Kernel
+[4365 / 4489] Apple CloudKit Sync Test Support
+[4372 / 4490] Darwin Kernel
+[4376 / 4490]
+[4380 / 4491] Apple CloudKit Sync-product
+[4383 / 4491] Apple CloudKit Sync UIKit
+[4385 / 4491]
+[4387 / 4491] ISO 9945 Kernel Socket
+[4388 / 4491] Apple CloudKit Sync Test Support-product
+[4391 / 4495] Kernel
+[4394 / 4500] Kernel
+[4399 / 4500] ISO 9945 Kernel Socket-product
+[4401 / 4500]
+[4405 / 4500] Kernel
+[4406 / 4500] Apple CloudKit Tests-product
+[4412 / 4501]
+[4414 / 4505] Synchronizer
+[4415 / 4505] Synchronizer
+[4416 / 4505] Synchronizer
+[4417 / 4505] Synchronizer
+[4422 / 4505] Synchronizer
+[4425 / 4507]
+[4428 / 4515] Kernel Event
+[4431 / 4515] Kernel System
+[4432 / 4515] Kernel Event
+[4433 / 4515] Kernel System
+[4445 / 4515] Kernel Thread
+[4446 / 4515] Kernel Thread
+[4447 / 4515] Apple CloudKit Tests-product
+[4448 / 4515] Kernel Event-product
+[4450 / 4517] Kernel Completion
+[4455 / 4521] Kernel Thread
+[4463 / 4525] Kernel Thread
+[4467 / 4525] Kernel Completion
+[4473 / 4525] Kernel Completion-product
+[4473 / 4525] Kernel Completion
+[4478 / 4526] Apple CloudKit Tests-product
+[4481 / 4526] Synchronizer
+[4485 / 4526] Kernel Event-product
+[4486 / 4526] Thread
+[4490 / 4531] Thread
+[4491 / 4531] Thread
+[4492 / 4531] Thread
+[4498 / 4532]
+[4499 / 4538]
+[4502 / 4538] SQLite
+[4511 / 4538] SQLite-product
+[4512 / 4538] SQLite-product
+[4513 / 4539]
+[4517 / 4543] Sync SQLite
+[4518 / 4543] SQLite
+[4525 / 4543] Apple CloudKit Sync Tests-product
+[4527 / 4543] Sync SQLite
+[4530 / 4544] Apple CloudKit Sync Tests-product
+[4533 / 4544] Apple CloudKit Sync Tests-product
+[4537 / 4554]
+[4539 / 4554]
+[4542 / 4554] Apple CloudKit Sync Tests-product
+[4544 / 4554] Apple CloudKit Sync Tests-product
+[4548 / 4554] Apple CloudKit Sync Tests-product
+[4550 / 4554] Apple CloudKit Sync Tests-product
+[4552 / 4554] Apple CloudKit Sync Tests-product
+Build complete! (332.80 sec)
+Test Suite 'All tests' started at 2027-01-02 12:44:25.369.
+Test Suite 'All tests' passed at 2027-01-02 12:44:25.371.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+Test Suite 'All tests' started at 2027-01-02 12:44:25.521.
+Test Suite 'All tests' passed at 2027-01-02 12:44:25.522.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Apple.CloudKit.Memory Tests" started.
+◇ Suite "Apple.CloudKit+Retry Tests" started.
+◇ Suite "Apple.CloudKit.Memory.Files.Laws Tests" started.
+◇ Suite "Apple.CloudKit.Laws Tests" started.
+◇ Suite "Apple.CloudKit Tests" started.
+◇ Suite "Apple.CloudKit.Memory.Changes Tests" started.
+◇ Test "an invitation is read by its share and by its address, and accepted" started.
+◇ Test "the keys that were not fetched are kept" started.
+◇ Test "an asset comes back as another file with the same bytes" started.
+◇ Test "a share is saved with its root first, and then alone" started.
+◇ Test "changing a record that was given back changes nothing in the cloud" started.
+◇ Test "a record that is not there is refused" started.
+◇ Test "an old copy is refused with both records, and an atomic change falls whole" started.
+◇ Test "a share to read refuses a change of what it holds" started.
+◇ Test "without an account the private database refuses every call" started.
+◇ Test "an asset whose file is gone is refused" started.
+◇ Test "a change or a list beyond the limit is refused" started.
+◇ Test "a deleted record cannot be saved from an old copy" started.
+◇ Test "a record without a parent or a share does not go into the shared database" started.
+◇ Test "the public database is read without an account, and holds the default zone only" started.
+◇ Test "an unknown zone refuses a save and a deletion, and an unknown record may be deleted" started.
+◇ Test "a parent is deleted with its child, and not without it" started.
+◇ Test "a child is saved before its parent in one change, and not without it" started.
+◇ Test "saving the changed keys keeps what another device changed" started.
+◇ Test "a cancelled wait is interrupted" started.
+◇ Test "a new record under a taken name is refused" started.
+◇ Test "deleting a share leaves the records it shared" started.
+◇ Test "the temporary files give back the bytes they keep" started.
+◇ Test "the tries are bounded and the last refusal is thrown" started.
+◇ Test "a limited request waits for the time the error gives" started.
+◇ Test "another refusal and a wait past the ceiling are thrown at once" started.
+◇ Test "the cloud in memory gives back a saved record and loses a deleted one" started.
+◇ Test "every other call passes through" started.
+◇ Test "without a time the wait doubles" started.
+◇ Test "a program saves one record to the public database and reads it back" started.
+◇ Test "changes after a place are what was saved and deleted since" started.
+◇ Test "an identifier without an answer is unanswered" started.
+◇ Test "a refusal asked for is given once, for one record or for a whole request" started.
+◇ Test "a zone of the current user is in the private database and another's in the shared one" started.
+◇ Test "one call is replaced and the others stay" started.
+◇ Test "a lost zone is told once, and starts from nothing when it comes back" started.
+◇ Test "an error of another kind keeps its kind" started.
+◇ Test case passing 1 argument isAtomic → true to "changing a record that was given back changes nothing in the cloud" started.
+◇ Test case passing 1 argument isAtomic → false to "changing a record that was given back changes nothing in the cloud" started.
+◇ Test case passing 2 arguments status → CKAccountStatus(rawValue: 3), refusal → CKErrorCode(rawValue: 9) to "without an account the private database refuses every call" started.
+◇ Test case passing 2 arguments status → CKAccountStatus(rawValue: 4), refusal → CKErrorCode(rawValue: 36) to "without an account the private database refuses every call" started.
+◇ Test case passing 2 arguments status → CKAccountStatus(rawValue: 0), refusal → CKErrorCode(rawValue: 9) to "without an account the private database refuses every call" started.
+◇ Test case passing 2 arguments status → CKAccountStatus(rawValue: 2), refusal → CKErrorCode(rawValue: 9) to "without an account the private database refuses every call" started.
+◇ Test case passing 1 argument owner → "__defaultOwner__" to "deleting a share leaves the records it shared" started.
+◇ Test case passing 1 argument owner → "external.owner" to "deleting a share leaves the records it shared" started.
+✔ Test "the keys that were not fetched are kept" passed after 0.017 seconds.
+✔ Test "an invitation is read by its share and by its address, and accepted" passed after 0.019 seconds.
+✔ Test "changing a record that was given back changes nothing in the cloud" with 2 test cases passed after 0.019 seconds.
+✔ Test "a record that is not there is refused" passed after 0.019 seconds.
+✔ Test "a share is saved with its root first, and then alone" passed after 0.019 seconds.
+✔ Test "an old copy is refused with both records, and an atomic change falls whole" passed after 0.019 seconds.
+✔ Test "a share to read refuses a change of what it holds" passed after 0.019 seconds.
+✔ Test "an asset comes back as another file with the same bytes" passed after 0.019 seconds.
+✔ Test "without an account the private database refuses every call" with 4 test cases passed after 0.019 seconds.
+✔ Test "an asset whose file is gone is refused" passed after 0.019 seconds.
+✔ Test "a record without a parent or a share does not go into the shared database" passed after 0.019 seconds.
+✔ Test "a deleted record cannot be saved from an old copy" passed after 0.019 seconds.
+✔ Test "an unknown zone refuses a save and a deletion, and an unknown record may be deleted" passed after 0.019 seconds.
+✔ Test "the public database is read without an account, and holds the default zone only" passed after 0.019 seconds.
+✔ Test "a parent is deleted with its child, and not without it" passed after 0.019 seconds.
+✔ Test "a child is saved before its parent in one change, and not without it" passed after 0.019 seconds.
+✔ Test "saving the changed keys keeps what another device changed" passed after 0.019 seconds.
+✔ Test "a new record under a taken name is refused" passed after 0.019 seconds.
+✔ Test "a change or a list beyond the limit is refused" passed after 0.019 seconds.
+✔ Test "deleting a share leaves the records it shared" with 2 test cases passed after 0.019 seconds.
+✔ Test "the cloud in memory gives back a saved record and loses a deleted one" passed after 0.019 seconds.
+✔ Test "the temporary files give back the bytes they keep" passed after 0.019 seconds.
+✔ Test "a program saves one record to the public database and reads it back" passed after 0.019 seconds.
+✔ Test "changes after a place are what was saved and deleted since" passed after 0.019 seconds.
+✔ Test "a zone of the current user is in the private database and another's in the shared one" passed after 0.009 seconds.
+✔ Test "one call is replaced and the others stay" passed after 0.009 seconds.
+✔ Test "an identifier without an answer is unanswered" passed after 0.019 seconds.
+✔ Test "an error of another kind keeps its kind" passed after 0.009 seconds.
+✔ Test "a refusal asked for is given once, for one record or for a whole request" passed after 0.009 seconds.
+✔ Suite "Apple.CloudKit.Laws Tests" passed after 0.020 seconds.
+✔ Suite "Apple.CloudKit.Memory.Files.Laws Tests" passed after 0.020 seconds.
+✔ Suite "Apple.CloudKit.Memory Tests" passed after 0.020 seconds.
+✔ Suite "Apple.CloudKit Tests" passed after 0.020 seconds.
+✔ Test "a lost zone is told once, and starts from nothing when it comes back" passed after 0.010 seconds.
+✔ Suite "Apple.CloudKit.Memory.Changes Tests" passed after 0.020 seconds.
+✔ Test "another refusal and a wait past the ceiling are thrown at once" passed after 0.024 seconds.
+✔ Test "a cancelled wait is interrupted" passed after 0.024 seconds.
+✔ Test "a limited request waits for the time the error gives" passed after 0.025 seconds.
+✔ Test "every other call passes through" passed after 0.025 seconds.
+✔ Test "the tries are bounded and the last refusal is thrown" passed after 0.025 seconds.
+✔ Test "without a time the wait doubles" passed after 0.025 seconds.
+✔ Suite "Apple.CloudKit+Retry Tests" passed after 0.026 seconds.
+✔ Test run with 36 tests in 6 suites passed after 0.027 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Sync.Archive Tests" started.
+◇ Suite "Apple.CloudKit.Engine.Permission Tests" started.
+◇ Suite "Sync.Exchange Tests" started.
+◇ Suite "Apple.CloudKit.Engine.Sharing Tests" started.
+◇ Suite "Apple.CloudKit.Engine+Retry Tests" started.
+◇ Suite "Apple.CloudKit.Engine.Coding Tests" started.
+◇ Suite "Apple.CloudKit.Engine Tests" started.
+◇ Test "creating a record when local has permission but CloudKit does not" started.
+◇ Test "a large engine state is stored in less than twice its size" started.
+◇ Test "inserting, deleting and editing in a read-only shared list is rejected" started.
+◇ Test "editing a record when local has permission but CloudKit does not" started.
+◇ Test "what was taken over goes on with the cloud" started.
+◇ Test "the engine state comes back as the same state for each database" started.
+◇ Test "a database that synced through the earlier engine is taken over, once" started.
+◇ Test "a record is written as the earlier engine wrote it" started.
+◇ Test "the owner who signs out and in again goes on where the store was" started.
+◇ Test "a store that forgets its account sends every row to the next one" started.
+◇ Test "an invitation that leads nowhere, or to another container, is refused" started.
+◇ Test "sharing a non-root record throws" started.
+◇ Test "an engine begun for one account stops when another signs in, and the store keeps its rows" started.
+◇ Test "receiving the deletion of a root shared record the current user does not own deletes the zone" started.
+◇ Test "moves a child record from a private parent to a shared parent" started.
+◇ Test "creates a record in an externally shared record" started.
+◇ Test "shares, unshares and shares a record again" started.
+◇ Test "sharee creates multiple child records" started.
+◇ Test "shares a record twice" started.
+◇ Test "records of private tables stay in the private database" started.
+◇ Test "deletes a share" started.
+◇ Test "sharing a record of another owner throws" started.
+◇ Test "shares a parent created before its child" started.
+◇ Test "sharing a record before it is synchronized throws" started.
+◇ Test "a request that stays limited fails after five retries" started.
+◇ Test "a share that iCloud limits waits for the time the error gives" started.
+◇ Test "another device receives the delete and the save of a move in either order" started.
+◇ Test "receives a share before its root record" started.
+◇ Test "unsharing a record that is not shared throws" started.
+◇ Test "shares a record" started.
+◇ Test "deleting a root shared record the current user owns deletes the share and its records" started.
+◇ Test "sharing a record of an unsynchronized table throws" started.
+◇ Test "leaves a share" started.
+◇ Test "sharing by access gives the permission, and a cloud without addresses gives no invitation" started.
+◇ Test "moves a child record from a private parent to a shared parent while the engine is stopped" started.
+◇ Test "deleting a root shared record the current user does not own does not cascade to child records" started.
+◇ Test "deletes a record in an externally shared record" started.
+◇ Test "records of private tables are not shared" started.
+◇ Test "sharing a record of a private table throws" started.
+◇ Test "accepts a share" started.
+◇ Test "accepts a share and creates a child record" started.
+◇ Test "a share is made again when another device changed the record" started.
+◇ Test "sharing while the engine is stopped throws" started.
+◇ Test "a share that did not come with its root is asked for" started.
+◇ Test "moves a child record from a shared parent to a private parent" started.
+◇ Test "deleting a root shared record the current user does not own deletes only the share" started.
+◇ Test case passing 1 argument statement → INSERT INTO item (id, title, listID) VALUES ('m', 'mine', 'x') to "inserting, deleting and editing in a read-only shared list is rejected" started.
+◇ Test case passing 1 argument statement → DELETE FROM item WHERE id = 'y' to "inserting, deleting and editing in a read-only shared list is rejected" started.
+◇ Test case passing 1 argument statement → UPDATE item SET title = 'mine' WHERE id = 'y' to "inserting, deleting and editing in a read-only shared list is rejected" started.
+◇ Test "every kind of value comes back as it was, a boolean as the integer iCloud keeps" started.
+◇ Test "a private record has no parent, and a zone keeps its owner" started.
+◇ Test "only a field newer than the cloud's is written over it" started.
+◇ Test "the archive keeps the tag and the fields, and other bytes are no record" started.
+◇ Test "rows are not uploaded while signed out, and are once signed in" started.
+◇ Test "deleting the zone deletes its rows, and a reset of the encrypted data sends them again" started.
+◇ Test "an asset that cannot be read keeps the last bytes, and comes with the next fetch" started.
+◇ Test "an edit between the batch and its answer is sent next, and never the old value twice" started.
+◇ Test "changes for one database are sent when the other fills the first part of the queue" started.
+◇ Test "a record of a table this app does not have, and one with another kind of name, change nothing" started.
+◇ Test "uploads bytes as an asset and uploads them again when they change" started.
+◇ Test "a zone lost while a share's root is asked for is not remembered as shared" started.
+◇ Test "signing out removes the rows, or keeps them and sends each again" started.
+◇ Test "the status tells what runs" started.
+◇ Test "inserts, updates and deletes" started.
+◇ Test "a write made while another send is under way reaches the cloud" started.
+◇ Test "changes in both databases are sent when the app leaves the front, and none while stopped" started.
+◇ Test "deleting a list that got an item elsewhere is refused, and the list comes back" started.
+◇ Test "the same row inserted on both devices becomes one record" started.
+◇ Test case passing 1 argument order → [.private, .shared] to "another device receives the delete and the save of a move in either order" started.
+◇ Test case passing 1 argument order → [.shared, .private] to "another device receives the delete and the save of a move in either order" started.
+◇ Test "more changes than one batch holds all reach the cloud in one send, parents first" started.
+◇ Test "the place in the cloud is kept over a restart, and nothing is fetched twice" started.
+◇ Test "a send that iCloud refuses as changed is followed by a send that saves the merged record" started.
+◇ Test "a record refused for the room is told, and is sent again once a save succeeds" started.
+◇ Test "a row deleted after its batch and inserted again before the answer is saved" started.
+◇ Test "deleting a shared root while stopped deletes it and its share when one's own, and else only the share" started.
+◇ Test "a child that comes before its parent waits, also over a restart of the engine" started.
+◇ Test "an asset that comes before its parent record is written with it" started.
+◇ Test "rows written before the start, and while stopped, are sent once started" started.
+◇ Test "what could not be written once is applied at the next event, and the place in the cloud waits for it" started.
+◇ Test "an edit conflict does not hold up a new record, and neither does a deleted one" started.
+◇ Test "a zone that is gone is saved again, with its records" started.
+◇ Test "signing in uploads local rows and merges those already in the cloud" started.
+◇ Test "saves a private record without a parent" started.
+◇ Test "a batch in a cancelled task leaves its records queued" started.
+◇ Test "signing out while the place in the cloud is written leaves no place of the old account" started.
+◇ Test "a deletion reaches every device, not only the first to fetch" started.
+◇ Test "a save that fails for a moment stays and is sent again" started.
+◇ Test "records fetched in a cancelled task are stored" started.
+◇ Test "no send starts after the engine stops" started.
+◇ Test "changes and deletions reach the cloud by themselves" started.
+◇ Test "moving an item to a list that the other device deleted deletes the item" started.
+◇ Test "a record that holds only the times under the earlier names is applied" started.
+◇ Test "a record that iCloud keeps refusing ends the send, and is sent at the next one" started.
+◇ Test "a row added to a shared list while iCloud is unavailable is sent once it is back" started.
+◇ Test case passing 1 argument isSentFirst → true to "deleting a list that got an item elsewhere is refused, and the list comes back" started.
+◇ Test case passing 1 argument isSentFirst → false to "deleting a list that got an item elsewhere is refused, and the list comes back" started.
+◇ Test case passing 1 argument isDeletion → false to "what could not be written once is applied at the next event, and the place in the cloud waits for it" started.
+◇ Test case passing 1 argument isDeletion → true to "what could not be written once is applied at the next event, and the place in the cloud waits for it" started.
+◇ Test case passing 1 argument code → CKErrorCode(rawValue: 4) to "a save that fails for a moment stays and is sent again" started.
+◇ Test case passing 1 argument code → CKErrorCode(rawValue: 23) to "a save that fails for a moment stays and is sent again" started.
+◇ Test case passing 1 argument code → CKErrorCode(rawValue: 6) to "a save that fails for a moment stays and is sent again" started.
+◇ Test case passing 1 argument code → CKErrorCode(rawValue: 7) to "a save that fails for a moment stays and is sent again" started.
+✔ Test "every kind of value comes back as it was, a boolean as the integer iCloud keeps" passed after 0.070 seconds.
+✔ Test "only a field newer than the cloud's is written over it" passed after 0.070 seconds.
+✔ Test "a private record has no parent, and a zone keeps its owner" passed after 0.070 seconds.
+✔ Test "the archive keeps the tag and the fields, and other bytes are no record" passed after 0.070 seconds.
+✔ Suite "Apple.CloudKit.Engine.Coding Tests" passed after 0.105 seconds.
+✔ Test "the engine state comes back as the same state for each database" passed after 0.105 seconds.
+✔ Test "a large engine state is stored in less than twice its size" passed after 0.105 seconds.
+✔ Test "the status tells what runs" passed after 0.696 seconds.
+✔ Test "sharing a record before it is synchronized throws" passed after 0.737 seconds.
+✔ Test "an engine begun for one account stops when another signs in, and the store keeps its rows" passed after 0.747 seconds.
+✔ Test "receives a share before its root record" passed after 0.780 seconds.
+✔ Test "a share that did not come with its root is asked for" passed after 0.812 seconds.
+✔ Test "a share that iCloud limits waits for the time the error gives" passed after 0.848 seconds.
+✔ Test "sharing a non-root record throws" passed after 0.875 seconds.
+✔ Test "an asset that comes before its parent record is written with it" passed after 0.894 seconds.
+✔ Test "sharing a record of an unsynchronized table throws" passed after 0.922 seconds.
+✔ Test "sharing a record of another owner throws" passed after 0.927 seconds.
+✔ Test "the owner who signs out and in again goes on where the store was" passed after 0.942 seconds.
+✔ Test "a zone that is gone is saved again, with its records" passed after 0.948 seconds.
+✔ Test "an invitation that leads nowhere, or to another container, is refused" passed after 0.959 seconds.
+✔ Test "inserting, deleting and editing in a read-only shared list is rejected" with 3 test cases passed after 0.995 seconds.
+✔ Test "a child that comes before its parent waits, also over a restart of the engine" passed after 1.036 seconds.
+✔ Test "records fetched in a cancelled task are stored" passed after 1.037 seconds.
+✔ Test "unsharing a record that is not shared throws" passed after 1.081 seconds.
+✔ Test "accepts a share" passed after 1.086 seconds.
+✔ Test "a store that forgets its account sends every row to the next one" passed after 1.114 seconds.
+✔ Test "leaves a share" passed after 1.132 seconds.
+✔ Test "a record of a table this app does not have, and one with another kind of name, change nothing" passed after 1.128 seconds.
+✔ Test "shares, unshares and shares a record again" passed after 1.152 seconds.
+✔ Test "accepts a share and creates a child record" passed after 1.153 seconds.
+✔ Suite "Sync.Exchange Tests" passed after 1.163 seconds.
+✔ Test "a share is made again when another device changed the record" passed after 1.194 seconds.
+✔ Test "a record that holds only the times under the earlier names is applied" passed after 1.200 seconds.
+✔ Test "receiving the deletion of a root shared record the current user does not own deletes the zone" passed after 1.227 seconds.
+✔ Test "a request that stays limited fails after five retries" passed after 1.227 seconds.
+✔ Test "editing a record when local has permission but CloudKit does not" passed after 1.227 seconds.
+✔ Test "rows are not uploaded while signed out, and are once signed in" passed after 1.222 seconds.
+✔ Test "no send starts after the engine stops" passed after 1.255 seconds.
+✔ Suite "Apple.CloudKit.Engine+Retry Tests" passed after 1.271 seconds.
+✔ Test "saves a private record without a parent" passed after 1.282 seconds.
+✔ Test "deleting a root shared record the current user owns deletes the share and its records" passed after 1.289 seconds.
+✔ Test "a database that synced through the earlier engine is taken over, once" passed after 1.290 seconds.
+✔ Test "what was taken over goes on with the cloud" passed after 1.302 seconds.
+✔ Test "a batch in a cancelled task leaves its records queued" passed after 1.295 seconds.
+✔ Test "sharing while the engine is stopped throws" passed after 1.301 seconds.
+✔ Test "signing out while the place in the cloud is written leaves no place of the old account" passed after 1.303 seconds.
+✔ Test "creates a record in an externally shared record" passed after 1.315 seconds.
+✔ Test "records of private tables are not shared" passed after 1.317 seconds.
+✔ Test "sharing a record of a private table throws" passed after 1.317 seconds.
+✔ Test "a zone lost while a share's root is asked for is not remembered as shared" passed after 1.312 seconds.
+✔ Test "records of private tables stay in the private database" passed after 1.322 seconds.
+✔ Test "a save that fails for a moment stays and is sent again" with 4 test cases passed after 1.315 seconds.
+✔ Test "moves a child record from a shared parent to a private parent" passed after 1.322 seconds.
+✔ Test "sharee creates multiple child records" passed after 1.322 seconds.
+✔ Test "an edit between the batch and its answer is sent next, and never the old value twice" passed after 1.317 seconds.
+✔ Test "shares a parent created before its child" passed after 1.322 seconds.
+✔ Test "deletes a record in an externally shared record" passed after 1.323 seconds.
+✔ Test "shares a record twice" passed after 1.331 seconds.
+✔ Test "rows written before the start, and while stopped, are sent once started" passed after 1.325 seconds.
+✔ Test "sharing by access gives the permission, and a cloud without addresses gives no invitation" passed after 1.347 seconds.
+✔ Test "a write made while another send is under way reaches the cloud" passed after 1.342 seconds.
+✔ Test "a row deleted after its batch and inserted again before the answer is saved" passed after 1.341 seconds.
+✔ Test "a record is written as the earlier engine wrote it" passed after 1.352 seconds.
+✔ Suite "Sync.Archive Tests" passed after 1.354 seconds.
+✔ Test "deleting a root shared record the current user does not own deletes only the share" passed after 1.353 seconds.
+✔ Test "creating a record when local has permission but CloudKit does not" passed after 1.354 seconds.
+✔ Suite "Apple.CloudKit.Engine.Permission Tests" passed after 1.355 seconds.
+✔ Test "changes and deletions reach the cloud by themselves" passed after 1.388 seconds.
+✔ Test "a record refused for the room is told, and is sent again once a save succeeds" passed after 1.389 seconds.
+✔ Test "a record that iCloud keeps refusing ends the send, and is sent at the next one" passed after 1.388 seconds.
+✔ Test "shares a record" passed after 1.395 seconds.
+✔ Test "deleting a root shared record the current user does not own does not cascade to child records" passed after 1.395 seconds.
+✔ Test "a row added to a shared list while iCloud is unavailable is sent once it is back" passed after 1.418 seconds.
+✔ Test "deleting a shared root while stopped deletes it and its share when one's own, and else only the share" passed after 1.419 seconds.
+✔ Test "the place in the cloud is kept over a restart, and nothing is fetched twice" passed after 1.419 seconds.
+✔ Test "changes in both databases are sent when the app leaves the front, and none while stopped" passed after 1.421 seconds.
+✔ Test "inserts, updates and deletes" passed after 1.442 seconds.
+✔ Test "deletes a share" passed after 1.481 seconds.
+✔ Test "a deletion reaches every device, not only the first to fetch" passed after 1.478 seconds.
+✔ Test "uploads bytes as an asset and uploads them again when they change" passed after 1.480 seconds.
+✔ Test "a send that iCloud refuses as changed is followed by a send that saves the merged record" passed after 1.482 seconds.
+✔ Test "signing out removes the rows, or keeps them and sends each again" passed after 1.485 seconds.
+✔ Test "moves a child record from a private parent to a shared parent while the engine is stopped" passed after 1.497 seconds.
+✔ Test "deleting the zone deletes its rows, and a reset of the encrypted data sends them again" passed after 1.492 seconds.
+✔ Test "what could not be written once is applied at the next event, and the place in the cloud waits for it" with 2 test cases passed after 1.495 seconds.
+✔ Test "another device receives the delete and the save of a move in either order" with 2 test cases passed after 1.502 seconds.
+✔ Test "signing in uploads local rows and merges those already in the cloud" passed after 1.499 seconds.
+✔ Test "an asset that cannot be read keeps the last bytes, and comes with the next fetch" passed after 1.507 seconds.
+✔ Test "moves a child record from a private parent to a shared parent" passed after 1.515 seconds.
+✔ Suite "Apple.CloudKit.Engine.Sharing Tests" passed after 1.516 seconds.
+✔ Test "an edit conflict does not hold up a new record, and neither does a deleted one" passed after 1.509 seconds.
+✔ Test "moving an item to a list that the other device deleted deletes the item" passed after 1.509 seconds.
+✔ Test "deleting a list that got an item elsewhere is refused, and the list comes back" with 2 test cases passed after 1.515 seconds.
+✔ Test "the same row inserted on both devices becomes one record" passed after 1.518 seconds.
+✔ Test "changes for one database are sent when the other fills the first part of the queue" passed after 2.161 seconds.
+✔ Test "more changes than one batch holds all reach the cloud in one send, parents first" passed after 4.385 seconds.
+✔ Suite "Apple.CloudKit.Engine Tests" passed after 4.392 seconds.
+✔ Test run with 90 tests in 7 suites passed after 4.393 seconds.
