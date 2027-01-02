@@ -241,7 +241,7 @@ jobs:
     needs: [heads, machine, plan]
     if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.parts != '[]' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     permissions:
       contents: read
       # census post asks GitHub for the run's identity token, which rule.codes checks.
@@ -633,7 +633,7 @@ jobs:
       differences: ${{ steps.remember.outputs.differences }}
       machine: ${{ steps.settle.outputs.machine }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 90
     permissions:
       contents: write
       # census record reads the times of the run's jobs.

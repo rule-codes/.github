@@ -239,7 +239,7 @@ jobs:
     needs: [heads, part]
     if: always() && needs.heads.result == 'success' && inputs.tool != 'uses'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 90
     permissions:
       contents: write
       # census post asks GitHub for the run's identity token, which rule.codes checks.
