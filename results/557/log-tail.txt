@@ -1,0 +1,399 @@
+◇ Test "a pin gives its version or its branch, and an entry without an address or a commit is passed over" started.
+◇ Test "an initializer is known by its type and labels, and gives its type" started.
+◇ Test "census is asked for the words of a name, and an answer that is none is refused" started.
+◇ Test "the packages taken are read from Package resolved" started.
+◇ Test "candidates of one rank and depth stand in the order of repository and name, each once" started.
+◇ Test "a part of a word, a test support module and a lone word are no candidate" started.
+◇ Test "the words asked for come from the name" started.
+◇ Test "functions, initializers and computed properties are read with the length of their bodies" started.
+◇ Test "a body names the types, members and calls it uses" started.
+◇ Test "a candidate the body calls is left out" started.
+◇ Test "a body calls a type's initializer by its name, a property without brackets, and a call with other labels is another" started.
+◇ Test "a declaration is known by its owner, name, labels and types, and written as it is called" started.
+◇ Test "a name is read as its parts, without its arguments, blanks and backticks, but with a dot in backticks" started.
+◇ Test "the result of a candidate is the type after its last arrow or its colon, bare" started.
+✔ Test "a member its type's protocol asks for is known as one" passed after 0.077 seconds.
+✔ Test "instance members of types of different names are only alike" passed after 0.086 seconds.
+✔ Test "a short body and a body for another platform are not repeated" passed after 0.097 seconds.
+✔ Test "census's answer and interface are read" passed after 0.098 seconds.
+✔ Test "a public function with the same name, signature and body is repeated, whatever the names bound inside" passed after 0.100 seconds.
+✔ Test "what an answer leaves out is empty, and a match without a repository is none" passed after 0.103 seconds.
+✔ Test "another name, type, error or body, or a function beneath that cannot be called, is not repeated" passed after 0.107 seconds.
+✔ Test "a pin gives its version or its branch, and an entry without an address or a commit is passed over" passed after 0.107 seconds.
+✔ Test "an initializer is known by its type and labels, and gives its type" passed after 0.107 seconds.
+✔ Suite Test passed after 0.108 seconds.
+✔ Test "census is asked for the words of a name, and an answer that is none is refused" passed after 0.107 seconds.
+✔ Suite Declaration passed after 0.108 seconds.
+✔ Test "the packages taken are read from Package resolved" passed after 0.114 seconds.
+✔ Test "a declaration stands under the types around it, and one without a body is left out" passed after 0.115 seconds.
+✔ Test "a used package comes first, then the same result, then the lowest package" passed after 0.115 seconds.
+✔ Test "candidates of one rank and depth stand in the order of repository and name, each once" passed after 0.125 seconds.
+✔ Test "a part of a word, a test support module and a lone word are no candidate" passed after 0.125 seconds.
+✔ Test "functions, initializers and computed properties are read with the length of their bodies" passed after 0.129 seconds.
+✔ Test "a body names the types, members and calls it uses" passed after 0.130 seconds.
+✔ Test "a body calls a type's initializer by its name, a property without brackets, and a call with other labels is another" passed after 0.130 seconds.
+✔ Test "a declaration is known by its owner, name, labels and types, and written as it is called" passed after 0.130 seconds.
+◇ Test case passing 3 arguments declaration → "func f() -> (A) -> B.C", kind → "method", result → "B.C" to "the result of a candidate is the type after its last arrow or its colon, bare" started.
+✔ Test "a name is read as its parts, without its arguments, blanks and backticks, but with a dot in backticks" passed after 0.130 seconds.
+◇ Test case passing 3 arguments declaration → "func f<T>() -> [T]? where T: A", kind → "method", result → "[T]" to "the result of a candidate is the type after its last arrow or its colon, bare" started.
+◇ Test case passing 3 arguments declaration → "var a: Swift.Int { get }", kind → "property", result → "Swift.Int" to "the result of a candidate is the type after its last arrow or its colon, bare" started.
+◇ Test case passing 3 arguments declaration → "static var a: Box<A.B>!", kind → "type.property", result → "Box" to "the result of a candidate is the type after its last arrow or its colon, bare" started.
+◇ Test case passing 3 arguments declaration → "func f()", kind → "method", result → "" to "the result of a candidate is the type after its last arrow or its colon, bare" started.
+◇ Test case passing 3 arguments declaration → "var a", kind → "property", result → "" to "the result of a candidate is the type after its last arrow or its colon, bare" started.
+✔ Test "the result of a candidate is the type after its last arrow or its colon, bare" with 6 test cases passed after 0.130 seconds.
+✔ Test "the words asked for come from the name" passed after 0.131 seconds.
+✔ Test "a candidate the body calls is left out" passed after 0.132 seconds.
+✔ Suite Test passed after 0.132 seconds.
+✔ Suite Compare passed after 0.133 seconds.
+✔ Suite Fleet passed after 0.133 seconds.
+✔ Test run with 23 tests in 5 suites passed after 0.133 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite Fleet started.
+◇ Suite Fleet started.
+◇ Suite Fleet started.
+◇ Suite Repository started.
+◇ Suite Counted started.
+◇ Suite Inventory started.
+◇ Suite Repository started.
+◇ Suite Baseline started.
+◇ Suite Policy started.
+◇ Suite Test started.
+◇ Suite Test started.
+◇ Suite Test started.
+◇ Suite Test started.
+◇ Test "a checkout whose origin names the old owner lints under the owner the inventory holds" started.
+◇ Test "a repository the inventory holds under its origin's owner lints as it is, with no line" started.
+◇ Test "a checkout with an insteadOf rewrite lints under its real owner" started.
+◇ Test "a checkout of an original is never taken for the fork of it, which may have the same name" started.
+◇ Test "a checkout is a fork's where its origin is in rule-forks" started.
+◇ Test "a name the inventory holds under two owners is an error that names both" started.
+◇ Test "a remote that names no owner is an error that shows it" started.
+◇ Test "a page is fetched with curl, and how curl ended is said" started.
+◇ Test "a check of a fork outlasts census answering 503 for minutes" started.
+◇ Test "a fetch that answers 503 once and then answers well succeeds" started.
+◇ Test "a refused connection is tried again and then unmeasured" started.
+◇ Test "a fetch that always fails is unmeasured after every attempt" started.
+◇ Test "the baseline read of a fork is that of the version it matches now, not of an earlier one" started.
+◇ Test "the last code of a server that answered decides whether it is asked again" started.
+◇ Test "the waits that are stated stand between the attempts, and one attempt is always made" started.
+◇ Test "a timeout, a refusal and a server error are tried again" started.
+◇ Test "the inventory is fetched with the classes census computed, and a copy is read as it is" started.
+◇ Test "an answer that says there is nothing is not tried again" started.
+◇ Test "eligibility fixtures" started.
+◇ Test "what is kept is sorted by target and call, and read back as it was" started.
+◇ Test "a text that lacks a part is no baseline" started.
+✔ Test "a repository the inventory holds under its origin's owner lints as it is, with no line" passed after 0.004 seconds.
+✔ Test "a checkout whose origin names the old owner lints under the owner the inventory holds" passed after 0.011 seconds.
+◇ Test case passing 1 argument name → "apple-swift-nio" to "a checkout of an original is never taken for the fork of it, which may have the same name" started.
+✔ Test "a name the inventory holds under two owners is an error that names both" passed after 0.012 seconds.
+◇ Test case passing 1 argument name → "swift-nio" to "a checkout of an original is never taken for the fork of it, which may have the same name" started.
+✔ Test "a remote that names no owner is an error that shows it" passed after 0.013 seconds.
+✔ Test "a checkout of an original is never taken for the fork of it, which may have the same name" with 2 test cases passed after 0.013 seconds.
+✔ Test "a checkout with an insteadOf rewrite lints under its real owner" passed after 0.216 seconds.
+✔ Test "a page is fetched with curl, and how curl ended is said" passed after 0.355 seconds.
+✔ Test "a fetch that answers 503 once and then answers well succeeds" passed after 0.360 seconds.
+✔ Test "a refused connection is tried again and then unmeasured" passed after 0.360 seconds.
+✔ Test "a fetch that always fails is unmeasured after every attempt" passed after 0.361 seconds.
+✔ Test "the baseline read of a fork is that of the version it matches now, not of an earlier one" passed after 0.367 seconds.
+✔ Test "the last code of a server that answered decides whether it is asked again" passed after 0.367 seconds.
+✔ Test "the waits that are stated stand between the attempts, and one attempt is always made" passed after 0.368 seconds.
+✔ Test "a timeout, a refusal and a server error are tried again" passed after 0.369 seconds.
+✔ Test "the inventory is fetched with the classes census computed, and a copy is read as it is" passed after 0.621 seconds.
+✔ Test "an answer that says there is nothing is not tried again" passed after 0.623 seconds.
+✔ Test "eligibility fixtures" passed after 0.664 seconds.
+✔ Suite Test passed after 0.665 seconds.
+✔ Suite Policy passed after 0.665 seconds.
+✔ Suite Repository passed after 0.665 seconds.
+✔ Suite Fleet passed after 0.666 seconds.
+◇ Test case passing 1 argument text → "" to "a text that lacks a part is no baseline" started.
+✔ Test "what is kept is sorted by target and call, and read back as it was" passed after 0.668 seconds.
+◇ Test case passing 1 argument text → "{}" to "a text that lacks a part is no baseline" started.
+◇ Test case passing 1 argument text → "{"counted":[]}" to "a text that lacks a part is no baseline" started.
+◇ Test case passing 1 argument text → "{"uncounted":[]}" to "a text that lacks a part is no baseline" started.
+◇ Test case passing 1 argument text → "{"counted":[{"target":"A","call":"a()"}],"uncounted":[]}" to "a text that lacks a part is no baseline" started.
+◇ Test case passing 1 argument text → "{"counted":[{"call":"a()","count":1}],"uncounted":[]}" to "a text that lacks a part is no baseline" started.
+◇ Test case passing 1 argument text → "{"counted":[{"target":"A","call":"a()","count":1}],"uncounted":[]}" to "a text that lacks a part is no baseline" started.
+◇ Test case passing 1 argument text → "{"counted":[],"uncounted":[{"target":"A","call":"a()"}]}" to "a text that lacks a part is no baseline" started.
+✔ Test "a text that lacks a part is no baseline" with 8 test cases passed after 0.670 seconds.
+✔ Suite Test passed after 0.671 seconds.
+✔ Suite Baseline passed after 0.671 seconds.
+✔ Suite Counted passed after 0.671 seconds.
+✔ Suite Fleet passed after 0.672 seconds.
+✔ Test "a check of a fork outlasts census answering 503 for minutes" passed after 0.738 seconds.
+✔ Suite Test passed after 0.739 seconds.
+✔ Suite Inventory passed after 0.739 seconds.
+✔ Test "a checkout is a fork's where its origin is in rule-forks" passed after 0.778 seconds.
+✔ Suite Test passed after 0.779 seconds.
+✔ Suite Repository passed after 0.779 seconds.
+✔ Suite Fleet passed after 0.779 seconds.
+✔ Test run with 21 tests in 13 suites passed after 0.780 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite Fleet started.
+◇ Suite Checkout started.
+◇ Suite Test started.
+◇ Test "a field without a value has an empty one" started.
+◇ Test "the query form reads back as the same checkout" started.
+◇ Test "what the manifest says of each target is in the query, and the bare checkout leaves it out" started.
+◇ Test "the folder of a nested package is stated, and the package at the top states none" started.
+◇ Test "a fact that is stated twice, badly or by halves is refused" started.
+◇ Test "a query in another order, with a plus for a space, reads as the same checkout" started.
+◇ Test "the query form names each fact once, percent-encoded" started.
+◇ Test "a query with no repository, an unknown field or a wrong kind is refused" started.
+◇ Test "each byte that a query does not keep is a percent sign and two digits" started.
+◇ Test "the same facts in another order give the same checkout" started.
+✔ Test "a field without a value has an empty one" passed after 0.002 seconds.
+✔ Test "the folder of a nested package is stated, and the package at the top states none" passed after 0.002 seconds.
+✔ Test "the query form reads back as the same checkout" passed after 0.002 seconds.
+◇ Test case passing 1 argument field → "leaf=app&leaf=app" to "a fact that is stated twice, badly or by halves is refused" started.
+✔ Test "a query in another order, with a plus for a space, reads as the same checkout" passed after 0.002 seconds.
+✔ Test "what the manifest says of each target is in the query, and the bare checkout leaves it out" passed after 0.003 seconds.
+◇ Test case passing 1 argument field → "leaf=tree" to "a fact that is stated twice, badly or by halves is refused" started.
+✔ Test "the query form names each fact once, percent-encoded" passed after 0.003 seconds.
+◇ Test case passing 1 argument field → "inferred=yes" to "a fact that is stated twice, badly or by halves is refused" started.
+◇ Test case passing 1 argument field → "store=false" to "a fact that is stated twice, badly or by halves is refused" started.
+◇ Test case passing 1 argument field → "own=Shop" to "a fact that is stated twice, badly or by halves is refused" started.
+◇ Test case passing 1 argument field → "own=/sql" to "a fact that is stated twice, badly or by halves is refused" started.
+◇ Test case passing 1 argument field → "reach=Shop/" to "a fact that is stated twice, badly or by halves is refused" started.
+✔ Test "each byte that a query does not keep is a percent sign and two digits" passed after 0.003 seconds.
+◇ Test case passing 1 argument field → "repository=a" to "a fact that is stated twice, badly or by halves is refused" started.
+◇ Test case passing 1 argument field → "target=%ff" to "a fact that is stated twice, badly or by halves is refused" started.
+◇ Test case passing 1 argument field → "target=%4" to "a fact that is stated twice, badly or by halves is refused" started.
+◇ Test case passing 1 argument field → "target=%:0" to "a fact that is stated twice, badly or by halves is refused" started.
+◇ Test case passing 1 argument field → "target=%0g" to "a fact that is stated twice, badly or by halves is refused" started.
+◇ Test case passing 1 argument field → "target=%@1" to "a fact that is stated twice, badly or by halves is refused" started.
+◇ Test case passing 1 argument field → "=x" to "a fact that is stated twice, badly or by halves is refused" started.
+✔ Test "the same facts in another order give the same checkout" passed after 0.003 seconds.
+✔ Test "a fact that is stated twice, badly or by halves is refused" with 14 test cases passed after 0.003 seconds.
+✔ Test "a query with no repository, an unknown field or a wrong kind is refused" passed after 0.003 seconds.
+✔ Suite Test passed after 0.004 seconds.
+✔ Suite Checkout passed after 0.004 seconds.
+✔ Suite Fleet passed after 0.005 seconds.
+✔ Test run with 10 tests in 3 suites passed after 0.005 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite Fleet started.
+◇ Suite CI started.
+◇ Suite Validation started.
+◇ Suite Index started.
+◇ Suite Readme started.
+◇ Suite Defect started.
+◇ Suite Test started.
+◇ Suite Test started.
+◇ Suite Prefix started.
+◇ Suite Family started.
+◇ Suite Test started.
+◇ Suite Unit started.
+◇ Suite Test started.
+◇ Test "a list of two records is two paths, spaces and all" started.
+◇ Test "an ambient alternate empty index cannot hide the real index" started.
+◇ Test "a record that is no merged, tracked path is an error" started.
+◇ Test "an empty repository tracks nothing" started.
+◇ Test "a list that stops in a record is an error" started.
+◇ Test "git runs with the folder, no other configuration and only its own place to search" started.
+◇ Test "a force added ignored path is a tracked path" started.
+◇ Test "a folder that is no repository gives Git's own message" started.
+◇ Test "a git that fails gives its status and its words" started.
+◇ Test "each defect names its place" started.
+◇ Test "a git that does not start is an error with its reason" started.
+◇ Test "a missing readme is no finding where the sweep writes it, except an organization page" started.
+◇ Test "no laws section is fine" started.
+◇ Test "a reserved name states one of the known statuses and nothing more" started.
+◇ Test "a git that is killed is an error" started.
+◇ Test "lines end at each kind of line end, and the last one needs none" started.
+◇ Test "the folder of a file is the text before its last slash" started.
+◇ Test "a quoted text escapes what would end it" started.
+◇ Test "text after the laws heading doesn't count" started.
+◇ Test "a declared exemption emits nothing" started.
+◇ Test "any other section is a finding" started.
+◇ Test "a missing family E readme is a presence finding" started.
+◇ Test "a heading is one to six marks, a space and a text" started.
+◇ Test "a readme of a package has no plan of its own" started.
+◇ Test "a readme of its own shape needs one title, on its first line" started.
+◇ Test "a section of a profile is named whole, at every depth" started.
+◇ Test "a root that is no path is unreadable, not an absent readme" started.
+◇ Test case passing 1 argument record → "100644 a1 1\ta" to "a record that is no merged, tracked path is an error" started.
+◇ Test "the finished shape has no findings" started.
+◇ Test "a missing family F readme is a namespace reservation" started.
+◇ Test "code blocks go, and one that never ends stays as text" started.
+◇ Test case passing 1 argument record → "100644 a1\ta" to "a record that is no merged, tracked path is an error" started.
+◇ Test case passing 1 argument record → "100644 a1 0 0\ta" to "a record that is no merged, tracked path is an error" started.
+◇ Test case passing 1 argument record → "100644 a1 0\t../a" to "a record that is no merged, tracked path is an error" started.
+◇ Test case passing 1 argument record → "100644 a1 0" to "a record that is no merged, tracked path is an error" started.
+◇ Test "a code block is a finding" started.
+◇ Test "a status is the bold text of a quote" started.
+◇ Test "a finding is one line of three fields" started.
+◇ Test "any other repo reads the nested org-relative path" started.
+◇ Test "an unstated family is E where the package offers a product" started.
+◇ Test "a readme of a process holds no installation, badges, quick start or more than 80 lines" started.
+◇ Test "a start here section is the one allowed" started.
+◇ Test "the generated shape has no findings" started.
+◇ Test "the control organization's profile is not bound" started.
+◇ Test "a readme that cannot be read is a finding, not a pass" started.
+◇ Test "the org dot-github repo reads its profile at repo root" started.
+◇ Test "a title that isn't the repository's name is a finding" started.
+◇ Test "a comment in a code block is no title and a citation there is no finding" started.
+◇ Test "a citation is a known family, further words and a number between brackets" started.
+◇ Test "an unset family is a finding not a pass" started.
+◇ Test "a cited rule of the internal texts is a finding, a cited standard is not" started.
+◇ Test "a prefix counts code points, not bytes" started.
+◇ Test "the help gives each family on a line of its own" started.
+✔ Test "a list of two records is two paths, spaces and all" passed after 0.253 seconds.
+✔ Test "an empty repository tracks nothing" passed after 0.271 seconds.
+✔ Test "a record that is no merged, tracked path is an error" with 5 test cases passed after 0.273 seconds.
+✔ Test "an ambient alternate empty index cannot hide the real index" passed after 0.274 seconds.
+◇ Test case passing 2 arguments text → "> **Status: Archived**", status → "Archived" to "a status is the bold text of a quote" started.
+◇ Test case passing 2 arguments text → ">**Status:Gone soon **", status → "Gone soon" to "a status is the bold text of a quote" started.
+◇ Test case passing 2 arguments text → "a > b
+>  **Status: X** > **Status: Y**", status → "X" to "a status is the bold text of a quote" started.
+◇ Test case passing 2 arguments text → "> **Status: **", status → "" to "a status is the bold text of a quote" started.
+◇ Test case passing 2 arguments text → "> x**Status: X**", status → nil to "a status is the bold text of a quote" started.
+◇ Test case passing 2 arguments text → "> **Status:**", status → nil to "a status is the bold text of a quote" started.
+◇ Test case passing 2 arguments text → "> **Status: X*", status → nil to "a status is the bold text of a quote" started.
+◇ Test case passing 2 arguments text → "**Status: X**", status → nil to "a status is the bold text of a quote" started.
+◇ Test case passing 2 arguments text → "> Status: X", status → nil to "a status is the bold text of a quote" started.
+◇ Test case passing 2 arguments text → "> **Status: X", status → nil to "a status is the bold text of a quote" started.
+◇ Test case passing 2 arguments text → "> **Status: a*b** > **Status: Z**", status → "Z" to "a status is the bold text of a quote" started.
+✔ Test "a list that stops in a record is an error" passed after 0.282 seconds.
+◇ Test case passing 2 arguments text → "[README-1]", citation → "[README-1]" to "a citation is a known family, further words and a number between brackets" started.
+◇ Test case passing 2 arguments text → "[[MEM-12a]", citation → "[MEM-12a]" to "a citation is a known family, further words and a number between brackets" started.
+◇ Test case passing 2 arguments text → "[SWIFT-TEST-3]", citation → "[SWIFT-TEST-3]" to "a citation is a known family, further words and a number between brackets" started.
+◇ Test case passing 2 arguments text → "[MEM-SAFE2-3]", citation → "[MEM-SAFE2-3]" to "a citation is a known family, further words and a number between brackets" started.
+◇ Test case passing 2 arguments text → "[RFC-1] [CI-2]", citation → "[CI-2]" to "a citation is a known family, further words and a number between brackets" started.
+◇ Test case passing 2 arguments text → "[SWIFT-1]", citation → nil to "a citation is a known family, further words and a number between brackets" started.
+◇ Test case passing 2 arguments text → "[README]", citation → nil to "a citation is a known family, further words and a number between brackets" started.
+◇ Test case passing 2 arguments text → "[README-]", citation → nil to "a citation is a known family, further words and a number between brackets" started.
+◇ Test case passing 2 arguments text → "[README-a]", citation → nil to "a citation is a known family, further words and a number between brackets" started.
+◇ Test case passing 2 arguments text → "[README-1ab]", citation → nil to "a citation is a known family, further words and a number between brackets" started.
+◇ Test case passing 2 arguments text → "[README-1A]", citation → nil to "a citation is a known family, further words and a number between brackets" started.
+◇ Test case passing 2 arguments text → "[README--1]", citation → nil to "a citation is a known family, further words and a number between brackets" started.
+◇ Test case passing 2 arguments text → "[README-2B-1]", citation → nil to "a citation is a known family, further words and a number between brackets" started.
+◇ Test case passing 2 arguments text → "[README-x-1]", citation → nil to "a citation is a known family, further words and a number between brackets" started.
+◇ Test case passing 2 arguments text → "[README-A.B-1]", citation → nil to "a citation is a known family, further words and a number between brackets" started.
+◇ Test case passing 2 arguments text → "[README-1", citation → nil to "a citation is a known family, further words and a number between brackets" started.
+◇ Test case passing 2 arguments text → "README-1]", citation → nil to "a citation is a known family, further words and a number between brackets" started.
+◇ Test case passing 2 arguments text → "[12]", citation → nil to "a citation is a known family, further words and a number between brackets" started.
+◇ Test case passing 2 arguments text → "[README-1é]", citation → nil to "a citation is a known family, further words and a number between brackets" started.
+◇ Test case passing 2 arguments text → "", citation → nil to "a citation is a known family, further words and a number between brackets" started.
+✔ Test "git runs with the folder, no other configuration and only its own place to search" passed after 0.284 seconds.
+✔ Test "a folder that is no repository gives Git's own message" passed after 0.284 seconds.
+✔ Test "each defect names its place" passed after 0.284 seconds.
+✔ Test "a git that does not start is an error with its reason" passed after 0.284 seconds.
+✔ Test "a missing readme is no finding where the sweep writes it, except an organization page" passed after 0.284 seconds.
+✔ Test "a reserved name states one of the known statuses and nothing more" passed after 0.284 seconds.
+✔ Test "no laws section is fine" passed after 0.284 seconds.
+✔ Test "a git that fails gives its status and its words" passed after 0.285 seconds.
+✔ Test "lines end at each kind of line end, and the last one needs none" passed after 0.284 seconds.
+✔ Test "the folder of a file is the text before its last slash" passed after 0.284 seconds.
+✔ Test "a quoted text escapes what would end it" passed after 0.284 seconds.
+✔ Test "a declared exemption emits nothing" passed after 0.284 seconds.
+✔ Test "text after the laws heading doesn't count" passed after 0.284 seconds.
+✔ Test "any other section is a finding" passed after 0.284 seconds.
+✔ Test "a missing family E readme is a presence finding" passed after 0.219 seconds.
+✔ Test "a readme of a package has no plan of its own" passed after 0.219 seconds.
+✔ Test "a heading is one to six marks, a space and a text" passed after 0.219 seconds.
+✔ Test "a readme of its own shape needs one title, on its first line" passed after 0.219 seconds.
+✔ Test "a section of a profile is named whole, at every depth" passed after 0.219 seconds.
+✔ Test "a root that is no path is unreadable, not an absent readme" passed after 0.219 seconds.
+✔ Test "a missing family F readme is a namespace reservation" passed after 0.201 seconds.
+✔ Test "a git that is killed is an error" passed after 0.284 seconds.
+✔ Test "the finished shape has no findings" passed after 0.201 seconds.
+✔ Test "code blocks go, and one that never ends stays as text" passed after 0.201 seconds.
+✔ Test "a finding is one line of three fields" passed after 0.126 seconds.
+✔ Test "a code block is a finding" passed after 0.126 seconds.
+✔ Test "a status is the bold text of a quote" with 11 test cases passed after 0.126 seconds.
+✔ Test "an unstated family is E where the package offers a product" passed after 0.126 seconds.
+✔ Test "any other repo reads the nested org-relative path" passed after 0.126 seconds.
+✔ Test "a start here section is the one allowed" passed after 0.125 seconds.
+✔ Test "a readme of a process holds no installation, badges, quick start or more than 80 lines" passed after 0.126 seconds.
+✔ Test "the control organization's profile is not bound" passed after 0.125 seconds.
+✔ Test "the org dot-github repo reads its profile at repo root" passed after 0.125 seconds.
+✔ Test "a title that isn't the repository's name is a finding" passed after 0.125 seconds.
+✔ Test "a readme that cannot be read is a finding, not a pass" passed after 0.125 seconds.
+✔ Test "the generated shape has no findings" passed after 0.125 seconds.
+✔ Test "a comment in a code block is no title and a citation there is no finding" passed after 0.091 seconds.
+✔ Test "a cited rule of the internal texts is a finding, a cited standard is not" passed after 0.091 seconds.
+✔ Test "an unset family is a finding not a pass" passed after 0.091 seconds.
+✔ Test "a prefix counts code points, not bytes" passed after 0.071 seconds.
+✔ Test "the help gives each family on a line of its own" passed after 0.071 seconds.
+✔ Suite Test passed after 0.286 seconds.
+✔ Suite Defect passed after 0.286 seconds.
+✔ Suite Unit passed after 0.286 seconds.
+✔ Suite Test passed after 0.286 seconds.
+✔ Suite Prefix passed after 0.286 seconds.
+✔ Suite Family passed after 0.286 seconds.
+✔ Test "a citation is a known family, further words and a number between brackets" with 20 test cases passed after 0.091 seconds.
+✔ Suite Test passed after 0.286 seconds.
+✔ Suite Readme passed after 0.287 seconds.
+✔ Test "a force added ignored path is a tracked path" passed after 0.292 seconds.
+✔ Suite Test passed after 0.293 seconds.
+✔ Suite Index passed after 0.293 seconds.
+✔ Suite Validation passed after 0.294 seconds.
+✔ Suite CI passed after 0.294 seconds.
+✔ Suite Fleet passed after 0.295 seconds.
+✔ Test run with 48 tests in 13 suites passed after 0.295 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite Fleet started.
+◇ Suite CI started.
+◇ Suite Canon started.
+◇ Suite Gitignore started.
+◇ Suite Test started.
+◇ Suite "Edge Case" started.
+◇ Suite Unit started.
+◇ Test "an account's repository of GitHub files has the profile class" started.
+◇ Test "the repositories that the instance names have the class it gives them" started.
+◇ Test "a leaf is a folder with a name before its suffix" started.
+◇ Test "nested package policy is exact" started.
+◇ Test "classification authority order is assignment, org, manifest" started.
+◇ Test "a repository without a manifest may have its class by the convention of its name" started.
+◇ Test "a canon without its capability block is refused, and each refusal says what is missing" started.
+◇ Test "every class names its own canon document" started.
+◇ Test "every nested package has its own policy, and no other folder" started.
+◇ Test "the policy vocabulary is closed at three capabilities" started.
+◇ Test "a file ending at the terminator is generated" started.
+◇ Test "a pre canonical file is replaced rather than preserved as a tail" started.
+◇ Test "canon without a terminator is refused, not reported" started.
+◇ Test "the generated marker is recognized" started.
+◇ Test "a Windows text checkout retains its closed admissions" started.
+◇ Test "a pre canonical file has no generated marker" started.
+◇ Test "rendering over a canonical file replaces the complete policy" started.
+◇ Test "rendering over no file emits canon whole" started.
+◇ Test "rendering is idempotent" started.
+◇ Test case passing 1 argument owner → "coenttb" to "an account's repository of GitHub files has the profile class" started.
+◇ Test case passing 1 argument owner → "rule-codes" to "an account's repository of GitHub files has the profile class" started.
+◇ Test case passing 1 argument owner → "rule-law" to "an account's repository of GitHub files has the profile class" started.
+✔ Test "the repositories that the instance names have the class it gives them" passed after 0.001 seconds.
+◇ Test case passing 1 argument owner → "rule-works" to "an account's repository of GitHub files has the profile class" started.
+◇ Test case passing 1 argument owner → "rule-interfaces" to "an account's repository of GitHub files has the profile class" started.
+✔ Test "nested package policy is exact" passed after 0.001 seconds.
+✔ Test "an account's repository of GitHub files has the profile class" with 5 test cases passed after 0.001 seconds.
+✔ Test "a leaf is a folder with a name before its suffix" passed after 0.001 seconds.
+✔ Test "a repository without a manifest may have its class by the convention of its name" passed after 0.001 seconds.
+✔ Test "classification authority order is assignment, org, manifest" passed after 0.001 seconds.
+✔ Test "every nested package has its own policy, and no other folder" passed after 0.001 seconds.
+✔ Test "every class names its own canon document" passed after 0.001 seconds.
+✔ Test "the policy vocabulary is closed at three capabilities" passed after 0.001 seconds.
+✔ Test "a file ending at the terminator is generated" passed after 0.002 seconds.
+✔ Test "canon without a terminator is refused, not reported" passed after 0.003 seconds.
+✔ Test "the generated marker is recognized" passed after 0.004 seconds.
+✔ Test "a pre canonical file is replaced rather than preserved as a tail" passed after 0.005 seconds.
+✔ Test "a canon without its capability block is refused, and each refusal says what is missing" passed after 0.005 seconds.
+✔ Test "a pre canonical file has no generated marker" passed after 0.005 seconds.
+✔ Suite "Edge Case" passed after 0.006 seconds.
+✔ Test "rendering over a canonical file replaces the complete policy" passed after 0.005 seconds.
+✔ Test "rendering over no file emits canon whole" passed after 0.005 seconds.
+✔ Test "rendering is idempotent" passed after 0.005 seconds.
+✔ Test "a Windows text checkout retains its closed admissions" passed after 0.005 seconds.
+✔ Suite Unit passed after 0.006 seconds.
+✔ Suite Test passed after 0.006 seconds.
+✔ Suite Gitignore passed after 0.007 seconds.
+✔ Suite Canon passed after 0.007 seconds.
+✔ Suite CI passed after 0.007 seconds.
+✔ Suite Fleet passed after 0.007 seconds.
+✔ Test run with 19 tests in 7 suites passed after 0.008 seconds.
