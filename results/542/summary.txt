@@ -1,0 +1,19 @@
+===== SUMMARY (pkg rule-codes/fleet@b8aea6771970513768ed345658ad77b1639ce8b4 --experimental-maximum-parallelization-width 3 --filter ^Fleet_Command_Tests\. --filter ^Fleet_Command_Release_Tests\. --filter ^Fleet_Command_Lint_Tests\., exit 1) =====
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+rule-codes/fleet b8aea677
+━ Test run with 166 tests in 28 suites passed after 142.406 seconds with 2 known issues.
+✔ Test run with 1 test in 0 suites passed after 3.074 seconds.
+✔ Test run with 1 test in 0 suites passed after 3.091 seconds.
+✔ Test run with 1 test in 0 suites passed after 3.184 seconds.
+✔ Test run with 108 tests in 14 suites passed after 406.997 seconds.
+✔ Test run with 3 tests in 1 suite passed after 0.001 seconds.
+✘ Test "the tracked files are judged by their names, and a folder that is no repository has none to read" failed after 77.770 seconds with 1 issue.
+✘ Test "the tracked files are judged by their names, and a folder that is no repository has none to read" recorded an issue at Fleet.CI.Command+run Tests.swift:149:13: Expectation failed: out.contains("rule-codes/kit\tFILE-NAME-001\t")
+✘ Test run with 105 tests in 12 suites failed after 109.850 seconds with 1 issue.
+----- failed expectations -----
+✘ Test "the tracked files are judged by their names, and a folder that is no repository has none to read" recorded an issue at Fleet.CI.Command+run Tests.swift:149:13: Expectation failed: out.contains("rule-codes/kit\tFILE-NAME-001\t")
+↳ rule-codes/kit	README-family-unset	rule.codes' inventory states no readme family for the repository; cannot apply per-family rules; `rule codes readme --help` lists the families
+  
+↳ out.contains("rule-codes/kit\tFILE-NAME-001\t") → false
+↳   out → "rule-codes/kit	README-family-unset	rule.codes' inventory states no readme family for the repository; cannot apply per-family rules; `rule codes readme --help` lists the families
+----- error lines -----
