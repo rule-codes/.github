@@ -1,0 +1,95 @@
+===== SUMMARY (pkg rule-codes/posix --repeat 5, exit 1) =====
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.003) seconds
+repeat: 5 of 5 runs failed
+repeat: failed in 5 of 5 runs: "a message without room for bytes is sent and received and counts none"
+repeat: failed in 5 of 5 runs: "an entry whose type is known is not looked up"
+repeat: failed in 5 of 5 runs: "finishing and waiting give the error the socket holds"
+repeat: run 2 of 5, exit 1
+repeat: run 3 of 5, exit 1
+repeat: run 4 of 5, exit 1
+repeat: run 5 of 5, exit 1
+rule-codes/posix 7f7f7eb
+✔ Test run with 1 test in 1 suite passed after 0.001 seconds.
+✔ Test run with 1 test in 1 suite passed after 0.003 seconds.
+✔ Test run with 1 test in 1 suite passed after 0.004 seconds.
+✔ Test run with 1 test in 6 suites passed after 0.001 seconds.
+✔ Test run with 2 tests in 1 suite passed after 0.001 seconds.
+✔ Test run with 2 tests in 1 suite passed after 0.002 seconds.
+✔ Test run with 2 tests in 1 suite passed after 0.003 seconds.
+✔ Test run with 2 tests in 1 suite passed after 0.008 seconds.
+✔ Test run with 2 tests in 1 suite passed after 0.009 seconds.
+✔ Test run with 2 tests in 1 suite passed after 0.011 seconds.
+✔ Test run with 2 tests in 1 suite passed after 0.012 seconds.
+✔ Test run with 2 tests in 1 suite passed after 0.013 seconds.
+✔ Test run with 2 tests in 1 suite passed after 0.021 seconds.
+✔ Test run with 25 tests in 14 suites passed after 0.003 seconds.
+✔ Test run with 25 tests in 14 suites passed after 0.005 seconds.
+✔ Test run with 25 tests in 14 suites passed after 0.009 seconds.
+✔ Test run with 25 tests in 14 suites passed after 0.011 seconds.
+✔ Test run with 3 tests in 1 suite passed after 0.001 seconds.
+----- failed expectations -----
+✘ Test "a message without room for bytes is sent and received and counts none" recorded an issue at POSIX.Kernel.Socket Tests.swift:263:10: Caught error: posix(40)
+✘ Test "finishing and waiting give the error the socket holds" recorded an issue at POSIX.Kernel.Socket Tests.swift:211:13: Expectation failed: an error was expected but none was thrown
+↳ Socket.Error(code: .ECONNREFUSED) → false
+↳   Socket → <not evaluated>
+↳   .ECONNREFUSED → <not evaluated>
+✘ Test "finishing and waiting give the error the socket holds" recorded an issue at POSIX.Kernel.Socket Tests.swift:211:13: Expectation failed: an error was expected but none was thrown
+↳ Socket.Error(code: .ECONNREFUSED) → false
+↳   Socket → <not evaluated>
+↳   .ECONNREFUSED → <not evaluated>
+✘ Test "finishing and waiting give the error the socket holds" recorded an issue at POSIX.Kernel.Socket Tests.swift:215:13: Expectation failed: an error was expected but none was thrown
+✘ Test "finishing and waiting give the error the socket holds" recorded an issue at POSIX.Kernel.Socket Tests.swift:215:13: Expectation failed: an error was expected but none was thrown
+↳ Socket.Error(code: .ECONNREFUSED) → false
+↳   Socket → <not evaluated>
+↳   .ECONNREFUSED → <not evaluated>
+✔ Test "a connect started when the listener is full is pending" passed after 0.005 seconds.
+✘ Test "an entry whose type is known is not looked up" recorded an issue at POSIX.Kernel.Glob Tests.swift:577:13: Expectation failed: unknown
+↳ unknown → false
+✔ Test "a pattern whose text and segments differ in number is refused" with 4 test cases passed after 0.030 seconds.
+✔ Test "an entry of unknown type is a directory through a link only when links are followed" passed after 0.030 seconds.
+✔ Test "Match with exclusion pattern" passed after 0.031 seconds.
+✘ Test "finishing and waiting give the error the socket holds" recorded an issue at POSIX.Kernel.Socket Tests.swift:207:13: Expectation failed: an error was expected but none was thrown
+↳ Socket.Error(code: .ECONNREFUSED) → false
+↳   Socket → <not evaluated>
+↳   .ECONNREFUSED → <not evaluated>
+✘ Test "finishing and waiting give the error the socket holds" recorded an issue at POSIX.Kernel.Socket Tests.swift:197:10: Caught error: posix(61)
+✘ Test "finishing and waiting give the error the socket holds" recorded an issue at POSIX.Kernel.Socket Tests.swift:197:10: Caught error: posix(61)
+✘ Test "a message without room for bytes is sent and received and counts none" recorded an issue at POSIX.Kernel.Socket Tests.swift:263:10: Caught error: posix(40)
+✔ Test "the typed IPv4 connect and the started connect reach a listener" passed after 0.002 seconds.
+✔ Test "a message without a destination is refused and a message not yet sent is not received" passed after 0.003 seconds.
+✔ Test "the typed IPv6 connect gives a datagram socket its peer" passed after 0.002 seconds.
+✘ Test "a message without room for bytes is sent and received and counts none" recorded an issue at POSIX.Kernel.Socket Tests.swift:263:10: Caught error: posix(40)
+✔ Test "the typed IPv4 connect and the started connect reach a listener" passed after 0.002 seconds.
+✔ Test "a message without a destination is refused and a message not yet sent is not received" passed after 0.003 seconds.
+✔ Test "the typed IPv6 connect gives a datagram socket its peer" passed after 0.002 seconds.
+✔ Test "the typed Unix connect reaches a listener and the IPv6 one passes a refusal on" passed after 0.003 seconds.
+✘ Test "an entry whose type is known is not looked up" recorded an issue at POSIX.Kernel.Glob Tests.swift:577:13: Expectation failed: unknown
+↳ unknown → false
+✔ Test "an entry of unknown type is a directory through a link only when links are followed" passed after 0.012 seconds.
+✔ Test "a pattern whose text and segments differ in number is refused" with 4 test cases passed after 0.012 seconds.
+✔ Test "a file searched as a directory is an error or skipped" passed after 0.032 seconds.
+✘ Test "finishing and waiting give the error the socket holds" recorded an issue at POSIX.Kernel.Socket Tests.swift:211:13: Expectation failed: an error was expected but none was thrown
+↳ Socket.Error(code: .ECONNREFUSED) → false
+↳   Socket → <not evaluated>
+↳   .ECONNREFUSED → <not evaluated>
+✘ Test "finishing and waiting give the error the socket holds" recorded an issue at POSIX.Kernel.Socket Tests.swift:215:13: Expectation failed: an error was expected but none was thrown
+✘ Test "finishing and waiting give the error the socket holds" recorded an issue at POSIX.Kernel.Socket Tests.swift:215:13: Expectation failed: an error was expected but none was thrown
+↳ Socket.Error(code: .ECONNREFUSED) → false
+↳   Socket → <not evaluated>
+↳   .ECONNREFUSED → <not evaluated>
+✘ Test "a message without room for bytes is sent and received and counts none" recorded an issue at POSIX.Kernel.Socket Tests.swift:263:10: Caught error: posix(40)
+✘ Test "a message without room for bytes is sent and received and counts none" recorded an issue at POSIX.Kernel.Socket Tests.swift:263:10: Caught error: posix(40)
+✔ Test "the typed IPv6 connect gives a datagram socket its peer" passed after 0.002 seconds.
+✔ Test "the typed IPv4 connect and the started connect reach a listener" passed after 0.002 seconds.
+✔ Test "an interrupted connect waits for the connection and another failure is passed on" passed after 0.003 seconds.
+✔ Test "an accepted socket has the options it was accepted with" passed after 0.003 seconds.
+✘ Test "an entry whose type is known is not looked up" recorded an issue at POSIX.Kernel.Glob Tests.swift:577:13: Expectation failed: unknown
+↳ unknown → false
+✔ Test "an entry of unknown type is a directory through a link only when links are followed" passed after 0.049 seconds.
+✔ Test "a pattern whose text and segments differ in number is refused" with 4 test cases passed after 0.049 seconds.
+✔ Test "Dotfiles never policy excludes hidden files" passed after 0.051 seconds.
+----- error lines -----
+✘ Test "a message without room for bytes is sent and received and counts none" recorded an issue at POSIX.Kernel.Socket Tests.swift:263:10: Caught error: posix(40)
+✘ Test "finishing and waiting give the error the socket holds" recorded an issue at POSIX.Kernel.Socket Tests.swift:197:10: Caught error: posix(61)
