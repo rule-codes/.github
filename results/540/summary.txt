@@ -1,0 +1,6 @@
+===== SUMMARY (pkg rule-codes/fleet@b8aea6771970513768ed345658ad77b1639ce8b4 --experimental-maximum-parallelization-width 3 --filter ^Fleet_Command_Measurement_Tests\., exit 0) =====
+rule-codes/fleet b8aea677
+✔ Test run with 271 tests in 29 suites passed after 1662.877 seconds.
+----- failed expectations -----
+----- error lines -----
+◇ Test case passing 2 arguments run → "apart", answer → "[ -z "$filters" ] && { echo 'Fatal error: gone'; exit 132; }; failing='M_Tests.S/a()'" to "what a test writes when it runs apart, alone or again is shown with its failure" started.
