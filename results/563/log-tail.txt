@@ -1,0 +1,399 @@
+◇ Test "the typed Unix connect reaches a listener and the IPv6 one passes a refusal on" started.
+◇ Test "a message without a destination is refused and a message not yet sent is not received" started.
+◇ Test "an accepted socket has the options it was accepted with" started.
+◇ Test "a message without room for bytes is sent and received and counts none" started.
+◇ Test "bytes sent over an accepted connection are received" started.
+◇ Test "a connect started when the listener is full is pending" started.
+◇ Test "a message without segments counts none on Linux and is refused on Darwin" started.
+◇ Test "waiting for a connection passes a refused poll on" started.
+◇ Test "finishing and waiting give the error the socket holds" started.
+✔ Test "a datagram longer than the output fills it and gives its own length" passed after 0.002 seconds.
+✔ Test "the typed IPv6 connect gives a datagram socket its peer" passed after 0.002 seconds.
+✔ Test "the typed IPv4 connect and the started connect reach a listener" passed after 0.002 seconds.
+✔ Test "a datagram sent to an address is received with its sender" passed after 0.002 seconds.
+✔ Test "an interrupted connect waits for the connection and another failure is passed on" passed after 0.002 seconds.
+✔ Test "a message without a destination is refused and a message not yet sent is not received" passed after 0.002 seconds.
+✔ Test "the typed Unix connect reaches a listener and the IPv6 one passes a refusal on" passed after 0.002 seconds.
+✔ Test "an accepted socket has the options it was accepted with" passed after 0.002 seconds.
+✔ Test "a message without room for bytes is sent and received and counts none" passed after 0.002 seconds.
+✔ Test "a connect started when the listener is full is pending" passed after 0.002 seconds.
+✔ Test "bytes sent over an ac
+rule: no output for 900 s
+
+still running when it was ended:
+/Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper --test-bundle-path /Users/runner/work/_temp/w/src/posix/.build/out/Products/Debug/POSIX Kernel Socket Tests.xctest/Contents/MacOS/POSIX Kernel Socket Tests --skip-build --enable-all-traits /Users/runner/work/_temp/w/src/posix/.build/out/Products/Debug/POSIX Kernel Socket Tests.xctest/Contents/MacOS/POSIX Kernel Socket Tests --testing-library swift-testing
+
+repeat: run 3 of 25, exit -1
+Test Suite 'All tests' started at 2027-01-02 17:36:45.263.
+Test Suite 'All tests' passed at 2027-01-02 17:36:45.266.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.003) seconds
+Test Suite 'All tests' started at 2027-01-02 17:36:45.451.
+Test Suite 'All tests' passed at 2027-01-02 17:36:45.453.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+Test Suite 'All tests' started at 2027-01-02 17:36:45.629.
+Test Suite 'All tests' passed at 2027-01-02 17:36:45.630.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+Test Suite 'All tests' started at 2027-01-02 17:36:45.797.
+Test Suite 'All tests' passed at 2027-01-02 17:36:45.800.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+Test Suite 'All tests' started at 2027-01-02 17:36:45.980.
+Test Suite 'All tests' passed at 2027-01-02 17:36:45.981.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+Test Suite 'All tests' started at 2027-01-02 17:36:46.144.
+Test Suite 'All tests' passed at 2027-01-02 17:36:46.145.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+Test Suite 'All tests' started at 2027-01-02 17:36:46.333.
+Test Suite 'All tests' passed at 2027-01-02 17:36:46.335.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.003) seconds
+Test Suite 'All tests' started at 2027-01-02 17:36:46.531.
+Test Suite 'All tests' passed at 2027-01-02 17:36:46.533.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+Test Suite 'All tests' started at 2027-01-02 17:36:46.694.
+Test Suite 'All tests' passed at 2027-01-02 17:36:46.696.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+Test Suite 'All tests' started at 2027-01-02 17:36:46.903.
+Test Suite 'All tests' passed at 2027-01-02 17:36:46.906.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.003) seconds
+Test Suite 'All tests' started at 2027-01-02 17:36:47.069.
+Test Suite 'All tests' passed at 2027-01-02 17:36:47.071.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+Test Suite 'All tests' started at 2027-01-02 17:36:47.249.
+Test Suite 'All tests' passed at 2027-01-02 17:36:47.252.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.003) seconds
+Test Suite 'All tests' started at 2027-01-02 17:36:47.404.
+Test Suite 'All tests' passed at 2027-01-02 17:36:47.406.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+Test Suite 'All tests' started at 2027-01-02 17:36:47.543.
+Test Suite 'All tests' passed at 2027-01-02 17:36:47.545.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+Test Suite 'All tests' started at 2027-01-02 17:36:47.687.
+Test Suite 'All tests' passed at 2027-01-02 17:36:47.688.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'All tests' started at 2027-01-02 17:36:47.816.
+Test Suite 'All tests' passed at 2027-01-02 17:36:47.818.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "POSIX.Loader Tests" started.
+◇ Test "the running program opens and closes" started.
+◇ Test "a missing library is refused" started.
+✔ Test "the running program opens and closes" passed after 0.001 seconds.
+✔ Test "a missing library is refused" passed after 0.010 seconds.
+✔ Suite "POSIX.Loader Tests" passed after 0.010 seconds.
+✔ Test run with 2 tests in 1 suite passed after 0.010 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "POSIX.Kernel.Thread Tests" started.
+◇ Test "sleep lasts at least the duration" started.
+◇ Test "an interrupted sleep goes on for what is left" started.
+◇ Test "a created thread runs its body before join returns" started.
+✔ Test "a created thread runs its body before join returns" passed after 0.001 seconds.
+✔ Test "an interrupted sleep goes on for what is left" passed after 0.001 seconds.
+✔ Test "sleep lasts at least the duration" passed after 0.044 seconds.
+✔ Suite "POSIX.Kernel.Thread Tests" passed after 0.044 seconds.
+✔ Test run with 3 tests in 1 suite passed after 0.044 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "POSIX.Kernel.TTY Tests" started.
+◇ Test "a file is not a terminal and has no terminal size or attributes" started.
+◇ Test "a pseudoterminal is a terminal with a size and attributes" started.
+✔ Test "a file is not a terminal and has no terminal size or attributes" passed after 0.001 seconds.
+✔ Test "a pseudoterminal is a terminal with a size and attributes" passed after 0.002 seconds.
+✔ Suite "POSIX.Kernel.TTY Tests" passed after 0.002 seconds.
+✔ Test run with 2 tests in 1 suite passed after 0.003 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ISO started.
+◇ Suite "9945" started.
+◇ Suite Kernel started.
+◇ Suite Resource started.
+◇ Suite Test started.
+◇ Suite Unit started.
+◇ Test "the descriptor limit is reachable through the POSIX kernel" started.
+✔ Test "the descriptor limit is reachable through the POSIX kernel" passed after 0.001 seconds.
+✔ Suite Unit passed after 0.001 seconds.
+✔ Suite Test passed after 0.001 seconds.
+✔ Suite Resource passed after 0.001 seconds.
+✔ Suite Kernel passed after 0.001 seconds.
+✔ Suite "9945" passed after 0.001 seconds.
+✔ Suite ISO passed after 0.001 seconds.
+✔ Test run with 1 test in 6 suites passed after 0.001 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "POSIX.Kernel.Socket Tests" started.
+◇ Test "an accepted socket has the options it was accepted with" started.
+◇ Test "a datagram sent to an address is received with its sender" started.
+◇ Test "waiting for a connection passes a refused poll on" started.
+◇ Test "bytes sent over an accepted connection are received" started.
+◇ Test "a started connect passes a refusal on" started.
+◇ Test "an interrupted connect waits for the connection and another failure is passed on" started.
+◇ Test "a datagram longer than the output fills it and gives its own length" started.
+◇ Test "the typed Unix connect reaches a listener and the IPv6 one passes a refusal on" started.
+◇ Test "the typed IPv4 connect and the started connect reach a listener" started.
+◇ Test "finishing and waiting give the error the socket holds" started.
+◇ Test "a message without a destination is refused and a message not yet sent is not received" started.
+◇ Test "a connect started when the listener is full is pending" started.
+◇ Test "a message without segments counts none on Linux and is refused on Darwin" started.
+◇ Test "the typed IPv6 connect gives a datagram socket its peer" started.
+◇ Test "a message without room for bytes is sent and received and counts none" started.
+✔ Test "an accepted socket has the options it was accepted with" passed after 0.006 seconds.
+✔ Test "bytes sent over an accepted connection are received" passed after 0.006 seconds.
+✔ Test "a datagram sent to an address is received with its sender" passed after 0.006 seconds.
+✔ Test "a datagram longer than the output fills it and gives its own length" passed after 0.006 seconds.
+✔ Test "an interrupted connect waits for the connection and another failure is passed on" passed after 0.006 seconds.
+✔ Test "the typed IPv4 connect and the started connect reach a listener" passed after 0.006 seconds.
+✔ Test "a message without a destination is refused and a message not yet sent is not received" passed after 0.094 seconds.
+✔ Test "a connect started when the listener is full is pending" passed after 0.094 seconds.
+✔ Test "the typed Unix connect reaches a listener and the IPv6 one passes a refusal on" passed after 0.094 seconds.
+✔ Test "a message without segments counts none on Linux and is refused on Darwin" passed after 0.094 seconds.
+✔ Test "the typed IPv6 connect
+rule: no output for 900 s
+
+still running when it was ended:
+/Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper --test-bundle-path /Users/runner/work/_temp/w/src/posix/.build/out/Products/Debug/POSIX Kernel Socket Tests.xctest/Contents/MacOS/POSIX Kernel Socket Tests --skip-build --enable-all-traits /Users/runner/work/_temp/w/src/posix/.build/out/Products/Debug/POSIX Kernel Socket Tests.xctest/Contents/MacOS/POSIX Kernel Socket Tests --testing-library swift-testing
+
+repeat: run 4 of 25, exit -1
+Test Suite 'All tests' started at 2027-01-02 17:53:38.289.
+Test Suite 'All tests' passed at 2027-01-02 17:53:38.291.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+Test Suite 'All tests' started at 2027-01-02 17:53:38.421.
+Test Suite 'All tests' passed at 2027-01-02 17:53:38.422.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'All tests' started at 2027-01-02 17:53:38.553.
+Test Suite 'All tests' passed at 2027-01-02 17:53:38.554.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'All tests' started at 2027-01-02 17:53:38.678.
+Test Suite 'All tests' passed at 2027-01-02 17:53:38.679.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'All tests' started at 2027-01-02 17:53:38.807.
+Test Suite 'All tests' passed at 2027-01-02 17:53:38.809.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'All tests' started at 2027-01-02 17:53:38.933.
+Test Suite 'All tests' passed at 2027-01-02 17:53:38.934.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'All tests' started at 2027-01-02 17:53:39.056.
+Test Suite 'All tests' passed at 2027-01-02 17:53:39.057.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'All tests' started at 2027-01-02 17:53:39.181.
+Test Suite 'All tests' passed at 2027-01-02 17:53:39.182.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'All tests' started at 2027-01-02 17:53:39.302.
+Test Suite 'All tests' passed at 2027-01-02 17:53:39.303.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'All tests' started at 2027-01-02 17:53:39.417.
+Test Suite 'All tests' passed at 2027-01-02 17:53:39.419.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'All tests' started at 2027-01-02 17:53:39.542.
+Test Suite 'All tests' passed at 2027-01-02 17:53:39.544.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'All tests' started at 2027-01-02 17:53:39.662.
+Test Suite 'All tests' passed at 2027-01-02 17:53:39.663.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'All tests' started at 2027-01-02 17:53:39.780.
+Test Suite 'All tests' passed at 2027-01-02 17:53:39.782.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'All tests' started at 2027-01-02 17:53:39.916.
+Test Suite 'All tests' passed at 2027-01-02 17:53:39.918.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'All tests' started at 2027-01-02 17:53:40.037.
+Test Suite 'All tests' passed at 2027-01-02 17:53:40.038.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'All tests' started at 2027-01-02 17:53:40.169.
+Test Suite 'All tests' passed at 2027-01-02 17:53:40.170.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "POSIX.Loader Tests" started.
+◇ Test "a missing library is refused" started.
+◇ Test "the running program opens and closes" started.
+✔ Test "the running program opens and closes" passed after 0.001 seconds.
+✔ Test "a missing library is refused" passed after 0.010 seconds.
+✔ Suite "POSIX.Loader Tests" passed after 0.010 seconds.
+✔ Test run with 2 tests in 1 suite passed after 0.010 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "POSIX.Kernel.Thread Tests" started.
+◇ Test "sleep lasts at least the duration" started.
+◇ Test "a created thread runs its body before join returns" started.
+◇ Test "an interrupted sleep goes on for what is left" started.
+✔ Test "an interrupted sleep goes on for what is left" passed after 0.001 seconds.
+✔ Test "a created thread runs its body before join returns" passed after 0.001 seconds.
+✔ Test "sleep lasts at least the duration" passed after 0.042 seconds.
+✔ Suite "POSIX.Kernel.Thread Tests" passed after 0.042 seconds.
+✔ Test run with 3 tests in 1 suite passed after 0.042 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "POSIX.Kernel.TTY Tests" started.
+◇ Test "a file is not a terminal and has no terminal size or attributes" started.
+◇ Test "a pseudoterminal is a terminal with a size and attributes" started.
+✔ Test "a file is not a terminal and has no terminal size or attributes" passed after 0.001 seconds.
+✔ Test "a pseudoterminal is a terminal with a size and attributes" passed after 0.001 seconds.
+✔ Suite "POSIX.Kernel.TTY Tests" passed after 0.002 seconds.
+✔ Test run with 2 tests in 1 suite passed after 0.002 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ISO started.
+◇ Suite "9945" started.
+◇ Suite Kernel started.
+◇ Suite Resource started.
+◇ Suite Test started.
+◇ Suite Unit started.
+◇ Test "the descriptor limit is reachable through the POSIX kernel" started.
+✔ Test "the descriptor limit is reachable through the POSIX kernel" passed after 0.001 seconds.
+✔ Suite Unit passed after 0.001 seconds.
+✔ Suite Test passed after 0.001 seconds.
+✔ Suite Resource passed after 0.001 seconds.
+✔ Suite Kernel passed after 0.001 seconds.
+✔ Suite "9945" passed after 0.001 seconds.
+✔ Suite ISO passed after 0.001 seconds.
+✔ Test run with 1 test in 6 suites passed after 0.001 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "POSIX.Kernel.Socket Tests" started.
+◇ Test "a message without a destination is refused and a message not yet sent is not received" started.
+◇ Test "a message without room for bytes is sent and received and counts none" started.
+◇ Test "a datagram longer than the output fills it and gives its own length" started.
+◇ Test "a datagram sent to an address is received with its sender" started.
+◇ Test "bytes sent over an accepted connection are received" started.
+◇ Test "the typed Unix connect reaches a listener and the IPv6 one passes a refusal on" started.
+◇ Test "the typed IPv6 connect gives a datagram socket its peer" started.
+◇ Test "waiting for a connection passes a refused poll on" started.
+◇ Test "a started connect passes a refusal on" started.
+◇ Test "a connect started when the listener is full is pending" started.
+◇ Test "an interrupted connect waits for the connection and another failure is passed on" started.
+◇ Test "finishing and waiting give the error the socket holds" started.
+◇ Test "a message without segments counts none on Linux and is refused on Darwin" started.
+◇ Test "an accepted socket has the options it was accepted with" started.
+◇ Test "the typed IPv4 connect and the started connect reach a listener" started.
+✔ Test "a datagram longer than the output fills it and gives its own length" passed after 0.002 seconds.
+✔ Test "a message without room for bytes is sent and received and counts none" passed after 0.002 seconds.
+✔ Test "a datagram sent to an address is received with its sender" passed after 0.002 seconds.
+✔ Test "bytes sent over an accepted connection are received" passed after 0.002 seconds.
+✔ Test "the typed IPv6 connect gives a datagram socket its peer" passed after 0.002 seconds.
+✔ Test "a message without a destination is refused and a message not yet sent is not received" passed after 0.002 seconds.
+✔ Test "the typed Unix connect reaches a listener and the IPv6 one passes a refusal on" passed after 0.002 seconds.
+✔ Test "a connect started when the listener is full is pending" passed after 0.002 seconds.
+✔ Test "an interrupted connect waits for the connection and another failure is passed on" passed after 0.002 seconds.
+✔ Test "a message without segments counts none on Linux and is refused on Darwin" passed after 0.002 seconds.
+✔ Test "an accepted sock
+rule: time limit of 975 s reached
+
+still running when it was ended:
+/Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper --test-bundle-path /Users/runner/work/_temp/w/src/posix/.build/out/Products/Debug/POSIX Kernel Socket Tests.xctest/Contents/MacOS/POSIX Kernel Socket Tests --skip-build --enable-all-traits /Users/runner/work/_temp/w/src/posix/.build/out/Products/Debug/POSIX Kernel Socket Tests.xctest/Contents/MacOS/POSIX Kernel Socket Tests --testing-library swift-testing
+
+repeat: run 5 of 25, exit -1
+
+rule: time limit of 1 s reached
+
+still running when it was ended:
+repeat: run 6 of 25, exit -1
+
+rule: time limit of 1 s reached
+
+still running when it was ended:
+repeat: run 7 of 25, exit -1
+
+rule: time limit of 1 s reached
+
+still running when it was ended:
+repeat: run 8 of 25, exit -1
+
+rule: time limit of 1 s reached
+
+still running when it was ended:
+repeat: run 9 of 25, exit -1
+
+rule: time limit of 1 s reached
+
+still running when it was ended:
+repeat: run 10 of 25, exit -1
+
+rule: time limit of 1 s reached
+
+still running when it was ended:
+repeat: run 11 of 25, exit -1
+
+rule: time limit of 1 s reached
+
+still running when it was ended:
+repeat: run 12 of 25, exit -1
+
+rule: time limit of 1 s reached
+
+still running when it was ended:
+repeat: run 13 of 25, exit -1
+
+rule: time limit of 1 s reached
+
+still running when it was ended:
+repeat: run 14 of 25, exit -1
+
+rule: time limit of 1 s reached
+
+still running when it was ended:
+repeat: run 15 of 25, exit -1
+
+rule: time limit of 1 s reached
+
+still running when it was ended:
+repeat: run 16 of 25, exit -1
+
+rule: time limit of 1 s reached
+
+still running when it was ended:
+repeat: run 17 of 25, exit -1
+
+rule: time limit of 1 s reached
+
+still running when it was ended:
+repeat: run 18 of 25, exit -1
+
+rule: time limit of 1 s reached
+
+still running when it was ended:
+repeat: run 19 of 25, exit -1
+
+rule: time limit of 1 s reached
+
+still running when it was ended:
+repeat: run 20 of 25, exit -1
+
+rule: time limit of 1 s reached
+
+still running when it was ended:
+repeat: run 21 of 25, exit -1
+
+rule: time limit of 1 s reached
+
+still running when it was ended:
+repeat: run 22 of 25, exit -1
+
+rule: time limit of 1 s reached
+
+still running when it was ended:
+repeat: run 23 of 25, exit -1
+
+rule: time limit of 1 s reached
+
+still running when it was ended:
+repeat: run 24 of 25, exit -1
+
+rule: time limit of 1 s reached
+
+still running when it was ended:
+repeat: run 25 of 25, exit -1
+
+rule: time limit of 1 s reached
+
+still running when it was ended:
+repeat: 25 of 25 runs failed
