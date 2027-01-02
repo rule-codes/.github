@@ -1,0 +1,87 @@
+===== SUMMARY (pkg rule-codes/posix@job-13458 --filter Probe --repeat 2, exit 1) =====
+repeat: 2 of 2 runs failed
+repeat: failed in 2 of 2 runs: tcp(round:)
+repeat: failed in 2 of 2 runs: tcp(round:) with 5 test cases
+repeat: failed in 2 of 2 runs: udp(peer:how:)
+repeat: failed in 2 of 2 runs: udp(peer:how:) with 6 test cases
+repeat: run 2 of 2, exit 1
+rule-codes/posix a3d588d
+✘ Test run with 2 tests in 1 suite failed after 5.479 seconds with 11 issues.
+✘ Test run with 2 tests in 1 suite failed after 5.594 seconds with 11 issues.
+✘ Test tcp(round:) recorded an issue with 1 argument round → 0 at Probe.swift:88:25: Issue recorded
+✘ Test tcp(round:) recorded an issue with 1 argument round → 1 at Probe.swift:88:25: Issue recorded
+✘ Test tcp(round:) recorded an issue with 1 argument round → 2 at Probe.swift:88:25: Issue recorded
+✘ Test tcp(round:) recorded an issue with 1 argument round → 3 at Probe.swift:88:25: Issue recorded
+✘ Test tcp(round:) recorded an issue with 1 argument round → 4 at Probe.swift:88:25: Issue recorded
+✘ Test tcp(round:) with 5 test cases failed after 5.141 seconds with 5 issues.
+✘ Test tcp(round:) with 5 test cases failed after 5.478 seconds with 5 issues.
+✘ Test udp(peer:how:) recorded an issue with 2 arguments peer → "closed", how → "in" at Probe.swift:67:25: Issue recorded
+✘ Test udp(peer:how:) recorded an issue with 2 arguments peer → "closed", how → "out" at Probe.swift:67:25: Issue recorded
+✘ Test udp(peer:how:) recorded an issue with 2 arguments peer → "closed", how → "sleep" at Probe.swift:67:25: Issue recorded
+✘ Test udp(peer:how:) recorded an issue with 2 arguments peer → "connected", how → "in" at Probe.swift:67:25: Issue recorded
+✘ Test udp(peer:how:) recorded an issue with 2 arguments peer → "connected", how → "out" at Probe.swift:67:25: Issue recorded
+✘ Test udp(peer:how:) recorded an issue with 2 arguments peer → "connected", how → "sleep" at Probe.swift:67:25: Issue recorded
+✘ Test udp(peer:how:) with 6 test cases failed after 4.106 seconds with 6 issues.
+✘ Test udp(peer:how:) with 6 test cases failed after 5.593 seconds with 6 issues.
+----- failed expectations -----
+✘ Test udp(peer:how:) recorded an issue with 2 arguments peer → "closed", how → "out" at Probe.swift:67:25: Issue recorded
+↳ PROBE udp closed out: bind 0; connect 0; sent; poll=1 revents=4 in 6.625e-06 seconds; so_error 0; later 61; sent; poll=1 revents=4 in 1.5167e-05 seconds; so_error 0; later 0; sent; poll=1 revents=4 in 2.875e-05 seconds; so_error 61; later 0
+◇ Test case passing 2 arguments peer → "connected", how → "in" to udp(peer:how:) started.
+✘ Test udp(peer:how:) recorded an issue with 2 arguments peer → "closed", how → "in" at Probe.swift:67:25: Issue recorded
+↳ PROBE udp closed in: bind 0; connect 0; sent; poll=1 revents=1 in 0.000120292 seconds; so_error 61; later 0; sent; poll=1 revents=1 in 7.0667e-05 seconds; so_error 61; later 0; sent; poll=1 revents=1 in 5.0417e-05 seconds; so_error 61; later 0
+✘ Test udp(peer:how:) recorded an issue with 2 arguments peer → "closed", how → "in" at Probe.swift:67:25: Issue recorded
+↳ PROBE udp closed in: bind 0; connect 0; sent; poll=1 revents=1 in 0.000120292 seconds; so_error 61; later 0; sent; poll=1 revents=1 in 7.0667e-05 seconds; so_error 61; later 0; sent; poll=1 revents=1 in 5.0417e-05 seconds; so_error 61; later 0
+◇ Test case passing 2 arguments peer → "connected", how → "out" to udp(peer:how:) started.
+✘ Test udp(peer:how:) recorded an issue with 2 arguments peer → "connected", how → "in" at Probe.swift:67:25: Issue recorded
+↳ PROBE udp connected in: bind 0; elsewhere 0; connect 0; sent; poll=1 revents=1 in 3e-05 seconds; so_error 61; later 0; sent; poll=1 revents=1 in 1.1334e-05 seconds; so_error 61; later 0; sent; poll=1 revents=1 in 2.375e-05 seconds; so_error 61; later 0
+✘ Test udp(peer:how:) recorded an issue with 2 arguments peer → "connected", how → "in" at Probe.swift:67:25: Issue recorded
+↳ PROBE udp connected in: bind 0; elsewhere 0; connect 0; sent; poll=1 revents=1 in 3e-05 seconds; so_error 61; later 0; sent; poll=1 revents=1 in 1.1334e-05 seconds; so_error 61; later 0; sent; poll=1 revents=1 in 2.375e-05 seconds; so_error 61; later 0
+◇ Test case passing 2 arguments peer → "connected", how → "sleep" to udp(peer:how:) started.
+✘ Test udp(peer:how:) recorded an issue with 2 arguments peer → "connected", how → "out" at Probe.swift:67:25: Issue recorded
+↳ PROBE udp connected out: bind 0; elsewhere 0; connect 0; sent; poll=1 revents=4 in 1.0166e-05 seconds; so_error 61; later 0; sent; poll=1 revents=4 in 9.583e-06 seconds; so_error 61; later 0; sent; poll=1 revents=4 in 1.25e-05 seconds; so_error 0; later 61
+✘ Test udp(peer:how:) recorded an issue with 2 arguments peer → "connected", how → "out" at Probe.swift:67:25: Issue recorded
+↳ PROBE udp connected out: bind 0; elsewhere 0; connect 0; sent; poll=1 revents=4 in 1.0166e-05 seconds; so_error 61; later 0; sent; poll=1 revents=4 in 9.583e-06 seconds; so_error 61; later 0; sent; poll=1 revents=4 in 1.25e-05 seconds; so_error 0; later 61
+◇ Test case passing 1 argument round → 0 to tcp(round:) started.
+✘ Test udp(peer:how:) recorded an issue with 2 arguments peer → "closed", how → "sleep" at Probe.swift:67:25: Issue recorded
+↳ PROBE udp closed sleep: bind 0; connect 0; sent; so_error 61; later 0; sent; so_error 61; later 0; sent; so_error 61; later 0
+✘ Test udp(peer:how:) recorded an issue with 2 arguments peer → "closed", how → "sleep" at Probe.swift:67:25: Issue recorded
+↳ PROBE udp closed sleep: bind 0; connect 0; sent; so_error 61; later 0; sent; so_error 61; later 0; sent; so_error 61; later 0
+◇ Test case passing 1 argument round → 1 to tcp(round:) started.
+✘ Test udp(peer:how:) recorded an issue with 2 arguments peer → "connected", how → "sleep" at Probe.swift:67:25: Issue recorded
+↳ PROBE udp connected sleep: bind 0; elsewhere 0; connect 0; sent; so_error 61; later 0; sent; so_error 61; later 0; sent; so_error 61; later 0
+✘ Test udp(peer:how:) recorded an issue with 2 arguments peer → "connected", how → "sleep" at Probe.swift:67:25: Issue recorded
+↳ PROBE udp connected sleep: bind 0; elsewhere 0; connect 0; sent; so_error 61; later 0; sent; so_error 61; later 0; sent; so_error 61; later 0
+◇ Test case passing 1 argument round → 2 to tcp(round:) started.
+✘ Test tcp(round:) recorded an issue with 1 argument round → 0 at Probe.swift:88:25: Issue recorded
+↳ PROBE tcp 0: bind 0; connect -1 errno 36; poll=0 revents=0 in 1.003621417 seconds; so_error 0 then 0; again -1 errno 37; poll=0 revents=0 in 1.002134 seconds; so_error 0
+✘ Test tcp(round:) recorded an issue with 1 argument round → 0 at Probe.swift:88:25: Issue recorded
+↳ PROBE tcp 0: bind 0; connect -1 errno 36; poll=0 revents=0 in 1.003621417 seconds; so_error 0 then 0; again -1 errno 37; poll=0 revents=0 in 1.002134 seconds; so_error 0
+◇ Test case passing 1 argument round → 3 to tcp(round:) started.
+✘ Test tcp(round:) recorded an issue with 1 argument round → 1 at Probe.swift:88:25: Issue recorded
+↳ PROBE tcp 1: bind 0; connect -1 errno 36; poll=0 revents=0 in 1.00207125 seconds; so_error 0 then 0; again -1 errno 37; poll=0 revents=0 in 1.002084 seconds; so_error 0
+✘ Test tcp(round:) recorded an issue with 1 argument round → 1 at Probe.swift:88:25: Issue recorded
+↳ PROBE tcp 1: bind 0; connect -1 errno 36; poll=0 revents=0 in 1.00207125 seconds; so_error 0 then 0; again -1 errno 37; poll=0 revents=0 in 1.002084 seconds; so_error 0
+◇ Test case passing 1 argument round → 4 to tcp(round:) started.
+✘ Test tcp(round:) recorded an issue with 1 argument round → 2 at Probe.swift:88:25: Issue recorded
+↳ PROBE tcp 2: bind 0; connect -1 errno 36; poll=0 revents=0 in 1.002065375 seconds; so_error 0 then 0; again -1 errno 37; poll=0 revents=0 in 1.002044292 seconds; so_error 0
+✘ Test tcp(round:) recorded an issue with 1 argument round → 2 at Probe.swift:88:25: Issue recorded
+↳ PROBE tcp 2: bind 0; connect -1 errno 36; poll=0 revents=0 in 1.002065375 seconds; so_error 0 then 0; again -1 errno 37; poll=0 revents=0 in 1.002044292 seconds; so_error 0
+✘ Test udp(peer:how:) with 6 test cases failed after 4.106 seconds with 6 issues.
+✘ Test tcp(round:) recorded an issue with 1 argument round → 3 at Probe.swift:88:25: Issue recorded
+↳ PROBE tcp 3: bind 0; connect -1 errno 36; poll=0 revents=0 in 1.002082333 seconds; so_error 0 then 0; again -1 errno 37; poll=0 revents=0 in 1.002427625 seconds; so_error 0
+✘ Test tcp(round:) recorded an issue with 1 argument round → 3 at Probe.swift:88:25: Issue recorded
+↳ PROBE tcp 3: bind 0; connect -1 errno 36; poll=0 revents=0 in 1.002082333 seconds; so_error 0 then 0; again -1 errno 37; poll=0 revents=0 in 1.002427625 seconds; so_error 0
+✘ Test tcp(round:) recorded an issue with 1 argument round → 4 at Probe.swift:88:25: Issue recorded
+↳ PROBE tcp 4: bind 0; connect -1 errno 36; poll=0 revents=0 in 1.002074542 seconds; so_error 0 then 0; again -1 errno 37; poll=0 revents=0 in 1.001970209 seconds; so_error 0
+✘ Test tcp(round:) with 5 test cases failed after 5.478 seconds with 5 issues.
+✘ Test tcp(round:) recorded an issue with 1 argument round → 4 at Probe.swift:88:25: Issue recorded
+↳ PROBE tcp 4: bind 0; connect -1 errno 36; poll=0 revents=0 in 1.002074542 seconds; so_error 0 then 0; again -1 errno 37; poll=0 revents=0 in 1.001970209 seconds; so_error 0
+✘ Test tcp(round:) with 5 test cases failed after 5.478 seconds with 5 issues.
+✘ Suite Probe failed after 5.478 seconds with 11 issues.
+✘ Test run with 2 tests in 1 suite failed after 5.479 seconds with 11 issues.
+✘ Test udp(peer:how:) recorded an issue with 2 arguments peer → "closed", how → "out" at Probe.swift:67:25: Issue recorded
+↳ PROBE udp closed out: bind 0; connect 0; sent; poll=1 revents=4 in 1.2083e-05 seconds; so_error 0; later 61; sent; poll=1 revents=4 in 1.1375e-05 seconds; so_error 0; later 61; sent; poll=1 revents=4 in 1.2042e-05 seconds; so_error 0; later 0
+◇ Test case passing 1 argument round → 1 to tcp(round:) started.
+✘ Test udp(peer:how:) recorded an issue with 2 arguments peer → "closed", how → "in" at Probe.swift:67:25: Issue recorded
+↳ PROBE udp closed in: bind 0; connect 0; sent; poll=1 revents=1 in 2.85e-05 seconds; so_error 61; later 0; sent; poll=0 revents=0 in 1.00218875 seconds; so_error 0; later 0; sent; poll=1 revents=1 in 2.5875e-05 seconds; so_error 61; later 0
+----- error lines -----
