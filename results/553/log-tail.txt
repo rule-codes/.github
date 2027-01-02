@@ -1,0 +1,399 @@
+➜ Test conditional() skipped: "only when optimized"
+✔ Test runs() passed after 0.001 seconds.
+➜ Test reads() skipped: "no database"
+✔ Test run with 3 tests in 1 suite passed after 0.004 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Test slow() started.
+✔ Test "a changed file's tests that did not run are named, and each skipped one with its comment" passed after 46.944 seconds.
+✔ Suite "Fleet.Application.Test.Unrun Tests" passed after 46.947 seconds.
+✔ Test slow() passed after 3.031 seconds.
+✔ Test run with 1 test in 0 suites passed after 3.032 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Test slow() started.
+✔ Test slow() passed after 3.034 seconds.
+✔ Test run with 1 test in 0 suites passed after 3.035 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Test hangs() started.
+✔ Test "the compiler's errors are shown when a test does not compile" passed after 59.775 seconds.
+◇ Test case passing 1 argument arguments → ["sync"] to "retired command surfaces are rejected" started.
+✔ Test "a bare invocation names a subcommand instead of running one" passed after 59.776 seconds.
+◇ Test case passing 1 argument arguments → ["build"] to "retired command surfaces are rejected" started.
+◇ Test case passing 1 argument arguments → ["doctor"] to "retired command surfaces are rejected" started.
+◇ Test case passing 1 argument arguments → ["inventory"] to "retired command surfaces are rejected" started.
+◇ Test case passing 1 argument arguments → ["dependencies"] to "retired command surfaces are rejected" started.
+◇ Test case passing 1 argument arguments → ["compose", "--consumer", "a", "--dependency", "b"] to "retired command surfaces are rejected" started.
+◇ Test case passing 1 argument arguments → ["restore", "--consumer", "a", "--dependency", "b"] to "retired command surfaces are rejected" started.
+◇ Test case passing 1 argument arguments → ["verify", "--consumer", "a", "--dependency", "b"] to "retired command surfaces are rejected" started.
+◇ Test case passing 1 argument arguments → ["skill"] to "retired command surfaces are rejected" started.
+◇ Test case passing 1 argument arguments → ["package", "build"] to "retired command surfaces are rejected" started.
+◇ Test case passing 1 argument arguments → ["coherence"] to "retired command surfaces are rejected" started.
+◇ Test case passing 1 argument arguments → ["conversion", "seal"] to "retired command surfaces are rejected" started.
+◇ Test case passing 1 argument arguments → ["verification", "seal"] to "retired command surfaces are rejected" started.
+◇ Test case passing 1 argument arguments → ["certification", "snapshot"] to "retired command surfaces are rejected" started.
+◇ Test case passing 1 argument arguments → ["architecture", "validate"] to "retired command surfaces are rejected" started.
+◇ Test case passing 1 argument arguments → ["source", "measure"] to "retired command surfaces are rejected" started.
+◇ Test case passing 1 argument arguments → ["lint", "run"] to "retired command surfaces are rejected" started.
+◇ Test case passing 1 argument arguments → ["install"] to "retired command surfaces are rejected" started.
+◇ Test case passing 1 argument arguments → ["planner", "canary"] to "retired command surfaces are rejected" started.
+◇ Test case passing 1 argument arguments → ["version", "tag"] to "retired command surfaces are rejected" started.
+◇ Test case passing 1 argument arguments → ["github", "token"] to "retired command surfaces are rejected" started.
+◇ Test case passing 1 argument arguments → ["repository", "census"] to "retired command surfaces are rejected" started.
+✔ Test "retired command surfaces are rejected" with 22 test cases passed after 59.829 seconds.
+✔ Suite "Edge Case" passed after 59.904 seconds.
+✔ Test "the command selected is the one that runs, with its options" passed after 60.564 seconds.
+✔ Test "each verb selects the command of its own name" passed after 60.615 seconds.
+✔ Test "lint selects the lint" passed after 60.616 seconds.
+✔ Suite Unit passed after 60.689 seconds.
+✔ Suite Test passed after 60.691 seconds.
+✔ Suite "Fleet.Application.CLI Tests" passed after 60.692 seconds.
+✔ Test "what many threads, an exit without handlers and a loop over a pack ran is counted, and a branch no test ran is not" passed after 68.463 seconds.
+✔ Suite Counts passed after 68.535 seconds.
+✔ Suite "Fleet.Application.Coverage Tests" passed after 68.536 seconds.
+/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T//rule-test-8757909034437640618: line 46: 35502 Killed: 9               "$@" > "$folder/out" 2>&1
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Test slow() started.
+✔ Test slow() passed after 3.097 seconds.
+✔ Test run with 1 test in 0 suites passed after 3.098 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Test dies() started.
+Note: Some test targets reported failures:
+  - Kit Tests (Swift Testing)
+✔ Test "a hanging test is stopped and named, a slow one is let end, and a killed test program is named" passed after 145.185 seconds.
+✔ Suite "Fleet.Application.Test.Run Tests" passed after 145.195 seconds.
+━ Test run with 166 tests in 28 suites passed after 145.196 seconds with 2 known issues.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Fleet.Application.Workspace Tests" started.
+◇ Suite "Fleet.Application.Release.Answer Tests" started.
+◇ Suite "Fleet.Application.Compose.testing Tests" started.
+◇ Suite "Fleet.Application.Release Tests" started.
+◇ Suite "Fleet.Application.Rename Tests" started.
+◇ Suite "Fleet.Application.Version.revisions Tests" started.
+◇ Suite "Fleet.Application.Release.Next Tests" started.
+◇ Suite "Fleet.Application.Compose.Reading Tests" started.
+◇ Suite "Fleet.Application.Tag+run Tests" started.
+◇ Suite Commands started.
+◇ Suite Proven started.
+◇ Suite Versions started.
+◇ Test "the members, the folder of Xcode's data and the folder to write into are read" started.
+◇ Test "a folder that is no workspace, or a member that cannot be read, ends with the status 2" started.
+◇ Test "the members and the scheme are those of the script it replaces, and a second run writes nothing" started.
+◇ Test "without a home folder and a folder for temporary files, the root and /tmp take their place" started.
+◇ Suite "Fleet.Application.Release.Evidence Tests" started.
+◇ Test "every resolution of the workspace is read, one of another workspace is not, and one that is not JSON is refused" started.
+◇ Test "named members alone stand in the last group, and without a resolution only their own asks count" started.
+◇ Test "the command names each file it wrote and what it could not read, and looks for Xcode's data in the home folder" started.
+◇ Test "in a chain of three the break stops at the first that does not show it" started.
+◇ Test "a record holds the symbols of the package's modules, and not those of its manifest" started.
+◇ Test "a test that needs a newer macOS than its package states compiles in the composition, as SwiftPM compiles it" started.
+◇ Test "a resolved original asks for nothing where the workspace holds a fork of the same name" started.
+◇ Test "a declaration names its types, without the members, the texts and the lower-case words in it" started.
+◇ Test "in a chain of three the break runs to the top where each shows the one beneath" started.
+◇ Test "a name is looked up from the innermost scope out, and a conformance to another module shows nothing" started.
+◇ Test "a package that imports one for itself, or names it nowhere in public, shows none of it" started.
+◇ Test "a package takes what its manifest names, also behind a condition" started.
+◇ Test "a version that no version follows is named as one that cannot be decided" started.
+◇ Test "the parameters of a generic type are its own names, and the bounds are not" started.
+◇ Test "a re-export reaches through each package between, and an unknown module or the package itself is passed over" started.
+◇ Test "a break takes the next middle number, another change the next last one, and no change none" started.
+◇ Test "from 1.0.0 a break takes the next first number" started.
+◇ Test "what cannot be read is named with its reason, and so is what takes it" started.
+◇ Test "a package that takes two broken ones moves once, as far as the farther asks" started.
+◇ Test "packages that take each other are refused" started.
+◇ Test "a package without sources or a record is not decided, and one is shown through another that re-exports it" started.
+◇ Test "tags are made on this machine alone" started.
+◇ Test "the same list gives the same release commits, whose README and manifest name the version" started.
+◇ Test "a package shows one beneath it by a type, an extension, a conformance or a re-export" started.
+◇ Test "a branch behind a platform condition, a trait or a value of the environment is refused" started.
+◇ Test "the tags of an address the release does not know are read, and one that cannot be read has none" started.
+◇ Test "an address is known in any case, with or without its ending" started.
+◇ Test "a manifest that takes everything by a version that exists is accepted" started.
+◇ Test "a tag at another commit stops the run and is not moved" started.
+◇ Test "a version no tag has and no package of the release gets is refused, and so is a repository whose tags are not read" started.
+◇ Test "a package a list gives no version has none to be known by" started.
+◇ Test "a branch, a revision and a path are refused, of the fleet and of anyone else" started.
+◇ Test "the tags of a plan are made lowest first, and a run that was stopped goes on where it stood" started.
+◇ Test "no plan is made of a list that is not ready or not the one the sweeps measured" started.
+◇ Suite Try started.
+◇ Test "a remote at its limit is waited for, and its tag is then made" started.
+◇ Test "the tags of a remote are versions with a v before them, and with two numbers" started.
+◇ Test "an argument that is no directory is refused, not an end of the run" started.
+◇ Test "a file that cannot be read or written is named" started.
+◇ Test "the sites of a log and the lines of a map are applied to tracked files, and what does not fit is refused" started.
+◇ Test "a directory that is not there is named, and the others are renamed" started.
+◇ Test "a run in which every site is applied succeeds, and leaves the files no rename names" started.
+◇ Test "a log that is not there, and a directory that is no checkout, end the run" started.
+◇ Test "what is no resolved file names no revision" started.
+◇ Test "a name that cannot be a path is an error that names it" started.
+◇ Test "each package a check's code imports is in the check's key or is one that decides no result" started.
+◇ Test "a change to a package a check takes its code from moves its key, and no other check's" started.
+◇ Test "a trait that is gone or no longer on by default is a break, and a new one is none" started.
+◇ Test "a break runs up to what shows it, and what only names it gets the next last number" started.
+◇ Test "a product that is removed or renamed while its target stays is a break, and a new one is none" started.
+◇ Test "with a list only its packages move, each from its version there" started.
+◇ Test "what cannot be read stops the command with its reason" started.
+◇ Test "what changed since its tag gives each package its step" started.
+◇ Test "the records, the catalogue and the readiness are fetched where no copy is given" started.
+◇ Test "of three repositories one takes a repository that cannot be added, and the other two are built" started.
+◇ Test "closed pins the set and all it takes, writes the manifests of the release and stops" started.
+◇ Test "a repository that depends on one left out is left out too, and the unreadable one is not named" started.
+◇ Test "a row that takes a package never released is open, and closed exits with 1" started.
+◇ Test "the packages from outside are those the resolution pins" started.
+◇ Test "a breaking version is held by what takes it, and what takes it elsewhere is noted" started.
+◇ Test "a bare name Swift has too is not decided" started.
+◇ Test "a manifest that no version can stand in, or that SwiftPM cannot read, is a reason, and one that is gone an error" started.
+◇ Test "what keeps a manifest or a README from the release is the reason of its row" started.
+◇ Test "sweep takes the commit the latest sweep built of a package and of all it takes" started.
+◇ Test "a package with no README gets the one of its tag generated, and it is committed in the release form" started.
+◇ Test "a member that cannot be fetched or read is named" started.
+◇ Test "a set is built and tested together once, and a row that is ready may be tagged" started.
+◇ Test "what cannot be read or resolved ends the command" started.
+◇ Test "a refused row is named, is not copied and stops the plan, and the rest goes on" started.
+◇ Test "a package that the remote does not hold yet is copied from its checkout before the set is built" started.
+◇ Test "a package without a library keeps its files, and a manifest under Tests names the versions too" started.
+◇ Test "a run of another plan, an empty plan and a tag that is not there after its push stop the tags" started.
+◇ Test "each command says what it lacks, with the exit status 2" started.
+◇ Test "a list no release can be made of is refused" started.
+◇ Test "check accepts the rows of a list, copy makes their repositories, plan orders them and make tags them" started.
+◇ Test "a remote that stays at its limit is given up after six waits, and a cancelled wait stops the run" started.
+◇ Test "a row takes only what the list releases, and a released one counts" started.
+◇ Test "a run that goes on does not move a tag that was put at another commit meanwhile" started.
+◇ Test "a second copy into one folder starts afresh" started.
+◇ Test "two lists differ in what only one names and in a commit" started.
+◇ Test "a set that does not build by version gets no tag" started.
+◇ Test "a breaking release says who takes it from outside, and names each row's takers in the order of the rows" started.
+◇ Test "a number lower than the computed one is refused, also where a break is only passed on" started.
+◇ Test "a row that the list gives no version is compared with none, and the rows above it still are" started.
+◇ Test "a breaking release is refused while a package that takes it is no row" started.
+◇ Test "a version that cannot be decided is refused by that reason" started.
+◇ Test "without a breaking version census's catalogue is not asked for" started.
+◇ Test "words that are no known licence name none" started.
+◇ Test "a copy shorter than the window, or with other names, is not found" started.
+◇ Test "a source names its files from its folder, however the folder is written" started.
+◇ Test "a licence is known by its words" started.
+◇ Test "a plan writes the three records for each package of the release" started.
+◇ Test "a plan whose records cannot be written is no plan" started.
+◇ Test "the statement names authors with the most commits first, and a line without a date is no commit" started.
+◇ Test "a part the release does not name is listed as unread, under an identifier without a slash" started.
+◇ Test "the history counts commits, authors and lines that name a tool, and states no more" started.
+◇ Test "a plan compares with a package from outside and with the folders given to it" started.
+◇ Test "one line put in ends a copy, and a gap of a window or less within one does not" started.
+◇ Test "lines that stand in an outside source are found, whatever the spaces and comments between them" started.
+◇ Test "a copy is listed with the source it was compared with and the tool that looked" started.
+◇ Test "a package fails without a version, without a line that names one and with the errors of its resolution" started.
+◇ Test "the whole set fails at the first package whose README has no line that names a version" started.
+◇ Test "no package to try is no failure" started.
+◇ Test "a package that resolves and does not compile fails, and a product is imported by the target of its name" started.
+◇ Test "a project made of the lines of a README builds from the copies, alone and all at once" started.
+✔ Test "the members, the folder of Xcode's data and the folder to write into are read" passed after 0.022 seconds.
+✔ Test "a folder that is no workspace, or a member that cannot be read, ends with the status 2" passed after 8.554 seconds.
+✔ Test "every resolution of the workspace is read, one of another workspace is not, and one that is not JSON is refused" passed after 8.597 seconds.
+✔ Test "without a home folder and a folder for temporary files, the root and /tmp take their place" passed after 8.799 seconds.
+✔ Test "named members alone stand in the last group, and without a resolution only their own asks count" passed after 9.125 seconds.
+✔ Test "in a chain of three the break stops at the first that does not show it" passed after 9.127 seconds.
+✔ Test "a record holds the symbols of the package's modules, and not those of its manifest" passed after 9.128 seconds.
+✔ Test "the members and the scheme are those of the script it replaces, and a second run writes nothing" passed after 13.900 seconds.
+✔ Test "a declaration names its types, without the members, the texts and the lower-case words in it" passed after 13.902 seconds.
+✔ Test "a resolved original asks for nothing where the workspace holds a fork of the same name" passed after 23.059 seconds.
+✔ Test "in a chain of three the break runs to the top where each shows the one beneath" passed after 23.059 seconds.
+✔ Test "a name is looked up from the innermost scope out, and a conformance to another module shows nothing" passed after 23.063 seconds.
+✔ Test "a package that imports one for itself, or names it nowhere in public, shows none of it" passed after 23.064 seconds.
+✔ Test "a package takes what its manifest names, also behind a condition" passed after 23.078 seconds.
+✔ Test "a version that no version follows is named as one that cannot be decided" passed after 23.078 seconds.
+✔ Test "the parameters of a generic type are its own names, and the bounds are not" passed after 23.079 seconds.
+✔ Test "a re-export reaches through each package between, and an unknown module or the package itself is passed over" passed after 23.079 seconds.
+✔ Test "a break takes the next middle number, another change the next last one, and no change none" passed after 23.079 seconds.
+✔ Test "from 1.0.0 a break takes the next first number" passed after 23.079 seconds.
+✔ Test "what cannot be read is named with its reason, and so is what takes it" passed after 23.079 seconds.
+✔ Test "a package that takes two broken ones moves once, as far as the farther asks" passed after 23.079 seconds.
+✔ Test "packages that take each other are refused" passed after 23.080 seconds.
+✔ Test "a package without sources or a record is not decided, and one is shown through another that re-exports it" passed after 23.080 seconds.
+✔ Test "tags are made on this machine alone" passed after 23.081 seconds.
+✔ Test "the command names each file it wrote and what it could not read, and looks for Xcode's data in the home folder" passed after 24.828 seconds.
+✔ Test "a package shows one beneath it by a type, an extension, a conformance or a re-export" passed after 24.829 seconds.
+✔ Suite "Fleet.Application.Workspace Tests" passed after 24.830 seconds.
+✔ Test "a branch behind a platform condition, a trait or a value of the environment is refused" passed after 32.672 seconds.
+✔ Test "the tags of an address the release does not know are read, and one that cannot be read has none" passed after 33.430 seconds.
+✔ Test "a manifest that takes everything by a version that exists is accepted" passed after 36.152 seconds.
+✔ Test "an address is known in any case, with or without its ending" passed after 36.152 seconds.
+✔ Test "the same list gives the same release commits, whose README and manifest name the version" passed after 40.364 seconds.
+✔ Test "a version no tag has and no package of the release gets is refused, and so is a repository whose tags are not read" passed after 45.403 seconds.
+✔ Test "a package a list gives no version has none to be known by" passed after 45.403 seconds.
+✔ Test "a test that needs a newer macOS than its package states compiles in the composition, as SwiftPM compiles it" passed after 47.554 seconds.
+✔ Suite "Fleet.Application.Compose.testing Tests" passed after 47.555 seconds.
+1	low	0.1.0	758229fdcae022c51353182f5197c3ec2a3cfd98
+2	middle	0.1.0	8ee66fd6b562243a03c54a22c3773d91b0f9b6fc
+3	top	0.1.0	7b7130bb8ebace40b5827e5d657d442f72b7b5ff
+3 tags, of the list eda0522853e49a8a8a1d262614cec41977b08f55ef1471f26980903c1e11b0d7, in /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-release-6f8e3ff420e037bf22f86e2725bebc4a/plan.json
+✔ Test "a branch, a revision and a path are refused, of the fleet and of anyone else" passed after 55.720 seconds.
+✔ Test "a tag at another commit stops the run and is not moved" passed after 55.918 seconds.
+low: census: no reading of rule-codes/low
+middle: census: no reading of rule-codes/middle
+top: census: no reading of rule-codes/top
+the release may not start, for 3 reasons
+✔ Test "no plan is made of a list that is not ready or not the one the sweeps measured" passed after 58.789 seconds.
+✔ Test "the tags of a remote are versions with a v before them, and with two numbers" passed after 58.789 seconds.
+refused /nonexistent/checkout: not a directory
+refused /Users/runner/work/_temp/w/src/fleet/Tests/Fleet Command Release Tests/Fleet.Application.Rename Tests.swift: not a directory
+rule codes rename: 0 sites renamed, 2 refused, 0 files written
+✔ Test "an argument that is no directory is refused, not an end of the run" passed after 58.791 seconds.
+✔ Test "a file that cannot be read or written is named" passed after 58.805 seconds.
+✔ Test "the sites of a log and the lines of a map are applied to tracked files, and what does not fit is refused" passed after 60.312 seconds.
+✔ Test "a directory that is not there is named, and the others are renamed" passed after 61.172 seconds.
+✔ Test "a run in which every site is applied succeeds, and leaves the files no rename names" passed after 61.872 seconds.
+✔ Test "a log that is not there, and a directory that is no checkout, end the run" passed after 62.593 seconds.
+✔ Test "what is no resolved file names no revision" passed after 62.599 seconds.
+1	low	0.1.0	59d6bfa589d675555144b380a2a3d81f65e61b75
+2	middle	0.1.0	b604ff0cf775eedff3adba1e411f518efba02d59
+3	top	0.1.0	c29101786fa362284b0d468dda233826b22ef147
+3 tags, of the list 2d17b1b6596d9215b9eadb46bc5e59463d7d0f5bfdaa6ba2e01d7e4f32015c1d, in /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-release-6392d65a161b9c96545d36168ec63e4f/plan.json
+1	low	0.1.0	7e2a774709f310e108b271495a9b007a7ebb79bc
+2	middle	0.1.0	9f310f894075aac27388e57667627191ad693a31
+3	top	0.1.0	fb1789abda06435668038e395f97ac44d64aa214
+3 tags, of the list cea7e1263e0293040f2ea7451962112a0489a42476d3813e8b67a4a71faa643e, in /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-release-99f508b1d916ef92a804d1619250b645/plan.json
+✔ Test "the tags of a plan are made lowest first, and a run that was stopped goes on where it stood" passed after 97.705 seconds.
+✔ Test "a name that cannot be a path is an error that names it" passed after 97.706 seconds.
+✔ Suite "Fleet.Application.Rename Tests" passed after 97.708 seconds.
+low: the remote's limit is reached; trying again in 60 s
+✔ Test "a remote at its limit is waited for, and its tag is then made" passed after 102.242 seconds.
+✔ Test "a trait that is gone or no longer on by default is a break, and a new one is none" passed after 102.242 seconds.
+✔ Test "a change to a package a check takes its code from moves its key, and no other check's" passed after 102.815 seconds.
+✔ Test "a product that is removed or renamed while its target stays is a break, and a new one is none" passed after 102.818 seconds.
+✔ Test "with a list only its packages move, each from its version there" passed after 104.987 seconds.
+✔ Test "a break runs up to what shows it, and what only names it gets the next last number" passed after 105.765 seconds.
+✔ Test "what cannot be read stops the command with its reason" passed after 107.297 seconds.
+✔ Test "the records, the catalogue and the readiness are fetched where no copy is given" passed after 108.142 seconds.
+left out: third: it takes a repository this runner cannot read
+✔ Test "what changed since its tag gives each package its step" passed after 114.443 seconds.
+✔ Suite "Fleet.Application.Release.Next Tests" passed after 114.446 seconds.
+✔ Test "each package a check's code imports is in the check's key or is one that decides no result" passed after 121.039 seconds.
+✔ Suite "Fleet.Application.Version.revisions Tests" passed after 121.041 seconds.
+✔ Test "a repository that depends on one left out is left out too, and the unreadable one is not named" passed after 121.040 seconds.
+✔ Test "closed pins the set and all it takes, writes the manifests of the release and stops" passed after 121.859 seconds.
+✔ Test "a row that takes a package never released is open, and closed exits with 1" passed after 131.531 seconds.
+round 1: 2 packages, the build ended with exited(code: 0)
+built in 1 runs of the build tool
+✔ Test "of three repositories one takes a repository that cannot be added, and the other two are built" passed after 133.370 seconds.
+✔ Test "a bare name Swift has too is not decided" passed after 133.370 seconds.
+✔ Suite "Fleet.Application.Compose.Reading Tests" passed after 133.394 seconds.
+✔ Suite "Fleet.Application.Release.Answer Tests" passed after 133.395 seconds.
+✔ Test "the packages from outside are those the resolution pins" passed after 135.173 seconds.
+✔ Test "a manifest that no version can stand in, or that SwiftPM cannot read, is a reason, and one that is gone an error" passed after 136.446 seconds.
+✔ Test "a breaking version is held by what takes it, and what takes it elsewhere is noted" passed after 137.117 seconds.
+✔ Test "a package with no README gets the one of its tag generated, and it is committed in the release form" passed after 141.827 seconds.
+✔ Test "a member that cannot be fetched or read is named" passed after 143.292 seconds.
+✔ Test "what keeps a manifest or a README from the release is the reason of its row" passed after 143.297 seconds.
+✔ Test "sweep takes the commit the latest sweep built of a package and of all it takes" passed after 147.467 seconds.
+✔ Test "what cannot be read or resolved ends the command" passed after 151.134 seconds.
+✔ Test "a set is built and tested together once, and a row that is ready may be tagged" passed after 155.916 seconds.
+✔ Suite "Fleet.Application.Tag+run Tests" passed after 155.919 seconds.
+✔ Test "a package without a library keeps its files, and a manifest under Tests names the versions too" passed after 169.254 seconds.
+✔ Test "a refused row is named, is not copied and stops the plan, and the rest goes on" passed after 170.498 seconds.
+1	low	0.1.0	733a2ee3718ec5f405342ef2c479aa41b26a040e
+2	middle	0.1.0	13e1c9186b625d3feec32d26dd604d7330ae36a5
+3	top	0.1.0	3cbbdd8baf7206ae87a511d7c2ff3f33cf4c1f77
+3 tags, of the list 14f31e955562693a6688f08e755c879aef849247fbb53378ee5ab1993850df4a, in /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-release-cbfe7923dab2783afa788557ce88d0e3/plan.json
+✔ Test "each command says what it lacks, with the exit status 2" passed after 172.920 seconds.
+✔ Test "a list no release can be made of is refused" passed after 176.865 seconds.
+1	low	0.1.0	974babad5540f73f0875cd96fee777fe2fdeed70
+2	middle	0.1.0	d6b9ca25c421e581700fc29758e8731fadf07b76
+3	top	0.1.0	006326d9e6ac64023a3e68c20357cdb487ef52a8
+3 tags, of the list 375aa521c44915b61a14f8ba3075c64a1ee8939d9ea3a380cb5a17e87fd7704a, in /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-release-00ad3850abd75e2aa8d752ec0414aff5/plan.json
+✔ Test "a package that the remote does not hold yet is copied from its checkout before the set is built" passed after 212.781 seconds.
+✔ Test "a run of another plan, an empty plan and a tag that is not there after its push stop the tags" passed after 223.350 seconds.
+1	low	0.1.0	c98c17e448d140f31ffdc1d44cbcc64acd9e2daa
+2	middle	0.1.0	e5a266faaeb149e0768aa7ad621d428ab50feb6c
+3	top	0.1.0	1397ebaa9882a33e3b1a080b9ae467b299ca985b
+3 tags, of the list cbb03205c5ab84e2fd3a2ff03ffc855d6b04156f2391e880fdd86cc0778a04c2, in /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-release-5cbc652cc8f4e7b6566bc007d6fab4d3/plan.json
+✔ Test "a row takes only what the list releases, and a released one counts" passed after 232.440 seconds.
+✔ Test "check accepts the rows of a list, copy makes their repositories, plan orders them and make tags them" passed after 244.508 seconds.
+1	low	0.1.0	257e6596a04ef10e0ea1330138ba25fe50412939
+2	middle	0.1.0	6c4ffb8df436f41b311b8f7ea031e1006f880ff2
+3	top	0.1.0	b3632e1c60f0b5a351f0accb6db8542a44eb53a3
+3 tags, of the list b8d2c734eff12f4194c56c56e94462ec34b85b432b4d4cf2de779e500ea56562, in /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-release-acec85c18812e83b003ccffbceace80f/plan.json
+✔ Test "a run that goes on does not move a tag that was put at another commit meanwhile" passed after 247.866 seconds.
+✔ Test "two lists differ in what only one names and in a commit" passed after 247.867 seconds.
+copied 3, refused 0, in /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-release-edcbbff2d1e831da6e1af27f693880ce/copied/copies
+low: the remote's limit is reached; trying again in 60 s
+low: the remote's limit is reached; trying again in 120 s
+low: the remote's limit is reached; trying again in 240 s
+low: the remote's limit is reached; trying again in 480 s
+low: the remote's limit is reached; trying again in 960 s
+copied 3, refused 0, in /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-release-edcbbff2d1e831da6e1af27f693880ce/copied/copies
+low: the remote's limit is reached; trying again in 1920 s
+✔ Test "a second copy into one folder starts afresh" passed after 264.836 seconds.
+1	low	0.1.0	b9af71fcc4961e0c8fc3e54e02776f4aaaba5f85
+2	middle	0.1.0	8987cf2e39b07e3de27df592d3ff013c6dbbed5b
+3	top	0.1.0	d01e923347f71e9b06645dfb6aefecdea1ed4921
+3 tags, of the list 5034d8a8f847d50814790ef48293342a91944298593ff5ddd106e67a432b5a90, in /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-release-d8803335526b105a76c6d64f9be8830d/plan.json
+low: 0.2.0 breaks 0.1.0; outside rule-codes, these take it: apple/x
+✔ Test "a breaking release says who takes it from outside, and names each row's takers in the order of the rows" passed after 288.046 seconds.
+✔ Test "a set that does not build by version gets no tag" passed after 300.374 seconds.
+✔ Suite Proven passed after 300.378 seconds.
+low: the remote's limit is reached; trying again in 60 s
+✔ Test "a number lower than the computed one is refused, also where a break is only passed on" passed after 302.708 seconds.
+✔ Test "a row that the list gives no version is compared with none, and the rows above it still are" passed after 314.306 seconds.
+✔ Test "a breaking release is refused while a package that takes it is no row" passed after 314.533 seconds.
+◇ Test case passing 1 argument text → "All rights reserved." to "words that are no known licence name none" started.
+✔ Test "a version that cannot be decided is refused by that reason" passed after 328.798 seconds.
+◇ Test case passing 1 argument text → "Apache License, Version 1.1" to "words that are no known licence name none" started.
+◇ Test case passing 1 argument text → "" to "words that are no known licence name none" started.
+✔ Test "words that are no known licence name none" with 3 test cases passed after 328.782 seconds.
+✔ Test "a copy shorter than the window, or with other names, is not found" passed after 328.804 seconds.
+◇ Test case passing 2 arguments text → "GNU AFFERO GENERAL PUBLIC LICENSE
+Version 3, 19 November 2007", identifier → "AGPL-3.0-only" to "a licence is known by its words" started.
+✔ Test "a source names its files from its folder, however the folder is written" passed after 328.804 seconds.
+◇ Test case passing 2 arguments text → "Apache License
+Version 2.0, January 2004", identifier → "Apache-2.0" to "a licence is known by its words" started.
+◇ Test case passing 2 arguments text → "Apache License
+Version 2.0
+
+## Runtime Library Exception to the Apache 2.0 License", identifier → "Apache-2.0 WITH Swift-exception" to "a licence is known by its words" started.
+◇ Test case passing 2 arguments text → "Permission is hereby granted, free of charge, to any person", identifier → "MIT" to "a licence is known by its words" started.
+◇ Test case passing 2 arguments text → "Redistribution and use in source and binary forms. Neither the name of x", identifier → "BSD-3-Clause" to "a licence is known by its words" started.
+◇ Test case passing 2 arguments text → "Redistribution and use in source and binary forms, with or without modification", identifier → "BSD-2-Clause" to "a licence is known by its words" started.
+◇ Test case passing 2 arguments text → "GNU LESSER GENERAL PUBLIC LICENSE
+Version 3, 29 June 2007", identifier → "LGPL-3.0-only" to "a licence is known by its words" started.
+◇ Test case passing 2 arguments text → "GNU GENERAL PUBLIC LICENSE
+Version 3, 29 June 2007", identifier → "GPL-3.0-only" to "a licence is known by its words" started.
+◇ Test case passing 2 arguments text → "GNU GENERAL PUBLIC LICENSE
+Version 2, June 1991", identifier → "GPL-2.0-only" to "a licence is known by its words" started.
+◇ Test case passing 2 arguments text → "Mozilla Public License Version 2.0", identifier → "MPL-2.0" to "a licence is known by its words" started.
+✔ Test "a licence is known by its words" with 10 test cases passed after 328.805 seconds.
+✔ Test "without a breaking version census's catalogue is not asked for" passed after 329.088 seconds.
+✔ Suite Versions passed after 329.092 seconds.
+✔ Test "a remote that stays at its limit is given up after six waits, and a cancelled wait stops the run" passed after 343.414 seconds.
+✔ Test "the statement names authors with the most commits first, and a line without a date is no commit" passed after 343.396 seconds.
+✔ Test "a part the release does not name is listed as unread, under an identifier without a slash" passed after 343.396 seconds.
+✔ Test "the history counts commits, authors and lines that name a tool, and states no more" passed after 343.415 seconds.
+1	low	0.1.0	581edb4420163dde32e1e37d1bdeb7568f10f31b
+2	middle	0.1.0	8e21a275a4aa3a8cb10e61ab9257cb9fec8a78a2
+3	top	0.1.0	65dd9c728873136d6956d4cc14ea800883ec3174
+3 tags, of the list d5e818d375acfcdfe26e5f4e1e1af283bf3825c7d43cda717909f961a56390c1, in /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-release-378fa7b0283db0dea16ed5426cce61f6/plan.json
+✔ Test "one line put in ends a copy, and a gap of a window or less within one does not" passed after 348.668 seconds.
+✔ Test "lines that stand in an outside source are found, whatever the spaces and comments between them" passed after 348.668 seconds.
+✔ Test "a copy is listed with the source it was compared with and the tool that looked" passed after 348.669 seconds.
+✔ Test "a plan writes the three records for each package of the release" passed after 348.670 seconds.
+✔ Test "a package fails without a version, without a line that names one and with the errors of its resolution" passed after 353.046 seconds.
+✔ Test "the whole set fails at the first package whose README has no line that names a version" passed after 353.561 seconds.
+✔ Test "no package to try is no failure" passed after 353.809 seconds.
+✔ Test "a plan compares with a package from outside and with the folders given to it" passed after 359.933 seconds.
+✔ Test "a package that resolves and does not compile fails, and a product is imported by the target of its name" passed after 379.156 seconds.
+✔ Test "a plan whose records cannot be written is no plan" passed after 381.526 seconds.
+✔ Suite "Fleet.Application.Release.Evidence Tests" passed after 381.548 seconds.
+✔ Test "a project made of the lines of a README builds from the copies, alone and all at once" passed after 385.407 seconds.
+✔ Suite Try passed after 385.428 seconds.
+✔ Suite Commands passed after 385.429 seconds.
+✔ Suite "Fleet.Application.Release Tests" passed after 385.430 seconds.
+✔ Test run with 108 tests in 14 suites passed after 385.430 seconds.
