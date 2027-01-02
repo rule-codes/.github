@@ -1,0 +1,58 @@
+===== SUMMARY (pkg rule-codes/fleet@b8aea6771970513768ed345658ad77b1639ce8b4 --experimental-maximum-parallelization-width 3 --filter ^Fleet_CI_Canon_Tests\. --filter ^Fleet_CI_Validation_Tests\. --filter ^Fleet_Checkout_Answer_Tests\. --filter ^Fleet_Checkout_Tests\. --filter ^Fleet_Commit_Writer_Tests\. --filter ^Fleet_Compare_Tests\. --filter ^Fleet_Composition_Tests\. --filter ^Fleet_Counted_Tests\. --filter ^Fleet_Coverage_Tests\. --filter ^Fleet_Fork_Tests\. --filter ^Fleet_Laws_Tests\. --filter ^Fleet_Limits_Tests\. --filter ^Fleet_Linter_Catalog_Tests\. --filter ^Fleet_Manifest_Tests\. --filter ^Fleet_Policy_Tests\. --filter ^Fleet_Readme_Tests\. --filter ^Fleet_Reason_Tests\. --filter ^Fleet_Rename_Tests\. --filter ^Fleet_Repository_Policy_Tests\. --filter ^Fleet_Required_Tests\. --filter ^Fleet_Shader_Tests\. --filter ^Fleet_Shell_Tests\. --filter ^Fleet_Source_Policy_Tests\. --filter ^Fleet_Source_Profile_Tests\. --filter ^Fleet_Source_Tests\. --filter ^Fleet_Source_Workspace_Tests\. --filter ^Fleet_Standard_Tests\. --filter ^Fleet_Sweep_Tests\. --filter ^Fleet_Tests\. , exit 0) =====
+", first → "error: the runner could not start" to "failing tests are named by the first of them, or by what stopped the run" started.
+", first → "✘ Test "a cursor ends" recorded an issue at A.swift:3:9: Expectation failed: 1 == 2" to "failing tests are named by the first of them, or by what stopped the run" started.
+rule-codes/fleet b8aea677
+◇ Test case passing 1 argument line → "error: Dependencies could not be resolved because 'a' depends on 'b'" to "another line names no package" started.
+◇ Test case passing 2 arguments log → "error: the runner could not start
+◇ Test case passing 2 arguments log → "✘ Test "a cursor ends" recorded an issue at A.swift:3:9: Expectation failed: 1 == 2
+✔ Test run with 0 tests in 0 suites passed after 0.1 seconds.
+✔ Test run with 1 test in 1 suite passed after 0.001 seconds.
+✔ Test run with 1 test in 1 suite passed after 0.003 seconds.
+✔ Test run with 11 tests in 2 suites passed after 0.061 seconds.
+✔ Test run with 122 tests in 12 suites passed after 0.193 seconds.
+✔ Test run with 15 tests in 2 suites passed after 0.016 seconds.
+✔ Test run with 15 tests in 2 suites passed after 0.480 seconds.
+✔ Test run with 16 tests in 1 suite passed after 0.222 seconds.
+✔ Test run with 16 tests in 2 suites passed after 0.083 seconds.
+✔ Test run with 16 tests in 5 suites passed after 0.004 seconds.
+✔ Test run with 17 tests in 3 suites passed after 0.070 seconds.
+✔ Test run with 185 tests in 32 suites passed after 0.684 seconds.
+✔ Test run with 2 tests in 1 suite passed after 0.1 seconds.
+✔ Test run with 200 tests in 19 suites passed after 0.660 seconds.
+✔ Test run with 25 tests in 7 suites passed after 0.068 seconds.
+✔ Test run with 270 tests in 17 suites passed after 5.586 seconds.
+✔ Test run with 282 tests in 28 suites passed after 0.293 seconds.
+✔ Test run with 29 tests in 8 suites passed after 0.115 seconds.
+✔ Test run with 304 tests in 22 suites passed after 0.290 seconds.
+✔ Test run with 4 tests in 1 suite passed after 0.017 seconds.
+✔ Test run with 4 tests in 1 suite passed after 0.028 seconds.
+✔ Test run with 45 tests in 7 suites passed after 0.210 seconds.
+✔ Test run with 6 tests in 1 suite passed after 0.006 seconds.
+✔ Test run with 62 tests in 13 suites passed after 0.246 seconds.
+----- failed expectations -----
+◇ Test case passing 2 arguments log → "✘ Test "a cursor ends" recorded an issue at A.swift:3:9: Expectation failed: 1 == 2
+✘ Test "a cursor ends" failed after 0.1 seconds with 1 issue.
+", first → "✘ Test "a cursor ends" recorded an issue at A.swift:3:9: Expectation failed: 1 == 2" to "failing tests are named by the first of them, or by what stopped the run" started.
+✔ Test "new content clears the mark, and a failure under another compiler makes none" passed after 0.142 seconds.
+◇ Test case passing 2 arguments log → "A/A.swift:9: Fatal error: Index out of range
+", first → "✘ Test "a cursor ends" recorded an issue at A.swift:3:9: Expectation failed: 1 == 2" to "failing tests are named by the first of them, or by what stopped the run" started.
+✔ Test "new content clears the mark, and a failure under another compiler makes none" passed after 0.142 seconds.
+◇ Test case passing 2 arguments log → "A/A.swift:9: Fatal error: Index out of range
+", first → "A/A.swift:9: Fatal error: Index out of range" to "failing tests are named by the first of them, or by what stopped the run" started.
+✔ Test "the README command checks unless it writes, and reads an interface where there is one" passed after 0.143 seconds.
+----- error lines -----
+◇ Test case passing 1 argument line → "error: /a.swift:3:8" to "a line without a whole place has none" started.
+◇ Test case passing 1 argument line → "error: Dependencies could not be resolved because 'a' depends on 'b'" to "another line names no package" started.
+◇ Test case passing 1 argument line → "error: Trait 'XML' enabled by trait 'All' is not declared by package 'b' (b)." to "another line names no package" started.
+◇ Test case passing 1 argument line → "error: Trait 'XML' is not declared by package 'b' (b)." to "another line names no package" started.
+◇ Test case passing 1 argument line → "error: a.swift:3:8 x" to "a line without a whole place has none" started.
+◇ Test case passing 1 argument log → "error: unexpected signal code 9" to "a process the system killed is told by its signal" started.
+◇ Test case passing 1 argument witness → "func status(_ error: Error) -> Self { .unavailable }" to "a one-line witness of a conformance without a suite owes nothing" started.
+◇ Test case passing 1 argument witness → "init(_ error: Failure) { self = .unavailable }" to "a one-line witness of a conformance without a suite owes nothing" started.
+◇ Test case passing 2 arguments line → "/a.swift:1: error: A.a : no : way", said → ("A.a", "no : way") to "a line that explains a test has the test between its last colon and the reason" started.
+◇ Test case passing 2 arguments line → "/a.swift:1: error: A.a", said → nil to "a line that explains a test has the test between its last colon and the reason" started.
+◇ Test case passing 2 arguments log → "A/A.swift:9: Fatal error: Index out of range
+◇ Test case passing 2 arguments log → "error: the runner could not start
+◇ Test case passing 2 arguments text → "error: x
+◇ Test case passing 5 arguments line → "/a/b:c.swift:3:8: error: no 'X': error: twice", path → "/a/b:c.swift", row → 3, column → 8, message → "no 'X': error: twice" to "the place of an error is its path, line and column" started.
+◇ Test case passing 5 arguments line → "error: /a/12:b.swift:3:8 unable to find 'X'", path → "/a/12:b.swift", row → 3, column → 8, message → "unable to find 'X'" to "the place of an error is its path, line and column" started.
