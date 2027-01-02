@@ -1,0 +1,10 @@
+===== SUMMARY (pkg rule-codes/fleet@7a1a895360f76116d581c328badc1705ad7af338 --filter Fleet_Trap_Tests, exit 1) =====
+rule-codes/fleet 7a1a8953
+✘ Test "code a macro writes is no place at a position of the file, and the argument it was given is" recorded an issue at Fleet.Trap Tests.swift:2516:13: Expectation failed: try Self.places(source) == ["index a[0]"]
+----- failed expectations -----
+✘ Test "code a macro writes is no place at a position of the file, and the argument it was given is" recorded an issue at Fleet.Trap Tests.swift:2516:13: Expectation failed: try Self.places(source) == ["index a[0]"]
+↳ try Self.places(source) == ["index a[0]"] → false
+✔ Test "a listing that is filtered keeps only the places asked for, and what it says of the reasons" passed after 89.696 seconds.
+✔ Test "a call whose precondition is not needed puts none on the callers" passed after 90.007 seconds.
+Note: Some test targets reported failures:
+----- error lines -----
