@@ -1,0 +1,11 @@
+===== SUMMARY (pkg rule-codes/fleet@3891f22f4828d8118b955918ba0cc26ad1e09a67 --filter Fleet_Source_Tests --filter Fleet_Trap_Tests --filter Sweep.Claim --filter Sweep.Package --filter Sweep.Reports --filter Conformances --filter Fork.Surface, exit 1) =====
+rule-codes/fleet 3891f22f
+----- failed expectations -----
+----- error lines -----
+    |                              `- error: cannot find '_NSGetExecutablePath' in scope
+    |                            `- error: cannot find '_NSGetExecutablePath' in scope
+/Users/runner/work/_temp/w/src/fleet/Sources/Fleet Command/Fleet.Application.Sweep.Container.swift:48:28: error: cannot find '_NSGetExecutablePath' in scope
+/Users/runner/work/_temp/w/src/fleet/Sources/Fleet Command/Fleet.Application.Sweep.Container.swift:50:30: error: cannot find '_NSGetExecutablePath' in scope
+error: Build failed
+error: SwiftCompile normal arm64 /Users/runner/work/_temp/w/src/fleet/Sources/Fleet\ Command/Fleet.Application.Sweep.Container.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/w/src
+error: fatalError
