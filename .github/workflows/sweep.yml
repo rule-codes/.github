@@ -138,9 +138,11 @@ jobs:
     name: Heads
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    # The claim of a whole sweep's start is pushed to the branch sweeps.
+    # The claim of a whole sweep's start is pushed to the branch sweeps. The written reasons are asked for with the run's
+    # identity token, which rule.codes checks.
     permissions:
       contents: write
+      id-token: write
     outputs:
       skip: ${{ steps.skip.outputs.skip }}
       full: ${{ inputs.full || steps.skip.outputs.full == 'true' }}
@@ -220,10 +222,11 @@ jobs:
       - name: Fetch every repository and read the graph
         if: steps.skip.outputs.skip != 'true'
         # rule.codes' inventory and census's roles are read once here, with retries, and go to each lint shard
-        # in the plan: a fetch in each shard at once made rule.codes time out or answer 503.
+        # in the plan: a fetch in each shard at once made rule.codes time out or answer 503. So do the written reasons
+        # of every repository, so that all shards of one run judge by the same reasons.
         run: >-
           tool/rule codes sweep fetch --heads work/heads.json --into fleet
-          --inventory work/inventory.json --roles work/roles.json --graph work/graph.json
+          --inventory work/inventory.json --roles work/roles.json --reasons work/reasons.json --graph work/graph.json
       # Every repository whose head is not the commit its last lint read, in shards of about 25. With `relint`, every
       # repository; with `only`, those repositories. With `checks`, every repository (or those of `only`) gets the two
       # checks, in shards of about 25. With `hidden`, each repository whose head, a dependency's head or the Swift
