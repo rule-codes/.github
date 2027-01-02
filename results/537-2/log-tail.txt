@@ -1,0 +1,399 @@
+✔ Test "the time that is left bounds a check, from half an hour to two hours" passed after 0.179 seconds.
+✔ Test "the reports' container names its image to the run inside, for the keys" passed after 0.190 seconds.
+✔ Test "the command takes its shard, its work and the programs it runs" passed after 0.505 seconds.
+◇ Suite Test started.
+◇ Suite Run started.
+◇ Suite Test started.
+◇ Suite Test started.
+◇ Test "the sweep's package that must fail for fetch asks for a version that does not exist, and the whole one passes" started.
+◇ Test "a deadline counts from the job's start when it is given" started.
+◇ Test "an exit code that states a crash is a crash, on Windows too" started.
+◇ Test "a package that a test resolves in a process of its own takes the sweep's checkouts" started.
+◇ Test "a scratch folder that cannot be removed is not used again" started.
+◇ Test "fetch takes each package by the line of its README: a right line and a trait's product pass, main and an absent version do not" started.
+◇ Test "a repository's address with and without .git leads to the same checkout" started.
+◇ Test "a package that reaches a limit while it runs alone is red and named so" started.
+◇ Test "only a manifest dump with no target is targetless" started.
+◇ Test "linux-default builds each package with its own default traits: one that names the trait it uses is green, one that does not is red" started.
+◇ Test "a run for several device platforms gives each its own result with its own key, in its own folder" started.
+◇ Test "a step the group's deadline stops is notrun, not red" started.
+◇ Test "an exit code the process chose is no crash" started.
+◇ Test "a resolve that reached its time limit is retried, and its report names the log's last line" started.
+◇ Test "packages that do not resolve in one project give no green, though each of them builds alone" started.
+◇ Test "gh's answer splits into headers and body at the first blank line" started.
+◇ Test "a sweep waits for another platform's whole sweep that still goes, and claims nothing" started.
+◇ Test "a time is read from ISO 8601 and from an HTTP Date header, and written back" started.
+◇ Test "a claim without a kind, a platform or a repository is refused" started.
+◇ Test "a claim names its time and its run, and one without a run is none" started.
+◇ Test "each month of an HTTP date is read, and what is no such date is none" started.
+◇ Test "a time keeps its offset, and any count of seconds is written without a crash" started.
+◇ Test "an answer that is no list of starts holds none" started.
+◇ Test "a claim is written with the time of GitHub's clock, over the platform's last one" started.
+◇ Test "a kind without a folder yet is claimed without an earlier commit" started.
+◇ Test "a run that cannot be read never stops a sweep" started.
+◇ Test "an answer without a blank line is all headers" started.
+◇ Test "a whole sweep waits only for another platform's sweep that still goes" started.
+◇ Test "a caller learns whether the whole sweep may go" started.
+◇ Test "a branch that cannot be read never stops a sweep" started.
+◇ Test "a second whole sweep may start once the first ended" started.
+◇ Test "a claim takes the branch and the author it is given" started.
+◇ Test "a write that another claim beat is tried five times, each after a longer wait, and then the sweep goes on" started.
+◇ Test case passing 1 argument code → -1073741795 to "an exit code that states a crash is a crash, on Windows too" started.
+◇ Test case passing 1 argument code → -1073741819 to "an exit code that states a crash is a crash, on Windows too" started.
+◇ Test case passing 1 argument code → 132 to "an exit code that states a crash is a crash, on Windows too" started.
+◇ Test case passing 1 argument code → 139 to "an exit code that states a crash is a crash, on Windows too" started.
+red slow build reached its time limit while the package ran alone, after: Compiling slow
+notrun slow build was killed while the package ran alone, it may have run out of memory, after: Compiling slow
+red slow build reached its time limit while the package ran alone, after: Compiling slow
+red slow build crashed twice while the package ran alone (exited(code: 139)): 
+red slow ✘ Test a() failed after 0.1 seconds with 1 issue.
+notrun slow build failed without a verdict on the package: error: Failed to clone repository https://example.org/a
+notrun slow the resolve needed the network and failed
+slow failed by the machine or the network, not by the package; it runs again
+notrun slow the resolve needed the network and failed
+slow failed by the machine or the network, not by the package; it runs again
+notrun slow the resolve needed the network and failed
+notrun slow the resolve needed the network and failed
+slow failed by the machine or the network, not by the package; it runs again
+notrun a ios the resolve needed the network and failed
+notrun a tvos the resolve needed the network and failed
+a failed by the machine or the network, not by the package; it runs again
+green a ios built
+red a tvos error: no
+results: green 1, red 1
+◇ Test case passing 1 argument code → 0 to "an exit code the process chose is no crash" started.
+◇ Test case passing 1 argument code → 1 to "an exit code the process chose is no crash" started.
+◇ Test case passing 1 argument code → 124 to "an exit code the process chose is no crash" started.
+◇ Test case passing 1 argument code → -1 to "an exit code the process chose is no crash" started.
+◇ Test "a line is said without the package's own colour and at most 300 characters of the last" started.
+◇ Test "a log that holds only the warning says that the step wrote nothing" started.
+◇ Test "for a device each package's scheme is built by Xcode, on every platform its row admits" started.
+◇ Test "the first error is the compiler's, named from its checkout, and at most 400 characters of it" started.
+◇ Test "a list's result is kept, taken again for the same commit, and each build has the list's versions" started.
+◇ Test "a run that has read no compiler's version installs the released toolchain" started.
+◇ Test "a repository this runner cannot read, and one the time did not reach, are not run" started.
+◇ Test "where no scratch folder can be removed, that is said" started.
+◇ Test "a library that only the Embedded build cannot build is red with its error" started.
+◇ Test "a compiler that names no usable folder of libraries links none" started.
+◇ Test "an SDK that cannot be measured, is another one, or cannot be installed leaves the package notrun" started.
+◇ Test "a group without a package writes no result" started.
+◇ Test "a package of tests beside the package is measured too, and its tests are added" started.
+◇ Test "a crash is told by its signal, and a stopped program is none" started.
+◇ Test "a compile error in a checkout is owned by that dependency, one of the package itself by nobody" started.
+◇ Test "a fork's tests are read from its event stream or its reports, and those that did not pass are named" started.
+◇ Test "for Embedded Swift each library target is built by itself and each Embedded test program is run" started.
+◇ Test "a scratch folder whose removal fails is passed over" started.
+◇ Test "on Windows the tests a fork's crash left out run apart, and only a listed crash stays green" started.
+◇ Test "a platform or a group that does not exist is refused before anything is written" started.
+◇ Test "a folder imports a test framework when one Swift file in it does" started.
+◇ Test "a run that has not read the compiler's version yet has no shard" started.
+◇ Test "a folder that cannot be written stops the group, and each package without a result says so" started.
+◇ Test "a fatal error is the first error" started.
+◇ Test "a library that only the released toolchain cannot build is red and names it" started.
+◇ Test "on Windows and with default traits, each way a package can end has its own state and reason" started.
+◇ Test "a log without an error line gives its last lines, not the build system's warning" started.
+◇ Test "with --container the group runs in that image and ends with its code" started.
+◇ Test "a released toolchain that cannot be installed leaves the package notrun" started.
+◇ Test "on Windows a fork whose tests its original cannot compile there either is built and not tested, and a gap of the fork stays red" started.
+◇ Test "a repository without an owner has a mirror under its own name" started.
+◇ Test case passing 1 argument answer → "" to "a run that cannot be read never stops a sweep" started.
+◇ Test case passing 1 argument answer → "{" to "a run that cannot be read never stops a sweep" started.
+◇ Test case passing 1 argument answer → "{"message": "Not Found"}" to "a run that cannot be read never stops a sweep" started.
+✔ Test "with an image the shard runs in its container, and the command ends as the container does" passed after 2.859 seconds.
+✔ Test "a deadline counts from the job's start when it is given" passed after 1.098 seconds.
+✔ Test "an exit code that states a crash is a crash, on Windows too" with 4 test cases passed after 1.099 seconds.
+✔ Test "a repository's address with and without .git leads to the same checkout" passed after 1.187 seconds.
+✔ Test "a package that reaches a limit while it runs alone is red and named so" passed after 1.187 seconds.
+✔ Test "only a manifest dump with no target is targetless" passed after 1.187 seconds.
+✔ Test "a run for several device platforms gives each its own result with its own key, in its own folder" passed after 1.326 seconds.
+✔ Test "an exit code the process chose is no crash" with 4 test cases passed after 1.636 seconds.
+✔ Test "a resolve that reached its time limit is retried, and its report names the log's last line" passed after 1.636 seconds.
+◇ Test case passing 1 argument info → "" to "a compiler that names no usable folder of libraries links none" started.
+◇ Test case passing 1 argument info → "{"paths": {"runtimeResourcePath": "/a\u0000b"}, "target": {"triple": "t"}}" to "a compiler that names no usable folder of libraries links none" started.
+◇ Test case passing 3 arguments file → "answers/checksum", answer → "exit 1", said → "swift package compute-checksum" to "an SDK that cannot be measured, is another one, or cannot be installed leaves the package notrun" started.
+◇ Test case passing 3 arguments file → "answers/checksum", answer → "echo 0000; exit 0", said → "0000" to "an SDK that cannot be measured, is another one, or cannot be installed leaves the package notrun" started.
+◇ Test case passing 3 arguments file → "answers/./sdk", answer → "exit 1", said → "swift sdk install" to "an SDK that cannot be measured, is another one, or cannot be installed leaves the package notrun" started.
+✔ Test "gh's answer splits into headers and body at the first blank line" passed after 2.462 seconds.
+✔ Test "a time is read from ISO 8601 and from an HTTP Date header, and written back" passed after 2.519 seconds.
+✔ Test "a claim names its time and its run, and one without a run is none" passed after 2.532 seconds.
+✔ Test "each month of an HTTP date is read, and what is no such date is none" passed after 2.532 seconds.
+✔ Test "a time keeps its offset, and any count of seconds is written without a crash" passed after 2.532 seconds.
+✔ Test "an answer without a blank line is all headers" passed after 2.752 seconds.
+✔ Test "a whole sweep waits only for another platform's sweep that still goes" passed after 2.752 seconds.
+✔ Test "a command ended by a signal has its number after 128, and one that cannot start is an error" passed after 5.037 seconds.
+✔ Test "a line is said without the package's own colour and at most 300 characters of the last" passed after 2.912 seconds.
+✔ Test "a log that holds only the warning says that the step wrote nothing" passed after 2.912 seconds.
+✔ Test "the first error is the compiler's, named from its checkout, and at most 400 characters of it" passed after 2.940 seconds.
+✔ Test "where no scratch folder can be removed, that is said" passed after 2.976 seconds.
+✔ Test "a crash is told by its signal, and a stopped program is none" passed after 3.132 seconds.
+✔ Test "a compile error in a checkout is owned by that dependency, one of the package itself by nobody" passed after 3.133 seconds.
+the scratch folder /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-stage-6041a2e7a4c9df370c50db16520e727b/s could not be removed: stat(posix(2))
+✔ Test "a folder imports a test framework when one Swift file in it does" passed after 3.374 seconds.
+✔ Test "a run that has not read the compiler's version yet has no shard" passed after 3.374 seconds.
+✔ Test "a fatal error is the first error" passed after 3.392 seconds.
+✔ Test "a log without an error line gives its last lines, not the build system's warning" passed after 3.510 seconds.
+✔ Test "a repository without an owner has a mirror under its own name" passed after 3.644 seconds.
+✔ Test "a repository without a head, and heads or a graph that do not name it, end the command with 2" passed after 5.772 seconds.
+✔ Test "a scratch folder that cannot be removed is not used again" passed after 12.467 seconds.
+fixture: must-fail at e708dfb71e8633b6c8618424eb6f078d0d97fe15 for the check fetch
+✔ Test "a shard the work does not hold ends the command with 2" passed after 16.626 seconds.
+✔ Test "a scratch folder whose removal fails is passed over" passed after 15.771 seconds.
+✔ Test "what the inventory leaves out of a tagged document is part of the key of the check standard" passed after 19.095 seconds.
+notrun slow the group's deadline came during resolve
+results: notrun 1
+✔ Test "an answer that is no list of starts holds none" passed after 20.683 seconds.
+✔ Test "a kind without a folder yet is claimed without an earlier commit" passed after 20.683 seconds.
+✔ Test "a claim is written with the time of GitHub's clock, over the platform's last one" passed after 20.683 seconds.
+✔ Test "a run that cannot be read never stops a sweep" with 3 test cases passed after 20.683 seconds.
+✔ Test "a sweep waits for another platform's whole sweep that still goes, and claims nothing" passed after 20.683 seconds.
+✔ Test "a claim takes the branch and the author it is given" passed after 20.683 seconds.
+✔ Test "a run that has read no compiler's version installs the released toolchain" passed after 21.946 seconds.
+✔ Test "a group without a package writes no result" passed after 21.946 seconds.
+✔ Test "a write that another claim beat is tried five times, each after a longer wait, and then the sweep goes on" passed after 23.038 seconds.
+✔ Test "an SDK that cannot be measured, is another one, or cannot be installed leaves the package notrun" with 3 test cases passed after 22.675 seconds.
+✔ Test "a released toolchain that cannot be installed leaves the package notrun" passed after 22.673 seconds.
+✔ Test "a compiler that names no usable folder of libraries links none" with 2 test cases passed after 22.675 seconds.
+✔ Test "a caller learns whether the whole sweep may go" passed after 25.635 seconds.
+✔ Test "a library that only the Embedded build cannot build is red with its error" passed after 25.278 seconds.
+✔ Test "a library that only the released toolchain cannot build is red and names it" passed after 25.277 seconds.
+✔ Test "a second whole sweep may start once the first ended" passed after 26.311 seconds.
+✔ Test "a platform or a group that does not exist is refused before anything is written" passed after 25.947 seconds.
+✔ Test "with --container the group runs in that image and ends with its code" passed after 25.947 seconds.
+✔ Test "a step the group's deadline stops is notrun, not red" passed after 26.778 seconds.
+✔ Test "on Windows the tests a fork's crash left out run apart, and only a listed crash stays green" passed after 26.415 seconds.
+✔ Test "a branch that cannot be read never stops a sweep" passed after 26.779 seconds.
+✔ Test "a claim without a kind, a platform or a repository is refused" passed after 26.780 seconds.
+✔ Test "a folder that cannot be written stops the group, and each package without a result says so" passed after 26.415 seconds.
+✔ Suite Test passed after 27.710 seconds.
+✔ Test "a list's result is kept, taken again for the same commit, and each build has the list's versions" passed after 26.416 seconds.
+✔ Suite Claim passed after 28.478 seconds.
+✔ Test "a repository this runner cannot read, and one the time did not reach, are not run" passed after 27.348 seconds.
+✔ Test "a package of tests beside the package is measured too, and its tests are added" passed after 28.162 seconds.
+✔ Test "for a device each package's scheme is built by Xcode, on every platform its row admits" passed after 46.335 seconds.
+✔ Test "a fork's tests are read from its event stream or its reports, and those that did not pass are named" passed after 46.356 seconds.
+app: interface notrun, readme notrun, coverage notrun (the shard's time ran out before this repository), laws notrun (the shard's time ran out before this repository), conformances notrun (the shard's time ran out before this repository), standard notrun (the shard's time ran out before this repository)
+shard 1: 1 repositories in 0 s
+app: interface notrun, readme notrun, coverage notrun (the shard's time ran out before this repository), laws notrun (the shard's time ran out before this repository), conformances notrun (the shard's time ran out before this repository), standard notrun (the shard's time ran out before this repository)
+shard 1: 1 repositories in 0 s
+app: interface notrun, readme notrun, coverage notrun (the shard's time ran out before this repository), laws notrun (the shard's time ran out before this repository), conformances notrun (the shard's time ran out before this repository), standard notrun (the shard's time ran out before this repository)
+shard 1: 1 repositories in 0 s
+app: interface notrun, readme notrun, coverage notrun (the shard's time ran out before this repository), laws notrun (the shard's time ran out before this repository), conformances notrun (the shard's time ran out before this repository), standard notrun (the shard's time ran out before this repository)
+shard 1: 1 repositories in 0 s
+app: interface notrun, readme notrun, coverage notrun (the shard's time ran out before this repository), laws notrun (the shard's time ran out before this repository), conformances notrun (the shard's time ran out before this repository), standard notrun (the shard's time ran out before this repository)
+shard 1: 1 repositories in 0 s
+app: interface notrun, readme notrun, coverage notrun (the shard's time ran out before this repository), laws notrun (the shard's time ran out before this repository), conformances notrun (the shard's time ran out before this repository), standard notrun (the shard's time ran out before this repository)
+shard 1: 1 repositories in 0 s
+app: interface notrun, readme notrun, coverage notrun (the shard's time ran out before this repository), laws notrun (the shard's time ran out before this repository), conformances notrun (the shard's time ran out before this repository), standard notrun (the shard's time ran out before this repository)
+shard 1: 1 repositories in 0 s
+app: interface notrun, readme notrun, coverage notrun (the shard's time ran out before this repository), laws notrun (the shard's time ran out before this repository), conformances notrun (the shard's time ran out before this repository), standard notrun (the shard's time ran out before this repository)
+shard 1: 1 repositories in 0 s
+app: interface notrun, readme notrun, coverage notrun (the shard's time ran out before this repository), laws notrun (the shard's time ran out before this repository), conformances notrun (the shard's time ran out before this repository), standard notrun (the shard's time ran out before this repository)
+shard 1: 1 repositories in 0 s
+app: interface notrun, readme notrun, coverage notrun (the shard's time ran out before this repository), laws notrun (the shard's time ran out before this repository), conformances notrun (the shard's time ran out before this repository), standard notrun (the shard's time ran out before this repository)
+shard 1: 1 repositories in 0 s
+app: interface notrun, readme notrun, coverage notrun (the shard's time ran out before this repository), laws notrun (the shard's time ran out before this repository), conformances notrun (the shard's time ran out before this repository), standard notrun (the shard's time ran out before this repository)
+shard 1: 1 repositories in 0 s
+app: interface notrun, readme notrun, coverage notrun (the shard's time ran out before this repository), laws notrun (the shard's time ran out before this repository), conformances notrun (the shard's time ran out before this repository), standard notrun (the shard's time ran out before this repository)
+shard 1: 1 repositories in 0 s
+app: interface notrun, readme notrun, coverage notrun (the shard's time ran out before this repository), laws notrun (the shard's time ran out before this repository), conformances notrun (the shard's time ran out before this repository), standard notrun (the shard's time ran out before this repository)
+shard 1: 1 repositories in 0 s
+app: interface notrun, readme notrun, coverage notrun (the shard's time ran out before this repository), laws notrun (the shard's time ran out before this repository), conformances notrun (the shard's time ran out before this repository), standard notrun (the shard's time ran out before this repository)
+shard 1: 1 repositories in 0 s
+app: interface notrun, readme notrun, coverage notrun (the shard's time ran out before this repository), laws notrun (the shard's time ran out before this repository), conformances notrun (the shard's time ran out before this repository), standard notrun (the shard's time ran out before this repository)
+shard 1: 1 repositories in 0 s
+app: interface notrun, readme notrun, coverage notrun (a dependency could not be fetched at the sweep's head), laws notrun (a dependency could not be fetched at the sweep's head), conformances notrun (a dependency could not be fetched at the sweep's head), standard notrun (a dependency could not be fetched at the sweep's head)
+shard 1: 1 repositories in 19 s
+red must-fail error: Dependencies could not be resolved because no versions of 'must-fail' match the requirement 999.0.0 and root depends on 'must-fail' 999.0.0.
+results: red 1
+app: interface notrun, readme notrun, coverage notrun (not fetched), laws notrun (not fetched), conformances notrun (not fetched), standard notrun (not fetched)
+shard 1: 1 repositories in 4 s
+✔ Test "on Windows a fork whose tests its original cannot compile there either is built and not tested, and a gap of the fork stays red" passed after 77.427 seconds.
+app: interface notrun, readme green, coverage notrun (it takes a repository this runner cannot read), laws notrun (it takes a repository this runner cannot read), conformances notrun (it takes a repository this runner cannot read), standard notrun (it takes a repository this runner cannot read)
+shard 1: 1 repositories in 26 s
+app: interface green, readme green, coverage notrun (no release form), laws notrun (no release form), conformances notrun (no release form), standard notrun (no release form)
+shard 1: 1 repositories in 25 s
+✔ Test "a tag that census holds is not read again, and tags that cannot be listed are named" with 2 test cases passed after 82.690 seconds.
+✔ Test "with a run the records of the coverage, the conformances and the tests asked for are written by census" passed after 82.689 seconds.
+✔ Test "a record that census does not write is told in a log, and a tag that cannot be read in the output" passed after 82.689 seconds.
+✔ Test "a repository that cannot be fetched, and one with such a dependency, is notrun with the reason in a log" passed after 82.915 seconds.
+✔ Test "for Embedded Swift each library target is built by itself and each Embedded test program is run" passed after 80.788 seconds.
+✔ Test "a package that takes a repository this runner cannot read has only its README checked" passed after 83.503 seconds.
+fixture: must-fail at c9231f93560b9c11331a31d5ac8622ddeecc77d9 for the check fetch
+::group::Coverage of app
+coverage
+
+::endgroup::
+✔ Test "a checkout from which no release form is made keeps its interface and README" passed after 83.815 seconds.
+app: interface notrun, readme notrun, coverage green (0 of 1 functions never ran; 1 of 1 lines ran), laws green (0 of 1 protocols have no law function; 0 of 1 law functions never ran), conformances green (1 types: 0 possible and missing, 0 declared and inferred, 0 not asked), standard empty (no test names a clause)
+shard 1: 1 repositories in 30 s
+app: interface green, readme green, coverage green (0 of 1 functions never ran; 1 of 1 lines ran), laws green (0 of 1 protocols have no law function; 0 of 1 law functions never ran), conformances green (1 types: 0 possible and missing, 0 declared and inferred, 0 not asked), standard empty (no test names a clause)
+shard 1: 1 repositories in 29 s
+app: interface green, readme green, coverage green (0 of 1 functions never ran; 1 of 1 lines ran), laws green (0 of 1 protocols have no law function; 0 of 1 law functions never ran), conformances green (1 types: 0 possible and missing, 0 declared and inferred, 0 not asked), standard empty (no test names a clause)
+shard 1: 1 repositories in 28 s
+app: interface green, readme green, coverage green (0 of 1 functions never ran; 1 of 1 lines ran), laws green (0 of 1 protocols have no law function; 0 of 1 law functions never ran), conformances green (1 types: 0 possible and missing, 0 declared and inferred, 0 not asked), standard empty (no test names a clause)
+shard 1: 1 repositories in 28 s
+app: interface green, readme green, coverage green (0 of 1 functions never ran; 1 of 1 lines ran), laws green (0 of 1 protocols have no law function; 0 of 1 law functions never ran), conformances green (1 types: 0 possible and missing, 0 declared and inferred, 0 not asked), standard empty (no test names a clause)
+shard 1: 1 repositories in 31 s
+app: interface green, readme red, coverage notrun (rule codes coverage --json ended with 2), laws notrun (rule codes laws --json ended with 2), conformances notrun (rule codes conformances --json ended with 2), standard empty (no test names a clause)
+shard 1: 1 repositories in 30 s
+app: interface green, readme red, coverage notrun (rule codes coverage --json ended with 2), laws notrun (rule codes laws --json ended with 2), conformances notrun (rule codes conformances --json ended with 2), standard empty (no test names a clause)
+shard 1: 1 repositories in 30 s
+app: interface green, readme green, coverage green (0 of 1 functions never ran; 1 of 1 lines ran), laws green (0 of 1 protocols have no law function; 0 of 1 law functions never ran), conformances green (1 types: 0 possible and missing, 0 declared and inferred, 0 not asked), standard empty (no test names a clause)
+shard 1: 1 repositories in 29 s
+app: interface green, readme green, coverage green (0 of 1 functions never ran; 1 of 1 lines ran), laws green (0 of 1 protocols have no law function; 0 of 1 law functions never ran), conformances green (1 types: 0 possible and missing, 0 declared and inferred, 0 not asked), standard empty (no test names a clause)
+shard 1: 1 repositories in 29 s
+✔ Test "without census the interface is not read, and a red README is not judged" passed after 85.462 seconds.
+app: interface green, readme red, coverage notrun (coverage), laws notrun (laws), conformances notrun (conformances), standard empty (no test names a clause)
+shard 1: 1 repositories in 31 s
+app: interface green, readme red, coverage notrun (rule codes coverage --json ended with 2), laws notrun (rule codes laws --json ended with 2), conformances notrun (rule codes conformances --json ended with 2), standard empty (no test names a clause)
+shard 1: 1 repositories in 29 s
+✔ Test "each command's output is kept in a log, and a README the generator fails on is not written" passed after 85.805 seconds.
+app: interface green, readme green, coverage green (0 of 1 functions never ran; 1 of 1 lines ran), laws green (0 of 1 protocols have no law function; 0 of 1 law functions never ran), conformances green (1 types: 0 possible and missing, 0 declared and inferred, 0 not asked), standard green (RFC 1: 2 parts, 1 shown, 1 left out, 0 not done yet)
+shard 1: 1 repositories in 29 s
+app: interface green, readme red, coverage notrun (rule codes coverage --json ended with 2), laws notrun (rule codes laws --json ended with 2), conformances notrun (rule codes conformances --json ended with 2), standard empty (no test names a clause)
+shard 1: 1 repositories in 29 s
+✔ Test "a licence line that could not be renewed is told with its reason, and one that needs no renewal is not" with 2 test cases passed after 86.338 seconds.
+✔ Test "a README with a person's text is kept for its licence line only where the generator renewed that line" with 2 test cases passed after 87.055 seconds.
+✔ Test "the kept line of the check standard counts only for its owner and its key, and a folder without git is refused" passed after 87.837 seconds.
+app: tests counted in 0 s, exit 1
+app: interface green, readme green, coverage green (0 of 1 functions never ran; 1 of 1 lines ran), laws green (0 of 1 protocols have no law function; 0 of 1 law functions never ran), conformances green (1 types: 0 possible and missing, 0 declared and inferred, 0 not asked), standard empty (no test names a clause)
+shard 1: 1 repositories in 9 s
+app: interface green, readme green, coverage green (0 of 1 functions never ran; 1 of 1 lines ran (reused from  of : nothing it was measured on has changed)), laws green (0 of 1 protocols have no law function; 0 of 1 law functions never ran (reused from  of : nothing it was measured on has changed)), conformances green (1 types: 0 possible and missing, 0 declared and inferred, 0 not asked (reused from  of : nothing it was measured on has changed)), standard empty (no test names a clause (reused from  of : nothing it was measured on has changed))
+shard 1: 1 repositories in 5 s
+✔ Test "the lines a frozen list keeps are used again at the list's commit" passed after 90.272 seconds.
+✔ Test "when the tests cannot be counted the line of the repository stands" passed after 96.184 seconds.
+app: interface green, readme green, coverage green (0 of 1 functions never ran; 1 of 1 lines ran), laws green (0 of 1 protocols have no law function; 0 of 1 law functions never ran), conformances notrun (rule codes conformances --json ended with 0), standard empty (no test names a clause)
+shard 1: 1 repositories in 12 s
+✔ Test "the key of each check holds the package from outside at the revision that check resolved" passed after 99.758 seconds.
+app: interface notrun, readme notrun, coverage notrun (the shard's time ran out before this repository), laws notrun (the shard's time ran out before this repository), conformances notrun (the shard's time ran out before this repository), standard notrun (the shard's time ran out before this repository)
+shard 1: 1 repositories in 0 s
+✔ Test "each check has a key of its own, and a repository reached after the deadline has one for each" passed after 104.794 seconds.
+app: interface green, readme green, coverage green (0 of 1 functions never ran; 1 of 1 lines ran), laws green (0 of 1 protocols have no law function; 0 of 1 law functions never ran), conformances green (1 types: 0 possible and missing, 0 declared and inferred, 0 not asked), standard green (RFC 1: 2 parts, 1 shown, 1 left out, 0 not done yet)
+shard 1: 1 repositories in 4 s
+app: interface green, readme green, coverage green (0 of 1 functions never ran; 1 of 1 lines ran), laws green (0 of 1 protocols have no law function; 0 of 1 law functions never ran), conformances green (1 types: 0 possible and missing, 0 declared and inferred, 0 not asked), standard empty (no test names a clause)
+shard 1: 1 repositories in 6 s
+app: interface green, readme red, coverage green (0 of 1 functions never ran; 1 of 1 lines ran), laws green (0 of 1 protocols have no law function; 0 of 1 law functions never ran), conformances green (1 types: 0 possible and missing, 0 declared and inferred, 0 not asked), standard empty (no test names a clause)
+shard 1: 1 repositories in 8 s
+app: interface green, readme green, coverage green (0 of 1 functions never ran; 1 of 1 lines ran), laws green (0 of 1 protocols have no law function; 0 of 1 law functions never ran), conformances green (1 types: 0 possible and missing, 0 declared and inferred, 0 not asked), standard empty (no test names a clause)
+shard 1: 1 repositories in 60 s
+✔ Test "SwiftPM gives the interface, read on main, and the coverage, read on the release form, what is beneath at the sweep's heads" passed after 116.392 seconds.
+green a 
+app: interface green, readme green, coverage green (0 of 1 functions never ran; 1 of 1 lines ran), laws green (0 of 1 protocols have no law function; 0 of 1 law functions never ran), conformances green (1 types: 0 possible and missing, 0 declared and inferred, 0 not asked), standard green (RFC 1: 2 parts, 1 shown, 1 left out, 0 not done yet)
+shard 1: 1 repositories in 5 s
+app: interface green, readme green, coverage green (0 of 1 functions never ran; 1 of 1 lines ran), laws green (0 of 1 protocols have no law function; 0 of 1 law functions never ran), conformances green (1 types: 0 possible and missing, 0 declared and inferred, 0 not asked), standard empty (no test names a clause)
+shard 1: 1 repositories in 5 s
+app: interface green, readme red, coverage green (0 of 1 functions never ran; 1 of 1 lines ran), laws green (0 of 1 protocols have no law function; 0 of 1 law functions never ran), conformances green (1 types: 0 possible and missing, 0 declared and inferred, 0 not asked), standard empty (no test names a clause)
+shard 1: 1 repositories in 6 s
+✔ Test "a README that is not the generated one is made anew, and one that holds a person's text or is generated is not" passed after 124.284 seconds.
+✔ Test "on Windows and with default traits, each way a package can end has its own state and reason" passed after 122.497 seconds.
+✔ Suite Test passed after 123.589 seconds.
+✔ Suite Run passed after 123.793 seconds.
+green a 
+red b the install lines of the README of rule-codes/b are not those `rule codes readme` writes
+green a 
+app: interface green, readme green, coverage green (0 of 1 functions never ran; 1 of 1 lines ran), laws green (0 of 1 protocols have no law function; 0 of 1 law functions never ran), conformances green (1 types: 0 possible and missing, 0 declared and inferred, 0 not asked), standard green (RFC 1: 2 parts, 1 shown, 1 left out, 0 not done yet)
+shard 1: 1 repositories in 4 s
+app: interface green, readme green, coverage green (0 of 1 functions never ran; 1 of 1 lines ran), laws green (0 of 1 protocols have no law function; 0 of 1 law functions never ran), conformances green (1 types: 0 possible and missing, 0 declared and inferred, 0 not asked), standard empty (no test names a clause)
+shard 1: 1 repositories in 4 s
+✔ Test "the line of a check holds a key, which the same inputs give twice and a change in the package or beneath it changes" passed after 131.977 seconds.
+red must-fail error: The package product 'Must Fail-product' requires minimum platform version 27.0 for the macOS platform, but this target supports 12.0
+results: red 1
+✘ Test "the sweep's package that must fail for fetch asks for a version that does not exist, and the whole one passes" recorded an issue at Fleet.Application.Sweep.Package Tests.swift:364:21: Expectation failed: run.results.map(\.state) == [state]
+↳ ["error: The package product \'Must Fail-product\' requires minimum platform version 27.0 for the macOS platform, but this target supports 12.0"]
+↳ run.results.map(\.state) == [state] → false
+↳   run.results.map(\.state) → [red]
+↳   [state] → [green]
+✘ Test "the sweep's package that must fail for fetch asks for a version that does not exist, and the whole one passes" failed after 132.442 seconds with 1 issue.
+red c error: Dependencies could not be resolved because no versions of 'c' match the requirement 0.5.0 and root depends on 'c' 0.5.0.
+app: interface green, readme green, coverage green (0 of 1 functions never ran; 1 of 1 lines ran), laws green (0 of 1 protocols have no law function; 0 of 1 law functions never ran), conformances green (1 types: 0 possible and missing, 0 declared and inferred, 0 not asked), standard green (RFC 1: 2 parts, 1 shown, 1 left out, 0 not done yet)
+shard 1: 1 repositories in 3 s
+✔ Test "a package whose tests name no clause is empty, and one whose code and tests did not change keeps its line" passed after 138.258 seconds.
+✔ Suite "Fleet.Application.Sweep.Reports Tests" passed after 138.259 seconds.
+green b 
+results: green 1
+✔ Test "a package that a test resolves in a process of its own takes the sweep's checkouts" passed after 146.747 seconds.
+red b fleet/b/Sources/B/b.swift:3:39: error: cannot find 'extra' in scope
+green d 
+red e the README has no line a user can copy to take the package
+red f the install lines of the README of rule-codes/f are not those `rule codes readme` writes
+green b 
+results: green 2, red 4
+✔ Test "fetch takes each package by the line of its README: a right line and a trait's product pass, main and an absent version do not" passed after 158.976 seconds.
+green c 
+green c 
+the packages of its group do not resolve in one project: error: Dependencies could not be resolved because root depends on 'b' 0.1.0..<0.2.0 and root depends on 'c' 0.1.0..<0.2.0.
+results: notrun 3
+✔ Test "packages that do not resolve in one project give no green, though each of them builds alone" passed after 178.629 seconds.
+green d 
+results: green 3, red 1
+✔ Test "linux-default builds each package with its own default traits: one that names the trait it uses is green, one that does not is red" passed after 192.013 seconds.
+✘ Suite Test failed after 192.943 seconds with 1 issue.
+✘ Suite Package failed after 193.711 seconds with 1 issue.
+✘ Suite Sweep failed after 193.775 seconds with 1 issue.
+✘ Suite Application failed after 193.776 seconds with 1 issue.
+✘ Suite Fleet failed after 193.777 seconds with 1 issue.
+✘ Test run with 91 tests in 10 suites failed after 193.777 seconds with 1 issue.
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite Fleet started.
+◇ Suite Application started.
+◇ Suite Fork started.
+◇ Suite Surface started.
+◇ Suite Test started.
+◇ Test "what the fork lacks is a gap that fails, until the inventory lists it" started.
+◇ Test "a fork that cannot be compared is named with the cause, and the next one still is compared" started.
+◇ Test "a compiler that writes no graph, or one that cannot be read, is named with its log" started.
+◇ Test "the products of a build are its debug folders, wherever the build system puts them" started.
+◇ Test "both packages are built without their programs, with the module maps of their own targets" started.
+◇ Test "an original is compared as it is at the fork's version of macOS, which the fork's manifest states" started.
+◇ Test "where the dump cannot read a C++ target the modules of the library products are compared from a build" started.
+◇ Test "the module map of a target that the manifest leaves out on this platform is not read" started.
+◇ Test "an original that does not build with its pins is built without them" started.
+◇ Test "an accepted difference without a gap fails, and what only the fork has does not" started.
+◇ Test "with a trait that is off by default the gaps of both builds count, each once" started.
+◇ Test "the lines of two comparisons are said once each, in order" started.
+◇ Test "the module maps of a package are those of its C targets and of its system libraries" started.
+◇ Test "a package with a trait that is off by default is compared with it on, and with the default traits alone" started.
+◇ Test "on macOS each declaration that is obsolete there is named once, of either build" started.
+◇ Test "an original that does not compile here is not compared, and that is no failure" started.
+◇ Test "an SPI declaration that the fork lacks is a gap of its own kind" started.
+◇ Test "what the original obsoletes at the fork's version of macOS is not missing, and what it still offers there is" started.
+◇ Test "the module map of a C target at the package's root is found" started.
+◇ Test "what a re-exported type's module declares in an extension is not missing, and what it declares nowhere is" started.
+✔ Test "the module map of a target that the manifest leaves out on this platform is not read" passed after 0.133 seconds.
+✔ Test "the products of a build are its debug folders, wherever the build system puts them" passed after 0.258 seconds.
+✔ Test "the lines of two comparisons are said once each, in order" passed after 0.405 seconds.
+✔ Test "the module map of a C target at the package's root is found" passed after 1.527 seconds.
+✔ Test "the module maps of a package are those of its C targets and of its system libraries" passed after 1.691 seconds.
+✔ Test "an original is compared as it is at the fork's version of macOS, which the fork's manifest states" passed after 17.308 seconds.
+✔ Test "both packages are built without their programs, with the module maps of their own targets" passed after 24.003 seconds.
+✔ Test "an original that does not compile here is not compared, and that is no failure" passed after 24.073 seconds.
+✔ Test "an SPI declaration that the fork lacks is a gap of its own kind" passed after 24.073 seconds.
+✔ Test "an original that does not build with its pins is built without them" passed after 27.021 seconds.
+✔ Test "a fork that cannot be compared is named with the cause, and the next one still is compared" passed after 27.064 seconds.
+✔ Test "where the dump cannot read a C++ target the modules of the library products are compared from a build" passed after 28.390 seconds.
+✔ Test "an accepted difference without a gap fails, and what only the fork has does not" passed after 28.684 seconds.
+✔ Test "a compiler that writes no graph, or one that cannot be read, is named with its log" passed after 28.684 seconds.
+✔ Test "what the fork lacks is a gap that fails, until the inventory lists it" passed after 28.684 seconds.
+✔ Test "on macOS each declaration that is obsolete there is named once, of either build" passed after 28.720 seconds.
+✔ Test "with a trait that is off by default the gaps of both builds count, each once" passed after 32.624 seconds.
+rule codes fork surface: rule-forks/a-m@c90cc00b243c against /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-surface-reexport-f5e61713e398f822db2cf1c2dc500803/upstream 1.0.0: 4 upstream symbols, 1 missing, 0 different, 0 relationships missing, 0 added, 0 SPI
+rule codes fork surface: rule-forks/a-m: 1 gaps not listed, 0 listed without a gap, 0 not read
+✔ Test "what a re-exported type's module declares in an extension is not missing, and what it declares nowhere is" passed after 83.614 seconds.
+rule codes fork surface: rule-forks/a-m: the original has 2 symbols only below macOS 15.0, the version the fork declares, so a fork without them lacks nothing: M.Old, M.Old.value
+rule codes fork surface: rule-forks/a-m@6dd19ffeb7ef against /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-surface-version-42739fc4261f29acd1b65d2e4ac25907/upstream 1.0.0: 3 upstream symbols, 1 missing, 0 different, 0 relationships missing, 0 added, 0 SPI
+rule codes fork surface: rule-forks/a-m: 1 gaps not listed, 0 listed without a gap, 0 not read
+✔ Test "what the original obsoletes at the fork's version of macOS is not missing, and what it still offers there is" passed after 83.787 seconds.
+rule codes fork surface: rule-forks/a-m: compared with every trait of each package on, as `swift package dump-symbol-graph` has it (2 upstream symbols; off by default: Unstable), and with the default traits alone (1 upstream symbols; on: none)
+rule codes fork surface: rule-forks/a-m@76bd9ccd2577 against /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-surface-traits-5bf4c8849d1d8597f78a336b37c6c818/upstream 1.0.0: 2 upstream symbols, 2 missing, 0 different, 0 relationships missing, 0 added, 0 SPI
+rule codes fork surface: rule-forks/a-m: 2 gaps not listed, 0 listed without a gap, 0 not read
+✔ Test "a package with a trait that is off by default is compared with it on, and with the default traits alone" passed after 94.595 seconds.
+✔ Suite Test passed after 94.595 seconds.
+✔ Suite Surface passed after 94.596 seconds.
+✔ Suite Fork passed after 94.596 seconds.
+✔ Suite Application passed after 94.596 seconds.
+✔ Suite Fleet passed after 94.596 seconds.
+✔ Test run with 20 tests in 5 suites passed after 94.596 seconds.
+Note: Some test targets reported failures:
+  - Fleet Command Sweep Tests (Swift Testing)

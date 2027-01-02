@@ -1,0 +1,49 @@
+===== SUMMARY (pkg rule-codes/fleet@07186567afaa89855efcf5de31e89172e6a0ce4d --filter Fleet_Source_Tests --filter Sweep.Claim --filter Sweep.Package --filter Sweep.Reports --filter Conformances --filter Fork.Surface, exit 1) =====
+", first → "error: the runner could not start" to "failing tests are named by the first of them, or by what stopped the run" started.
+", first → "✘ Test "a cursor ends" recorded an issue at A.swift:3:9: Expectation failed: 1 == 2" to "failing tests are named by the first of them, or by what stopped the run" started.
+red c error: Dependencies could not be resolved because no versions of 'c' match the requirement 0.5.0 and root depends on 'c' 0.5.0.
+red must-fail error: Dependencies could not be resolved because no versions of 'must-fail' match the requirement 999.0.0 and root depends on 'must-fail' 999.0.0.
+red slow ✘ Test a() failed after 0.1 seconds with 1 issue.
+rule-codes/fleet 07186567
+the packages of its group do not resolve in one project: error: Dependencies could not be resolved because root depends on 'b' 0.1.0..<0.2.0 and root depends on 'c' 0.1.0..<0.2.0.
+◇ Test case passing 2 arguments log → "error: the runner could not start
+◇ Test case passing 2 arguments log → "✘ Test "a cursor ends" recorded an issue at A.swift:3:9: Expectation failed: 1 == 2
+✔ Test run with 20 tests in 5 suites passed after 94.596 seconds.
+✔ Test run with 270 tests in 17 suites passed after 5.740 seconds.
+✔ Test run with 30 tests in 1 suite passed after 0.026 seconds.
+✔ Test run with 55 tests in 5 suites passed after 20.032 seconds.
+✔ Test run with 74 tests in 2 suites passed after 0.071 seconds.
+✘ Suite Test failed after 192.943 seconds with 1 issue.
+✘ Test "a cursor ends" failed after 0.1 seconds with 1 issue.
+✘ Test "the sweep's package that must fail for fetch asks for a version that does not exist, and the whole one passes" failed after 132.442 seconds with 1 issue.
+✘ Test "the sweep's package that must fail for fetch asks for a version that does not exist, and the whole one passes" recorded an issue at Fleet.Application.Sweep.Package Tests.swift:364:21: Expectation failed: run.results.map(\.state) == [state]
+✘ Test run with 91 tests in 10 suites failed after 193.777 seconds with 1 issue.
+----- failed expectations -----
+◇ Test case passing 2 arguments log → "✘ Test "a cursor ends" recorded an issue at A.swift:3:9: Expectation failed: 1 == 2
+✘ Test "a cursor ends" failed after 0.1 seconds with 1 issue.
+", first → "✘ Test "a cursor ends" recorded an issue at A.swift:3:9: Expectation failed: 1 == 2" to "failing tests are named by the first of them, or by what stopped the run" started.
+◇ Test case passing 2 arguments log → "A/A.swift:9: Fatal error: Index out of range
+", first → "A/A.swift:9: Fatal error: Index out of range" to "failing tests are named by the first of them, or by what stopped the run" started.
+", first → "✘ Test "a cursor ends" recorded an issue at A.swift:3:9: Expectation failed: 1 == 2" to "failing tests are named by the first of them, or by what stopped the run" started.
+◇ Test case passing 2 arguments log → "A/A.swift:9: Fatal error: Index out of range
+", first → "A/A.swift:9: Fatal error: Index out of range" to "failing tests are named by the first of them, or by what stopped the run" started.
+◇ Test "the package line is the last whole one with a name and a known state" started.
+◇ Test case passing 2 arguments log → "error: the runner could not start
+✘ Test "the sweep's package that must fail for fetch asks for a version that does not exist, and the whole one passes" recorded an issue at Fleet.Application.Sweep.Package Tests.swift:364:21: Expectation failed: run.results.map(\.state) == [state]
+↳ ["error: The package product \'Must Fail-product\' requires minimum platform version 27.0 for the macOS platform, but this target supports 12.0"]
+↳ run.results.map(\.state) == [state] → false
+↳   run.results.map(\.state) → [red]
+↳   [state] → [green]
+----- error lines -----
+", first → "A/A.swift:9: Fatal error: Index out of range" to "failing tests are named by the first of them, or by what stopped the run" started.
+", first → "error: the runner could not start" to "failing tests are named by the first of them, or by what stopped the run" started.
+notrun slow build failed without a verdict on the package: error: Failed to clone repository https://example.org/a
+red a tvos error: no
+red b fleet/b/Sources/B/b.swift:3:39: error: cannot find 'extra' in scope
+red c error: Dependencies could not be resolved because no versions of 'c' match the requirement 0.5.0 and root depends on 'c' 0.5.0.
+red must-fail error: Dependencies could not be resolved because no versions of 'must-fail' match the requirement 999.0.0 and root depends on 'must-fail' 999.0.0.
+red must-fail error: The package product 'Must Fail-product' requires minimum platform version 27.0 for the macOS platform, but this target supports 12.0
+the packages of its group do not resolve in one project: error: Dependencies could not be resolved because root depends on 'b' 0.1.0..<0.2.0 and root depends on 'c' 0.1.0..<0.2.0.
+↳ ["error: The package product \'Must Fail-product\' requires minimum platform version 27.0 for the macOS platform, but this target supports 12.0"]
+◇ Test case passing 2 arguments log → "A/A.swift:9: Fatal error: Index out of range
+◇ Test case passing 2 arguments log → "error: the runner could not start
