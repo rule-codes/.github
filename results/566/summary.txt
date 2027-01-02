@@ -1,0 +1,14 @@
+===== SUMMARY (pkg rule-codes/picture@f36c2530c371e23dcbb69d3eeab6442a6c730927 --enable-all-traits --filter Metal, exit 1) =====
+rule-codes/picture f36c253
+✘ Test "The kernels compile on every machine, a virtual one too, and one without Metal fails here" failed after 0.950 seconds with 1 issue.
+✘ Test "The kernels compile on every machine, a virtual one too, and one without Metal fails here" recorded an issue at Picture Metal Tests.swift:120:10: Caught error: Error Domain=MTLLibraryErrorDomain Code=3 "program_source:506:43: warning: unused variable 't103' [-Wunused-variable]
+✘ Test run with 92 tests in 8 suites failed after 24.202 seconds with 1 issue.
+----- failed expectations -----
+✘ Test "The kernels compile on every machine, a virtual one too, and one without Metal fails here" recorded an issue at Picture Metal Tests.swift:120:10: Caught error: Error Domain=MTLLibraryErrorDomain Code=3 "program_source:506:43: warning: unused variable 't103' [-Wunused-variable]
+                                    float t103 = s.texel[2u];
+                                          ^
+program_source:507:43: warning: unused variable 't104' [-Wunused-variable]
+                                    float t104 = s.texel[3u];
+----- error lines -----
+program_source:31203:61: error: no matching function for call to 'shader_55'
+✘ Test "The kernels compile on every machine, a virtual one too, and one without Metal fails here" recorded an issue at Picture Metal Tests.swift:120:10: Caught error: Error Domain=MTLLibraryErrorDomain Code=3 "program_source:506:43: warning: unused variable 't103' [-Wunused-variable]
