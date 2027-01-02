@@ -1,0 +1,12 @@
+===== SUMMARY (pkg rule-codes/fleet@14fa8a266ded1f9f27ae551b2ef37aefc4ae1a19 --experimental-maximum-parallelization-width 3 --filter ^.extension.in.Fleet_Command.:Fleet.Fleet/[B-Z] --filter ^.extension.in.Fleet_Command.:Fleet.Fleet/Application/[A-RT-Z] --filter ^.extension.in.Fleet_Command.:Fleet.Fleet/Application/S[a-v], exit 0) =====
+rule-codes/fleet 14fa8a26
+✔ Test run with 146 tests in 16 suites passed after 160.974 seconds.
+✔ Test run with 153 tests in 30 suites passed after 48.309 seconds.
+✔ Test run with 76 tests in 21 suites passed after 909.728 seconds.
+✔ Test run with 86 tests in 18 suites passed after 24.867 seconds.
+----- failed expectations -----
+----- error lines -----
+the original does not build with the versions its Package.resolved pins (the compiler wrote no symbol graphs of the upstream (/private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/rule-fork-pins-cd69f607dd81656e98d587db518c6bc0/work/rule-forks-a-m/upstream/Sources/M/M.swift:2:50: error: type 'Low
+the original does not compile on macos (Sources/M/M.swift:1:44: error: cannot find 'nothing' in scope), so its tests are judged as the fork's own copies of them, not as the original's
+the original's traits are not tried, because it does not compile here: Sources/M/M.swift:1:44: error: cannot find 'nothing' in scope
+◇ Test case passing 2 arguments build → "echo 'error: no space left'; exit 1", detail → "the build failed without an error in a repository's files: error: no space left" to "a build that fails in no repository gives none a verdict" started.
