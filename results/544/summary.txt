@@ -1,0 +1,13 @@
+===== SUMMARY (pkg rule-codes/file-cache, exit 1) =====
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+rule-codes/file-cache a0bf8e4
+✘ Test "the build writes the edition of a target into it, and none where the native build system builds it" failed after 0.259 seconds with 1 issue.
+✘ Test "the build writes the edition of a target into it, and none where the native build system builds it" recorded an issue at File.Cache.Edition Tests.swift:20:9: Expectation failed: (File.Cache.Edition.target == nil) == native
+✘ Test run with 32 tests in 5 suites failed after 0.403 seconds with 1 issue.
+----- failed expectations -----
+✘ Test "the build writes the edition of a target into it, and none where the native build system builds it" recorded an issue at File.Cache.Edition Tests.swift:20:9: Expectation failed: (File.Cache.Edition.target == nil) == native
+↳ (File.Cache.Edition.target == nil) == native → false
+↳   (File.Cache.Edition.target == nil) → false
+↳   native → true
+✔ Test "a part states its own edition, and the target joins every part to its own" passed after 0.156 seconds.
+----- error lines -----
